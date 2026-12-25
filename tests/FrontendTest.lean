@@ -124,6 +124,10 @@ def tests : List (String × Bool) :=
   #[.number, .number, .number, .number, .number]
 #guard atomClasses (tokenizeTree "1/3 3+4i -1.5-2i inf -inf nan") ==
   #[.number, .number, .number, .number, .number, .number]
+#guard firstAtomClass (tokenizeTree "3+-4i") == some .symbol
+#guard firstAtomClass (tokenizeTree "3--4i") == some .symbol
+#guard firstAtomClass (tokenizeTree "3+4e1_0i") == some .symbol
+#guard firstAtomClass (tokenizeTree "3+4e10i") == some .number
 #guard atomClasses (tokenizeTree "+inf") == #[.number]
 #guard atomClasses (tokenizeTree "+nan") == #[.symbol]
 
