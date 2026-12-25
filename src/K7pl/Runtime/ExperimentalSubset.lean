@@ -328,6 +328,61 @@ theorem progress {expression : Expr} {ty : ValueType}
           rcases conditionStep with ⟨conditionNext, step⟩
           exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
 
+/--
+The configuration envelope used by the normative sequential semantics is
+`⟨c | μ | τ⟩`. Memory and trace are parameters here because
+the arithmetic subset neither inspects nor updates either domain.
+-/
+structure Configuration (Memory : Type) (Trace : Type) where
+  computation : Expr
+  memory : Memory
+  trace : Trace
+  deriving Repr, BEq, DecidableEq
+
+/-- A pure configuration step lifts an expression step without changing state or trace. -/
+inductive ConfigStep {Memory Trace : Type} :
+    Configuration Memory Trace → Configuration Memory Trace → Prop where
+  | pure (initial next : Expr) (memory : Memory) (trace : Trace)
+      (step : Step initial next) :
+      ConfigStep
+        ⟨initial, memory, trace⟩
+        ⟨next, memory, trace⟩
+
+/-- Executable successor for the pure fragment of a complete configuration. -/
+def configSuccessor? {Memory Trace : Type}
+    (configuration : Configuration Memory Trace) :
+    Option (Configuration Memory Trace) :=
+  (successor? configuration.computation).map (fun next =>
+    { configuration with computation := next })
+
+/-- Every relational pure configuration step is produced by configSuccessor?. -/
+theorem configSuccessor_complete {Memory Trace : Type}
+    {initial next : Configuration Memory Trace}
+    (step : ConfigStep initial next) :
+    configSuccessor? initial = some next := by
+  cases step with
+  | pure expression nextExpression memory trace expressionStep =>
+      simp [configSuccessor?, successor_complete expressionStep]
+
+/-- A pure step preserves the arena state and execution trace. -/
+theorem configStep_frame {Memory Trace : Type}
+    {initial next : Configuration Memory Trace}
+    (step : ConfigStep initial next) :
+    next.memory = initial.memory ∧ next.trace = initial.trace := by
+  cases step
+  exact ⟨rfl, rfl⟩
+
+/-- The lifted configuration relation is deterministic on this pure subset. -/
+theorem configStep_deterministic {Memory Trace : Type}
+    {initial first second : Configuration Memory Trace}
+    (firstStep : ConfigStep initial first)
+    (secondStep : ConfigStep initial second) :
+    first = second := by
+  have firstResult := configSuccessor_complete firstStep
+  have secondResult := configSuccessor_complete secondStep
+  have sameResults : some first = some second := firstResult.symm.trans secondResult
+  exact Option.some.inj sameResults
+
 /-- A sample expression from the current K example corpus. -/
 def sample : Expr := .add (.integer 1) (.add (.integer 2) (.integer 3))
 
