@@ -3,208 +3,209 @@ SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# K7PL — Fondations calculatoires et démonstrations
+# K7PL — Calculi foundations and demonstrations
 
-Date de référence : 2026-12-25  
-Source : rapport « K7PL et les fondations des calculi, calcul par calcul » fourni pour cette PR.  
-Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et annexe A, telle qu'analysée dans le rapport. Cette feuille de route conserve les statuts du rapport ; elle ne transforme pas une parenté en héritage démontré.
+Reference date: 2026-12-25  
+Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.  
+Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A, as analysed in the report. This roadmap preserves the report's statuses; it does not turn a resemblance into a demonstrated inheritance.
 
-## Règle de traitement
+## Treatment rules
 
-- **Constitutif** : expliciter la filiation, le fragment, les propriétés héritées et les limites.
-- **Voisin direct** : comparer précisément les constructions et borner l'analogie.
-- **Contraste utile** : documenter le choix, l'exclusion ou la frontière.
-- **Hors périmètre** : dire explicitement l'absence lorsqu'elle évite une attribution erronée.
-- **Démonstration** : toute « opportunité » du rapport est un livrable à réaliser, pas une piste facultative. Chaque démonstration devra avoir un énoncé, un artefact minimal reproductible (preuve Lean, exécution, modèle, test ou exemple formel selon le sujet), un résultat attendu, les limites et une référence primaire. Une démonstration non mécanisable devra être un exemple analytique reproductible, pas une simple illustration.
-- Ne jamais revendiquer un héritage, un encodage, une équivalence, une pleine abstraction, une décidabilité ou une préservation sans définition des relations et preuve correspondante.
+- **Constitutive:** state the lineage, fragment, inherited properties and limits.
+- **Direct neighbour:** compare constructions precisely and bound the analogy.
+- **Useful contrast:** document the choice, exclusion or boundary.
+- **Out of scope:** state the absence explicitly where this prevents a false attribution.
+- **Demonstration:** every “opportunity” in the report is a required deliverable, not an optional direction. Each demonstration must have a statement, a minimal reproducible artefact (Lean proof, execution, model, test or formal example, as appropriate), an expected result, limitations and a primary reference. A demonstration that cannot be mechanised must be a reproducible analytical example, not an illustration alone.
+- Never claim inheritance, encoding, equivalence, full abstraction, decidability or preservation without defining the relevant relations and supplying the corresponding proof.
 
-## Priorité 1 — Les trois pôles
+## Priority 1 — The three poles
 
-### λ-calcul — constitutif
-- [ ] Nommer le calcul de référence du fragment pur (simplement typé, système F, ou autre choix justifié).
-- [ ] Énoncer β-réduction, substitution sans capture et propriétés héritées (confluence, normalisation, sûreté) ; distinguer ce qui doit être redémontré sous gradation et concurrence.
-- [x] Citer Church sur source primaire.
-- [ ] **Démonstration à réaliser :** comparer égalités d'arbres de Lévy–Longo et Böhm et bisimilarité en forme normale avide de Lassen ; établir une définition et des exemples discriminants d'équivalence observationnelle pour la couche 3.
+### λ-calculus — constitutive
+- [ ] Name the reference calculus for the pure fragment (simply typed, System F, or another justified choice).
+- [ ] State β-reduction, capture-avoiding substitution and inherited properties (confluence, normalisation, safety); distinguish what must be reproved under grading and concurrency.
+- [x] Cite Church from a primary source.
+- [ ] **Required demonstration:** compare Lévy–Longo and Böhm tree equality with Lassen's eager normal-form bisimilarity; establish a definition and discriminating examples of observational equivalence for layer 3.
 
-### π-calcul — constitutif
-- [x] Citer Milner–Parrow–Walker (1992), parties I et II, et Milner (1992), _Functions as Processes_.
-- [ ] Définir noms, restriction, communication, observation, barbe, contexte, congruence, LTS et bisimulation faible.
-- [ ] Énoncer les critères de Gorla et évaluer séparément compositionnalité, invariance par noms, correspondance opérationnelle, réflexion de divergence et sensibilité au succès.
-- [ ] Qualifier chaque propriété de la traduction K7PL→π : prouvée, conditionnelle, partielle ou ouverte ; ne pas appeler « encodage » ce qui n'en satisfait pas les critères.
-- [ ] Raccorder les cinq notions d'égalité/équivalence du texte : rejeu, identité de Nerode graduée, équivalence comportementale polymorphe, relation logique de session et bisimilarité.
-- [ ] **Démonstration à réaliser :** construire un petit encodage témoin constructeur par constructeur et un contre-exemple pour chaque critère non satisfait ; comparer les fragments π typés linéaires/asynchrones pertinents pour les bornes de partage de canal.
+### π-calculus — constitutive
+- [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
+- [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
+- [ ] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately.
+- [ ] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
+- [ ] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
+- [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
-### μ-calcul modal — constitutif par fonction, absent par théorie
-- [x] Ajouter l'ancrage de la triade λ/π/μ et distinguer μ modal, μF et μ de contrôle de Parigot.
-- [ ] Distinguer explicitement le μ de récursion de protocole et le situer par rapport aux autres emplois.
-- [ ] Raccorder délai à « suivant », permanence à νZ.φ et éventualité à μZ.φ ; situer LTL, CTL/CTL*, alternance, jeux de parité et automates.
-- [ ] Définir sûreté, vivacité, famine et équité faible/forte sur les transitions ; trancher quantification sur noms, alternance et spatialité ; annoncer les bornes de décidabilité et le cas des états finis.
-- [ ] **Démonstration à réaliser :** exprimer des propriétés K7PL représentatives en μ-calcul (et fragments LTL), produire modèle de transition, résultat de model checking et contre-exemples ; montrer une propriété exigeant une alternance supérieure.
+### Modal μ-calculus — functionally constitutive, theoretically absent
+- [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
+- [ ] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
+- [ ] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
+- [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
+- [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 
-## Calculi fonctionnels et de contrôle
+## Functional and control calculi
 
-### λ simplement typé et système F — voisin direct
-- [ ] Situer la couche 3 face au λ simplement typé et à F ; préciser le rôle et les limites de la paramétricité de Reynolds.
-- [ ] **Démonstration à réaliser :** exemple de paramétricité graduée et comparaison à la non-interférence séquentielle/concurrente.
+### Simply typed λ-calculus and System F — direct neighbour
+- [ ] Situate layer 3 relative to simply typed λ-calculus and System F; state the role and limits of Reynolds parametricity.
+- [ ] **Required demonstration:** a graded-parametricity example and comparison with sequential/concurrent non-interference.
 
-### Logique linéaire et λ linéaire — constitutif
-- [x] Citer Girard au chapitre 3.
-- [ ] Généraliser aux autres pôles l'ancrage historique et les abstentions du chapitre 2 ; citer Girard au chapitre 5.
-- [ ] **Démonstration à réaliser :** exemple complet propositions-as-sessions et traduction d'un terme/session dans le fragment linéaire gradué.
+### Linear logic and linear λ-calculus — constitutive
+- [x] Cite Girard in Chapter 3.
+- [ ] Extend the historical anchor and caveats from Chapter 2 to the other poles; cite Girard in Chapter 5.
+- [ ] **Required demonstration:** a complete propositions-as-sessions example and translation of a term/session in the graded linear fragment.
 
-### λ gradué, coeffects et modes — constitutif
-- [ ] Rétablir la généalogie des coeffects et de la logique linéaire graduée avant Granule ; garder la réserve sur la factorisation de la composition contextuelle.
-- [ ] **Démonstration à réaliser :** cas où composition contextuelle, coût temporel et zone comme mode donnent un résultat distinct de Granule, plus cas où les opérateurs se confondent.
+### Graded λ-calculus, coeffects and modes — constitutive
+- [ ] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
+- [ ] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
 
-### Appel par poussée de valeur (CBPV) — constitutif
-- [x] Citer Levy (1999) et Moggi (1991) aux occurrences correspondantes.
-- [ ] Situer F ⊣ U, thunkabilité et rapport entre suspension et grades.
-- [ ] **Démonstration à réaliser :** matrice d'exemples indiquant quelles suspensions sont licites pour quels grades.
+### Call-by-push-value (CBPV) — constitutive
+- [x] Cite Levy (1999) and Moggi (1991) at the corresponding occurrences.
+- [ ] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
+- [ ] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
 
-### Effets algébriques et handlers — constitutif
-- [x] Citer Plotkin–Power (2003) et Plotkin–Pretnar (2009).
-- [ ] Citer Plotkin seul ; situer Eff, Koka, effets à portée et algèbres hefties ; documenter la condition de factorisation.
-- [ ] **Démonstration à réaliser :** monoïde de transformateurs, formes normales, décidabilité et projections temporelles opposées, avec comparaison aux effets à portée.
+### Algebraic effects and handlers — constitutive
+- [x] Cite Plotkin–Power (2003) and Plotkin–Pretnar (2009).
+- [ ] Cite Plotkin alone; situate Eff, Koka, scoped effects and hefted algebras; document the factorisation condition.
+- [ ] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
 
-### λμ et calculs de contrôle — contraste utile
-- [ ] Désambiguïser les μ ; situer explicitement l'exclusion des continuations multiples face à λμ, λ̄μμ̃ et shift/reset.
-- [ ] **Démonstration à réaliser :** handler avec reprise au plus n fois indexée par grade ; montrer ce que les systèmes classiques cités ne typent pas sous cette forme.
+### λμ and control calculi — useful contrast
+- [ ] Disambiguate μ; explicitly situate the exclusion of multiple continuations relative to λμ, λ̄μμ̃ and shift/reset.
+- [ ] **Required demonstration:** a handler whose resumption is indexed by a grade and allowed at most n times; show what the cited classical systems do not type in this form.
 
-### Substitutions explicites, λσ — contraste utile
-- [ ] Citer λσ et le contre-exemple de Melliès sur la normalisation ; expliquer pourquoi l'index de portée K7PL évite ce défaut ; désambiguïser σ, Σ et ς.
-- [ ] **Démonstration à réaliser :** exemple de substitution/macros avec capture impossible par index, accompagné d'un invariant de normalisation pertinent.
+### Explicit substitutions, λσ — useful contrast
+- [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.
+- [ ] **Required demonstration:** a substitution/macro example where capture is impossible by index, accompanied by a relevant normalisation invariant.
 
-### λ de ressources et λ différentiel — voisin direct
-- [ ] Citer Boudol avant Ehrhard–Regnier ; comparer multi-ensembles de ressources, contraction graduée et somme de grades/termes.
-- [ ] **Démonstration à réaliser :** dérivation différentielle d'un programme simple croisée avec budget/coût et sensibilité quantitative.
+### Resource λ-calculus and differential λ-calculus — direct neighbour
+- [ ] Cite Boudol before Ehrhard–Regnier; compare resource multisets, graded contraction and sums of grades/terms.
+- [ ] **Required demonstration:** differentiate a simple program and relate the result to budget/cost and quantitative sensitivity.
 
-### Pattern calculus — voisin direct
-- [ ] Distinguer motif de jonction, motif de filtrage et motif @ ; situer Jay et Jay–Kesner ; définir le prédicat d'appariement.
-- [ ] **Démonstration à réaliser :** cas de confluence/déterminisme selon la discipline de motifs et la couverture exhaustive.
+### Pattern calculus — direct neighbour
+- [ ] Distinguish join patterns, matching patterns and @ patterns; situate Jay and Jay–Kesner; define the matching predicate.
+- [ ] **Required demonstration:** a confluence/determinism case under the chosen pattern discipline and exhaustive coverage.
 
-### κ-calcul — voisin direct
-- [ ] Évaluer κ comme théorie du fragment premier ordre des trains concaténatifs ; dire précisément où K7PL s'en écarte.
-- [ ] **Démonstration à réaliser :** compilation et égalité d'un fragment de trains sans abstraction d'ordre supérieur.
+### κ-calculus — direct neighbour
+- [ ] Evaluate κ as a theory of the first-order fragment of concatenative trains; state precisely where K7PL differs.
+- [ ] **Required demonstration:** compilation and equality of a train fragment without higher-order abstraction.
 
-### Logique combinatoire — contraste utile
-- [ ] Situer Schönfinkel, Curry et les combinateurs catégoriques si la compilation sans lieurs est revendiquée ; sinon déclarer l'absence.
-- [ ] **Démonstration à réaliser :** compilation typée d'un fragment sans lieurs vers une machine abstraite, pour établir précisément la portée du précédent des combinateurs catégoriques dans la voie Wasm.
+### Combinatory logic — useful contrast
+- [ ] Situate Schönfinkel, Curry and categorical combinators if compilation without binders is claimed; otherwise state the absence.
+- [ ] **Required demonstration:** typed compilation of a binder-free fragment to an abstract machine, to establish precisely the scope of the categorical-combinator precedent in the Wasm route.
 
-### ς-calcul d'objets — hors périmètre
-- [ ] Dire explicitement que K7PL n'implémente pas le calcul d'objets d'Abadi–Cardelli ; opposer rangées/lentilles ; désambiguïser σ/Σ/ς.
-- [ ] Pas d'opportunité directe à démontrer ; documenter les rangées graduées comme construction propre.
+### ς object calculus — out of scope
+- [ ] Explicitly state that K7PL does not implement Abadi–Cardelli's object calculus; contrast rows/lenses; disambiguate σ/Σ/ς.
+- [ ] No direct opportunity to demonstrate; document graded rows as a K7PL construction.
 
-### Types Π et π-calcul — voisin direct
-- [ ] Désambiguïser Π dépendant et π processus ; situer la dépendance pragmatique hors λΠ/cube, ses limites et ses mécanismes (solveur, raffinement, contexte annulé).
-- [ ] **Démonstration à réaliser :** exemple de grade dépendant sous contexte annulé, avec frontière explicite de ce qui n'est pas un type dépendant général.
+### Dependent Π-types and π-calculus — direct neighbour
+- [ ] Disambiguate dependent Π and process π; situate pragmatic dependency outside λΠ/cube, with its limits and mechanisms (solver, refinement, emptied context).
+- [ ] **Required demonstration:** a dependent grade under an emptied context, with an explicit boundary showing that this is not general dependent typing.
 
-### Calcul de destinations et propriété — voisin direct
-- [ ] Comparer Bagrel–Spiwack (âges, trous, preuve Coq) à K7PL (grades, arènes, obligations) ; situer capacités Pony.
-- [ ] **Démonstration à réaliser :** unification expérimentale/formelle destination–grade sur un exemple d'écriture vers un trou.
+### Destinations and ownership calculus — direct neighbour
+- [ ] Compare Bagrel–Spiwack (ages, holes, Coq proof) with K7PL (grades, arenas, obligations); situate Pony capabilities.
+- [ ] **Required demonstration:** experimental/formal unification of destination and grade on a write-to-hole example.
 
-### Datalog et calcul déductif à point fixe — voisin direct
-- [ ] Ancrer le cas d'étude III dans Datalog ; situer fix monotone, semi-naïf, négation stratifiée (Apt–Blair–Walker) et provenance par semi-anneaux.
-- [ ] **Démonstration à réaliser :** moteur déductif minimal, comparaison naïf/semi-naïf, cas stratifié et compte de provenance comparé au budget du solveur.
+### Datalog and deductive fixed-point calculus — direct neighbour
+- [ ] Anchor Case Study III in Datalog; situate monotone fix, semi-naïve evaluation, stratified negation (Apt–Blair–Walker) and semiring provenance.
+- [ ] **Required demonstration:** minimal deductive engine, naïve/semi-naïve comparison, stratified case and provenance count compared with solver budget.
 
-### Calcul de raffinement — voisin direct
-- [ ] Nommer les trois raffinements K7PL et leur rapport ; évaluer Back/Morgan et le raffinement équitable ; distinguer le foncteur de raffinement catégorique.
-- [ ] **Démonstration à réaliser :** exemple de traduction/simulation avec préservation d'une propriété d'équité et un contre-exemple en absence de prémisse.
+### Refinement calculus — direct neighbour
+- [ ] Name the three K7PL refinements and their relationship; assess Back/Morgan and fair refinement; distinguish the categorical refinement functor.
+- [ ] **Required demonstration:** translation/simulation preserving a fairness property, with a counterexample when a premise is absent.
 
-### Diagrammes de cordes et calcul graphique — voisin direct
-- [ ] Dire si les figures sont illustrations ou preuves ; citer Kelly–Laplaza, Joyal–Street et Selinger si un raisonnement diagrammatique est revendiqué.
-- [ ] **Démonstration à réaliser :** preuve graphique d'une composition de motifs/sessions et vérification de cohérence.
+### Chord diagrams and graphical calculus — direct neighbour
+- [ ] State whether figures are illustrations or proofs; cite Kelly–Laplaza, Joyal–Street and Selinger if diagrammatic reasoning is claimed.
+- [ ] **Required demonstration:** graphical proof of a composition of join/session patterns and a coherence check.
 
-### Calculs quantiques — hors périmètre
-- [ ] Dire que la linéarité K7PL est classique et ne confère aucune ambition quantique ; distinguer image de non-clonage et sémantique quantique.
-- [ ] Aucune démonstration directe.
+### Quantum calculi — out of scope
+- [ ] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.
+- [ ] No direct demonstration.
 
-## Calculi de processus et voisins
+## Process calculi and neighbouring models
 
-### Join-calcul — constitutif
-- [ ] Citer Fournet–Gonthier ; expliciter le prix de la couverture exhaustive, le coût d'appariement et la localité ; distinguer réflexion join et homoiconicité macro.
-- [ ] **Démonstration à réaliser :** exemple de jonction exhaustive, preuve/contrôle de déterminisme, mesure du coût d'appariement et comparaison avec join reçu.
+### Join-calculus — constitutive
+- [ ] Cite Fournet–Gonthier; explain the cost of exhaustive coverage, matching cost and locality; distinguish join reflection from macro homoiconicity.
+- [ ] **Required demonstration:** exhaustive join example, determinism proof/check, matching-cost measurement and comparison with join receive.
 
-### Psi-calculi — constitutif par instance revendiquée
-- [ ] Établir la liste des conditions d'instance (vérifiée/en cours/ouverte) ; ne pas présenter l'instance comme acquise avant vérification.
-- [ ] **Démonstration à réaliser :** instance minimale mécanisée et héritage effectif de bisimulation/congruence, ou contre-exemple à une condition manquante.
+### Psi-calculi — constitutive as a claimed instance
+- [ ] List instance conditions as verified/in progress/open; do not present the instance as established before verification.
+- [ ] **Required demonstration:** mechanised minimal instance and effective inheritance of bisimulation/congruence, or a counterexample to a missing condition.
 
-### Calculs de session — constitutif
-- [x] Citer Honda (1993), Caires–Pfenning (2010) et Wadler (2012).
-- [x] Situer l'encodage K7PL du côté intuitionniste, sans prétendre à préservation des types.
-- [ ] Citer Honda–Vasconcelos–Kubo.
-- [ ] Transformer la simulation requise pour l'absence de blocage en obligation prouvable ; conserver le contre-exemple cyclique.
-- [ ] **Démonstration à réaliser :** fragment de sessions où absence d'interblocage est héritée par correspondance, plus exemple hors fragment où elle ne l'est pas.
+### Session calculi — constitutive
+- [x] Cite Honda (1993), Caires–Pfenning (2010) and Wadler (2012).
+- [x] Situate the K7PL encoding on the intuitionistic side without claiming type preservation.
+- [ ] Cite Honda–Vasconcelos–Kubo.
+- [ ] Turn the simulation required for deadlock freedom into a provable obligation; retain the cyclic counterexample.
+- [ ] **Required demonstration:** a session fragment where deadlock freedom is inherited by correspondence, plus an example outside the fragment where it is not.
 
-### Sessions graduées — voisin direct
-- [ ] Situer Marshall–Orchard et leftover typing ; décider si le partage gradué est repris, adapté ou écarté et où réside le grade.
-- [ ] **Démonstration à réaliser :** protocole avec canal partagé et réplication bornée, comparé à Granule.
+### Graded sessions — direct neighbour
+- [ ] Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.
+- [ ] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
 
-### Sessions multiparty et chorégraphies — contraste utile
-- [ ] Distinguer chorégraphie/orchestration, types globaux/états globaux et les trois projections ; préciser ce que projection garantit et ce que dynamisme/défaillances empêchent ; garder la délégation explicitement hors périmètre si tel est le choix.
-- [ ] **Démonstration à réaliser :** projection correcte d'un protocole statique K7PL et contre-exemple dynamique.
+### Multiparty sessions and choreographies — useful contrast
+- [ ] Distinguish choreography/orchestration, global types/global states and the three projections; state what projection guarantees and what dynamism/failures prevent; keep delegation explicitly out of scope if that is the choice.
+- [ ] **Required demonstration:** correct projection of a static K7PL protocol and a dynamic counterexample.
 
-### CCS — voisin direct
-- [ ] Nommer CCS, Hennessy–Milner et Park dans l'appareil d'équivalences ; distinguer bisimulation forte/faible et hypothèse d'image-finitude.
-- [ ] **Démonstration à réaliser :** caractérisation modale d'un fragment image-fini et exemple de loi τ/contre-exemple de congruence.
+### CCS — direct neighbour
+- [ ] Name CCS, Hennessy–Milner and Park in the equivalence apparatus; distinguish strong/weak bisimulation and the image-finiteness assumption.
+- [ ] **Required demonstration:** modal characterisation of an image-finite fragment and a τ-law example/congruence counterexample.
 
-### CSP — contraste utile
-- [ ] Désambiguïser CSP processus et satisfaction de contraintes ; comparer rendez-vous/alphabet aux canaux de session, hiding et divergence aux restrictions CCS/π ; distinguer raffinement CSP des trois raffinements K7PL.
-- [ ] **Démonstration à réaliser :** profil fini vérifié par raffinement/model checking et exemple traces/échecs/divergence.
+### CSP — useful contrast
+- [ ] Disambiguate process CSP and constraint satisfaction; compare rendezvous/alphabet with session channels, hiding/divergence with CCS/π restriction; distinguish CSP refinement from the three K7PL refinements.
+- [ ] **Required demonstration:** finite profile checked by refinement/model checking and an example involving traces/failures/divergence.
 
-### Calculs ambients — contraste utile
-- [ ] Distinguer ambient, autorité ambiante et arène ; comparer frontière/co-capacités aux capacités et sortes K7PL ; dire si un analogue existe.
-- [ ] **Démonstration à réaliser :** propriété d'isolation/franchissement de frontière sur un modèle K7PL, ou contre-exemple.
+### Ambient calculi — useful contrast
+- [ ] Distinguish ambient, ambient authority and arena; compare boundaries/co-capabilities with K7PL capabilities and sorts; state whether an analogue exists.
+- [ ] **Required demonstration:** isolation/boundary-crossing property on a K7PL model, or a counterexample.
 
-### Calcul de fusion — contraste utile
-- [ ] Distinguer fusion de noms de Parrow–Victor de la fusion générique ; dire pourquoi l'identification globale est incompatible ou non avec localité/linéarité.
-- [ ] **Démonstration à réaliser :** petit exemple comparant lieur unique/fusion globale et canaux K7PL, afin d'évaluer concrètement l'hyperéquivalence close par substitution face à la relation logique de session indexée par correspondance de noms.
+### Fusion calculus — useful contrast
+- [ ] Distinguish Parrow–Victor name fusion from generic fusion; state whether global identification is incompatible with locality/linearity.
+- [ ] **Required demonstration:** small example comparing a single binder/global fusion with K7PL channels, to evaluate concretely substitution-closed hyper-equivalence against the session logical relation indexed by name correspondence.
 
-### ρ-calculs — quatre homonymes, hors périmètre
-- [ ] Ne pas attribuer une théorie transversale à ρ ; désambiguïser sous-calcul π de Niehren–Müller, réécriture Cirstea–Kirchner, ρ-cube et ρ réflexif dans les documents qui les citent.
-- [ ] Pas de démonstration normative ; n'en produire une que si la réécriture de motifs devient normative.
+### ρ-calculi — four homonyms, out of scope
+- [ ] Do not attribute a unified theory to ρ; disambiguate Niehren–Müller's π subcalculus, Cirstea–Kirchner rewriting, the ρ-cube and reflective ρ in the documents that cite them.
+- [ ] No normative demonstration; produce one only if pattern rewriting becomes normative.
 
-### τ — action, pas calcul autonome
-- [ ] Définir τ, divergence et équivalence faible dans l'appareil du π ; citer les lois τ CCS/fusion.
-- [ ] **Démonstration à réaliser :** pas internes d'élaboration/tick rendus inobservables et vérification des lois τ correspondantes.
+### τ — action, not an autonomous calculus
+- [ ] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
+- [ ] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
 
-### Bigraphes — contraste utile
-- [ ] Situer place graph/link graph, RPO et congruence dérivée ; distinguer grille de lecture et fondation d'exécution.
-- [ ] **Démonstration à réaliser :** exemple où RPO dérive une équivalence de réécriture, avec limites explicites (concret/abstrait, appariement).
+### Bigraphs — useful contrast
+- [ ] Situate place graphs/link graphs, RPOs and derived congruence; distinguish an interpretive framework from an execution foundation.
+- [ ] **Required demonstration:** example where RPO derives a rewriting equivalence, with explicit limits (concrete/abstract, matching).
 
-### Machine chimique (CHAM) — voisin direct
-- [ ] Expliciter coût d'appariement comme ressource et localité comme propriété K7PL distincte de la chimie pure.
-- [ ] **Démonstration à réaliser :** même jonction interprétée en CHAM et en modèle local K7PL, avec coût visible.
+### Chemical Abstract Machine (CHAM) — direct neighbour
+- [ ] Make matching cost explicit as a resource and locality explicit as a K7PL property distinct from pure chemical semantics.
+- [ ] **Required demonstration:** interpret the same join in CHAM and a local K7PL model, with visible cost.
 
-### Modèle d'acteurs — constitutif
-- [ ] Séparer Hewitt/Agha du modèle industriel Erlang/OTP ; dire ce qui est repris de chacun ; définir ou écarter liens, moniteurs, stratégies, arbres de supervision, intensité de redémarrage, réception sélective et modèle de faute.
-- [ ] Raccorder boîte aux lettres/rejeu à configurations et réceptionnistes d'Agha ; définir l'équité sur transitions.
-- [ ] **Démonstration à réaliser :** encodage d'un acteur K7PL dans π asynchrone sous unicité/fraîcheur/persistance, avec clauses traduites et obligations de fidélité.
+### Actor model — constitutive
+- [ ] Separate Hewitt/Agha from industrial Erlang/OTP; state what is adopted from each; define or exclude links, monitors, strategies, supervision trees, restart intensity, selective receive and fault model.
+- [ ] Relate mailbox/replay to Agha's configurations and receptacles; define fairness over transitions.
+- [ ] **Required demonstration:** encode a K7PL actor in asynchronous π under uniqueness/freshness/persistence assumptions, translating clauses and stating fidelity obligations.
 
-### Calcul nominal — voisin direct, méta-théorie
-- [ ] Exposer support fini, fraîcheur, équivariance et abstraction nominale ; composer fraîcheur et linéarité ; comparer Pitts/nominal Isabelle aux index de portée.
-- [ ] **Démonstration à réaliser :** exemple de nom frais consommé linéairement, capture impossible et preuve de l'invariant nominal/portée.
+### Nominal calculus — direct neighbour, metatheory
+- [ ] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
+- [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
-### Réseaux de Petri — voisin direct, modèle sémantique
-- [ ] Borner l'analogie : marquage/tenseur contre boîte multi-ensemble ; jonction/tir atomique ; trace en ordre partiel contre pomsets/structures d'événements ; préciser l'absence de lieurs/noms frais dans Petri de base.
-- [ ] **Démonstration à réaliser :** dépliage d'un exemple K7PL en structure d'événements et comparaison accessibilité/complexité.
+### Petri nets — direct neighbour, semantic model
+- [ ] Bound the analogy: marking/tensor versus multiset mailbox; join/atomic firing; partial-order trace versus pomsets/event structures; state that basic Petri nets lack binders/fresh names.
+- [ ] **Required demonstration:** unfold a K7PL example into an event structure and compare reachability/complexity.
 
-### Calculs temporisés et stochastiques — voisin direct
-- [ ] Distinguer TeCCS/TiCCS/TCCS, délai déterministe et taux exponentiel ; dire pour chaque modalité si elle garantit un délai ou estime un taux ; raccorder ou écarter PEPA.
-- [ ] **Démonstration à réaliser :** automate temporisé/TCTL pour délai borné et modèle PEPA séparé pour estimation de performance.
+### Timed and stochastic calculi — direct neighbour
+- [ ] Distinguish TeCCS/TiCCS/TCCS, deterministic delay and exponential rates; state for each modality whether it guarantees a delay or estimates a rate; include or exclude PEPA.
+- [ ] **Required demonstration:** timed automaton/TCTL for bounded delay and a separate PEPA model for performance estimation.
 
-### Calculs probabilistes de processus — contraste utile
-- [ ] Maintenir la probabilité hors noyau de sûreté ; distinguer choix probabiliste interne et ordonnancement non déterministe.
-- [ ] **Démonstration à réaliser :** exemple d'élection presque sûre sous tout ordonnanceur, clairement séparé des garanties déterministes.
+### Probabilistic process calculi — useful contrast
+- [ ] Keep probability outside the safety core; distinguish internal probabilistic choice from nondeterministic scheduling.
+- [ ] **Required demonstration:** almost-sure election under every scheduler, clearly separated from deterministic guarantees.
 
-## Synthèse transversale et livrables
+## Cross-cutting synthesis and deliverables
 
-- [ ] Énoncer les trois critères de sélection d'emprunt : congruence de l'équivalence, coût d'implémentation distribué, compatibilité affine/linéaire.
-- [ ] Énoncer les rôles distincts : λ substrat, π cible/processus emprunté et borné, μ modal logique des propriétés ; nominal = méta-théorie, probabiliste = équivalence, Petri = modèle sémantique, chorégraphies = discipline de types/langage global, CHAM = format sémantique.
-- [ ] Désambiguïser les homonymies : quatre μ ; Π/π ; σ/Σ/ς ; trois motifs ; CSP ; restriction CCS/π vs hiding CSP ; ambient/autorité/arène ; divergence CSP/λ ; taux/durée ; chorégraphie/orchestration et projections.
-- [ ] Respecter l'ordre de priorité : (1) pôle μ et logique de propriétés ; (2) équivalences et validation de la traduction λ→π aux critères de Gorla ; (3) généalogie des fondateurs (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen) ; (4) absences/contrastes, acteurs/OTP, arènes/ambients, raffinements, Datalog étude III, garantie/estimation.
-- [ ] Pour chaque démonstration : référence primaire vérifiée, hypothèses, artefact/version, commande de reproduction, résultat attendu, preuve/test/counterexample, limites, statut et lien CI.
-- [ ] Ne pas fusionner les statuts « hérité », « adapté », « analogue », « conjecturé », « démontré ».
-- [ ] Ne pas présenter cette PR comme implémentation achevée : elle ouvre le programme de correction de la spécification et de démonstrations.
+- [ ] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
+- [ ] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.
+- [ ] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
+- [ ] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
+- [ ] For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link.
+- [ ] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.
+- [ ] Do not present this PR as a completed implementation: it opens the programme of specification corrections and demonstrations.
 
-## Hors périmètre explicite
-Aucune démonstration directe pour ς-calcul d'objets, calculs quantiques, logique combinatoire (sauf revendication de compilation sans lieurs), fusion de noms, ρ-calculs (sauf réécriture de motifs normative). Les absences doivent être dites et justifiées, non converties artificiellement en fonctionnalités K7PL.
+## Explicitly out of scope
+
+No direct demonstration for the ς object calculus, quantum calculi, combinatory logic (unless binder-free compilation is claimed), name fusion, or ρ-calculi (unless pattern rewriting becomes normative). Absences must be stated and justified, not artificially converted into K7PL features.
