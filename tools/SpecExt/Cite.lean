@@ -116,7 +116,7 @@ inline_extension Inline.cite (info : CiteInfo) where
         | _, _ => (Html.ofString true txt)).toArray
       let sep : Html := Html.ofString true ", "
       let inner := Html.ofArray (pieces.toList.intersperse sep).toArray
-      pure html%{<span class="k7-cite">"["{inner}"]"</span>}
+      pure html%{<span class="k7-cite">[{inner}]</span>}
   toTeX := some fun _ _ data _ => do
     match fromJson? (α := CiteInfo) data with
     | .error e => reportError e; pure .empty
@@ -185,7 +185,7 @@ block_extension Block.bibliography (refsec : Option String) where
           | none => html%{<span class="k7-ref-missing">{s!"Référence inconnue : {key}"}</span>}
         items := items.push html%{<li id={bibAnchor refsec key} value={toString (i + 1)}>{body}</li>}
       if items.isEmpty then pure .empty
-      else pure html%{<div class="k7-bib" {st.htmlId id}><div class="k7-bib-title">"Références"</div><ol>{Html.ofArray items}</ol></div>}
+      else pure html%{<div class="k7-bib" {st.htmlId id}><div class="k7-bib-title">Références</div><ol>{Html.ofArray items}</ol></div>}
   toTeX := some fun _ _ _ data _ => do
     match fromJson? (α := Option String) data with
     | .error e => reportError e; pure .empty
