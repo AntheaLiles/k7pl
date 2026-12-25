@@ -712,24 +712,6 @@ export function manifestComponentCount(manifestPath: string): number {
   return (packages as unknown[]).length;
 }
 
-function compareTuples(
-  a: unknown[],
-  b: unknown[],
-): number {
-  const shared = Math.min(a.length, b.length);
-  for (let i = 0; i < shared; i++) {
-    const diff = compareCodePoints(String(a[i]), String(b[i]));
-    if (diff !== 0) return diff;
-  }
-  return a.length - b.length;
-}
-
-/** Python cross-check of a document that sbomAudit does not audit; returns its package count.
- *
- * The SPDX packages must be exactly the manifest's (name, url, rev),
- * without duplicates, and each must be the target of one DESCRIBES
- * relationship from the document, and nothing else.
- */
 export interface SbomEvidenceArgs {
   report: string;
   manifest: string;
