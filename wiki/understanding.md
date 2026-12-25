@@ -86,7 +86,7 @@ this project.
 | K definitions | `lexicon/` | Every `.k` file of the project: the lemmas (`lexemes/`), the structure rules and syntactic sugar (`syntax/`), the non-normative K7OS model (`models/`); the `K` blocks of `spec/` display them |
 | Experimental K → Lean proofs | `proofs/` | Separate Lake package for the experimental K → Lean chain; KLean-generated modules are built in CI and are not tracked |
 | Tests | `tests/` | Executable behavioural checks |
-| Specification tooling | `tools/` | Verso generator and extensions; the isolated Paperproof extraction workspace (`tools/paperproof-export/`); the non-normative B/C/D annex prototypes (`tools/prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`tools/layer-check/`) |
+| Specification tooling | `tools/` | Verso generator and extensions; the non-normative B/C/D annex prototypes (`tools/prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`tools/layer-check/`) |
 | Auxiliary tooling | `scripts/` | Maintenance, analysis, CI support |
 | Example library | `lib/` | Example K7PL library file (`lib-example.k7`) |
 | Scientific documentation | `wiki/` (this folder) | Consolidated project documentation, replacing `docs/` lot by lot |

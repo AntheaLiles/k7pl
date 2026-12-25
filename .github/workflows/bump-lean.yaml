@@ -34,8 +34,6 @@
 # itself pins; an upstream tag moved before the bump. The reviewer of the pull request still reads
 # the diff of lake-manifest.json.
 #
-# The isolated Paperproof extraction workspace (PAPERPROOF_WORKSPACE below) is NOT bumped: its
-# toolchain, Mathlib and Paperproof revision are pinned together for Paperproof compatibility and
 # remain a temporary P2 deletion target. The pull request body records its current toolchain;
 # the three maintained workspaces are bumped together.
 #
@@ -58,8 +56,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The isolated Lake workspace of the Paperproof extractor (not bumped, see above).
-  PAPERPROOF_WORKSPACE: tools/paperproof-export
 
 jobs:
   build:
@@ -206,10 +202,6 @@ jobs:
 
       # Read from this clean checkout, for the pull request body only. The format is checked so
       # that nothing but a toolchain name reaches the body.
-      - name: Record the toolchain of the Paperproof workspace (not bumped)
-        id: paperproof
-        run: bash scripts/ci/bump_lean_paperproof_toolchain.sh
-
       - name: Validate the manifest and put it in place
         run: bash scripts/ci/bump_lean_validate_manifest.sh
 
@@ -235,8 +227,6 @@ jobs:
             Les builds racine et proofs passent ; `lake test` et le contrôle noyau sandboxé du workspace racine passent également. Le build/render formal-chain est validé par la CI de la PR après l'export KLean.
             Penser à ajouter une ligne dans `CHANGELOG.md`.
 
-            Le workspace isolé historique Paperproof (`${{ env.PAPERPROOF_WORKSPACE }}`) reste
-            temporairement exclu jusqu'à P2 : il conserve `${{ steps.paperproof.outputs.toolchain }}`
             et ses pins dédiés. Cette exception est explicite et ne s'applique pas aux trois workspaces
             maintenus.
           add-paths: |

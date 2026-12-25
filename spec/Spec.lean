@@ -17,7 +17,6 @@ import Spec.C7
 import Spec.Conclusion
 import Spec.Refs
 import Spec.AnnexA
-import Spec.ProofVisualizations
 import Spec.CodeArtifacts
 
 open Verso.Genre Manual
@@ -90,7 +89,6 @@ codes d'erreur (annexe {num "sec:annexe-a-codes"}[]), tenus distincts des justif
 
 {include 0 Spec.AnnexA}
 
-{include 0 Spec.ProofVisualizations}
 
 {include 0 Spec.CodeArtifacts}
 

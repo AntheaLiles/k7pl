@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status:** P0 baseline and inventory closed on 2026-12-25; P1 Lean 4.36 migration is in progress; P2–P10 remain planned. No later phase is claimed complete.  
+**Status:** P0 baseline and inventory closed; P1 Lean 4.36 migration validated on 2026-12-25 (run 51815265946, commit c708ecf); P2 Paperproof retirement in progress. P3–P10 remain planned.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -110,15 +110,16 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - [x] Set `spec/formal-chain/lean-toolchain` to Lean 4.36.0, pin `leanprover/verso-blueprint` to immutable commit `17844f7c0cc57c454a495a83af6988fe0c30c421` (the upstream `v4.36.0` branch), and regenerate its Lake manifest. Keep this workspace; do not archive it on the basis of the earlier, incorrect compatibility assumption. [ ] Validate the formal-chain build/render on the final branch head through the Formal semantics job, after KLean export and staging have generated its imported modules. A standalone lake build from checkout fails because those generated modules are absent; no placeholder modules or unsandboxed workaround are used. The root workspace's lake check does not replay these modules.
 - [x] Adapt the Verso extension to the Lean 4.36 docstring API change: update the HTML attribute splice in `tools/SpecExt/Index.lean` to consume the new array-valued `htmlId` result.
 - [x] Add and run compatibility tests for JSON duplicate-key rejection (including escaped duplicate keys), bytewise String ordering, Unicode normalization and UTF-8 scalar representation. The root implementation/test CI job passes these tests.
-- [ ] Pass the full Lean verification gates on one final commit: root build/tests/lint/axiom audits, the independent proofs build, the formal-chain build/render after KLean export in the Formal semantics job, and sandboxed `lake check` kernel replay of the root workspace. Lake's sandbox cannot safely access the secondary workspaces' path dependencies outside their respective workspace roots; those builds remain independent, and the sandbox is not disabled to force the check. The PDF/TikZ path now uses LuaLaTeX/TeX Live, with an explicit STIX Two Math presence check; Tectonic has been removed from active CI.
+- [x] Pass the full Lean verification gates on the validated source commit: root build/tests/lint/axiom audits, the independent proofs build, the formal-chain build/render after KLean export in the Formal semantics job, and sandboxed `lake check` kernel replay of the root workspace. Lake's sandbox cannot safely access the secondary workspaces' path dependencies outside their respective workspace roots; those builds remain independent, and the sandbox is not disabled to force the check. The PDF/TikZ path now uses LuaLaTeX/TeX Live, with an explicit STIX Two Math presence check; Tectonic has been removed from active CI.
 - [x] Evaluate Lake's built-in `lake check` and `lake comparator`: adopt sandboxed `lake check` for root-workspace kernel replay; do not disable its sandbox for secondary workspaces with external path dependencies. Defer `lake comparator` because the repository does not yet have a separate, stable challenge/solution workspace and theorem-statement contract; it would not currently compare independent artefacts. Revisit when that architecture exists.
 - [x] Pin the complete toolchain and dependency graph for the three maintained workspaces; record the Blueprint upstream commit and validate the cross-workspace dependency union.
 - [x] Update toolchain documentation, root `CHANGELOG.md`, CI setup actions, TeX build instructions and dependency-update automation.
 
-**Exit gate:** all maintained Lean workspaces build and pass their applicable tests/kernel checks on 4.36.0; proof and documentation regressions are resolved; the aggregate CI and PDF/TikZ jobs pass on one identical branch head. No K/TLC migration has yet been mixed into this version-bump commit series.
+**Exit gate — SATISFIED on source commit `c708ecf275737ce22152911df91c433c1eb197be`:** root Lean build/tests/lint/axiom audits, independent `proofs/` build, formal-chain compile/render after KLean export, root sandboxed kernel replay, all 40 TLC profiles plus D01/R9, Python, TikZ, REUSE, OSV/security and PDF LuaLaTeX compilation passed. Aggregate `CI OK` passed in [run 51815265946](https://github.com/AntheaLiles/k7pl/actions/runs/51815265946). The PDF regression was fixed by making the table-header font declaration paragraph-safe. This closes P1's implementation gate; subsequent P2 commits require their own full CI validation.
 
 ### Phase 2 — Remove Paperproof dead-end completely
 
+- [x] Confirm the removal boundary: preserve `proofs/` and `tools/ci-controller/src/build_proofs.ts`; neither is the Paperproof extractor.
 - [ ] Delete tools/paperproof-export/, its Lake files, lockfile, toolchain and README.
 - [ ] Delete scripts/ci/build_proof_visualizations.py, its tests and every Paperproof-specific bump, validation, staging, extraction and export helper.
 - [ ] Remove the proof-visualisation Verso extension and its generated JSON observations/fixtures if their only provenance is Paperproof. Do not retain unsupported proof claims as if they were verified.

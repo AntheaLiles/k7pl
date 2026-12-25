@@ -67,7 +67,7 @@ explicitly abandoned, as traced in git history.
 | [`proofs/`](proofs/) | maintained Lean proofs, and KLean modules generated at build time |
 | [`tests/`](tests/), [`tests/examples/`](tests/examples/) | Lean/Python tests, and K7PL `.k7` programs |
 | [`spec/`](spec/) | normative Verso specification, figures, and an experimental exposition under `spec/formal-chain/` |
-| [`tools/`](tools/) | specification generator and Verso extensions (`SpecExt/`); bibliography (`SpecBib.lean`, generated from [`wiki/references.json`](wiki/references.json)); Lean compliance and audit models (`Compliance/`); the isolated Paperproof extraction workspace (`paperproof-export/`); the non-normative B/C/D prototypes (`prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`layer-check/`) |
+| [`tools/`](tools/) | specification generator and Verso extensions (`SpecExt/`); bibliography (`SpecBib.lean`, generated from [`wiki/references.json`](wiki/references.json)); Lean compliance and audit models (`Compliance/`); the non-normative B/C/D prototypes (`prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`layer-check/`) |
 | [`lib/`](lib/) | libraries written in K7PL (currently one example file, `lib-example.k7`) |
 | [`wiki/`](wiki/) | consolidated project documentation (entry, layers, research; further pages added lot by lot) |
 | [`scripts/`](scripts/) | maintenance, Org → Verso conversion, metrics and tracking |
@@ -121,8 +121,6 @@ and the known limits of the build chain.
 - Libraries written in K7PL: [CeCILL-C](LICENSES/CECILL-C.txt)
 - Specifications and documentation: [CC-BY-4.0](LICENSES/CC-BY-4.0.txt)
 - Infrastructure and configuration: [CC0-1.0](LICENSES/CC0-1.0.txt)
-- Three proof-visualization files: [Apache-2.0](LICENSES/Apache-2.0.txt) —
-  `tools/SpecExt/ProofVisualization.lean`, `scripts/ci/build_proof_visualizations.py` and
-  `scripts/ci/test_build_proof_visualizations.py`
+- The experimental Paperproof proof-visualization prototype and its extractor have been retired in the Lean 4.36 migration (P2).
 
 See [`LICENSE.md`](LICENSE.md) for the details and the mapping from paths to licenses.

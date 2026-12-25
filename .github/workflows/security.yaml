@@ -144,7 +144,6 @@ jobs:
       # Scan the union of all maintained workspaces. The root manifest is checked by the
       # shared Deno validator; the Python graph checker validates proofs/ and formal-chain/
       # against the root lockfile and the immutable VersoBlueprint commit. The legacy
-      # Paperproof extractor remains excluded until its P2 removal.
       - name: Set up Deno
         uses: ./.github/actions/setup-deno
 

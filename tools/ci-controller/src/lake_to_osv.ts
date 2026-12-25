@@ -36,8 +36,7 @@
  * - Python JSON error text differs from the JavaScript parser's;
  *   loadManifest() preserves the "<path> is not valid JSON: ..."
  *   prefix and the exit code, not the parser's wording.
- * - The default and explicit --manifest modes retain the Python adapter's
- *   root/Paperproof workspace selection. The CI-only --all-workspaces mode
+ * - The default and explicit --manifest modes select the root workspace. The CI-only --all-workspaces mode
  *   adds the validated root/proofs/formal-chain dependency union; the
  *   cross-workspace graph is checked before conversion.
  */
@@ -52,8 +51,6 @@ import {
   manifestLabel,
   PACKAGE_KEYS,
   PACKAGES_DIR,
-  PAPERPROOF_DIRECTORY,
-  PAPERPROOF_WORKSPACE,
   pythonStr,
   ROOT_WORKSPACE,
   TOP_LEVEL_KEYS,
@@ -68,8 +65,6 @@ export {
   loadWorkspaceInputs,
   MANIFEST_FILE,
   manifestLabel,
-  PAPERPROOF_DIRECTORY,
-  PAPERPROOF_WORKSPACE,
   ROOT_WORKSPACE,
   validatedManifest,
   type Workspace,

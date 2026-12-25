@@ -14,8 +14,6 @@ path = [
   "spec/formal-chain/lean-toolchain",
   "spec/formal-chain/lake-manifest.json",
   "lake-manifest.json",
-  "tools/paperproof-export/lean-toolchain",
-  "tools/paperproof-export/lake-manifest.json",
   "zenodo.json",
   "zenodo.files.json",
   ".claude/settings.json",

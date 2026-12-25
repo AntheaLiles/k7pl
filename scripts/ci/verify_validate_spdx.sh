@@ -14,11 +14,8 @@
 #   bash scripts/ci/verify_validate_spdx.sh
 set -euo pipefail
 
-for name in k7pl-spdx-validation k7pl-paperproof-export-spdx-validation; do
-  python3 scripts/ci/validate_spdx.py "$RUNNER_TEMP/$name.spdx.json" > "$RUNNER_TEMP/$name.json"
-done
-python3 - "$RUNNER_TEMP/k7pl-spdx-validation.json" \
-  "$RUNNER_TEMP/k7pl-paperproof-export-spdx-validation.json" <<'PY'
+python3 scripts/ci/validate_spdx.py "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" > "$RUNNER_TEMP/k7pl-spdx-validation.json"
+python3 - "$RUNNER_TEMP/k7pl-spdx-validation.json" <<'PY'
 import json
 import os
 import sys
@@ -37,12 +34,11 @@ for path in sys.argv[1:]:
     assert isinstance(report["validator"]["elapsedMs"], (int, float)), report
     reports.append(report)
 print("Independent SPDX 2.3 validator: PASS (spdx-tools 0.8.5)")
-report, paperproof = reports
+report = reports[0]
 with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
     summary.write("### Independent SPDX 2.3 validation\n")
     summary.write("- Validator: `spdx-tools 0.8.5` (hash-locked runtime closure).\n")
     summary.write("- Result: PASS; generated JSON validated against SPDX 2.3.\n")
     summary.write("- SBOM SHA-256: `" + report["input"]["sha256"] + "`\n")
     summary.write("- Wrapper elapsed: `" + str(report["elapsedMs"]) + " ms`; validator subprocess: `" + str(report["validator"]["elapsedMs"]) + " ms`.\n")
-    summary.write("- Separate document of the Paperproof workspace: PASS; SHA-256 `" + paperproof["input"]["sha256"] + "`\n")
 PY

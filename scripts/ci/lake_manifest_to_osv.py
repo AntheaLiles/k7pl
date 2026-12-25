@@ -12,7 +12,7 @@ SBOM, and does not imply that OSV contains advisories for every dependency.
 The manifest is read and validated by `check_manifest.py` (`load_workspace_inputs`,
 `validated_manifest`): a manifest that this adapter converts is one that check would accept, for
 the Lake workspace it belongs to (the root one unless `--manifest` names the manifest of the
-Paperproof workspace, `check_manifest.PAPERPROOF_DIRECTORY`).
+the root workspace only.
 """
 
 from __future__ import annotations

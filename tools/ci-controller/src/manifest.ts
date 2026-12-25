@@ -117,24 +117,6 @@ export const TOOLCHAIN_PINNED: readonly string[] = [
   "verso",
 ];
 
-// The isolated Lake workspace of the Paperproof extractor (see the README.md of that directory).
-// Its packages, taken from its manifest as of commit cc835b2 (13 October 2026): Paperproof (pinned
-// by commit), Mathlib (pinned to its own lean-toolchain release) and the packages Mathlib brings.
-// The names it shares with the root workspace are bound to the same repositories.
-export const PAPERPROOF_DIRECTORY = "tools/paperproof-export";
-export const PAPERPROOF_ALLOWED_PACKAGES: Readonly<Record<string, string>> = {
-  Paperproof: "Paper-Proof/paperproof",
-  mathlib: ALLOWED_PACKAGES["mathlib"],
-  plausible: ALLOWED_PACKAGES["plausible"],
-  LeanSearchClient: ALLOWED_PACKAGES["LeanSearchClient"],
-  importGraph: ALLOWED_PACKAGES["importGraph"],
-  proofwidgets: ALLOWED_PACKAGES["proofwidgets"],
-  aesop: ALLOWED_PACKAGES["aesop"],
-  Qq: ALLOWED_PACKAGES["Qq"],
-  batteries: ALLOWED_PACKAGES["batteries"],
-  Cli: ALLOWED_PACKAGES["Cli"],
-};
-
 export interface Workspace {
   /** Relative to the repository root; "." for the root workspace. */
   directory: string;
@@ -166,16 +148,7 @@ export const ROOT_WORKSPACE: Workspace = {
   toolchainPinned: TOOLCHAIN_PINNED,
   allowListName: "ALLOWED_PACKAGES",
 };
-export const PAPERPROOF_WORKSPACE: Workspace = {
-  directory: PAPERPROOF_DIRECTORY,
-  allowedPackages: PAPERPROOF_ALLOWED_PACKAGES,
-  toolchainPinned: ["mathlib"],
-  allowListName: "PAPERPROOF_ALLOWED_PACKAGES",
-};
-export const WORKSPACES: readonly Workspace[] = [
-  ROOT_WORKSPACE,
-  PAPERPROOF_WORKSPACE,
-];
+export const WORKSPACES: readonly Workspace[] = [ROOT_WORKSPACE];
 
 // (url, tag) -> `git ls-remote` output lines, "<sha>\t<ref>".
 export type LsRemote = (

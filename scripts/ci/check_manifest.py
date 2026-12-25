@@ -18,9 +18,6 @@ Always checked (no network):
 * every package name is one of the known packages of its Lake workspace, and its URL is exactly the
   GitHub repository recorded for that name: no other package, no other repository, whatever the
   organisation. The root workspace allows the 14 packages of `ALLOWED_PACKAGES` (taken from the
-  manifest of the 6 October 2026); the isolated Paperproof extraction workspace
-  (`PAPERPROOF_DIRECTORY`) allows `PAPERPROOF_ALLOWED_PACKAGES`, its own 10 packages, and is the
-  only workspace where `Paper-Proof/paperproof` is accepted;
 * every `rev` is exactly 40 lowercase hexadecimal digits;
 * `subDir`, `configFile`, `manifestFile` and `scope` are plain relative paths (no `..`, no
   absolute path, only `[A-Za-z0-9._/-]`), `configFile` is `lakefile.lean` or `lakefile.toml`,
@@ -30,11 +27,9 @@ Always checked (no network):
   the toolchain release (`toolchain_pinned`) name the same release;
 * the packages that are not `inherited` are exactly the `require`s of `lakefile.lean`, with the
   same URL and the same requested revision (`inputRev`); a requirement pinned to a full commit
-  (`@ "<40 hex digits>"`, as Paperproof is) must also have been resolved to that very commit
   (`rev`).
 
 The workspace is chosen by the path of the manifest, never by its content: the manifest of
-`<root>/<PAPERPROOF_DIRECTORY>/` is checked against that directory's `lakefile.lean` and
 `lean-toolchain` and its allow-list; any other manifest (the root one, or an untrusted artifact
 elsewhere) against the root workspace's.
 
@@ -48,7 +43,6 @@ that `rev` is fetched, and every inherited package of the manifest must appear i
 the same name, URL and `rev`. A package that no verified direct dependency lists is refused.
 Not covered: a package missing from the manifest, and anything the upstream manifests themselves
 get wrong. The network checks are implemented for the root workspace only; they are refused for
-the Paperproof workspace, whose Paperproof requirement is pinned by commit, not by tag.
 
 The standard library only: it runs without any installation step.
 
@@ -56,7 +50,6 @@ Usage (from the repository root):
 
     python3 scripts/ci/check_manifest.py
     python3 scripts/ci/check_manifest.py --manifest /path/to/untrusted/lake-manifest.json
-    python3 scripts/ci/check_manifest.py --manifest tools/paperproof-export/lake-manifest.json
     python3 scripts/ci/check_manifest.py --check-tags --check-upstream
 
 Exit status: 0 when every check passes, 1 when a check fails, 2 on a usage error.
@@ -125,22 +118,6 @@ PACKAGE_DECL_RE = re.compile(r"^package\s+(\S+)", re.M)
 # Direct dependencies that `scripts/bump-lean.sh` keeps on the toolchain release.
 TOOLCHAIN_PINNED = ("mathlib", "cslib", "verso")
 
-# The isolated Lake workspace of the Paperproof extractor (see the README.md of that directory).
-# Its packages, taken from its manifest as of commit cc835b2 (13 October 2026): Paperproof (pinned
-# by commit), Mathlib (pinned to its own lean-toolchain release) and the packages Mathlib brings.
-# The names it shares with the root workspace are bound to the same repositories.
-PAPERPROOF_DIRECTORY = "tools/paperproof-export"
-PAPERPROOF_ALLOWED_PACKAGES = {
-    "Paperproof": "Paper-Proof/paperproof",
-    **{
-        name: ALLOWED_PACKAGES[name]
-        for name in (
-            "mathlib", "plausible", "LeanSearchClient", "importGraph", "proofwidgets", "aesop", "Qq",
-            "batteries", "Cli",
-        )
-    },
-}
-
 
 @dataclass(frozen=True)
 class Workspace:
@@ -164,10 +141,7 @@ class Workspace:
 
 
 ROOT_WORKSPACE = Workspace(".", ALLOWED_PACKAGES, TOOLCHAIN_PINNED, "ALLOWED_PACKAGES")
-PAPERPROOF_WORKSPACE = Workspace(
-    PAPERPROOF_DIRECTORY, PAPERPROOF_ALLOWED_PACKAGES, ("mathlib",), "PAPERPROOF_ALLOWED_PACKAGES"
-)
-WORKSPACES = (ROOT_WORKSPACE, PAPERPROOF_WORKSPACE)
+WORKSPACES = (ROOT_WORKSPACE,)
 
 # (url, tag) -> `git ls-remote` output lines, "<sha>\t<ref>".
 LsRemote = Callable[[str, str], list[str]]

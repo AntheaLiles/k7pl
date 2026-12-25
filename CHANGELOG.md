@@ -41,7 +41,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 - R3 OS-design research: define relational confidentiality/integrity obligations, observation boundaries, controlled declassification and endorsement, timing-channel limits, and adversarial test cases. Non-normative; no global information-flow guarantee is claimed.- R0 OS-design research: add a versioned threat model, observation model, assurance matrix, falsification cases, and architecture gates. Non-normative; no OS guarantee is promoted to established status.
 
 - GitHub Wiki publication from docs/, excluding docs/archives/**, with deterministic page names, export tests, navigation indexes, and a commit-bound SHA-256 manifest.
-- Proof visualizations: observations of five selected Lean proofs, extracted with Paperproof in an
+- Retired in P2 (2026-12-25): the experimental proof-visualization prototype used observations of five selected Lean proofs, extracted with Paperproof in an
   isolated Lake workspace (`tools/paperproof-export`, Lean 4.34.0) and rendered natively by a Verso
   extension (`tools/SpecExt/ProofVisualization.lean`) in HTML and TeX (#216); transition layout (#221).
   These are non-normative observations; their human review is tracked in
