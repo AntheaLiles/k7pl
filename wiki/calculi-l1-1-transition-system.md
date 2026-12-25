@@ -61,11 +61,38 @@ L1.1 therefore separates local terminality, global finality, quiescence, deadloc
 8. `wait (next u)` is an internal source transition. The existing text explicitly places elapsed waiting time in the translation's time channel, not in the source configuration.
 9. The `parallel` and `vmap` rules are not yet elementary LTS steps: they use multi-step premises and collapse branch completion into a fork/join macro. They must be decomposed into intermediate configurations before interleaving, divergence or fairness can be analysed correctly.
 
+### 5.1 Existing fork/join evidence: TLA-08
+
+The repository already contains a candidate bounded model, `models/K7PLParallelExecution.tla`, with two branches, two ordered events per branch, an explicit predecessor relation, a join condition and result publication. Its positive and negative profiles are `TLA08-PartialOrderJoin.cfg` and `TLA08-EarlyJoinControl.cfg`.
+
+The model blob is `ba987ca48cc5b8deb8e0ec43c07626320c722834`. It is byte-for-byte the same blob at the source revision `a7a6d631f0c19876b0437276e6cd6e8bec79a3de` recorded by the model evidence register. The register reports run `41310176908`: the positive partial-order profile completed with 15 generated / 11 distinct states at depth 7; the early-join control reached the expected `JoinRequiresAllBranches` violation with 4 / 4 states at depth 2. These are bounded results for that exact model and configuration, not a proof about the source semantics.
+
+The model is materially narrower than its own work-plan deliverables. Its state is `stepCount`, `emitted`, `joined`, `results` and `published`. It does not yet represent branch-local computational state, shared arena/memory, a fork token, actual process identities, branch result values, or the indexed result vector of `vmap`. It therefore demonstrates a useful partial-order/join property, but it does not yet implement the planned source-level fork/join abstraction.
+
+The model work plan also makes TLA-08 dependent on TLA-03 (scheduler) and TLA-07 (resource semantics). The relevant unresolved gates include G3 (scheduler/fairness), G7 (identity and memory lifetime), G14 (cross-formalism correspondence) and G15 (model bounds). No fairness or source-to-TLA refinement claim is inferred from the current finite safety check.
+
+### 5.2 Why the source rules cannot yet be replaced mechanically
+
+The current C4 fork/join rules are macro rules. For `parallel`, each branch is evaluated from the same initial arena `mu` and an empty branch trace; the result combines the branch arenas by disjoint union and combines their traces with the parallel trace operator. `vmap` repeats this construction for each vector element. The current concurrent configuration, by contrast, is a pool of fibres `p : c`, one shared arena, a mailbox map and a partial-order trace; rule `Loc` lifts one local reduction of one selected fibre.
+
+A small-step interleaving semantics needs explicit administrative state that the current configuration does not define: a fork/join identity, the suspended parent continuation, fresh child identities, one completion/result slot per branch, and the condition under which the parent resumes. Each enabled branch must then take one local transition at a time; branch completion must record its result; and join must resume the parent only after all required slots are complete. For `vmap`, branch indices must be preserved so that the result is the vector in input order, including the empty-vector case.
+
+There is a more fundamental state-consistency obligation. The macro rule evaluates both branches against the same initial `mu`, then merges their disjoint write supports. Merely interleaving both branches against one mutable shared `mu` can expose a write by one branch to a read by the other before join. Disjoint write/write supports do not by themselves establish read/write independence. Before adopting a shared-arena interleaving, either (a) derive a non-interference property from the exact capability and typing rules, (b) preserve fork-time branch views with explicit write overlays and a proved merge, or (c) revise the intended source semantics. This is not a presentational detail: the choice can change computed values.
+
+The trace requires an equally explicit account. The macro rule prefixes the parallel composition of the branch traces to the pre-existing trace. A small-step account must define how the pre-fork causal frontier is inherited by both branches and how the branch terminal frontiers constrain the parent's post-join continuation. The transition order chosen by a scheduler must not be mistaken for the event partial order. The existing per-fibre extension notation `tau triangleleft_p e` does not, by itself, specify fork inheritance or frontier union at join.
+
+Finally, C3 types `Par` by context addition and parallel effect composition, while `Vmap` scales the vector input context by `n` and states a depth independent of `n`. The C4 operational rule is explicitly proposed, not a completed derivation. The exact relationship between those grades, the event trace, branch-local state and the unrestricted/shared use of the function value in `vmap` must be shown. In particular, the fact that `Par` is presented for the effect-free layer-3 fragment must be reconciled with any trace events retained by the operational rule.
+
+**Decision for this work item:** do not replace the macro rules with an invented shared-state scheduler rule yet. First specify the fork/join administrative state and prove the required arena and trace invariants against the existing typing rules. Extend TLA-08 only after this source-level abstraction is explicit; use the current model as a partial witness, not as its definition.
+
 ## 6. Open obligations — L1.1 is not closed
 
 - Define actor/process identifiers and message/event identity, including freshness and scope.
 - Give the concurrent configuration a typed account of each active process and each mailbox.
-- Replace the big-step fork/join macros for `parallel` and `vmap` with elementary interleaving transitions.
+- Specify the fork/join administrative state (parent continuation, fresh child identities, indexed result slots and completion condition) before replacing the big-step `parallel`/`vmap` macros with elementary interleaving transitions.
+- Resolve the read/write visibility mismatch between evaluating branches from a common fork-time arena and interleaving them against a shared mutable arena; disjoint write/write support is not sufficient by itself.
+- Define fork inheritance and join union of causal frontiers, preserving the distinction between scheduler transition order and the event partial order.
+- Extend TLA-08 to its declared deliverables (branch-local state, shared abstract memory, fork token and result values/vector) only after the source-level state and correspondence relation are fixed.
 - Specify the environment's transition contract; do not model arbitrary environment actions without a source-level justification.
 - Decide whether global finality is defined by process termination, actor deactivation, empty mailboxes or another explicit lifecycle condition.
 - Define the observation map only after the action alphabet and state invariants are stable.
@@ -74,6 +101,6 @@ L1.1 therefore separates local terminality, global finality, quiescence, deadloc
 
 ## 7. Acceptance criteria
 
-L1.1 can be closed only when every primitive reduction rule is assigned exactly one action label (or a proved set of labels if the semantics is intentionally nondeterministic); label erasure recovers the existing reduction; all concurrent rules are elementary; terminal, quiescent, deadlocked and globally final configurations are distinguished; finite and infinite executions are defined over the same relation; silent divergence is independent from productive infinite behaviour; and environment, identity and freshness assumptions are explicit.
+L1.1 can be closed only when every primitive reduction rule is assigned exactly one action label (or a proved set of labels if the semantics is intentionally nondeterministic); label erasure recovers the existing reduction; fork/join has explicit intermediate states and an arena/trace correspondence argument; all concurrent rules are elementary; terminal, quiescent, deadlocked and globally final configurations are distinguished; finite and infinite executions are defined over the same relation; silent divergence is independent from productive infinite behaviour; and environment, identity and freshness assumptions are explicit.
 
 No determinism, progress, fairness, bisimulation, decidability or model-checking result is claimed by this interface definition alone.

@@ -131,7 +131,7 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | --- | --- | --- |
 | Initial evidence audit and plan | Published | PR #352 documentation |
 | Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
-| L1.1 — LTS contract | In progress | `def:lts-k7pl` and dedicated work record |
+| L1.1 — LTS contract | In progress; fork/join semantics blocked on state/trace invariants | `def:lts-k7pl`; TLA-08 bounded partial-order/join result reviewed (run 41310176908), but current model lacks its declared state/memory/fork/result abstractions and is not a source correspondence |
 | L1.2 onward | Not started | Awaiting L1.1 completion |
 | L2–L7 | Not started | Awaiting dependencies and review |
 
