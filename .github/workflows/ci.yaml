@@ -78,6 +78,9 @@ jobs:
       - name: Check the Lake manifest
         run: deno run --allow-read --allow-env=GITHUB_ACTIONS tools/ci-controller/src/manifest.ts
 
+      - name: Check all maintained Lean workspaces and lockfiles
+        run: python3 scripts/ci/check_lean_workspaces.py
+
       # The registry is the classifier's only source of routing: an
       # invalid registry fails the gate before anything is decided
       # from it.
