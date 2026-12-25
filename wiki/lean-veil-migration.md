@@ -352,3 +352,10 @@ Additional migration acceptance criteria:
 - Current project understanding must not depend on manually curated chronology or multiple checkpoint/roadmap files. Git history, tags/releases, the normative specification, a concise current architecture view, generated status and reproducible evidence become the authoritative sources.
 - Repair or replace all 15 Claude skills and 14 custom agents. Their YAML frontmatter currently follows an SPDX HTML comment and is not at line one; current Claude Code requires frontmatter at the first line and skips malformed agent files. Move licensing metadata to REUSE.toml or another compatible mechanism, validate the current schema and test actual discovery.
 - Consolidate the project documentation into a small current-state surface; preserve unique research, decisions and evidence before retiring duplicate history.
+
+
+### Additional P0 findings from targeted Markdown review
+
+The content review confirms that wiki/questions.md (5,883 lines), wiki/decisions.md (2,946), wiki/research.md (2,834) and wiki/roadmap.md (458) carry substantial dated process history and duplicate status/decision structures. wiki/HOME.md still points to a docs/ register which is absent. wiki/STATUS.md is generated for an older commit. models/README.md reports 18 positive and 21 negative profiles while the current registry has 18 positive and 22 negative. models/WORK-PLAN.md and several checkpoints still report November 2026 evidence. LICENSE.md and REUSE.toml retain absent docs/ paths and Paperproof entries.
+
+The history redesign must preserve the active scientific content and author decisions; it must not delete question/research history wholesale. The goal is to make the current specification, current architecture, live open decisions, generated status and reproducible evidence sufficient to understand the project. Git history and releases retain chronology. See the expanded content review in wiki/migration-baseline.md §13.
