@@ -57,10 +57,6 @@ Explicitly distinguish:
 
 Use Claim -> Argument -> Evidence for assurance claims.
 
-Create:
-
-- docs/security/workstreams/cii/AUDIT.md
-- docs/security/workstreams/cii/CHANGES.md
-- docs/security/workstreams/cii/VALIDATION.md
+Return a structured audit with criterion, observed evidence, gap, recommended action, and validation status. Do not create a new documentation tree by default. If a durable repository document is explicitly requested, use the current documentation architecture and confirm the destination before writing.
 
 Validate all claims you make.
