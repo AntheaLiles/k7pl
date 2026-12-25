@@ -58,7 +58,7 @@ réservé aux indices de taille et ne doit pas remplacer $`\mathcal{R}` dans la 
 Cette grammaire est _complète_ au sens précis où elle est croisée avec le jeu de règles de C3, et le compte n'est plus une
 opinion : cinquante-trois règles de typage C3, dont quatre ne gouvernent aucun constructeur de terme ; quarante-neuf
 constructeurs gouvernés par les règles de C3, dont treize valeurs et trente-six calculs. La grammaire complète des termes
-contient aussi la forme de point fixe déductif $⬨\mathsf{fix}\;v⬨$, dont la règle est définie séparément au chapitre 2
+contient aussi la forme de point fixe déductif $`\mathsf{fix}\;v`$, dont la règle est définie séparément au chapitre 2
 (équation {num "eq:regle-fix"}[]). Elle compte donc cinquante productions concrètes : treize valeurs et trente-sept
 calculs, dont quarante-neuf constructeurs régis par C3 et un par C2. Le croisement C3 est vérifié mécaniquement à chaque
 construction du document, et il fait échouer celle-ci dès qu'un constructeur gouverné par une règle C3 apparaît dans
