@@ -341,3 +341,14 @@ A green build alone is not evidence that the K/TLA+/Lean semantic correspondence
 - Do not relicense third-party code or dependencies under CeCILL.
 - Do not make formal verification advisory while describing it as a merge requirement.
 - Do not remove historical evidence before its unique information has been migrated and its provenance recorded.
+
+
+## P0 audit addendum — 2026-12-25
+
+The reproducible baseline inventory is recorded in [wiki/migration-baseline.md](migration-baseline.md). P0 is **PARTIAL**, not complete: the repository tree and workspaces, 40-profile registry, CI topology, open PR/issues, Claude metadata defects, identifier policy, history-governance problems and initial 108-file Markdown dispositions have been captured. The exact baseline SHA has no current 40-profile TLC result; the last complete result recorded in the repository is 37/40 on an older SHA, with three later model corrections explicitly unvalidated. The full paragraph-level Markdown review and a fresh current-SHA model run remain open.
+
+Additional migration acceptance criteria:
+- Human-facing references use descriptive names first; opaque codes remain secondary stable identifiers only. Resolve namespace collisions such as R9.
+- Current project understanding must not depend on manually curated chronology or multiple checkpoint/roadmap files. Git history, tags/releases, the normative specification, a concise current architecture view, generated status and reproducible evidence become the authoritative sources.
+- Repair or replace all 15 Claude skills and 14 custom agents. Their YAML frontmatter currently follows an SPDX HTML comment and is not at line one; current Claude Code requires frontmatter at the first line and skips malformed agent files. Move licensing metadata to REUSE.toml or another compatible mechanism, validate the current schema and test actual discovery.
+- Consolidate the project documentation into a small current-state surface; preserve unique research, decisions and evidence before retiring duplicate history.
