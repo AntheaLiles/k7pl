@@ -131,7 +131,7 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | --- | --- | --- |
 | Initial evidence audit and plan | Published | PR #352 documentation |
 | Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
-| L1.1 — LTS contract | In progress; exhaustive action matrix added; event identity and fork/join remain open | `def:lts-k7pl`; source-rule/action audit covers every written C4 schema; action-shape corrections for spawn and conjunctive receive; TLA-08 bounded partial-order/join result reviewed (run 41310176908), but current model lacks its declared state/memory/fork/result abstractions and is not a source correspondence |
+| L1.1 — LTS contract | In progress; action matrix audited; event identity, memory non-interference, trace correspondence and fork/join remain open | `def:lts-k7pl`; C4 write-disjointness depends on open H1; ActorScale does not specify read permissions; Vmap closure sharing needs proof; interpreter time channel linearises events against a source partial order; TLA-08 remains a bounded partial witness, not a source correspondence |
 | L1.2 onward | Not started | Awaiting L1.1 completion |
 | L2–L7 | Not started | Awaiting dependencies and review |
 

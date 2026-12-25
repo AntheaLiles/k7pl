@@ -58,9 +58,9 @@ Un événement distingue son occurrence de son contenu :
 
 $$`\mathsf{Event}=\mathsf{Occ}\times\mathsf{Payload}.`
 
-Un identifiant d'occurrence est frais et unique dans une exécution ; le payload est l'événement de trace porté par
-cette occurrence. Les règles existantes n'explicitent pas encore cette séparation, qui reste une obligation de
-réalisation.
+Un identifiant d'occurrence est frais et unique globalement dans l'exécution ; le payload est
+l'événement de trace porté par cette occurrence. Les règles existantes n'explicitent pas encore cette séparation,
+qui reste une obligation de réalisation.
 
 - $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
 - $`\mathsf{effect}(e)` : événement d'effet $`e` effectivement ajouté à la trace ;
