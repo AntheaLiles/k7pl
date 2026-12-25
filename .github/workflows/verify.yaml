@@ -32,6 +32,11 @@ on:
         required: false
         type: boolean
         default: false
+      axiom_audit:
+        description: "Construire indépendamment le workspace proofs/"
+        required: false
+        type: boolean
+        default: false
       python_tests:
         description: "Exécuter les tests de l'outillage Python"
         required: false
@@ -190,7 +195,7 @@ jobs:
 
   proofs-workspace:
     name: Workspace proofs (Lean 4.36)
-    if: ${{ inputs.full || inputs.lean_build }}
+    if: ${{ inputs.full || inputs.lean_build || inputs.axiom_audit }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
