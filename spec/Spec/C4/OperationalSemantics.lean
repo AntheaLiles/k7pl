@@ -43,32 +43,54 @@ Contrat de transition sur les configurations complètes
 
 L'espace des configurations est la somme disjointe de deux formes, sans identification implicite entre elles :
 
-$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}.`
+$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
 
-Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ; une configuration concurrente est de la forme
+Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ;
+une configuration concurrente est de la forme
 $`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
-actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres. La trace $`\tau` est un mot dans
-le fragment séquentiel et un ordre partiel étiqueté dans le fragment concurrent.
+actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres.
+$`\mathsf{Conf}_{\mathrm{admin}}` est réservé aux états administratifs de fourche/jointure ; ses champs et sa projection
+vers les configurations source restent à définir. La trace $`\tau` est un mot dans le fragment séquentiel et un ordre
+partiel étiqueté dans le fragment concurrent.
 
 Un système de transitions étiqueté est le triplet
 $`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
-où, pour chaque $`\alpha\in\mathsf{Act}`, $`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions
-typées, distinguant au minimum :
+où, pour chaque $`\alpha\in\mathsf{Act}`,
+$`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions typées.
+Un événement distingue son occurrence de son contenu :
+
+$$`\mathsf{Event}=\mathsf{Occ}\times\mathsf{Payload}.`
+
+Un identifiant d'occurrence est frais et unique globalement dans l'exécution ; le payload est
+l'événement de trace porté par cette occurrence. Les règles existantes n'explicitent pas encore cette séparation,
+qui reste une obligation de réalisation.
 
 - $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
-- $`\mathsf{effect}(e)` : événement d'effet effectivement ajouté à la trace ;
-- $`\mathsf{send}(\iota,m,s)` et $`\mathsf{receive}(\iota,m,s)` : émission et consommation d'un message $`m`
-  dans la localisation $`\iota`, rattachées à l'identifiant d'événement $`s` ;
-- $`\mathsf{spawn}(p)`, $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : changements de cycle de vie ou de
-  ressources du système ;
-- $`\mathsf{environment}(e)` : transition dont l'origine est l'environnement, notamment la défaillance qui déclenche
-  une portée de récupération ;
-- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification.
+- $`\mathsf{effect}(e)` : événement d'effet $`e` effectivement ajouté à la trace ;
+- $`\mathsf{send}(\iota,m,e)` : émission du message $`m` dans la localisation $`\iota`, avec l'occurrence $`e`
+  ajoutée à la trace ;
+- $`\mathsf{receive}(\iota,S)` : consommation atomique, dans $`\iota`, d'un multi-ensemble fini non vide $`S`
+  de couples message/occurrence $`(m,e)`. Le cas à un message est le singleton ; la garde conjonctive conserve
+  toutes les occurrences consommées ;
+- $`\mathsf{spawn}(p,q,e)` : création par le processus parent $`p` du processus frais $`q`, avec l'occurrence
+  d'événement de création $`e` ;
+- $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : création et libération d'une localisation ; les règles
+  actuelles n'ajoutent pas d'événement de trace pour ces deux transitions ;
+- $`\mathsf{environment}(e)` : transition provenant de l'environnement, notamment la défaillance qui déclenche
+  une portée de récupération et ajoute l'occurrence $`e` à la trace ;
+- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification, sans
+  événement de trace dans la règle actuelle.
 
-La relation non étiquetée déjà écrite dans cette section doit être retrouvée par effacement des étiquettes. Cette égalité
-est le contrat de cohérence du LTS ; sa vérification règle par règle reste une obligation ouverte :
-$$`\Sigma\longrightarrow\Sigma'\quad\Longleftrightarrow\quad
-\exists\alpha\in\mathsf{Act},\;\Sigma\xrightarrow{\alpha}\Sigma'.`
+Le contrat d'effacement distingue les règles primitives des règles macro. Pour chaque règle primitive, l'effacement
+de l'étiquette doit retrouver le pas source correspondant. Les règles de $`\parallel` et $`\mathsf{vmap}` sont
+actuellement macro : leur décomposition introduira des états administratifs absents de la configuration source
+actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
+et par un chemin fini, non par une égalité à un pas. Les états intermédiaires devront être explicitement reconnus comme
+administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
+Cette projection et cette relation faible restent à définir. Les champs de
+$`\mathsf{Conf}_{\mathrm{admin}}` et sa projection doivent être spécifiés avant que cette correspondance puisse être
+instanciée. Aucune équivalence globale
+à un pas n'est revendiquée ici.
 Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
 triplet et dépend du programme, de son état initial et du contrat d'environnement.
 
@@ -78,6 +100,11 @@ $$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
 \neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`
 de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
 dont l'environnement n'a pas encore fourni d'entrée ; ces cas ne sont pas équivalents.
+
+Aucun prédicat générique de terminaison globale n'est fixé ici : chaque instance doit préciser le cycle de vie des
+processus, le sort des messages résiduels et la fermeture de l'environnement. Dans les règles actuelles,
+$`\mathsf{environment}(e)` ne couvre que la défaillance de $`\mathsf{try}` ; aucune transition d'arrivée de message
+externe n'est définie.
 
 Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
 $`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence

@@ -31,6 +31,9 @@ HISTORICAL_TABLE_START = "### 2. Inventaire détaillé"
 HISTORICAL_TABLE_END = "### 3. Classification sémantique encore requise"
 EXPECTED_COMPANION_LABELS = {
     "def:elaboration",
+    # PR #352 (2026-12-25): the LTS interface contract is a companion definition,
+    # not a theorem and not evidence that the transition system is fully realised.
+    "def:lts-k7pl",
     "req:schema_reinvocation_compatibility",
     "thm:interface_jugement_cloture",
     "req:homomorphisme_roues_realisation",

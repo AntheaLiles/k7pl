@@ -25,7 +25,8 @@ def test_current_inventory_matches_all_active_statement_blocks():
     rows = inventory.source_inventory()
     # 82 since 2026-10-27: thm:terminaison_strates, added by the author's choice Q-SPEC-301.
     # 83 since 2026-11-02: thm:sous_reseaux_kahn, added by the author's choice Q-SPEC-606.
-    assert len(rows) == 83
+    # 84 since 2026-12-25 (PR #352): def:lts-k7pl, an interface definition, not a theorem.
+    assert len(rows) == 84
     assert len({row["path"] for row in rows}) == 21
 
 
@@ -130,7 +131,8 @@ def test_all_historical_labels_survive_with_only_declared_companion_objects():
     assert active - historical == inventory.EXPECTED_COMPANION_LABELS
     # 13 since 2026-10-27: thm:terminaison_strates (Q-SPEC-301).
     # 14 since 2026-11-02: thm:sous_reseaux_kahn (Q-SPEC-606).
-    assert len(inventory.EXPECTED_COMPANION_LABELS) == 14
+    # 15 since 2026-12-25 (PR #352): def:lts-k7pl, a companion interface definition.
+    assert len(inventory.EXPECTED_COMPANION_LABELS) == 15
 
 
 # SHA-256 of the detailed table of the pre-migration snapshot. The digest was computed on

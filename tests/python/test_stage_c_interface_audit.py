@@ -83,6 +83,12 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # context, with an explicit caveat against claiming direct descent for every graded
     # system. No definition, rule, interface string or proof status changes; re-sync the
     # historical source pin while retaining the independent interface-string assertions.
+    # 2026-12-25 (PR #352, audit baseline 05576c9): TypingRules.lean adds primary citations
+    # to Levy (1999) and Moggi (1991) for the CBPV/effects distinction, and replaces the
+    # ungrounded temporal-origin paragraph with a cautious Kozen (1983) μ-calculus anchor.
+    # The paragraph explicitly distinguishes modal μ from K7PL's type modalities and keeps
+    # next discrete. No typing rule or selected interface signature changes; the source
+    # pin is updated while the independent interface assertions remain in place.
     # 2026-11-03, PDF fix: GradedSystem.lean loses two stray dollar signs after a display
     # formula (64dacc7a... -> bfd8ebbb...), and the script capital R written U+1D4AD, an
     # unassigned code point, becomes U+211B in GradedSystem.lean and
@@ -92,7 +98,7 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
         "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
-        "spec/Spec/C3/TypingRules.lean": "1ce42652fb80c6550762fa593f63134f2d713c24",
+        "spec/Spec/C3/TypingRules.lean": "9015c8169a4ce0860deda46815ba1a36f2749b86",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():
