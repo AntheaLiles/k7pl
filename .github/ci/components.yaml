@@ -31,7 +31,7 @@ version: 1
 
 toolchains:
   - id: lean
-    version: leanprover/lean4:v4.34.0
+    version: leanprover/lean4:v4.36.0
     source: lean-toolchain
   - id: k-framework
     version: "7.1.337"
