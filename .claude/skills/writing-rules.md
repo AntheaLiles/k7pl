@@ -312,7 +312,7 @@ artefact.
 
 1. `lake build Spec` (compilation; warnings are errors).
 2. `lake exe spec --output _out/spec --with-tex` (rendering; an unknown cross-reference or key makes it fail).
-3. `python3 scripts/manuscript_metrics.py summary`, and `python3 scripts/suivi.py all` if tracking cards changed state.
+3. `python3 scripts/manuscript_metrics.py summary`. The former `scripts/suivi.py` tracking generator has been removed; do not invoke or recreate it.
 4. Add a line to `spec/CHANGELOG.md` (commit of type `docs(spec)`).
 
 The bibliography: adding a work = adding its record to `wiki/references.json` (fields of
