@@ -30,46 +30,112 @@ def firstAtomClass (tokens : Array Token) : Option AtomClass :=
   | some ⟨.atom class, _, _⟩ => some class
   | _ => none
 
+/-- Collect the source spellings of every atom, omitting delimiters and text. -/
+def atomLexemes (tokens : Array Token) : Array String :=
+  tokens.foldl (fun found token =>
+    match token.kind with
+    | .atom _ => found.push token.lexeme
+    | _ => found) #[]
+
+/-- Collect lexical classes in source order. -/
+def atomClasses (tokens : Array Token) : Array AtomClass :=
+  tokens.foldl (fun found token =>
+    match token.kind with
+    | .atom class => found.push class
+    | _ => found) #[]
+
+/-- Count closed string tokens, including strings that contain line breaks. -/
+def stringTokenCount (tokens : Array Token) : Nat :=
+  (tokens.filter fun token =>
+    match token.kind with
+    | .string => true
+    | _ => false).size
+
 /-- The source start position of a token at the requested index. -/
 def tokenStart (tokens : Array Token) (index : Nat) : Option Position :=
   (tokens[index]?).map (fun token => token.span.start)
 
-/-- Runtime checks for tree/stack agreement and token/source-span contracts. -/
-def tests : List (String × Bool) :=
-  [("tree and stack readers agree on nested layer refusals",
-      treeCodes "[f (g {h})]" == streamCodes "[f (g {h})]"),
-   ("tree reader rejects an unbalanced group", treeHasParseFailure "[f (g]"),
-   ("stream reader locates an unmatched opener",
-      streamCodes "[f" == #["ERR-DLM-001"]),
-   ("stream reader locates a mismatched closer",
-      streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]),
-   ("stream reader reports unterminated strings",
-      streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"])]
+/-- The line of the first sequential-reader diagnostic, or zero when absent. -/
+def firstDiagnosticLine (source : String) : Nat :=
+  match (readStream source)[0]? with
+  | some diagnostic => diagnostic.span.start.line
+  | none => 0
 
+/-- Runtime checks for the historical reader and lexer fixture families. -/
+def tests : List (String × Bool) :=
+  [("all three forbidden layer inclusions are diagnosed",
+      treeCodes "[f (g x)]" == #["ERR-TOP-001"] &&
+      treeCodes "[f {g x}]" == #["ERR-TOP-002"] &&
+      treeCodes "(f {g x})" == #["ERR-TOP-003"]),
+   ("tree and stack readers agree on nested layer refusals",
+      treeCodes "[f (g {h})]" == streamCodes "[f (g {h})]"),
+   ("empty and doubled groups remain valid",
+      treeAccepts "{record {} (list () [vector []]) [[matrix [1 2] [3 4]]]}"),
+   ("comments do not expose their delimiters or quotes",
+      treeAccepts "(run this ;; not this ( [ { \\" \n  and this\n  [a;b ; c])"),
+   ("disabled groups are read and checked by the stream reader",
+      streamCodes "(f ;[g x] y)" == #[] &&
+      streamCodes "[f ;(g x) y]" == #["ERR-TOP-001"]),
+   ("tree reader rejects an unbalanced group", treeHasParseFailure "[f (g]"),
+   ("stream reader reports an unmatched opener",
+      streamCodes "[f" == #["ERR-DLM-001"]),
+   ("stream reader reports an unmatched closer",
+      streamCodes "f]" == #["ERR-DLM-002"]),
+   ("stream reader recovers by closing the nearest matching opener",
+      streamCodes "{f (g\n   [h x)}" == #["ERR-DLM-001"] &&
+      firstDiagnosticLine "{f (g\n   [h x)}" == 2),
+   ("stream reader reports a mismatched closer and remaining opener",
+      streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]),
+   ("stream reader reports unterminated strings and open groups",
+      streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]),
+   ("a multiline string preserves following source line numbers",
+      stringTokenCount (tokenizeTree "(f \\"first line\nsecond line\\")\n(g x") == 1 &&
+      firstDiagnosticLine "(f \\"first line\nsecond line\\")\n(g x" == 3)]
+
+-- All three forbidden layer inclusions, and the nested refusal in an already
+-- refused child, are retained in source order.
 #guard treeCodes "{f (g [h])}" == #[]
 #guard treeCodes "[f (g {h})]" == #["ERR-TOP-001", "ERR-TOP-003"]
 #guard streamCodes "[f (g {h})]" == #["ERR-TOP-001", "ERR-TOP-003"]
+#guard treeCodes "[f (g x)]" == #["ERR-TOP-001"]
+#guard treeCodes "[f {g x}]" == #["ERR-TOP-002"]
+#guard treeCodes "(f {g x})" == #["ERR-TOP-003"]
 #guard treeAccepts "{f (g [h])}"
-#guard treeHasParseFailure "[f (g]"
+#guard treeAccepts "{record {} (list () [vector []]) [[matrix [1 2] [3 4]]] }"
+
+-- Comments, empty groups, doubled groups and disabled groups from tests/layers/.
+#guard treeAccepts "(run this ;; not this ( [ { \\" \n  and this\n  [a;b ; c])"
+#guard streamCodes "(f ;[g x] y)" == #[]
+#guard streamCodes "[f ;(g x) y]" == #["ERR-TOP-001"]
+
+-- Delimiter errors and the recovery rule from tests/layers/.
 #guard streamCodes "[f" == #["ERR-DLM-001"]
 #guard streamCodes "f]" == #["ERR-DLM-002"]
 #guard streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]
-#guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
+#guard streamCodes "{f (g\n   [h x)}" == #["ERR-DLM-001"]
+#guard firstDiagnosticLine "{f (g\n   [h x)}" == 2
+#guard streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
+#guard stringTokenCount (tokenizeTree "(f \\"first line\nsecond line\\")\n(g x") == 1
+#guard firstDiagnosticLine "(f \\"first line\nsecond line\\")\n(g x" == 3
 
--- The two scanners intentionally represent disabled groups differently.
-#guard (tokenizeTree ";[x]").size == 4
-#guard (tokenizeStream ";[x]").size == 3
-#guard streamCodes ";[x]" == #[]
+-- Number lexical classes from tests/lexical/classes.k7.
+#guard atomClasses (tokenizeTree "42 -2 3.25 1.5e-3 1_000_000") ==
+  #[.number, .number, .number, .number, .number]
+#guard atomClasses (tokenizeTree "1/3 3+4i -1.5-2i inf -inf nan") ==
+  #[.number, .number, .number, .number, .number, .number]
+#guard atomClasses (tokenizeTree "+inf") == #[.number]
+#guard atomClasses (tokenizeTree "+nan") == #[.symbol]
 
-#guard firstAtomClass (tokenizeTree "42") == some .number
-#guard firstAtomClass (tokenizeTree "3+4i") == some .number
-#guard firstAtomClass (tokenizeTree "++") == some .train
-#guard firstAtomClass (tokenizeTree "name") == some .symbol
-#guard firstAtomClass (tokenizeTree "+inf") == some .number
-#guard firstAtomClass (tokenizeTree "nan") == some .number
-#guard firstAtomClass (tokenizeTree "+nan") == some .symbol
-#guard firstAtomClass (tokenizeTree "1_2/3_4") == some .number
-#guard firstAtomClass (tokenizeTree "1_2e+3") == some .number
+-- Train glyphs and symbol boundaries, including embedded/standalone semicolons.
+#guard atomClasses (tokenizeTree "+ - +´÷≠ <= ≠¨") ==
+  #[.train, .train, .train, .train, .train]
+#guard atomClasses (tokenizeTree "increase-counter x-1 ^= ?pure !impure :label @linear #comptime") ==
+  #[.symbol, .symbol, .symbol, .symbol, .symbol, .symbol, .symbol, .symbol]
+#guard atomClasses (tokenizeTree "1__0 0x1F infinity a; a;b") ==
+  #[.symbol, .symbol, .symbol, .symbol, .symbol, .symbol]
+#guard atomLexemes (tokenizeTree "a; a;b") == #["a", ";", "a;b"]
+#guard atomClasses (tokenizeTree "c/users/me/My%20Documents/notes dos") ==
+  #[.symbol, .symbol]
 #guard firstAtomClass (tokenizeTree "1e1_2") == some .symbol
 
 -- Line/column locations are one-based; byte offsets count UTF-8 bytes.
