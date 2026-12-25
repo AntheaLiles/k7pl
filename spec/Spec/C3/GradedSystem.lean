@@ -23,6 +23,9 @@ tag := "c3-le-systeme-gradue"
 
 Traiter la modalité comme un _grade_ plutôt que comme trois cases disjointes vient de Granule, qui généralise linéarité
 et affinité à un système modal gradué par un semi-anneau quelconque {cite "orchardQuantitativeProgramReasoning2019"}[].
+La discipline de ressource qui sous-tend cette approche s'inscrit dans le cadre de la logique linéaire de Girard
+{cite "girardLinearLogic1987"}[] ; cette référence n'établit pas à elle seule une filiation directe entre Girard et
+chacun des systèmes gradués cités dans ce chapitre.
 K7PL adopte cette gradation en fixant le semi-anneau : $`\mathcal{R}` est celui du
 §{num "sec:c2-la-comonade-exponentielle-et"}[], et la restriction porte non sur le porteur mais sur le _langage de
 contraintes_ soumis au solveur. La prévisibilité du temps de compilation vient de cette restriction, non d'un nombre de

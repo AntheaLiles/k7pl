@@ -2055,6 +2055,32 @@
    "urldate": "2026-08-02",
    "volume": "10201"
   },
+  "cairesSessionTypesIntuitionistic2010": {
+   "booktitle": "CONCUR 2010: Concurrency Theory",
+   "date": "2010",
+   "doi": "10.1007/978-3-642-15375-4_16",
+   "langid": "english",
+   "pages": "222--236",
+   "persons": {
+    "author": [
+     {
+      "first": "Luís",
+      "last": "Caires",
+      "lineage": ""
+     },
+     {
+      "first": "Frank",
+      "last": "Pfenning",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Session Types as Intuitionistic Linear Propositions",
+   "type": "inproceedings",
+   "volume": "6269"
+  },
   "caporasoPredicativeApproachClassification2001": {
    "date": "2001-01-01",
    "doi": "10.1017/S0956796800003853",
@@ -2392,6 +2418,46 @@
    "type": "article",
    "volume": "10"
   },
+  "churchSetPostulatesFoundationLogic1932": {
+   "date": "1932",
+   "doi": "10.2307/1968337",
+   "journaltitle": "The Annals of Mathematics",
+   "langid": "english",
+   "number": "2",
+   "pages": "346--366",
+   "persons": {
+    "author": [
+     {
+      "first": "Alonzo",
+      "last": "Church",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Set of Postulates for the Foundation of Logic",
+   "type": "article",
+   "volume": "33"
+  },
+  "churchUnsolvableProblem1936": {
+   "date": "1936",
+   "doi": "10.2307/2371045",
+   "journaltitle": "American Journal of Mathematics",
+   "langid": "english",
+   "number": "2",
+   "pages": "345--363",
+   "persons": {
+    "author": [
+     {
+      "first": "Alonzo",
+      "last": "Church",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "An Unsolvable Problem of Elementary Number Theory",
+   "type": "article",
+   "volume": "58"
+  },
   "clingerHygienicMacroTechnology": {
    "date": "2020-06-14",
    "doi": "10.1145/3386330",
@@ -2625,6 +2691,25 @@
    "url": "https://dl.acm.org/doi/10.1145/3408979",
    "urldate": "2025-04-30",
    "volume": "4"
+  },
+  "damProofSystemsPiCalculus2003": {
+   "booktitle": "Logic for Concurrency and Synchronisation",
+   "date": "2003",
+   "doi": "10.1007/0-306-48088-3_4",
+   "langid": "english",
+   "pages": "145--212",
+   "persons": {
+    "author": [
+     {
+      "first": "Mads",
+      "last": "Dam",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Kluwer Academic Publishers",
+   "title": "Proof Systems for {{π}}-Calculus Logics",
+   "type": "incollection"
   },
   "damatoFormalisingInductiveCoinductive2024": {
    "date": "2024-09-04",
@@ -3676,6 +3761,26 @@
    "title": "Type-Safe Observable Sharing in Haskell",
    "type": "article"
   },
+  "girardLinearLogic1987": {
+   "date": "1987",
+   "doi": "10.1016/0304-3975(87)90045-4",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "1",
+   "pages": "1--101",
+   "persons": {
+    "author": [
+     {
+      "first": "Jean-Yves",
+      "last": "Girard",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Linear Logic",
+   "type": "article",
+   "volume": "50"
+  },
   "gordonPolymorphicIterableSequential2021": {
    "date": "2021-03-31",
    "doi": "10.1145/3450272",
@@ -4062,6 +4167,31 @@
    "urldate": "2026-08-18",
    "volume": "139"
   },
+  "hennessyAlgebraicLaws1985": {
+   "date": "1985",
+   "doi": "10.1145/2455.2460",
+   "journaltitle": "Journal of the ACM",
+   "langid": "english",
+   "number": "1",
+   "pages": "137--161",
+   "persons": {
+    "author": [
+     {
+      "first": "Matthew",
+      "last": "Hennessy",
+      "lineage": ""
+     },
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Algebraic Laws for Nondeterminism and Concurrency",
+   "type": "article",
+   "volume": "32"
+  },
   "herlihyModularSubstructuralConstraints2026": {
    "booktitle": "Proceedings of the 25th {{ACM SIGPLAN International Conference}} on {{Generative Programming}}: {{Concepts}} and {{Experiences}}",
    "date": "2026-06-23",
@@ -4241,6 +4371,27 @@
    "title": "A Combinator, n-Dimensional Array Library in Smalltalk",
    "type": "M.S. thesis",
    "url": "https://rshare.library.torontomu.ca/articles/thesis/A_Combinator_N-dimensional_Array_Library_in_Smalltalk/25412854/1"
+  },
+  "hondaTypesDyadicInteraction1993": {
+   "booktitle": "CONCUR '93",
+   "date": "1993",
+   "doi": "10.1007/3-540-57208-2_35",
+   "langid": "english",
+   "pages": "509--523",
+   "persons": {
+    "author": [
+     {
+      "first": "Kohei",
+      "last": "Honda",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Types for Dyadic Interaction",
+   "type": "inproceedings",
+   "volume": "715"
   },
   "horneSessionSubtypingMultiparty2020": {
    "date": "2020-09-01",
@@ -4531,6 +4682,32 @@
    "title": "Algebraic Effects, Ownership, and Borrowing",
    "type": "online",
    "url": "https://antelang.org/"
+  },
+  "janinExpressiveCompleteness1996": {
+   "booktitle": "CONCUR '96: Concurrency Theory",
+   "date": "1996",
+   "doi": "10.1007/3-540-61604-7_60",
+   "langid": "english",
+   "pages": "263--277",
+   "persons": {
+    "author": [
+     {
+      "first": "David",
+      "last": "Janin",
+      "lineage": ""
+     },
+     {
+      "first": "Igor",
+      "last": "Walukiewicz",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "On the Expressive Completeness of the Propositional {{μ}}-Calculus with Respect to Monadic Second Order Logic",
+   "type": "inproceedings",
+   "volume": "1119"
   },
   "jiaDerivativebasedParserGenerator2021": {
    "date": "2021-10-20",
@@ -4981,6 +5158,26 @@
    "urldate": "2025-05-08",
    "volume": "8"
   },
+  "kozenPropositionalMuCalculus1983": {
+   "date": "1983",
+   "doi": "10.1016/0304-3975(82)90125-6",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "3",
+   "pages": "333--354",
+   "persons": {
+    "author": [
+     {
+      "first": "Dexter",
+      "last": "Kozen",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Results on the Propositional {{μ}}-Calculus",
+   "type": "article",
+   "volume": "27"
+  },
   "kupkeCoalgebraicAutomataTheory2008": {
    "date": "2008-11-21",
    "doi": "10.2168/LMCS-4(4:10)2008",
@@ -5199,11 +5396,11 @@
    },
    "publisher": "Springer",
    "series": "Lecture Notes in Computer Science",
-   "volume": "9206",
    "title": "Fine-Grained Caching of Verification Results",
    "type": "inproceedings",
    "url": "https://doi.org/10.1007/978-3-319-21690-4_22",
-   "urldate": "2026-11-02"
+   "urldate": "2026-11-02",
+   "volume": "9206"
   },
   "leissaMimIRExtensibleTypeSafe2025": {
    "date": "2024-11-11",
@@ -5300,6 +5497,27 @@
    "url": "https://www.cambridge.org/core/product/identifier/S0956796800001933/type/journal_article",
    "urldate": "2025-05-15",
    "volume": "6"
+  },
+  "levyCallByPushValue1999": {
+   "booktitle": "Typed Lambda Calculi and Applications",
+   "date": "1999",
+   "doi": "10.1007/3-540-48959-2_17",
+   "langid": "english",
+   "pages": "228--242",
+   "persons": {
+    "author": [
+     {
+      "first": "Paul Blain",
+      "last": "Levy",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Call-by-Push-Value: A Subsuming Paradigm",
+   "type": "inproceedings",
+   "volume": "1581"
   },
   "liFuzzyFiniteAutomata2005": {
    "date": "2005-11",
@@ -6035,6 +6253,106 @@
    "urldate": "2025-05-07",
    "volume": "5"
   },
+  "milnerCalculusMobileProcessesI1992": {
+   "date": "1992",
+   "doi": "10.1016/0890-5401(92)90008-4",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "1",
+   "pages": "1--40",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     },
+     {
+      "first": "Joachim",
+      "last": "Parrow",
+      "lineage": ""
+     },
+     {
+      "first": "David",
+      "last": "Walker",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Calculus of Mobile Processes, I",
+   "type": "article",
+   "volume": "100"
+  },
+  "milnerCalculusMobileProcessesII1992": {
+   "date": "1992",
+   "doi": "10.1016/0890-5401(92)90009-5",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "1",
+   "pages": "41--77",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     },
+     {
+      "first": "Joachim",
+      "last": "Parrow",
+      "lineage": ""
+     },
+     {
+      "first": "David",
+      "last": "Walker",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Calculus of Mobile Processes, II",
+   "type": "article",
+   "volume": "100"
+  },
+  "milnerFunctionsProcesses1992": {
+   "date": "1992",
+   "doi": "10.1017/S0960129500001407",
+   "journaltitle": "Mathematical Structures in Computer Science",
+   "langid": "english",
+   "number": "2",
+   "pages": "119--141",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Functions as Processes",
+   "type": "article",
+   "volume": "2"
+  },
+  "moggiNotionsComputationMonads1991": {
+   "date": "1991",
+   "doi": "10.1016/0890-5401(91)90052-4",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "1",
+   "pages": "55--92",
+   "persons": {
+    "author": [
+     {
+      "first": "Eugenio",
+      "last": "Moggi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Notions of Computation and Monads",
+   "type": "article",
+   "volume": "93"
+  },
   "mokhovBuildSystemsCarte2018": {
    "date": "2018-07-30",
    "doi": "10.1145/3236774",
@@ -6491,6 +6809,27 @@
    "urldate": "2026-08-02",
    "volume": "3"
   },
+  "parigotLambdaMuCalculus1992": {
+   "booktitle": "Logic Programming and Automated Reasoning",
+   "date": "1992",
+   "doi": "10.1007/BFb0013061",
+   "langid": "english",
+   "pages": "190--201",
+   "persons": {
+    "author": [
+     {
+      "first": "Michel",
+      "last": "Parigot",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "{{λμ}}-Calculus: An Algorithmic Interpretation of Classical Natural Deduction",
+   "type": "inproceedings",
+   "volume": "624"
+  },
   "pattersonNext700Compiler": {
    "date": "2019-07-26",
    "doi": "10.1145/3341689",
@@ -6651,6 +6990,57 @@
    "type": "book",
    "url": "https://www.cambridge.org/core/product/identifier/9781139084673/type/book",
    "urldate": "2026-08-19"
+  },
+  "plotkinAlgebraicOperations2003": {
+   "date": "2003",
+   "doi": "10.1023/A:1023064908962",
+   "journaltitle": "Applied Categorical Structures",
+   "langid": "english",
+   "number": "1",
+   "pages": "69--94",
+   "persons": {
+    "author": [
+     {
+      "first": "Gordon",
+      "last": "Plotkin",
+      "lineage": ""
+     },
+     {
+      "first": "John",
+      "last": "Power",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Algebraic Operations and Generic Effects",
+   "type": "article",
+   "volume": "11"
+  },
+  "plotkinHandlersAlgebraicEffects2009": {
+   "booktitle": "Programming Languages and Systems",
+   "date": "2009",
+   "doi": "10.1007/978-3-642-00590-9_7",
+   "langid": "english",
+   "pages": "80--94",
+   "persons": {
+    "author": [
+     {
+      "first": "Gordon D.",
+      "last": "Plotkin",
+      "lineage": ""
+     },
+     {
+      "first": "Matija",
+      "last": "Pretnar",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Handlers of Algebraic Effects",
+   "type": "inproceedings",
+   "volume": "5502"
   },
   "polakowNaturalDeductionIntuitionistic1999": {
    "booktitle": "Typed Lambda Calculi and Applications",
@@ -7886,6 +8276,25 @@
    "type": "article",
    "url": "https://arxiv.org/abs/2401.17199",
    "urldate": "2026-08-02"
+  },
+  "wadlerPropositionsSessions2012": {
+   "booktitle": "Proceedings of the 17th ACM SIGPLAN International Conference on Functional Programming",
+   "date": "2012",
+   "doi": "10.1145/2364527.2364568",
+   "langid": "english",
+   "pages": "273--286",
+   "persons": {
+    "author": [
+     {
+      "first": "Philip",
+      "last": "Wadler",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM",
+   "title": "Propositions as Sessions",
+   "type": "inproceedings"
   },
   "walchAutomatedAmortisedAnalysis": {
    "date": "2026",
