@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: validate-spec
 description: Valider mécaniquement la spécification Verso et ses artefacts dérivés.
 ---
