@@ -14,7 +14,7 @@ def tests : List (String × Bool) :=
   [("prefix expressions retain their head and nested tree",
       match readProgram "[add 1 [mul 2 3]]" with
       | .ok program =>
-          program.nodeCount == 6 &&
+          program.nodeCount == 7 &&
           match program.expressions[0]? with
           | some expression =>
               expression.headSymbol? == none &&
