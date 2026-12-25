@@ -254,7 +254,6 @@ jobs:
         uses: ./.github/actions/setup-lean
         with:
           mathlib-cache: "false"
-          lake-check: "true"
 
       - name: Fetch Mathlib cache for the formal-chain workspace
         working-directory: spec/formal-chain
