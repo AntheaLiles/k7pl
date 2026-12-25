@@ -1,0 +1,343 @@
+<!--
+SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Complete migration plan: Lean 4.36, Veil, and K7PL verification
+
+**Status:** planning baseline; no migration work is claimed complete by this document.  
+**Target branch:** main  
+**Migration branch:** plan/lean-4.36-veil-migration  
+**Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
+**Scope:** the complete repository, its open pull requests and issues, documentation, licences, CI/CD, formal models, release and publication processes.
+
+## 1. Goal and completion contract
+
+Migrate K7PL to a single, coherent Lean-centred formal development, using Lean 4.36.0 as the target toolchain and Veil 2.x as the primary transition-system verification environment. Replace the active K Framework and TLC responsibilities only after their K7PL-relevant capabilities have been reimplemented and their results have been related to the new canonical definitions.
+
+This is a repository-wide migration, not a dependency bump. It includes source code, specifications, proofs, parsers, executable semantics, tests, models, CI/CD, release automation, security and supply-chain controls, project documentation, licensing metadata, open PRs and issues.
+
+The migration is complete only when all acceptance conditions below are evidenced on the same final commit:
+
+- Lean 4.36.0 is the sole supported project toolchain for maintained Lean workspaces.
+- Lean is the canonical definition of K7PL syntax, AST, typing and operational semantics.
+- The active K compiler/runtime/export pipeline and KLean-generated proof path have been removed after differential and refinement evidence has been accepted.
+- Veil checks all maintained transition-system families and all 40 registered profiles, including the 18 expected-positive and 22 expected-negative cases, with expected verdicts and recorded evidence.
+- The new Lean semantics, Veil abstractions, normative Verso specification and executable implementation are connected by explicit, proved or otherwise independently justified conformance/refinement relations.
+- The lexicon/ directory remains in the repository as a maintained lexical and language-reference area; it is not deleted or silently replaced.
+- Paperproof and the entire Paperproof-specific extraction workspace, dependency, generated data, visualisation path, scripts, tests, CI wiring and documentation have been removed. No Paperproof reference remains except an explicitly retained historical record where deletion would destroy provenance; any such record must be clearly marked obsolete and non-operative.
+- Every project-management Markdown file has been reviewed; affected files are updated, superseded files are removed only after their information and links are migrated, and the documentation graph has no broken internal links.
+- REUSE/SPDX licensing reflects the repository policy: project software under CeCILL 2.1 (CECILL-2.1), reusable K7PL libraries under CeCILL-C (CECILL-C), normative specification and documentation under CC-BY-4.0, infrastructure/configuration under CC0-1.0, and third-party material under its actual upstream licence. No third-party licence is overwritten or relicensed.
+- All CI/CD workflows, scripts, controllers, impact classification, release pipelines and scheduled automation have been reviewed and redesigned around the new assurance model. Required formal verification is blocking; no formal-semantics check may silently remain advisory or outside the required status gate.
+- All currently open PRs and issues have an explicit disposition and are either integrated, superseded/closed with rationale, or deliberately retained with a documented dependency and owner. No open item is ignored.
+- The final clean checkout can reproduce the required builds, tests, proofs, model checks, documentation and release evidence from pinned inputs.
+
+## 2. Architectural decisions and boundaries
+
+### 2.1 Canonical responsibilities
+
+| Concern | Canonical mechanism | Required boundary |
+|---|---|---|
+| Normative language commitments | Verso specification under spec/ | Defines claims and obligations; does not become an alternative executable semantics |
+| Lexical reference and source corpus | lexicon/ | Retained; reviewed as source/reference material and migration oracle |
+| Lexer, parser, concrete syntax and AST | Lean 4 parser/elaborator plus explicit K7PL AST | No hidden dependency on K runtime |
+| Typing, grades, effects and resource rules | Lean inductive definitions and theorems | Normative correspondence must be explicit |
+| Operational semantics | Lean relations and executable successor/evaluator functions | One canonical transition definition; executable and relational forms proved coherent |
+| General mathematical proofs | Lean kernel, Mathlib and CSLib | Axiom policy, proof provenance and dependency pins audited |
+| Finite protocol/state-space verification | Veil 2.x (Lace/Lasso/Lentil/UPDR as applicable) | Models are abstractions; their relation to Lean semantics must be stated and justified |
+| Generative and differential testing | Lean tests, Plausible and independent reference fixtures | Testing is not presented as proof |
+| Documentation and publication | Verso | No Paperproof extraction dependency |
+
+Do not reimplement all of K Framework or Matching Logic. Reimplement the capabilities actually used by K7PL and document the boundary. If a future requirement genuinely needs general symbolic rewriting or Matching Logic, open a separate design decision rather than smuggling in a partial clone.
+
+### 2.2 Semantics contract
+
+Define a canonical state type, labelled transition relation, executable successor enumeration and evaluator. Prove or test, as appropriate, that executable successors agree with the relational semantics. The minimum formal obligations are:
+
+- parser soundness and completeness against the accepted grammar;
+- agreement of independent readers where two-reader validation is required;
+- preservation of source positions and diagnostic categories;
+- AST well-formedness and elaboration correctness;
+- typing preservation and progress where the language design supports those theorems;
+- transition soundness and completeness for the executable successor function;
+- preservation of untouched configuration cells;
+- determinism/nondeterminism claims, evaluation strategy and evaluation contexts made explicit;
+- resource, grade, memory, capability and effect invariants;
+- correspondence between concrete Lean semantics and each Veil abstraction;
+- preservation of the relevant safety/liveness properties under abstraction, including stuttering and fairness assumptions.
+
+Do not assert bisimulation by default. Choose forward simulation, backward simulation, stuttering simulation, refinement map or bisimulation according to the actual abstraction and property class.
+
+### 2.3 Veil/TLA+ semantic safeguards
+
+The translation must explicitly preserve:
+
+- initial-state sets and nondeterministic choices;
+- simultaneous TLA+ next-state updates (capture old-state values before sequential Lean assignments);
+- [][Next]_vars stuttering behaviour;
+- weak fairness versus strong fairness, including action parameterisation and quantifier scope;
+- action enabledness and fairness assumptions;
+- finite domains, constants, bounds, symmetry/state constraints and deadlock policy;
+- safety invariants and temporal/liveness formulas;
+- expected negative traces, not merely non-zero process exit codes;
+- the distinction between bounded symbolic traces, exhaustive finite-state exploration and unbounded deductive proofs.
+
+Veil's support for weak/strong fairness and temporal checks is a promising fit, not a waiver of per-model translation validation.
+
+## 3. Repository-wide work plan
+
+### Phase 0 — Baseline, inventory and governance freeze
+
+- [ ] Record the exact base commit, default branch, branch protections/rulesets, required status checks and active workflows.
+- [ ] Run and archive the current root Lean build/tests/lint, proof workspace build, Verso checks/render, REUSE, security checks, K compile/smoke/export, and every TLC profile.
+- [ ] Resolve the existing discrepancy between the historical 37/40 checkpoint and the registered 40 profiles. Establish the actual current TLC result for all 40 profiles before using TLC as a migration oracle.
+- [ ] Inventory all Lake workspaces and manifests: root, proofs/, spec/formal-chain/, Paperproof workspace (for deletion), and any generated or nested workspace.
+- [ ] Inventory every .k, .tla, .cfg, .lean, test fixture, expected counterexample, generated artefact and reference in scripts/workflows.
+- [ ] Inventory all 108 Markdown files from the baseline tree; classify as normative specification, project governance, research record, architecture/plan, generated status, tool README, historical archive or obsolete duplicate.
+- [ ] Inventory all SPDX declarations, REUSE annotations, vendored code, generated files, dependency licences and licence texts.
+- [ ] Inventory every workflow, composite action, script, controller, scheduled job, release and publication pipeline; map each to an assurance claim and owner.
+- [ ] Create a migration evidence directory/schema recording commit, toolchain, dependencies, commands, inputs, bounds, expected/actual verdict, state/transition counts, logs and artifact hashes.
+- [ ] Establish a change freeze for semantic and model changes during baseline capture; any necessary correction must be separately recorded.
+
+**Exit gate:** a reproducible baseline and complete inventories exist; unresolved baseline failures are explicit and cannot be mistaken for successful migration.
+
+### Phase 1 — Lean 4.36.0 toolchain migration
+
+- [ ] Update root lean-toolchain and root lakefile.lean dependencies to compatible v4.36.0 revisions for Lean, Mathlib, CSLib and Verso.
+- [ ] Run and review scripts/bump-lean.sh; remove stale Paperproof-specific branches from this script as part of the planned deletion, not by preserving an isolated toolchain.
+- [ ] Regenerate and validate root lake-manifest.json; do not hand-edit dependency revisions.
+- [ ] Migrate proofs/ to the same Lean/Mathlib dependency baseline or consolidate it into the root workspace if that reduces duplicate workspace complexity without weakening isolation.
+- [ ] Audit spec/formal-chain/: either migrate it to 4.36.0 and make its purpose explicit, or archive/remove it if superseded. No maintained project workspace may remain silently pinned to 4.34 or another incompatible release.
+- [ ] Adapt Verso extensions to the Lean 4.36 docstring syntax/API changes, especially direct Lean.DocString.Syntax consumers.
+- [ ] Test JSON duplicate-key rejection and any String ordering/representation assumptions affected by Lean 4.36.
+- [ ] Rebuild all Lean targets with warnings as errors; run tests, linters, axiom audit, documentation checks and rendering.
+- [ ] Add lake check and lake comparator where their semantics fit the project's proof and theorem-reference architecture.
+- [ ] Pin the complete toolchain and dependency graph; record upstream revisions and compatibility rationale.
+- [ ] Update toolchain documentation, CHANGELOG, CI setup actions and dependency update automation.
+
+**Exit gate:** all maintained Lean workspaces build and test on 4.36.0; proof and documentation regressions are resolved; no K/TLC migration has yet been mixed into this version-bump commit series.
+
+### Phase 2 — Remove Paperproof dead-end completely
+
+- [ ] Delete tools/paperproof-export/, its Lake files, lockfile, toolchain and README.
+- [ ] Delete scripts/ci/build_proof_visualizations.py, its tests and every Paperproof-specific bump, validation, staging, extraction and export helper.
+- [ ] Remove the proof-visualisation Verso extension and its generated JSON observations/fixtures if their only provenance is Paperproof. Do not retain unsupported proof claims as if they were verified.
+- [ ] Remove Paperproof-specific imports, directives, manifests and rendering paths from spec/.
+- [ ] Remove Paperproof workspace handling from scripts/bump-lean.sh, .github/workflows/bump-lean.yaml, .github/workflows/verify.yaml, SBOM generation, OSV scanning, manifest validation, Deno controller code and all associated tests.
+- [ ] Simplify the SBOM/manifest inventory to the actual maintained workspaces; preserve complete dependency coverage for the remaining workspaces.
+- [ ] Remove Paperproof-specific annotations from REUSE.toml and regenerate licence inventory.
+- [ ] Update README, CHANGELOG, wiki, workflow documentation, roadmap, tool READMEs and project skills/rules.
+- [ ] Search the entire repository (including Markdown, comments, test fixtures and generated metadata) for Paperproof, paperproof, proof-visualization and obsolete workspace paths.
+- [ ] Retain only provenance that is genuinely needed to explain a historical decision; mark it non-operative and ensure it no longer describes current tooling.
+
+**Exit gate:** no active build, dependency, script, CI, licence or documentation path relies on Paperproof; no misleading proof visualisation claim remains.
+
+### Phase 3 — Lean-native language definition and frontend
+
+- [ ] Define the grammar inventory from lexicon/ and the normative specification; record every production, token, precedence rule, lexical boundary, refusal and diagnostic.
+- [ ] Preserve lexicon/ and its meaningful directory structure. Decide file-by-file which K source remains a historical reference, which content becomes a language-neutral grammar artefact, and which obsolete K-only syntax is retired.
+- [ ] Implement the lexer/token model in Lean with source spans and deterministic error reporting.
+- [ ] Implement a grammar-based/tree parser in Lean.
+- [ ] Implement the independent sequential/stream reader if the current two-reader assurance contract remains applicable; do not replace two independent algorithms with aliases to one parser.
+- [ ] Define the canonical inductive AST and elaboration pipeline.
+- [ ] Define pretty-printing/round-trip properties and malformed-input refusal behaviour.
+- [ ] Port all positive and negative parser/layer fixtures; add property-based generation with Plausible where useful.
+- [ ] Differentially compare old K readers/checkers and Lean readers over the frozen corpus before retiring the old path.
+- [ ] Preserve diagnostic positions and update syntax documentation and examples.
+
+**Exit gate:** parser conformance and negative-input behaviour are evidenced; all maintained language examples parse identically or have reviewed, documented semantic changes.
+
+### Phase 4 — Lean-native operational semantics and runtime
+
+- [ ] Inventory every K cell, configuration item, rewrite rule, evaluation context, strategy and side condition used by the K7PL K definitions and executable workflows.
+- [ ] Define typed Lean configuration structures and explicit state components.
+- [ ] Define the relational small-step semantics as the canonical transition relation.
+- [ ] Define executable successor generation and evaluation; prove agreement with the relation or document and test any intentionally partial executable procedure.
+- [ ] Define evaluation contexts/strategy and distinguish deterministic evaluation from nondeterministic protocol transitions.
+- [ ] Encode local rewrite rules and configuration updates without hidden implicit cell-framing assumptions.
+- [ ] Define typing, grades, effects, capabilities, memory ownership, budgets and resource accounting in the semantic layer where the normative language requires them.
+- [ ] Prove preservation/progress and resource/capability invariants to the extent justified by the current language design; record unproved obligations explicitly.
+- [ ] Reimplement the concrete CLI/runtime behaviour required by K7PL tests; avoid claiming full K backend equivalence where K7PL only uses a subset.
+- [ ] Differentially execute the frozen K example corpus and Lean evaluator; compare outputs, failures and traces.
+- [ ] Remove K compilation/runtime only after all active consumers are migrated and evidence has been reviewed.
+
+**Exit gate:** the Lean semantics is the single maintained operational definition; executable behaviour is connected to it; K is no longer required for maintained tests or runtime.
+
+### Phase 5 — Veil integration and complete model migration
+
+- [ ] Add Veil 2.x at an exact compatible revision for Lean 4.36.0; lock its dependencies and document native build prerequisites (including CVC5/Clang/LLVM requirements).
+- [ ] Establish reproducible local and CI commands for explicit-state checks, temporal checks, symbolic bounded checks, invariant synthesis and Lean proof integration.
+- [ ] Create a K7PL model wrapper/convention for state types, actions, invariants, temporal properties, fairness, finite parameters, bounds and expected counterexamples.
+- [ ] Port pilot models TLA-03 (fair scheduling), TLA-15 (replica convergence), TLA-07 (capability lifetime/revocation) and TLA-12 (reactive pipeline).
+- [ ] Validate weak/strong fairness translation, action quantification, stuttering and simultaneous-update semantics on dedicated regression models.
+- [ ] Port all 16 TLA model families and all 40 registered profiles, retaining 18 positive and 22 negative expectations.
+- [ ] Migrate historical D01 and R9 models/profiles or explicitly retire them with a documented rationale and preserved evidence; do not silently drop their coverage.
+- [ ] Preserve finite constants, bounds, symmetry, state constraints, deadlock checks and all imported modules.
+- [ ] For each positive profile, require the expected property to hold and the model checker to complete.
+- [ ] For each negative profile, require the exact expected property violation and a trace satisfying a trace-schema validator.
+- [ ] Compare TLC and Veil verdicts and, where meaningful, reachable-state/transition counts on equivalent encodings. Investigate every divergence.
+- [ ] Store machine-readable evidence per model/profile: source SHA, tool version, parameters, properties, fairness assumptions, bounds, result, state/transition counts, trace and artifact hashes.
+- [ ] Keep TLC as a temporary migration oracle until all profiles and temporal assumptions pass review; then remove TLC downloads, Java setup and TLC-only scripts from active CI.
+- [ ] Do not add Apalache/TLAPS or another checker by default; introduce only for a documented uncovered obligation.
+
+**Exit gate:** every maintained model/profile has a reviewed Veil implementation and expected result; the complete positive/negative matrix is green; TLC divergence register is empty or explicitly dispositioned.
+
+### Phase 6 — Refinement, conformance and proof assurance
+
+- [ ] Define abstraction/refinement maps between Lean configurations and each Veil model state.
+- [ ] State the simulation relation and whether it is forward, backward, stuttering, refinement-map based or bisimulation.
+- [ ] Prove initial-state correspondence and transition preservation for each model family.
+- [ ] Prove property preservation for the safety/liveness classes actually claimed; explicitly account for fairness and stuttering.
+- [ ] Link normative Verso clauses, Lean definitions/theorems, Veil models/properties, runtime tests and evidence records through stable identifiers.
+- [ ] Audit axioms, sorry, admit, unsafe declarations, native escapes and trusted external solvers. Make trusted boundaries explicit.
+- [ ] Use lake check and lake comparator for suitable theorem/solution modules; add independent theorem-statement comparison tests.
+- [ ] Keep finite-state evidence distinct from unbounded theorem claims and from concrete runtime conformance.
+- [ ] Produce a final assurance case: claim, argument, evidence, assumptions, defeaters and residual limitations.
+
+**Exit gate:** no maintained Veil property is presented as a property of the concrete language/runtime without an explicit, reviewed relation to canonical Lean semantics.
+
+### Phase 7 — CI/CD redesign
+
+- [ ] Replace the current split K/TLC semantics workflow with a Lean/Veil verification workflow.
+- [ ] Make formal semantics and required model verification blocking checks aggregated by the required CI OK status. Remove the current design in which the formal-semantics workflow can fail without blocking CI OK.
+- [ ] Redesign impact analysis around the new components: parser/AST, semantics/runtime, proofs, Veil models, spec/docs, dependencies, licences, CI and release.
+- [ ] Treat unknown paths, changed toolchain/manifests, changes to verification harnesses, changed model registries and changes to assurance links conservatively (full verification).
+- [ ] Separate fast PR feedback from mandatory merge gates and scheduled exhaustive verification; scheduled runs supplement, never replace, required PR checks.
+- [ ] Define required jobs: policy/preflight; format/lint; Lean build; unit/property/differential tests; proof/axiom audit; Veil safety/liveness; refinement/conformance; documentation/spec build; REUSE/licence; dependency/SBOM/vulnerability; actionlint/zizmor/gitleaks; release/package verification.
+- [ ] Make job dependencies and outputs explicit; eliminate dead jobs, duplicated classifiers, non-blocking shadow logic and status checks that can be skipped while reporting success.
+- [ ] Pin third-party Actions by immutable commit SHA; update action versions only with provenance and compatibility tests.
+- [ ] Pin Lean, Lake manifests, Veil, SMT solver, Java (only while TLC is retained), Deno/Python and external build tools.
+- [ ] Remove Java/TLC setup after TLC retirement; remove Paperproof-specific workspaces from manifest/SBOM/OSV handling.
+- [ ] Rework cache keys and cache trust boundaries for the unified Lean 4.36/Veil environment.
+- [ ] Produce signed/attested verification evidence and release provenance where supported.
+- [ ] Test workflow routing on representative path changes and event types; test cancellation, concurrency, permissions, fork PR behaviour and manual dispatch.
+- [ ] Keep permissions least-privilege, persist-credentials disabled where not required, and avoid exposing secrets to untrusted PR code.
+- [ ] Redesign release, Pages, Zenodo and scheduled toolchain-update flows to consume only the new canonical evidence.
+
+**Exit gate:** every required check is reliably invoked and blocks merge on failure; workflow impact routing is tested; release artefacts are tied to the exact verified commit.
+
+### Phase 8 — Project documentation and management files
+
+- [ ] Review every Markdown file in the baseline tree (108 at baseline) and every new Markdown file introduced during migration.
+- [ ] Update root README and onboarding instructions to describe Lean/Veil architecture and remove active K/TLC/Paperproof instructions.
+- [ ] Update wiki/HOME.md, understanding.md, layers.md, research.md, semantics.md, assurance.md, security.md, method.md, roadmap.md, STATUS.md, decisions.md, primitives.md, vocabulary.md, publishing.md and other affected wiki pages.
+- [ ] Rewrite models/README.md, TOOLCHAIN-CI.md, FORMAL-ARCHITECTURE.md, MODEL-DEPENDENCIES.md, CHAPTER-COVERAGE.md, OPEN-GATES.md, WORK-PLAN.md, REMEDIATION-ROADMAP-P0-P4.md, CHECKPOINT.md and model audit reports to reflect Veil and Lean as the maintained target.
+- [ ] Rewrite proofs/README.md, CHECKPOINT.md and FORMALIZATION-PLAN.md to distinguish canonical semantics, general proofs, finite model checking and refinement.
+- [ ] Update .github/workflows/README.md, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, LICENSE.md, skills, agent instructions and engineering rules.
+- [ ] Update every tools/scripts README and API description affected by removed K/TLC/Paperproof code.
+- [ ] Audit theoretical-project documents and research records; preserve historical claims with dates/status rather than silently rewriting past decisions.
+- [ ] Update generated status/coverage pages from machine-readable registries; never hand-edit generated facts.
+- [ ] Remove obsolete plans, duplicate checkpoints, superseded prompts and stale roadmaps only after extracting unresolved actions and provenance into the authoritative plan/decision log.
+- [ ] Run Markdown link checking and a repository-wide search for obsolete tool names, old versions, paths and contradictory architecture statements.
+- [ ] Ensure the documentation identifies what is proved, model-checked, tested, assumed and still open.
+
+**Exit gate:** every Markdown file has a recorded disposition; current docs describe the same architecture as code and CI; stale active instructions and broken links are absent.
+
+### Phase 9 — Licensing, SBOM and third-party compliance
+
+- [ ] Apply the policy in LICENSE.md consistently: software CECILL-2.1; reusable K7PL libraries CECILL-C; specification/docs CC-BY-4.0; infrastructure/configuration CC0-1.0.
+- [ ] Review each file by function, not extension. Scripts and generators are software; project plans and research content are documentation; workflow/config metadata is infrastructure.
+- [ ] Audit src/, tests/, tools/, scripts/, proofs/, lexicon/, spec/, models/, wiki/, .github/, .claude/, generated artefacts and all manifests.
+- [ ] Keep lib/ under CeCILL-C when it is reusable K7PL library material; decide whether any newly extracted semantic/parser library belongs there.
+- [ ] Remove obsolete Paperproof-specific REUSE annotations and SBOM records.
+- [ ] Preserve actual upstream licences for Lean, Mathlib, CSLib, Veil, SMT solvers, GitHub Actions and all third-party dependencies. Do not apply project licences to third-party source.
+- [ ] Review the existing Apache-2.0 files and either retain them with a justified upstream/compatibility basis or remove/relicense only when the project actually owns the relevant rights.
+- [ ] Re-run REUSE lint, SPDX validation, SBOM generation, dependency allow-list checks and licence compatibility review.
+- [ ] Regenerate the licence map in LICENSE.md from the actual tree and verify that the policy and inventory agree.
+- [ ] Check that the chosen CeCILL variant is compatible with every distributed dependency and release artefact; record any exception before publication.
+
+**Exit gate:** REUSE passes, all files have a valid licence assignment, third-party notices are accurate, and the SBOM describes the actual shipped toolchain.
+
+### Phase 10 — Open PRs/issues, release and final cutover
+
+- [ ] Review all open PRs/issues at migration start and refresh the list before cutover.
+- [ ] Rebase/evaluate each open PR against the migration branch; integrate its intent if still valid, or close it with a specific supersession rationale.
+- [ ] Resolve dependency-update PRs after the new workflows and dependency manifests are stable; do not merge updates that are superseded by the toolchain redesign.
+- [ ] Preserve and integrate the semantic decisions and research records carried by the open documentation PR.
+- [ ] Close all remaining migration-blocking issues/PRs or record an explicit, accepted exception with owner and rationale.
+- [ ] Update CHANGELOG, version metadata, citation metadata, Zenodo file list, release notes and publication workflows.
+- [ ] Run the full clean-room verification matrix on the exact candidate release commit.
+- [ ] Verify Pages/PDF/Zenodo publication from the final source and confirm generated artefacts identify the correct commit.
+- [ ] Remove obsolete K, KLean, TLC and Paperproof dependencies and CI paths only after their replacement gates have passed.
+- [ ] Publish a final migration report with changed architecture, removed components, evidence links, known limitations and residual risks.
+
+**Exit gate:** no unresolved open PR/issue is silently stranded; all required checks pass on the release commit; the old toolchain is removed from active maintenance.
+
+## 4. Open GitHub work at planning baseline
+
+The GitHub API returned no open issues at the planning snapshot. Seven open pull requests were found. Re-query before each disposition because this list is a snapshot, not a permanent inventory.
+
+| PR | Current subject | Required disposition |
+|---|---|---|
+| [#335](https://github.com/AntheaLiles/k7pl/pull/335) | Wiki lemma lots and thematic dossiers | Review and preserve the decision/research content in the canonical documentation; rebase against documentation redesign; merge if still valid, otherwise close only after migration of all unique content. |
+| [#343](https://github.com/AntheaLiles/k7pl/pull/343) | charset-normalizer update | Re-evaluate against the redesigned Python/CI dependency set; merge if still used and tests pass, otherwise close as superseded. |
+| [#344](https://github.com/AntheaLiles/k7pl/pull/344) | PyYAML update | Re-evaluate against the redesigned CI dependency set; merge if still used and tests pass, otherwise close as superseded. |
+| [#345](https://github.com/AntheaLiles/k7pl/pull/345) | pytest update | Re-evaluate against the retained test harness; merge if still used and tests pass, otherwise close as superseded. |
+| [#346](https://github.com/AntheaLiles/k7pl/pull/346) | certifi update | Re-evaluate against the retained Zenodo/publication tooling; merge if still used and tests pass, otherwise close as superseded. |
+| [#347](https://github.com/AntheaLiles/k7pl/pull/347) | click update | Re-evaluate against the retained SPDX/publication tooling; merge if still used and tests pass, otherwise close as superseded. |
+| [#349](https://github.com/AntheaLiles/k7pl/pull/349) | GitHub Actions updates | Evaluate each action update against the redesigned workflows; retain immutable SHA pins and update provenance. Merge only the relevant updates after CI/security validation. |
+
+No existing PR is to be merged or closed merely because this plan exists. Preserve author intent, review comments and dependency-update provenance.
+
+## 5. CI/CD target topology
+
+The desired logical pipeline is:
+
+1. **Preflight and policy:** event validation, permissions, branch/ref checks, toolchain/manifest consistency, registry validation, changed-path classification.
+2. **Fast quality:** formatting, lint, shell/Deno/Python checks, unit tests, parser/property tests.
+3. **Lean assurance:** complete maintained workspace build, theorem comparator, kernel replay/check, axiom/trust-boundary audit.
+4. **Semantic assurance:** executable-vs-relational semantics agreement, differential fixtures, parser agreement, runtime regression tests.
+5. **Veil assurance:** all required model families/profiles affected by the change; full matrix on semantic/toolchain/model registry changes and scheduled full runs.
+6. **Refinement assurance:** Lean-to-Veil abstraction checks, property preservation and evidence schema validation.
+7. **Specification/documentation:** Verso checks, HTML/PDF build, link integrity and generated status consistency.
+8. **Compliance/security:** REUSE, SPDX, SBOM, dependency allow-list, vulnerability scan, secret scan, actionlint and zizmor.
+9. **Release assurance:** exact commit verification, reproducible artefacts, attestations/provenance, Pages and Zenodo publication.
+
+A required aggregate gate must depend on every mandatory category. A skipped mandatory job, missing evidence artifact or classifier uncertainty must fail closed rather than yield success.
+
+## 6. Required migration evidence
+
+Every completed phase must link to evidence that includes:
+
+- source commit and exact file set;
+- Lean/Lake/Mathlib/CSLib/Veil and solver versions;
+- dependency manifests and action SHAs;
+- commands and environment prerequisites;
+- model/profile identifiers, finite bounds and fairness assumptions;
+- expected and actual verdicts;
+- state/transition counts where applicable;
+- counterexample traces for negative cases;
+- Lean theorem names and axiom/trust audit;
+- refinement relation and proof status;
+- CI run URL and artifact hashes;
+- known limitations and reviewer disposition.
+
+A green build alone is not evidence that the K/TLA+/Lean semantic correspondence is correct.
+
+## 7. Final acceptance checklist
+
+- [ ] All phases 0–10 have evidence-backed completion.
+- [ ] Lean 4.36.0 is the maintained project toolchain.
+- [ ] lexicon/ remains and its status is documented.
+- [ ] K Framework and KLean active paths are removed only after replacement acceptance.
+- [ ] All 16 TLA model families and 40 profiles are migrated and validated; D01/R9 are dispositioned.
+- [ ] Veil safety, liveness, weak/strong fairness, stuttering and negative traces are validated.
+- [ ] Lean semantics ↔ Veil models ↔ specification/runtime refinement is explicit and reviewed.
+- [ ] Paperproof is fully removed from active code, dependencies, CI, docs and metadata.
+- [ ] Every project Markdown file is reviewed and obsolete files are removed safely.
+- [ ] CeCILL/CC-BY/CC0/third-party licensing and REUSE/SBOM are consistent.
+- [ ] CI/CD is redesigned, fail-closed and all required verification blocks merge.
+- [ ] All open PRs and issues have a documented final disposition.
+- [ ] Release, documentation publication and evidence provenance are reproducible.
+
+## 8. Non-goals and safeguards
+
+- Do not claim general K Framework equivalence.
+- Do not claim bounded model checking proves unbounded behaviour.
+- Do not infer semantic equivalence from matching state counts alone.
+- Do not delete lexicon/.
+- Do not retain Paperproof because of sunk cost; remove the complete dead-end path.
+- Do not silently drop old models, counterexamples, project decisions or open PR content.
+- Do not relicense third-party code or dependencies under CeCILL.
+- Do not make formal verification advisory while describing it as a merge requirement.
+- Do not remove historical evidence before its unique information has been migrated and its provenance recorded.
