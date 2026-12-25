@@ -33,7 +33,7 @@ inductive Delimiter where
   | square | paren | brace
   deriving Repr, BEq, DecidableEq, Inhabited
 
-/-- The lexical atomClass of a non-delimiter atom. -/
+/-- The lexical category of a non-delimiter atom. -/
 inductive AtomClass where
   | symbol | train | number
   deriving Repr, BEq, DecidableEq
