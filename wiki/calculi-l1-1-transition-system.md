@@ -138,6 +138,14 @@ The interpreter translation adds a second trace issue. Its linear time channel m
 
 `models/FORMAL-ARCHITECTURE.md` requires an explicit `R_cfg` relation, a mapping from source events to target events, preservation of per-fibre and causal order, and a treatment of independent concurrent events. It also warns that forward simulation alone does not establish bisimulation, full abstraction or equivalence of all behaviours. TLA-08's fixed event constants and current bounded run do not discharge that correspondence.
 
+### 5.5 Global finality is not derivable from the current configuration
+
+C4 defines local terminal terms for sequential computations (`return v`, abstractions, type abstractions, tuples of computations and copatterns). The concurrent configuration is a multiset of fibres `p : c`, but the written global rules contain no transition that removes a fibre whose term is terminal and no explicit process-completion action. The mailbox map may also retain messages; `free` only applies to an empty mailbox, and no ownership rule ties mailbox disposal to process completion.
+
+The environment action currently identified by the LTS contract is the failure arm of `try`. There is no source transition for external message arrival. Therefore a fibre blocked on an empty mailbox may be deadlocked under a closed environment, or merely waiting for an external message under an open environment; the current transition relation cannot distinguish those cases. A configuration with no outgoing transition is quiescent by definition, but that alone does not establish successful global termination.
+
+Before defining `GloballyFinal`, the contract must decide at least: (1) whether all fibres must be locally terminal or removed; (2) whether residual messages are permitted, drained or discarded; (3) whether empty mailboxes must be freed and who owns them; (4) whether the environment is closed and which external inputs remain possible. These choices must not be hidden inside the quiescence predicate.
+
 ## 6. Open obligations — L1.1 is not closed
 
 - Define actor/process identifiers and message/event identity, including globally fresh occurrence identifiers distinct from event payloads; require disjoint occurrence sets before composing forked branch traces.

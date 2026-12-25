@@ -93,6 +93,11 @@ $$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
 de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
 dont l'environnement n'a pas encore fourni d'entrée ; ces cas ne sont pas équivalents.
 
+Aucun prédicat générique de terminaison globale n'est fixé ici : chaque instance doit préciser le cycle de vie des
+processus, le sort des messages résiduels et la fermeture de l'environnement. Dans les règles actuelles,
+$`\mathsf{environment}(e)` ne couvre que la défaillance de $`\mathsf{try}` ; aucune transition d'arrivée de message
+externe n'est définie.
+
 Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
 $`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence
 d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
