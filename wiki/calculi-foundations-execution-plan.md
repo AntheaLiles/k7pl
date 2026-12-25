@@ -3,392 +3,136 @@ SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# K7PL — Plan d'exécution de la PR #352
+# K7PL — Calculi foundations execution plan
 
-Date de planification : 2026-12-25
-Statut : plan proposé, aucune tâche d'exécution de ce document n'est autorisée à ce stade.
-Référence de détail : [feuille de route calcul par calcul](calculi-foundations-roadmap.md).
-Audit factuel des actions réellement requises : [audit documentaire probant L1–L7](calculi-foundations-evidence-audit.md).
+Planning baseline: 2026-12-25  
+Current status: L1.1 has started; L1.2–L7 remain unstarted.  
+Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).  
+Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).  
+L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
 
-## 1. Objet et règle de pilotage
+## 1. Governance
 
-Ce document transforme les tâches encore ouvertes de la feuille de route en lots
-ordonnés par impact potentiel sur la spécification. Il ne modifie pas les statuts
-épistémiques et ne vaut ni preuve, ni correction de la spécification, ni décision
-d'architecture. Les 93 tâches ouvertes relevées dans la feuille de route sont
-conservées comme inventaire détaillé. Le présent plan en fixe l'ordre, les
-dépendances, les livrables et les critères de sortie.
+This plan orders the remaining work by potential impact on the normative specification. The 93 open items counted in the initial roadmap remain the detailed inventory. The lots below group them by semantic dependency, deliverable and acceptance condition.
 
-L'ordre privilégie l'effet sur la sémantique et sur les revendications centrales
-de K7PL, pas la facilité d'implémentation. Une tâche de documentation ne ferme
-pas une obligation de démonstration. Toute opportunité du rapport reste une
-démonstration obligatoire. Les tâches conditionnelles doivent d'abord produire
-une décision explicite et motivée ; elles ne peuvent disparaître par simple
-omission.
+No lot is closed by a literature citation, a prose explanation, a sketch, or a bounded model check alone. Every claim must be matched to the evidence class that supports it: Lean proof, mathematical proof, bounded model checking, runtime experiment, or documentary comparison. No result established for a source calculus transfers automatically to K7PL.
 
-Chaque résultat reçoit un statut distinct : hérité, adapté, analogue, conjecturé,
-conditionnel, démontré, réfuté ou hors périmètre. « Démontré » exige un énoncé,
-des hypothèses, un artefact reproductible, un résultat observé et des limites.
-Un test ou un model-checking borné ne devient pas une preuve générale.
+## 2. Priority order
 
-## 2. Ordre global par impact
+### L1 — Transition semantics and property logic (critical)
 
-| Rang | Lot | Impact potentiel | Dépendances dominantes |
-|---|---|---|---|
-| 1 | L1 — Sémantique des transitions et logique de propriétés μ | Critique : détermine ce que K7PL peut spécifier et garantir | Sémantique opérationnelle, labels, états et transitions |
-| 2 | L2 — Équivalences et traduction λ vers π | Critique : détermine la validité de l'emprunt du calcul de processus | L1, définitions de contexte et d'observation |
-| 3 | L3 — Types, sessions, linéarité et calculs de processus constitutifs | Très élevé : détermine sûreté, absence de blocage et fidélité des protocoles | L1 et L2, règles de typage |
-| 4 | L4 — Substrat fonctionnel, gradation, effets et contrôle | Très élevé : détermine la cohérence du noyau de calcul | Sémantique λ, grades, substitutions et handlers |
-| 5 | L5 — Modèles concurrents, temporels et sémantiques voisins | Élevé : borne les garanties de concurrence, temps et faute | L1 à L3 |
-| 6 | L6 — Calculs voisins, études de cas et démonstrations comparatives | Moyen à élevé : teste la portée des abstractions et les choix de conception | Lots précédents selon chaque étude |
-| 7 | L7 — Frontières, exclusions, bibliographie et consolidation éditoriale | Structurant : évite les revendications indues et rend la spec défendable | Résultats stabilisés de L1 à L6 |
+**Current status:** L1.1 in progress. The anchor in C1 and the cautious temporal paragraph in C3 already exist; do not rewrite them.
 
-## 3. Lots d'exécution
+1. Define the complete state space: sequential and concurrent configurations, process/mailbox state, arena state, event trace and initial-state contract.
+2. Define a labelled transition system, its action alphabet and erasure to the current unlabelled reduction.
+3. Decompose the current big-step `parallel`/`vmap` rules into elementary interleaving transitions.
+4. Define local terminality, global finality, quiescence, deadlock, infinite execution and silent divergence separately.
+5. Define observations, barbs if needed, traces, contexts, strong/weak bisimulation and congruence.
+6. Select the property-logic fragment actually required by K7PL: syntax, interpretation, positivity, μ/ν fixed points and modalities.
+7. Decide whether alternation, name quantification, data operators or spatial operators are required by a concrete property.
+8. Define safety, liveness, progress, starvation and weak/strong fairness over explicit enabled transitions and executions.
+9. Keep `next` discrete as currently stated. Dense or continuous time is a separate extension.
+10. Establish decidability bounds for the chosen logic and transition-system class; construct witness models, counterexamples and reproducible checks.
 
-### L1 — Sémantique des transitions et logique de propriétés μ
+**Acceptance:** a complete LTS contract and rule mapping; justified property fragment; explicit fairness and environment assumptions; reproducible positive and negative models; no unsupported transfer of Hennessy–Milner, Janin–Walukiewicz, automata or parity-game results.
 
-Objectif : définir le modèle de transition auquel se rapportent les propriétés
-de sûreté, de vivacité, de famine et d'équité, puis déterminer le fragment logique
-effectivement utilisé par K7PL.
+### L2 — Equivalences and λ-to-π translation (critical)
 
-Travaux :
-- L1.1 Définir les configurations, états, labels d'action, transitions internes,
-  transitions observables, états terminaux et divergence.
-- L1.2 Définir observation, barbe, trace, contexte, bisimulation forte et faible,
-  congruence et équivalence observationnelle. Distinguer les relations utilisées
-  par la spec au lieu de les traiter comme synonymes.
-- L1.3 Fixer la syntaxe du fragment μ : variables propositionnelles, connecteurs,
-  modalités, points fixes μ/ν, positivité, environnements et sémantique.
-- L1.4 Trancher et justifier quantification sur noms, alternance, spatialité et
-  éventuels opérateurs de données. Délimiter les fragments LTL, CTL et CTL* utiles.
-- L1.5 Définir sûreté, vivacité, famine, équité faible et équité forte sur les
-  transitions. La justice doit être définie sur les événements activables et les
-  exécutions, pas seulement nommée.
-- L1.6 Raccorder le délai à l'opérateur suivant sur les seuls modèles discrets.
-  Traiter séparément toute sémantique à temps dense ou continu.
-- L1.7 Déterminer les bornes de décidabilité et les hypothèses de finitude.
-  Situer alternance, automates d'arbres et jeux de parité sans inférer une
-  équivalence de K7PL non établie.
-- L1.8 Réaliser les démonstrations obligatoires : propriétés représentatives,
-  modèles de transition, model-checking, contre-exemples et propriété exigeant
-  une alternance supérieure.
+1. Fix each source λ fragment actually used: pure, linear/affine, polymorphic, control and evaluation strategy.
+2. Fix the π target: synchronous/asynchronous communication, restriction, names, replication, structural congruence and observations.
+3. Define adequacy over complete configurations (term, arena state and trace).
+4. Separate type preservation, forward simulation, backward simulation, bisimulation, observational equivalence and full abstraction.
+5. Assess Gorla's five criteria independently: compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity.
+6. Give a constructor-by-constructor encoding, proofs and counterexamples.
+7. Treat Böhm trees, Lévy–Longo trees and Lassen's normal-form bisimulation only under an explicit observation and evaluation strategy.
+8. Compare typed, linear and asynchronous π fragments only where K7PL's channel discipline requires it.
 
-Livrables : chapitre 6 corrigé ; glossaire formel des relations ; grammaire et
-sémantique du fragment ; modèles et fichiers de vérification reproductibles ;
-contre-exemples ; tableau des propriétés et hypothèses.
+**Acceptance:** a defined encoding with criterion-by-criterion evidence and a precise boundary on every fidelity claim.
 
-Critère de sortie : chaque propriété revendiquée possède une définition exacte,
-un domaine d'interprétation, des hypothèses et une preuve ou un statut ouvert.
-Les résultats bornés sont explicitement bornés. Les correspondances temporelles
-de type ne sont pas déclarées théorèmes sans preuve.
+### L3 — Session types, linearity and process calculi (very high)
 
-### L2 — Équivalences et traduction λ vers π
+1. Prove type preservation for K7PL's session encoding.
+2. Separate protocol duality, local/global progress, deadlock freedom, starvation freedom and termination under fairness.
+3. Prove the simulation between the static dependency graph and dynamic wait-for graph, rule by rule; retain cyclic counterexamples outside the hypotheses.
+4. Decide whether leftover typing and graded channel sharing are adopted, adapted or excluded.
+5. Construct and verify the proposed psi-calculus instance: equivariance, sorts, compatibility predicates and subsort relation.
+6. Prove join-pattern coverage and determinism; measure matching cost on a declared workload.
+7. Separate choreography from orchestration and global types from global states; prove projection or provide a counterexample.
 
-Objectif : déterminer précisément ce que la traduction K7PL vers le π-calcul
-préserve, réfléchit et observe.
+**Acceptance:** explicit session guarantees, type preservation and graph simulation under stated hypotheses; checked psi-calculus obligations; reproducible join demonstration.
 
-Travaux :
-- L2.1 Fixer le calcul λ de référence pour chaque couche : fragment pur,
-  linéaire/affine et polymorphique éventuel. Justifier le choix entre λ simplement
-  typé, système F ou fragment propre.
-- L2.2 Définir β-réduction, substitution sans capture, évaluation et formes
-  normales. Distinguer les propriétés classiques héritées de celles à établir
-  sous gradation et concurrence.
-- L2.3 Définir la syntaxe et la sémantique π effectivement ciblées : noms,
-  restriction, communication, synchronie/asynchronie, LTS, observation,
-  congruence et bisimulation faible.
-- L2.4 Définir les cinq notions d'égalité/équivalence déjà employées dans K7PL :
-  rejeu, identité de Nerode graduée, équivalence comportementale polymorphe,
-  relation logique de session et bisimilarité. Établir leurs relations sans
-  les fusionner.
-- L2.5 Formaliser les critères de Gorla : compositionnalité, invariance par noms,
-  correspondance opérationnelle, réflexion de divergence et sensibilité au succès.
-  Évaluer chaque critère séparément et préciser les variantes retenues.
-- L2.6 Produire un encodage témoin constructeur par constructeur. Pour chaque
-  propriété non satisfaite, produire un contre-exemple minimal et qualifier
-  l'encodage comme prouvé, conditionnel, partiel ou ouvert.
-- L2.7 Démontrer les propriétés du fragment séquentiel : comparer les égalités
-  de Böhm et de Lévy–Longo à la bisimilarité en forme normale avide de Lassen ;
-  définir des exemples discriminants d'équivalence observationnelle.
-- L2.8 Comparer les fragments π typés, linéaires et asynchrones pertinents pour
-  le partage de canal et les coûts d'implémentation distribués.
+### L4 — Functional substrate, grades, effects and control (very high)
 
-Livrables : définitions d'équivalence ; tableau Gorla ; traduction formelle ;
-preuves de correspondance ; contre-exemples ; exemples d'équivalence
-observationnelle ; matrice des propriétés préservées.
+1. Specify the exact λ fragments used by K7PL, including grammar, typing, reduction and evaluation strategy.
+2. Instantiate relevant C2 metatheory schemas: substitution commutation, translation preservation, induction/coinduction, termination/productivity, coherence and refinement.
+3. Separate coeffects, grades, modes, effects and time costs; verify composition laws on actual K7PL operations.
+4. Establish the CBPV/F ⊣ U correspondence and its thunkability conditions.
+5. Verify algebraic-effect and handler signatures/laws, including scoped effects.
+6. Prove transformer-monoid laws and normal-form claims; give counterexamples outside assumptions.
+7. Bound λμ, shift/reset, explicit substitutions, differential λ, κ-calculus, combinatory logic and dependent Π to fragments actually used; otherwise record a reasoned exclusion.
 
-Critère de sortie : aucune occurrence d'« encodage », de « plongement », de
-« préservation » ou d'« équivalence » ne dépasse ce que les critères et les
-preuves établissent.
+**Acceptance:** coherent functional core; instantiated metatheory obligations; proofs/counterexamples for each adopted mechanism; explicit separation of inherited results and K7PL adaptations.
 
-### L3 — Types, sessions, linéarité et calculs de processus constitutifs
+### L5 — Concurrent, temporal and neighbouring semantics (high)
 
-Objectif : établir les garanties que la spec attribue aux disciplines de ressources,
-aux sessions et aux calculs de processus directement empruntés.
+1. Distinguish the original actor model, later Agha-style models and industrial Erlang/OTP semantics.
+2. Source the actor, CSP/Hoare and Pony claims that remain in C4.
+3. Define fairness over transitions; separate scheduler fairness, memory propagation, message delivery and environment assumptions.
+4. Bound the Petri-net analogy: markings, atomic transitions, partial orders and join patterns.
+5. Separate deterministic delay, dense/continuous time and exponential rates; PEPA is a performance model, not a deadline guarantee.
+6. Separate probability from scheduling nondeterminism; retain probabilistic calculi outside the core unless the scope is reopened.
+7. Compare CCS/CSP/π only for labels, silent actions, hiding, divergence, traces, failures and congruence actually used.
+8. Treat ambients/authority/arenas, name fusion, bigraphs and CHAM as targeted contrasts, not automatic K7PL sublanguages.
 
-Travaux :
-- L3.1 Construire une démonstration complète propositions-as-sessions et une
-  traduction d'un terme/session dans le fragment linéaire gradué.
-- L3.2 Transformer l'argument d'absence de blocage des sessions en obligation
-  prouvable. Définir la simulation requise, conserver le contre-exemple cyclique
-  et produire un cas positif et un cas hors fragment.
-- L3.3 Comparer sessions graduées, leftover typing et partage de canal. Décider
-  explicitement si le partage gradué est repris, adapté ou écarté.
-- L3.4 Vérifier les conditions de l'instance psi-calcul revendiquée. Produire
-  une instance minimale mécanisée et établir les propriétés effectivement héritées,
-  ou un contre-exemple à une condition manquante.
-- L3.5 Formaliser le join-calcul retenu : couverture exhaustive, localité,
-  déterminisme, coût d'appariement et distinction entre réflexion join et
-  homoiconicité des macros.
-- L3.6 Démontrer une jonction exhaustive, contrôler le déterminisme, mesurer
-  le coût d'appariement et comparer à join reçu.
-- L3.7 Distinguer chorégraphie et orchestration, types globaux et états globaux,
-  ainsi que les garanties des projections. Démontrer une projection statique
-  correcte et un contre-exemple dynamique.
+**Acceptance:** sourced lineage, explicit fairness and time assumptions, and no transfer of guarantees across distinct models.
 
-Livrables : preuves de typage et de progrès ; simulation ; exemples de blocage ;
-instance psi ; démonstrateur join ; protocole multiparty et contre-exemple ;
-tableau des garanties héritées.
+### L6 — Neighbouring calculi and case studies (medium/high)
 
-Critère de sortie : les garanties d'absence de blocage, de progrès et de
-préservation sont associées à des hypothèses explicites et à des preuves.
-Une propriété d'un calcul source n'est pas transférée par analogie.
+1. Resolve the C4/C7 Datalog scope tension: language extension or descriptive case study.
+2. Define the relation domain, order, height, immediate-consequence operator and monotonicity hypotheses.
+3. Source and prove stratified negation only if retained.
+4. Build a minimal reproducible naïve and semi-naïve engine with rule/data fixtures and per-round deltas.
+5. Measure rounds, locality/accesses, fact volume, coercion cost and memory on declared datasets.
+6. Treat provenance/semiring annotations only if in scope; otherwise explicitly exclude them.
+7. Tie destinations/property, refinements, chord diagrams, graded parametricity and differential λ to a concrete K7PL claim or remove nominal comparisons.
 
-### L4 — Substrat fonctionnel, gradation, effets et contrôle
+**Acceptance:** explicit scope decision, reproducible engine, termination proof under exact hypotheses, measured results and limits.
 
-Objectif : stabiliser le noyau fonctionnel et les mécanismes de calcul qui
-conditionnent l'interprétation des couches.
+### L7 — Boundaries, exclusions, bibliography and editorial consolidation (structural)
 
-Travaux :
-- L4.1 Situer la couche 3 face au λ simplement typé et au système F ; préciser
-  la portée et les limites de la paramétricité de Reynolds.
-- L4.2 Établir la généalogie des coeffects et des systèmes gradués. Définir
-  composition contextuelle, coût temporel et zone comme mode ; démontrer
-  un cas distinct de Granule et un cas de coïncidence.
-- L4.3 Situer CBPV : adjonction F ⊣ U, thunkabilité et rapport entre suspension
-  et grades. Produire la matrice des suspensions licites par grade.
-- L4.4 Compléter la théorie des effets algébriques et handlers : Eff, Koka,
-  effets à portée, algèbres hefties et condition de factorisation.
-- L4.5 Démontrer le monoïde des transformateurs, les formes normales, la
-  décidabilité revendiquée et les projections temporelles opposées.
-- L4.6 Borner les calculs de contrôle : λμ, λ̄μμ̃, shift/reset et reprise des
-  handlers. Démontrer un handler repris au plus n fois, indexé par un grade.
-- L4.7 Analyser les substitutions explicites λσ, le contre-exemple de Melliès
-  sur la normalisation et l'invariant de portée K7PL. Produire un exemple
-  de substitution et de macro sans capture.
-- L4.8 Comparer λ de ressources et λ différentiel : multi-ensembles,
-  contraction graduée, somme de grades et termes. Démontrer un exemple
-  différentiel lié au budget et à la sensibilité quantitative.
-- L4.9 Distinguer motif de jonction, motif de filtrage et motif @. Définir
-  l'appariement et démontrer les conditions de confluence, déterminisme
-  et couverture exhaustive.
-- L4.10 Évaluer le κ-calcul et compiler un fragment de trains concaténatifs
-  sans abstraction d'ordre supérieur.
-- L4.11 Évaluer la compilation sans lieurs par logique combinatoire et
-  combinateurs catégoriques. Démontrer un fragment typé vers une machine
-  abstraite ; expliciter le lien revendiqué avec la voie Wasm.
-- L4.12 Désambiguïser Π dépendant et π processus. Démontrer un grade dépendant
-  sous contexte annulé et délimiter explicitement l'absence de calcul λΠ général.
+1. Resolve remaining notation collisions with occurrence, meaning, context and notation decision; do not repeat distinctions already fixed in C1.
+2. Add primary-source references only where a specific K7PL passage uses them.
+3. Add missing sources for Gorla, Apt–Blair–Walker, Bancilhon–Ramakrishnan and actor lineage if the corresponding work is retained.
+4. Reconcile uncited-reference decisions with actual citations.
+5. Regenerate `tools/SpecBib.lean` through the repository generator; never edit generated output manually.
+6. Produce the calculus × chapter × status × evidence matrix and the reproducibility dossier.
 
-Livrables : définitions opérationnelles et de typage ; preuves ou contre-exemples ;
-matrices de grades et de suspension ; programmes témoins ; comparaison aux
-systèmes cités ; corrections des chapitres 1 à 5.
+**Acceptance:** coherent bibliography, traceable primary citations, non-redundant glossary and claim/evidence matrix.
 
-Critère de sortie : chaque mécanisme possède une sémantique cohérente avec
-les règles de typage. Les propriétés classiques sont redémontrées lorsqu'elles
-ne sont pas transportables sous les extensions de K7PL.
+## 3. Dependencies
 
-### L5 — Modèles concurrents, temporels et sémantiques voisins
+- L1 precedes claims about observations, temporal logic, fairness and equivalence.
+- L2 depends on L1's transition and observation contracts.
+- L3 depends on L1 and L2.
+- L4 may specify the functional core in parallel, but preservation claims depend on L1/L2.
+- L5 depends on the state/action and observation distinctions from L1–L3.
+- L6 follows stabilization of the compared formalisms.
+- L7 is maintained continuously and closed after L1–L6.
 
-Objectif : tester les frontières du modèle K7PL par comparaison avec les
-formalismes concurrents qui structurent ses revendications.
+## 4. Common evidence protocol
 
-Travaux :
-- L5.1 Séparer modèle d'acteurs de Hewitt/Agha et modèle industriel Erlang/OTP.
-  Définir ou écarter liens, moniteurs, supervision, redémarrage, réception
-  sélective et modèle de faute.
-- L5.2 Raccorder boîte aux lettres et rejeu aux configurations/réceptionnistes
-  d'Agha. Définir l'équité sur transitions et réaliser l'encodage d'un acteur
-  K7PL dans π asynchrone sous hypothèses explicites.
-- L5.3 Exposer support fini, fraîcheur, équivariance et abstraction nominale.
-  Démontrer un nom frais consommé linéairement, sans capture, avec invariant.
-- L5.4 Borner l'analogie avec les réseaux de Petri : marquages, tenseur,
-  jonction/tir atomique, ordre partiel, pomsets et structures d'événements.
-  Produire un dépliage et comparer accessibilité et complexité.
-- L5.5 Distinguer délai déterministe et taux exponentiel, TeCCS/TiCCS/TCCS
-  et PEPA. Démontrer séparément un délai borné avec automate temporisé/TCTL
-  et une estimation de performance PEPA.
-- L5.6 Distinguer probabilité interne et non-déterminisme d'ordonnancement.
-  Démontrer une élection presque sûre sous tout ordonnanceur, séparée
-  des garanties déterministes.
-- L5.7 Comparer CCS et CSP : bisimulation forte/faible, image-finitude,
-  τ, rendez-vous, alphabet, hiding, divergence et raffinements.
-  Produire les exemples de caractérisation modale et de traces/échecs/divergence.
-- L5.8 Comparer ambient, autorité ambiante et arène. Démontrer une propriété
-  d'isolation/franchissement de frontière ou produire un contre-exemple.
-- L5.9 Distinguer fusion de noms de Parrow–Victor et fusion générique.
-  Démontrer un exemple lieur unique/fusion globale et analyser localité,
-  linéarité et hyperéquivalence.
-- L5.10 Définir τ, divergence et équivalence faible ; rendre les pas internes
-  d'élaboration/tick inobservables et vérifier les lois τ.
-- L5.11 Situer bigraphes, place graph, link graph, RPO et congruence dérivée.
-  Démontrer un exemple de dérivation d'équivalence de réécriture.
-- L5.12 Comparer CHAM et modèle local K7PL sur une même jonction, avec coût
-  d'appariement visible.
+Every demonstration receives a stable identifier and records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
 
-Livrables : modèles exécutables ; encodages ; mesures et contre-exemples ;
-preuves nominales ; automates temporisés et modèles PEPA ; comparatifs CCS/CSP ;
-corpus de tests des frontières de concurrence.
+A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refinement proof are different evidence classes. They must not be reported as interchangeable.
 
-Critère de sortie : les garanties de concurrence, de temps, de probabilité,
-de faute et d'isolation sont séparées. Aucun taux n'est présenté comme délai
-garanti et aucun résultat probabiliste comme garantie déterministe.
+## 5. Current execution ledger
 
-### L6 — Calculs voisins, études de cas et démonstrations comparatives
+| Work item | Status | Evidence |
+| --- | --- | --- |
+| Initial evidence audit and plan | Published | PR #352 documentation |
+| Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
+| L1.1 — LTS contract | In progress | `def:lts-k7pl` and dedicated work record |
+| L1.2 onward | Not started | Awaiting L1.1 completion |
+| L2–L7 | Not started | Awaiting dependencies and review |
 
-Objectif : vérifier que les abstractions K7PL sont réellement distinctes des
-formalismes voisins et que les études de cas reposent sur des bases explicites.
-
-Travaux :
-- L6.1 Comparer destinations/propriété : âges, trous, preuve Coq, grades,
-  arènes, obligations et capacités Pony. Démontrer l'unification destination-grade
-  sur une écriture vers un trou.
-- L6.2 Ancrer l'étude de cas III dans Datalog. Situer point fixe monotone,
-  évaluation semi-naïve, négation stratifiée et provenance par semi-anneaux.
-  Construire un moteur minimal et comparer naïf/semi-naïf, cas stratifié
-  et compte de provenance au budget du solveur.
-- L6.3 Nommer les trois raffinements K7PL et leurs relations. Évaluer
-  Back/Morgan et raffinement équitable ; distinguer raffinement catégorique.
-  Démontrer une simulation préservant l'équité et un contre-exemple sans prémisse.
-- L6.4 Déterminer si les diagrammes de cordes sont illustrations ou preuves.
-  Si une preuve graphique est revendiquée, établir une composition de
-  motifs/sessions et sa cohérence.
-- L6.5 Comparer paramétricité graduée et non-interférence séquentielle/
-  concurrente par un exemple discriminant.
-- L6.6 Comparer la dérivation différentielle d'un programme simple au coût
-  et au budget K7PL, si non traitée en L4.8.
-
-Livrables : démonstrateurs des études de cas ; moteurs et scripts reproductibles ;
-preuves de raffinement ; exemples diagrammatiques ; tableaux de différences
-et de limites.
-
-Critère de sortie : chaque étude de cas identifie son formalisme de référence,
-ses hypothèses, ses mesures et ce qu'elle permet réellement de conclure.
-
-### L7 — Frontières, exclusions, bibliographie et consolidation éditoriale
-
-Objectif : supprimer les ambiguïtés restantes et aligner la prose sur les résultats
-effectivement établis.
-
-Travaux :
-- L7.1 Désambiguïser les emplois de μ, Π/π, σ/Σ/ς, les motifs, CSP,
-  restriction/hiding, ambient/autorité/arène, divergence, taux/durée et
-  chorégraphie/orchestration.
-- L7.2 Dire explicitement que K7PL n'implémente pas le ς-calcul d'objets
-  d'Abadi–Cardelli ; distinguer rangées et lentilles ; documenter les rangées
-  graduées comme construction propre.
-- L7.3 Borner la linéarité comme discipline classique de ressource ; exclure
-  toute revendication quantique sans sémantique quantique.
-- L7.4 Distinguer les quatre homonymes ρ et ne pas leur attribuer une théorie
-  transversale. Décider explicitement si la réécriture de motifs devient normative.
-- L7.5 Documenter les absences de fusion, logique combinatoire et autres
-  calculs hors périmètre. Une absence n'est pas une opportunité de démonstration.
-- L7.6 Compléter et contrôler les références primaires pour chaque filiation.
-  Vérifier clés, métadonnées, citations en contexte et absence d'entrées orphelines.
-- L7.7 Réviser la prose : aucune formulation conditionnelle ne doit masquer
-  une obligation ; aucune parenté ne doit être décrite comme héritage prouvé.
-- L7.8 Mettre à jour la matrice de couverture calcul × chapitre × statut × preuve.
-- L7.9 Vérifier les critères transversaux : congruence des équivalences,
-  coût d'implémentation distribué et compatibilité affine/linéaire.
-- L7.10 Publier le dossier de reproductibilité : versions, commandes, artefacts,
-  résultats, contre-exemples, limites et liens CI.
-
-Livrables : matrice de couverture complète ; bibliographie vérifiée ; glossaire ;
-prose consolidée ; dossier de preuve et de reproductibilité.
-
-Critère de sortie : chaque revendication de la spec est reliée à une source,
-une définition et une preuve, ou explicitement marquée comme adaptée,
-analogue, conjecturée, conditionnelle, réfutée ou hors périmètre.
-
-## 4. Dépendances et règles d'ordonnancement
-
-- L1 précède toute validation de propriétés, d'équité, de temporalité ou
-  d'équivalence comportementale.
-- L2 dépend des définitions d'observation, de congruence et de transition de L1.
-- L3 dépend de L1 et L2 pour les preuves de progrès, de fidélité et de session.
-- L4 peut avancer sur les définitions du noyau λ, mais ses revendications de
-  préservation doivent attendre les relations de L1/L2.
-- L5 dépend des sémantiques stables des lots L1 à L3 ; les comparaisons
-  descriptives peuvent être préparées, mais aucune garantie ne peut être transférée.
-- L6 est exécuté après stabilisation des formalismes qu'il compare.
-- L7 est consolidé en continu pour les références, mais sa clôture intervient
-  après L1 à L6.
-
-Une tâche peut être préparée en parallèle si elle ne dépend pas d'une définition
-ouverte. Elle ne peut être déclarée close avant la levée de ses dépendances.
-Tout contre-exemple qui invalide une prémisse remonte au lot qui la porte.
-
-## 5. Protocole commun de démonstration
-
-Chaque démonstration doit fournir :
-1. Identifiant stable et question précise.
-2. Énoncé formel, domaine, hypothèses et conventions.
-3. Référence primaire et justification de son emploi.
-4. Artefact minimal : preuve Lean, modèle de transition, modèle TLC,
-   programme, test différentiel ou exemple analytique reproductible.
-5. Version des outils, commande exacte et données d'entrée.
-6. Résultat attendu, résultat observé et statut.
-7. Contre-exemple ou analyse des limites, y compris les hypothèses non satisfaites.
-8. Lien vers les fichiers, commit et exécution CI.
-9. Conséquence documentaire : phrase ajoutée, corrigée, restreinte ou retirée.
-
-Une preuve Lean, un model-checking borné, un test d'exécution et une preuve
-de raffinement sont des catégories distinctes. Les résultats ne sont pas
-substituables les uns aux autres.
-
-## 6. Garde-fous de réalisation
-
-- Aucune tâche de ce plan n'est exécutée par son ajout à la PR.
-- Aucun statut de la spec n'est changé sans artefact et revue du résultat.
-- Les modifications de la spec sont réalisées par lots atomiques, après validation
-  des définitions et des critères de sortie du lot correspondant.
-- Les résultats négatifs sont conservés : un contre-exemple est un livrable,
-  pas un échec à dissimuler.
-- Les références sont vérifiées sur les sources primaires ; les notices
-  bibliographiques ne servent pas de preuve d'une propriété mathématique.
-- Les démonstrations destinées à l'architecture Lean cible sont coordonnées
-  avec la PR #350 sans introduire K ou TLC comme dépendance pérenne.
-- Chaque lot se termine par compilation, tests pertinents, revue du diff,
-  mise à jour de la matrice et vérification CI.
-
-## 7. Correspondance avec l'inventaire calcul par calcul
-
-La feuille de route liée reste le registre exhaustif des tâches et des calculs.
-La correspondance de pilotage est la suivante :
-
-- L1 : μ-calcul modal, temporalité, logique de propriétés, CCS/Hennessy–Milner
-  pour les relations modales et équivalences.
-- L2 : λ-calcul, π-calcul, critères de Gorla, équivalences, logique combinatoire
-  pour la compilation sans lieurs.
-- L3 : logique linéaire, sessions dyadiques et graduées, psi-calculs,
-  join-calcul, sessions multiparty et chorégraphies.
-- L4 : λ simplement typé/F, coeffects et modes, CBPV, effets algébriques,
-  λμ, λσ, λ différentiel, pattern calculus, κ, Π dépendant.
-- L5 : acteurs/OTP, nominal, Petri, calculs temporisés et stochastiques,
-  probabilistes, CCS, CSP, ambients, fusion, τ, bigraphes et CHAM.
-- L6 : destinations/propriété, Datalog, raffinements, diagrammes de cordes,
-  paramétricité et non-interférence.
-- L7 : ς-calcul d'objets, calculs quantiques, ρ-calculs, absences et exclusions,
-  homonymies, bibliographie et synthèse transversale.
-
-Cette correspondance ne supprime aucune tâche de la feuille de route.
-En cas de divergence, les tâches détaillées de l'inventaire sont conservées
-et le plan est mis à jour par une modification explicite, jamais par omission.
-
-## 8. État initial
-
-- Plan d'exécution : rédigé, en attente de validation de l'auteur.
-- Feuille de route détaillée : 93 tâches ouvertes relevées au moment de la planification.
-- Lots L1 à L7 : non commencés.
-- Aucune preuve ou correction supplémentaire n'est réputée réalisée.
-- Prochaine action autorisée : revue et arbitrage du plan par l'auteur.
+The execution plan does not authorize work beyond the lot explicitly started by the owner.
