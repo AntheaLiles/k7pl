@@ -4,6 +4,7 @@
 
 import Lean
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Render
 
 /-!
@@ -16,7 +17,6 @@ are not proof terms and do not establish normative correspondence.
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -122,32 +122,32 @@ private def proofRole (hypothesis : Json) : String :=
   | "universe" => "univers"
   | _ => "rôle non précisé"
 
-private def proofGoalHtml (heading : String) (goal : Json) : Output.Html := Id.run do
+private def proofGoalHtml (heading : String) (goal : Json) : Html := Id.run do
   let goalType := proofStringField goal "type" "Type indisponible dans l'export"
   let hypotheses := proofArrayField goal "hyps"
-  let mut hypothesisItems : Array Output.Html := #[]
+  let mut hypothesisItems : Array Html := #[]
   for hypothesis in hypotheses do
     let username := proofStringField hypothesis "username" "?"
     let hypothesisType := proofStringField hypothesis "type" "type non fourni"
     let role := proofRole hypothesis
     hypothesisItems := hypothesisItems.push
-      {{<li><strong>{{username}}</strong>{{" : "}}<code>{{hypothesisType}}</code>{{" "}}<span class="k7-proofviz-role">{{role}}</span></li>}}
-  let hypothesisBlock : Output.Html :=
+      html%{<li><strong>{username}</strong>{" : "}<code>{hypothesisType}</code>{" "}<span class="k7-proofviz-role">{role}</span></li>}
+  let hypothesisBlock : Html :=
     if hypotheses.isEmpty then
-      {{<p class="k7-proofviz-muted">{{"Aucune hypothèse n'est rapportée pour cet objectif dans cet export."}}</p>}}
+      html%{<p class="k7-proofviz-muted">{"Aucune hypothèse n'est rapportée pour cet objectif dans cet export."}</p>}
     else
-      {{<details><summary>{{"Hypothèses et variables (" ++ toString hypotheses.size ++ ")"}}</summary><ul>{{Output.Html.seq hypothesisItems}}</ul></details>}}
+      html%{<details><summary>{"Hypothèses et variables (" ++ toString hypotheses.size ++ ")"}</summary><ul>{Html.ofArray hypothesisItems}</ul></details>}
   let goalName := proofStringField goal "username" "nom non fourni"
   let goalId := proofStringField goal "id" "identifiant non fourni"
-  return {{<section class="k7-proofviz-goal"><h5>{{heading}}</h5><p class="k7-proofviz-muted">{{"Nom rapporté : " ++ goalName ++ " · Identifiant d’export : " ++ goalId}}</p><pre>{{goalType}}</pre>{{hypothesisBlock}}</section>}}
+  return html%{<section class="k7-proofviz-goal"><h5>{heading}</h5><p class="k7-proofviz-muted">{"Nom rapporté : " ++ goalName ++ " · Identifiant d’export : " ++ goalId}</p><pre>{goalType}</pre>{hypothesisBlock}</section>}
 
-private def proofGoalCollectionHtml (heading : String) (goals : Array Json) (emptyMessage : String) : Output.Html := Id.run do
+private def proofGoalCollectionHtml (heading : String) (goals : Array Json) (emptyMessage : String) : Html := Id.run do
   if goals.isEmpty then
-    return {{<section class="k7-proofviz-outcomes"><h5>{{heading}}</h5><p class="k7-proofviz-muted">{{emptyMessage}}</p></section>}}
-  let mut items : Array Output.Html := #[]
+    return html%{<section class="k7-proofviz-outcomes"><h5>{heading}</h5><p class="k7-proofviz-muted">{emptyMessage}</p></section>}
+  let mut items : Array Html := #[]
   for i in [:goals.size] do
     items := items.push (proofGoalHtml s!"{heading} {i + 1}" goals[i]!)
-  return {{<section class="k7-proofviz-outcomes"><h5>{{heading ++ " (" ++ toString goals.size ++ ")"}}</h5>{{Output.Html.seq items}}</section>}}
+  return html%{<section class="k7-proofviz-outcomes"><h5>{heading ++ " (" ++ toString goals.size ++ ")"}</h5>{Html.ofArray items}</section>}
 
 private def appendProofGoalTeX (output : Array Verso.Output.TeX) (heading : String) (goal : Json) :
     Array Verso.Output.TeX := Id.run do
@@ -178,17 +178,17 @@ private def proofDependencyLabel (goals : Array Json) (dependencyId : String) : 
         return some (username ++ " : " ++ hypothesisType)
   return none
 
-private def proofDependenciesHtml (step : Json) : Output.Html := Id.run do
+private def proofDependenciesHtml (step : Json) : Html := Id.run do
   let dependencies := proofArrayField step "tacticDependsOn"
   if dependencies.isEmpty then
-    return {{<section class="k7-proofviz-dependencies"><h5>{{"Dépendances locales rapportées par Paperproof"}}</h5><p class="k7-proofviz-muted">{{"Aucun identifiant de dépendance n’est fourni dans l’export pour cette tactique."}}</p></section>}}
+    return html%{<section class="k7-proofviz-dependencies"><h5>{"Dépendances locales rapportées par Paperproof"}</h5><p class="k7-proofviz-muted">{"Aucun identifiant de dépendance n’est fourni dans l’export pour cette tactique."}</p></section>}
   let observedGoals := #[proofField step "goalBefore"] ++ proofArrayField step "goalsAfter" ++ proofArrayField step "spawnedGoals"
-  let mut items : Array Output.Html := #[]
+  let mut items : Array Html := #[]
   for dependency in dependencies do
     let dependencyId := proofString dependency "identifiant non fourni"
     let label := (proofDependencyLabel observedGoals dependencyId).getD "non résolu parmi les hypothèses rapportées pour cette transition"
-    items := items.push {{<li><code>{{dependencyId}}</code>{{" — " ++ label}}</li>}}
-  return {{<section class="k7-proofviz-dependencies"><h5>{{"Dépendances locales rapportées par Paperproof"}}</h5><p class="k7-proofviz-muted">{{"La résolution ci-dessous repose sur une correspondance exacte d’identifiant dans les hypothèses de l’export ; elle ne crée aucune dépendance absente."}}</p><ul>{{Output.Html.seq items}}</ul></section>}}
+    items := items.push html%{<li><code>{dependencyId}</code>{" — " ++ label}</li>}
+  return html%{<section class="k7-proofviz-dependencies"><h5>{"Dépendances locales rapportées par Paperproof"}</h5><p class="k7-proofviz-muted">{"La résolution ci-dessous repose sur une correspondance exacte d’identifiant dans les hypothèses de l’export ; elle ne crée aucune dépendance absente."}</p><ul>{Html.ofArray items}</ul></section>}
 
 private def appendProofDependenciesTeX (output : Array Verso.Output.TeX) (step : Json) :
     Array Verso.Output.TeX := Id.run do
@@ -226,7 +226,7 @@ block_extension Block.proofVisualization (slug : String) where
     let extractorToolchain := proofStringField provenance "paperproofToolchain" "toolchain inconnue"
     let extractorRevision := proofStringField provenance "paperproofRevision" "révision inconnue"
     let steps := proofArrayField extracted "steps"
-    let mut renderedSteps : Array Output.Html := #[]
+    let mut renderedSteps : Array Html := #[]
     for i in [:steps.size] do
       let step := steps[i]!
       let tactic := proofStringField step "tacticString" "Tactique non fournie"
@@ -235,68 +235,68 @@ block_extension Block.proofVisualization (slug : String) where
       let line := proofNatField start "line" + 1
       let column := proofNatField start "character" + 1
       let spawnedGoals := proofArrayField step "spawnedGoals"
-      let spawnedGoalsBlock : Output.Html :=
+      let spawnedGoalsBlock : Html :=
         if spawnedGoals.isEmpty then
-          {{<p class="k7-proofviz-no-branch">{{"Aucun objectif supplémentaire n’est rapporté pour cette tactique."}}</p>}}
+          html%{<p class="k7-proofviz-no-branch">{"Aucun objectif supplémentaire n’est rapporté pour cette tactique."}</p>}
         else
-          {{<div class="k7-proofviz-branch-lane" role="group" aria-label={{"Objectifs supplémentaires rapportés par la tactique " ++ tactic}}>
-              <span class="k7-proofviz-branch-connector" aria-hidden="true">{{"↳"}}</span>
+          html%{<div class="k7-proofviz-branch-lane" role="group" aria-label={"Objectifs supplémentaires rapportés par la tactique " ++ tactic}>
+              <span class="k7-proofviz-branch-connector" aria-hidden="true">{"↳"}</span>
               <div class="k7-proofviz-branch-description">
-                <strong>{{"Objectifs supplémentaires rapportés par Paperproof"}}</strong>
-                <p>{{"Ces objectifs sont associés à cette tactique dans l’export. Leur association à un nom de cas ou à une branche syntaxique n’est pas inférée."}}</p>
+                <strong>{"Objectifs supplémentaires rapportés par Paperproof"}</strong>
+                <p>{"Ces objectifs sont associés à cette tactique dans l’export. Leur association à un nom de cas ou à une branche syntaxique n’est pas inférée."}</p>
               </div>
-              <span class="k7-proofviz-branch-arrow" aria-hidden="true">{{"→"}}</span>
+              <span class="k7-proofviz-branch-arrow" aria-hidden="true">{"→"}</span>
               <div class="k7-proofviz-branch-target">
-                {{proofGoalCollectionHtml "Objectifs supplémentaires" spawnedGoals "Aucun objectif supplémentaire n'est rapporté."}}
+                {proofGoalCollectionHtml "Objectifs supplémentaires" spawnedGoals "Aucun objectif supplémentaire n'est rapporté."}
               </div>
-            </div>}}
+            </div>}
       renderedSteps := renderedSteps.push
-        {{<li class="k7-proofviz-step">
+        html%{<li class="k7-proofviz-step">
             <header class="k7-proofviz-step-header">
-              <span class="k7-proofviz-step-number" aria-hidden="true">{{toString (i + 1)}}</span>
+              <span class="k7-proofviz-step-number" aria-hidden="true">{toString (i + 1)}</span>
               <div class="k7-proofviz-step-summary">
-                <h4>{{"Étape " ++ toString (i + 1)}}</h4>
-                <p class="k7-proofviz-position">{{s!"Source : ligne {line}, colonne {column}"}}</p>
+                <h4>{"Étape " ++ toString (i + 1)}</h4>
+                <p class="k7-proofviz-position">{s!"Source : ligne {line}, colonne {column}"}</p>
               </div>
             </header>
             <div class="k7-proofviz-transition">
               <div class="k7-proofviz-state k7-proofviz-state-before">
-                {{proofGoalHtml "Objectif avant la tactique" (proofField step "goalBefore")}}
+                {proofGoalHtml "Objectif avant la tactique" (proofField step "goalBefore")}
               </div>
-              <span class="k7-proofviz-arrow k7-proofviz-arrow-before" aria-hidden="true">{{"→"}}</span>
+              <span class="k7-proofviz-arrow k7-proofviz-arrow-before" aria-hidden="true">{"→"}</span>
               <div class="k7-proofviz-tactic">
-                <span class="k7-proofviz-tactic-label">{{"Tactique observée"}}</span>
-                <code>{{tactic}}</code>
+                <span class="k7-proofviz-tactic-label">{"Tactique observée"}</span>
+                <code>{tactic}</code>
               </div>
-              <span class="k7-proofviz-arrow k7-proofviz-arrow-after" aria-hidden="true">{{"→"}}</span>
+              <span class="k7-proofviz-arrow k7-proofviz-arrow-after" aria-hidden="true">{"→"}</span>
               <div class="k7-proofviz-state k7-proofviz-state-after">
-                {{proofGoalCollectionHtml "Objectifs après" (proofArrayField step "goalsAfter") "Aucun objectif après n'est associé à cette transition dans l'export."}}
+                {proofGoalCollectionHtml "Objectifs après" (proofArrayField step "goalsAfter") "Aucun objectif après n'est associé à cette transition dans l'export."}
               </div>
             </div>
-            {{spawnedGoalsBlock}}
+            {spawnedGoalsBlock}
             <div class="k7-proofviz-support">
-              {{proofDependenciesHtml step}}
+              {proofDependenciesHtml step}
             </div>
-          </li>}}
+          </li>}
     let state ← HtmlT.state
-    pure {{<section class="k7-proofviz" {{state.htmlId id}}>
+    pure html%{<section class="k7-proofviz" {state.htmlId id}>
         <header class="k7-proofviz-header">
-          <p class="k7-proofviz-kicker">{{"Observation dérivée · non normative"}}</p>
-          <h3>{{title}}</h3>
-          <p>{{description}}</p>
-          <p class="k7-proofviz-identity">{{"Déclaration Lean : "}}<code>{{declaration}}</code></p>
-          <p class="k7-proofviz-identity">{{"Source canonique : "}}<a href={{sourceUrl}}>{{sourcePath}}</a></p>
+          <p class="k7-proofviz-kicker">{"Observation dérivée · non normative"}</p>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <p class="k7-proofviz-identity">{"Déclaration Lean : "}<code>{declaration}</code></p>
+          <p class="k7-proofviz-identity">{"Source canonique : "}<a href={sourceUrl}>{sourcePath}</a></p>
           <details class="k7-proofviz-provenance">
-            <summary>{{"Provenance de l’extraction et empreintes"}}</summary>
-            <p>{{"Révision source : "}}<code>{{revision}}</code></p>
-            <p>{{"SHA-256 source : "}}<code>{{sourceHash}}</code></p>
-            <p>{{"Révision de l’extracteur : "}}<code>{{extractorRevision}}</code></p>
-            <p>{{"Lean de l’extracteur : "}}<code>{{extractorToolchain}}</code></p>
+            <summary>{"Provenance de l’extraction et empreintes"}</summary>
+            <p>{"Révision source : "}<code>{revision}</code></p>
+            <p>{"SHA-256 source : "}<code>{sourceHash}</code></p>
+            <p>{"Révision de l’extracteur : "}<code>{extractorRevision}</code></p>
+            <p>{"Lean de l’extracteur : "}<code>{extractorToolchain}</code></p>
           </details>
         </header>
-        <p class="k7-proofviz-notice">{{"Ces états et transitions sont des observations de l'extracteur Paperproof. Ils ne constituent pas une preuve indépendante et ne démontrent aucune correspondance normative. La compilation K7PL sous Lean 4.34.0 reste un contrôle séparé."}}</p>
-        <ol class="k7-proofviz-steps">{{Output.Html.seq renderedSteps}}</ol>
-      </section>}}
+        <p class="k7-proofviz-notice">{"Ces états et transitions sont des observations de l'extracteur Paperproof. Ils ne constituent pas une preuve indépendante et ne démontrent aucune correspondance normative. La compilation K7PL sous Lean 4.34.0 reste un contrôle séparé."}</p>
+        <ol class="k7-proofviz-steps">{Html.ofArray renderedSteps}</ol>
+      </section>}
   toTeX := some fun _ _ _ data _ => do
     let slug ← match fromJson? (α := String) data with
       | .ok value => pure value
