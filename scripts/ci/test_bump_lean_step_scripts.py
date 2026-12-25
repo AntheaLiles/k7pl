@@ -77,8 +77,8 @@ class BuildAndTestTests(StepScriptCase):
             [row[1:] for row in self.calls("lake")],
             [
                 ["exe", "cache", "get"], ["build"], ["test"], ["check"],
-                ["exe", "cache", "get"], ["build", "K7PLProofs"], ["check"],
-                ["exe", "cache", "get"], ["build"], ["check"],
+                ["exe", "cache", "get"], ["build", "K7PLProofs"],
+                ["exe", "cache", "get"], ["build"],
             ],
         )
 
