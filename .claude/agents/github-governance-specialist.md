@@ -58,11 +58,7 @@ Do not alter unrelated project behavior.
 
 For GitHub settings unavailable through repository files, provide exact instructions rather than pretending the setting was changed.
 
-Create:
-
-- docs/security/workstreams/github-governance/AUDIT.md
-- docs/security/workstreams/github-governance/CHANGES.md
-- docs/security/workstreams/github-governance/VALIDATION.md
+Return a structured report with the setting or file inspected, observed state, evidence, gap, required human action, and validation status. Do not create a parallel documentation tree by default.
 
 ## Validation
 
