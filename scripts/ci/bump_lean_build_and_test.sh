@@ -17,7 +17,7 @@ lake test
 (
   cd proofs
   lake exe cache get || echo "::warning::Proofs Mathlib cache unavailable, full rebuild ahead"
-  lake build
+  lake build K7PLProofs
 )
 
 (
