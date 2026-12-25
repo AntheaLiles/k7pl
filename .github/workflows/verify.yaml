@@ -48,7 +48,7 @@ on:
         type: boolean
         default: false
       use_cache:
-        description: "Restaurer les caches Lake et Tectonic (false : construction à froid, par exemple pour une release)"
+        description: "Restaurer les caches Lake (false : construction à froid, par exemple pour une release)"
         required: false
         type: boolean
         default: true
@@ -213,7 +213,6 @@ jobs:
 
   formal-chain-workspace:
     name: Workspace spec/formal-chain (Lean 4.36)
-    needs: proofs-workspace
     if: ${{ inputs.full || inputs.spec_build }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
