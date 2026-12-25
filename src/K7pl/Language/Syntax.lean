@@ -78,7 +78,7 @@ inductive ValueType where
   | always (valueType : ValueType)
   | eventually (valueType : ValueType)
   | next (valueType : ValueType)
-  deriving Repr, DecidableEq, BEq
+ 
 
 /-- Computation types in the normative three-stratum type grammar. -/
 inductive ComputationType where
@@ -88,9 +88,11 @@ inductive ComputationType where
   | universal (binder : Identifier) (body : ComputationType)
   | nu (binder : Identifier) (body : ComputationType)
   | next (computationType : ComputationType)
-  deriving Repr, DecidableEq, BEq
+ 
 
 end
+
+deriving instance Repr, DecidableEq, BEq for ValueType, ComputationType
 
 /-- Session types in the normative session stratum. -/
 inductive SessionType where
@@ -184,9 +186,11 @@ inductive Computation where
   | guard (scrutinee : Value) (branches : Array (GuardPattern × Computation))
   | free (value : Value)
   | slice (value : Value) (firstBinder secondBinder : Identifier) (body : Computation)
-  deriving Repr, DecidableEq, BEq
+ 
 
 end
+
+deriving instance Repr, DecidableEq, BEq for Value, Computation
 
 /-- Map a value AST node back to its grammar-production identifier. -/
 def Value.constructor : Value → TermConstructor
