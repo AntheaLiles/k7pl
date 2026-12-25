@@ -116,6 +116,7 @@ def tests : List (String × Bool) :=
 #guard firstDiagnosticLine "{f (g\n   [h x)}" == 2
 #guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
 #guard stringTokenCount (tokenizeTree "(f \"first line\nsecond line\")\n(g x") == 1
+#guard stringTokenCount (tokenizeTree "(\"a string with ( [ { delimiters, a \\\"quote\\\" and accents: é ≠\")") == 1
 #guard firstDiagnosticLine "(f \"first line\nsecond line\")\n(g x" == 3
 
 -- Number lexical classes from tests/lexical/classes.k7.
