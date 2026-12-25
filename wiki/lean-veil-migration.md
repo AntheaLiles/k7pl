@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status:** planning baseline; no migration work is claimed complete by this document.  
+**Status:** P0 baseline and inventory closed on 2026-12-25; P1–P10 remain planned or in progress and are not claimed complete.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -89,7 +89,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 ### Phase 0 — Baseline, inventory and governance freeze
 
 - [x] Record the exact base commit, default branch, branch protection/ruleset response and active workflows. **Caveat:** the GitHub API reports main as protected while the returned protection object says enforcement is disabled and no required contexts are configured; maintainer-side ruleset verification remains necessary.
-- [ ] Run and archive the current root Lean build/tests/lint, proof workspace build, Verso checks/render, REUSE, security checks, K compile/smoke/export, and every TLC profile. **Completed:** baseline Full Verification passed (run 51567473822); REUSE/security passed; Verso/TikZ and all 40 TLC profiles plus D01/R9 passed (run 51696095403). **Pending:** K compile/examples/KLean export job in run 51696095403.
+- [x] Run and archive the baseline root Lean build/tests/lint, proof workspace build, Verso checks/render, REUSE, security checks, K compile/smoke/export, and every TLC profile. Baseline Full Verification passed (run 51567473822); migration-branch run 51696095403 passed the K compile/examples/KLean export job, Verso rendering, all 40 registered TLC profiles, D01/R9, REUSE/security and aggregate CI OK.
 - [x] Resolve the historical 37/40 discrepancy: two migration-branch runs report 40/40 expected outcomes, with D01/R9 checks passing. Model inputs are unchanged from baseline; see the linked baseline report and Actions evidence.
 - [x] Inventory all Lake workspaces and manifests: root, proofs/, spec/formal-chain/, Paperproof workspace (for deletion), and any generated or nested workspace.
 - [x] Inventory source/model/test surfaces from the recursive baseline tree; exact tree SHA and per-extension counts are recorded in the baseline report.
@@ -99,7 +99,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - [x] Define the evidence contract in models/MIGRATION-BASELINE.md and preserve TLC logs, toolchain identity, per-profile outcomes and SHA256 manifest in the Actions artifact. Formal evidence schema refinements remain part of the CI redesign.
 - [x] Preserve the semantic/model baseline: comparison against the baseline SHA shows no changes to K source, Lean source, TLA modules, TLC configurations or model registry.
 
-**Exit gate:** a reproducible baseline and complete inventories exist; unresolved baseline failures are explicit and cannot be mistaken for successful migration.
+**Exit gate — SATISFIED (2026-12-25):** reproducible baseline and complete inventories exist; the K semantic/export path and all registered TLC profiles have successful evidence. The 108-file Markdown inventory is complete; paragraph-level editorial review is Phase 8, not a P0 blocker. Claude Code runtime discovery after reload remains a separate operational confirmation, not a P0 migration blocker.
 
 ### Phase 1 — Lean 4.36.0 toolchain migration
 
@@ -107,7 +107,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - [ ] Run and review scripts/bump-lean.sh; remove stale Paperproof-specific branches from this script as part of the planned deletion, not by preserving an isolated toolchain.
 - [ ] Regenerate and validate root lake-manifest.json; do not hand-edit dependency revisions.
 - [ ] Migrate proofs/ to the same Lean/Mathlib dependency baseline or consolidate it into the root workspace if that reduces duplicate workspace complexity without weakening isolation.
-- [ ] Audit spec/formal-chain/: either migrate it to 4.36.0 and make its purpose explicit, or archive/remove it if superseded. No maintained project workspace may remain silently pinned to 4.34 or another incompatible release.
+- [ ] Migrate spec/formal-chain/ to Lean 4.36.0 using the existing `leanprover/verso-blueprint` tag `v4.36.0` (its `lean-toolchain` is `leanprover/lean4:v4.36.0` and its lakefile pins Verso `v4.36.0`). Keep the Blueprint workspace; do not archive it on the basis of the earlier, incorrect compatibility assumption. No maintained project workspace may remain silently pinned to 4.34 or another incompatible release.
 - [ ] Adapt Verso extensions to the Lean 4.36 docstring syntax/API changes, especially direct Lean.DocString.Syntax consumers.
 - [ ] Test JSON duplicate-key rejection and any String ordering/representation assumptions affected by Lean 4.36.
 - [ ] Rebuild all Lean targets with warnings as errors; run tests, linters, axiom audit, documentation checks and rendering.
@@ -362,3 +362,15 @@ The history redesign must preserve the active scientific content and author deci
 
 
 **P0 closeout status:** inventory and 40-profile model baseline are complete. The only outstanding execution result is the K compile/examples/KLean export job in CI run 51696095403; do not mark the entire P0 exit gate closed until that job reports. The full Markdown editorial review belongs to Phase 8 and does not block P0. Claude Code frontmatter and REUSE corrections are recorded in the baseline report §14.
+
+
+## P0 verification closeout and Blueprint compatibility correction — 2026-12-25
+
+P0 is closed on migration branch commit `8dd203d53af5496b4581eacb9febf581688a8095` with the following evidence:
+
+- Baseline Full Verification on exact `main` baseline SHA `ede6d3654900e3050f554a983d0c9eb54395bb57`: run [51567473822](https://github.com/AntheaLiles/k7pl/actions/runs/51567473822), all seven jobs passed.
+- Migration-branch run [51696095403](https://github.com/AntheaLiles/k7pl/actions/runs/51696095403) completed successfully. The K compile/examples, K7OS native-boundary model, layer grammar checks, KORE-to-KLean export, KLean-generated Lean build and axiom audit passed; Verso Blueprint rendering and TLC evidence packaging passed; the 40 registered profiles and D01/R9 passed; aggregate `CI OK` passed.
+- The 108-file Markdown inventory is complete. Paragraph-level editorial review remains Phase 8 by design.
+- The Claude Code frontmatter/REUSE structural repair is complete; live `/agents` discovery and skill invocation after reload remain an explicit runtime check, not a P0 baseline gate.
+
+**Blueprint compatibility correction:** `leanprover/verso-blueprint` tag `v4.36.0` exists. Its `lean-toolchain` is `leanprover/lean4:v4.36.0`; its `lakefile.lean` pins `verso` and `verso-slides` to `v4.36.0` and `subverso` to `verso-v4.36.0`. Therefore `spec/formal-chain/` is migratable to Lean 4.36.0 and must be retained/migrated in P1, not archived for an alleged absence of a compatible Blueprint release.

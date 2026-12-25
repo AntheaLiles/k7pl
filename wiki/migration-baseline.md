@@ -11,7 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
 **Git tree:** 65a344e631c497170603d84a25eb0fc80e9cd472  
 **Migration plan:** PR #350  
-**Audit status:** P0 INVENTORY COMPLETE; baseline verification is substantially complete. The 40-profile TLC suite and D01/R9 checks pass. The K semantic smoke/export job is still running in CI run 51696095403; its result is intentionally not claimed yet. Full paragraph-level Markdown review belongs to Phase 8, not P0.
+**Audit status:** P0 CLOSED (2026-12-25). Inventory is complete and all baseline verification gates have successful evidence: exact-baseline Full Verification, K compile/examples/KLean export, Verso Blueprint rendering, 40/40 registered TLC profiles, D01/R9, REUSE/security and aggregate CI OK. Full paragraph-level Markdown review belongs to Phase 8, not P0.
 
 This report records observed repository facts and evidence gaps. It does not claim that migration, semantic equivalence, or a complete baseline verification has been achieved.
 
@@ -21,7 +21,7 @@ This report records observed repository facts and evidence gaps. It does not cla
 2. The root and nested Lake workspaces still target Lean 4.34.0. Mathlib, CSLib and Verso are pinned to v4.34.0. The repository has four Lake workspaces: root, proofs, spec/formal-chain and tools/paperproof-export.
 3. The registered TLA+ inventory is exactly 40 profiles across 16 modules: 18 positive and 22 negative. The tree has 18 TLA modules and 44 CFG files because the 16 registered families coexist with the historical D01 and R9 models and their four configurations.
 4. The historical checkpoint records 37/40 on an older source SHA. This has now been superseded by two migration-branch runs, each reporting all 40 registered profiles matched their expected outcomes. Git comparison confirms that no TLA module, TLC configuration, model registry or K source file differs from the baseline commit. The first run's complete evidence artifact contains 116 files and a SHA256 manifest.
-5. The scheduled Full Verification on the exact baseline SHA succeeded across seven jobs (Lean implementation, Python tooling, TikZ, Verso, PDF and aggregate verification). The push CI on the exact baseline SHA also succeeded but skipped K semantics and TLC. Migration-branch CI run 51695737083 passed REUSE, security checks, D01/R9 and all 40 TLA profiles; run 51696095403 again passed D01/R9 and all 40 profiles, and its Verso/TikZ checks passed. The K compile/examples/KLean export job in run 51696095403 remains in progress.
+5. The scheduled Full Verification on the exact baseline SHA succeeded across seven jobs (Lean implementation, Python tooling, TikZ, Verso, PDF and aggregate verification). The push CI on the exact baseline SHA also succeeded but skipped K semantics and TLC. Migration-branch CI run 51695737083 passed REUSE, security checks, D01/R9 and all 40 TLA profiles. Run 51696095403 completed successfully: K compile/examples/KLean export, Verso Blueprint rendering, D01/R9, all 40 registered profiles, evidence packaging and aggregate CI OK passed.
 6. CI currently has two distinct assurance paths: the D01/R9/TLA suite is included in the blocking CI OK aggregate when its impact surface is selected; K compilation, K examples, KLean export and the axiom audit run in a separate Formal semantics workflow which is explicitly not part of CI OK.
 7. All 15 SKILL.md files and all 14 custom-agent files put an SPDX HTML comment before their YAML frontmatter. Current Claude Code documentation requires the opening frontmatter delimiter to be the first line. In particular, Claude Code explicitly skips agent files whose opening delimiter is not the first line. The 14 agent definitions are therefore not discoverable as intended; skill metadata is likewise not parsed as intended.
 8. The documentation and project-management layer contains overlapping checkpoints, work plans, remediation prompts, roadmaps, question registers, decision registers and research records. This creates a substantial dependency on manually curated history. The desired replacement should make the current project state understandable without reading that chronology.
@@ -60,7 +60,7 @@ The counts are derived from the recursive Git tree at the recorded tree SHA. The
 | spec/formal-chain/ | nested Lake workspace | Experimental Verso/formal-chain blueprint |
 | tools/paperproof-export/ | nested Lake workspace | Paperproof extraction; scheduled for complete removal |
 
-The root lean-toolchain is leanprover/lean4:v4.34.0. Root requirements pin Mathlib, CSLib and Verso to v4.34.0. The proofs workspace inherits the root package and therefore its toolchain/dependencies. The Paperproof workspace has its own manifest and dependency pin. The spec/formal-chain workspace has a separate manifest and toolchain file.
+The root lean-toolchain is leanprover/lean4:v4.34.0. Root requirements pin Mathlib, CSLib and Verso to v4.34.0. The proofs workspace inherits the root package and therefore its toolchain/dependencies. The Paperproof workspace has its own manifest and dependency pin. The spec/formal-chain workspace has a separate manifest and toolchain file. The upstream `leanprover/verso-blueprint` tag `v4.36.0` exists and declares Lean 4.36.0 in its `lean-toolchain`; this workspace can be migrated rather than archived.
 
 The proofs workspace still declares KLeanArchive and K7PL2Lean as default targets. The KLean archive is therefore not merely an unreferenced directory: it remains part of a maintained workspace/build graph.
 
@@ -371,3 +371,10 @@ Additional repairs:
 - \`lexicon/README.md\` now documents the experimental K lexical definitions and the requirement to retain them until the migration accounts for their semantics.
 
 The structural checks and REUSE CI are verified. A live Claude Code session has not been available to test the actual \`/agents\` listing and skill invocation after reload; this remains a final runtime confirmation, not a known frontmatter defect.
+
+
+## 15. P0 verification closeout and Blueprint compatibility correction
+
+P0 is closed on migration branch commit `8dd203d53af5496b4581eacb9febf581688a8095`. Run [51696095403](https://github.com/AntheaLiles/k7pl/actions/runs/51696095403) completed with conclusion `success`; its K compile/examples/KLean export job and Verso Blueprint rendering both passed, as did D01/R9, all 40 registered TLC profiles, formal evidence packaging and aggregate `CI OK`. Baseline Full Verification on exact main SHA is run [51567473822](https://github.com/AntheaLiles/k7pl/actions/runs/51567473822), with all seven jobs passed. The complete Markdown inventory is a P0 deliverable; paragraph-level editorial review remains Phase 8.
+
+The earlier claim that no compatible Blueprint release existed was incorrect. The `leanprover/verso-blueprint` tag `v4.36.0` declares `leanprover/lean4:v4.36.0` in its `lean-toolchain`; its Lake file pins Verso and Verso Slides to `v4.36.0`, and SubVerso to `verso-v4.36.0`. Consequently `spec/formal-chain/` is a maintained workspace to migrate in P1, not an archive candidate on compatibility grounds.
