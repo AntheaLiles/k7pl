@@ -125,7 +125,7 @@ block_extension Block.float (info : FloatInfo) where
       -- tables and listings put their caption above, figures below
       let inner : Html :=
         if info.kind == "figure" then Html.ofArray #[body, caption] else Html.ofArray #[caption, body]
-      pure html%{<div class={"k7-float k7-" ++ info.kind} {st.htmlId id}>{inner}</div>}
+      pure html%{<div class={"k7-float k7-" ++ info.kind} {...st.htmlId id}>{inner}</div>}
   toTeX := some fun _ goB id data contents => do
     match fromJson? (α := FloatInfo) data with
     | .error e => reportError e; pure .empty
