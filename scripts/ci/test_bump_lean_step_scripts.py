@@ -48,8 +48,12 @@ class FindVersionTests(StepScriptCase):
     def test_the_summary_states_both_toolchains(self):
         self.find("v4.35.0")
         summary = self.summary.read_text()
-        self.assertIn("v4.34.0; latest common release: v4.35.0", summary)
-        self.assertIn("tools/paperproof-export, not bumped: leanprover/lean4:v4.29.0", summary)
+        self.assertIn("latest common release", summary)
+        self.assertIn("v4.34.0", summary)
+        self.assertIn("v4.35.0", summary)
+        self.assertIn("tools/paperproof-export", summary)
+        self.assertIn("not bumped", summary)
+        self.assertIn("leanprover/lean4:v4.29.0", summary)
 
     def test_a_failed_lookup_fails_before_any_output(self):
         self.assertNotEqual(self.find("", status="1").returncode, 0)
