@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status:** P0 baseline and inventory closed on 2026-12-25; P1–P10 remain planned or in progress and are not claimed complete.  
+**Status:** P0 baseline and inventory closed on 2026-12-25; P1 Lean 4.36 migration is in progress; P2–P10 remain planned. No later phase is claimed complete.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -103,13 +103,13 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 
 ### Phase 1 — Lean 4.36.0 toolchain migration
 
-- [ ] Update root lean-toolchain and root lakefile.lean dependencies to compatible v4.36.0 revisions for Lean, Mathlib, CSLib and Verso.
+- [x] Update root lean-toolchain and root lakefile.lean dependencies to compatible v4.36.0 revisions for Lean, Mathlib, CSLib and Verso. Root CI confirms the toolchain and dependency graph are loadable.
 - [ ] Run and review scripts/bump-lean.sh; remove stale Paperproof-specific branches from this script as part of the planned deletion, not by preserving an isolated toolchain.
-- [ ] Regenerate and validate root lake-manifest.json; do not hand-edit dependency revisions.
-- [ ] Migrate proofs/ to the same Lean/Mathlib dependency baseline or consolidate it into the root workspace if that reduces duplicate workspace complexity without weakening isolation.
-- [ ] Migrate spec/formal-chain/ to Lean 4.36.0 using the existing `leanprover/verso-blueprint` branch `v4.36.0` (commit `17844f7c0cc57c454a495a83af6988fe0c30c421`) (its `lean-toolchain` is `leanprover/lean4:v4.36.0` and its lakefile pins Verso `v4.36.0`). Keep the Blueprint workspace; do not archive it on the basis of the earlier, incorrect compatibility assumption. No maintained project workspace may remain silently pinned to 4.34 or another incompatible release.
+- [x] Regenerate root lake-manifest.json from Lake resolution; the CI manifest validator and OSV conversion/scan pass. The root lockfile pins Mathlib, CSLib and Verso to their v4.36.0 revisions.
+- [x] Set proofs/lean-toolchain to Lean 4.36.0 and regenerate its Lake manifest against the root dependency baseline. [ ] Build and test the proofs workspace independently on the new toolchain; consolidation remains a separate design choice.
+- [x] Set spec/formal-chain/lean-toolchain to Lean 4.36.0, pin leanprover/verso-blueprint to immutable commit 17844f7c0cc57c454a495a83af6988fe0c30c421 (the upstream v4.36.0 branch), and regenerate its Lake manifest. Keep this workspace; do not archive it on the basis of the earlier, incorrect compatibility assumption. [ ] Complete an independent build of this workspace on 4.36.0.
 - [ ] Adapt Verso extensions to the Lean 4.36 docstring syntax/API changes, especially direct Lean.DocString.Syntax consumers.
-- [ ] Test JSON duplicate-key rejection and any String ordering/representation assumptions affected by Lean 4.36.
+- [x] Add and run compatibility tests for JSON duplicate-key rejection (including escaped duplicate keys), bytewise String ordering, Unicode normalization and UTF-8 scalar representation. The root implementation/test CI job passes these tests.
 - [ ] Rebuild all Lean targets with warnings as errors; run tests, linters, axiom audit, documentation checks and rendering.
 - [ ] Add lake check and lake comparator where their semantics fit the project's proof and theorem-reference architecture.
 - [ ] Pin the complete toolchain and dependency graph; record upstream revisions and compatibility rationale.
@@ -374,3 +374,14 @@ P0 is closed on migration branch commit `8dd203d53af5496b4581eacb9febf581688a809
 - The Claude Code frontmatter/REUSE structural repair is complete; live `/agents` discovery and skill invocation after reload remain an explicit runtime check, not a P0 baseline gate.
 
 **Blueprint compatibility correction:** `leanprover/verso-blueprint` branch `v4.36.0` exists at commit `17844f7c0cc57c454a495a83af6988fe0c30c421`. Its `lean-toolchain` is `leanprover/lean4:v4.36.0`; its `lakefile.lean` pins `verso` and `verso-slides` to `v4.36.0` and `subverso` to `verso-v4.36.0`. Therefore `spec/formal-chain/` is migratable to Lean 4.36.0 and must be retained/migrated in P1, not archived for an alleged absence of a compatible Blueprint release.
+
+
+**P1 implementation checkpoint — 2026-12-25**
+
+- Root, proofs and formal-chain toolchain files now select Lean 4.36.0. Root Mathlib, CSLib and Verso dependencies are pinned to their v4.36.0 revisions. The Blueprint dependency is pinned to commit 17844f7c0cc57c454a495a83af6988fe0c30c421.
+- Root, proofs and formal-chain Lake manifests have been regenerated. The manifest validator and OSV preparation/scan passed on the current predecessor commit.
+- The root implementation/test job passed: source build, tests, lint, scoped SBOM audit and axiom audits. The compatibility tests for JSON duplicate keys and Lean String behaviour are included in this job.
+- CI run [51746951755](https://github.com/AntheaLiles/k7pl/actions/runs/51746951755), on 6757c7835e1e490e9b5fbc7933d26267920bb955, failed in two downstream jobs. Both failures reduce to tools/SpecExt/Index.lean:90: Lean 4.36's TraverseState.htmlId returns an array of HTML attributes, but the extension used the old single-attribute splice. The K → Lean job also fails because it builds this same extension; it is not evidence of a separate K semantics regression. All 40 registered TLC profiles, D01/R9, security, REUSE, OSV, Python and quick checks passed on that predecessor commit.
+- Commit [cf4c019](https://github.com/AntheaLiles/k7pl/commit/cf4c019876938717828d7e8e174e30b3db65744d) changes the splice to the array form {...(st.htmlId id)}, matching the v4.36 Verso extension convention. CI runs [51770013601](https://github.com/AntheaLiles/k7pl/actions/runs/51770013601) and [51770013946](https://github.com/AntheaLiles/k7pl/actions/runs/51770013946) were queued when this checkpoint was written; this source correction is not yet validated.
+
+**P1 remains open.** Do not mark the Verso extension migration or full-workspace build gate complete until the new CI run succeeds. The proofs/ and spec/formal-chain/ workspaces still need explicit independent build/test evidence. No K, TLC or Paperproof path has been removed.
