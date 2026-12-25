@@ -44,7 +44,7 @@ def tests : List (String × Bool) :=
    ("stream reader locates a mismatched closer",
       streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]),
    ("stream reader reports unterminated strings",
-      streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"])]
+      streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"])]
 
 #guard treeCodes "{f (g [h])}" == #[]
 #guard treeCodes "[f (g {h})]" == #["ERR-TOP-001", "ERR-TOP-003"]
@@ -54,7 +54,7 @@ def tests : List (String × Bool) :=
 #guard streamCodes "[f" == #["ERR-DLM-001"]
 #guard streamCodes "f]" == #["ERR-DLM-002"]
 #guard streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]
-#guard streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
+#guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
 
 -- The two scanners intentionally represent disabled groups differently.
 #guard (tokenizeTree ";[x]").size == 4
