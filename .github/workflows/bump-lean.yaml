@@ -34,8 +34,8 @@
 #
 # The isolated Paperproof extraction workspace (PAPERPROOF_WORKSPACE below) is NOT bumped: its
 # toolchain, Mathlib and Paperproof revision are pinned together for Paperproof compatibility and
-# move by a reviewed, manual change. The build summary and the pull request body state both
-# toolchains, so that the divergence a bump creates is visible; nothing here blocks the bump.
+# remain a temporary P2 deletion target. The pull request body records its current toolchain;
+# the three maintained workspaces are bumped together.
 #
 # A pull request opened with GITHUB_TOKEN does not trigger the other workflows; BUMP_TOKEN is
 # therefore required so that the generated pull request receives the normal CI checks. The
@@ -192,7 +192,7 @@ jobs:
           }
           upstream="$(git ls-remote --heads https://github.com/leanprover/verso-blueprint.git "refs/heads/$LATEST" | awk 'NR == 1 {print $1}')"
           [ -n "$upstream" ] && [ "$upstream" = "${lines[0]}" ] || {
-            echo "::error::VersoBlueprint commit does not match the v$LATEST upstream branch"
+            echo "::error::VersoBlueprint commit does not match the $LATEST upstream branch"
             exit 1
           }
           echo "revision=${lines[0]}" >> "$GITHUB_OUTPUT"
