@@ -223,9 +223,6 @@ jobs:
             multi-workspace est vérifié par `scripts/ci/check_lean_workspaces.py`.
             Les builds racine et proofs passent ; `lake test` et le contrôle noyau sandboxé du workspace racine passent également. Le build/render formal-chain est validé par la CI de la PR après l'export KLean.
             Penser à ajouter une ligne dans `CHANGELOG.md`.
-
-            et ses pins dédiés. Cette exception est explicite et ne s'applique pas aux trois workspaces
-            maintenus.
           add-paths: |
             lean-toolchain
             lakefile.lean
