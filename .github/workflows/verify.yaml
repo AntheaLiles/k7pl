@@ -188,6 +188,53 @@ jobs:
         if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
         run: deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit-roots tests
 
+  proofs-workspace:
+    name: Workspace proofs (Lean 4.36)
+    if: ${{ inputs.full || inputs.lean_build }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Lean 4.36
+        uses: ./.github/actions/setup-lean
+        with:
+          mathlib-cache: "false"
+
+      - name: Fetch Mathlib cache for the proofs workspace
+        working-directory: proofs
+        run: lake exe cache get
+
+      - name: Build every proofs workspace target
+        working-directory: proofs
+        run: lake build
+
+  formal-chain-workspace:
+    name: Workspace spec/formal-chain (Lean 4.36)
+    needs: proofs-workspace
+    if: ${{ inputs.full || inputs.spec_build }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Lean 4.36
+        uses: ./.github/actions/setup-lean
+        with:
+          mathlib-cache: "false"
+
+      - name: Fetch Mathlib cache for the formal-chain workspace
+        working-directory: spec/formal-chain
+        run: lake exe cache get
+
+      - name: Build the formal-chain workspace
+        working-directory: spec/formal-chain
+        run: lake build
+
   python-tests:
     name: Tests de l'outillage Python
     if: ${{ inputs.full || inputs.python_tests }}
@@ -282,32 +329,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Poppler SVG converter
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends poppler-utils
-
-      # Version and SHA-256 are recorded in the action, once for both Tectonic jobs.
-      - name: Install pinned Tectonic
-        id: tectonic
-        uses: ./.github/actions/setup-tectonic
-
-      # The TikZ and PDF jobs pull different LaTeX packages: each has its own key prefix. With a
-      # shared key, the first job to save made the other one's exact hit, and that job never saved
-      # its own packages.
-      - name: Cache Tectonic files
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/Tectonic
-          key: tectonic-tikz-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-${{ hashFiles('tools/SpecExt/**', 'tools/SpecMain.lean', 'lake-manifest.json', 'spec/figures/tikz/**') }}
-          restore-keys: |
-            tectonic-tikz-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-
+      - name: Install LuaLaTeX
+        uses: ./.github/actions/setup-luatex
 
       - name: Generate TikZ figures
-        env:
-          TECTONIC_BIN_DIR: ${{ steps.tectonic.outputs.bin-dir }}
-        run: PATH="$TECTONIC_BIN_DIR:$PATH" bash scripts/ci/build_tikz_figures.sh
+        run: bash scripts/ci/build_tikz_figures.sh
 
       - name: Validate generated TikZ figure assets
         run: python3 scripts/ci/check_tikz_figures.py --generated out/tikz-production
@@ -322,8 +348,6 @@ jobs:
 
       - name: Summarise TikZ figure assets
         if: ${{ success() }}
-        env:
-          TECTONIC_VERSION: ${{ steps.tectonic.outputs.version }}
         run: bash scripts/ci/verify_summary.sh tikz
 
   spec:
@@ -514,21 +538,8 @@ jobs:
           name: spec-tex
           path: _out/spec/tex
 
-      - name: Install Tectonic
-        id: tectonic
-        uses: ./.github/actions/setup-tectonic
-
-      - name: Cache Tectonic files
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/Tectonic
-          # An exact hit is never rewritten: the key follows the sources, so that a new LaTeX
-          # package pulled in by the specification is saved by the next run. The prefix differs from
-          # the TikZ job's (see there).
-          key: tectonic-pdf-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-${{ hashFiles('tools/SpecExt/**', 'tools/SpecMain.lean', 'lake-manifest.json', 'spec/figures/tikz/**') }}
-          restore-keys: |
-            tectonic-pdf-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-
+      - name: Install LuaLaTeX
+        uses: ./.github/actions/setup-luatex
 
       # SOURCE_DATE_EPOCH and `-Z deterministic-mode` remove two known sources of variation (the
       # build date and absolute paths). They do not pin the TeX bundle, which Tectonic downloads
@@ -537,7 +548,6 @@ jobs:
         working-directory: _out/spec/tex
         env:
           SOURCE_DATE_EPOCH: ${{ needs.spec.outputs.source_date_epoch }}
-          TECTONIC_BIN_DIR: ${{ steps.tectonic.outputs.bin-dir }}
         run: bash "$GITHUB_WORKSPACE/scripts/ci/verify_compile_pdf.sh"
 
       - name: Reject unresolved index page references
@@ -573,7 +583,7 @@ jobs:
   verification-result:
     name: Résultat de la vérification
     if: always()
-    needs: [quick, impl, python-tests, tikz-assets, spec, spec-pdf]
+    needs: [quick, impl, proofs-workspace, formal-chain-workspace, python-tests, tikz-assets, spec, spec-pdf]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
