@@ -15,7 +15,7 @@ lake exe spec --output _out/spec --with-tex
 python3 scripts/check_spec.py
 ```
 
-Ajouter `python3 scripts/suivi.py all` lorsque les fiches de suivi ont changé.
+Ne pas appeler l'ancien générateur de suivi : `scripts/suivi.py` a été retiré. Mettre à jour uniquement les artefacts de documentation encore explicitement maintenus par le projet.
 
 Vérifier également labels, références, bibliographie, figures et liens pertinents.
 
