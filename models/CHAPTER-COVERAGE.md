@@ -248,8 +248,8 @@ The following table distinguishes source-level reasoning from actual TLC
 observations. The only complete archive inspected in this snapshot is run
 [41308633862](https://github.com/AntheaLiles/k7pl/actions/runs/41308633862),
 on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`. It ran the previous
-39-profile inventory (18 positive, 21 negative), not the current 40-profile
-inventory. Its results are historical evidence for that exact SHA only.
+39-profile inventory (18 positive, 21 negative), not the current 48-profile
+inventory (21 positive, 27 negative). Its results are historical evidence for that exact SHA only.
 The run did not validate the later TLA-02/TLA-07 parser corrections or the
 TLA-12 revocation extension. No result below is promoted to a current-head
 verdict.
@@ -270,8 +270,8 @@ For positive profiles the queue is empty at successful completion. For negative
 profiles TLC stops at the first expected invariant violation; a non-empty
 remaining queue is expected and must not be misreported as exhausted. State
 counts and depths are evidence about only the exact finite configurations.
-The artifact's 39 results must not be projected onto the current 40-profile
-manifest or onto a later source SHA.
+The artifact's 39 results must not be projected onto the historical 40-profile
+manifest, the current 48-profile manifest, or a later source SHA.
 
 All current model configurations set \`CHECK_DEADLOCK FALSE\`; TLC's built-in
 deadlock detector is therefore disabled. Explicit wait-cycle invariants remain
@@ -337,6 +337,23 @@ Uploaded archive SHA-256: \`3c6ab091887715f0cd38f3a2bf59570a929bfca8b1ad74cb6aa9
 | \`tla15-overwrite-merge\` | negative | \`AllIssuedUpdatesRetained\` violated | 4 / 4 / 1 | 3 |
 | \`tla16-overwrite-unread\` | negative | \`MessageConservation\` violated | 23 / 14 / 8 | 4 |
 | \`tla16-spsc-abstract\` | positive | completed, no error | 49 / 32 / 0 | 7 |
+
+### 4.7.2 Current TLA-08 snapshot/overlay extension — pending TLC
+
+**Current manifest:** 48 profiles (21 positive, 27 negative). The eight profiles below were added with `K7PLForkJoinSnapshot.tla` after the historical 40-profile run. They have not yet been executed by TLC; the expected properties below are configuration declarations, not observed results.
+
+| Profile | Kind | Intended bounded check | Status |
+|---|---|---|---|
+| `tla08-snapshot-overlay` | positive | Two branches read from a common snapshot, write disjoint overlays, merge without lost updates, preserve branch-local causal order, and resume the parent after the union frontier | Pending TLC |
+| `tla08-vmap-zero` | positive | Empty branch vector joins with an empty result vector and no closure use | Pending TLC |
+| `tla08-vmap-one` | positive | Single branch produces one indexed result; a linear capture is used at most once | Pending TLC |
+| `tla08-shared-read-control` | negative | `SnapshotIsolation` must be violated when a branch reads the sibling's write through shared mutable memory | Pending TLC |
+| `tla08-write-overlap-control` | negative | `NoWriteOverlap` must be violated when both branches write the same location | Pending TLC |
+| `tla08-early-join-snapshot` | negative | `JoinRequiresAllBranches` must be violated when the parent resumes before all branches complete | Pending TLC |
+| `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Pending TLC |
+| `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Pending TLC |
+
+The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
 
 The TLA-07 failures have different causes. In \`tla07-capability-lifetime\`,
 \`Allocate\` could reactivate a destroyed slot at its old generation without

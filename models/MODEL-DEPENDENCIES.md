@@ -22,7 +22,7 @@ All modules are candidate, non-normative abstractions. The gate references below
 | TLA-05 cancellation | accepted request, cancel request/ack, effect commit, timeout | Lifecycle and FFI failure paths; G5 remains open |
 | TLA-06 foreign boundary | transferred capability, aliases, return, revoke, acknowledgement | TLA-07 and boundary-aware lifecycle; G6 remains open |
 | TLA-07 memory capability | finite regions/cells, generation-tagged identity, capability ownership/revocation | TLA-08 shared-resource constraints; G7 remains open |
-| TLA-08 parallel execution | branch-local steps and predecessor relation | TLA-09, TLA-11, TLA-12, TLA-16 |
+| TLA-08 parallel execution | branch-local steps, snapshot/overlay memory, fork token, branch-qualified event IDs, causal frontiers, indexed results and join continuation | TLA-09, TLA-11, TLA-12, TLA-16 |
 | TLA-09 resource accounting | grade limits, per-fibre use counts, aggregate budget, abstract operation cost | TLA-10, TLA-12, TLA-13 |
 | TLA-10 temporal scheduling | logical wait ticks, environment trigger, execution-cost budget | Scheduler and temporal-trigger obligations; G10 remains open |
 | TLA-11 non-interference | paired runs, low observation, high trace projection | Journal and partial-order trace obligations; G8 remains open |
@@ -46,7 +46,7 @@ TLA-14 and TLA-15 are executable conditional profiles, not adopted library or di
 
 The file TLA02-16-ExpectedCounterexamples.json records authored expected negative-control scenarios. It is not TLC output. The CI artifact tla-model-check-evidence records D01 under d01/, R9 under r9/, and TLA-01..16 at the artifact root, including sources, configurations, authored expectations, per-profile logs, Java/TLC identity and checksums. The separate d01-tlc-evidence from k7pl-semantics.yaml is consumed by k-smoke. D01 is intentionally run twice: once as a blocking r9-tlc check and once to produce the reusable workflow artifact; eliminating the second run requires a verified artifact hand-off that preserves the gate and consumer. The first suite run (41305607506, on the pre-parser-fix head) matched 10/18 positive and 12/21 negative outcomes; 17 profiles did not reach a model verdict because of parser/semantic errors in six modules. Those source defects and the negative-result predicate were corrected on the PR branch. The corrected-head rerun remains a required gate; no profile status moves beyond model-drafted until its expected result is observed and its state-space evidence is reviewed.
 
-The first end-to-end run 41305607506 on the pre-parser-fix head matched 10/18 positive and 12/21 negative outcomes; 17 profiles had no model verdict. The corrected-source run 41306284770 on head 29845511f018b80da543b975a995b477d4ba9cb4 matched 15/18 positive and 17/21 negative outcomes. The seven remaining failures were TLA-02 positive/negative (TypeOK evaluation error comparing string NoPairValue with a pair tuple), TLA-07 positive plus three negative profiles (parser error in WriteCell line 126), and TLA-12 positive (AdvanceFrame failed to specify frameOverrun). The current PR head contains later documentation and registry-test updates, but no full CI run has completed on it. These observations do not establish the current branch as green.
+The first end-to-end run 41305607506 on the pre-parser-fix head matched 10/18 positive and 12/21 negative outcomes; 17 profiles had no model verdict. The corrected-source run 41306284770 on head 29845511f018b80da543b975a995b477d4ba9cb4 matched 15/18 positive and 17/21 negative outcomes. The seven remaining failures were TLA-02 positive/negative (TypeOK evaluation error comparing string NoPairValue with a pair tuple), TLA-07 positive plus three negative profiles (parser error in WriteCell line 126), and TLA-12 positive (AdvanceFrame failed to specify frameOverrun). The current PR head adds the TLA-08 snapshot/overlay model and eight profiles, bringing the manifest to 48. No full TLC run has completed on this head. These observations do not establish the current branch as green.
 
 No model establishes K/TLA+ or Lean/TLA+ correspondence, no result changes normative Verso text, and no TLC run is a proof for unbounded systems.
 
@@ -54,8 +54,8 @@ No model establishes K/TLA+ or Lean/TLA+ correspondence, no result changes norma
 ## Current evidence snapshot — 2026-11-01
 
 The live profile manifest on PR #319 head `a7a6d631f0c19876b0437276e6cd6e8bec79a3de`
-contains 40 TLA-01..16 profiles (18 positive, 22 negative). This is an
-inventory statement, not a checked outcome. The latest complete archive
+contains 48 TLA-01..16 profiles (21 positive, 27 negative), including the eight new TLA-08 snapshot/overlay profiles. This is an
+inventory statement, not a checked outcome; no 48-profile run has completed. The latest complete archive
 inspected is run [41308633862](https://github.com/AntheaLiles/k7pl/actions/runs/41308633862)
 on source SHA `dafbc608f8c94a97644f336286cc228e94d3d975`, with the prior
 39-profile manifest: 16/18 positive and 17/21 negative profiles reached the
