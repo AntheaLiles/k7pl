@@ -128,9 +128,9 @@ inductive TermConstructor where
   | tryCatch | spawn | newResource | send | guard | free | slice
   deriving Repr, DecidableEq, BEq, Inhabited
 
-/-- The thirteen value forms of the normative term grammar. -/
 mutual
 
+/-- The thirteen value forms of the normative term grammar. -/
 inductive Value where
   | variable (name : Identifier)
   | unit
