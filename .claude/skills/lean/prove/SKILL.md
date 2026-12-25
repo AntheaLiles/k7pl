@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: prove
 description: Construire une preuve Lean 4 pour une propriété déjà clarifiée, sans modifier silencieusement la théorie.
 ---
