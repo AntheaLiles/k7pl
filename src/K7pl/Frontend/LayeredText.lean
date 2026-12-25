@@ -214,17 +214,20 @@ private def validMantissa (cs : List Char) : Bool :=
   | some (whole, fraction) => validDigits whole && validDigits fraction
   | none => validDigits cs
 
-private def validDecimal (cs : List Char) : Bool :=
-  let unsigned := stripSign cs
-  let exponents := countChar unsigned 'e' + countChar unsigned 'E'
-  if exponents == 0 then validMantissa unsigned
+private def validUnsignedDecimal (cs : List Char) : Bool :=
+  let exponents := countChar cs 'e' + countChar cs 'E'
+  if exponents == 0 then validMantissa cs
   else if exponents == 1 then
-    let marker := if countChar unsigned 'e' == 1 then 'e' else 'E'
-    match splitUnique unsigned marker with
+    let marker := if countChar cs 'e' == 1 then 'e' else 'E'
+    match splitUnique cs marker with
     | some (mantissa, exponent) =>
         validMantissa mantissa && plainDigits (stripSign exponent)
     | none => false
   else false
+
+/-- A signed decimal has exactly one optional sign, before the mantissa. -/
+private def validDecimal (cs : List Char) : Bool :=
+  validUnsignedDecimal (stripSign cs)
 
 private partial def complexSplit (prefix rest : List Char) : Bool :=
   match rest with
@@ -234,7 +237,7 @@ private partial def complexSplit (prefix rest : List Char) : Bool :=
       let sign := current == '+' || current == '-'
       let exponentSign := previous == some 'e' || previous == some 'E'
       let found := sign && !prefix.isEmpty && !exponentSign &&
-        validDecimal prefix && validDecimal (current :: tail)
+        validDecimal prefix && validUnsignedDecimal (current :: tail)
       found || complexSplit (prefix ++ [current]) tail
 
 private def isNumber (text : String) : Bool :=
