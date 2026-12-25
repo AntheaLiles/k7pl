@@ -11,7 +11,7 @@
  * COMPATIBILITY PROBE ONLY — NOT A SOUNDNESS ARGUMENT.
  *
  * Klean 7.1.337 emits a local ByteArray.decEq definition that
- * collides with the same declaration provided by Lean 4.34.0.
+ * collides with the same declaration provided by Lean 4.36.0.
  * This shim removes only that generated definition, preserving
  * the generated DecidableEq SortBytes instance which uses the
  * Lean-provided declaration. If the expected template changes,
@@ -97,7 +97,7 @@ export interface KleanPreludePatchReport {
 export const PROBE_NOTE =
   "Compatibility probe only, not a soundness argument: this shim " +
   "removes a duplicate Klean-generated helper so pinned output " +
-  "compiles under Lean 4.34.0; it proves nothing about K7PL.";
+  "compiles under Lean 4.36.0; it proves nothing about K7PL.";
 
 /** Apply {@link patchText} and describe the change as a probe report. */
 export function patchPreludeReport(source: string): KleanPreludePatchReport {
@@ -135,7 +135,7 @@ export async function runKleanPreludeCli(argv: string[]): Promise<number> {
     await Deno.writeTextFile(prelude, report.patched);
     console.log(
       `Patched ${prelude}: removed duplicate declaration '${DECLARATION}'; ` +
-        `retained instance '${INSTANCE}' to use the declaration provided by Lean 4.34.0.`,
+        `retained instance '${INSTANCE}' to use the declaration provided by Lean 4.36.0.`,
     );
     console.log(
       "KLEAN-PRELUDE-PROBE " +
