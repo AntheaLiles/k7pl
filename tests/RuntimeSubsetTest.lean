@@ -8,6 +8,10 @@ namespace RuntimeSubsetTest
 
 open K7pl.Runtime.ExperimentalSubset
 
+/-- A concrete configuration whose memory and trace are opaque to pure arithmetic. -/
+def sampleConfiguration : Configuration Unit Unit :=
+  { computation := sample, memory := (), trace := () }
+
 /-- Runtime checks for the current executable arithmetic subset. -/
 def tests : List (String × Bool) :=
   [("nested addition evaluates to six", evaluate sample == some (.integer 6)),
@@ -18,10 +22,6 @@ def tests : List (String × Bool) :=
    ("pure configuration successor preserves state and trace",
       configSuccessor? sampleConfiguration ==
         some { computation := .add (.integer 1) (.integer 5), memory := (), trace := () })]
-
-/-- A concrete configuration whose memory and trace are opaque to pure arithmetic. -/
-def sampleConfiguration : Configuration Unit Unit :=
-  { computation := sample, memory := (), trace := () }
 
 /-- The lifted sample transition changes only its computation component. -/
 theorem sample_configuration_step :
