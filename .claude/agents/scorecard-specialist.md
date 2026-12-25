@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: scorecard-specialist
 description: Audit and improve every applicable OpenSSF Scorecard check for k7pl. Use for Scorecard diagnosis, workflow hardening, dependency pinning, SAST/fuzzing assessment, release/security checks, and final Scorecard revalidation. Do not optimize metrics at the expense of real security.
-model: claude-sonnet-5-5
+model: sonnet
 effort: high
 isolation: worktree
 ---
