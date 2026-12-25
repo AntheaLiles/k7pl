@@ -51,9 +51,9 @@ The current normative formula in `spec/Spec/C3/TermGrammar.lean` enumerates
 13 value alternatives and 37 computation alternatives: 50 concrete grammar
 alternatives. The 49-count in `spec/Spec/C3/TypeGrammar.lean` and the C3
 cross-check counts 13 values plus 36 computations governed by the C3 typing
-rules. The extra computation production is `\\mathbf{fix}\\;v`: its typing
+rules. The extra computation production is `\mathbf{fix}\\;v`: its typing
 rule is the separately labelled C2 equation `eq:regle-fix` in
-`AdjunctionsAndEnrichment.lean`, not a C3 `\\textsc{...}` rule.
+`AdjunctionsAndEnrichment.lean`, not a C3 `\textsc{...}` rule.
 
 The reconciled inventory is therefore 49 C3 rule-governed term constructors
 plus one cross-chapter fixed-point constructor, for 50 concrete term
