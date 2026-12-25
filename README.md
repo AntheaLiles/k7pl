@@ -28,7 +28,7 @@ lake test                         # runs the tests (tests/)
 lake lint                         # Batteries linter
 reuse lint                        # checks REUSE compliance
 
-# Before rendering the specification: Tectonic 0.15.0 and Poppler (pdftocairo) must be installed.
+# Before rendering the specification: LuaLaTeX, TeX Live (including STIX Two Math), latexmk and Poppler must be installed.
 SOURCE_DATE_EPOCH=946684800 bash scripts/ci/build_tikz_figures.sh
 cp out/tikz-production/* spec/figures/
 lake exe spec --output _out/spec --with-tex
