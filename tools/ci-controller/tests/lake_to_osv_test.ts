@@ -115,7 +115,7 @@ Deno.test("empty dependency list is rejected", () => {
 
 Deno.test("lakefile revision mismatch is rejected", () => {
   const mismatched = REAL_LAKEFILE.replace(
-    '"https://github.com/leanprover/verso" @ "v4.34.0"',
+    '"https://github.com/leanprover/verso" @ "v4.36.0"',
     '"https://github.com/leanprover/verso" @ "v4.33.0"',
   );
   assert(mismatched !== REAL_LAKEFILE);
