@@ -50,7 +50,7 @@ block_extension Block.label (name : String) (display : Option String) where
     | none => pure .empty
   toHtml := some fun _ _ id _ _ => do
     let st ← HtmlT.state
-    pure html%{<span class="k7-anchor" {st.htmlId id}></span>}
+    pure html%{<span class="k7-anchor" {...st.htmlId id}></span>}
 
 section
 variable {m : Type → Type} [Monad m] [MonadError m]
