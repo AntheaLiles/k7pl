@@ -7,7 +7,8 @@
 # The work is split in two jobs so that BUMP_TOKEN never reaches a machine that ran upstream code:
 #
 #   build    contents: read, no secret. Updates root, proofs/ and spec/formal-chain/,
-#            resolves all three Lake manifests, validates their graph, and builds/tests all three.
+#            resolves and validates all three Lake manifests, runs root build/tests/kernel replay,
+#            and independently builds proofs/ and spec/formal-chain/.
 #            Its only output is the three lockfiles plus the immutable Blueprint commit.
 #   open-pr  contents: read, environment `bump-lean`, holds BUMP_TOKEN. Runs NO Lean code. From a
 #            clean checkout it regenerates the maintained toolchains and Blueprint pin, validates
@@ -230,7 +231,7 @@ jobs:
             Les trois `lake-manifest.json` viennent du job `build` (qui a exécuté du code amont) ;
             le manifeste racine est contrôlé avec les tags et manifestes upstream, puis le graphe
             multi-workspace est vérifié par `scripts/ci/check_lean_workspaces.py`.
-            Les builds des trois workspaces et `lake test` à la racine passent dans le job `build`.
+            Les trois builds passent ; `lake test` et le contrôle noyau sandboxé du workspace racine passent également. Les deux workspaces secondaires sont compilés indépendamment.
             Penser à ajouter une ligne dans `CHANGELOG.md`.
 
             Le workspace isolé historique Paperproof (`${{ env.PAPERPROOF_WORKSPACE }}`) reste

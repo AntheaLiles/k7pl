@@ -389,3 +389,26 @@ P1 is not closed. In particular, the corrected Verso build, complete K → Lean 
 ## 17. P1 live checkpoint — CI run 51770817290 — 2026-12-25
 
 This section supersedes the earlier P1 status in §16. On branch head 586a641faba0304c474b61063f843eaa227a08a8, CI run [51770817290](https://github.com/AntheaLiles/k7pl/actions/runs/51770817290) passed Lean implementation build/tests/lint/axiom audits, K semantics compilation and K → Lean export/build, Verso specification generation, all 40 TLC profiles plus D01/R9, Python, TikZ, quick checks, REUSE and security/OSV checks. The sole failed job is PDF compilation. The uploaded main.log pinpoints main.tex:8 at \\directlua; Verso 4.36 emits a LuaTeX font-fallback directive while the PDF job invokes Tectonic's XeTeX engine. This is a TeX engine mismatch, not a Lean or Verso document-generation failure. Resolve by using a pinned LuaLaTeX toolchain or a fully tested XeTeX-compatible font fallback; do not remove fallback directives without checking glyph coverage. Independent builds/tests of proofs/ and spec/formal-chain/, plus bump-toolchain automation review, remain outstanding. P1 is open; K/TLC/Paperproof have not been removed.
+
+
+## 18. P1 current checkpoint — 2026-12-25
+
+This section supersedes the earlier live P1 checkpoints in §§16–17. The baseline and P0 evidence above remain historical facts; this section describes the migration branch.
+
+### Implemented
+
+- The three maintained workspaces (root, proofs/ and spec/formal-chain/) target Lean 4.36.0. Root Mathlib, CSLib and Verso pins use v4.36.0; Verso Blueprint is pinned to immutable commit 17844f7c0cc57c454a495a83af6988fe0c30c421.
+- All three Lake manifests are regenerated and checked as a dependency graph. The proofs manifest must match the root Git dependency graph; the formal-chain manifest must equal that graph plus the pinned Blueprint dependency graph.
+- The Lean bump workflow resolves and validates all three manifests, regenerates three toolchains and two Lakefiles, validates the exact eight-file diff, and builds all three workspaces.
+- PDF and TikZ generation now use LuaLaTeX/TeX Live, with an explicit STIX Two Math availability check. Tectonic is no longer used by active PDF/TikZ jobs.
+- OSV scanning now uses the validated union of Git dependencies from root, proofs/ and spec/formal-chain/. The Deno converter has a strict allowlist for the Blueprint-specific packages; the cross-workspace checker verifies the pinned upstream manifest before conversion.
+- The root workspace has a sandboxed Lake kernel replay via lake check. The secondary workspaces are independently built, but their local path dependencies lie outside their respective Lake sandbox roots. Their lake check attempts failed for this structural reason; the sandbox is not disabled as a workaround. There are no separate Lake test drivers in those workspaces.
+- lake comparator is not adopted: the repository does not yet have a stable independent challenge/solution artefact boundary.
+
+### Validation findings and remaining gate
+
+The first CI run after adding the secondary-workspace kernel checks showed that Lake's sandbox cannot resolve the proofs workspace's path dependency to the repository root. The secondary lake check steps were removed rather than weakening the sandbox. The independent builds remain in place; the root kernel replay remains sandboxed.
+
+The final CI must still validate, on one branch head, the LuaLaTeX PDF/TikZ jobs, root kernel replay, independent proofs/formal-chain builds, all-workspace OSV conversion and scan, Python/Deno tests, K semantics/KLean export, the 40 registered TLC profiles plus D01/R9, REUSE and aggregate CI OK. Until that run succeeds, P1 remains OPEN.
+
+No K, TLC or Paperproof path has been removed. Paperproof-specific workflow handling remains scheduled for P2.

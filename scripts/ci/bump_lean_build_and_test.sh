@@ -3,7 +3,10 @@
 #
 # SPDX-License-Identifier: CECILL-2.1
 
-# Fetches each workspace's Mathlib cache, then builds/tests all maintained Lean workspaces.
+# Fetches each workspace's Mathlib cache and builds all maintained Lean workspaces.
+# Root tests and the sandboxed root kernel replay run only in the root workspace.
+# Secondary workspaces have no separate test drivers; their external path dependencies
+# cannot be accessed by Lake's sandbox, which is not disabled to force a check.
 # Runs upstream code: the calling build job has no secret and read-only repository permissions.
 #
 # Called by .github/workflows/bump-lean.yaml after all three Lake manifests have been resolved
