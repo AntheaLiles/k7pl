@@ -261,7 +261,12 @@ function parseOsvArgs(argv: string[]): OsvArgs {
     const inline = eq >= 0 ? arg.slice(eq + 1) : null;
     if (flag === "--all-workspaces") {
       if (inline !== null) {
-        return { manifest, output, allWorkspaces, error: "argument --all-workspaces does not take a value" };
+        return {
+          manifest,
+          output,
+          allWorkspaces,
+          error: "argument --all-workspaces does not take a value",
+        };
       }
       allWorkspaces = true;
     } else if (flag === "--manifest" || flag === "--output") {
@@ -277,7 +282,12 @@ function parseOsvArgs(argv: string[]): OsvArgs {
       if (flag === "--manifest") manifest = value;
       else output = value;
     } else {
-      return { manifest, output, allWorkspaces, error: "unrecognized arguments: " + arg };
+      return {
+        manifest,
+        output,
+        allWorkspaces,
+        error: "unrecognized arguments: " + arg,
+      };
     }
   }
   return { manifest, output, allWorkspaces, error: null };
@@ -320,10 +330,18 @@ function readSupplementalManifest(
   }
   const parsed: unknown = JSON.parse(Deno.readTextFileSync(path));
   if (!isRecord(parsed)) throw new Error(path + ": manifest is not an object");
-  const unknownTop = Object.keys(parsed).filter((key) => !TOP_LEVEL_KEYS.has(key)).sort();
-  if (unknownTop.length > 0) throw new Error(path + ": unknown top-level keys " + unknownTop.join(", "));
-  if (parsed["name"] !== expectedName) throw new Error(path + ": expected package " + expectedName);
-  if (parsed["packagesDir"] !== PACKAGES_DIR || parsed["lakeDir"] !== LAKE_DIR) {
+  const unknownTop = Object.keys(parsed).filter((key) =>
+    !TOP_LEVEL_KEYS.has(key)
+  ).sort();
+  if (unknownTop.length > 0) {
+    throw new Error(path + ": unknown top-level keys " + unknownTop.join(", "));
+  }
+  if (parsed["name"] !== expectedName) {
+    throw new Error(path + ": expected package " + expectedName);
+  }
+  if (
+    parsed["packagesDir"] !== PACKAGES_DIR || parsed["lakeDir"] !== LAKE_DIR
+  ) {
     throw new Error(path + ": unexpected Lake directories");
   }
   const entries = parsed["packages"];
@@ -335,10 +353,16 @@ function readSupplementalManifest(
   const paths = new Map<string, { dir: string; inherited: boolean }>();
   const seen = new Set<string>();
   for (const [index, raw] of entries.entries()) {
-    if (!isRecord(raw)) throw new Error(path + ": packages[" + index + "] is not an object");
+    if (!isRecord(raw)) {
+      throw new Error(path + ": packages[" + index + "] is not an object");
+    }
     const name = raw["name"];
-    if (typeof name !== "string" || !SAFE_NAME_RE.test(name) || seen.has(name)) {
-      throw new Error(path + ": invalid or duplicate package name at packages[" + index + "]");
+    if (
+      typeof name !== "string" || !SAFE_NAME_RE.test(name) || seen.has(name)
+    ) {
+      throw new Error(
+        path + ": invalid or duplicate package name at packages[" + index + "]",
+      );
     }
     seen.add(name);
     const type = raw["type"];
@@ -359,22 +383,29 @@ function readSupplementalManifest(
       paths.set(name, { dir: expected.dir, inherited: expected.inherited });
       continue;
     }
-    if (type !== "git") throw new Error(path + ": unsupported dependency type for " + name);
+    if (type !== "git") {
+      throw new Error(path + ": unsupported dependency type for " + name);
+    }
     const unknown = Object.keys(raw).filter((key) => !PACKAGE_KEYS.has(key));
     const repository = allowedPackages[name];
-    const expectedUrl = repository === undefined ? undefined : "https://github.com/" + repository;
+    const expectedUrl = repository === undefined
+      ? undefined
+      : "https://github.com/" + repository;
     const inputRev = raw["inputRev"];
     const subDir = raw["subDir"];
     const scope = raw["scope"];
     if (
-      unknown.length > 0 || expectedUrl === undefined || raw["url"] !== expectedUrl ||
+      unknown.length > 0 || expectedUrl === undefined ||
+      raw["url"] !== expectedUrl ||
       typeof raw["rev"] !== "string" || !FULL_SHA_RE.test(raw["rev"]) ||
       typeof inputRev !== "string" || !SAFE_INPUT_REV_RE.test(inputRev) ||
       inputRev.startsWith("refs/") || inputRev.includes("..") ||
       typeof raw["inherited"] !== "boolean" ||
-      (raw["configFile"] !== "lakefile.lean" && raw["configFile"] !== "lakefile.toml") ||
+      (raw["configFile"] !== "lakefile.lean" &&
+        raw["configFile"] !== "lakefile.toml") ||
       raw["manifestFile"] !== MANIFEST_FILE ||
-      typeof scope !== "string" || !SAFE_PATH_RE.test(scope) || scope.startsWith("/") || scope.includes("..") ||
+      typeof scope !== "string" || !SAFE_PATH_RE.test(scope) ||
+      scope.startsWith("/") || scope.includes("..") ||
       (subDir !== null && subDir !== undefined && (
         typeof subDir !== "string" || !SAFE_PATH_RE.test(subDir) ||
         subDir.startsWith("/") || subDir.includes("..")
@@ -391,8 +422,14 @@ function readSupplementalManifest(
     });
   }
   const actualPaths = Object.fromEntries(paths);
-  if (JSON.stringify(Object.entries(actualPaths).sort()) !== JSON.stringify(Object.entries(expectedPaths).sort())) {
-    throw new Error(path + ": local path dependency set differs from the expected workspace graph");
+  if (
+    JSON.stringify(Object.entries(actualPaths).sort()) !==
+      JSON.stringify(Object.entries(expectedPaths).sort())
+  ) {
+    throw new Error(
+      path +
+        ": local path dependency set differs from the expected workspace graph",
+    );
   }
   return git;
 }
@@ -400,10 +437,17 @@ function readSupplementalManifest(
 function repositoryRevisionMap(
   packages: ReadonlyMap<string, SupplementalGitPackage>,
 ): Map<string, string> {
-  return new Map([...packages.values()].map((item) => [item.url.slice("https://".length), item.rev]));
+  return new Map(
+    [...packages.values()].map((
+      item,
+    ) => [item.url.slice("https://".length), item.rev]),
+  );
 }
 
-function sameStringMap(left: Map<string, string>, right: Map<string, string>): boolean {
+function sameStringMap(
+  left: Map<string, string>,
+  right: Map<string, string>,
+): boolean {
   if (left.size !== right.size) return false;
   for (const [key, value] of left) if (right.get(key) !== value) return false;
   return true;
@@ -437,14 +481,22 @@ export function convertAllMaintainedWorkspaces(
     item.package.commit,
   ]));
   const proofsMap = repositoryRevisionMap(proofs);
-  if (!sameStringMap(rootMap, proofsMap) || [...proofs.values()].some((item) => !item.inherited)) {
-    throw new Error("proofs workspace Git dependencies do not exactly match the inherited root lockfile");
+  if (
+    !sameStringMap(rootMap, proofsMap) ||
+    [...proofs.values()].some((item) => !item.inherited)
+  ) {
+    throw new Error(
+      "proofs workspace Git dependencies do not exactly match the inherited root lockfile",
+    );
   }
 
   const formalMap = repositoryRevisionMap(formal);
   for (const [repository, revision] of rootMap) {
     if (formalMap.get(repository) !== revision) {
-      throw new Error("formal-chain workspace is missing or changes root dependency " + repository);
+      throw new Error(
+        "formal-chain workspace is missing or changes root dependency " +
+          repository,
+      );
     }
   }
   const rootPackageNames = new Set(
@@ -452,21 +504,34 @@ export function convertAllMaintainedWorkspaces(
       .filter(([, repository]) => rootMap.has("github.com/" + repository))
       .map(([name]) => name),
   );
-  const formalExtra = [...formal.keys()].filter((name) => !rootPackageNames.has(name)).sort();
+  const formalExtra = [...formal.keys()].filter((name) =>
+    !rootPackageNames.has(name)
+  ).sort();
   const expectedExtra = ["VersoBlueprint", "lean_vir", "«verso-slides»"].sort();
   if (JSON.stringify(formalExtra) !== JSON.stringify(expectedExtra)) {
-    throw new Error("formal-chain extra dependency set differs: " + formalExtra.join(", "));
+    throw new Error(
+      "formal-chain extra dependency set differs: " + formalExtra.join(", "),
+    );
   }
 
-  const lakefile = Deno.readTextFileSync(joinPath(repoRoot, "spec/formal-chain/lakefile.lean"));
-  const pin = /^require\s+VersoBlueprint\s+from\s+git\s+"https:\/\/github\.com\/leanprover\/verso-blueprint"@"([0-9a-f]{40})"$/m.exec(lakefile)?.[1];
+  const lakefile = Deno.readTextFileSync(
+    joinPath(repoRoot, "spec/formal-chain/lakefile.lean"),
+  );
+  const pin =
+    /^require\s+VersoBlueprint\s+from\s+git\s+"https:\/\/github\.com\/leanprover\/verso-blueprint"@"([0-9a-f]{40})"$/m
+      .exec(lakefile)?.[1];
   const blueprint = formal.get("VersoBlueprint");
-  const directGit = [...formal.values()].filter((item) => !item.inherited).map((item) => item.name);
+  const directGit = [...formal.values()].filter((item) => !item.inherited).map((
+    item,
+  ) => item.name);
   if (
     pin === undefined || blueprint === undefined || blueprint.rev !== pin ||
-    blueprint.inputRev !== pin || directGit.length !== 1 || directGit[0] !== "VersoBlueprint"
+    blueprint.inputRev !== pin || directGit.length !== 1 ||
+    directGit[0] !== "VersoBlueprint"
   ) {
-    throw new Error("formal-chain VersoBlueprint dependency does not match its immutable lakefile pin");
+    throw new Error(
+      "formal-chain VersoBlueprint dependency does not match its immutable lakefile pin",
+    );
   }
 
   const packages = [...formal.values()].map((item) => ({
@@ -475,7 +540,11 @@ export function convertAllMaintainedWorkspaces(
     if (left.package.name !== right.package.name) {
       return left.package.name < right.package.name ? -1 : 1;
     }
-    return left.package.commit < right.package.commit ? -1 : left.package.commit > right.package.commit ? 1 : 0;
+    return left.package.commit < right.package.commit
+      ? -1
+      : left.package.commit > right.package.commit
+      ? 1
+      : 0;
   });
   return { results: [{ packages }] };
 }
