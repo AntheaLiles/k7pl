@@ -279,7 +279,7 @@ block_extension Block.proofVisualization (slug : String) where
             </div>
           </li>}
     let state ← HtmlT.state
-    pure html%{<section class="k7-proofviz" {state.htmlId id}>
+    pure html%{<section class="k7-proofviz" {...state.htmlId id}>
         <header class="k7-proofviz-header">
           <p class="k7-proofviz-kicker">{"Observation dérivée · non normative"}</p>
           <h3>{title}</h3>
