@@ -292,6 +292,12 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      # spec/formal-chain/ is a separate Lake workspace; its own cache must be
+      # populated or the Blueprint build recompiles Mathlib from source.
+      - name: Fetch the Mathlib cache for the formal-chain workspace
+        working-directory: spec/formal-chain
+        run: lake exe cache get
+
       - name: Render Verso Blueprint documentation
         id: blueprint
         run: k7pl-ci render-blueprint
