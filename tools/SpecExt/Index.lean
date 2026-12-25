@@ -87,7 +87,7 @@ inline_extension Inline.idx (term : String) where
       pure none
   toHtml := some fun goI id _ content => do
     let st ← HtmlT.state
-    pure html%{<span class="k7-idx" {st.htmlId id}>{← content.mapM goI}</span>}
+    pure html%{<span class="k7-idx" {...(st.htmlId id)}>{← content.mapM goI}</span>}
   toTeX := some fun goI id _ content => do
     let st ← TeX.state
     let anchor := match st.externalTags[id]? with
