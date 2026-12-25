@@ -372,10 +372,14 @@ function readSupplementalManifest(
       const expected = expectedPaths[name];
       if (
         unknown.length > 0 || expected === undefined ||
-        raw["dir"] !== expected.dir || raw["inherited"] !== expected.inherited ||
-        raw["configFile"] !== "lakefile.lean" || raw["manifestFile"] !== MANIFEST_FILE ||
-        typeof raw["scope"] !== "string" || !SAFE_PATH_RE.test(raw["scope"]) || raw["scope"].includes("..") ||
-        raw["url"] !== undefined || raw["rev"] !== undefined || raw["inputRev"] !== undefined ||
+        raw["dir"] !== expected.dir ||
+        raw["inherited"] !== expected.inherited ||
+        raw["configFile"] !== "lakefile.lean" ||
+        raw["manifestFile"] !== MANIFEST_FILE ||
+        typeof raw["scope"] !== "string" || !SAFE_PATH_RE.test(raw["scope"]) ||
+        raw["scope"].includes("..") ||
+        raw["url"] !== undefined || raw["rev"] !== undefined ||
+        raw["inputRev"] !== undefined ||
         raw["subDir"] !== undefined
       ) {
         throw new Error(path + ": unexpected local path dependency " + name);
@@ -568,7 +572,8 @@ export function runLakeToOsv(argv: string[], repoRoot = "."): CliResult {
       return {
         exitCode: 2,
         stdout: "",
-        stderr: "lake_manifest_to_osv.py: --all-workspaces cannot be combined with --manifest\n",
+        stderr:
+          "lake_manifest_to_osv.py: --all-workspaces cannot be combined with --manifest\n",
       };
     }
     const inputs = loadWorkspaceInputs(repoRoot, args.manifest);
