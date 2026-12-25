@@ -18,6 +18,7 @@ runs:
           poppler-utils \
           texlive-bibtex-extra \
           texlive-fonts-extra \
+          texlive-generic-recommended \
           texlive-lang-european \
           texlive-latex-extra \
           texlive-luatex \
@@ -28,4 +29,19 @@ runs:
         font="$(kpsewhich STIXTwoMath-Regular.otf)"
         test -n "$font" && test -f "$font"
         echo "STIX Two Math: $font"
+        # luaotfload maintains its own font database; refresh it after installing
+        # TeX Live's OTF fonts so Verso's filename-based fallback can resolve.
+        luaotfload-tool --update
+        cat > "$RUNNER_TEMP/lualatex-smoke.tex" <<'EOF'
+        \\documentclass{article}
+        \\usepackage{fontspec}
+        \\usepackage[normalem]{ulem}
+        \\directlua{luaotfload.add_fallback("versofallback", {"STIXTwoMath-Regular.otf:mode=node;"})}
+        \\defaultfontfeatures[\\rmfamily,\\sffamily,\\ttfamily]{RawFeature={fallback=versofallback}}
+        \\begin{document}
+        Smoke test: $x \\to y$.
+        \\end{document}
+        EOF
+        lualatex -interaction=nonstopmode -halt-on-error \\
+          -output-directory "$RUNNER_TEMP" "$RUNNER_TEMP/lualatex-smoke.tex"
         lualatex --version | sed -n '1,2p'
