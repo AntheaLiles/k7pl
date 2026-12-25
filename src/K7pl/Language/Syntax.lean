@@ -190,7 +190,7 @@ inductive Computation where
 
 end
 
-deriving instance Repr, DecidableEq, BEq for Value, Computation
+deriving instance Repr, BEq for Value, Computation
 
 /-- Map a value AST node back to its grammar-production identifier. -/
 def Value.constructor : Value → TermConstructor
