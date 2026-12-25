@@ -64,7 +64,7 @@ class ConversionTests(unittest.TestCase):
 
     def test_lakefile_revision_mismatch_is_rejected(self):
         mismatched_lakefile = REAL_LAKEFILE.replace(
-            '"https://github.com/leanprover/verso" @ "v4.34.0"',
+            '"https://github.com/leanprover/verso" @ "v4.36.0"',
             '"https://github.com/leanprover/verso" @ "v4.33.0"',
         )
         self.assertNotEqual(mismatched_lakefile, REAL_LAKEFILE)
