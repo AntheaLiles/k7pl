@@ -120,16 +120,16 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 ### Phase 2 — Remove Paperproof dead-end completely
 
 - [x] Confirm the removal boundary: preserve `proofs/` and `tools/ci-controller/src/build_proofs.ts`; neither is the Paperproof extractor.
-- [ ] Delete tools/paperproof-export/, its Lake files, lockfile, toolchain and README.
-- [ ] Delete scripts/ci/build_proof_visualizations.py, its tests and every Paperproof-specific bump, validation, staging, extraction and export helper.
-- [ ] Remove the proof-visualisation Verso extension and its generated JSON observations/fixtures if their only provenance is Paperproof. Do not retain unsupported proof claims as if they were verified.
-- [ ] Remove Paperproof-specific imports, directives, manifests and rendering paths from spec/.
-- [ ] Remove Paperproof workspace handling from scripts/bump-lean.sh, .github/workflows/bump-lean.yaml, .github/workflows/verify.yaml, SBOM generation, OSV scanning, manifest validation, Deno controller code and all associated tests.
-- [ ] Simplify the SBOM/manifest inventory to the actual maintained workspaces; preserve complete dependency coverage for the remaining workspaces.
-- [ ] Remove Paperproof-specific annotations from REUSE.toml and regenerate licence inventory.
-- [ ] Update README, CHANGELOG, wiki, workflow documentation, roadmap, tool READMEs and project skills/rules.
+- [x] Delete `tools/paperproof-export/`, its Lake files, lockfile, toolchain and README.
+- [x] Delete `scripts/ci/build_proof_visualizations.py`, its tests and the Paperproof-specific bump/extraction helpers.
+- [x] Remove the proof-visualisation Verso extension, its imports and its generated-data build step. No generated JSON observation/fixture was tracked.
+- [x] Remove Paperproof-specific imports, directives, manifests and rendering paths from `spec/`.
+- [x] Remove Paperproof workspace handling from bump/version scripts, workflows, SBOM/OSV adapters, manifest validators and their Python/Deno tests.
+- [x] Simplify SBOM evidence to the root SPDX document; OSV dependency coverage still unions root, `proofs/` and `spec/formal-chain/` manifests.
+- [x] Remove Paperproof-specific REUSE annotations and the now-unused Apache-2.0 licence text; REUSE CI validates the remaining tree.
+- [x] Update README, CHANGELOG, wiki, workflow documentation, roadmap and licence history. No remaining active tool README or project skill/rule referred to Paperproof.
 - [ ] Search the entire repository (including Markdown, comments, test fixtures and generated metadata) for Paperproof, paperproof, proof-visualization and obsolete workspace paths.
-- [ ] Retain only provenance that is genuinely needed to explain a historical decision; mark it non-operative and ensure it no longer describes current tooling.
+- [x] Retain only explicitly historical provenance; mark it non-operative and distinguish it from the maintained `proofs/` workspace.
 
 **Exit gate:** no active build, dependency, script, CI, licence or documentation path relies on Paperproof; no misleading proof visualisation claim remains.
 

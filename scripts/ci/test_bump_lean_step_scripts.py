@@ -45,7 +45,7 @@ class FindVersionTests(StepScriptCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(self.outputs(), {"current": "v4.34.0", "latest": latest, "newer": newer})
 
-    def test_the_summary_states_both_toolchains(self):
+    def test_the_summary_states_the_root_toolchain(self):
         self.find("v4.35.0")
         summary = self.summary.read_text()
         self.assertIn("latest common release", summary)

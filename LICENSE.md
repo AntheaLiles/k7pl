@@ -24,7 +24,6 @@ Licenses used
 | `CECILL-C`      | CeCILL-C Free Software License Agreement       | `LICENSES/CECILL-C.txt`    |
 | `CC-BY-4.0`     | Creative Commons Attribution 4.0 International | `LICENSES/CC-BY-4.0.txt`   |
 | `CC0-1.0`       | Creative Commons Zero v1.0 Universal           | `LICENSES/CC0-1.0.txt`     |
-| `Apache-2.0`    | Apache License 2.0                             | `LICENSES/Apache-2.0.txt`  |
 
 Policy
 ------
@@ -91,9 +90,7 @@ This map describes the licenses actually declared, not the policy. It was
 computed with `reuse spdx` (reuse 6.2.0) and by reading the SPDX headers, on
 the commit that introduced it (based on `main` at `7af5581`). Run `reuse spdx`
 to recompute it; where this map and `reuse spdx` disagree, `reuse spdx`
-describes the current state. Counts are numbers of files. The former `tooling/`
-directory has since been folded into `tools/`: its two rows give the new paths
-and the new file names of the B/C/D prototypes, with unchanged counts.
+describes the current state. Counts are numbers of files. **P2 note (2026-12-25): these counts are a pre-retirement snapshot and are not current file counts.** The Paperproof prototype files were removed; `reuse spdx` and the REUSE workflow are authoritative for the current tree. The former `tooling/` directory has since been folded into `tools/`; its two rows give the new paths and the new file names of the B/C/D prototypes, with unchanged counts.
 
 | Path | License | Declared by | Exceptions and notes |
 |------|---------|-------------|----------------------|
@@ -127,7 +124,7 @@ SPDX header template or example as text. Their own headers are `CECILL-2.1`,
 ### Apache-2.0 files
 
 The former proof-visualization prototype carried `Apache-2.0` SPDX headers; those files were retired in P2 (2026-12-25). The license text
-`LICENSES/Apache-2.0.txt` was added by commit `2480b08` (2026-10-13).
+`LICENSES/Apache-2.0.txt` was added by commit `2480b08` (2026-10-13) and removed in P2 (2026-12-25) after the last files carrying that licence were retired.
 
 | File | `Apache-2.0` header since |
 |------|---------------------------|
