@@ -27,7 +27,7 @@ build_one() {
   cp "$source_dir/$source" "$build_dir/main.tex"
   (
     cd "$build_dir"
-    lualatex -interaction=nonstopmode -halt-on-error -file-line-error -no-shell-escape \
+    lualatex -jobname=main -interaction=nonstopmode -halt-on-error -file-line-error -no-shell-escape \
       '\pdfvariable suppressoptionalinfo=767 \input{main.tex}'
     pdftocairo -svg main.pdf "$destination/$stem.svg"
   )
