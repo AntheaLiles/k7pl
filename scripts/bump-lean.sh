@@ -15,19 +15,19 @@
 set -euo pipefail
 
 update=true
-if [ "\${1:-}" = "--no-update" ]; then
+if [ "${1:-}" = "--no-update" ]; then
   update=false
   shift
 fi
 
 cd "$(dirname "$0")/.."
-version="\${1:-$(scripts/latest-lean-version.sh)}"
+version="${1:-$(scripts/latest-lean-version.sh)}"
 if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "invalid version: $version (expected vX.Y.Z)" >&2
   exit 2
 fi
 
-blueprint_rev="\${2:-\${BLUEPRINT_REV:-}}"
+blueprint_rev="${2:-${BLUEPRINT_REV:-}}"
 if [ -z "$blueprint_rev" ]; then
   blueprint_rev="$(git ls-remote --heads https://github.com/leanprover/verso-blueprint.git "refs/heads/$version" | awk 'NR == 1 {print $1}')"
 fi
@@ -72,7 +72,7 @@ if ! grep -Fq "@\"$blueprint_rev\"" spec/formal-chain/lakefile.lean; then
   exit 1
 fi
 
-if [ -n "\${GITHUB_OUTPUT:-}" ]; then
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'blueprint_rev=%s\n' "$blueprint_rev" >> "$GITHUB_OUTPUT"
 fi
 
