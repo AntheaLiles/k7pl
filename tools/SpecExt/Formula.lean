@@ -71,7 +71,7 @@ block_extension Block.formula (info : FormulaInfo) where
       if let some cap := findSlot slots "caption" then
         let nm := if info.kind == "formule" then s!"Formule {n}" else ""
         out := out.push html%{<div class="k7-caption"><span class="k7-capno">{nm}</span>{" : "}{← cap.content.mapM goB}</div>}
-      pure html%{<div class="k7-formula" {st.htmlId id}>{Html.ofArray out}</div>}
+      pure html%{<div class="k7-formula" {...st.htmlId id}>{Html.ofArray out}</div>}
   toTeX := some fun _ goB id data contents => do
     match fromJson? (α := FormulaInfo) data with
     | .error e => reportError e; pure .empty
