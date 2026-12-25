@@ -90,6 +90,16 @@ Les workspaces secondaires sont compilés indépendamment du workspace racine :
 
 Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique `tools/paperproof-export/` reste explicitement exclu jusqu'à P2.
 
+Les trois jobs exécutent également `lake check` sous le sandbox Linux de Lake
+(`bubblewrap`) : le workspace racine vérifie ses cibles par défaut, `proofs/`
+ne prend que `K7PLProofs` comme cible par défaut (les sorties K générées et
+l'archive restent des cibles explicites), et `spec/formal-chain/` vérifie
+`BlueprintK7PL`. Le projet n'utilise pas encore `lake comparator` : cette
+commande juge une solution par rapport à un challenge indépendant et une
+configuration d'axiomes ; le dépôt n'a pas encore de séparation stable entre
+ces deux artefacts. Ce point est réévaluable après formalisation d'un contrat
+challenge/solution. [Documentation Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/).
+
 ## Contrôles invariants
 
 Les contrôles REUSE, Conventional Commits et Security sont exécutés sur toutes les PR via des workflows réutilisables appelés par `ci.yaml`. Ils ne sont pas supprimés par l'analyse d'impact.
