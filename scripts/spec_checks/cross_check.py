@@ -199,7 +199,7 @@ def selftest():
     ok_bad = degenerate_productions(r"S &::= S \mid \mathbf{End}\\ C &::= \\") 
     ung = ungenerated_types(r"\textsc{R}\;\frac{\;a\;}{\;\Delta \vdash t : \mathsf{Vec}\,n\,V\;}", r"V ::= \mathbf{1}")
     fix_ok = not cross_chapter_missing(
-        r"\\mathbf{fix}\\;v", lambda label: r"\\mathbf{fix}\\;f"
+        r"\mathbf{fix}\;v", lambda label: r"\mathbf{fix}\;f"
     )
     fix_bad = bool(cross_chapter_missing("", lambda label: ""))
     if ok_bad and ung and fix_ok and fix_bad:
