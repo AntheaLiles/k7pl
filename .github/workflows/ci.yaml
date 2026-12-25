@@ -120,6 +120,7 @@ jobs:
       spec_check: ${{ needs.impact.outputs.spec_check == 'true' }}
       spec_build: ${{ needs.impact.outputs.spec_build == 'true' }}
       lean_build: ${{ needs.impact.outputs.lean_build == 'true' }}
+      axiom_audit: ${{ needs.impact.outputs.axiom_audit == 'true' }}
       python_tests: ${{ needs.impact.outputs.python_tests == 'true' }}
       tracking_views: ${{ needs.impact.outputs.tracking_views == 'true' }}
       deploy_pages: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.impact.outputs.spec_build == 'true' }}
