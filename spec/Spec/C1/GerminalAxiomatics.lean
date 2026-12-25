@@ -733,36 +733,20 @@ processus et la cible de la traduction du chapitre 4. Le $`\mu`-calcul propositi
 de transition. Ces rôles ne se confondent pas : λ est le substrat, π le calcul de processus emprunté, μ le langage de
 propriétés auquel raccorder la spécification.
 
-Le lien entre λ et π n'est pas une identité de calculs. Milner décrit des encodages de stratégies par nom et par valeur
-dans π, avec une correspondance opérationnelle précise, mais laisse ouverte la relation entre fonctions et processus
-comme objets abstraits {cite "milnerFunctionsProcesses1992"}[]. La présentation par motifs de jonction relève du
-join-calcul ; Fournet et Gonthier établissent son équivalence avec le π-calcul dans leur modèle
-{cite "fournetReflexiveCHAMJoincalculus1996"}[].
-
 Le fragment sans points fixes du μ-calcul comprend la logique modale de Hennessy-Milner. Sur des systèmes
 image-finis, l'équivalence logique caractérise l'équivalence observationnelle dans le cadre de Hennessy et Milner
 {cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
 monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
 μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
-il ne démontre pas que la logique K7PL atteint cette expressivité. Les logiques de π-calcul, où des noms peuvent
-figurer dans les formules, sont notamment étudiées par Dam {cite "damProofSystemsPiCalculus2003"}[] ; ce précédent
-ne fixe pas le fragment retenu au chapitre 6.
-
-La logique linéaire de Girard fournit le cadre de discipline des ressources
-{cite "girardLinearLogic1987"}[]. Les types de session apparaissent chez Honda
-{cite "hondaTypesDyadicInteraction1993"}[] ; Caires et Pfenning les lisent comme propositions linéaires
-intuitionnistes {cite "cairesSessionTypesIntuitionistic2010"}[], tandis que Wadler établit une correspondance avec
-les propositions de la logique linéaire classique {cite "wadlerPropositionsSessions2012"}[]. L'encodage K7PL par
-implication linéaire se situe du côté intuitionniste ; sa préservation des types reste une obligation ouverte.
+il ne démontre pas que la logique K7PL atteint cette expressivité. Lorsque les noms du π-calcul entrent dans les formules, les logiques de processus correspondantes sont étudiées,
+notamment dans les systèmes de preuve de Dam {cite "damProofSystemsPiCalculus2003"}[]. Cette référence ne fixe pas
+le fragment retenu au chapitre 6.
 
 Trois emplois de μ doivent être distingués. Le $`\mu F` des algèbres initiales et le $`\nu G` des
 coalgèbres terminales sont des points fixes de foncteurs sur les types. Les $`\mu Z.\varphi` et
 $`\nu Z.\varphi` du μ-calcul sont des points fixes de formules interprétées sur les états d'un système de
 transition. Le μ du λμ-calcul de Parigot désigne un constructeur de contrôle lié aux continuations
-{cite "parigotLambdaMuCalculus1992"}[] ; il ne désigne ni l'un ni l'autre de ces points fixes. K7PL traite les
-effets par opérations algébriques et gestionnaires à portée : Plotkin et Power en donnent le cadre
-{cite "plotkinAlgebraicOperations2003"}[], et Plotkin et Pretnar celui des gestionnaires d'effets algébriques
-{cite "plotkinHandlersAlgebraicEffects2009"}[].
+{cite "parigotLambdaMuCalculus1992"}[] ; il ne désigne ni l'un ni l'autre de ces points fixes.
 
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
