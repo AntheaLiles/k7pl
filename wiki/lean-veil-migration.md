@@ -546,3 +546,12 @@ A new engineering contract, [frontend-parser-contract.md](frontend-parser-contra
 The C3 term grammar is not treated as a complete concrete grammar for the entire C5 surface language. The next P3 implementation must introduce a located surface AST and contextual parser, then implement only explicit, normatively traceable elaboration rules. Unsupported surface forms must fail with located diagnostics rather than be guessed. The delimiter role must be resolved contextually (calculation versus binding, pattern and literal positions) while preserving the independent nesting and stream-reader contracts.
 
 **Status:** P3 remains open. This contract is an implementation boundary, not a normative language change and not evidence that the parser/elaborator exists. P4 remains open and limited to the experimental arithmetic/Boolean fragment.
+
+
+### 9.6 Canonical term inventory — P3-A
+
+Added `tests/term-constructor-inventory.json`, a machine-readable cross-chapter inventory of all 50 canonical term productions, and `tests/python/test_term_constructor_inventory.py`, which checks its cardinalities, uniqueness, C2/C3 provenance and correspondence with the Lean AST declarations.
+
+This check is deliberately structural: it detects inventory drift but does not claim that a concrete surface parser or elaborator exists. The 50 rows preserve the 13 value / 37 computation split, the 49 C3-governed constructors, and the separately C2-governed `fixPoint`.
+
+The inventory and test are now part of the migration branch. Their CI validation is pending on the current head; they are not yet a closed P3 gate.
