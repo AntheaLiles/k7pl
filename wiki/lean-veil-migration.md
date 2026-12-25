@@ -441,7 +441,17 @@ A lexical discrepancy discovered during porting was corrected: LF and CRLF are n
 
 The lexicon directory has been inventoried in `lexicon/INVENTORY.md`: it contains 14 K source files plus documentation. The four `lexemes/` modules are a partial executable arithmetic/Boolean subset; the nine `syntax/` modules specify/execute the two reader contracts; `models/native-boundary.k` is a separate, explicitly non-normative K7OS profile. These roles must not be conflated.
 
-**Important grammar audit:** the formula in `spec/Spec/C3/TermGrammar.lean` currently enumerates 13 value alternatives and 37 computation alternatives, i.e. 50 concrete term productions. It also has a separate two-form guard-pattern grammar. The previous “49-constructor” description is therefore not a direct count of the productions. Grouping the two concrete `let` pattern forms into one AST constructor plus a pattern type is a possible implementation decision, but it is not prescribed by the formula. The production-to-AST mapping must be reviewed before the canonical AST is fixed. Until then, do not report the normative grammar as “49 constructors” without qualification.
+**Important grammar audit:** the formula in `spec/Spec/C3/TermGrammar.lean`
+contains 13 value alternatives and 37 computation alternatives, i.e. 50
+concrete term productions. The 49-count in `TypeGrammar.lean` and the C3
+cross-check is the subtotal governed by C3 typing rules (13 values, 36
+computations). The remaining production is `fix v`, governed by the separate
+C2 equation `eq:regle-fix` in `AdjunctionsAndEnrichment.lean`; it is not a
+C3 `\\textsc{...}` rule. Thus the complete grammar contains 49 C3
+rule-governed constructors plus one C2 fixed-point constructor. The two
+concrete `let` forms are genuinely distinct (`OneE` and `Split`) and remain
+distinct. The cross-check currently reports only the C3 subtotal; it should
+also validate and report the cross-chapter fixed-point constructor.
 
 **P3 remaining:** no canonical inductive AST for the value/computation grammar; no Surface-to-Core elaborator; no production-complete grammar mapping; no file-driven differential runner over all `.k7` fixtures; no Plausible generators or round-trip/property laws. The current Lean reader is a layered-text reader, not a complete K7PL parser. K and the lexicon remain in place as migration references.
 
