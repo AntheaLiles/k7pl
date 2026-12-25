@@ -68,7 +68,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 
 ## Unresolved assumptions — do not silently promote them
 
-- **Write-capability uniqueness:** H1 of `thm:surete_spatiale` remains open. H2 and H3 are separate premises; none may be inferred from H1.
+- **Write-capability uniqueness:** H1 of `thm:surete_spatiale` remains open. Its proof path is incomplete: `Slice` is provisional (`T-68`), the initial arena-elimination rule is absent, `Slice` uses `⊠₁` while `Par` uses `+`, the exchange condition in `GradedSystem.lean` remains open, and `EffectiveKernel.lean` keeps context composition abstract. H2 and H3 are separate premises; none may be inferred from H1.
 - **Read/write interference:** `ActorScale` does not specify a complete read-permission discipline. Snapshot isolation avoids sibling-write visibility, but its equivalence to the intended shared-arena model is not proved.
 - **Meaning of `mu_i`:** the source must define whether branch outputs are write deltas or full post-states. The overlay equation is conditional on the delta interpretation.
 - **`vmap` closure sharing:** the same thunked function value is applied in all branches while its context appears once in the typing rule. The `U_ε`/thunk rules must justify sharing without duplicating captured linear resources.
