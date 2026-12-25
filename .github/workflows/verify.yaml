@@ -319,8 +319,8 @@ jobs:
   tikz-assets:
     name: TikZ figure assets
     if: ${{ inputs.full || inputs.spec_build }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     env:
       SOURCE_DATE_EPOCH: "946684800"
     steps:
@@ -525,8 +525,8 @@ jobs:
     name: PDF de la spécification
     if: ${{ inputs.full || inputs.spec_build }}
     needs: spec
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
