@@ -49,13 +49,21 @@ This does not yet provide:
 
 The current normative formula in `spec/Spec/C3/TermGrammar.lean` enumerates
 13 value alternatives and 37 computation alternatives: 50 concrete grammar
-alternatives. A previous migration-plan description called this a 49-constructor
-grammar. Those statements are not presently reconciled. One possible source of
-a grouping difference is whether the two concrete `let` pattern forms are
-represented by a single AST constructor plus a pattern type, but the grammar
-does not by itself mandate that implementation choice. The canonical AST must
-not be fixed to 49 constructors until the grouping decision is explicitly
-recorded and the production-to-constructor mapping is reviewed.
+alternatives. The 49-count in `spec/Spec/C3/TypeGrammar.lean` and the C3
+cross-check counts 13 values plus 36 computations governed by the C3 typing
+rules. The extra computation production is `\\mathbf{fix}\\;v`: its typing
+rule is the separately labelled C2 equation `eq:regle-fix` in
+`AdjunctionsAndEnrichment.lean`, not a C3 `\\textsc{...}` rule.
+
+The reconciled inventory is therefore 49 C3 rule-governed term constructors
+plus one cross-chapter fixed-point constructor, for 50 concrete term
+productions in the complete term grammar. The two concrete `let` forms remain
+distinct (their rules are `OneE` and `Split`); they must not be collapsed to
+force a 49 count. The current cross-check verifies the C3 rule-to-grammar
+direction but its reported 49 does not include the C2 fixed-point term. A
+follow-up should make the cross-chapter count explicit and add a negative
+regression that fails when either the `fix` production or its C2 rule is
+removed.
 
 ## Evidence boundary
 
