@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 import SpecExt.Render
 import SpecExt.Label
@@ -25,7 +26,6 @@ HTML pages show with its definition as a tooltip.
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -87,7 +87,7 @@ inline_extension Inline.idx (term : String) where
       pure none
   toHtml := some fun goI id _ content => do
     let st ← HtmlT.state
-    pure {{<span class="k7-idx" {{st.htmlId id}}>{{← content.mapM goI}}</span>}}
+    pure html%{<span class="k7-idx" {st.htmlId id}>{← content.mapM goI}</span>}
   toTeX := some fun goI id _ content => do
     let st ← TeX.state
     let anchor := match st.externalTags[id]? with
@@ -100,7 +100,7 @@ inline_extension Inline.gloss (definition : String) where
   traverse _ _ _ := pure none
   toHtml := some fun goI _ data content => do
     let definition := (fromJson? (α := String) data).toOption.getD ""
-    pure {{<span class="k7-gloss" title={{definition}}>{{← content.mapM goI}}</span>}}
+    pure html%{<span class="k7-gloss" title={definition}>{← content.mapM goI}</span>}
   toTeX := some fun goI _ _ content => do pure (.seq (← content.mapM goI))
   extraCss := [
 r#"
@@ -114,27 +114,27 @@ block_extension Block.printindex where
   toHtml := some fun _ _ _ _ _ => do
     let st ← HtmlT.state
     let groups := groupedOccurrences (placedOccurrences st)
-    let mut out : Array Output.Html := #[]
+    let mut out : Array Html := #[]
     let mut letters : Array String := #[]
     for (term, places) in groups do
       let letter := indexLetter term
       if !letters.contains letter then
         letters := letters.push letter
-        out := out.push {{<h3 class="k7-idx-letter">{{letter}}</h3>}}
+        out := out.push html%{<h3 class="k7-idx-letter">{letter}</h3>}
       let mut seen : Array String := #[]
-      let mut links : Array Output.Html := #[]
+      let mut links : Array Html := #[]
       for p in places do
         if !seen.contains p.occ.sec then
           seen := seen.push p.occ.sec
           let label := s!"§ {p.occ.sec}"
           let link := match st.resolveId p.id with
-            | some l => {{<a class="k7-ref" href={{l.relativeLink}}>{{label}}</a>}}
-            | none => Output.Html.text true label
+            | some l => html%{<a class="k7-ref" href={l.relativeLink}>{label}</a>}
+            | none => Html.ofString true label
           links := links.push link
-      let sep : Output.Html := Output.Html.text true ", "
+      let sep : Html := Html.ofString true ", "
       let joined := links.toList.intersperse sep
-      out := out.push {{<p class="k7-idx-entry"><span class="k7-idx-term">{{term}}</span>{{" — "}}{{Output.Html.seq joined.toArray}}</p>}}
-    pure {{<div class="k7-index">{{Output.Html.seq out}}</div>}}
+      out := out.push html%{<p class="k7-idx-entry"><span class="k7-idx-term">{term}</span>{" — "}{Html.ofArray joined.toArray}</p>}
+    pure html%{<div class="k7-index">{Html.ofArray out}</div>}
   toTeX := some fun _ _ _ _ _ => do
     let st ← TeX.state
     let groups := groupedOccurrences (placedOccurrences st)
