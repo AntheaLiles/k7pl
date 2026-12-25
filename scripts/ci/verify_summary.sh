@@ -12,8 +12,7 @@
 #   tikz            job `tikz-assets`, step "Summarise TikZ figure assets";
 #   specification   job `spec`, step "Summary";
 #   pdf-log         job `spec-pdf`, step "Summarise the compilation log".
-# Environment: GITHUB_STEP_SUMMARY (set by the runner); for `tikz`, TECTONIC_VERSION (step `env`)
-# and SOURCE_DATE_EPOCH (job `env`).
+# Environment: GITHUB_STEP_SUMMARY (set by the runner); SOURCE_DATE_EPOCH (job `env`).
 #
 #   bash scripts/ci/verify_summary.sh implementation|tikz|specification|pdf-log
 set -euo pipefail
@@ -29,7 +28,7 @@ case "${1:-}" in
   tikz)
     {
       echo "### TikZ figure assets"
-      echo "Tectonic: ${TECTONIC_VERSION} (SHA-256 checked)"
+      echo "Engine: $(lualatex --version | head -n 1)"
       echo "SOURCE_DATE_EPOCH: ${SOURCE_DATE_EPOCH}"
       sha256sum out/tikz-production/*.pdf out/tikz-production/*.svg
     } >> "$GITHUB_STEP_SUMMARY"
