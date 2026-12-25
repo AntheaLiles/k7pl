@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status:** P0 baseline and inventory closed; P1 Lean 4.36 migration validated on 2026-12-25 (run 51815265946, commit c708ecf); P2 Paperproof retirement in progress. P3–P10 remain planned.  
+**Status:** P0 baseline, P1 Lean 4.36 migration and P2 Paperproof retirement closed on 2026-12-25. Latest validated commit `e141d20e4fcb857faaaba59e1d3243b0390c90d1`; full CI run [51822372152](https://github.com/AntheaLiles/k7pl/actions/runs/51822372152) passed, including aggregate `CI OK`. P3–P10 remain planned/in progress.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -131,7 +131,15 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - [x] Search the maintained source, scripts, workflows, tests, manifests and documentation for active Paperproof references. Remaining mentions are explicitly historical (changelogs, licence provenance and this migration record); no tracked generated observations or obsolete workspace paths remain.
 - [x] Retain only explicitly historical provenance; mark it non-operative and distinguish it from the maintained `proofs/` workspace.
 
-**Exit gate:** no active build, dependency, script, CI, licence or documentation path relies on Paperproof; no misleading proof visualisation claim remains.
+**Exit gate — SATISFIED (2026-12-25):** no active build, dependency, script, CI, licence or documentation path relies on Paperproof; no misleading proof-visualisation claim remains. Full CI [51822372152](https://github.com/AntheaLiles/k7pl/actions/runs/51822372152) passed on commit `e141d20e4fcb857faaaba59e1d3243b0390c90d1`, including aggregate `CI OK`, REUSE, OSV, all maintained Lean workspaces, kernel replay, K→Lean export, Verso/PDF and the registered model checks.
+
+**P3 preflight — source inventory (2026-12-25; design work, not implementation evidence):**
+
+- `lexicon/` currently contains 15 tracked files: a K composition file, four small executable lexeme definitions, eight syntax/reader modules, one native-boundary model and its README.
+- The syntax modules define a *layered-text reader* and refusal diagnostics (token classes, nesting grammar, crossing refusals, delimiter recovery, line tracking, comments and multiline/unterminated strings). This is not equivalent to a complete parser for the normative K7PL core language.
+- The normative Verso grammar in `spec/Spec/C3/TermGrammar.lean` describes 49 term constructors (13 value forms, 36 computation forms); `TypeGrammar.lean` defines a separate type grammar. The K lexeme prototype covers only integers/booleans, addition, less-than and conditional selection and explicitly has a partial type classifier.
+- Existing fixtures include lexical classes, valid/invalid layer nesting, refusal codes, delimiter recovery, comments, disabled trees, multiline strings and line-specific diagnostics. They should become parser conformance fixtures with expected AST/token spans and exact diagnostic codes/messages, not be treated as proof of full grammar coverage.
+- Therefore P3 must separate at least two deliverables: (1) a source reader/tokenizer and layer/refusal frontend matching `lexicon/syntax/`; (2) a parser/elaborator for the normative term/type grammar. Define a shared AST and source-span contract before implementing either. Keep K as differential oracle until those contracts and coverage are reviewed.
 
 ### Phase 3 — Lean-native language definition and frontend
 
