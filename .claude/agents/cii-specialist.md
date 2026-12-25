@@ -33,17 +33,7 @@ Do not infer satisfaction from a similarly named file.
 
 ## Documentation
 
-Assess and, where justified, create or improve:
-
-- GOVERNANCE.md
-- ROADMAP.md
-- MAINTAINERS.md
-- docs/security/SECURITY-MODEL.md
-- docs/security/THREAT-MODEL.md
-- docs/security/SECURITY-REVIEW.md
-- docs/security/ASSURANCE-CASE.md
-
-Do not create artificial governance claims. Never invent multiple maintainers, independent reviewers, organizational diversity or bus factor.
+Assess whether governance artefacts are genuinely needed. Prefer the existing README.md, CONTRIBUTING.md, SECURITY.md and current wiki documentation; do not create a new docs/ tree or duplicate policy files without explicit authorization and a demonstrated gap. Never create artificial governance claims. Never invent multiple maintainers, independent reviewers, organizational diversity or bus factor.
 
 ## Strategic distinction
 
