@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status:** P0 baseline, P1 Lean 4.36 migration and P2 Paperproof retirement closed on 2026-12-25. Their latest complete evidence is CI run [51822372152](https://github.com/AntheaLiles/k7pl/actions/runs/51822372152) on `e141d20e4fcb857faaaba59e1d3243b0390c90d1`. P3/P4 implementation has started on the migration branch; the current frontend/semantics patch is not yet validated by a completed CI run. Current branch head and phase checkpoint are recorded at the end of this file. P5–P10 remain open.  
+**Status (live checkpoint, 2026-12-25):** P0, P1 and P2 are closed on their recorded evidence; P3/P4 are partial and not CI-validated; P5–P10 remain open. The latest code-level full CI inspected is [51839468446](https://github.com/AntheaLiles/k7pl/actions/runs/51839468446), on code head f2565eef96724f6ca041db23487c47f00c749361, and it failed in Lean implementation, root kernel replay, Python audit, Verso and downstream gates. See the [critical Lean 4 opportunity review](lean4-opportunity-review.md) and the live checkpoint at the end of this file.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -481,3 +481,54 @@ The envelope deliberately parameterizes memory and trace. It does not yet model 
 - The subsequent lexicon inventory documentation commit is newer than that run and therefore requires its own CI result as well.
 
 **Phase status:** P3 and P4 remain open. No K, TLC or lexicon source has been removed. No claim of full grammar coverage, K equivalence, general runtime correctness or completed formal migration is made.
+
+
+## 9. Opportunity-review decision and live checkpoint — 2026-12-25
+
+This section is the current programme decision and supersedes older appended status notes where those notes say P0/P1 remain open or say that the canonical AST does not yet exist. Earlier checkpoints are retained as historical evidence, not as the live status.
+
+### 9.1 Target decision: complete Lean ecosystem migration
+
+The target of PR #350 is a **complete migration of K7PL to Lean 4 and its ecosystem**. There is no permanent K/TLC hybrid target.
+
+- K/KLean and TLC remain temporary migration oracles while their relevant K7PL responsibilities are ported and compared.
+- Lean owns the canonical language syntax, AST, typing, grades, effects, operational semantics and transition relation.
+- Veil is the current candidate for finite/state-transition verification where it is fit for the required semantics. If it does not pass its gates, evaluate another Lean-native component or implement the missing verification capability in the Lean ecosystem. Do not retain TLC as the permanent fallback.
+- This does not require reimplementing K Framework generally, nor does it mean every tool must execute inside the Lean kernel.
+- The Core IR fragment is a first vertical slice. Final acceptance covers all normative language productions and all maintained K7PL behaviours.
+- K/KLean/TLC active compilation, execution, export and verification paths are removed only after the relevant replacement gates pass. Historical sources, fixtures and evidence may be archived with provenance.
+
+The full corpus critique, corrections and revised phase criteria are recorded in [wiki/lean4-opportunity-review.md](lean4-opportunity-review.md).
+
+### 9.2 Corrections to the opportunity studies
+
+- The normative term grammar has **50 concrete productions**: 13 values and 37 computations. The count 49 is the C3-governed subtotal (13 values, 36 computations); the additional fixed-point form is governed separately by C2 equation eq:regle-fix.
+- Veil has a v4.36.0 tag/release compatible with Lean 4.36.0, at commit d618dab314bf67d96f78e1ef226e9b2eb45f9080. Pin the exact commit; do not describe the project as untagged.
+- Veil issues reproduced on v4.36.0 or older revisions must be classified by exact reproduction SHA. In particular, #256 and #257 require explicit handling; #260 was still an open proposed fix at review time. An open issue reproduced on an older revision is not automatically proof of a defect on a newer SHA.
+- CSLib v4.36.0 exists at commit 22b39634cb3dc80d829683ad1f65c5680b722309. It contains useful LTS, simulation/bisimulation, CCS/HML, automata, epsilon-transducer, typed-lambda-calculus and linear-logic material, but not every area suggested by its name is a mature delivered library. Use a narrow local adapter and version-pinned imports.
+- Matching state/transition counts are useful diagnostics, not a proof of semantic equivalence. Refinement and property-preservation relations remain required.
+- lake build, lake test, lake lint, lake check (root workspace) and the project axiom audit already exist in the current workflow. P7 must extend and make the required checks complete and blocking, not duplicate them blindly.
+- The formal-semantics workflow is currently excluded from the aggregate ci-ok dependency set in .github/workflows/ci.yaml. This must change before cutover: required Lean/transition/refinement checks must block merge.
+
+### 9.3 Current P3/P4 status and CI evidence
+
+Latest code-level full CI inspected: [51839468446](https://github.com/AntheaLiles/k7pl/actions/runs/51839468446), code head f2565eef96724f6ca041db23487c47f00c749361.
+
+The run passed impact analysis, commitlint, security checks, REUSE, OSV, D01/R9 and the 40 TLA profiles, TikZ, controller compilation and the independent proofs workspace. It failed Python tooling, root kernel replay, the Lean implementation build, quick verification, the Verso specification and aggregate verification. The combined K/KLean→Lean workflow also failed downstream while building Lean artifacts; this is not evidence that the K compiler itself failed.
+
+Observed blockers include:
+- src/K7pl/Language/Syntax.lean: derivation and mutual-declaration errors for recursive ValueType/ComputationType and Value/Computation domains;
+- src/K7pl/Runtime/ExperimentalSubset.lean: simp no-progress errors and type mismatches in progress/preservation proofs;
+- src/K7pl/Frontend/LayeredText.lean: syntax error around the atom-node construction, followed by a declaration error at readStream;
+- spec/Spec/C3/TypeGrammar.lean: Verso parser errors after a recent notation/source edit;
+- tests/python/test_stage_c_interface_audit.py: historical source-blob pin for TypeGrammar.lean not synchronized with the modified file.
+
+The sorry diagnostic emitted for readStream followed an earlier parser error; no literal sorry token was found in the inspected source file. Do not infer an intentional proof placeholder until the primary parse/build error is fixed and the declaration is re-evaluated.
+
+**Status:** P3 and P4 remain open. The AST schema exists, but it is not a parser or elaborator. The runtime module remains an arithmetic/Boolean fragment, not K7PL’s complete semantics. Do not remove K/TLC or mark grammar, runtime or refinement gates complete.
+
+### 9.4 Required sequence and acceptance discipline
+
+P3 first freezes the complete grammar inventory, source spans and diagnostics contract, then stabilizes the AST and builds a parser/elaborator plus positive/negative fixture and differential coverage. P4 uses a small vertical slice to establish the method (relational typing, algorithmic checker, small-step semantics, executable successor, interpreter and first theorems), then expands to the full normative language and all maintained behaviours. P5 pilots Veil against the TLA/K oracle with exact versions and explicit semantic checks, then ports every maintained family/profile. P6 proves or justifies the abstraction/refinement relations. P7 makes all mandatory Lean and model-verification controls blocking. P8–P10 consolidate documentation/licences/open work and perform the Lean-only active-path cutover.
+
+A failure in a Veil pilot is a trigger to evaluate another Lean ecosystem implementation, not a decision to retain TLC permanently. A green build or matching state count alone does not close a semantic gate.
