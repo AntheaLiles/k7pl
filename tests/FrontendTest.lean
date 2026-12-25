@@ -72,7 +72,7 @@ def tests : List (String × Bool) :=
    ("empty and doubled groups remain valid",
       treeAccepts "{record {} (list () [vector []]) [[matrix [1 2] [3 4]]]}"),
    ("comments do not expose their delimiters or quotes",
-      treeAccepts "(run this ;; not this ( [ { \\" \n  and this\n  [a;b ; c])"),
+      treeAccepts "(run this ;; not this ( [ { \" \n  and this\n  [a;b ; c])"),
    ("disabled groups are read and checked by the stream reader",
       streamCodes "(f ;[g x] y)" == #[] &&
       streamCodes "[f ;(g x) y]" == #["ERR-TOP-001"]),
@@ -87,10 +87,10 @@ def tests : List (String × Bool) :=
    ("stream reader reports a mismatched closer and remaining opener",
       streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]),
    ("stream reader reports unterminated strings and open groups",
-      streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]),
+      streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]),
    ("a multiline string preserves following source line numbers",
-      stringTokenCount (tokenizeTree "(f \\"first line\nsecond line\\")\n(g x") == 1 &&
-      firstDiagnosticLine "(f \\"first line\nsecond line\\")\n(g x" == 3)]
+      stringTokenCount (tokenizeTree "(f \"first line\nsecond line\")\n(g x") == 1 &&
+      firstDiagnosticLine "(f \"first line\nsecond line\")\n(g x" == 3)]
 
 -- All three forbidden layer inclusions, and the nested refusal in an already
 -- refused child, are retained in source order.
@@ -104,7 +104,7 @@ def tests : List (String × Bool) :=
 #guard treeAccepts "{record {} (list () [vector []]) [[matrix [1 2] [3 4]]] }"
 
 -- Comments, empty groups, doubled groups and disabled groups from tests/layers/.
-#guard treeAccepts "(run this ;; not this ( [ { \\" \n  and this\n  [a;b ; c])"
+#guard treeAccepts "(run this ;; not this ( [ { \" \n  and this\n  [a;b ; c])"
 #guard streamCodes "(f ;[g x] y)" == #[]
 #guard streamCodes "[f ;(g x) y]" == #["ERR-TOP-001"]
 
@@ -114,9 +114,9 @@ def tests : List (String × Bool) :=
 #guard streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]
 #guard streamCodes "{f (g\n   [h x)}" == #["ERR-DLM-001"]
 #guard firstDiagnosticLine "{f (g\n   [h x)}" == 2
-#guard streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
-#guard stringTokenCount (tokenizeTree "(f \\"first line\nsecond line\\")\n(g x") == 1
-#guard firstDiagnosticLine "(f \\"first line\nsecond line\\")\n(g x" == 3
+#guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
+#guard stringTokenCount (tokenizeTree "(f \"first line\nsecond line\")\n(g x") == 1
+#guard firstDiagnosticLine "(f \"first line\nsecond line\")\n(g x" == 3
 
 -- Number lexical classes from tests/lexical/classes.k7.
 #guard atomClasses (tokenizeTree "42 -2 3.25 1.5e-3 1_000_000") ==
