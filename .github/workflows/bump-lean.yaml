@@ -34,8 +34,7 @@
 # itself pins; an upstream tag moved before the bump. The reviewer of the pull request still reads
 # the diff of lake-manifest.json.
 #
-# remain a temporary P2 deletion target. The pull request body records its current toolchain;
-# the three maintained workspaces are bumped together.
+# The three maintained workspaces are bumped together.
 #
 # A pull request opened with GITHUB_TOKEN does not trigger the other workflows; BUMP_TOKEN is
 # therefore required so that the generated pull request receives the normal CI checks. The
@@ -54,8 +53,6 @@ permissions:
 concurrency:
   group: bump-lean
   cancel-in-progress: false
-
-env:
 
 jobs:
   build:

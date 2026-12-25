@@ -88,7 +88,7 @@ Les workspaces secondaires sont compilés indépendamment du workspace racine :
 - `spec/formal-chain/` : le job `formal-chain-workspace` compile le workspace Blueprint avec son pin immuable VersoBlueprint. Les changements sous `spec/` déclenchent le build de spécification et donc ce contrôle indépendant.
 - `scripts/ci/check_lean_workspaces.py` vérifie à chaque PR l'égalité des trois toolchains, l'identité des dépendances Git de `proofs/` avec le manifeste racine, puis l'union des dépendances racine et Blueprint dans le manifeste `spec/formal-chain/`. Il vérifie le pin Blueprint contre le manifeste amont du commit exact.
 
-Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique `tools/paperproof-export/` reste explicitement exclu jusqu'à P2.
+Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique Paperproof et son extracteur ont été retirés en P2.
 
 Le job racine exécute `lake check` sous le sandbox Linux de Lake
 (`bubblewrap`) : il construit les cibles par défaut du workspace racine et

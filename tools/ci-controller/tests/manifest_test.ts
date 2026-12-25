@@ -15,8 +15,6 @@ import {
   loadManifest,
   type LsRemote,
   MAX_MANIFEST_BYTES,
-  PAPERPROOF_ALLOWED_PACKAGES,
-  PAPERPROOF_WORKSPACE,
   runCheckManifest,
   runCheckManifestCommand,
   upstreamManifestUrl,
@@ -49,13 +47,6 @@ function readRealToolchain(): string {
   return Deno.readTextFileSync(`${REPO_ROOT}/lean-toolchain`);
 }
 
-function readPaperproofManifest(): Manifest {
-  return JSON.parse(
-    Deno.readTextFileSync(
-      `${REPO_ROOT}/tools/paperproof-export/lake-manifest.json`,
-    ),
-  ) as Manifest;
-}
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -992,71 +983,7 @@ Deno.test("validatedManifest accepts the real manifest and rejects a bad one", (
   );
 });
 
-Deno.test("the Paperproof workspace has its own allow-list", async () => {
-  const manifest = readPaperproofManifest();
-  const lakefile = Deno.readTextFileSync(
-    `${REPO_ROOT}/tools/paperproof-export/lakefile.lean`,
-  );
-  const toolchain = Deno.readTextFileSync(
-    `${REPO_ROOT}/tools/paperproof-export/lean-toolchain`,
-  );
-  assertEquals(checkManifest(manifest, PAPERPROOF_WORKSPACE), []);
-  assertEquals(
-    checkConsistency(manifest, lakefile, toolchain, PAPERPROOF_WORKSPACE),
-    [],
-  );
-  const real: Record<string, string> = {};
-  for (const p of packagesOf(manifest)) {
-    real[p["name"] as string] = (p["url"] as string).replace(
-      "https://github.com/",
-      "",
-    );
-  }
-  // Dict equality in Python is order-insensitive; compare sorted entries.
-  assertEquals(
-    Object.entries(PAPERPROOF_ALLOWED_PACKAGES).sort(),
-    Object.entries(real).sort(),
-  );
-  for (
-    const [name, repository] of Object.entries(PAPERPROOF_ALLOWED_PACKAGES)
-  ) {
-    if (name in ALLOWED_PACKAGES) {
-      assertEquals(repository, ALLOWED_PACKAGES[name]);
-    }
-  }
-  const paperproof = packagesOf(manifest).find((p) =>
-    p["name"] === "Paperproof"
-  )!;
-  const rootWithPaperproof = readRealManifest();
-  packagesOf(rootWithPaperproof).push({ ...paperproof, inherited: true });
-  assertContains(
-    checkManifest(rootWithPaperproof),
-    "Paperproof: not one of the known packages",
-  );
-  for (const name of ["cslib", "verso", "subverso", "MD4Lean", "illuminate"]) {
-    const rootPackage = packagesOf(readRealManifest()).find((p) =>
-      p["name"] === name
-    )!;
-    const pp = readPaperproofManifest();
-    packagesOf(pp).push({ ...rootPackage, inherited: true });
-    assertContains(
-      checkManifest(pp, PAPERPROOF_WORKSPACE),
-      `${name}: not one of the known packages`,
-    );
-  }
-  // The Paperproof manifest, reached by its own path, passes offline…
-  const ppPath = `${REPO_ROOT}/tools/paperproof-export/lake-manifest.json`;
-  assertEquals(
-    await runCheckManifest(REPO_ROOT, ppPath, { lsRemote: noNetwork }),
-    [],
-  );
-  // …but the network checks are refused for it, root workspace only.
-  const refused = await runCheckManifest(REPO_ROOT, ppPath, {
-    tags: true,
-    lsRemote: noNetwork,
-  });
-  assertContains(refused, "root workspace only");
-});
+
 
 Deno.test("check-manifest command usage handling", async () => {
   assertEquals(await runCheckManifestCommand(["--help"]), 0);

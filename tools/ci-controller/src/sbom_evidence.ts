@@ -29,7 +29,7 @@
  *
  * 3. for each `--extra-inventory MANIFEST SBOM` (the separate SPDX
  *    document of another Lake workspace of the repository, such as
- *    the Paperproof extractor's), checks that the document lists
+ *    a secondary workspace's), checks that the document lists
  *    exactly the manifest's (name, url, rev) with one DESCRIBES
  *    relationship each. `sbomAudit` does not cover these
  *    documents: its contract requires the manifest name `k7pl`;

@@ -5,7 +5,6 @@
 import { assert, assertEquals, assertStringIncludes } from "./assert.ts";
 import {
   convertManifest,
-  PAPERPROOF_WORKSPACE,
   runLakeToOsv,
 } from "../src/lake_to_osv.ts";
 
@@ -19,7 +18,6 @@ function urlPath(url: URL): string {
 }
 
 const REPO_ROOT = urlPath(new URL("../../../", import.meta.url));
-const PAPERPROOF_DIR = `${REPO_ROOT}tools/paperproof-export`;
 
 async function readJson(path: string): Promise<Record<string, unknown>> {
   return JSON.parse(await Deno.readTextFile(path)) as Record<string, unknown>;
@@ -47,12 +45,6 @@ function assertThrowsWith(fn: () => unknown, substring: string): void {
 const REAL_MANIFEST = await readJson(`${REPO_ROOT}lake-manifest.json`);
 const REAL_LAKEFILE = await readText(`${REPO_ROOT}lakefile.lean`);
 const REAL_TOOLCHAIN = await readText(`${REPO_ROOT}lean-toolchain`);
-const PAPERPROOF_MANIFEST = await readJson(
-  `${PAPERPROOF_DIR}/lake-manifest.json`,
-);
-const PAPERPROOF_LAKEFILE = await readText(`${PAPERPROOF_DIR}/lakefile.lean`);
-const PAPERPROOF_TOOLCHAIN = await readText(`${PAPERPROOF_DIR}/lean-toolchain`);
-
 type Manifest = Record<string, unknown>;
 type Pkg = Record<string, unknown>;
 
@@ -199,61 +191,6 @@ Deno.test("rotations do not change the valid pin projection", () => {
     ];
     const projected = convertManifest(candidate, REAL_LAKEFILE, REAL_TOOLCHAIN);
     assertEquals(projected, baseline);
-  }
-});
-
-Deno.test("paperproof workspace is converted under its own rules", () => {
-  const result = convertManifest(
-    PAPERPROOF_MANIFEST,
-    PAPERPROOF_LAKEFILE,
-    PAPERPROOF_TOOLCHAIN,
-    PAPERPROOF_WORKSPACE,
-  );
-  const names = new Set(result.results[0].packages.map((i) => i.package.name));
-  assert(names.has("github.com/Paper-Proof/paperproof"));
-  assertEquals(names.size, packagesOf(PAPERPROOF_MANIFEST).length);
-  assertThrowsWith(
-    () =>
-      convertManifest(
-        PAPERPROOF_MANIFEST,
-        PAPERPROOF_LAKEFILE,
-        PAPERPROOF_TOOLCHAIN,
-      ),
-    "invalid Lake manifest",
-  );
-});
-
-Deno.test("cli picks the workspace from the manifest path", async () => {
-  const tmp = await Deno.makeTempDir();
-  try {
-    const output = `${tmp}/osv.json`;
-    const completed = runLakeToOsv(
-      [
-        "--manifest",
-        `${PAPERPROOF_DIR}/lake-manifest.json`,
-        "--output",
-        output,
-      ],
-      REPO_ROOT,
-    );
-    assertEquals(completed.exitCode, 0);
-    assertStringIncludes(completed.stdout, "10 pinned Lake Git dependencies");
-    const copied = `${tmp}/lake-manifest.json`;
-    await Deno.writeFile(
-      copied,
-      await Deno.readFile(`${PAPERPROOF_DIR}/lake-manifest.json`),
-    );
-    const refused = runLakeToOsv(
-      ["--manifest", copied, "--output", output],
-      REPO_ROOT,
-    );
-    assertEquals(refused.exitCode, 1);
-    assertStringIncludes(
-      refused.stderr,
-      "Paperproof: not one of the known packages",
-    );
-  } finally {
-    await Deno.remove(tmp, { recursive: true });
   }
 });
 

@@ -22,7 +22,7 @@ generated the scoped SPDX inventory and `lake exe sbomAudit` has audited it agai
      `SBOM-MANIFEST-EMPTY-IDENTITY` and `SBOM-PACKAGE-EMPTY-IDENTITY`;
 
 3. for each `--extra-inventory MANIFEST SBOM` (the separate SPDX document of another Lake
-   workspace of the repository, such as the Paperproof extractor's), checks in Python that the
+   workspace of the repository, such as another maintained workspace's), checks in Python that the
    document lists exactly the manifest's (name, url, rev) with one DESCRIBES relationship each.
    `sbomAudit` does not cover these documents: its contract requires the manifest name `k7pl`;
 4. writes the evidence JSON (`k7pl.ci-evidence/v1`) and a summary for the job.

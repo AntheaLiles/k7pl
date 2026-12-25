@@ -11,7 +11,7 @@
  * dependency graph. Unknown licence and copyright data remain
  * NOASSERTION. It does not inventory build tools, GitHub Actions,
  * or generated artifacts. One document describes one Lake
- * workspace; the Paperproof document's name and comments say so.
+ * workspace; its name and comments describe that workspace.
  *
  * Manifest validation is the shared port in lake_to_osv.ts (see
  * its header note); this file imports validatedManifest and the

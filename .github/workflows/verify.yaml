@@ -270,13 +270,7 @@ jobs:
         run: python3 -m pytest tests/python -q
 
       - name: Generate deterministic SPDX 2.3 validation input
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/lake_manifest_to_spdx.py \
-            --created 2026-10-10T00:00:00Z \
-            --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
-          python3 scripts/ci/lake_manifest_to_spdx.py \
-            --created 2026-10-10T00:00:00Z \
+        run: python3 scripts/ci/lake_manifest_to_spdx.py --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
 
       - name: Validate SPDX 2.3 with spdx-tools
         run: bash scripts/ci/verify_validate_spdx.sh
@@ -412,26 +406,6 @@ jobs:
         with:
           name: tikz-figure-assets
           path: spec/figures
-
-      # Offline checks of the workspace's manifest (its own allow-list, pins and toolchain) before
-      # `lake exe cache get` clones and runs code from the packages it names.
-      - name: Set up Deno for manifest validation
-        uses: ./.github/actions/setup-deno
-
-
-      # Keyed on the workspace's own manifest and toolchain: its packages differ from the root's.
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-
-        run: lake exe cache get
-
-      - name: Extract structured proof observations for Verso
-        run: >-
-          python3 scripts/ci/build_proof_visualizations.py
-          --repo-root .
-          --data-dir _out/proof-visualizations/data
-          --ref "$GITHUB_SHA"
 
       - name: Render the specification (HTML and TeX)
         run: lake exe spec --output _out/spec --with-tex
