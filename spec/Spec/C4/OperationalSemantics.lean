@@ -78,11 +78,15 @@ qui reste une obligation de réalisation.
 - $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification, sans
   événement de trace dans la règle actuelle.
 
-La relation non étiquetée déjà écrite dans cette section doit être retrouvée par effacement des étiquettes.
-Cette égalité
-est le contrat de cohérence du LTS ; sa vérification règle par règle reste une obligation ouverte :
-$$`\Sigma\longrightarrow\Sigma'\quad\Longleftrightarrow\quad
-\exists\alpha\in\mathsf{Act},\;\Sigma\xrightarrow{\alpha}\Sigma'.`
+Le contrat d'effacement distingue les règles primitives des règles macro. Pour chaque règle primitive, l'effacement
+de l'étiquette doit retrouver le pas source correspondant. Les règles de $`\parallel` et $`\mathsf{vmap}` sont
+actuellement macro : leur décomposition introduira des états administratifs absents de la configuration source
+actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
+et par un chemin fini, non par une égalité à un pas. Les états intermédiaires devront être explicitement reconnus comme
+administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
+Cette projection et cette relation faible restent à définir. Le type $`\mathsf{Conf}` devra inclure les états
+administratifs de fourche/jointure avant que cette correspondance puisse être instanciée. Aucune équivalence globale
+à un pas n'est revendiquée ici.
 Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
 triplet et dépend du programme, de son état initial et du contrat d'environnement.
 

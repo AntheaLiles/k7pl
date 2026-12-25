@@ -146,12 +146,21 @@ The environment action currently identified by the LTS contract is the failure a
 
 Before defining `GloballyFinal`, the contract must decide at least: (1) whether all fibres must be locally terminal or removed; (2) whether residual messages are permitted, drained or discarded; (3) whether empty mailboxes must be freed and who owns them; (4) whether the environment is closed and which external inputs remain possible. These choices must not be hidden inside the quiescence predicate.
 
+### 5.6 Erasure must distinguish primitive steps from macro refinement
+
+The initial LTS interface stated a strict one-step equation: an unlabelled source step exists exactly when one labelled LTS step exists. That equation cannot remain the global contract if `parallel` and `vmap` are decomposed into fork, branch-step, completion and join transitions. Those intermediate states do not occur in the current source configuration grammar, and one source macro step will correspond to a finite LTS path.
+
+The corrected contract is therefore two-tiered. Primitive source rules must retain one-step correspondence after label erasure. The `parallel` and `vmap` macro rules require an explicit projection from the richer LTS state (including administrative join state) to source configurations and a finite-path/weak correspondence. Intermediate administrative states must be identified explicitly; branch action labels must reconstruct the source parallel partial-order trace at the macro boundary. The projection must also state what observers can see before join; it cannot silently erase branch events for every observation.
+
+This is a refinement obligation, not a relaxation that may be assumed. Both directions must be considered: every source macro step must be implementable by a finite LTS path, and every completed fork/join path must project to a valid source macro step. The exact projection, stuttering policy and observation compatibility remain open.
+
 ## 6. Open obligations — L1.1 is not closed
 
 - Define actor/process identifiers and message/event identity, including globally fresh occurrence identifiers distinct from event payloads; require disjoint occurrence sets before composing forked branch traces.
 - Discharge H1 (unique `WriteCap` introduction) and derive read/write non-interference, or adopt fork-time snapshots/overlays; do not treat the current `thm:surete_spatiale` proof sketch as a theorem.
 - Prove that the `Vmap` thunked function can be shared across `n` branches without duplicating captured linear resources.
 - Define the source-to-interpreter trace relation: explain how a linear time-channel execution represents a linear extension of the source partial order without making independent events causally ordered.
+- Replace the strict global one-step erasure equation with one-step correspondence for primitive rules and a proved finite-path projection for decomposed `parallel`/`vmap` macros; specify visibility of branch events before join.
 - Give the concurrent configuration a typed account of each active process and each mailbox.
 - Specify the fork/join administrative state (parent continuation, fresh child identities, indexed result slots and completion condition) before replacing the big-step `parallel`/`vmap` macros with elementary interleaving transitions.
 - Resolve the read/write visibility mismatch between evaluating branches from a common fork-time arena and interleaving them against a shared mutable arena; disjoint write/write support is not sufficient by itself.
@@ -165,6 +174,6 @@ Before defining `GloballyFinal`, the contract must decide at least: (1) whether 
 
 ## 7. Acceptance criteria
 
-L1.1 can be closed only when every primitive reduction rule is assigned exactly one action label (or a proved set of labels if the semantics is intentionally nondeterministic); label erasure recovers the existing reduction; fork/join has explicit intermediate states and an arena/trace correspondence argument; all concurrent rules are elementary; terminal, quiescent, deadlocked and globally final configurations are distinguished; finite and infinite executions are defined over the same relation; silent divergence is independent from productive infinite behaviour; and environment, identity and freshness assumptions are explicit.
+L1.1 can be closed only when every primitive reduction rule is assigned exactly one action label (or a proved set of labels if the semantics is intentionally nondeterministic); primitive label erasure recovers primitive source steps; decomposed `parallel`/`vmap` macros have a proved finite-path projection and an arena/trace correspondence argument; all concurrent rules are elementary; terminal, quiescent, deadlocked and globally final configurations are distinguished; finite and infinite executions are defined over the same relation; silent divergence is independent from productive infinite behaviour; and environment, identity and freshness assumptions are explicit.
 
 No determinism, progress, fairness, bisimulation, decidability or model-checking result is claimed by this interface definition alone.
