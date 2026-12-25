@@ -738,20 +738,20 @@ image-finis, l'équivalence logique caractérise l'équivalence observationnelle
 {cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
 monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
 μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
-il ne démontre pas que la logique K7PL atteint cette expressivité. Lorsque les noms du π-calcul entrent dans les formules, les logiques de processus correspondantes sont étudiées,
-notamment dans les systèmes de preuve de Dam {cite "damProofSystemsPiCalculus2003"}[]. Cette référence ne fixe pas
-le fragment retenu au chapitre 6.
+il ne démontre pas que la logique K7PL atteint cette expressivité. Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques, notamment chez Dam
+{cite "damProofSystemsPiCalculus2003"}[]. Ce précédent ne fixe pas le fragment retenu au chapitre 6.
 
 Trois emplois de μ doivent être distingués. Le $`\mu F` des algèbres initiales et le $`\nu G` des
 coalgèbres terminales sont des points fixes de foncteurs sur les types. Les $`\mu Z.\varphi` et
 $`\nu Z.\varphi` du μ-calcul sont des points fixes de formules interprétées sur les états d'un système de
 transition. Le μ du λμ-calcul de Parigot désigne un constructeur de contrôle lié aux continuations
-{cite "parigotLambdaMuCalculus1992"}[] ; il ne désigne ni l'un ni l'autre de ces points fixes.
+{cite "parigotLambdaMuCalculus1992"}[] ; K7PL n'introduit pas ce constructeur comme syntaxe. Il ne désigne
+ni l'un ni l'autre de ces points fixes.
 
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
-pas du langage un calcul général $`\lambda\Pi`. La linéarité des couches est une discipline classique de
-ressource et de non-clonage ; elle n'implique aucune sémantique quantique.
+pas du langage un calcul général $`\lambda\Pi`. La linéarité des couches est une discipline classique de ressource et de non-clonage
+{cite "girardLinearLogic1987"}[] ; elle n'implique aucune sémantique quantique.
 
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.
 Une couche l'est lorsque sa composition avec la couche inférieure implémente l'interface qu'elle expose à la couche
