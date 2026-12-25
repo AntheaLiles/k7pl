@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: CECILL-2.1
 
 # Moves the three maintained Lake workspaces to one Lean release and resolves each lockfile.
-# The isolated Paperproof extraction workspace remains a temporary legacy exception until P2.
 #
 #   scripts/bump-lean.sh v4.37.0 [blueprint-commit]               # update all workspaces
 #   scripts/bump-lean.sh --no-update v4.37.0 <blueprint-commit>   # edit files only
@@ -83,10 +82,4 @@ if [ "$update" = true ]; then
 fi
 
 echo "Bumped root, proofs/ and spec/formal-chain/ to $version; VersoBlueprint=$blueprint_rev."
-echo "Next: validate all three manifests, build/test each workspace, then update CHANGELOG.md."
-
-# The isolated Paperproof extraction workspace keeps its own pins and is removed in P2.
-paperproof_workspace=tools/paperproof-export
-if [ -f "$paperproof_workspace/lean-toolchain" ]; then
-  echo "Not bumped: legacy $paperproof_workspace remains on $(cat "$paperproof_workspace/lean-toolchain") until P2."
-fi
+echo "Next: validate all three manifests, build/check each workspace, then update CHANGELOG.md."
