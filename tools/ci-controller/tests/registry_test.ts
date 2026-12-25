@@ -62,6 +62,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   assertEquals(byId.get("python-tooling")!.readInputs, [
     { path: "wiki/assurance.md", surfaces: null },
     { path: "src/", surfaces: null },
+    { path: "tests/term-constructor-inventory.json", surfaces: null },
   ]);
   assertEquals(byId.get("implementation")!.readInputs, [
     { path: "tools/SpecExt/IndexCore.lean", surfaces: null },
