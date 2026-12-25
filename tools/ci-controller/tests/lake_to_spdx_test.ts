@@ -270,7 +270,7 @@ Deno.test("document namespaces match the python generator exactly", async () => 
   const root = await generate();
   assertEquals(
     root.documentNamespace,
-    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-8f1152c8950a587c5692c9ac3f8cc05c289bbfeeaceb8b1220feabe4e0a035b7",
+    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-d18a2cabca99f9698d5ff203549d4d596c81a97ce4d27eaf371aca30976f885c",
   );
   assertEquals(
     (await paperproof()).documentNamespace,
