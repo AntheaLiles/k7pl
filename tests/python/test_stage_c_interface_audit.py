@@ -89,6 +89,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # The paragraph explicitly distinguishes modal μ from K7PL's type modalities and keeps
     # next discrete. No typing rule or selected interface signature changes; the source
     # pin is updated while the independent interface assertions remain in place.
+    # 2026-12-26 (PR #352): the concluding Par paragraph is qualified as design intent;
+    # branch independence and the spatial-capability premises remain open proof obligations.
     # 2026-11-03, PDF fix: GradedSystem.lean loses two stray dollar signs after a display
     # formula (64dacc7a... -> bfd8ebbb...), and the script capital R written U+1D4AD, an
     # unassigned code point, becomes U+211B in GradedSystem.lean and
@@ -98,7 +100,7 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
         "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
-        "spec/Spec/C3/TypingRules.lean": "9015c8169a4ce0860deda46815ba1a36f2749b86",
+        "spec/Spec/C3/TypingRules.lean": "b3654f59d0a8112178fe10df8418a50d1f279351",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():
