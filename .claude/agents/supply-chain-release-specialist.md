@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: supply-chain-release-specialist
 description: Harden k7pl's software supply chain and release pipeline: GitHub Actions pinning, dependency provenance, build artifacts, checksums, Sigstore signing, SLSA provenance, GitHub Releases and Zenodo publication. Use for release-integrity and supply-chain work.
-model: claude-sonnet-5-5
+model: sonnet
 effort: high
 isolation: worktree
 ---
