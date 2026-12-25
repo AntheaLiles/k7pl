@@ -74,7 +74,7 @@ async function withToolFixture(
   try {
     await Deno.writeTextFile(
       `${repo}/lean-toolchain`,
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     const tool = `${runnerTemp}/axiom-audit-${AXIOM_AUDIT_SHA}`;
     await Deno.mkdir(`${tool}/.lake/build/bin`, { recursive: true });
@@ -83,7 +83,7 @@ async function withToolFixture(
     await Deno.chmod(bin, 0o755);
     await Deno.writeTextFile(
       `${tool}/lean-toolchain`,
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     await fn({ repo, runnerTemp, tool });
   } finally {
@@ -136,7 +136,7 @@ Deno.test("non-pinned checkout is rebuilt from the pinned commit", async () => {
     // The rebuilt tool's lean-toolchain is the project's, copied by the audit.
     assertEquals(
       await Deno.readTextFile(`${tool}/lean-toolchain`),
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
   });
 });
