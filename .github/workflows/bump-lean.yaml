@@ -6,15 +6,12 @@
 #
 # The work is split in two jobs so that BUMP_TOKEN never reaches a machine that ran upstream code:
 #
-#   build    contents: read, no secret. Runs the version computation, scripts/bump-lean.sh,
-#            `lake update`, the build and the tests. `lake update` and `lake build` execute code
-#            from the newly resolved upstream revisions. Its only product is lake-manifest.json,
-#            handed over as an artifact.
+#   build    contents: read, no secret. Updates root, proofs/ and spec/formal-chain/,
+#            resolves all three Lake manifests, validates their graph, and builds/tests all three.
+#            Its only output is the three lockfiles plus the immutable Blueprint commit.
 #   open-pr  contents: read, environment `bump-lean`, holds BUMP_TOKEN. Runs NO Lean code. From a
-#            clean checkout it regenerates lean-toolchain and lakefile.lean with the repository's
-#            own script, treats the artifact as untrusted data (scripts/ci/check_manifest.py),
-#            checks that exactly the three expected files differ, and only then opens the pull
-#            request.
+#            clean checkout it regenerates the maintained toolchains and Blueprint pin, validates
+#            the artifact as untrusted data, checks the exact file set, and only then opens the PR.
 #
 # What open-pr checks before copying the artifact:
 # - root manifest: scripts/ci/check_manifest.py --check-tags --check-upstream;
@@ -133,7 +130,7 @@ jobs:
           cp lake-manifest.json "$RUNNER_TEMP/lean-bump/root/lake-manifest.json"
           cp proofs/lake-manifest.json "$RUNNER_TEMP/lean-bump/proofs/lake-manifest.json"
           cp spec/formal-chain/lake-manifest.json "$RUNNER_TEMP/lean-bump/formal-chain/lake-manifest.json"
-          printf '%s\\n' "$BLUEPRINT_REV" > "$RUNNER_TEMP/lean-bump/blueprint-rev"
+          printf '%s\n' "$BLUEPRINT_REV" > "$RUNNER_TEMP/lean-bump/blueprint-rev"
 
       - name: Hand over the resolved workspace manifests
         if: steps.version.outputs.newer == 'true'
