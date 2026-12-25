@@ -146,6 +146,10 @@ The environment action currently identified by the LTS contract is the failure a
 
 Before defining `GloballyFinal`, the contract must decide at least: (1) whether all fibres must be locally terminal or removed; (2) whether residual messages are permitted, drained or discarded; (3) whether empty mailboxes must be freed and who owns them; (4) whether the environment is closed and which external inputs remain possible. These choices must not be hidden inside the quiescence predicate.
 
+### 5.7 Candidate fork/join decomposition
+
+A separate [candidate design note](calculi-l1-1-fork-join-design.md) specifies fork-time snapshots, branch-local write overlays, indexed results, join frames, causal frontiers, invariants and required demonstrations. It is explicitly non-normative. It assumes `mu_i` are write deltas only as a candidate; the source does not yet define this. No operational rule is changed on the basis of the proposal.
+
 ### 5.6 Erasure must distinguish primitive steps from macro refinement
 
 The initial LTS interface stated a strict one-step equation: an unlabelled source step exists exactly when one labelled LTS step exists. That equation cannot remain the global contract if `parallel` and `vmap` are decomposed into fork, branch-step, completion and join transitions. Those intermediate states do not occur in the current source configuration grammar, and one source macro step will correspond to a finite LTS path.
