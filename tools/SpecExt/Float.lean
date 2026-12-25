@@ -181,7 +181,10 @@ block_extension Block.float (info : FloatInfo) where
               let mut cells : Array Verso.Output.TeX := #[]
               for c in row do
                 let t : Verso.Output.TeX := .seq (← c.mapM goB)
-                cells := cells.push (if hdr && i == 0 then .seq #[.raw "\\textbf{", t, .raw "}"] else t)
+                -- A declaration survives paragraph nodes emitted by block-level table cells.
+                -- \\textbf{...} is an argument-taking command and fails when the cell
+                -- renderer inserts a paragraph break before its closing brace.
+                cells := cells.push (if hdr && i == 0 then .seq #[.raw "{\\bfseries ", t, .raw "}"] else t)
               let sep : Array Verso.Output.TeX := (List.intersperse (Verso.Output.TeX.raw " & ") cells.toList).toArray
               out := out.push (.seq sep)
               out := out.push (.raw (if hdr && i == 0 then " \\\\\n\\hline\n" else " \\\\\n"))
