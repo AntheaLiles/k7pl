@@ -28,13 +28,15 @@ A publication establishes a result for the model and assumptions it studies. It 
 
 **Consequence:** L1 must define the transition model and selected property fragment; it must not rewrite this paragraph or silently introduce dense time.
 
-### 2.3 The current operational semantics is not yet a complete LTS
+### 2.3 The current operational semantics has an LTS contract, not a completed LTS
 
-[C4/OperationalSemantics.lean](https://github.com/AntheaLiles/k7pl/blob/05576c925d0ac6dd2ff12ba81da72aaa18267df3/spec/Spec/C4/OperationalSemantics.lean) defines sequential configurations `⟨c | μ | τ⟩` and concurrent configurations `⟨P | μ | M | τ⟩`. It distinguishes a word trace from a labelled partial order, but the reduction relation itself is unlabelled. It does not yet define an action alphabet or a general observation map.
+At the audit baseline, [C4/OperationalSemantics.lean](https://github.com/AntheaLiles/k7pl/blob/05576c925d0ac6dd2ff12ba81da72aaa18267df3/spec/Spec/C4/OperationalSemantics.lean) defined sequential configurations `⟨c | μ | τ⟩` and concurrent configurations `⟨P | μ | M | τ⟩`, with an unlabelled reduction relation. PR #352 adds `def:lts-k7pl`: a typed action alphabet, a reserved `Conf_admin` component, an event-occurrence/payload distinction, and explicit distinctions between local terminality, quiescence, deadlock, global finality and divergence.
 
-The current `parallel` and `vmap` rules use multi-step premises and collapse branch completion into a fork/join macro. They cannot directly support elementary interleaving, fairness or divergence analysis.
+This remains an interface contract, not a completed LTS. The action-to-rule matrix is audited, but event allocation, the observation map, environment closure, process completion and global finality remain open. The existing `parallel` and `vmap` rules still use multi-step premises and collapse branch completion into fork/join macros.
 
-**Consequence:** L1.1 defines the tagged configuration space, typed action labels, erasure to the existing reduction, quiescence and divergence. It also exposes the need to decompose fork/join into intermediate states.
+The erasure contract is now two-tiered: primitive rules require one-step correspondence; decomposed macros require a finite-path correspondence through administrative states under a projection that is not yet defined. The exact one-step equation initially proposed would be incompatible with adding intermediate fork/join states.
+
+**Consequence:** L1.1 must define the administrative state and projection, prove primitive rule erasure, and establish weak macro correspondence before claiming an elementary LTS suitable for interleaving, fairness or divergence analysis.
 
 ### 2.4 Published CHAM/Join results do not prove the K7PL translation
 
@@ -57,6 +59,14 @@ The deadlock-freedom theorem depends on a simulation (Sim) between the static de
 [C4/SystemScale.lean, lines 700–719](https://github.com/AntheaLiles/k7pl/blob/05576c925d0ac6dd2ff12ba81da72aaa18267df3/spec/Spec/C4/SystemScale.lean#L700-L719) classifies Datalog extension as out of scope.
 
 **Consequence:** before L6 implementation, decide whether Datalog is an out-of-scope language extension with a descriptive case study, or a normative extension demonstrated by C7. Do not claim performance before measurement.
+
+### 2.7 Layer-3 parallel safety is a design target, not an established result
+
+`thm:determinisme_parallele` is marked `under-review` with `proofsketch`. Its note leaves the derivation of branch independence from the layer-3 rules open. The prose following that note previously said that layer-3 parallelism did not need verification and was safe by structure. PR #352 qualifies this as a design intent: no dynamic compiler analysis should be needed if the static fragment proves independence, but that guarantee is not yet established.
+
+The memory-safety dependency is also open. `thm:surete_spatiale` assumes H1 (unique introduction of `WriteCap`), H2 (disjoint range interpretation) and H3 (no Cartesian capture); its note explicitly leaves H1 open. The proposed `Slice` rule is provisional (`T-68`), the initial arena-elimination rule is absent, `Slice` composes contexts with `⊠₁` while `Par` uses `+`, the exchange condition in `GradedSystem.lean` remains open, and `EffectiveKernel.lean` retains context composition as an abstract `ContextComposition`. `ActorScale.lean` also states that its partition figure does not represent a complete read-permission discipline.
+
+**Consequence:** do not treat disjoint write regions or the absence of algebraic effects as a proof of read/write independence. The fork/join design must discharge H1/H2/H3 and the context-composition obligations, or explicitly preserve branch-local snapshots until an equivalence is proved.
 
 ## 3. Lot-by-lot actual work
 
@@ -108,9 +118,11 @@ Still required: resolve residual notation collisions, reconcile bibliography dec
 
 ## 4. Bibliography and CI correction
 
-The branch's C3/GradedSystem source contains a three-line citation to Girard's 1987 linear-logic paper, explicitly caveated as historical context rather than a direct genealogy for every graded system. The Stage C audit test still pinned the pre-citation blob. The failing assertion compared the old hash `bfd8ebbb…` with the branch blob `fd3bd43f…`. The test pin is re-synchronised with a comment documenting the exact non-semantic change; independent interface-string assertions remain intact.
+The branch's C3/GradedSystem source contains a three-line citation to Girard's 1987 linear-logic paper, explicitly caveated as historical context rather than a direct genealogy for every graded system. The Stage C audit test's historical pin was refreshed while retaining its independent interface assertions.
 
-The bibliography prose count is corrected from 254 to 283. The stale decision classifying Wadler 2012 as uncited is removed because C3/ValueConstraints cites it. No reference was added or removed from `references.json`, so `tools/SpecBib.lean` is not regenerated or edited.
+The branch's `TypingRules.lean` adds Levy (1999) and Moggi (1991) anchors for the CBPV/effects distinction and a bounded Kozen (1983) μ-calculus context. Its concluding `Par` prose is now qualified: static independence is the design target, while the derivation from the typing rules and the spatial-capability premises remain open. No typing rule or selected interface signature changed; the source pin was refreshed.
+
+The statement inventory now includes `def:lts-k7pl` as a companion definition, not a theorem; the expected inventory counts and classification table were updated. The bibliography prose count is corrected from 254 to 283. The stale decision classifying Wadler 2012 as uncited is removed because C3/ValueConstraints cites it. No reference was added or removed from `references.json`, so `tools/SpecBib.lean` is not regenerated or edited.
 
 ## 5. Evidence rule
 
