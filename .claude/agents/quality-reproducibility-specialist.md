@@ -78,10 +78,6 @@ Run, as applicable:
 - reuse lint
 - relevant existing security/quality checks.
 
-Create:
-
-- docs/security/workstreams/quality-reproducibility/AUDIT.md
-- docs/security/workstreams/quality-reproducibility/CHANGES.md
-- docs/security/workstreams/quality-reproducibility/VALIDATION.md
+Return a structured report with commands, exact results, evidence artifacts, limitations, and remaining actions. Do not create a parallel documentation tree by default.
 
 Keep unrelated changes out of the worktree.
