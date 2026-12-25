@@ -90,14 +90,20 @@ Les workspaces secondaires sont compilés indépendamment du workspace racine :
 
 Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique `tools/paperproof-export/` reste explicitement exclu jusqu'à P2.
 
-Les trois jobs exécutent également `lake check` sous le sandbox Linux de Lake
-(`bubblewrap`) : le workspace racine vérifie ses cibles par défaut, `proofs/`
-ne prend que `K7PLProofs` comme cible par défaut (les sorties K générées et
-l'archive restent des cibles explicites), et `spec/formal-chain/` vérifie
-`BlueprintK7PL`. Le projet n'utilise pas encore `lake comparator` : cette
-commande juge une solution par rapport à un challenge indépendant et une
-configuration d'axiomes ; le dépôt n'a pas encore de séparation stable entre
-ces deux artefacts. Ce point est réévaluable après formalisation d'un contrat
+Le job racine exécute `lake check` sous le sandbox Linux de Lake
+(`bubblewrap`) : il construit les cibles par défaut du workspace racine et
+rejoue leur export dans le noyau Lean. Les workspaces `proofs/` et
+`spec/formal-chain/` sont compilés indépendamment, mais ne reçoivent pas ce
+contrôle sandboxé : leurs dépendances locales pointent hors de leur racine
+respective, alors que le sandbox de Lake masque les chemins externes au
+workspace. Nous ne désactivons pas ce sandbox pour contourner la limite. Les
+deux workspaces n'ont pas de test driver Lake dédié ; leurs bibliothèques sont
+compilées, et l'audit d'axiomes des preuves reste un contrôle distinct.
+
+Le projet n'utilise pas encore `lake comparator` : cette commande juge une
+solution par rapport à un challenge indépendant et une configuration
+d'axiomes ; le dépôt n'a pas encore de séparation stable entre ces deux
+artefacts. Ce point est réévaluable après formalisation d'un contrat
 challenge/solution. [Documentation Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/).
 
 ## Contrôles invariants
