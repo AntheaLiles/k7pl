@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: security-assurance-specialist
 description: Perform a rigorous security architecture, threat-model and assurance-case review of k7pl, especially GitHub Actions, malicious PRs, dependencies, repository compromise, releases and Zenodo. Use when security claims need structured evidence rather than configuration alone.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---
