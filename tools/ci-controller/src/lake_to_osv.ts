@@ -44,7 +44,6 @@ import {
   ALLOWED_PACKAGES,
   checkConsistency,
   checkManifest,
-  CONFIG_FILES,
   LAKE_DIR,
   loadWorkspaceInputs,
   MANIFEST_FILE,
@@ -435,8 +434,8 @@ export function convertAllMaintainedWorkspaces(
     item.package.commit,
   ]));
   const proofsMap = repositoryRevisionMap(proofs);
-  if (!sameStringMap(rootMap, proofsMap)) {
-    throw new Error("proofs workspace Git dependencies do not exactly match the root lockfile");
+  if (!sameStringMap(rootMap, proofsMap) || [...proofs.values()].some((item) => !item.inherited)) {
+    throw new Error("proofs workspace Git dependencies do not exactly match the inherited root lockfile");
   }
 
   const formalMap = repositoryRevisionMap(formal);
@@ -445,7 +444,12 @@ export function convertAllMaintainedWorkspaces(
       throw new Error("formal-chain workspace is missing or changes root dependency " + repository);
     }
   }
-  const formalExtra = [...formal.keys()].filter((name) => !(name in ALLOWED_PACKAGES)).sort();
+  const rootPackageNames = new Set(
+    Object.entries(ALLOWED_PACKAGES)
+      .filter(([, repository]) => rootMap.has("github.com/" + repository))
+      .map(([name]) => name),
+  );
+  const formalExtra = [...formal.keys()].filter((name) => !rootPackageNames.has(name)).sort();
   const expectedExtra = ["VersoBlueprint", "lean_vir", "«verso-slides»"].sort();
   if (JSON.stringify(formalExtra) !== JSON.stringify(expectedExtra)) {
     throw new Error("formal-chain extra dependency set differs: " + formalExtra.join(", "));
@@ -492,7 +496,7 @@ export function runLakeToOsv(argv: string[], repoRoot = "."): CliResult {
       return {
         exitCode: 2,
         stdout: "",
-        stderr: "lake_manifest_to_osv.py: --all-workspaces cannot be combined with --manifest\\n",
+        stderr: "lake_manifest_to_osv.py: --all-workspaces cannot be combined with --manifest\n",
       };
     }
     const inputs = loadWorkspaceInputs(repoRoot, args.manifest);
