@@ -4,14 +4,12 @@
 # SPDX-License-Identifier: CECILL-2.1
 
 # Compiles main.tex of the current directory with LuaLaTeX, then copies the PDF to
-# $GITHUB_WORKSPACE/out/k7pl-spec.pdf. SOURCE_DATE_EPOCH and `-Z deterministic-mode` remove two
-# known sources of variation (the build date and absolute paths). They do not pin the TeX bundle,
-# which Tectonic downloads at run time, and nothing here compares two builds.
+# $GITHUB_WORKSPACE/out/k7pl-spec.pdf. SOURCE_DATE_EPOCH controls the TeX build date; the TeX Live
+# packages are installed from the runner's Ubuntu package repositories.
 #
 # Called by: .github/workflows/verify.yaml, job `spec-pdf`, step "Compile the PDF", with
 # working-directory `_out/spec/tex`.
-# Environment: SOURCE_DATE_EPOCH (a number, from the `spec` job's output), TECTONIC_BIN_DIR (the
-# `bin-dir` output of .github/actions/setup-tectonic), GITHUB_WORKSPACE (set by the runner).
+# Environment: SOURCE_DATE_EPOCH (a number, from the `spec` job's output), GITHUB_WORKSPACE (set by the runner).
 #
 #   bash "$GITHUB_WORKSPACE/scripts/ci/verify_compile_pdf.sh"
 set -euo pipefail
