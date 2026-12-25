@@ -29,7 +29,7 @@ Inspect:
 - Lean toolchain;
 - Lake manifest;
 - Mathlib / CSLib / Verso;
-- Tectonic installation;
+- LuaLaTeX / TeX Live package installation and font coverage;
 - build artifacts;
 - GitHub Releases;
 - Zenodo publication;
