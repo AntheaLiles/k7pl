@@ -402,7 +402,7 @@ This section supersedes the earlier live P1 checkpoints in §§16–17. The base
 - The Lean bump workflow resolves and validates all three manifests, regenerates three toolchains and two Lakefiles, validates the exact eight-file diff, and builds all three workspaces.
 - PDF and TikZ generation now use LuaLaTeX/TeX Live, with an explicit STIX Two Math availability check. Tectonic is no longer used by active PDF/TikZ jobs.
 - OSV scanning now uses the validated union of Git dependencies from root, proofs/ and spec/formal-chain/. The Deno converter has a strict allowlist for the Blueprint-specific packages; the cross-workspace checker verifies the pinned upstream manifest before conversion.
-- The root workspace has a sandboxed Lake kernel replay via lake check. The secondary workspaces are independently built, but their local path dependencies lie outside their respective Lake sandbox roots. Their lake check attempts failed for this structural reason; the sandbox is not disabled as a workaround. There are no separate Lake test drivers in those workspaces.
+- The root workspace has a sandboxed Lake kernel replay via lake check. The secondary workspaces are independently built, but their local path dependencies lie outside their respective Lake sandbox roots. Their lake check attempts failed for this structural reason; the sandbox is not disabled as a workaround. The root check does not replay secondary-workspace modules. There are no separate Lake test drivers in those workspaces; the proof axiom audit remains a separate gate.
 - lake comparator is not adopted: the repository does not yet have a stable independent challenge/solution artefact boundary.
 
 ### Validation findings and remaining gate
