@@ -294,7 +294,7 @@ block_extension Block.proofVisualization (slug : String) where
             <p>{"Lean de l’extracteur : "}<code>{extractorToolchain}</code></p>
           </details>
         </header>
-        <p class="k7-proofviz-notice">{"Ces états et transitions sont des observations de l'extracteur Paperproof. Ils ne constituent pas une preuve indépendante et ne démontrent aucune correspondance normative. La compilation K7PL sous Lean 4.34.0 reste un contrôle séparé."}</p>
+        <p class="k7-proofviz-notice">{"Ces états et transitions sont des observations de l'extracteur Paperproof. Ils ne constituent pas une preuve indépendante et ne démontrent aucune correspondance normative. La compilation K7PL sous Lean 4.36.0 reste un contrôle séparé."}</p>
         <ol class="k7-proofviz-steps">{Html.ofArray renderedSteps}</ol>
       </section>}
   toTeX := some fun _ _ _ data _ => do
@@ -324,7 +324,7 @@ block_extension Block.proofVisualization (slug : String) where
       .raw ("\\noindent\\textit{SHA-256 source :}\\par\n\\noindent\\texttt{" ++ sourceHash ++ "}\\par\n"),
       .raw ("\\noindent\\textit{Révision de l'extracteur : }\\texttt{" ++ extractorRevision ++ "}\\par\n"),
       .raw ("\\noindent\\textit{Lean de l'extracteur : }\\texttt{" ++ extractorToolchain ++ "}\\par\n"),
-      .raw ("\\noindent\\emph{Les transitions affichées sont des observations dérivées, non une preuve indépendante ni une correspondance normative. Le build K7PL sous Lean 4.34.0 reste un contrôle séparé.}\\par\n")
+      .raw ("\\noindent\\emph{Les transitions affichées sont des observations dérivées, non une preuve indépendante ni une correspondance normative. Le build K7PL sous Lean 4.36.0 reste un contrôle séparé.}\\par\n")
     ]
     for i in [:steps.size] do
       let step := steps[i]!
