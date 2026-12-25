@@ -36,8 +36,10 @@
  * - Python JSON error text differs from the JavaScript parser's;
  *   loadManifest() preserves the "<path> is not valid JSON: ..."
  *   prefix and the exit code, not the parser's wording.
- * - The workspace is chosen by the manifest path only, never by
- *   its content (see workspaceFor()).
+ * - The default and explicit --manifest modes retain the Python adapter's
+ *   root/Paperproof workspace selection. The CI-only --all-workspaces mode
+ *   adds the validated root/proofs/formal-chain dependency union; the
+ *   cross-workspace graph is checked before conversion.
  */
 
 import {
@@ -348,8 +350,9 @@ function readSupplementalManifest(
         unknown.length > 0 || expected === undefined ||
         raw["dir"] !== expected.dir || raw["inherited"] !== expected.inherited ||
         raw["configFile"] !== "lakefile.lean" || raw["manifestFile"] !== MANIFEST_FILE ||
-        typeof raw["scope"] !== "string" || !SAFE_PATH_RE.test(raw["scope"]) ||
-        raw["url"] !== undefined || raw["rev"] !== undefined || raw["inputRev"] !== undefined
+        typeof raw["scope"] !== "string" || !SAFE_PATH_RE.test(raw["scope"]) || raw["scope"].includes("..") ||
+        raw["url"] !== undefined || raw["rev"] !== undefined || raw["inputRev"] !== undefined ||
+        raw["subDir"] !== undefined
       ) {
         throw new Error(path + ": unexpected local path dependency " + name);
       }
@@ -371,7 +374,7 @@ function readSupplementalManifest(
       typeof raw["inherited"] !== "boolean" ||
       (raw["configFile"] !== "lakefile.lean" && raw["configFile"] !== "lakefile.toml") ||
       raw["manifestFile"] !== MANIFEST_FILE ||
-      typeof scope !== "string" || !SAFE_PATH_RE.test(scope) || scope.includes("..") ||
+      typeof scope !== "string" || !SAFE_PATH_RE.test(scope) || scope.startsWith("/") || scope.includes("..") ||
       (subDir !== null && subDir !== undefined && (
         typeof subDir !== "string" || !SAFE_PATH_RE.test(subDir) ||
         subDir.startsWith("/") || subDir.includes("..")
