@@ -59,7 +59,7 @@ Exemples de chemins (vérifiés avec le classifieur dérivé) :
 |---|---|
 | `src/**`, `tests/**` (hors `src/k/`) | `lean_build` (et `spec_check`, `python_tests` pour `src/` via les `read_inputs`) |
 | `src/k/` | `k_compile`, `k_examples`, `klean_export`, plus `spec_check` et `python_tests` via les `read_inputs` |
-| `proofs/**` | `axiom_audit` |
+| `proofs/**` | `axiom_audit` (K7PL proof-chain audit) + blocking independent build of `K7PLProofs` in `verify.yaml` |
 | Modèles TLA (`models/`, D01, R9, TLA-01 et futurs modèles K7PL) | `tla_model_check` |
 | `spec/Spec.lean`, `spec/Spec/**`, `spec/formal-chain/**`, `tools/SpecMain.lean`, `tools/SpecExt/**` | `spec_check`, `spec_build`, `python_tests`, plus les surfaces K |
 | `scripts/check_spec.py`, `scripts/spec_checks/**`, `scripts/biblio/**`, `scripts/manuscript_metrics.py`, `wiki/references.json` | `spec_check`, `spec_build`, `python_tests` (`docs_links` en plus pour `wiki/references.json`) |
@@ -79,6 +79,16 @@ Depuis C2, les surfaces dérivées pilotent l'orchestration : le job `semantics`
 Les surfaces se cumulent. Par exemple, une PR modifiant `src/**` et `spec/**` exécute les chaînes Lean et Verso.
 
 Le routage ne dépend pas du préfixe Conventional Commit. Un commit `docs:` ne reçoit donc pas automatiquement un passe-droit et un commit `feat:` ne déclenche pas automatiquement davantage de contrôles.
+
+## Workspaces Lean secondaires
+
+Les workspaces secondaires sont compilés indépendamment du workspace racine :
+
+- `proofs/` : le job `proofs-workspace` compile explicitement `K7PLProofs`, la bibliothèque de preuves maintenue. Il ne tente pas de compiler `K7PL2Lean`, qui est générée par l'export K et reste contrôlée dans la chaîne sémantique dédiée. Les changements sous `proofs/` déclenchent `axiom_audit`, transmis à `verify.yaml` pour rendre ce build bloquant via `CI OK`.
+- `spec/formal-chain/` : le job `formal-chain-workspace` compile le workspace Blueprint avec son pin immuable VersoBlueprint. Les changements sous `spec/` déclenchent le build de spécification et donc ce contrôle indépendant.
+- `scripts/ci/check_lean_workspaces.py` vérifie à chaque PR l'égalité des trois toolchains, l'identité des dépendances Git de `proofs/` avec le manifeste racine, puis l'union des dépendances racine et Blueprint dans le manifeste `spec/formal-chain/`. Il vérifie le pin Blueprint contre le manifeste amont du commit exact.
+
+Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique `tools/paperproof-export/` reste explicitement exclu jusqu'à P2.
 
 ## Contrôles invariants
 
