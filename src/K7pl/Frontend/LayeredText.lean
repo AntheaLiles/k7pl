@@ -26,7 +26,7 @@ structure Position where
 structure Span where
   start : Position
   stop : Position
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- One of the three layer delimiter pairs. -/
 inductive Delimiter where
@@ -36,7 +36,7 @@ inductive Delimiter where
 /-- The lexical category of a non-delimiter atom. -/
 inductive AtomClass where
   | symbol | train | number
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- Token categories retained by the source readers. -/
 inductive TokenKind where
@@ -46,7 +46,7 @@ inductive TokenKind where
   | opening (delimiter : Delimiter) (disabled : Bool)
   | closing (delimiter : Delimiter)
   | newline
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- A token retains its spelling and exact source span. -/
 structure Token where
