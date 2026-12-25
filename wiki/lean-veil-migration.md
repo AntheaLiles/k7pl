@@ -532,3 +532,17 @@ The sorry diagnostic emitted for readStream followed an earlier parser error; no
 P3 first freezes the complete grammar inventory, source spans and diagnostics contract, then stabilizes the AST and builds a parser/elaborator plus positive/negative fixture and differential coverage. P4 uses a small vertical slice to establish the method (relational typing, algorithmic checker, small-step semantics, executable successor, interpreter and first theorems), then expands to the full normative language and all maintained behaviours. P5 pilots Veil against the TLA/K oracle with exact versions and explicit semantic checks, then ports every maintained family/profile. P6 proves or justifies the abstraction/refinement relations. P7 makes all mandatory Lean and model-verification controls blocking. P8–P10 consolidate documentation/licences/open work and perform the Lean-only active-path cutover.
 
 A failure in a Veil pilot is a trigger to evaluate another Lean ecosystem implementation, not a decision to retain TLC permanently. A green build or matching state count alone does not close a semantic gate.
+
+### 9.5 P3 frontend contract — 2026-12-25
+
+The Lean implementation fixes following the previous failed run are now reported green by the maintainer. The latest source-level corrections cover the token default-value dependency chain and the experimental successor/progress proofs. The GitHub Actions API available during this checkpoint still returned a pending status for the CI run associated with `919ff708993f97271a044765f153937b351b2d80`; this observation is retained rather than silently replacing the reported result with an unverified status. The next documentation commit will trigger another CI run.
+
+A new engineering contract, [frontend-parser-contract.md](frontend-parser-contract.md), freezes the required frontend boundaries before parser implementation. The key distinction is now explicit:
+
+- universal C5 surface syntax (declarations, macros, patterns, trains, specialised notations and prefix expressions);
+- the canonical core syntax represented by the 50 term constructors in `Language.Syntax`;
+- expanded/elaborated core terms after surface constructs have been resolved.
+
+The C3 term grammar is not treated as a complete concrete grammar for the entire C5 surface language. The next P3 implementation must introduce a located surface AST and contextual parser, then implement only explicit, normatively traceable elaboration rules. Unsupported surface forms must fail with located diagnostics rather than be guessed. The delimiter role must be resolved contextually (calculation versus binding, pattern and literal positions) while preserving the independent nesting and stream-reader contracts.
+
+**Status:** P3 remains open. This contract is an implementation boundary, not a normative language change and not evidence that the parser/elaborator exists. P4 remains open and limited to the experimental arithmetic/Boolean fragment.
