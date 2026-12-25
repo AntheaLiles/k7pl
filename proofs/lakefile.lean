@@ -9,13 +9,11 @@ require k7pl from ".."
 package K7PLProofs where
   version := v!"0.2.0"
 
-@[default_target]
 lean_lib K7PL2Lean where
   roots := #[`K7PL2Lean]
   leanOptions := #[⟨`maxHeartbeats, 10000000⟩]
 
 /-- Historical proof-of-concept using the generated KLean rewrite relation. -/
-@[default_target]
 lean_lib KLeanArchive where
   srcDir := "archive"
   roots := #[`KLean]
