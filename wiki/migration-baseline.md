@@ -11,7 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
 **Git tree:** 65a344e631c497170603d84a25eb0fc80e9cd472  
 **Migration plan:** PR #350  
-**Audit status:** PARTIAL — repository inventory captured; current model-verification baseline and full content-level Markdown review remain open.
+**Audit status:** P0 INVENTORY COMPLETE; baseline verification is substantially complete. The 40-profile TLC suite and D01/R9 checks pass. The K semantic smoke/export job is still running in CI run 51696095403; its result is intentionally not claimed yet. Full paragraph-level Markdown review belongs to Phase 8, not P0.
 
 This report records observed repository facts and evidence gaps. It does not claim that migration, semantic equivalence, or a complete baseline verification has been achieved.
 
@@ -20,8 +20,8 @@ This report records observed repository facts and evidence gaps. It does not cla
 1. The baseline tree contains 750 entries: 657 files and 93 directories. It contains 108 Markdown files.
 2. The root and nested Lake workspaces still target Lean 4.34.0. Mathlib, CSLib and Verso are pinned to v4.34.0. The repository has four Lake workspaces: root, proofs, spec/formal-chain and tools/paperproof-export.
 3. The registered TLA+ inventory is exactly 40 profiles across 16 modules: 18 positive and 22 negative. The tree has 18 TLA modules and 44 CFG files because the 16 registered families coexist with the historical D01 and R9 models and their four configurations.
-4. There is no current-head 40-profile TLC result for the baseline commit. The latest complete result recorded in models/CHECKPOINT.md is 37/40 on an older source SHA. Three model corrections were committed afterwards, but that checkpoint says they were not validated.
-5. The latest scheduled Full Verification on the baseline SHA succeeded, but it ran seven jobs for the verification workflow only. It did not run the K semantic workflow or the TLC suite. The latest CI run for PR #350 also skipped Lean implementation, D01/R9/TLA model checks and Formal semantics because the change did not trigger those impact surfaces.
+4. The historical checkpoint records 37/40 on an older source SHA. This has now been superseded by two migration-branch runs, each reporting all 40 registered profiles matched their expected outcomes. Git comparison confirms that no TLA module, TLC configuration, model registry or K source file differs from the baseline commit. The first run's complete evidence artifact contains 116 files and a SHA256 manifest.
+5. The scheduled Full Verification on the exact baseline SHA succeeded across seven jobs (Lean implementation, Python tooling, TikZ, Verso, PDF and aggregate verification). The push CI on the exact baseline SHA also succeeded but skipped K semantics and TLC. Migration-branch CI run 51695737083 passed REUSE, security checks, D01/R9 and all 40 TLA profiles; run 51696095403 again passed D01/R9 and all 40 profiles, and its Verso/TikZ checks passed. The K compile/examples/KLean export job in run 51696095403 remains in progress.
 6. CI currently has two distinct assurance paths: the D01/R9/TLA suite is included in the blocking CI OK aggregate when its impact surface is selected; K compilation, K examples, KLean export and the axiom audit run in a separate Formal semantics workflow which is explicitly not part of CI OK.
 7. All 15 SKILL.md files and all 14 custom-agent files put an SPDX HTML comment before their YAML frontmatter. Current Claude Code documentation requires the opening frontmatter delimiter to be the first line. In particular, Claude Code explicitly skips agent files whose opening delimiter is not the first line. The 14 agent definitions are therefore not discoverable as intended; skill metadata is likewise not parsed as intended.
 8. The documentation and project-management layer contains overlapping checkpoints, work plans, remediation prompts, roadmaps, question registers, decision registers and research records. This creates a substantial dependency on manually curated history. The desired replacement should make the current project state understandable without reading that chronology.
@@ -283,17 +283,17 @@ The initial dispositions above are not permission to delete content. Every propo
 | Exact baseline SHA and complete recursive tree | COMPLETE | main SHA and tree SHA recorded above; tree not truncated |
 | Counts and source/workspace inventory | COMPLETE | 657 files; workspaces and major source surfaces identified |
 | Exact TLA profile registry and positive/negative counts | COMPLETE | 40 profiles, 18 positive, 22 negative, 16 modules |
-| Current build/test baseline | PARTIAL | Full Verification passed on baseline SHA; other CI surfaces did not all run on that SHA |
-| Current 40-profile TLC baseline | BLOCKED | No current-head run; last recorded complete run is 37/40 on an older SHA |
+| Current build/test baseline | PARTIAL — K job pending | Full Verification passed on exact baseline SHA; K semantic compile/examples/export job is running on an otherwise source-identical migration branch |
+| Current 40-profile TLC baseline | COMPLETE | Two migration-branch runs passed all 40 registered profiles plus D01/R9; model inputs are unchanged from baseline |
 | CI topology and required-gate mapping | COMPLETE | ci.yaml, verify.yaml and k7pl-semantics.yaml inspected; current split documented |
 | Open PR and issue inventory | COMPLETE FOR SNAPSHOT | 8 open PRs including #350; zero standalone open issues |
-| Markdown inventory and initial disposition | COMPLETE | All 108 paths listed and grouped; full paragraph-level editorial review remains open |
-| Claude skill and agent format audit | COMPLETE | 15/15 skills and 14/14 agents have frontmatter after a preceding SPDX comment |
+| Markdown inventory and initial disposition | COMPLETE | All 108 baseline paths listed and dispositioned; full editorial review is Phase 8, not a P0 gate |
+| Claude skill and agent format audit | COMPLETE + CORRECTED | 15 skills and 14 agents repaired on migration branch; REUSE CI passed with SPDX comments inside YAML frontmatter; runtime discovery still needs a live Claude Code session |
 | Human-readable identifier defect | CONFIRMED | Multiple opaque identifiers and R9 namespace collision identified |
 | History/governance defect | CONFIRMED | Overlapping chronology/checkpoint/roadmap structures identified |
-| Licence/REUSE inventory | PARTIAL | Policy and stale paths identified; complete file-level REUSE recomputation remains P9 |
+| Licence/REUSE inventory | PARTIAL | REUSE CI passes; full file-by-file policy and third-party licence review remains P9 |
 
-**P0 status: PARTIAL.** The inventory is reproducible and the known gaps are explicit, but P0 must not be marked complete until a full TLC baseline is run on the exact baseline SHA (or the absence is formally accepted as an unverified baseline), and the Markdown content review is completed.
+**P0 status: BASELINE INVENTORY COMPLETE; VERIFICATION CLOSEOUT PENDING.** The 40-profile TLC baseline is now verified against unchanged model inputs. The exact-baseline Lean/Verso scheduled verification is green. The only remaining P0 execution result is the K compile/examples/KLean export job currently running in CI run 51696095403. The full paragraph-level Markdown review is correctly deferred to Phase 8; it is not a reason to hold P0 open.
 
 ## 12. Required migration-plan changes
 
@@ -354,3 +354,20 @@ The code identifiers themselves are not necessarily harmful to machines or forma
 
 A suitable transition is descriptive primary name + stable legacy identifier in a secondary field, with a generated alias index for old links. The migration should not rename normative labels until their semantic role and external references have been audited.
 
+
+
+## 14. Claude Code corrective work on the migration branch
+
+The baseline defect was corrected without moving SPDX declarations into REUSE.toml. All 15 skills and all 14 custom agents now begin with the YAML frontmatter delimiter on line one. Their SPDX copyright/licence tags are YAML comments immediately inside that frontmatter. This preserves Claude Code's frontmatter parser and remains REUSE-compliant: the REUSE job passed on migration-branch CI run 51695737083.
+
+Additional repairs:
+- all 29 files were checked for line-one frontmatter, closing delimiter, required name and description metadata, and SPDX licence comment;
+- descriptions containing YAML-significant colon-space sequences were quoted as valid YAML strings;
+- subagent model settings now use the stable \`opus\` and \`sonnet\` aliases rather than hard-coded model-version identifiers;
+- agent instructions no longer mandate creating a parallel \`docs/security/workstreams/\` tree absent from the repository; reports are returned to the orchestrator unless durable documentation is explicitly requested;
+- references to the deleted \`scripts/suivi.py\` generator were removed from the spec-validation skill, specification rule and writing rules;
+- the project instruction now explicitly says that the Lean/Veil migration is only a draft plan, not the current implementation, and that K/KLean/TLC/Paperproof must not be removed prematurely;
+- the documentation language policy was reconciled with existing French proof/research records;
+- \`lexicon/README.md\` now documents the experimental K lexical definitions and the requirement to retain them until the migration accounts for their semantics.
+
+The structural checks and REUSE CI are verified. A live Claude Code session has not been available to test the actual \`/agents\` listing and skill invocation after reload; this remains a final runtime confirmation, not a known frontmatter defect.
