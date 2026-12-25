@@ -78,7 +78,7 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 
 ### Logique combinatoire — contraste utile
 - [ ] Situer Schönfinkel, Curry et les combinateurs catégoriques si la compilation sans lieurs est revendiquée ; sinon déclarer l'absence.
-- [ ] **Démonstration à réaliser :** compilation typée d'un fragment sans lieurs vers une machine abstraite, si cette voie est retenue.
+- [ ] **Démonstration à réaliser :** compilation typée d'un fragment sans lieurs vers une machine abstraite, pour établir précisément la portée du précédent des combinateurs catégoriques dans la voie Wasm.
 
 ### ς-calcul d'objets — hors périmètre
 - [ ] Dire explicitement que K7PL n'implémente pas le calcul d'objets d'Abadi–Cardelli ; opposer rangées/lentilles ; désambiguïser σ/Σ/ς.
@@ -145,7 +145,7 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 
 ### Calcul de fusion — contraste utile
 - [ ] Distinguer fusion de noms de Parrow–Victor de la fusion générique ; dire pourquoi l'identification globale est incompatible ou non avec localité/linéarité.
-- [ ] **Démonstration à réaliser :** petit exemple comparant lieur unique/fusion globale et canaux K7PL, si le contraste est utile à l'appareil d'équivalences.
+- [ ] **Démonstration à réaliser :** petit exemple comparant lieur unique/fusion globale et canaux K7PL, afin d'évaluer concrètement l'hyperéquivalence close par substitution face à la relation logique de session indexée par correspondance de noms.
 
 ### ρ-calculs — quatre homonymes, hors périmètre
 - [ ] Ne pas attribuer une théorie transversale à ρ ; désambiguïser sous-calcul π de Niehren–Müller, réécriture Cirstea–Kirchner, ρ-cube et ρ réflexif dans les documents qui les citent.
