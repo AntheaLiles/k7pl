@@ -58,67 +58,7 @@ réservé aux indices de taille et ne doit pas remplacer $`\mathcal{R}` dans la 
 Cette grammaire est _complète_ au sens précis où elle est croisée avec le jeu de règles de C3, et le compte n'est plus une
 opinion : cinquante-trois règles de typage C3, dont quatre ne gouvernent aucun constructeur de terme ; quarante-neuf
 constructeurs gouvernés par les règles de C3, dont treize valeurs et trente-six calculs. La grammaire complète des termes
-contient aussi la forme de point fixe déductif -- SPDX-FileCopyrightText: 2026 Cyprien PIERRE
---
--- SPDX-License-Identifier: CC-BY-4.0
-
--- Converted from the Org-mode manuscript by scripts/org2verso/convert.py. From the commit that
--- introduces this file on, the Verso source is the source of truth: edit it directly.
-
-import VersoManual
-import SpecExt
-
-open Verso.Genre Manual
-open SpecExt
-
-set_option linter.unusedVariables false
-
-#doc (Manual) "Grammaire des types" =>
-%%%
-file := "g-grammaire-types"
-tag := "g-grammaire-types"
-%%%
-
-{label "sec:g-grammaire-types"}
-
-Les sections qui suivent écrivent ce que le corps décrit sans le poser : la grammaire des types et des termes, puis le
-jeu des règles de typage. Elles sont la fondation des preuves : la préservation du typage par la traduction, la
-non-interférence graduée, la divulgation délimitée, les règles de la loi distributive et celles de la gradation indexée
-sont des inductions ou des relations logiques, et se définissent _par récurrence sur une grammaire ou sur un jeu de
-règles_. Les deux grammaires sont écrites, la somme et la conjonction additive sous leur forme indexée ; le jeu de
-règles est complet pour les constructeurs du noyau, à une exception déclarée : l'arène, dont l'élimination relève du
-modèle mémoire et non du système de types. La sémantique opérationnelle et ses théorèmes suivent au chapitre 4
-(§{num "sec:g-semantique"}[]).
-
-Les types se rangent en trois strates, conformément au chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) : les types
-de valeur, les types de calcul, et les modalités graduées qui les relient. La séparation des deux premières est celle
-qu'impose l'appel par poussée de valeur, et la grammaire ci-dessous la porte.
-
-::::formula (label := "eq:grammaire-types") (kind := "formule")
-```
-\begin{align*}
-\text{(valeurs)}\quad V &::= b \mid @_n V \mid \mathbf{1} \mid V \otimes V \mid \textstyle\bigoplus_{i \in I} V_i \mid \mathsf{Vec}\;n\;V \mid \mathsf{Arena}\;V \mid \mathsf{Cap}\;\rho \mid !_{r} V \mid U_{\varepsilon}\,C \mid \exists \alpha. V \mid \mu\alpha. V \mid {\Box} V \mid {\Diamond} V \mid {\bigcirc} V\\
-\text{(calculs)}\quad C &::= F_{\varepsilon}\,V \mid V \multimap C \mid \textstyle\mathop{\&}_{i \in I} C_i \mid \forall \alpha. C \mid \nu\alpha. C \mid {\bigcirc} C\\
-\text{(sessions)}\quad S &::= \mathbf{End} \mid V \otimes S \mid V \multimap S \mid \oplus\{\ell_i : S_i\} \mid \&\{\ell_i : S_i\} \mid {\bigcirc} S \mid {\Box} S \mid {\Diamond} S\\
-\text{(grades)}\quad r &::= \langle u, m, \ell, \beta \rangle \in \mathcal{G} = \mathcal{R} \times \{\mathrm{d} \preceq \mathrm{m}\} \times \mathcal{L} \times \mathcal{B}\\
-\text{(effets)}\quad \varepsilon &::= \langle \varphi, \kappa \rangle \in \mathcal{E} = \mathcal{E}_0 \times (\mathbb{N}_\infty \times \mathbb{N}_\infty)^{\mathcal{L}}
-\end{align*}
-```
-
-:::caption
-Grammaire des types : trois strates, les trois modalités temporelles sur les deux premières, le grade comme quadruplet,
-l'effet comme produit d'une quantale et d'une famille temporelle indexée par les niveaux
-:::
-::::
-
-Dans cette notation, $`\mathcal{R}` désigne uniquement le semi-anneau porteur de la composante d'usage, tandis que
-$`\mathcal{G}` désigne le produit des quatre composantes du grade. $`\mathbb{N}_\infty` reste le sous-semi-anneau
-réservé aux indices de taille et ne doit pas remplacer $`\mathcal{R}` dans la grammaire générale des grades.
-
-Cette grammaire est _complète_ au sens précis où elle est croisée avec le jeu de règles de C3, et le compte n'est plus une
-opinion : cinquante-trois règles de typage C3, dont quatre ne gouvernent aucun constructeur de terme ; quarante-neuf
-constructeurs gouvernés par les règles de C3, dont treize valeurs et trente-six calculs. La grammaire complète des termes
-contient aussi la forme de point fixe déductif \mathbf{fix}\;v`$, dont la règle est définie séparément au chapitre 2
+contient aussi la forme de point fixe déductif $`\mathbf{fix}\;v`$, dont la règle est définie séparément au chapitre 2
 (équation {num "eq:regle-fix"}[]). Elle compte donc cinquante productions concrètes : treize valeurs et trente-sept
 calculs, dont quarante-neuf constructeurs régis par C3 et un par C2. Le croisement C3 est vérifié mécaniquement à chaque
 construction du document, et il fait échouer celle-ci dès qu'un constructeur gouverné par une règle C3 apparaît dans
