@@ -1,0 +1,315 @@
+(* SPDX-FileCopyrightText: 2026 Cyprien PIERRE *)
+(* SPDX-License-Identifier: CC-BY-4.0 *)
+(* TLA-08 bounded candidate: snapshot overlays, fork token, branch frontiers and indexed results.
+   The emission log is scheduler order; traceEdges is the causal partial order. *)
+---------------- MODULE K7PLForkJoinSnapshot ----------------
+EXTENDS FiniteSets, Naturals, Sequences
+
+CONSTANTS
+    BranchOrder,
+    UnsafeSharedRead,
+    UnsafeWriteOverlap,
+    UnsafeEarlyJoin,
+    UnsafeTotalOrder,
+    LinearCapture
+
+AllBranches == {"Left", "Right"}
+Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
+Locations == {"x", "y"}
+Values == {0, 1}
+NoWrite == "NoWrite"
+NoRead == "NoRead"
+InitialMemory == ["x" |-> 0, "y" |-> 0]
+
+ASSUME
+    /\ BranchOrder \in Seq(AllBranches)
+    /\ \A i, j \in 1..Len(BranchOrder):
+          i # j => BranchOrder[i] # BranchOrder[j]
+    /\ UnsafeSharedRead \in BOOLEAN
+    /\ UnsafeWriteOverlap \in BOOLEAN
+    /\ UnsafeEarlyJoin \in BOOLEAN
+    /\ UnsafeTotalOrder \in BOOLEAN
+    /\ LinearCapture \in BOOLEAN
+
+EventOf(b, k) == <<b, k>>
+EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
+NodeIds == EventIds \cup {"F0"}
+
+WriteLoc(b) ==
+    IF b = "Left" THEN "x"
+    ELSE IF UnsafeWriteOverlap THEN "x" ELSE "y"
+
+ReadLoc(b) == IF b = "Left" THEN "y" ELSE "x"
+
+ReadValue(b) ==
+    IF UnsafeSharedRead
+    THEN sharedMemory[ReadLoc(b)]
+    ELSE IF overlay[b][ReadLoc(b)] # NoWrite
+         THEN overlay[b][ReadLoc(b)]
+         ELSE InitialMemory[ReadLoc(b)]
+
+MergeMemory ==
+    [loc \in Locations |->
+        IF "Left" \in Branches /\ overlay["Left"][loc] # NoWrite
+        THEN overlay["Left"][loc]
+        ELSE IF "Right" \in Branches /\ overlay["Right"][loc] # NoWrite
+             THEN overlay["Right"][loc]
+             ELSE InitialMemory[loc]]
+
+ExpectedMemory ==
+    ["x" |-> IF "Left" \in Branches THEN 1 ELSE 0,
+     "y" |-> IF "Right" \in Branches /\ ~UnsafeWriteOverlap THEN 1 ELSE 0]
+
+VARIABLES
+    pc,
+    overlay,
+    sharedMemory,
+    reads,
+    branchDone,
+    closureUsed,
+    forked,
+    forkToken,
+    parentSuspended,
+    parentResumed,
+    resultVector,
+    mergedMemory,
+    emitted,
+    emissionLog,
+    traceEdges,
+    frontier,
+    joinFrontier,
+    parentEventEmitted,
+    parentFrontier
+
+vars ==
+    <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
+      forked, forkToken, parentSuspended, parentResumed, resultVector,
+      mergedMemory, emitted, emissionLog, traceEdges, frontier,
+      joinFrontier, parentEventEmitted, parentFrontier>>
+
+Init ==
+    /\ pc = [b \in Branches |-> 0]
+    /\ overlay = [b \in Branches |-> [loc \in Locations |-> NoWrite]]
+    /\ sharedMemory = InitialMemory
+    /\ reads = [b \in Branches |-> NoRead]
+    /\ branchDone = {}
+    /\ closureUsed = {}
+    /\ forked = FALSE
+    /\ forkToken = FALSE
+    /\ parentSuspended = FALSE
+    /\ parentResumed = FALSE
+    /\ resultVector = <<>>
+    /\ mergedMemory = InitialMemory
+    /\ emitted = {}
+    /\ emissionLog = <<>>
+    /\ traceEdges = {}
+    /\ frontier = [b \in Branches |-> {}]
+    /\ joinFrontier = {}
+    /\ parentEventEmitted = FALSE
+    /\ parentFrontier = {}
+
+Fork ==
+    /\ ~forked
+    /\ ~parentResumed
+    /\ forked' = TRUE
+    /\ forkToken' = TRUE
+    /\ parentSuspended' = TRUE
+    /\ pc' = [b \in Branches |-> 1]
+    /\ frontier' = [b \in Branches |-> {"F0"}]
+    /\ parentFrontier' = {"F0"}
+    /\ UNCHANGED
+         <<overlay, sharedMemory, reads, branchDone, closureUsed,
+           parentResumed, resultVector, mergedMemory, emitted, emissionLog,
+           traceEdges, joinFrontier, parentEventEmitted>>
+
+Write(b) ==
+    /\ b \in Branches
+    /\ forkToken
+    /\ parentSuspended
+    /\ ~parentResumed
+    /\ pc[b] = 1
+    /\ EventOf(b, 1) \notin emitted
+    /\ LET loc == WriteLoc(b) IN
+         /\ overlay' = [overlay EXCEPT ![b][loc] = 1]
+         /\ sharedMemory' = [sharedMemory EXCEPT ![loc] = 1]
+         /\ pc' = [pc EXCEPT ![b] = 2]
+         /\ closureUsed' = closureUsed \cup {b}
+         /\ emitted' = emitted \cup {EventOf(b, 1)}
+         /\ emissionLog' = Append(emissionLog, EventOf(b, 1))
+         /\ traceEdges' =
+              traceEdges
+                \cup {<<"F0", EventOf(b, 1)>>}
+                \cup (IF UnsafeTotalOrder
+                     THEN {<<e, EventOf(b, 1)>> : e \in emitted}
+                     ELSE {})
+         /\ frontier' = [frontier EXCEPT ![b] = {EventOf(b, 1)}]
+    /\ UNCHANGED
+         <<reads, branchDone, forked, forkToken, parentSuspended,
+           parentResumed, resultVector, mergedMemory, joinFrontier,
+           parentEventEmitted, parentFrontier>>
+
+Read(b) ==
+    /\ b \in Branches
+    /\ forkToken
+    /\ parentSuspended
+    /\ ~parentResumed
+    /\ pc[b] = 2
+    /\ EventOf(b, 2) \notin emitted
+    /\ LET value == ReadValue(b) IN
+         /\ reads' = [reads EXCEPT ![b] = value]
+         /\ pc' = [pc EXCEPT ![b] = 3]
+         /\ emitted' = emitted \cup {EventOf(b, 2)}
+         /\ emissionLog' = Append(emissionLog, EventOf(b, 2))
+         /\ traceEdges' =
+              traceEdges
+                \cup {<<EventOf(b, 1), EventOf(b, 2)>>}
+                \cup (IF UnsafeTotalOrder
+                     THEN {<<e, EventOf(b, 2)>> : e \in emitted}
+                     ELSE {})
+         /\ frontier' = [frontier EXCEPT ![b] = {EventOf(b, 2)}]
+    /\ UNCHANGED
+         <<overlay, sharedMemory, branchDone, closureUsed, forked,
+           forkToken, parentSuspended, parentResumed, resultVector,
+           mergedMemory, joinFrontier, parentEventEmitted, parentFrontier>>
+
+Complete(b) ==
+    /\ b \in Branches
+    /\ forkToken
+    /\ parentSuspended
+    /\ ~parentResumed
+    /\ pc[b] = 3
+    /\ b \notin branchDone
+    /\ branchDone' = branchDone \cup {b}
+    /\ UNCHANGED
+         <<pc, overlay, sharedMemory, reads, closureUsed, forked,
+           forkToken, parentSuspended, parentResumed, resultVector,
+           mergedMemory, emitted, emissionLog, traceEdges, frontier,
+           joinFrontier, parentEventEmitted, parentFrontier>>
+
+Join ==
+    /\ forkToken
+    /\ parentSuspended
+    /\ ~parentResumed
+    /\ (UnsafeEarlyJoin \/ branchDone = Branches)
+    /\ mergedMemory' = MergeMemory
+    /\ resultVector' =
+         [i \in 1..Len(BranchOrder) |-> reads[BranchOrder[i]]]
+    /\ parentResumed' = TRUE
+    /\ parentSuspended' = FALSE
+    /\ forkToken' = FALSE
+    /\ joinFrontier' =
+         IF Branches = {} THEN {"F0"}
+         ELSE UNION {frontier[b] : b \in Branches}
+    /\ parentFrontier' =
+         IF Branches = {} THEN {"F0"}
+         ELSE UNION {frontier[b] : b \in Branches}
+    /\ UNCHANGED
+         <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
+           forked, emitted, emissionLog, traceEdges, frontier,
+           parentEventEmitted>>
+
+ParentContinue ==
+    /\ parentResumed
+    /\ ~parentEventEmitted
+    /\ "ParentEvent" \notin emitted
+    /\ emitted' = emitted \cup {"ParentEvent"}
+    /\ emissionLog' = Append(emissionLog, "ParentEvent")
+    /\ traceEdges' =
+         traceEdges \cup {<<e, "ParentEvent">> : e \in joinFrontier}
+    /\ parentEventEmitted' = TRUE
+    /\ parentFrontier' = {"ParentEvent"}
+    /\ UNCHANGED
+         <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
+           forked, forkToken, parentSuspended, parentResumed, resultVector,
+           mergedMemory, frontier, joinFrontier>>
+
+Next ==
+    \/ Fork
+    \/ \E b \in Branches: Write(b)
+    \/ \E b \in Branches: Read(b)
+    \/ \E b \in Branches: Complete(b)
+    \/ Join
+    \/ ParentContinue
+
+Spec == Init /\ [][Next]_vars
+
+TypeOK ==
+    /\ pc \in [Branches -> {0, 1, 2, 3}]
+    /\ overlay \in [Branches -> [Locations -> ({NoWrite} \cup Values)]]
+    /\ sharedMemory \in [Locations -> Values]
+    /\ reads \in [Branches -> ({NoRead} \cup Values)]
+    /\ branchDone \subseteq Branches
+    /\ closureUsed \subseteq Branches
+    /\ forked \in BOOLEAN
+    /\ forkToken \in BOOLEAN
+    /\ parentSuspended \in BOOLEAN
+    /\ parentResumed \in BOOLEAN
+    /\ resultVector \in Seq({NoRead} \cup Values)
+    /\ mergedMemory \in [Locations -> Values]
+    /\ emitted \subseteq EventIds
+    /\ emissionLog \in Seq(EventIds)
+    /\ traceEdges \subseteq NodeIds \X NodeIds
+    /\ frontier \in [Branches -> SUBSET NodeIds]
+    /\ joinFrontier \subseteq NodeIds
+    /\ parentEventEmitted \in BOOLEAN
+    /\ parentFrontier \subseteq NodeIds
+
+SnapshotIsolation ==
+    \A b \in Branches:
+        reads[b] # NoRead => reads[b] = InitialMemory[ReadLoc(b)]
+
+NoWriteOverlap ==
+    \A b1, b2 \in Branches:
+        b1 # b2 =>
+            \A loc \in Locations:
+                overlay[b1][loc] # NoWrite => overlay[b2][loc] = NoWrite
+
+NoLostUpdates ==
+    parentResumed => mergedMemory = ExpectedMemory
+
+JoinRequiresAllBranches ==
+    parentResumed => branchDone = Branches
+
+ForkTokenConsumedOnce ==
+    parentResumed => ~forkToken /\ ~parentSuspended
+
+ResultOrder ==
+    parentResumed =>
+        resultVector =
+            [i \in 1..Len(BranchOrder) |-> reads[BranchOrder[i]]]
+
+CausalOrder ==
+    \A b \in Branches:
+        /\ (EventOf(b, 1) \in emitted =>
+              <<"F0", EventOf(b, 1)>> \in traceEdges)
+        /\ (EventOf(b, 2) \in emitted =>
+              /\ EventOf(b, 1) \in emitted
+              /\ <<EventOf(b, 1), EventOf(b, 2)>> \in traceEdges)
+
+NoCrossBranchOrder ==
+    \A b1, b2 \in Branches:
+        b1 # b2 =>
+            \A k1, k2 \in 1..2:
+                /\ <<EventOf(b1, k1), EventOf(b2, k2)>> \notin traceEdges
+                /\ <<EventOf(b2, k2), EventOf(b1, k1)>> \notin traceEdges
+
+NoDuplicateEvent ==
+    Cardinality(SeqToSet(emissionLog)) = Len(emissionLog)
+
+NoLinearCaptureDuplication ==
+    ~LinearCapture \/ Cardinality(closureUsed) <= 1
+
+ParentFrontierUnion ==
+    parentResumed =>
+        joinFrontier =
+            IF Branches = {} THEN {"F0"}
+            ELSE UNION {frontier[b] : b \in Branches}
+
+ParentEventAfterJoin ==
+    parentEventEmitted =>
+        /\ parentResumed
+        /\ \A e \in joinFrontier: <<e, "ParentEvent">> \in traceEdges
+
+NoParentResumeBeforeFork ==
+    parentResumed => forked
+====
