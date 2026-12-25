@@ -158,7 +158,7 @@ block_extension Block.theorem (info : ThmInfo) where
             | none => pure .empty
           out := out.push html%{<div class="k7-statement"><div class="k7-stm-head">{statementPartName info ++ (if info.numbered then " " ++ n else "")}{tHtml}</div>{← body.mapM goB}</div>}
         | "proofsketch" =>
-          out := out.push html%{<div class="k7-proof"><div class="k7-proof-head">"Esquisse de preuve"</div>{← s.content.mapM goB}<span class="k7-qed">"□"</span></div>}
+          out := out.push html%{<div class="k7-proof"><div class="k7-proof-head">Esquisse de preuve</div>{← s.content.mapM goB}<span class="k7-qed">□</span></div>}
         | "title" => pure ()
         | _ => out := out.push html%{<div>{← s.content.mapM goB}</div>}
       pure html%{<div class="k7-theorem" {st.htmlId id}>{Html.ofArray out}</div>}
