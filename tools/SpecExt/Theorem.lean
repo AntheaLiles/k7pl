@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 import SpecExt.Render
 import SpecExt.Slots
@@ -29,7 +30,6 @@ does not establish mathematical claims; the source inventory and blocking contro
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -138,30 +138,30 @@ block_extension Block.theorem (info : ThmInfo) where
       let n := if info.numbered then toString (info.number.getD 0) else ""
       let st ← HtmlT.state
       let (slots, _) := splitSlots contents
-      let level : Output.Html :=
+      let level : Html :=
         if info.level == "langage" then .empty
-        else {{<span class="k7-level">{{s!" ⟨{levelName info.level}⟩"}}</span>}}
-      let thmTitle : Output.Html ← match findSlot slots "title" with
+        else html%{<span class="k7-level">{s!" ⟨{levelName info.level}⟩"}</span>}
+      let thmTitle : Html ← match findSlot slots "title" with
         | some t => do
           let inls := (t.content[0]?.bind paraInlines?).getD #[]
-          pure {{<span class="k7-thm-title">{{" : "}}{{← inls.mapM goI}}</span>}}
+          pure html%{<span class="k7-thm-title">{" : "}{← inls.mapM goI}</span>}
         | none => pure .empty
-      let head : Output.Html :=
-        {{<div class="k7-thm-head">{{statusName info.status ++ (if info.numbered then " " ++ n else "")}}{{level}}{{thmTitle}}</div>}}
-      let mut out : Array Output.Html := #[head]
+      let head : Html :=
+        html%{<div class="k7-thm-head">{statusName info.status ++ (if info.numbered then " " ++ n else "")}{level}{thmTitle}</div>}
+      let mut out : Array Html := #[head]
       for s in slots do
         match s.name with
         | "statement" =>
           let (t, body) := s.titleAndBody
-          let tHtml : Output.Html ← match t with
-            | some xs => do pure {{<span class="k7-stm-title">{{" : "}}{{← xs.mapM goI}}</span>}}
+          let tHtml : Html ← match t with
+            | some xs => do pure html%{<span class="k7-stm-title">{" : "}{← xs.mapM goI}</span>}
             | none => pure .empty
-          out := out.push {{<div class="k7-statement"><div class="k7-stm-head">{{statementPartName info ++ (if info.numbered then " " ++ n else "")}}{{tHtml}}</div>{{← body.mapM goB}}</div>}}
+          out := out.push html%{<div class="k7-statement"><div class="k7-stm-head">{statementPartName info ++ (if info.numbered then " " ++ n else "")}{tHtml}</div>{← body.mapM goB}</div>}
         | "proofsketch" =>
-          out := out.push {{<div class="k7-proof"><div class="k7-proof-head">"Esquisse de preuve"</div>{{← s.content.mapM goB}}<span class="k7-qed">"□"</span></div>}}
+          out := out.push html%{<div class="k7-proof"><div class="k7-proof-head">"Esquisse de preuve"</div>{← s.content.mapM goB}<span class="k7-qed">"□"</span></div>}
         | "title" => pure ()
-        | _ => out := out.push {{<div>{{← s.content.mapM goB}}</div>}}
-      pure {{<div class="k7-theorem" {{st.htmlId id}}>{{Output.Html.seq out}}</div>}}
+        | _ => out := out.push html%{<div>{← s.content.mapM goB}</div>}
+      pure html%{<div class="k7-theorem" {st.htmlId id}>{Html.ofArray out}</div>}
   toTeX := some fun goI goB id data contents => do
     match fromJson? (α := StatementInfo) data with
     | .error e => reportError e; pure .empty
