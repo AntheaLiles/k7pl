@@ -297,7 +297,10 @@ l'opérateur de point fixe cesserait de terminer. _La contrainte est ainsi port�
 par la grammaire qui n'en a que faire_, ce qui est la règle que ce document s'applique partout ailleurs.
 
 La flèche $`V_r \multimap_\varepsilon C` porte _une_ annotation, et il vaut la peine de dire pourquoi une seule suffit,
-car ce n'est pas le cas général. Un calcul par poussée de valeur pur ne demande aucune annotation sur la flèche. Une
+car ce n'est pas le cas général. Un calcul par poussée de valeur pur, dans la lignée du CBPV de Levy
+{cite "levyCallByPushValue1999"}[], ne demande aucune annotation sur la flèche. Le cadre monadique des notions de
+calcul de Moggi constitue un antécédent sémantique pour le traitement des effets
+{cite "moggiNotionsComputationMonads1991"}[] ; il ne doit pas être confondu avec la syntaxe du CBPV. Une
 extension qui doit traiter l'évaluation paresseuse en demande _deux_ (celle de l'argument et celle de la fonction),
 l'argument y étant un calcul suspendu dont l'effet reste à consigner
 {cite "mcdermottExtendedCallbypushvalueReasoning2019"}[]. Ici l'argument est une _valeur_, donc sans effet propre : il
@@ -491,9 +494,14 @@ ci-dessus s'étende à la recherche est une question ouverte, et elle n'est pas 
 tag := "g-regles-les-deux-autres-modalites-temporelles"
 %%%
 
-Elles n'ont pas de forme héritée : elles se conçoivent. Ce qui les détermine est moins leur logique (qui est celle des
-modalités de nécessité et de possibilité sur un ordre linéaire) que leur interaction avec la gradation, qui est propre à
-ce langage.
+La logique temporelle possède un ancrage hérité, mais son interprétation comme modalité de type ne s'en déduit pas.
+Sur un système de transitions linéaire et discret, la permanence d'une proposition $`p` s'exprime par
+$`\nu Z.(p \land \bigcirc Z)` et son éventualité par $`\mu Z.(p \lor \bigcirc Z)` dans le
+μ-calcul propositionnel {cite "kozenPropositionalMuCalculus1983"}[]. Les modalités de type $`\Box` et
+$`\Diamond` de K7PL portent ici sur la disponibilité des valeurs : leur rapprochement avec ces points fixes
+est une correspondance de forme, non un théorème de correspondance déjà établi. Le délai
+$`\bigcirc` représente un pas suivant dans les calendriers discrets bornés des couches 1 et 2 ; il ne
+définit pas un modèle de temps continu. L'interaction de ces modalités avec la gradation reste propre à ce langage.
 
 La modalité $`\Box` dit qu'une valeur est disponible _à tout instant_. Son introduction exige donc que rien dans son
 contexte ne cesse de l'être, faute de quoi la valeur ne pourrait pas être reproduite plus tard. C'est le patron de la
