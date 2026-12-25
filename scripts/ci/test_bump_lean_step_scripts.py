@@ -5,7 +5,7 @@
 """Dry runs of bump-lean workflow shell steps.
 
 Tests use stub commands and throw-away repositories, without network or token. They cover version
-selection, legacy Paperproof metadata, the root/proofs build sequence and the root kernel check, the untrusted
+selection, the root/proofs build sequence and the root kernel check, the untrusted
 multi-manifest artifact contract, and the exact eight-file pull-request diff.
 """
 
@@ -15,7 +15,6 @@ import unittest
 
 from step_script_testing import StepScriptCase
 
-PAPERPROOF = {"PAPERPROOF_WORKSPACE": "tools/paperproof-export"}
 BLUEPRINT_REV = "17844f7c0cc57c454a495a83af6988fe0c30c421"
 
 
@@ -23,9 +22,6 @@ class FindVersionTests(StepScriptCase):
     def setUp(self):
         super().setUp()
         (self.work / "lean-toolchain").write_text("leanprover/lean4:v4.34.0\n")
-        workspace = self.work / "tools" / "paperproof-export"
-        workspace.mkdir(parents=True)
-        (workspace / "lean-toolchain").write_text("leanprover/lean4:v4.29.0\n")
         latest = self.work / "scripts" / "latest-lean-version.sh"
         latest.parent.mkdir()
         latest.write_text('#!/usr/bin/env bash\necho "$LATEST_OUT"\nexit "${LATEST_RC:-0}"\n')
@@ -33,7 +29,7 @@ class FindVersionTests(StepScriptCase):
 
     def find(self, latest: str, status: str = "0"):
         self.output.write_text("")
-        return self.run_script("bump_lean_find_version.sh", LATEST_OUT=latest, LATEST_RC=status, **PAPERPROOF)
+        return self.run_script("bump_lean_find_version.sh", LATEST_OUT=latest, LATEST_RC=status)
 
     def outputs(self) -> dict[str, str]:
         return dict(line.split("=", 1) for line in self.output.read_text().splitlines())
@@ -51,9 +47,6 @@ class FindVersionTests(StepScriptCase):
         self.assertIn("latest common release", summary)
         self.assertIn("v4.34.0", summary)
         self.assertIn("v4.35.0", summary)
-        self.assertIn("tools/paperproof-export", summary)
-        self.assertIn("not bumped", summary)
-        self.assertIn("leanprover/lean4:v4.29.0", summary)
 
     def test_a_failed_lookup_fails_before_any_output(self):
         self.assertNotEqual(self.find("", status="1").returncode, 0)
@@ -107,21 +100,6 @@ class OpenPullRequestTests(StepScriptCase):
                 result = self.run_script("bump_lean_validate_versions.sh", LATEST=latest, CURRENT=current)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("::error::version invalide", result.stdout)
-
-    def test_the_paperproof_toolchain_must_be_a_plain_name(self):
-        toolchain = self.work / "tools" / "paperproof-export" / "lean-toolchain"
-        toolchain.parent.mkdir(parents=True)
-        toolchain.write_text("leanprover/lean4:v4.29.0\n")
-        result = self.run_script("bump_lean_paperproof_toolchain.sh", **PAPERPROOF)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(self.output.read_text(), "toolchain=leanprover/lean4:v4.29.0\n")
-        for text in ("leanprover/lean4:v4.29.0-rc1\n", "leanprover/lean4:v4.29.0 bad\n"):
-            with self.subTest(text=text):
-                self.output.write_text("")
-                toolchain.write_text(text)
-                result = self.run_script("bump_lean_paperproof_toolchain.sh", **PAPERPROOF)
-                self.assertEqual(result.returncode, 1)
-                self.assertEqual(self.output.read_text(), "")
 
     def untrusted(self):
         directory = self.runner_temp / "untrusted"
