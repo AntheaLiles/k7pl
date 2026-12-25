@@ -40,16 +40,8 @@ vars ==
       mergedMemory, emitted, emissionLog, traceEdges, frontier,
       joinFrontier, parentEventEmitted, parentFrontier>>
 
-AllBranches == {"Left", "Right"}
-Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
-Locations == {"x", "y"}
-Values == {0, 1}
-NoWrite == "NoWrite"
-NoRead == "NoRead"
-InitialMemory == ["x" |-> 0, "y" |-> 0]
-
 ASSUME
-    /\ BranchOrder \in Seq(AllBranches)
+    /\ BranchOrder \in Seq({"Left", "Right"})
     /\ \A i, j \in 1..Len(BranchOrder):
           i # j => BranchOrder[i] # BranchOrder[j]
     /\ UnsafeSharedRead \in BOOLEAN
@@ -57,6 +49,15 @@ ASSUME
     /\ UnsafeEarlyJoin \in BOOLEAN
     /\ UnsafeTotalOrder \in BOOLEAN
     /\ LinearCapture \in BOOLEAN
+
+
+AllBranches == {"Left", "Right"}
+Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
+Locations == {"x", "y"}
+Values == {0, 1}
+NoWrite == "NoWrite"
+NoRead == "NoRead"
+InitialMemory == ["x" |-> 0, "y" |-> 0]
 
 EventOf(b, k) == <<b, k>>
 EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
