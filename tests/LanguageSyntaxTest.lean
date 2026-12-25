@@ -69,9 +69,11 @@ def tests : List (String × Bool) :=
    ("AST has 37 computation constructors", computationTags.size == 37),
    ("value constructor mapping follows the grammar inventory",
       valueTags == c3ValueConstructors),
-   ("computation constructor mapping preserves C2 provenance",
+   ("computation constructor mapping preserves C3/C2 provenance",
       computationTags[15]? == some .fix &&
-      computationTags.filter (fun tag => tag == .fix) |>.size == 1),
+      computationTags.filter (fun tag => tag != .fix) == c3ComputationConstructors &&
+      (computationTags.filter (fun tag => tag == .fix)).size == 1 &&
+      distinctConstructors computationTags.toList),
    ("full term constructor inventory has 50 unique tags",
       completeTermConstructors.size == 50 &&
       distinctConstructors completeTermConstructors.toList)]
@@ -80,6 +82,8 @@ def tests : List (String × Bool) :=
 #guard computationTags.size == 37
 #guard computationTags[15]? == some .fix
 #guard (computationTags.filter (fun tag => tag == .fix)).size == 1
+#guard (computationTags.filter (fun tag => tag != .fix)) == c3ComputationConstructors
+#guard distinctConstructors computationTags.toList
 #guard completeTermConstructors.size == 50
 #guard distinctConstructors completeTermConstructors.toList
 
