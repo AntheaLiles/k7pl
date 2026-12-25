@@ -70,10 +70,6 @@ Do not redesign k7pl's language or implementation unless a security finding requ
 
 Do not introduce tools solely to generate a Scorecard point.
 
-Create:
-
-- docs/security/workstreams/security-assurance/AUDIT.md
-- docs/security/workstreams/security-assurance/CHANGES.md
-- docs/security/workstreams/security-assurance/VALIDATION.md
+Return a structured assurance report using Claim -> Argument -> Evidence, with explicit residual risks and human actions. Do not create a parallel documentation tree by default. If durable documentation is explicitly requested, use the current documentation architecture.
 
 Validate all important claims against actual files, configuration and tests.
