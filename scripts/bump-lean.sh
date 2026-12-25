@@ -5,9 +5,13 @@
 
 # Moves Lean, Mathlib, CSLib and Verso to the same release, then resolves the dependencies.
 #
-#   scripts/bump-lean.sh v4.35.0               # edit the files and run `lake update`
-#   scripts/bump-lean.sh --no-update v4.35.0   # edit the files only
+#   scripts/bump-lean.sh v4.37.0 [blueprint-commit]               # update all workspaces
+#   scripts/bump-lean.sh --no-update v4.37.0 <blueprint-commit>   # edit files only
 #   scripts/bump-lean.sh                       # use scripts/latest-lean-version.sh
+#
+# The three maintained workspaces (root, proofs/, spec/formal-chain/) move together.
+# VersoBlueprint is pinned by immutable commit; absent an explicit second argument,
+# resolve the matching upstream branch vX.Y.Z and record its commit SHA.
 set -euo pipefail
 
 update=true
