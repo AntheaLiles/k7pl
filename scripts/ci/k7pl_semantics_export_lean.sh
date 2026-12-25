@@ -25,7 +25,7 @@ klean "$GITHUB_WORKSPACE/src/k/.build/kompiled" k7pl2lean \
 
 PACKAGE="$KLEAN_OUT/k7pl2lean"
 test -d "$PACKAGE"
-# Klean's published template currently defaults to Lean 4.30.0. K7PL pins 4.34.0;
+# Klean's published template currently defaults to Lean 4.30.0. K7PL pins 4.36.0;
 # overwrite the generated toolchain only as an explicit compatibility probe, then build.
 cp "$GITHUB_WORKSPACE/lean-toolchain" "$PACKAGE/lean-toolchain"
 
