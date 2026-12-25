@@ -384,3 +384,8 @@ The baseline inventory above is immutable historical evidence; the current migra
 - Commit cf4c019876938717828d7e8e174e30b3db65744d updates that call to the array-splice syntax. Runs 51770013601 and 51770013946 were queued at the time of this report update. The correction is not yet validated.
 
 P1 is not closed. In particular, the corrected Verso build, complete K → Lean pipeline, and independent builds/tests of proofs/ and spec/formal-chain/ still require successful evidence. No K, TLC or Paperproof path has been removed.
+
+
+## 17. P1 live checkpoint — CI run 51770817290 — 2026-12-25
+
+This section supersedes the earlier P1 status in §16. On branch head 586a641faba0304c474b61063f843eaa227a08a8, CI run [51770817290](https://github.com/AntheaLiles/k7pl/actions/runs/51770817290) passed Lean implementation build/tests/lint/axiom audits, K semantics compilation and K → Lean export/build, Verso specification generation, all 40 TLC profiles plus D01/R9, Python, TikZ, quick checks, REUSE and security/OSV checks. The sole failed job is PDF compilation. The uploaded main.log pinpoints main.tex:8 at \\directlua; Verso 4.36 emits a LuaTeX font-fallback directive while the PDF job invokes Tectonic's XeTeX engine. This is a TeX engine mismatch, not a Lean or Verso document-generation failure. Resolve by using a pinned LuaLaTeX toolchain or a fully tested XeTeX-compatible font fallback; do not remove fallback directives without checking glyph coverage. Independent builds/tests of proofs/ and spec/formal-chain/, plus bump-toolchain automation review, remain outstanding. P1 is open; K/TLC/Paperproof have not been removed.
