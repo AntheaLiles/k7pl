@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Set up LuaLaTeX
+description: Install the LuaTeX/TeX Live toolchain and the STIX Two fallback font used by Verso.
+
+runs:
+  using: composite
+  steps:
+    - name: Install LuaLaTeX and required TeX packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends \
+          latexmk \
+          poppler-utils \
+          texlive-bibtex-extra \
+          texlive-fonts-extra \
+          texlive-lang-european \
+          texlive-latex-extra \
+          texlive-luatex \
+          texlive-pictures
+        command -v lualatex
+        command -v latexmk
+        command -v pdftocairo
+        font="$(kpsewhich STIXTwoMath-Regular.otf)"
+        test -n "$font" && test -f "$font"
+        echo "STIX Two Math: $font"
+        lualatex --version | head -n 2
