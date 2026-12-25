@@ -5,7 +5,7 @@
 """Dry runs of bump-lean workflow shell steps.
 
 Tests use stub commands and throw-away repositories, without network or token. They cover version
-selection, legacy Paperproof metadata, the three-workspace build/check sequence, the untrusted
+selection, legacy Paperproof metadata, the root/proofs build sequence and the root kernel check, the untrusted
 multi-manifest artifact contract, and the exact eight-file pull-request diff.
 """
 
@@ -72,13 +72,11 @@ class BuildAndTestTests(StepScriptCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("::warning::Root Mathlib cache unavailable", result.stdout)
         self.assertIn("::warning::Proofs Mathlib cache unavailable", result.stdout)
-        self.assertIn("::warning::Formal-chain Mathlib cache unavailable", result.stdout)
         self.assertEqual(
             [row[1:] for row in self.calls("lake")],
             [
                 ["exe", "cache", "get"], ["build"], ["test"], ["check"],
                 ["exe", "cache", "get"], ["build", "K7PLProofs"],
-                ["exe", "cache", "get"], ["build"],
             ],
         )
 

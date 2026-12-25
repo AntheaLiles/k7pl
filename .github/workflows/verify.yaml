@@ -240,29 +240,6 @@ jobs:
         working-directory: proofs
         run: lake build K7PLProofs
 
-  formal-chain-workspace:
-    name: Workspace spec/formal-chain (Lean 4.36)
-    if: ${{ inputs.full || inputs.spec_build }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Lean 4.36
-        uses: ./.github/actions/setup-lean
-        with:
-          mathlib-cache: "false"
-
-      - name: Fetch Mathlib cache for the formal-chain workspace
-        working-directory: spec/formal-chain
-        run: lake exe cache get || echo "::warning::Formal-chain Mathlib cache unavailable, full rebuild ahead"
-
-      - name: Build the formal-chain workspace
-        working-directory: spec/formal-chain
-        run: lake build
-
   python-tests:
     name: Tests de l'outillage Python
     if: ${{ inputs.full || inputs.python_tests }}
@@ -609,7 +586,7 @@ jobs:
   verification-result:
     name: Résultat de la vérification
     if: always()
-    needs: [quick, impl, lake-check, proofs-workspace, formal-chain-workspace, python-tests, tikz-assets, spec, spec-pdf]
+    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

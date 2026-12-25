@@ -3,10 +3,10 @@
 #
 # SPDX-License-Identifier: CECILL-2.1
 
-# Fetches each workspace's Mathlib cache and builds all maintained Lean workspaces.
-# Root tests and the sandboxed root kernel replay run only in the root workspace.
-# Secondary workspaces have no separate test drivers; their external path dependencies
-# cannot be accessed by Lake's sandbox, which is not disabled to force a check.
+# Fetches the root and proofs Mathlib caches, builds both workspaces, runs root tests,
+# and performs the sandboxed root kernel replay. The formal-chain workspace depends on
+# KLean-generated modules, so its build/render runs in the K semantics workflow after export
+# and staging; it is not built from a standalone checkout here.
 # Runs upstream code: the calling build job has no secret and read-only repository permissions.
 #
 # Called by .github/workflows/bump-lean.yaml after all three Lake manifests have been resolved
@@ -24,8 +24,3 @@ lake check
   lake build K7PLProofs
 )
 
-(
-  cd spec/formal-chain
-  lake exe cache get || echo "::warning::Formal-chain Mathlib cache unavailable, full rebuild ahead"
-  lake build
-)

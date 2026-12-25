@@ -92,13 +92,16 @@ Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin B
 
 Le job racine exécute `lake check` sous le sandbox Linux de Lake
 (`bubblewrap`) : il construit les cibles par défaut du workspace racine et
-rejoue leur export dans le noyau Lean. Les workspaces `proofs/` et
-`spec/formal-chain/` sont compilés indépendamment, mais ne reçoivent pas ce
-contrôle sandboxé : leurs dépendances locales pointent hors de leur racine
-respective, alors que le sandbox de Lake masque les chemins externes au
-workspace. Nous ne désactivons pas ce sandbox pour contourner la limite. Les
-deux workspaces n'ont pas de test driver Lake dédié ; leurs bibliothèques sont
-compilées, et l'audit d'axiomes des preuves reste un contrôle distinct.
+rejoue leur export dans le noyau Lean. Le workspace `proofs/` est compilé
+indépendamment ; son `lake check` n'est pas exécuté, car son package local
+racine est hors du sandbox. Nous ne désactivons pas ce sandbox.
+
+Le workspace `spec/formal-chain/` n'est pas compilé depuis un checkout isolé :
+il importe des modules KLean générés. Son build et son rendu Blueprint sont
+exécutés dans le job Formal semantics, après export KORE→Lean et staging des
+modules générés, avec son propre cache Mathlib. Le build de ce workspace ne
+reçoit pas de replay noyau sandboxé. L'audit d'axiomes des preuves reste un
+contrôle distinct.
 
 Le projet n'utilise pas encore `lake comparator` : cette commande juge une
 solution par rapport à un challenge indépendant et une configuration
