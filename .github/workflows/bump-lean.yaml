@@ -90,9 +90,11 @@ jobs:
 
       # elan and the bumped toolchain only: no Actions cache, and the Mathlib cache is fetched
       # after `lake update` (below), for the new revisions.
-      - name: Set up Lean
+      - name: Set up Lean and bubblewrap
         if: steps.version.outputs.newer == 'true'
         uses: ./.github/actions/setup-lean
+        with:
+          lake-check: "true"
 
       - name: Resolve all maintained workspace dependencies
         if: steps.version.outputs.newer == 'true'
