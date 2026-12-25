@@ -3,15 +3,25 @@
 #
 # SPDX-License-Identifier: CECILL-2.1
 
-# Fetches the Mathlib cache for the newly resolved revisions (a warning, not a failure, when it is
-# unavailable), then builds and tests the project. Runs upstream code: the job holds no secret.
+# Fetches each workspace's Mathlib cache, then builds/tests all maintained Lean workspaces.
+# Runs upstream code: the calling build job has no secret and read-only repository permissions.
 #
-# Called by: .github/workflows/bump-lean.yaml, job `build`, step "Build and test", from the
-# repository root, after `lake update` and the early manifest check.
-#
-#   bash scripts/ci/bump_lean_build_and_test.sh
+# Called by .github/workflows/bump-lean.yaml after all three Lake manifests have been resolved
+# and validated.
 set -euo pipefail
 
-lake exe cache get || echo "::warning::Mathlib cache unavailable, full rebuild ahead"
+lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 lake build
 lake test
+
+(
+  cd proofs
+  lake exe cache get || echo "::warning::Proofs Mathlib cache unavailable, full rebuild ahead"
+  lake build
+)
+
+(
+  cd spec/formal-chain
+  lake exe cache get || echo "::warning::Formal-chain Mathlib cache unavailable, full rebuild ahead"
+  lake build
+)
