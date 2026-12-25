@@ -268,7 +268,9 @@ Deno.test("all maintained workspaces contribute to one OSV lockfile", async () =
     assertEquals(result.exitCode, 0, result.stderr);
     assertStringIncludes(result.stdout, "17 pinned Lake Git dependencies");
     const lockfile = JSON.parse(await Deno.readTextFile(output)) as {
-      results: Array<{ packages: Array<{ package: { name: string; commit: string } }> }>;
+      results: Array<
+        { packages: Array<{ package: { name: string; commit: string } }> }
+      >;
     };
     const packages = lockfile.results[0].packages;
     assertEquals(packages.length, 17);
