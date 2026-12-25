@@ -738,7 +738,9 @@ image-finis, l'équivalence logique caractérise l'équivalence observationnelle
 {cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
 monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
 μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
-il ne démontre pas que la logique K7PL atteint cette expressivité. Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques, notamment chez Dam
+il ne démontre pas que la logique K7PL atteint cette expressivité.
+Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques,
+notamment chez Dam
 {cite "damProofSystemsPiCalculus2003"}[]. Ce précédent ne fixe pas le fragment retenu au chapitre 6.
 
 Trois emplois de μ doivent être distingués. Le $`\mu F` des algèbres initiales et le $`\nu G` des
@@ -750,7 +752,8 @@ ni l'un ni l'autre de ces points fixes.
 
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
-pas du langage un calcul général $`\lambda\Pi`. La linéarité des couches est une discipline classique de ressource et de non-clonage
+pas du langage un calcul général $`\lambda\Pi`. 
+La linéarité des couches est une discipline classique de ressource et de non-clonage
 {cite "girardLinearLogic1987"}[] ; elle n'implique aucune sémantique quantique.
 
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.
