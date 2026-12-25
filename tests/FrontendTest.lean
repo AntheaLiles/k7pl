@@ -34,6 +34,18 @@ def firstAtomClass (tokens : Array Token) : Option AtomClass :=
 def tokenStart (tokens : Array Token) (index : Nat) : Option Position :=
   (tokens[index]?).map (fun token => token.span.start)
 
+/-- Runtime checks for tree/stack agreement and token/source-span contracts. -/
+def tests : List (String × Bool) :=
+  [("tree and stack readers agree on nested layer refusals",
+      treeCodes "[f (g {h})]" == streamCodes "[f (g {h})]"),
+   ("tree reader rejects an unbalanced group", treeHasParseFailure "[f (g]"),
+   ("stream reader locates an unmatched opener",
+      streamCodes "[f" == #["ERR-DLM-001"]),
+   ("stream reader locates a mismatched closer",
+      streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]),
+   ("stream reader reports unterminated strings",
+      streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"])]
+
 #guard treeCodes "{f (g [h])}" == #[]
 #guard treeCodes "[f (g {h})]" == #["ERR-TOP-001", "ERR-TOP-003"]
 #guard streamCodes "[f (g {h})]" == #["ERR-TOP-001", "ERR-TOP-003"]
@@ -42,7 +54,7 @@ def tokenStart (tokens : Array Token) (index : Nat) : Option Position :=
 #guard streamCodes "[f" == #["ERR-DLM-001"]
 #guard streamCodes "f]" == #["ERR-DLM-002"]
 #guard streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]
-#guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
+#guard streamCodes "(\\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
 
 -- The two scanners intentionally represent disabled groups differently.
 #guard (tokenizeTree ";[x]").size == 4
@@ -55,7 +67,7 @@ def tokenStart (tokens : Array Token) (index : Nat) : Option Position :=
 #guard firstAtomClass (tokenizeTree "name") == some .symbol
 
 -- Line/column locations are one-based; byte offsets count UTF-8 bytes.
-#guard tokenStart (tokenizeTree "[a\n (b)]") 3 ==
+#guard tokenStart (tokenizeTree "[a\\n (b)]") 3 ==
   some { offset := 4, line := 2, column := 2 }
 #guard tokenStart (tokenizeTree "🦊 x") 1 ==
   some { offset := 5, line := 1, column := 3 }
