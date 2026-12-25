@@ -17,7 +17,7 @@ def tests : List (String × Bool) :=
           program.nodeCount == 7 &&
           match program.expressions[0]? with
           | some expression =>
-              expression.headSymbol? == none &&
+              expression.headSymbol? == some "add" &&
               match expression with
               | .sequence .square items _ =>
                   items[0]?.map Expr.headSymbol? == some none &&
