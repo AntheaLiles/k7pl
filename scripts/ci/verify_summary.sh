@@ -28,7 +28,7 @@ case "${1:-}" in
   tikz)
     {
       echo "### TikZ figure assets"
-      echo "Engine: $(lualatex --version | head -n 1)"
+      echo "Engine: $(lualatex --version | sed -n '1p')"
       echo "SOURCE_DATE_EPOCH: ${SOURCE_DATE_EPOCH}"
       sha256sum out/tikz-production/*.pdf out/tikz-production/*.svg
     } >> "$GITHUB_STEP_SUMMARY"
