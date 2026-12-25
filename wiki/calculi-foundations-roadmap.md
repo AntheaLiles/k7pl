@@ -27,14 +27,16 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 - [ ] **Démonstration à réaliser :** comparer égalités d'arbres de Lévy–Longo et Böhm et bisimilarité en forme normale avide de Lassen ; établir une définition et des exemples discriminants d'équivalence observationnelle pour la couche 3.
 
 ### π-calcul — constitutif
-- [x] Citer Milner–Parrow–Walker et le précédent Milner 1992 ; définir noms, restriction, communication, observation, barbe, contexte, congruence, LTS et bisimulation faible.
+- [x] Citer Milner–Parrow–Walker (1992), parties I et II, et Milner (1992), _Functions as Processes_.
+- [ ] Définir noms, restriction, communication, observation, barbe, contexte, congruence, LTS et bisimulation faible.
 - [ ] Énoncer les critères de Gorla et évaluer séparément compositionnalité, invariance par noms, correspondance opérationnelle, réflexion de divergence et sensibilité au succès.
 - [ ] Qualifier chaque propriété de la traduction K7PL→π : prouvée, conditionnelle, partielle ou ouverte ; ne pas appeler « encodage » ce qui n'en satisfait pas les critères.
 - [ ] Raccorder les cinq notions d'égalité/équivalence du texte : rejeu, identité de Nerode graduée, équivalence comportementale polymorphe, relation logique de session et bisimilarité.
 - [ ] **Démonstration à réaliser :** construire un petit encodage témoin constructeur par constructeur et un contre-exemple pour chaque critère non satisfait ; comparer les fragments π typés linéaires/asynchrones pertinents pour les bornes de partage de canal.
 
 ### μ-calcul modal — constitutif par fonction, absent par théorie
-- [x] Ajouter l'ancrage de la triade λ/π/μ ; distinguer μ modal, μF algèbre initiale, μα de contrôle de Parigot et μ de récursion de protocole.
+- [x] Ajouter l'ancrage de la triade λ/π/μ et distinguer μ modal, μF et μ de contrôle de Parigot.
+- [ ] Distinguer explicitement le μ de récursion de protocole et le situer par rapport aux autres emplois.
 - [ ] Raccorder délai à « suivant », permanence à νZ.φ et éventualité à μZ.φ ; situer LTL, CTL/CTL*, alternance, jeux de parité et automates.
 - [ ] Définir sûreté, vivacité, famine et équité faible/forte sur les transitions ; trancher quantification sur noms, alternance et spatialité ; annoncer les bornes de décidabilité et le cas des états finis.
 - [ ] **Démonstration à réaliser :** exprimer des propriétés K7PL représentatives en μ-calcul (et fragments LTL), produire modèle de transition, résultat de model checking et contre-exemples ; montrer une propriété exigeant une alternance supérieure.
@@ -46,7 +48,8 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 - [ ] **Démonstration à réaliser :** exemple de paramétricité graduée et comparaison à la non-interférence séquentielle/concurrente.
 
 ### Logique linéaire et λ linéaire — constitutif
-- [x] Citer Girard au chapitre 3 ; ancrage aux autres pôles et chapitre 5 reste à traiter.
+- [x] Citer Girard au chapitre 3.
+- [ ] Généraliser aux autres pôles l'ancrage historique et les abstentions du chapitre 2 ; citer Girard au chapitre 5.
 - [ ] **Démonstration à réaliser :** exemple complet propositions-as-sessions et traduction d'un terme/session dans le fragment linéaire gradué.
 
 ### λ gradué, coeffects et modes — constitutif
@@ -54,11 +57,13 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 - [ ] **Démonstration à réaliser :** cas où composition contextuelle, coût temporel et zone comme mode donnent un résultat distinct de Granule, plus cas où les opérateurs se confondent.
 
 ### Appel par poussée de valeur (CBPV) — constitutif
-- [x] Citer Levy et Moggi ; situer F ⊣ U, thunkabilité et rapport entre suspension et grades.
+- [x] Citer Levy (1999) et Moggi (1991) aux occurrences correspondantes.
+- [ ] Situer F ⊣ U, thunkabilité et rapport entre suspension et grades.
 - [ ] **Démonstration à réaliser :** matrice d'exemples indiquant quelles suspensions sont licites pour quels grades.
 
 ### Effets algébriques et handlers — constitutif
-- [x] Citer Plotkin–Power et Plotkin–Pretnar ; Plotkin seul reste à situer. situer Eff, Koka, effets à portée et algèbres hefties ; documenter la condition de factorisation.
+- [x] Citer Plotkin–Power (2003) et Plotkin–Pretnar (2009).
+- [ ] Citer Plotkin seul ; situer Eff, Koka, effets à portée et algèbres hefties ; documenter la condition de factorisation.
 - [ ] **Démonstration à réaliser :** monoïde de transformateurs, formes normales, décidabilité et projections temporelles opposées, avec comparaison aux effets à portée.
 
 ### λμ et calculs de contrôle — contraste utile
@@ -124,7 +129,9 @@ Périmètre : spécification formelle K7PL, ses sept chapitres, conclusion et an
 - [ ] **Démonstration à réaliser :** instance minimale mécanisée et héritage effectif de bisimulation/congruence, ou contre-exemple à une condition manquante.
 
 ### Calculs de session — constitutif
-- [x] Citer Honda, Caires–Pfenning et Wadler ; Honda–Vasconcelos–Kubo reste à citer. situer K7PL dans propositions-as-sessions intuitionniste.
+- [x] Citer Honda (1993), Caires–Pfenning (2010) et Wadler (2012).
+- [x] Situer l'encodage K7PL du côté intuitionniste, sans prétendre à préservation des types.
+- [ ] Citer Honda–Vasconcelos–Kubo.
 - [ ] Transformer la simulation requise pour l'absence de blocage en obligation prouvable ; conserver le contre-exemple cyclique.
 - [ ] **Démonstration à réaliser :** fragment de sessions où absence d'interblocage est héritée par correspondance, plus exemple hors fragment où elle ne l'est pas.
 
