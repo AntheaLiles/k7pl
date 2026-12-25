@@ -106,7 +106,7 @@ models/CHECKPOINT.md records run 41310176908 on source SHA a7a6d631f0c19876b0437
 
 The checkpoint says commit a173e227445df7a1a9966d7d443360a41248c36a addressed those three model defects, but that exact source had not yet been validated by TLC. The checkpoint is dated 2026-11-01 and is not evidence for the 2026-12-25 baseline.
 
-No current-head 40-profile result was found in the inspected CI evidence. The 40-profile result must therefore be treated as unresolved, not green.
+The 2026-11-01 checkpoint is historical, not the current baseline. It has been superseded by migration-branch runs 51695737083 and 51696095403, which report all 40 registered profiles matching their expected outcomes, together with D01/R9. The later P1 run 51746951755 also passed the 40-profile suite. This establishes the TLC baseline only; it does not establish a Veil migration.
 
 ### 3.2 Model migration constraints
 
@@ -150,15 +150,9 @@ The GitHub branch endpoint reports main as protected, but the returned protectio
 
 The tree contains 15 SKILL.md files and 14 custom-agent definitions.
 
-All 15 skill files were inspected at their opening lines. Each starts with an SPDX HTML comment and only then opens YAML frontmatter. All 14 custom-agent files were also inspected; each has the same ordering defect.
+At the baseline commit, all 15 skill files and all 14 custom-agent files placed an SPDX HTML comment before YAML frontmatter. This historical defect was corrected on the migration branch: all 29 files now start with the frontmatter delimiter on line one and carry SPDX metadata as YAML comments inside the frontmatter.
 
-Current Claude Code documentation states that skill frontmatter is read only when the opening --- is the first line. Its subagent documentation explicitly lists an opening --- that is not the first line as a reason the file is skipped. Consequently:
-
-- the 14 custom agents are skipped as agent definitions;
-- the 15 skills do not expose their intended name/description metadata and cannot be relied upon to trigger as designed;
-- the issue is not merely that the skill instructions are old: the metadata is structurally misplaced.
-
-The correct repair must preserve REUSE compliance without putting SPDX comments ahead of frontmatter. Use a REUSE.toml annotation or another supported licensing mechanism for these files, then put YAML frontmatter at byte/line one. Validate the files against the current Claude Code schema and test discovery in an actual Claude Code session.
+Current Claude Code documentation requires the opening --- to be the first line. At the baseline commit, this defect meant that the 14 custom agents and 15 skill metadata blocks could not be relied upon to load as intended. The migration branch has corrected the file structure and preserved REUSE compliance by placing SPDX comments inside YAML frontmatter. Structural checks and REUSE CI passed; a live Claude Code session is still needed to confirm /agents discovery and skill invocation after reload.
 
 Additional findings:
 - .claude/CLAUDE.md hard-codes model names/versions and describes agent/skill orchestration which currently cannot work as intended.
@@ -283,7 +277,7 @@ The initial dispositions above are not permission to delete content. Every propo
 | Exact baseline SHA and complete recursive tree | COMPLETE | main SHA and tree SHA recorded above; tree not truncated |
 | Counts and source/workspace inventory | COMPLETE | 657 files; workspaces and major source surfaces identified |
 | Exact TLA profile registry and positive/negative counts | COMPLETE | 40 profiles, 18 positive, 22 negative, 16 modules |
-| Current build/test baseline | PARTIAL — K job pending | Full Verification passed on exact baseline SHA; K semantic compile/examples/export job is running on an otherwise source-identical migration branch |
+| Current build/test baseline | COMPLETE FOR P0 | Exact-baseline Full Verification passed (run 51567473822); migration-branch run 51696095403 passed K compile/examples/KLean export, Verso rendering, evidence packaging and aggregate CI OK |
 | Current 40-profile TLC baseline | COMPLETE | Two migration-branch runs passed all 40 registered profiles plus D01/R9; model inputs are unchanged from baseline |
 | CI topology and required-gate mapping | COMPLETE | ci.yaml, verify.yaml and k7pl-semantics.yaml inspected; current split documented |
 | Open PR and issue inventory | COMPLETE FOR SNAPSHOT | 8 open PRs including #350; zero standalone open issues |
@@ -293,7 +287,7 @@ The initial dispositions above are not permission to delete content. Every propo
 | History/governance defect | CONFIRMED | Overlapping chronology/checkpoint/roadmap structures identified |
 | Licence/REUSE inventory | PARTIAL | REUSE CI passes; full file-by-file policy and third-party licence review remains P9 |
 
-**P0 status: BASELINE INVENTORY COMPLETE; VERIFICATION CLOSEOUT PENDING.** The 40-profile TLC baseline is now verified against unchanged model inputs. The exact-baseline Lean/Verso scheduled verification is green. The only remaining P0 execution result is the K compile/examples/KLean export job currently running in CI run 51696095403. The full paragraph-level Markdown review is correctly deferred to Phase 8; it is not a reason to hold P0 open.
+**P0 status: CLOSED (2026-12-25).** The exact-baseline Full Verification passed, and migration-branch run 51696095403 completed the K compile/examples/KLean export, Verso rendering, D01/R9, all 40 registered TLC profiles, evidence packaging and aggregate CI OK. The full paragraph-level Markdown review is correctly deferred to Phase 8; it is not a reason to hold P0 open.
 
 ## 12. Required migration-plan changes
 
@@ -378,3 +372,15 @@ The structural checks and REUSE CI are verified. A live Claude Code session has 
 P0 is closed on migration branch commit `8dd203d53af5496b4581eacb9febf581688a8095`. Run [51696095403](https://github.com/AntheaLiles/k7pl/actions/runs/51696095403) completed with conclusion `success`; its K compile/examples/KLean export job and Verso Blueprint rendering both passed, as did D01/R9, all 40 registered TLC profiles, formal evidence packaging and aggregate `CI OK`. Baseline Full Verification on exact main SHA is run [51567473822](https://github.com/AntheaLiles/k7pl/actions/runs/51567473822), with all seven jobs passed. The complete Markdown inventory is a P0 deliverable; paragraph-level editorial review remains Phase 8.
 
 The earlier claim that no compatible Blueprint release existed was incorrect. The `leanprover/verso-blueprint` branch `v4.36.0` at commit `17844f7c0cc57c454a495a83af6988fe0c30c421` declares `leanprover/lean4:v4.36.0` in its `lean-toolchain`; its Lake file pins Verso and Verso Slides to `v4.36.0`, and SubVerso to `verso-v4.36.0`. Consequently `spec/formal-chain/` is a maintained workspace to migrate in P1, not an archive candidate on compatibility grounds.
+
+
+## 16. P1 Lean 4.36 migration — live status (2026-12-25)
+
+The baseline inventory above is immutable historical evidence; the current migration implementation is tracked in PR #350 and wiki/lean-veil-migration.md. The branch has advanced beyond the baseline snapshot:
+
+- Root, proofs and spec/formal-chain toolchains now select Lean 4.36.0. Root Mathlib, CSLib and Verso pins use v4.36.0. The Blueprint workspace is retained and pinned to commit 17844f7c0cc57c454a495a83af6988fe0c30c421.
+- Root, proofs and formal-chain Lake manifests were regenerated. The manifest validation and OSV dependency scan passed in CI.
+- On commit 6757c7835e1e490e9b5fbc7933d26267920bb955, CI run 51746951755 passed impact analysis, REUSE, security, OSV, Python tooling, implementation Lean build/tests/lint/axiom audits, TikZ, quick checks and all 40 TLA profiles. It failed in the K → Lean and Verso specification jobs because tools/SpecExt/Index.lean used the pre-4.36 single-attribute HTML splice for TraverseState.htmlId; the 4.36 API returns an array of attributes.
+- Commit cf4c019876938717828d7e8e174e30b3db65744d updates that call to the array-splice syntax. Runs 51770013601 and 51770013946 were queued at the time of this report update. The correction is not yet validated.
+
+P1 is not closed. In particular, the corrected Verso build, complete K → Lean pipeline, and independent builds/tests of proofs/ and spec/formal-chain/ still require successful evidence. No K, TLC or Paperproof path has been removed.
