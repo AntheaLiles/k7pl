@@ -28,4 +28,4 @@ runs:
         font="$(kpsewhich STIXTwoMath-Regular.otf)"
         test -n "$font" && test -f "$font"
         echo "STIX Two Math: $font"
-        lualatex --version | head -n 2
+        lualatex --version | sed -n '1,2p'
