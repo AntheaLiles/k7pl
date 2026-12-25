@@ -9,12 +9,12 @@ This page is the successor of `docs/bibliography/`
 (deleted in the security, decisions, docs-root and
 bibliography closing of 2026-10-25). It states how the
 bibliography data is organised, what its rules are, and
-what was abandoned — it does not list the 254 entries,
+what was abandoned — it does not list the 283 entries,
 which live in the data file below.
 
 ## Data files (not prose)
 
-- [references.json](references.json) — 254 entries, the
+- [references.json](references.json) — 283 entries, the
   bibliographic metadata of the works the specification
   cites. The full Zotero library (abstracts, local file
   paths, uncited entries) stays out of the repository;
