@@ -43,65 +43,66 @@ Contrat de transition sur les configurations complètes
 
 L'espace des configurations est la somme disjointe de deux formes, sans identification implicite entre elles :
 
-$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}.`
+$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}.`
 
-Une configuration séquentielle est de la forme $ `\langle c\mid\mu\mid\tau\rangle` ; une configuration concurrente est de la forme
-$ `\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $ `\mathcal P` est le multi-ensemble des processus
-actifs et $ `\mathcal M` l'application des localisations à leurs boîtes aux lettres. La trace $ `\tau` est un mot dans
+Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ; une configuration concurrente est de la forme
+$`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
+actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres. La trace $`\tau` est un mot dans
 le fragment séquentiel et un ordre partiel étiqueté dans le fragment concurrent.
 
 Un système de transitions étiqueté est le triplet
-$`\mathcal L=(\mathsf{Conf},\mathsf{Act},\xrightarrow{})`,$
-où $ `\xrightarrow{}\subseteq\mathsf{Conf}\times\mathsf{Act}\times\mathsf{Conf}`. Ses étiquettes sont des actions
+$`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
+où, pour chaque $`\alpha\in\mathsf{Act}`, $`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions
 typées, distinguant au minimum :
 
-- $ `\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
-- $ `\mathsf{effect}(e)` : événement d'effet effectivement ajouté à la trace ;
-- $ `\mathsf{send}(\iota,m,s)` et $ `\mathsf{receive}(\iota,m,s)` : émission et consommation d'un message $ `m`
-  dans la localisation $ `\iota`, rattachées à l'identifiant d'événement $ `s` ;
-- $ `\mathsf{spawn}(p)`, $ `\mathsf{new}(\iota)` et $ `\mathsf{free}(\iota)` : changements de cycle de vie ou de
+- $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
+- $`\mathsf{effect}(e)` : événement d'effet effectivement ajouté à la trace ;
+- $`\mathsf{send}(\iota,m,s)` et $`\mathsf{receive}(\iota,m,s)` : émission et consommation d'un message $`m`
+  dans la localisation $`\iota`, rattachées à l'identifiant d'événement $`s` ;
+- $`\mathsf{spawn}(p)`, $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : changements de cycle de vie ou de
   ressources du système ;
-- $ `\mathsf{environment}(e)` : transition dont l'origine est l'environnement, notamment la défaillance qui déclenche
+- $`\mathsf{environment}(e)` : transition dont l'origine est l'environnement, notamment la défaillance qui déclenche
   une portée de récupération ;
-- $ `\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification.
+- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification.
 
-La relation non étiquetée déjà écrite dans cette section est l'effacement des étiquettes :
-$`\Sigma\longrightarrow\Sigma'\quad\Longleftrightarrow\quad
-\exists\alpha\in\mathsf{Act},\;\Sigma\xrightarrow{\alpha}\Sigma'.`$
+La relation non étiquetée déjà écrite dans cette section doit être retrouvée par effacement des étiquettes. Cette égalité
+est le contrat de cohérence du LTS ; sa vérification règle par règle reste une obligation ouverte :
+$$`\Sigma\longrightarrow\Sigma'\quad\Longleftrightarrow\quad
+\exists\alpha\in\mathsf{Act},\;\Sigma\xrightarrow{\alpha}\Sigma'.`
 Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
 triplet et dépend du programme, de son état initial et du contrat d'environnement.
 
 Les termes que le théorème de progrès qualifie de terminaux définissent une terminalité locale du calcul séquentiel.
 Elle ne définit pas la terminaison du système concurrent. On distingue donc la quiescence
-$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
-\neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`$
+$$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
+\neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`
 de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
 dont l'environnement n'a pas encore fourni d'entrée ; ces cas ne sont pas équivalents.
 
-Une exécution infinie est une suite $ `\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
-$ `\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $ `i`. On note $ `\mathsf{Div}(\Sigma)` l'existence
-d'une telle exécution depuis $ `\Sigma`. La divergence silencieuse
-$ `\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $ `\alpha_i=\mathsf{int}` à chaque
+Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
+$`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence
+d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
+$`\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $`\alpha_i=\mathsf{int}` à chaque
 étape. Une exécution infinie productive n'est donc pas, par définition, une divergence silencieuse.
 
 La fonction qui détermine ce qu'un observateur voit n'est pas incluse dans le triplet : elle dépend de l'observateur et
-sera définie avec les relations d'observation. L'étiquette $ `\mathsf{int}` est interne par construction ; les autres
+sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est interne par construction ; les autres
 étiquettes identifient la nature de l'action, sans présumer qu'elle est visible par tout observateur.
 :::
 ::::
 
 Ce contrat ne redéfinit pas les règles de réduction ci-dessous : il précise l'interface dans laquelle elles devront être
-représentées. Les règles pures relèvent de $ `\mathsf{int}`. Une opération qui ajoute un événement à $ `\tau`, y
-compris $ `\mathbf{tick}` et $ `\mathsf{move}`, porte une étiquette $ `\mathsf{effect}(e)` ; le coût de
-$ `\mathbf{tick}` n'est pas, à lui seul, un temps physique écoulé. Les règles $ `\mathsf{send}` et $ `\mathsf{guard}`
-portent les étiquettes de communication, tandis que $ `\mathsf{spawn}`, $ `\mathsf{new}` et $ `\mathsf{free}`
-portent les étiquettes de cycle de vie ou de ressource. La défaillance de $ `\mathsf{try}` est une action de
+représentées. Les règles pures relèvent de $`\mathsf{int}`. Une opération qui ajoute un événement à $`\tau`, y
+compris $`\mathbf{tick}` et $`\mathsf{move}`, porte une étiquette $`\mathsf{effect}(e)` ; le coût de
+$`\mathbf{tick}` n'est pas, à lui seul, un temps physique écoulé. Les règles $`\mathsf{send}` et $`\mathsf{guard}`
+portent les étiquettes de communication, tandis que $`\mathsf{spawn}`, $`\mathsf{new}` et $`\mathsf{free}`
+portent les étiquettes de cycle de vie ou de ressource. La défaillance de $`\mathsf{try}` est une action de
 l'environnement ; la déclassification conserve sa propre étiquette même si la règle actuelle n'ajoute pas d'événement
-à la trace. $ `\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte
+à la trace. $`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte
 précise que la durée d'attente est comptée dans la traduction, non par cette relation.
 
-Deux réserves sont substantielles. Premièrement, les règles de $ `\parallel` et $ `\mathsf{vmap}` emploient
-actuellement des prémisses $ `\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
+Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
+actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
 sont pas encore des pas élémentaires du système étiqueté ; il faudra les décomposer en configurations intermédiaires
 où les branches peuvent progresser indépendamment. Deuxièmement, la forme exacte des événements, les identifiants
 d'acteurs et de messages, le contrat de l'environnement et la fonction d'observation restent à préciser. En
