@@ -33,14 +33,14 @@ inductive Delimiter where
   | square | paren | brace
   deriving Repr, BEq, DecidableEq, Inhabited
 
-/-- The lexical class of a non-delimiter atom. -/
+/-- The lexical atomClass of a non-delimiter atom. -/
 inductive AtomClass where
   | symbol | train | number
   deriving Repr, BEq, DecidableEq
 
 /-- Token categories retained by the source readers. -/
 inductive TokenKind where
-  | atom (class : AtomClass)
+  | atom (atomClass : AtomClass)
   | string
   | unterminatedString
   | opening (delimiter : Delimiter) (disabled : Bool)
@@ -103,7 +103,7 @@ structure ParseFailure where
 
 /-- A node in the generic three-layer source tree. -/
 inductive Node where
-  | atom (class : AtomClass) (lexeme : String) (span : Span)
+  | atom (atomClass : AtomClass) (lexeme : String) (span : Span)
   | text (lexeme : String) (span : Span)
   | group (delimiter : Delimiter) (children : Array Node) (span : Span)
   deriving Repr, BEq, DecidableEq
@@ -206,8 +206,8 @@ private def countChar (cs : List Char) (target : Char) : Nat :=
 private def splitUnique (cs : List Char) (target : Char) : Option (List Char × List Char) :=
   if countChar cs target != 1 then none
   else
-    let prefix := cs.takeWhile (fun c => c != target)
-    some (prefix, cs.drop (prefix.length + 1))
+    let leadingChars := cs.takeWhile (fun c => c != target)
+    some (leadingChars, cs.drop (leadingChars.length + 1))
 
 private def validMantissa (cs : List Char) : Bool :=
   match splitUnique cs '.' with
@@ -229,16 +229,16 @@ private def validUnsignedDecimal (cs : List Char) : Bool :=
 private def validDecimal (cs : List Char) : Bool :=
   validUnsignedDecimal (stripSign cs)
 
-private partial def complexSplit (prefix rest : List Char) : Bool :=
+private partial def complexSplit (leadingChars rest : List Char) : Bool :=
   match rest with
   | [] => false
   | current :: tail =>
-      let previous := prefix.getLast?
+      let previous := leadingChars.getLast?
       let sign := current == '+' || current == '-'
       let exponentSign := previous == some 'e' || previous == some 'E'
-      let found := sign && !prefix.isEmpty && !exponentSign &&
-        validDecimal prefix && validUnsignedDecimal (current :: tail)
-      found || complexSplit (prefix ++ [current]) tail
+      let found := sign && !leadingChars.isEmpty && !exponentSign &&
+        validDecimal leadingChars && validUnsignedDecimal (current :: tail)
+      found || complexSplit (leadingChars ++ [current]) tail
 
 private def isNumber (text : String) : Bool :=
   let chars := text.toList
@@ -436,8 +436,8 @@ private partial def parseSequence (tokens : Array Token) (start : Nat)
   while i < tokens.size && !finished do
     let token := tokens[i]!
     match token.kind with
-    | .atom class =>
-        nodes := nodes.push (.atom class token.lexeme token.span)
+    | .atom atomClass =>
+        nodes := nodes.push (.atom atomClass token.lexeme token.span)
         i := i + 1
     | .string =>
         nodes := nodes.push (.text token.lexeme token.span)
