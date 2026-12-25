@@ -65,6 +65,12 @@ def tests : List (String × Bool) :=
 #guard firstAtomClass (tokenizeTree "3+4i") == some .number
 #guard firstAtomClass (tokenizeTree "++") == some .train
 #guard firstAtomClass (tokenizeTree "name") == some .symbol
+#guard firstAtomClass (tokenizeTree "+inf") == some .number
+#guard firstAtomClass (tokenizeTree "nan") == some .number
+#guard firstAtomClass (tokenizeTree "+nan") == some .symbol
+#guard firstAtomClass (tokenizeTree "1_2/3_4") == some .number
+#guard firstAtomClass (tokenizeTree "1_2e+3") == some .number
+#guard firstAtomClass (tokenizeTree "1e1_2") == some .symbol
 
 -- Line/column locations are one-based; byte offsets count UTF-8 bytes.
 #guard tokenStart (tokenizeTree "[a\n (b)]") 3 ==
