@@ -305,3 +305,52 @@ The migration plan must now include these additional non-negotiable outcomes:
 - Documentation governance: one current project entry point, one current architecture view, one generated status view, a small live decision register only where rationale remains necessary, and separate non-operative research records.
 - Evidence gate: do not infer a 40/40 model baseline from the old checkpoint or from a successful unrelated Full Verification run.
 
+
+
+## 13. Targeted content review findings
+
+The following content-level checks were performed in addition to the tree inventory. They are sufficient to confirm several concrete stale-state and duplication problems, but they do not replace the remaining full review of all 108 Markdown files.
+
+| File | Observed content issue | Initial disposition |
+|---|---|---|
+| README.md | Describes the experimental K → Lean chain and Paperproof proof-visualisation path, and lists three Apache-2.0 proof-visualisation files. This is inconsistent with the intended migration target. | Rewrite after the target architecture and licensing audit are settled. |
+| CONTRIBUTING.md | Directs contributors to Claude-specific writing rules as the shared human/agent authority and requires CHANGELOG edits for every release. | Replace with tool-independent human contribution guidance; make release notes optional and scoped to user-facing changes. |
+| wiki/HOME.md | Says live registers remain under docs/ until later closing lots and describes a future generated wiki successor. docs/ is absent from the current tree. | Rewrite as a concise current-state entry point; remove obsolete workflow instructions after their content is dispositioned. |
+| wiki/decisions.md | 2,946 lines; begins with draft/pending-validation provenance and consolidates several former registers. Contains repeated architecture decisions, migration decisions, VOC and Q identifiers, and references to prior tracking structures. | Extract only decisions whose rationale remains necessary for the current design; use descriptive headings; let Git preserve chronology. |
+| wiki/questions.md | 5,883 lines; a large working questionnaire with Q-LEX/Q-TYP/Q-STR/Q-NUM and other question codes, dated answer lots and downstream obligations. | Preserve author answers and unresolved decisions, but do not require reading the entire questionnaire to understand the current language. Retain only unresolved questions that can still change a current decision; move closed material to Git history or a non-operative research record. |
+| wiki/research.md | 2,834 lines; mixes current research problem/hypothesis with dated reading lots, former research arcs and implementation/status tables. | Separate current research claims and open hypotheses from historical reading notes; preserve source provenance for any result still cited. |
+| wiki/roadmap.md | 458 lines; contains many action lots, historical card counts and detailed instructions for old tracking systems. | Replace with a short dependency-oriented migration/work roadmap; move task status to PRs/issues or generated views. |
+| wiki/assurance.md | 930 lines; contains current proof gaps but also extensive peer-review provenance, old card references and dated cycles. It explicitly says some inventory work has not been regenerated mechanically. | Retain as the assurance case, but separate current proof obligations from review history; generate inventories where possible and keep only current, evidenced statuses. |
+| wiki/STATUS.md | Generated for commit 814753839965a11cb6aa0eed2fc8ae1258c390bd, not the current baseline SHA. | Keep generated; update generator/evidence flow so stale status cannot be mistaken for current status. |
+| models/README.md | Describes 18 positive and 21 negative profiles, while TLC-PROFILES.json now registers 18 positive and 22 negative. It also reports older 22/39 and 32/39 results. | Update counts from the registry; do not hand-maintain them; link to current evidence rather than old run chronology. |
+| models/WORK-PLAN.md | Carries a 2026-11-01 baseline and old 39-profile/37-profile snapshots; includes a detailed remediation snapshot and duplicate gate/coverage references. | Consolidate model semantics and acceptance criteria into the model registry/architecture; retire dated execution chronology after preserving unique unresolved findings. |
+| models/OPEN-GATES.md | Eighteen gates have descriptive titles, but G1–G18 are the prominent identifiers. The gates include substantive unresolved semantic choices, especially scheduler fairness, memory ownership, K/TLA/Lean correspondence and prepared-patch lifecycle. | Keep unresolved decisions, but lead with descriptive titles and treat G-numbers as secondary references. Do not silently decide them during migration. |
+| models/FORMAL-ARCHITECTURE.md | Contains valuable distinctions between safety, deadlock freedom, local/global progress, starvation, termination and real-time guarantees. | Retain and update as a current architecture contract; replace references to retired tools only after the new division of responsibility is accepted. |
+| proofs/README.md | Describes the current KLean archive and build pipeline as active and points to K/Lean/TLA+ as the current evidence architecture. | Rewrite after K removal; preserve the limits of existing proofs and their historical provenance. |
+| proofs/FORMALIZATION-PLAN.md | A French proof plan exists outside spec/, despite the current Claude project instruction saying only spec/ is written in French. | Resolve the language policy or update the instruction; retain proof obligations but avoid duplicate status registers. |
+| LICENSE.md | The license map explicitly says it was computed on an earlier commit and includes absent docs/ paths and Paperproof entries. | Regenerate from the current tree and REUSE data; retain the policy, replace the stale map. |
+
+### 13.1 History is not the same as scientific provenance
+
+The review confirms that a blanket deletion of history would be scientifically unsafe. In particular, the question and research registers contain author answers, explicit refusals, counterexamples and open semantic decisions. Some of these are needed to understand why the current specification has its present form. The correct objective is not to erase those records but to stop making their chronology a prerequisite for understanding or contributing to the current project.
+
+A migration should preserve:
+- current normative claims and their explicit source;
+- unresolved semantic decisions and the alternatives that remain live;
+- research results that are actually used as evidence;
+- author decisions that constrain future changes;
+- reproducible counterexamples and proof obligations.
+
+It should stop maintaining:
+- multiple competing “current status” checkpoints;
+- manually copied counts already derivable from registries;
+- long task chronology duplicated by commits and PRs;
+- closed question lots as mandatory contributor context;
+- historical prompts and work plans that no longer drive an active task.
+
+### 13.2 Naming policy is an architectural documentation requirement
+
+The code identifiers themselves are not necessarily harmful to machines or formal traceability. The defect is using them as the first and sometimes only human navigation label. The documentation and file-naming migration must preserve stable references while making the concept intelligible without knowing the code.
+
+A suitable transition is descriptive primary name + stable legacy identifier in a secondary field, with a generated alias index for old links. The migration should not rename normative labels until their semantic role and external references have been audited.
+
