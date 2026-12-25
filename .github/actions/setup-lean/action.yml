@@ -24,6 +24,11 @@ inputs:
       compiles Mathlib.
     required: false
     default: "false"
+  lake-check:
+    description: >-
+      "true" installs bubblewrap, required for Lake's sandboxed `lake check` command.
+    required: false
+    default: "false"
 
 runs:
   using: composite
@@ -46,6 +51,14 @@ runs:
       with:
         path: .lake/packages
         key: ${{ inputs.lake-cache-key }}
+
+    - name: Install bubblewrap for sandboxed Lake checks
+      if: ${{ inputs.lake-check == 'true' }}
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends bubblewrap
+        command -v bwrap
 
     - name: Fetch the Mathlib cache
       if: ${{ inputs.mathlib-cache == 'true' }}
