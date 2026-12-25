@@ -123,13 +123,9 @@ private def advanceRange (cs : Array Char) (start stop : Nat) (initial : Positio
   let mut p := initial
   while i < stop do
     let c := cs[i]!
-    if c == '\r' then
-      if i + 1 < stop && cs[i + 1]! == '\n' then
-        p := { offset := p.offset + 2, line := p.line + 1, column := 1 }
-        i := i + 2
-      else
-        p := { offset := p.offset + 1, line := p.line + 1, column := 1 }
-        i := i + 1
+    if c == '\r' && i + 1 < stop && cs[i + 1]! == '\n' then
+      p := { offset := p.offset + 2, line := p.line + 1, column := 1 }
+      i := i + 2
     else if c == '\n' then
       p := { offset := p.offset + 1, line := p.line + 1, column := 1 }
       i := i + 1
@@ -306,11 +302,11 @@ def tokenizeTree (input : String) : Array Token := Id.run do
   let mut out : Array Token := #[]
   while i < cs.size do
     let c := cs[i]!
-    if c == ' ' || c == '\t' then
+    if c == ' ' || c == '\t' || (c == '\r' && !(i + 1 < cs.size && cs[i + 1]! == '\n')) then
       p := advanceRange cs i (i + 1) p
       i := i + 1
-    else if c == '\n' || c == '\r' then
-      let stop := if c == '\r' && i + 1 < cs.size && cs[i + 1]! == '\n' then i + 2 else i + 1
+    else if c == '\n' || (c == '\r' && i + 1 < cs.size && cs[i + 1]! == '\n') then
+      let stop := if c == '\r' then i + 2 else i + 1
       let (token, next) := makeToken cs .newline i stop p
       out := out.push token
       p := next
@@ -357,11 +353,11 @@ def tokenizeStream (input : String) : Array Token := Id.run do
   let mut out : Array Token := #[]
   while i < cs.size do
     let c := cs[i]!
-    if c == ' ' || c == '\t' then
+    if c == ' ' || c == '\t' || (c == '\r' && !(i + 1 < cs.size && cs[i + 1]! == '\n')) then
       p := advanceRange cs i (i + 1) p
       i := i + 1
-    else if c == '\n' || c == '\r' then
-      let stop := if c == '\r' && i + 1 < cs.size && cs[i + 1]! == '\n' then i + 2 else i + 1
+    else if c == '\n' || (c == '\r' && i + 1 < cs.size && cs[i + 1]! == '\n') then
+      let stop := if c == '\r' then i + 2 else i + 1
       let (token, next) := makeToken cs .newline i stop p
       out := out.push token
       p := next
