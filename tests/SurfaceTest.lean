@@ -1,0 +1,62 @@
+-- SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+--
+-- SPDX-License-Identifier: CECILL-2.1
+
+import K7pl.Frontend.Surface
+
+namespace SurfaceTest
+
+open K7pl.Frontend.LayeredText
+open K7pl.Frontend.Surface
+
+/-- Runtime checks for the located universal surface reader. -/
+def tests : List (String × Bool) :=
+  [("prefix expressions retain their head and nested tree",
+      match readProgram "[add 1 [mul 2 3]]" with
+      | .ok program =>
+          program.nodeCount == 6 &&
+          match program.expressions[0]? with
+          | some expression =>
+              expression.headSymbol? == none &&
+              match expression with
+              | .sequence .square items _ =>
+                  items[0]?.map Expr.headSymbol? == some none &&
+                  items[2]?.map Expr.headSymbol? == some (some "mul")
+              | _ => false
+          | none => false
+      | .error _ => false),
+   ("source spans survive conversion to surface nodes",
+      match readProgram "🦊 [x]" with
+      | .ok program =>
+          match program.expressions[1]? with
+          | some (.sequence .square _ span) =>
+              span.start.offset == 5 && span.start.column == 3 &&
+              span.stop.offset == 8
+          | _ => false
+      | .error _ => false),
+   ("forbidden layer nesting remains a refusal, not a parse failure",
+      match readProgram "[f (g x)]" with
+      | .ok program =>
+          program.expressions.size == 1 &&
+          diagnosticCodes program.layerDiagnostics == #["ERR-TOP-001"]
+      | .error _ => false),
+   ("malformed delimiter structure remains a located parse failure",
+      match readProgram "[f (g]" with
+      | .error failure => failure.span.start.offset == 5
+      | .ok _ => false),
+   ("delimiter interpretation depends on syntactic position",
+      delimiterMeaning .calculation .square == .phaseBoundary .square &&
+      delimiterMeaning .binding .square == .structural .square &&
+      delimiterMeaning .pattern .brace == .structural .brace &&
+      delimiterMeaning .literal .paren == .structural .paren)]
+
+#guard delimiterMeaning .calculation .square == .phaseBoundary .square
+#guard delimiterMeaning .binding .square == .structural .square
+#guard delimiterMeaning .pattern .brace == .structural .brace
+#guard delimiterMeaning .literal .paren == .structural .paren
+
+#guard match readProgram "[f (g x)]" with
+  | .ok program => diagnosticCodes program.layerDiagnostics == #["ERR-TOP-001"]
+  | .error _ => false
+
+end SurfaceTest
