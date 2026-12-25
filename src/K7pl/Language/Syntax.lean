@@ -92,6 +92,8 @@ inductive ComputationType where
 
 end
 
+-- These mutually recursive domains expose structural Boolean equality; Lean's
+-- DecidableEq deriving handler does not support this nested mutual encoding.
 deriving instance Repr, BEq for ValueType, ComputationType
 
 /-- Session types in the normative session stratum. -/
@@ -190,6 +192,7 @@ inductive Computation where
 
 end
 
+-- Keep the same equality boundary for the mutually recursive term AST.
 deriving instance Repr, BEq for Value, Computation
 
 /-- Map a value AST node back to its grammar-production identifier. -/
