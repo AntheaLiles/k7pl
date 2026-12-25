@@ -44,13 +44,13 @@ package k7pl where
   lintDriverArgs := #["K7pl"]
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "v4.34.0"
+  "https://github.com/leanprover-community/mathlib4" @ "v4.36.0"
 
 require cslib from git
-  "https://github.com/leanprover/cslib" @ "v4.34.0"
+  "https://github.com/leanprover/cslib" @ "v4.36.0"
 
 require verso from git
-  "https://github.com/leanprover/verso" @ "v4.34.0"
+  "https://github.com/leanprover/verso" @ "v4.36.0"
 
 /-- Implementation of the language (`src/`). -/
 @[default_target]
