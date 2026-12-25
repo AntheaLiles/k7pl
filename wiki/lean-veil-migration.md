@@ -447,7 +447,7 @@ concrete term productions. The 49-count in `TypeGrammar.lean` and the C3
 cross-check is the subtotal governed by C3 typing rules (13 values, 36
 computations). The remaining production is `fix v`, governed by the separate
 C2 equation `eq:regle-fix` in `AdjunctionsAndEnrichment.lean`; it is not a
-C3 `\\textsc{...}` rule. Thus the complete grammar contains 49 C3
+C3 `\textsc{...}` rule. Thus the complete grammar contains 49 C3
 rule-governed constructors plus one C2 fixed-point constructor. The two
 concrete `let` forms are genuinely distinct (`OneE` and `Split`) and remain
 distinct. The cross-check currently reports only the C3 subtotal; it should
