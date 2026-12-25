@@ -20,7 +20,7 @@ structure Position where
   offset : Nat
   line : Nat
   column : Nat
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- A half-open source range. -/
 structure Span where
@@ -53,7 +53,7 @@ structure Token where
   kind : TokenKind
   lexeme : String
   span : Span
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- The seven refusal codes emitted by the current K readers. -/
 inductive DiagnosticCode where
