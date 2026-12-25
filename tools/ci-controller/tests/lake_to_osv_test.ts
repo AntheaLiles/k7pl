@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: CECILL-2.1
 
 import { assert, assertEquals, assertStringIncludes } from "./assert.ts";
-import {
-  convertManifest,
-  runLakeToOsv,
-} from "../src/lake_to_osv.ts";
+import { convertManifest, runLakeToOsv } from "../src/lake_to_osv.ts";
 
 // Parity cases transcribed from scripts/ci/test_lake_manifest_to_osv.py.
 // These are the specification for the port: if the Python adapter

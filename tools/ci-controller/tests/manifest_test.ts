@@ -47,7 +47,6 @@ function readRealToolchain(): string {
   return Deno.readTextFileSync(`${REPO_ROOT}/lean-toolchain`);
 }
 
-
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -982,8 +981,6 @@ Deno.test("validatedManifest accepts the real manifest and rejects a bad one", (
     "invalid Lake manifest",
   );
 });
-
-
 
 Deno.test("check-manifest command usage handling", async () => {
   assertEquals(await runCheckManifestCommand(["--help"]), 0);

@@ -74,7 +74,6 @@ async function generate(manifest: Manifest = REAL_MANIFEST) {
   return await generateSbom(manifest, REAL_LAKEFILE, REAL_TOOLCHAIN, CREATED);
 }
 
-
 Deno.test("real manifest preserves every package url and revision", async () => {
   const result = await generate();
   assertEquals(result.spdxVersion, "SPDX-2.3");
@@ -211,16 +210,13 @@ Deno.test("root document keeps its name and comments", async () => {
   );
 });
 
-
-
-
-
 Deno.test("document namespace matches the Python root generator", async () => {
   const root = await generate();
-  assertEquals(root.documentNamespace, "https://spdx.org/spdxdocs/k7pl-lake-dependencies-d18a2cabca99f9698d5ff203549d4d596c81a97ce4d27eaf371aca30976f885c");
+  assertEquals(
+    root.documentNamespace,
+    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-d18a2cabca99f9698d5ff203549d4d596c81a97ce4d27eaf371aca30976f885c",
+  );
 });
-
-
 
 Deno.test("cli output is byte reproducible for fixed timestamp", async () => {
   const tmp = await Deno.makeTempDir();
@@ -243,8 +239,6 @@ Deno.test("cli output is byte reproducible for fixed timestamp", async () => {
     await Deno.remove(tmp, { recursive: true });
   }
 });
-
-
 
 Deno.test("cli writes to stdout when output is omitted", async () => {
   const completed = await runLakeToSpdx(["--created", CREATED], REPO_ROOT, {});

@@ -784,4 +784,3 @@ Deno.test("errors are annotations without injected commands", async () => {
     report: { ...leanReport(), status: "FAIL\n::notice::pwned" },
   });
 });
-
