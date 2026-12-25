@@ -188,6 +188,11 @@ jobs:
             echo "::error::invalid VersoBlueprint commit metadata"
             exit 1
           }
+          upstream="$(git ls-remote --heads https://github.com/leanprover/verso-blueprint.git "refs/heads/$LATEST" | awk 'NR == 1 {print $1}')"
+          [ -n "$upstream" ] && [ "$upstream" = "${lines[0]}" ] || {
+            echo "::error::VersoBlueprint commit does not match the v$LATEST upstream branch"
+            exit 1
+          }
           echo "revision=${lines[0]}" >> "$GITHUB_OUTPUT"
 
       - name: Regenerate all maintained workspace toolchains and pins
