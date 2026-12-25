@@ -13,24 +13,6 @@ CONSTANTS
     UnsafeTotalOrder,
     LinearCapture
 
-AllBranches == {"Left", "Right"}
-Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
-Locations == {"x", "y"}
-Values == {0, 1}
-NoWrite == "NoWrite"
-NoRead == "NoRead"
-InitialMemory == ["x" |-> 0, "y" |-> 0]
-
-ASSUME
-    /\ BranchOrder \in Seq(AllBranches)
-    /\ \A i, j \in 1..Len(BranchOrder):
-          i # j => BranchOrder[i] # BranchOrder[j]
-    /\ UnsafeSharedRead \in BOOLEAN
-    /\ UnsafeWriteOverlap \in BOOLEAN
-    /\ UnsafeEarlyJoin \in BOOLEAN
-    /\ UnsafeTotalOrder \in BOOLEAN
-    /\ LinearCapture \in BOOLEAN
-
 VARIABLES
     pc,
     overlay,
@@ -57,6 +39,24 @@ vars ==
       forked, forkToken, parentSuspended, parentResumed, resultVector,
       mergedMemory, emitted, emissionLog, traceEdges, frontier,
       joinFrontier, parentEventEmitted, parentFrontier>>
+
+AllBranches == {"Left", "Right"}
+Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
+Locations == {"x", "y"}
+Values == {0, 1}
+NoWrite == "NoWrite"
+NoRead == "NoRead"
+InitialMemory == ["x" |-> 0, "y" |-> 0]
+
+ASSUME
+    /\ BranchOrder \in Seq(AllBranches)
+    /\ \A i, j \in 1..Len(BranchOrder):
+          i # j => BranchOrder[i] # BranchOrder[j]
+    /\ UnsafeSharedRead \in BOOLEAN
+    /\ UnsafeWriteOverlap \in BOOLEAN
+    /\ UnsafeEarlyJoin \in BOOLEAN
+    /\ UnsafeTotalOrder \in BOOLEAN
+    /\ LinearCapture \in BOOLEAN
 
 EventOf(b, k) == <<b, k>>
 EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
