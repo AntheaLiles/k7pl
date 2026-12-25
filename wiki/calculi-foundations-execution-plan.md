@@ -8,6 +8,7 @@ SPDX-License-Identifier: CC-BY-4.0
 Date de planification : 2026-12-25
 Statut : plan proposé, aucune tâche d'exécution de ce document n'est autorisée à ce stade.
 Référence de détail : [feuille de route calcul par calcul](calculi-foundations-roadmap.md).
+Audit factuel des actions réellement requises : [audit documentaire probant L1–L7](calculi-foundations-evidence-audit.md).
 
 ## 1. Objet et règle de pilotage
 
