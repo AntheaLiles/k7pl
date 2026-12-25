@@ -144,6 +144,7 @@ components:
       # the legacy classifier's rule order (python_tests
       # before lean_build) does not.
       - tests/python/
+      - tests/term-constructor-inventory.json
     build_command: lake build K7pl K7plTests K7plCompliance sbomAudit
     check_command: lake test
     cache_determinants:
@@ -388,6 +389,7 @@ components:
     read_inputs:
       - wiki/assurance.md
       - src/
+      - tests/term-constructor-inventory.json
     allowed_claim_classes:
       - execution
       - verification
