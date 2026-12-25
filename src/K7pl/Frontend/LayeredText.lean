@@ -106,13 +106,13 @@ inductive Node where
   | atom (atomClass : AtomClass) (lexeme : String) (span : Span)
   | text (lexeme : String) (span : Span)
   | group (delimiter : Delimiter) (children : Array Node) (span : Span)
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq
 
 /-- A parsed forest and its forbidden-layer-inclusion diagnostics. -/
 structure TreeReadResult where
   nodes : Array Node
   diagnostics : Array Diagnostic
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq
 
 private def utf8Size (c : Char) : Nat :=
   let n := c.toNat
@@ -471,9 +471,7 @@ private partial def parseSequence (tokens : Array Token) (start : Nat)
     | some _, some token =>
         throw { message := "opening delimiter was never closed", span := token.span }
     | some _, none =>
-        throw { message := "opening delimiter was never closed",
-          span := { start := { offset := 0, line := 1, column := 1 },
-                    stop := { offset := 0, line := 1, column := 1 } } }
+        throw { message := "opening delimiter was never closed", span := { start := { offset := 0, line := 1, column := 1 }, stop := { offset := 0, line := 1, column := 1 } } }
     | none, _ => pure ()
   return { nodes := nodes, nextIndex := i, diagnostics := diagnostics, closingToken := closingToken }
 
