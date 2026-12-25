@@ -22,6 +22,6 @@ case "$SOURCE_DATE_EPOCH" in
 esac
 # latexmk handles the multiple passes required by cross-references, indexes and bibliography.
 # LuaLaTeX is required because Verso 4.36 emits a LuaTeX font-fallback directive (\directlua).
-latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=0 main.tex
+latexmk -lualatex -pdflatex='lualatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -file-line-error -synctex=0 main.tex
 mkdir -p "$GITHUB_WORKSPACE/out"
 cp main.pdf "$GITHUB_WORKSPACE/out/k7pl-spec.pdf"
