@@ -92,7 +92,7 @@ inductive ComputationType where
 
 end
 
-deriving instance Repr, DecidableEq, BEq for ValueType, ComputationType
+deriving instance Repr, BEq for ValueType, ComputationType
 
 /-- Session types in the normative session stratum. -/
 inductive SessionType where
@@ -104,14 +104,14 @@ inductive SessionType where
   | next (sessionType : SessionType)
   | always (sessionType : SessionType)
   | eventually (sessionType : SessionType)
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, BEq
 
 /-- A type argument can inhabit any of the three syntactic type strata. -/
 inductive TypeArgument where
   | value (valueType : ValueType)
   | computation (computationType : ComputationType)
   | session (sessionType : SessionType)
-  deriving Repr, DecidableEq, BEq
+  deriving Repr, BEq
 
 /-- Guard patterns: message-constructor application and conjunction. -/
 inductive GuardPattern where
@@ -145,7 +145,7 @@ inductive Value where
   | now (value : Value)
   | next (value : Value)
   | location (location : Nat) (value : Value)
-  deriving Repr, DecidableEq, BEq
+
 
 /-- The thirty-seven computation forms; fixPoint is the C2-governed form. -/
 inductive Computation where
