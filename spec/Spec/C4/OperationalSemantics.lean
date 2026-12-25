@@ -43,12 +43,15 @@ Contrat de transition sur les configurations complètes
 
 L'espace des configurations est la somme disjointe de deux formes, sans identification implicite entre elles :
 
-$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}.`
+$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
 
-Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ; une configuration concurrente est de la forme
+Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ;
+une configuration concurrente est de la forme
 $`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
-actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres. La trace $`\tau` est un mot dans
-le fragment séquentiel et un ordre partiel étiqueté dans le fragment concurrent.
+actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres.
+$`\mathsf{Conf}_{\mathrm{admin}}` est réservé aux états administratifs de fourche/jointure ; ses champs et sa projection
+vers les configurations source restent à définir. La trace $`\tau` est un mot dans le fragment séquentiel et un ordre
+partiel étiqueté dans le fragment concurrent.
 
 Un système de transitions étiqueté est le triplet
 $`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
@@ -84,8 +87,9 @@ actuellement macro : leur décomposition introduira des états administratifs ab
 actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
 et par un chemin fini, non par une égalité à un pas. Les états intermédiaires devront être explicitement reconnus comme
 administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
-Cette projection et cette relation faible restent à définir. Le type $`\mathsf{Conf}` devra inclure les états
-administratifs de fourche/jointure avant que cette correspondance puisse être instanciée. Aucune équivalence globale
+Cette projection et cette relation faible restent à définir. Les champs de
+$`\mathsf{Conf}_{\mathrm{admin}}` et sa projection doivent être spécifiés avant que cette correspondance puisse être
+instanciée. Aucune équivalence globale
 à un pas n'est revendiquée ici.
 Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
 triplet et dépend du programme, de son état initial et du contrat d'environnement.
