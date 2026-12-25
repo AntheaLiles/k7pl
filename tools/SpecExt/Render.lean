@@ -11,7 +11,6 @@ import SpecExt.Basic
 
 open Lean Elab
 open Verso Genre Manual Doc
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
