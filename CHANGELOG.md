@@ -62,6 +62,19 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Changed
 
+- Lean 4.36.0 migration: align the root, `proofs/` and `spec/formal-chain/`
+  workspaces and lockfiles; pin VersoBlueprint to the immutable commit for its
+  `v4.36.0` branch. The maintained proof library is now the sole default target
+  of `proofs/`; generated KLean output and the historical archive remain
+  explicit targets for the K export pipeline.
+- CI: add independent builds and sandboxed `lake check` kernel replays for the
+  root, maintained proofs and formal-chain workspaces; validate the three
+  dependency graphs together and update them atomically in the secretless
+  toolchain-bump job.
+- Specification PDF and TikZ: replace Tectonic/XeTeX with LuaLaTeX/TeX Live,
+  including an explicit STIX Two Math font-presence check for Verso 4.36's
+  LuaTeX fallback directive.
+
 - French file names are renamed in English (owner request of 2026-10-27), with every import, script, test, workflow and document that names them: the 51 module files of `spec/Spec/` (`AnnexeA/` becomes `AnnexA/`, `C5/MiseEnPratique.lean` becomes `C5/InPractice.lean`…; titles, labels, tags and HTML pages are unchanged); `scripts/controle.py` becomes `scripts/check_spec.py` and the package `scripts/controles/` becomes `scripts/spec_checks/` (`algebre` → `algebra`, `couverture` → `statement_coverage`, `croise` → `cross_check`, `indexation` → `indexing`, `semantique` → `semantics`, `singularites` → `singularities`, `vocabulaire` → `vocabulary`, `donnees/sondes.json` → `data/probes.json`); `scripts/verif_singularites.py` becomes `scripts/check_singularities.py` and `tests/python/test_controles.py` becomes `tests/python/test_spec_checks.py`; the figure assets `matrice-contraction-affaiblissement` and `specialisation-du-jugement` become `contraction-weakening-matrix` and `judgement-specialisation`; the K7OS dossier files of `theoretical-projects/k7os/` get English names (the three R0–R2 briefs, which sit beside their English reports, are named `R0-brief-…`, `R1-brief-…`, `R2-brief-…`). The CI impact tables (`scripts/ci/impact.py` and its Deno port) and the component registry follow. File contents are not translated. The frozen pre-migration inventory of `wiki/assurance.md` and the notes of the audit pins name the files by their English names, by the author's instruction that no correspondence be kept; the digest that pins the inventory is re-synced, its rows, labels, line numbers and levels unchanged.
 - CI, cutover C4: the impact classifier derived from `.github/ci/components.yaml`
   (`tools/ci-controller`) is the only classifier. The legacy Python classifier
