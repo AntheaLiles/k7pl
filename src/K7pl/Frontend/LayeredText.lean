@@ -190,6 +190,11 @@ private def validDigits : List Char → Bool
   | first :: rest => isDigit first && digitTail rest
   | [] => false
 
+/-- Exponent digits do not admit the underscore separators of mantissas. -/
+private def plainDigits : List Char → Bool
+  | first :: rest => isDigit first && rest.all isDigit
+  | [] => false
+
 private def stripSign : List Char → List Char
   | '+' :: rest => rest
   | '-' :: rest => rest
@@ -210,13 +215,14 @@ private def validMantissa (cs : List Char) : Bool :=
   | none => validDigits cs
 
 private def validDecimal (cs : List Char) : Bool :=
-  let exponents := countChar cs 'e' + countChar cs 'E'
-  if exponents == 0 then validMantissa cs
+  let unsigned := stripSign cs
+  let exponents := countChar unsigned 'e' + countChar unsigned 'E'
+  if exponents == 0 then validMantissa unsigned
   else if exponents == 1 then
-    let marker := if countChar cs 'e' == 1 then 'e' else 'E'
-    match splitUnique cs marker with
+    let marker := if countChar unsigned 'e' == 1 then 'e' else 'E'
+    match splitUnique unsigned marker with
     | some (mantissa, exponent) =>
-        validMantissa mantissa && validDigits (stripSign exponent)
+        validMantissa mantissa && plainDigits (stripSign exponent)
     | none => false
   else false
 
