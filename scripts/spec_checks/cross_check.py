@@ -81,6 +81,18 @@ NO_TERM = {"Sub", "SubBox"} | NO_TERM_EXTRA
 NO_TERM_EXTRA = {"Tick", "Expand"}
 NO_TERM = {"Sub", "SubBox"} | NO_TERM_EXTRA
 
+# C2 carries one term constructor whose typing equation is deliberately outside C3.
+# It is part of the complete term grammar but not part of the 49-constructor C3 subtotal.
+CROSS_CHAPTER_TERMS = {
+    "Fix": (
+        r"\\mathbf\{fix\}\\;v",
+        "eq:regle-fix",
+        r"\\mathbf\{fix\}\\;f",
+        "calcul",
+    ),
+}
+
+
 TYPE_CONNECTIVES = [
     (r"\\mu\\alpha", "mu", ("Fold", "Unfold")),
     (r"\\nu\\alpha", "nu", ("Nu", "Out", "Cop")),
@@ -130,6 +142,16 @@ def _frac_conclusions(text: str):
     return out
 
 
+def cross_chapter_missing(grammar: str, formula_for):
+    """Cross-chapter term forms must occur in the term grammar and their labelled rule."""
+    missing = []
+    for name, (grammar_pattern, label, rule_pattern, _sort) in CROSS_CHAPTER_TERMS.items():
+        rule = formula_for(label)
+        if not re.search(grammar_pattern, grammar) or not re.search(rule_pattern, rule):
+            missing.append(name)
+    return missing
+
+
 # Type formers a rule can conclude, and the pattern that finds each in the grammar of types.
 TYPE_FORMERS = [
     (r"F_", r"F_\{?\\varepsilon|F_"),
@@ -176,10 +198,15 @@ def selftest():
     """The two new checks must fail on a mutated grammar before they are trusted."""
     ok_bad = degenerate_productions(r"S &::= S \mid \mathbf{End}\\ C &::= \\") 
     ung = ungenerated_types(r"\textsc{R}\;\frac{\;a\;}{\;\Delta \vdash t : \mathsf{Vec}\,n\,V\;}", r"V ::= \mathbf{1}")
-    if ok_bad and ung:
-        ok("auto-test : productions vides et types non engendrés sont détectés")
+    fix_ok = not cross_chapter_missing(
+        r"\\mathbf{fix}\\;v", lambda label: r"\\mathbf{fix}\\;f"
+    )
+    fix_bad = bool(cross_chapter_missing("", lambda label: ""))
+    if ok_bad and ung and fix_ok and fix_bad:
+        ok("auto-test : productions vides, types non engendrés et terme inter-chapitres détectés")
     else:
-        ko("auto-test du croisement : productions %s, types %s" % (ok_bad, ung))
+        ko("auto-test du croisement : productions %s, types %s, point fixe %s/%s" %
+           (ok_bad, ung, fix_ok, fix_bad))
 
 
 def run():
@@ -223,15 +250,27 @@ def run():
     absent = [r for r in sorted(rules & set(EXPECTED)) if not re.search(EXPECTED[r][0], grammar)]
     if absent:
         good = False
-        ko("constructeurs gouvernés par une règle mais ABSENTS de la grammaire des termes : %s" % absent)
+        ko("constructeurs gouvernés par une règle C3 mais ABSENTS de la grammaire des termes : %s" % absent)
+
+    cross_missing = cross_chapter_missing(grammar, corpus.formula)
+    if cross_missing:
+        good = False
+        ko("constructeurs inter-chapitres absents de la grammaire ou de leur règle : %s" % cross_missing)
+    cross_governed = [name for name in CROSS_CHAPTER_TERMS if name not in cross_missing]
 
     governed = sorted(rules & set(EXPECTED))
     values = [r for r in governed if EXPECTED[r][1] == "valeur"]
     computations = [r for r in governed if EXPECTED[r][1] == "calcul"]
+    cross_values = [name for name in cross_governed if CROSS_CHAPTER_TERMS[name][3] == "valeur"]
+    cross_computations = [name for name in cross_governed if CROSS_CHAPTER_TERMS[name][3] == "calcul"]
     if good:
-        ok("grammaire et règles coïncident")
+        ok("grammaire et règles coïncident, y compris les formes inter-chapitres")
     ok("%d règles de typage, dont %d sans constructeur de terme" % (len(rules), len(rules & NO_TERM)))
-    ok("%d constructeurs de termes : %d valeurs, %d calculs" % (len(governed), len(values), len(computations)))
+    ok("%d constructeurs gouvernés par C3 : %d valeurs, %d calculs" % (len(governed), len(values), len(computations)))
+    ok("%d productions de termes au total : %d valeurs, %d calculs" %
+       (len(governed) + len(cross_governed),
+        len(values) + len(cross_values),
+        len(computations) + len(cross_computations)))
     stated_rules = re.search(r"(\w[\w-]*) règles de typage", corpus.chapter("C3"))
     stated_ctors = re.search(r"(\w[\w-]*) constructeurs", corpus.chapter("C3"))
     NUMBERS = {"quarante-neuf": 49, "quarante-cinq": 45, "cinquante": 50, "quarante-six": 46, "cinquante-trois": 53}
