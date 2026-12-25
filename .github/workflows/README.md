@@ -118,14 +118,14 @@ deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/
 deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit SpecExt SpecExt
 deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit SpecBib SpecBib
 lake exe spec --output _out/spec --with-tex
-tectonic -X compile --keep-logs -Z deterministic-mode main.tex     # avec SOURCE_DATE_EPOCH
+latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=0 main.tex
 ```
 
 La bibliothèque `Spec` a deux racines : le document `Spec` et le noyau Lean des règles effectives `Spec.C3.EffectiveKernel`. Ce dernier importe Mathlib ; il reste hors des modules Verso, où la commande `lemma` de Mathlib rendrait ambiguë la directive `lemma` de `SpecExt`. Comme `axiom-audit` n'audite que la clôture d'import de la racine qu'il reçoit, le noyau a son propre audit.
 
-`SOURCE_DATE_EPOCH` vaut la date du commit construit ; sur un événement `pull_request`, c'est celle du commit de fusion synthétique de GitHub. Avec `-Z deterministic-mode`, cela retire deux sources de variation connues (date de construction, chemins absolus). Cela ne démontre **pas** que deux compilations donnent les mêmes octets : le bundle TeX de Tectonic est téléchargé à l'exécution et n'est pas épinglé, et aucun contrôle ne compile deux fois ni ne compare deux empreintes. Le PDF n'est donc **pas** présenté comme reproductible. Le journal de compilation est conservé (artefact `spec-pdf-log`) et résumé, sans seuil bloquant : aucun build sain n'a encore été observé.
+`SOURCE_DATE_EPOCH` vaut la date du commit construit ; sur un événement `pull_request`, c'est celle du commit de fusion synthétique de GitHub. Le PDF est compilé avec LuaLaTeX car Verso 4.36 émet une directive Lua (`\\directlua`) pour charger le fallback de glyphes STIX Two Math. Le job installe TeX Live et ses polices depuis les dépôts Ubuntu, vérifie explicitement la présence de `STIXTwoMath-Regular.otf`, puis utilise `latexmk` pour les passes de références, index et bibliographie. Les versions APT ne sont pas encore figées par snapshot ; le PDF n'est donc pas présenté comme strictement reproductible. Le journal de compilation est conservé (artefact `spec-pdf-log`) et résumé.
 
-L'entrée `use_cache` de `verify.yaml` (défaut `true`) permet de construire sans restaurer les caches de `.lake/packages` et de Tectonic : `release.yaml` l'utilise à `false`.
+L'entrée `use_cache` de `verify.yaml` (défaut `true`) permet de construire sans restaurer les caches de `.lake/packages` : `release.yaml` l'utilise à `false`.
 
 Une modification de `wiki/research.md` (table Primitive inventory) nécessite les contrôles statiques mais pas le build/rendu Verso, car cette table est consommée directement par `scripts/spec_checks/cross_check.py`.
 
@@ -192,18 +192,21 @@ Les releases sont séparées de la CI de PR. Les releases GitHub de ce dépôt s
 
 **Statut.** Ce flux est écrit et vérifié par `actionlint`, `zizmor` hors ligne et des tests de ses blocs de script, mais **n'a jamais été exécuté de bout en bout**. La seule release existante (`spec-v0.0.0-alpha.1`) n'a aucun artefact joint et ne peut plus en recevoir. La première release produite par ce flux doit être précédée d'une répétition sur le sandbox Zenodo.
 
-## Intégrité de Tectonic
+## Chaîne de construction TeX
 
-Tectonic est téléchargé depuis une URL versionnée et son archive Linux x86_64 musl est vérifiée avant extraction :
+Les jobs TikZ et PDF utilisent le même moteur LuaLaTeX. L'action composite
+`.github/actions/setup-luatex` installe depuis les dépôts Ubuntu les paquets
+`texlive-luatex`, `texlive-latex-extra`, `texlive-pictures`,
+`texlive-bibtex-extra`, `texlive-fonts-extra`, `texlive-lang-european`,
+`latexmk` et Poppler. Elle échoue si `kpsewhich` ne trouve pas
+`STIXTwoMath-Regular.otf`, nécessaire au fallback généré par Verso 4.36.
 
-```
-TECTONIC_VERSION = 0.15.0
-TECTONIC_SHA256  = dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407
-```
-
-Cette somme est enregistrée dans le même dépôt : elle détecte une dérive de l'archive, elle n'en prouve pas l'authenticité. Le bundle TeX que Tectonic télécharge ensuite n'est pas épinglé.
-
-Les actions GitHub sont appelées par SHA et annotées par leur version lisible. Ce que les actions composites téléchargent à leur tour (elan, actionlint, images Docker par tag…) n'est pas vérifié par empreinte : voir « Limites connues » dans `SECURITY.md`.
+Cette approche exécute bien la directive Lua de Verso et évite la divergence
+XeTeX/LuaTeX de Tectonic. En revanche, les versions des paquets APT ne sont pas
+encore figées par snapshot ; la chaîne n'est donc pas annoncée comme
+reproductible bit à bit. Le contrôle TikZ compile deux fois chaque figure et
+compare les PDF/SVG, ce qui vérifie la stabilité dans un même environnement
+de runner, pas entre deux images Ubuntu différentes.
 
 ## Publication Zenodo et identifiants
 
