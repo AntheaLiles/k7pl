@@ -8,15 +8,19 @@ import SemanticsTest
 import SpecToolsTest
 import SbomAuditTest
 import JsonStringCompatibilityTest
+import FrontendTest
+import RuntimeSubsetTest
 
 namespace MainTest
 
-/-- Checks the smoke-test value of `Main`. -/
+/-- Checks the smoke-test value of Main. -/
 def testHello : Bool := Main.hello == "Hello, world!"
 
 /-- Every runtime check of the project. -/
 def tests : List (String × Bool) :=
-  [("hello", testHello)] ++ ArithTest.tests ++ SemanticsTest.tests ++ SpecToolsTest.tests ++ SbomAuditTest.tests ++ JsonStringCompatibilityTest.tests
+  [("hello", testHello)] ++ ArithTest.tests ++ SemanticsTest.tests ++
+  SpecToolsTest.tests ++ SbomAuditTest.tests ++ JsonStringCompatibilityTest.tests ++
+  FrontendTest.tests ++ RuntimeSubsetTest.tests
 
 end MainTest
 
