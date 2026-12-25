@@ -31,35 +31,6 @@ ASSUME
     /\ UnsafeTotalOrder \in BOOLEAN
     /\ LinearCapture \in BOOLEAN
 
-EventOf(b, k) == <<b, k>>
-EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
-NodeIds == EventIds \cup {"F0"}
-
-WriteLoc(b) ==
-    IF b = "Left" THEN "x"
-    ELSE IF UnsafeWriteOverlap THEN "x" ELSE "y"
-
-ReadLoc(b) == IF b = "Left" THEN "y" ELSE "x"
-
-ReadValue(b) ==
-    IF UnsafeSharedRead
-    THEN sharedMemory[ReadLoc(b)]
-    ELSE IF overlay[b][ReadLoc(b)] # NoWrite
-         THEN overlay[b][ReadLoc(b)]
-         ELSE InitialMemory[ReadLoc(b)]
-
-MergeMemory ==
-    [loc \in Locations |->
-        IF "Left" \in Branches /\ overlay["Left"][loc] # NoWrite
-        THEN overlay["Left"][loc]
-        ELSE IF "Right" \in Branches /\ overlay["Right"][loc] # NoWrite
-             THEN overlay["Right"][loc]
-             ELSE InitialMemory[loc]]
-
-ExpectedMemory ==
-    ["x" |-> IF "Left" \in Branches THEN 1 ELSE 0,
-     "y" |-> IF "Right" \in Branches /\ ~UnsafeWriteOverlap THEN 1 ELSE 0]
-
 VARIABLES
     pc,
     overlay,
@@ -86,6 +57,41 @@ vars ==
       forked, forkToken, parentSuspended, parentResumed, resultVector,
       mergedMemory, emitted, emissionLog, traceEdges, frontier,
       joinFrontier, parentEventEmitted, parentFrontier>>
+
+EventOf(b, k) == <<b, k>>
+EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
+NodeIds == EventIds \cup {"F0"}
+
+WriteLoc(b) ==
+    IF b = "Left" THEN "x"
+    ELSE IF UnsafeWriteOverlap THEN "x" ELSE "y"
+
+ReadLoc(b) == IF b = "Left" THEN "y" ELSE "x"
+
+ReadValue(b) ==
+    IF UnsafeSharedRead
+    THEN sharedMemory[ReadLoc(b)]
+    ELSE IF overlay[b][ReadLoc(b)] # NoWrite
+         THEN overlay[b][ReadLoc(b)]
+         ELSE InitialMemory[ReadLoc(b)]
+
+MergeValue(loc) ==
+    IF "Left" \in Branches THEN
+        IF overlay["Left"][loc] # NoWrite THEN overlay["Left"][loc]
+        ELSE IF "Right" \in Branches THEN
+                 IF overlay["Right"][loc] # NoWrite THEN overlay["Right"][loc]
+                 ELSE InitialMemory[loc]
+             ELSE InitialMemory[loc]
+    ELSE IF "Right" \in Branches THEN
+             IF overlay["Right"][loc] # NoWrite THEN overlay["Right"][loc]
+             ELSE InitialMemory[loc]
+         ELSE InitialMemory[loc]
+
+MergeMemory == [loc \in Locations |-> MergeValue(loc)]
+
+ExpectedMemory ==
+    ["x" |-> IF "Left" \in Branches THEN 1 ELSE 0,
+     "y" |-> IF "Right" \in Branches /\ ~UnsafeWriteOverlap THEN 1 ELSE 0]
 
 Init ==
     /\ pc = [b \in Branches |-> 0]
