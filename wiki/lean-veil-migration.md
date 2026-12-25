@@ -88,16 +88,16 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 
 ### Phase 0 — Baseline, inventory and governance freeze
 
-- [ ] Record the exact base commit, default branch, branch protections/rulesets, required status checks and active workflows.
-- [ ] Run and archive the current root Lean build/tests/lint, proof workspace build, Verso checks/render, REUSE, security checks, K compile/smoke/export, and every TLC profile.
-- [ ] Resolve the existing discrepancy between the historical 37/40 checkpoint and the registered 40 profiles. Establish the actual current TLC result for all 40 profiles before using TLC as a migration oracle.
-- [ ] Inventory all Lake workspaces and manifests: root, proofs/, spec/formal-chain/, Paperproof workspace (for deletion), and any generated or nested workspace.
-- [ ] Inventory every .k, .tla, .cfg, .lean, test fixture, expected counterexample, generated artefact and reference in scripts/workflows.
-- [ ] Inventory all 108 Markdown files from the baseline tree; classify as normative specification, project governance, research record, architecture/plan, generated status, tool README, historical archive or obsolete duplicate.
-- [ ] Inventory all SPDX declarations, REUSE annotations, vendored code, generated files, dependency licences and licence texts.
-- [ ] Inventory every workflow, composite action, script, controller, scheduled job, release and publication pipeline; map each to an assurance claim and owner.
-- [ ] Create a migration evidence directory/schema recording commit, toolchain, dependencies, commands, inputs, bounds, expected/actual verdict, state/transition counts, logs and artifact hashes.
-- [ ] Establish a change freeze for semantic and model changes during baseline capture; any necessary correction must be separately recorded.
+- [x] Record the exact base commit, default branch, branch protection/ruleset response and active workflows. **Caveat:** the GitHub API reports main as protected while the returned protection object says enforcement is disabled and no required contexts are configured; maintainer-side ruleset verification remains necessary.
+- [ ] Run and archive the current root Lean build/tests/lint, proof workspace build, Verso checks/render, REUSE, security checks, K compile/smoke/export, and every TLC profile. **Completed:** baseline Full Verification passed (run 51567473822); REUSE/security passed; Verso/TikZ and all 40 TLC profiles plus D01/R9 passed (run 51696095403). **Pending:** K compile/examples/KLean export job in run 51696095403.
+- [x] Resolve the historical 37/40 discrepancy: two migration-branch runs report 40/40 expected outcomes, with D01/R9 checks passing. Model inputs are unchanged from baseline; see the linked baseline report and Actions evidence.
+- [x] Inventory all Lake workspaces and manifests: root, proofs/, spec/formal-chain/, Paperproof workspace (for deletion), and any generated or nested workspace.
+- [x] Inventory source/model/test surfaces from the recursive baseline tree; exact tree SHA and per-extension counts are recorded in the baseline report.
+- [x] Inventory and disposition all 108 baseline Markdown files by document role. Full editorial review is Phase 8.
+- [x] Record the licence policy, REUSE configuration, stale annotations, third-party scope and GitHub NOASSERTION metadata; complete file-level reconciliation remains Phase 9.
+- [x] Record the active workflow topology, impact surfaces, formal-semantics split, security/REUSE gates and scheduled verification. Detailed redesign/ownership assignment remains Phase 7.
+- [x] Define the evidence contract in models/MIGRATION-BASELINE.md and preserve TLC logs, toolchain identity, per-profile outcomes and SHA256 manifest in the Actions artifact. Formal evidence schema refinements remain part of the CI redesign.
+- [x] Preserve the semantic/model baseline: comparison against the baseline SHA shows no changes to K source, Lean source, TLA modules, TLC configurations or model registry.
 
 **Exit gate:** a reproducible baseline and complete inventories exist; unresolved baseline failures are explicit and cannot be mistaken for successful migration.
 
@@ -359,3 +359,6 @@ Additional migration acceptance criteria:
 The content review confirms that wiki/questions.md (5,883 lines), wiki/decisions.md (2,946), wiki/research.md (2,834) and wiki/roadmap.md (458) carry substantial dated process history and duplicate status/decision structures. wiki/HOME.md still points to a docs/ register which is absent. wiki/STATUS.md is generated for an older commit. models/README.md reports 18 positive and 21 negative profiles while the current registry has 18 positive and 22 negative. models/WORK-PLAN.md and several checkpoints still report November 2026 evidence. LICENSE.md and REUSE.toml retain absent docs/ paths and Paperproof entries.
 
 The history redesign must preserve the active scientific content and author decisions; it must not delete question/research history wholesale. The goal is to make the current specification, current architecture, live open decisions, generated status and reproducible evidence sufficient to understand the project. Git history and releases retain chronology. See the expanded content review in wiki/migration-baseline.md §13.
+
+
+**P0 closeout status:** inventory and 40-profile model baseline are complete. The only outstanding execution result is the K compile/examples/KLean export job in CI run 51696095403; do not mark the entire P0 exit gate closed until that job reports. The full Markdown editorial review belongs to Phase 8 and does not block P0. Claude Code frontmatter and REUSE corrections are recorded in the baseline report §14.
