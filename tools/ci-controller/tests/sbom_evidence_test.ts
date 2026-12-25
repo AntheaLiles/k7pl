@@ -13,7 +13,6 @@ import {
 import {
   checkReport,
   EvidenceError,
-  inputSha256,
   main,
   mutateFirstRevision,
   pythonJson,
