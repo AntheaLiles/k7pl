@@ -55,11 +55,9 @@ recommended under `CECILL-C` (weak copyleft), see `LICENSE.md`.
 
 ## 2. Languages
 
-- **French** only for the specification (`spec/`).
-- **English** for everything else: all source code (identifiers, docstrings,
-  comments, displayed messages, test names, scripts and workflows), the
-  documentation (README, CONTRIBUTING, SECURITY, CHANGELOG, these writing
-  rules), tracking, agent, rule and skill files, issues and PRs.
+- **French** for the normative specification under `spec/`.
+- **English by default** for new source code, identifiers, docstrings, comments, displayed messages, tests, scripts, workflows, project documentation, agent/rule/skill files, issues, PRs and commit messages.
+- Preserve the existing language of research and proof records unless a specific migration decision requires otherwise; do not translate historical evidence wholesale.
 - Commit messages: English, in the Conventional Commits format (§9).
 - Strings rendered into the specification (Verso extensions, generated
   bibliography, navigation texts) follow the specification and stay in French.
@@ -84,16 +82,15 @@ recommended under `CECILL-C` (weak copyleft), see `LICENSE.md`.
 
 ## 4. REUSE headers
 
-Every file starts with an SPDX header giving the year and the author's
-name: `SPDX-FileCopyrightText: <year> Cyprien PIERRE` (or the name of the
-person contributing).
+Every file must have REUSE-recognised SPDX copyright and licence tags near its beginning. Preserve required parser metadata: for Markdown files with YAML frontmatter, the opening `---` must remain the first line and SPDX tags belong inside the frontmatter as YAML comments. For Markdown without frontmatter, use an HTML comment header.
 
 | File                                            | Comment prefix          | SPDX identifier  |
 |-------------------------------------------------|-------------------------|------------------|
 | `.lean` in `src/`, `tests/`, `tools/`, root     | `--`                    | `CECILL-2.1`     |
 | `.lean` in `spec/` (Verso)                      | `--`                    | `CC-BY-4.0`      |
 | `.yaml`, `.yml`, `.toml`                        | `#`                     | `CECILL-2.1`     |
-| `.md`                                           | `<!-- … -->`            | `CECILL-2.1`     |
+| `.md` without YAML frontmatter                  | `<!-- … -->`            | file-specific   |
+| `.md` with YAML frontmatter                      | `#` comments inside frontmatter, after first `---` | file-specific |
 | `.gitignore`, `.gitattributes`, `.editorconfig` | `#` + `REUSE.toml`      | `CECILL-2.1`     |
 | `lean-toolchain`, `lake-manifest.json`          | none → `REUSE.toml`     | `CECILL-2.1`     |
 | Library written in k7pl                         | according to the syntax | `CECILL-C`       |
@@ -122,7 +119,7 @@ YAML, TOML, Git configuration files and EditorConfig:
 # SPDX-License-Identifier: CC0-1.0
 ```
 
-Markdown:
+Markdown without YAML frontmatter:
 
 ```markdown
 <!--
@@ -130,6 +127,19 @@ SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 SPDX-License-Identifier: CC0-1.0
 -->
 ```
+
+Markdown with YAML frontmatter (the opening delimiter must remain line one):
+
+```yaml
+---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
+name: example-skill
+description: Example skill metadata
+---
+```
+
+The `#` lines are YAML comments, so they do not alter Claude Code metadata. Verify the result with `reuse lint`.
 
 File that cannot hold a comment: add it to `REUSE.toml`
 
@@ -217,11 +227,7 @@ document order; the former `::::thm` blocks shared a single counter.
 
 All statement directives share an internal representation (`StatementInfo`, in
 `tools/SpecExt/Theorem.lean`) and the same validation. They separate the kind of the object, its
-role, its epistemic state, its support and its scope. Contract taken from
-`docs/tracking/LEAN-STATEMENT-ONTOLOGY-IMPLEMENTATION.md`, deleted after integration (last
-version:
-[`2bdb06e`](https://github.com/AntheaLiles/k7pl/blob/2bdb06e5e42857cef5c2f9084f6b6b7245bed46b/docs/tracking/LEAN-STATEMENT-ONTOLOGY-IMPLEMENTATION.md));
-the decisions it rests on are in `docs/tracking/DECISIONS.md` (C8 taxonomy, 9 October 2026).
+role, its epistemic state, its support and its scope. The current implementation contract is represented by `StatementInfo` in `tools/SpecExt/Theorem.lean` and validated by the specification build and `scripts/check_spec.py`. Treat the implementation and current normative specification as authoritative; historical rationale is context, not a second source of current requirements.
 
 | Directive | Kind (`kind`) | Default role | Default state | Numbered | Label |
 |---|---|---|---|---|---|
