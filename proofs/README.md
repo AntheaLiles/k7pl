@@ -25,7 +25,7 @@ record maps and proves that the two four-coordinate grade representations,
 usage projection and scaling commute. No third grade representation is added.
 The same local package dependency reuses `K7pl.StructuralModes`,
 `K7pl.MemoryRange` and `K7pl.GradeBudget`, with the repository's pinned Lean
-4.34.0, Mathlib and CSLib graph.
+4.36.0, Mathlib and CSLib graph.
 
 KLean-generated files remain staged in `K7PL2Lean/` by the existing export
 pipeline. They are implementation artefacts, not maintained proof sources.
