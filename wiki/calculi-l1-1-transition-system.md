@@ -32,12 +32,14 @@ The initial-state set is model-specific. It must be supplied by a model-checking
 
 | Label family | Intended source rules | Qualification |
 | --- | --- | --- |
-| `int` | pure reductions, evaluation-context lifting, internal modal reductions | Includes `wait (next u)` in the source semantics; elapsed waiting duration is currently counted only in the translation. |
-| `effect(e)` | effectful operation, `tick`, `move` | The label identifies an event actually appended to the effect trace. A `tick` is a cost event, not proof of physical time passage. |
-| `send(iota,m,s)`, `receive(iota,m,s)` | `send`, `guard` consumption | The receive label must retain the emission-event identity needed by the partial order. |
-| `spawn(p)`, `new(iota)`, `free(iota)` | process creation and mailbox/resource lifecycle | Freshness, identity and lifecycle invariants still need formal contracts. |
-| `environment(e)` | environmental failure, notably the failure arm of `try` | This does not yet model arbitrary external input or asynchronous delivery. |
-| `declassify(l,l')` | declassification | Kept distinct even though the current reduction rule does not append an event to the trace. |
+| `int` | pure eliminations, `iter`, `fix`, `out`, successful `try`, `slice`, `at`, `wait`, `when`, `at_n` | Includes `wait (next u)` as an internal source step; elapsed waiting duration is currently counted only in the translation. |
+| `effect(e)` | `operation_ε`, `tick`, `move` | `e` is an event occurrence, not merely its payload. A `tick` is a cost event, not proof of physical time passage. |
+| `send(iota,m,e)` | `send` | The label carries the emission occurrence appended to the trace. |
+| `receive(iota,S)` | single-message and conjunctive `guard` | `S` is the non-empty multiset of consumed `(message, emission-occurrence)` pairs; receive adds causal predecessors but no new trace event in the current rules. |
+| `spawn(p,q,e)` | `spawn` | Carries parent `p`, fresh child `q` and the spawn occurrence appended to the trace. |
+| `new(iota)`, `free(iota)` | `new_E`, `free` | Resource lifecycle actions; the current rules append no trace event. |
+| `environment(e)` | failure arm of `try` | Carries the failure occurrence appended to the trace; this is not arbitrary external input. |
+| `declassify(l,l')` | `declassify` | Kept distinct although the current rule appends no trace event. |
 
 These are semantic action labels, not an observation policy. The later observation layer must define, for each observer, which labels are visible, hidden or mapped to an observation. It would be premature to equate every non-internal label with universal visibility.
 
@@ -85,9 +87,44 @@ Finally, C3 types `Par` by context addition and parallel effect composition, whi
 
 **Decision for this work item:** do not replace the macro rules with an invented shared-state scheduler rule yet. First specify the fork/join administrative state and prove the required arena and trace invariants against the existing typing rules. Extend TLA-08 only after this source-level abstraction is explicit; use the current model as a partial witness, not as its definition.
 
+### 5.3 Exhaustive source-rule/action matrix
+
+The matrix below is an audit of every reduction schema currently written in C4. It assigns labels only where the existing rule has an elementary transition. It does not turn the two fork/join macros into elementary steps.
+
+| Source schema | LTS action | Source-level reason |
+| --- | --- | --- |
+| `let x ← return v in c`; `force (thunk c)`; value β-reduction; unit elimination; pair elimination; sum case; projection; `unbox/box`; `open/pack`; `unfold/fold`; type β-reduction | `int` | Substitution/elimination only; no arena or trace update. |
+| `iter []`; one-step expansion of non-empty `iter` | `int` | Expands the fold one element at a time; effects of the body arise on later body transitions. |
+| `fix f` | `int` | Finite unfolding by the type height; no event is appended by the unfolding step. |
+| `out` | `int` | Corecursive unfolding; no event is appended by the rule. |
+| `try t catch h` when `t` is terminal | `int` | Successful body completion; the handler is not entered. |
+| `scoped_f(v,c)` when `c → c'` | inherit the body's action | The scope rule lifts the body transition and its trace/arena update. |
+| `scoped_f(v, return w)` | `int` | Handler completion returns a value without appending an event in the written rule. |
+| `operation_ε(v)` | `effect(e)` | The operation updates `μ` and appends its effect payload to `τ`; the occurrence identity still needs an explicit constructor. |
+| `tick` | `effect(e)` | Appends the cost event `⟨1,δ_ℓ⟩`; this is not elapsed physical time. |
+| `spawn c` | `spawn(p,q,e)` | Creates fresh child `q`, returns in parent `p`, and appends `ε_spawn`. |
+| `new_E` | `new(iota)` | Creates a fresh mailbox location; no trace event is appended. |
+| `send m(v̄) to iota` | `send(iota,m,e)` | Appends the emission occurrence and stores its reference with the message. |
+| single-message `guard` | `receive(iota,{(m,e)})` | Consumes one message and adds its emission occurrence as a causal predecessor. |
+| `free iota` | `free(iota)` | Removes an empty mailbox; no trace event is appended. |
+| `Loc` | inherit the selected fibre's local action | `Loc` lifts one sequential transition into the concurrent pool; it is not a second action. |
+| `parallel` macro | not assigned yet | Its multi-step premises must be decomposed; fork/join administrative steps are candidates for `int`, while branch transitions retain their own labels. |
+| `vmap` macro | not assigned yet | Same issue as `parallel`, with indexed branch identities and ordered result slots still required. |
+| `slice κ as (x,y) in c` | `int` | Introduces the empty capability token; no state or trace update is written. |
+| conjunctive `guard` | `receive(iota,S)` | Consumes all matched messages atomically; `S` must retain every consumed emission occurrence. |
+| failure arm of `try c catch h` | `environment(e)` | Environment-originated failure enters the handler and appends `fail`. |
+| `at (always w)`; `wait (next u)`; `when x = now w in c`; `at_n (return w)` | `int` | The written source reductions are pure; `wait` does not itself append elapsed time. |
+| `declassify_{ℓ'} (box_r w)` | `declassify(ℓ,ℓ')` | Changes the policy level without appending a trace event. |
+| `move_{n→m}(loc_n w)` | `effect(e)` | Changes the location value and appends the network/cost event. |
+| Evaluation-context congruence `E[c] → E[c']` | inherit the redex action | Context lifting preserves the label of the contracted redex. |
+
+Two action-shape defects are now explicit. First, the old `spawn(p)` label did not identify both the parent and fresh child, nor the spawn event appended by the source rule; it is refined to `spawn(p,q,e)`. Second, the old unary `receive(iota,m,s)` could not represent the atomic conjunctive guard that consumes several messages; it is generalised to `receive(iota,S)`, with the unary case represented by a singleton.
+
+The event identity is still not implemented by this matrix. In particular, the written `send` rule assigns `s = ⟨send_m,⟨1,1⟩⟩`, while `spawn`, `tick`, `move`, effectful operations and failure append payloads without an explicit fresh occurrence constructor. Those payloads must not be mistaken for globally unique occurrence identities. The LTS contract now requires an occurrence/payload distinction; the source trace and message representation still need to realise it.
+
 ## 6. Open obligations — L1.1 is not closed
 
-- Define actor/process identifiers and message/event identity, including freshness and scope.
+- Define actor/process identifiers and message/event identity, including a fresh occurrence identifier distinct from the event payload; the current `s`/`ε_spawn`/`fail` payloads do not establish uniqueness by themselves.
 - Give the concurrent configuration a typed account of each active process and each mailbox.
 - Specify the fork/join administrative state (parent continuation, fresh child identities, indexed result slots and completion condition) before replacing the big-step `parallel`/`vmap` macros with elementary interleaving transitions.
 - Resolve the read/write visibility mismatch between evaluating branches from a common fork-time arena and interleaving them against a shared mutable arena; disjoint write/write support is not sufficient by itself.

@@ -52,20 +52,34 @@ le fragment séquentiel et un ordre partiel étiqueté dans le fragment concurre
 
 Un système de transitions étiqueté est le triplet
 $`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
-où, pour chaque $`\alpha\in\mathsf{Act}`, $`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions
-typées, distinguant au minimum :
+où, pour chaque $`\alpha\in\mathsf{Act}`,
+$`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions typées.
+Un événement distingue son occurrence de son contenu :
+
+$$`\mathsf{Event}=\mathsf{Occ}\times\mathsf{Payload}.`
+
+Un identifiant d'occurrence est frais et unique dans une exécution ; le payload est l'événement de trace porté par
+cette occurrence. Les règles existantes n'explicitent pas encore cette séparation, qui reste une obligation de
+réalisation.
 
 - $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
-- $`\mathsf{effect}(e)` : événement d'effet effectivement ajouté à la trace ;
-- $`\mathsf{send}(\iota,m,s)` et $`\mathsf{receive}(\iota,m,s)` : émission et consommation d'un message $`m`
-  dans la localisation $`\iota`, rattachées à l'identifiant d'événement $`s` ;
-- $`\mathsf{spawn}(p)`, $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : changements de cycle de vie ou de
-  ressources du système ;
-- $`\mathsf{environment}(e)` : transition dont l'origine est l'environnement, notamment la défaillance qui déclenche
-  une portée de récupération ;
-- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification.
+- $`\mathsf{effect}(e)` : événement d'effet $`e` effectivement ajouté à la trace ;
+- $`\mathsf{send}(\iota,m,e)` : émission du message $`m` dans la localisation $`\iota`, avec l'occurrence $`e`
+  ajoutée à la trace ;
+- $`\mathsf{receive}(\iota,S)` : consommation atomique, dans $`\iota`, d'un multi-ensemble fini non vide $`S`
+  de couples message/occurrence $`(m,e)`. Le cas à un message est le singleton ; la garde conjonctive conserve
+  toutes les occurrences consommées ;
+- $`\mathsf{spawn}(p,q,e)` : création par le processus parent $`p` du processus frais $`q`, avec l'occurrence
+  d'événement de création $`e` ;
+- $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : création et libération d'une localisation ; les règles
+  actuelles n'ajoutent pas d'événement de trace pour ces deux transitions ;
+- $`\mathsf{environment}(e)` : transition provenant de l'environnement, notamment la défaillance qui déclenche
+  une portée de récupération et ajoute l'occurrence $`e` à la trace ;
+- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification, sans
+  événement de trace dans la règle actuelle.
 
-La relation non étiquetée déjà écrite dans cette section doit être retrouvée par effacement des étiquettes. Cette égalité
+La relation non étiquetée déjà écrite dans cette section doit être retrouvée par effacement des étiquettes.
+Cette égalité
 est le contrat de cohérence du LTS ; sa vérification règle par règle reste une obligation ouverte :
 $$`\Sigma\longrightarrow\Sigma'\quad\Longleftrightarrow\quad
 \exists\alpha\in\mathsf{Act},\;\Sigma\xrightarrow{\alpha}\Sigma'.`
