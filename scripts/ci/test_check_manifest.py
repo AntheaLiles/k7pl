@@ -191,7 +191,7 @@ class ConsistencyTests(unittest.TestCase):
 
     def test_one_requirement_on_another_tag_is_rejected(self):
         lakefile = REAL_LAKEFILE.replace(
-            '"https://github.com/leanprover/verso" @ "v4.34.0"',
+            '"https://github.com/leanprover/verso" @ "v4.36.0"',
             '"https://github.com/leanprover/verso" @ "v4.33.0"',
         )
         self.assertNotEqual(lakefile, REAL_LAKEFILE)
