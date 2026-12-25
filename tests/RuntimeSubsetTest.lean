@@ -14,11 +14,26 @@ def tests : List (String × Bool) :=
    ("comparison evaluates to true", evaluate (.lessThan (.integer 2) (.integer 3)) == some (.boolean true)),
    ("true selection evaluates its consequent", evaluate (.select (.boolean true) (.integer 7) (.integer 9)) == some (.integer 7)),
    ("false selection evaluates its alternative", evaluate (.select (.boolean false) (.integer 7) (.integer 9)) == some (.integer 9)),
-   ("unchosen branch is not evaluated", evaluate (.select (.boolean true) (.integer 7) (.add (.boolean false) (.integer 1))) == some (.integer 7))]
+   ("unchosen branch is not evaluated", evaluate (.select (.boolean true) (.integer 7) (.add (.boolean false) (.integer 1))) == some (.integer 7)),
+   ("pure configuration successor preserves state and trace",
+      configSuccessor? sampleConfiguration ==
+        some { computation := .add (.integer 1) (.integer 5), memory := (), trace := () })]
+
+/-- A concrete configuration whose memory and trace are opaque to pure arithmetic. -/
+def sampleConfiguration : Configuration Unit Unit :=
+  { computation := sample, memory := (), trace := () }
+
+/-- The lifted sample transition changes only its computation component. -/
+theorem sample_configuration_step :
+    ConfigStep sampleConfiguration
+      { computation := .add (.integer 1) (.integer 5), memory := (), trace := () } :=
+  .pure sample (.add (.integer 1) (.integer 5)) () () sample_first_step
 
 #guard evaluate sample == some (.integer 6)
 #guard successor? sample == some (.add (.integer 1) (.integer 5))
 #guard evaluate (.select (.boolean false) (.integer 7) (.integer 9)) == some (.integer 9)
 #guard HasType sample .int
+#guard configSuccessor? sampleConfiguration ==
+  some { computation := .add (.integer 1) (.integer 5), memory := (), trace := () }
 
 end RuntimeSubsetTest
