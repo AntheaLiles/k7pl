@@ -34,12 +34,6 @@ VARIABLES
     parentEventEmitted,
     parentFrontier
 
-vars ==
-    <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
-      forked, forkToken, parentSuspended, parentResumed, resultVector,
-      mergedMemory, emitted, emissionLog, traceEdges, frontier,
-      joinFrontier, parentEventEmitted, parentFrontier>>
-
 ASSUME
     /\ BranchOrder \in Seq({"Left", "Right"})
     /\ \A i, j \in 1..Len(BranchOrder):
@@ -49,6 +43,13 @@ ASSUME
     /\ UnsafeEarlyJoin \in BOOLEAN
     /\ UnsafeTotalOrder \in BOOLEAN
     /\ LinearCapture \in BOOLEAN
+
+vars ==
+    <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
+      forked, forkToken, parentSuspended, parentResumed, resultVector,
+      mergedMemory, emitted, emissionLog, traceEdges, frontier,
+      joinFrontier, parentEventEmitted, parentFrontier>>
+
 
 
 AllBranches == {"Left", "Right"}
