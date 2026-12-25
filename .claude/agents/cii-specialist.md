@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: cii-specialist
 description: Audit and improve the complete OpenSSF Best Practices/CII profile for k7pl. Use for criterion-by-criterion CII analysis, Passing/Silver/Gold preparation, governance documentation, security/process evidence, and identifying genuinely organizational blockers.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---
