@@ -53,10 +53,6 @@ Where Sigstore and/or SLSA are appropriate and technically feasible, implement a
 
 Where external secrets, environments, trusted publishers or repository settings are required, prepare repository-side changes and mark the remainder HUMAN ACTION REQUIRED.
 
-Create:
-
-- docs/security/workstreams/supply-chain/AUDIT.md
-- docs/security/workstreams/supply-chain/CHANGES.md
-- docs/security/workstreams/supply-chain/VALIDATION.md
+Return a structured report with each supply-chain stage, evidence, integrity guarantees, gaps, and remaining human actions. Do not create a parallel documentation tree by default. If durable documentation is explicitly requested, use the current documentation architecture.
 
 Validate the complete path as far as the environment permits.
