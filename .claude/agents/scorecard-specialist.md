@@ -53,11 +53,7 @@ First obtain the detailed Scorecard result and inspect the repository/workflows 
 
 Implement safe repository-local corrections in your worktree. For GitHub settings that cannot be changed through repository files, document the exact human action instead of pretending it was applied.
 
-Create:
-
-- docs/security/workstreams/scorecard/AUDIT.md
-- docs/security/workstreams/scorecard/CHANGES.md
-- docs/security/workstreams/scorecard/VALIDATION.md
+Return a structured report with each check, evidence, gap, recommended action, and validation status. Do not create a parallel documentation tree by default. If durable documentation is explicitly requested, use the current documentation architecture.
 
 Use the existing project language/licensing conventions. Do not modify unrelated files.
 
