@@ -419,7 +419,7 @@ Deno.test("consistency failures are rejected", () => {
   assertContains(older, "lean-toolchain is 'v4.0.1'");
   assertEquals(older.filter((e) => e.includes("lean-toolchain is")).length, 3);
   const otherTag = lakefile.replace(
-    '"https://github.com/leanprover/verso" @ "v4.34.0"',
+    '"https://github.com/leanprover/verso" @ "v4.36.0"',
     '"https://github.com/leanprover/verso" @ "v4.33.0"',
   );
   assert(otherTag !== lakefile);
