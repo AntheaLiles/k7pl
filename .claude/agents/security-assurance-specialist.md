@@ -51,12 +51,7 @@ Apply least privilege and explain any unavoidable privilege.
 
 ## Assurance case
 
-Where justified, create:
-
-- docs/security/SECURITY-MODEL.md
-- docs/security/THREAT-MODEL.md
-- docs/security/SECURITY-REVIEW.md
-- docs/security/ASSURANCE-CASE.md
+Use the existing SECURITY.md and wiki/assurance.md as the default documentation locations. Propose a separate security document only when it addresses a distinct, evidenced need; do not create a new docs/ tree by default.
 
 Use:
 
