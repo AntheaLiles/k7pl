@@ -87,7 +87,7 @@ class BuildAndTestTests(StepScriptCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual([row[1:] for row in self.calls("lake")], [["exe", "cache", "get"], ["build"]])
 
-    def test_a_failed_secondary_build_stops_before_its_kernel_check(self):
+    def test_a_failed_secondary_build_stops_before_formal_chain(self):
         result = self.build("build K7PLProofs")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(
