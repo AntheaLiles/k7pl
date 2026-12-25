@@ -119,22 +119,22 @@ The two negative traces are recorded in `TLA01-CircularWait-ExpectedCounterexamp
 ### TLA-08 — Fork/join, `parallel`, `vmap` and partial-order traces
 
 
-**Implementation status:** `model-drafted`. `K7PLParallelExecution.tla`; two branches, two events per branch, predecessor relation and an explicit early-join control. Profiles: `TLA08-PartialOrderJoin.cfg`, `TLA08-EarlyJoinControl.cfg`. No global trace order is inferred.
+**Implementation status:** `model-drafted`. `K7PLParallelExecution.tla` retains the two-branch partial-order baseline. `K7PLForkJoinSnapshot.tla` adds an explicit fork token, branch-local write overlays, a shared-read negative control, branch-qualified event identities, causal frontiers, an indexed result vector and a post-join continuation. New profiles: `TLA08-SnapshotOverlay.cfg`, `TLA08-VmapZero.cfg`, `TLA08-VmapOne.cfg`, plus negative controls for shared reads, overlapping writes, early join, total-order leakage and linear closure capture. These profiles are committed but await TLC; they remain bounded candidate evidence, not a source correspondence proof.
 **Specification:** C2 parallel effect action; C3 `GrammaireDesTermes` and `ReglesDeTypage`; C4 `SemantiqueOperationnelle` reductions for `parallel` and `vmap`; C4 `CalculDeProcessusSousJacent`.
 
 **Question.** Do concurrent branches preserve local order and causal dependencies without imposing a false total order on independent events?
 
 **Candidate module:** `K7PLParallelExecution.tla`.
 
-**State to represent:** finite fibres; branch-local state; branch-local event histories; causal predecessor relation; shared abstract memory; fork token; join status; result vector for `vmap`.
+**State represented by the bounded candidate:** finite branch set; common base memory; branch-local write overlays; shared-memory control; branch-local event identities and causal frontiers; fork token; join status; indexed result vector; parent continuation. Nested forks, general process identities, environment failure and the proof of `U_ε` closure sharing remain open.
 
-**Actions:** fork; take one enabled branch step; emit event; establish a causal edge; terminate branch; join; publish vector result.
+**Actions:** fork; branch write/read steps; emit uniquely identified events; establish causal edges; terminate branch; join; publish the indexed vector result; continue the parent after the union of branch frontiers.
 
 **Safety properties:** each branch preserves its own event order; causally dependent events are ordered; independent events remain unordered in the abstract trace; each `vmap` input contributes exactly one corresponding output; a join publishes only after its required branches complete; no branch resource or result is lost or duplicated.
 
 **Tools:** TLA+ native relations, sequences/sets and actions; TLC required to explore interleavings; Apalache optional for bounded branch/vector domains; Lean for the general algebraic/effect and typing-preservation statements.
 
-**Deliverables:** partial-order trace representation; at least two independent-branch interleavings; a negative model that incorrectly imposes a total order; finite `vmap` test configurations.
+**Deliverables:** partial-order trace representation; fork/join and post-join frontier checks; snapshot/overlay and shared-read controls; write-overlap, early-join, total-order and linear-capture negative controls; finite `vmap` configurations for `n = 0, 1, 2`.
 
 **Dependencies:** TLA-03 scheduler; TLA-07 resource semantics where shared capabilities are involved.
 
