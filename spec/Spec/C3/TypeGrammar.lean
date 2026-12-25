@@ -55,14 +55,17 @@ Dans cette notation, $`\mathcal{R}` désigne uniquement le semi-anneau porteur d
 $`\mathcal{G}` désigne le produit des quatre composantes du grade. $`\mathbb{N}_\infty` reste le sous-semi-anneau
 réservé aux indices de taille et ne doit pas remplacer $`\mathcal{R}` dans la grammaire générale des grades.
 
-Cette grammaire est _complète_ au sens précis où elle est croisée avec le jeu de règles, et le compte n'est plus une
-opinion : cinquante-trois règles de typage, dont quatre ne gouvernent aucun constructeur de terme ; quarante-neuf
-constructeurs de termes, dont treize valeurs et trente-six calculs. Le croisement est vérifié mécaniquement à chaque
-construction du document, et il fait échouer celle-ci dès qu'un constructeur apparaît dans une règle sans figurer à la
-grammaire, ou l'inverse. Les quatre règles sans constructeur ne sont pas une anomalie : ce sont les deux règles de
-sous-typage, qui s'appliquent à tout terme sans en former, et les deux règles structurelles de formation de contexte.
-Une grammaire qui ne serait pas croisée avec ses règles ne serait pas incomplète : elle serait invérifiable, ce qui est
-pire, puisque rien ne signalerait l'écart.
+Cette grammaire est _complète_ au sens précis où elle est croisée avec le jeu de règles de C3, et le compte n'est plus une
+opinion : cinquante-trois règles de typage C3, dont quatre ne gouvernent aucun constructeur de terme ; quarante-neuf
+constructeurs gouvernés par les règles de C3, dont treize valeurs et trente-six calculs. La grammaire complète des termes
+contient aussi la forme de point fixe déductif $⬨\mathsf{fix}\;v⬨$, dont la règle est définie séparément au chapitre 2
+(équation {num "eq:regle-fix"}[]). Elle compte donc cinquante productions concrètes : treize valeurs et trente-sept
+calculs, dont quarante-neuf constructeurs régis par C3 et un par C2. Le croisement C3 est vérifié mécaniquement à chaque
+construction du document, et il fait échouer celle-ci dès qu'un constructeur gouverné par une règle C3 apparaît dans
+une règle sans figurer à la grammaire, ou l'inverse ; le contrôle dédié vérifie séparément le point fixe inter-chapitres.
+Les quatre règles C3 sans constructeur ne sont pas une anomalie : ce sont les deux règles de sous-typage, qui s'appliquent
+à tout terme sans en former, et les deux règles structurelles de formation de contexte. Une grammaire qui ne serait pas
+croisée avec ses règles ne serait pas incomplète : elle serait invérifiable, ce qui est pire, puisque rien ne signalerait l'écart.
 
 Trois points appellent un commentaire, car ils fixent des choix que le corps a pris sans les écrire sous cette forme. Le
 premier est que $`!_r` est _une_ modalité et non quatre : sa syntaxe accepte un grade complet comme indice, dont les
