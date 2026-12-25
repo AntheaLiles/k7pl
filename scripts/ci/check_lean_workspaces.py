@@ -87,7 +87,7 @@ def validate_manifest_shape(manifest: dict[str, Any], label: str, expected_name:
         if not isinstance(package, dict):
             raise CheckError(f"{label}: packages[{index}] is not an object")
         name = package.get("name")
-        if not isinstance(name, str) or not name or name in by_name:
+        if not isinstance(name, str) or not NAME_RE.fullmatch(name) or name in by_name:
             raise CheckError(f"{label}: invalid or duplicate package name {name!r}")
         kind = package.get("type")
         if kind == "git":
@@ -98,8 +98,24 @@ def validate_manifest_shape(manifest: dict[str, Any], label: str, expected_name:
             if not isinstance(package.get("rev"), str) or not SHA_RE.fullmatch(package["rev"]):
                 raise CheckError(f"{label}/{name}: rev is not a full lowercase commit SHA")
             input_rev = package.get("inputRev")
-            if not isinstance(input_rev, str) or not input_rev or input_rev.startswith("refs/") or ".." in input_rev:
+            if (
+                not isinstance(input_rev, str)
+                or not INPUT_REV_RE.fullmatch(input_rev)
+                or input_rev.startswith("refs/")
+                or ".." in input_rev
+            ):
                 raise CheckError(f"{label}/{name}: invalid inputRev")
+            scope = package.get("scope")
+            if not isinstance(scope, str) or not PATH_RE.fullmatch(scope) or ".." in scope:
+                raise CheckError(f"{label}/{name}: invalid scope")
+            sub_dir = package.get("subDir")
+            if sub_dir is not None and (
+                not isinstance(sub_dir, str)
+                or not PATH_RE.fullmatch(sub_dir)
+                or sub_dir.startswith("/")
+                or ".." in sub_dir
+            ):
+                raise CheckError(f"{label}/{name}: invalid subDir")
             if package.get("configFile") not in {"lakefile.lean", "lakefile.toml"}:
                 raise CheckError(f"{label}/{name}: invalid configFile")
             if package.get("manifestFile") != "lake-manifest.json":
@@ -182,6 +198,8 @@ def run(root: Path, root_manifest_path: Path, proofs_manifest_path: Path, formal
     proofs_git = git_graph(proofs_packages, "proofs")
     if proofs_git != root_git:
         raise CheckError("proofs Lake Git graph does not exactly match the root workspace")
+    if any(package.get("inherited") is False for package in proofs_packages.values() if package["type"] == "git"):
+        raise CheckError("proofs must inherit all Git dependencies from the root workspace")
 
     formal_manifest = read_json(formal_manifest_path)
     formal_packages = validate_manifest_shape(formal_manifest, "spec/formal-chain", "BlueprintK7PL")
@@ -206,6 +224,13 @@ def run(root: Path, root_manifest_path: Path, proofs_manifest_path: Path, formal
         or blueprint_package.get("inherited") is not False
     ):
         raise CheckError("formal-chain VersoBlueprint manifest entry does not match the pinned lakefile commit")
+
+    direct_formal_git = {
+        name for name, package in formal_packages.items()
+        if package["type"] == "git" and package.get("inherited") is False
+    }
+    if direct_formal_git != {"VersoBlueprint"}:
+        raise CheckError(f"formal-chain direct Git dependencies differ from the pinned Blueprint: {sorted(direct_formal_git)}")
 
     blueprint_manifest = fetch_blueprint_manifest(blueprint_revision)
     blueprint_packages = validate_manifest_shape(blueprint_manifest, "VersoBlueprint upstream", "VersoBlueprint")
