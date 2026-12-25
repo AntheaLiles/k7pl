@@ -109,12 +109,16 @@ theorem successor_complete {expression next : Expr}
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
   | addRight left child ih =>
-      simp [successor?, ih]
+      have mapped := congrArg
+        (Option.map (fun next => Expr.add (.integer left) next)) ih
+      simpa [successor?] using mapped
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
   | lessThanRight left child ih =>
-      simp [successor?, ih]
+      have mapped := congrArg
+        (Option.map (fun next => Expr.lessThan (.integer left) next)) ih
+      simpa [successor?] using mapped
   | selectTrue => rfl
   | selectFalse => rfl
   | selectCondition child ih =>
@@ -298,35 +302,51 @@ theorem preservation {expression next : Expr} {ty : ValueType}
 theorem progress {expression : Expr} {ty : ValueType}
     (typed : HasType expression ty) :
     IsValue expression ∨ ∃ next, Step expression next := by
-  induction typed with
-  | intLit n => exact Or.inl (.integer n)
-  | boolLit b => exact Or.inl (.boolean b)
+  revert ty typed
+  induction expression with
+  | integer n =>
+      intro ty typed
+      cases typed with
+      | intLit => exact Or.inl (.integer n)
+  | boolean b =>
+      intro ty typed
+      cases typed with
+      | boolLit => exact Or.inl (.boolean b)
   | add left right ihLeft ihRight =>
-      rcases ihLeft with leftValue | ⟨leftNext, leftStep⟩
-      · rcases valueIntOfTyped left leftValue with ⟨n, rfl⟩
-        rcases ihRight with rightValue | ⟨rightNext, rightStep⟩
-        · rcases valueIntOfTyped right rightValue with ⟨m, rfl⟩
-          exact Or.inr ⟨.integer (n + m), .addRoot n m⟩
-        · exact Or.inr ⟨.add (.integer n) rightNext, .addRight n rightStep⟩
-      · exact Or.inr ⟨.add leftNext right, .addLeft leftStep⟩
+      intro ty typed
+      cases typed with
+      | add leftTyped rightTyped =>
+          rcases ihLeft .int leftTyped with leftValue | ⟨leftNext, leftStep⟩
+          · rcases valueIntOfTyped leftTyped leftValue with ⟨n, rfl⟩
+            rcases ihRight .int rightTyped with rightValue | ⟨rightNext, rightStep⟩
+            · rcases valueIntOfTyped rightTyped rightValue with ⟨m, rfl⟩
+              exact Or.inr ⟨.integer (n + m), .addRoot n m⟩
+            · exact Or.inr ⟨.add (.integer n) rightNext, .addRight n rightStep⟩
+          · exact Or.inr ⟨.add leftNext right, .addLeft leftStep⟩
   | lessThan left right ihLeft ihRight =>
-      rcases ihLeft with leftValue | ⟨leftNext, leftStep⟩
-      · rcases valueIntOfTyped left leftValue with ⟨n, rfl⟩
-        rcases ihRight with rightValue | ⟨rightNext, rightStep⟩
-        · rcases valueIntOfTyped right rightValue with ⟨m, rfl⟩
-          exact Or.inr ⟨.boolean (n < m), .lessThanRoot n m⟩
-        · exact Or.inr ⟨.lessThan (.integer n) rightNext, .lessThanRight n rightStep⟩
-      · exact Or.inr ⟨.lessThan leftNext right, .lessThanLeft leftStep⟩
+      intro ty typed
+      cases typed with
+      | lessThan leftTyped rightTyped =>
+          rcases ihLeft .int leftTyped with leftValue | ⟨leftNext, leftStep⟩
+          · rcases valueIntOfTyped leftTyped leftValue with ⟨n, rfl⟩
+            rcases ihRight .int rightTyped with rightValue | ⟨rightNext, rightStep⟩
+            · rcases valueIntOfTyped rightTyped rightValue with ⟨m, rfl⟩
+              exact Or.inr ⟨.boolean (n < m), .lessThanRoot n m⟩
+            · exact Or.inr ⟨.lessThan (.integer n) rightNext, .lessThanRight n rightStep⟩
+          · exact Or.inr ⟨.lessThan leftNext right, .lessThanLeft leftStep⟩
   | select condition consequent alternative ihCondition ihConsequent ihAlternative =>
-      cases ihCondition with
-      | inl conditionValue =>
-          rcases valueBoolOfTyped condition conditionValue with ⟨b, rfl⟩
-          cases b with
-          | false => exact Or.inr ⟨alternative, .selectFalse⟩
-          | true => exact Or.inr ⟨consequent, .selectTrue⟩
-      | inr conditionStep =>
-          rcases conditionStep with ⟨conditionNext, step⟩
-          exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
+      intro ty typed
+      cases typed with
+      | select conditionTyped consequentTyped alternativeTyped =>
+          cases ihCondition .bool conditionTyped with
+          | inl conditionValue =>
+              rcases valueBoolOfTyped conditionTyped conditionValue with ⟨b, rfl⟩
+              cases b with
+              | false => exact Or.inr ⟨alternative, .selectFalse⟩
+              | true => exact Or.inr ⟨consequent, .selectTrue⟩
+          | inr conditionStep =>
+              rcases conditionStep with ⟨conditionNext, step⟩
+              exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
 
 /--
 The configuration envelope used by the normative sequential semantics is
