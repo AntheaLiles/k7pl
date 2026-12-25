@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / "tests" / "term-constructor-inventory.json"
 SYNTAX = ROOT / "src" / "K7pl" / "Language" / "Syntax.lean"
 
@@ -58,7 +58,7 @@ def test_inventory_tags_and_lean_constructors_exist_in_the_canonical_ast():
         "/-- The thirty-seven computation forms", 1
     )[0]
     computation_block = source.split("inductive Computation where", 1)[1].split(
-        "end", 1
+        "\\nend", 1
     )[0]
 
     for row in inventory["constructors"]:
