@@ -84,10 +84,15 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # unassigned code point, becomes U+211B in GradedSystem.lean and
     # ExponentialComonadAndFragments.lean (48a3be15... -> b289f2ff...). A pin re-sync,
     # not a ratification of any changed content.
+    # 2026-12-25: commit 09311d8 accidentally duplicated the file preamble and the first
+    # 60 lines while changing the fixed-point spelling. Restore the complete source from
+    # parent e8d088c and use the normative `\\mathbf{fix}` notation found in TermGrammar.lean.
+    # The new pin records source integrity only; it is not an independent ratification of
+    # the specification's mathematical claims.
     integrated_source_blobs = {
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
         "spec/Spec/C3/GradedSystem.lean": "bfd8ebbb5818cf28e4049f048658c3e63101204c",
-        "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
+        "spec/Spec/C3/TypeGrammar.lean": "bb0ad69028f3f71d842a7e954e8edc1e39ce3895",
         "spec/Spec/C3/TypingRules.lean": "1ce42652fb80c6550762fa593f63134f2d713c24",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
