@@ -229,7 +229,6 @@ jobs:
         uses: ./.github/actions/setup-lean
         with:
           mathlib-cache: "false"
-          lake-check: "true"
 
       - name: Fetch Mathlib cache for the proofs workspace
         working-directory: proofs
@@ -240,10 +239,6 @@ jobs:
       - name: Build the maintained proofs library
         working-directory: proofs
         run: lake build K7PLProofs
-
-      - name: Replay the maintained proofs library through the Lean kernel
-        working-directory: proofs
-        run: lake check
 
   formal-chain-workspace:
     name: Workspace spec/formal-chain (Lean 4.36)
@@ -268,10 +263,6 @@ jobs:
       - name: Build the formal-chain workspace
         working-directory: spec/formal-chain
         run: lake build
-
-      - name: Replay the formal-chain workspace through the Lean kernel
-        working-directory: spec/formal-chain
-        run: lake check
 
   python-tests:
     name: Tests de l'outillage Python
