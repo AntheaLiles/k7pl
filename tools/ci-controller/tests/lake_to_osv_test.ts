@@ -257,6 +257,40 @@ Deno.test("cli picks the workspace from the manifest path", async () => {
   }
 });
 
+Deno.test("all maintained workspaces contribute to one OSV lockfile", async () => {
+  const tmp = await Deno.makeTempDir();
+  try {
+    const output = `${tmp}/all-workspaces.json`;
+    const result = runLakeToOsv(
+      ["--all-workspaces", "--output", output],
+      REPO_ROOT,
+    );
+    assertEquals(result.exitCode, 0, result.stderr);
+    assertStringIncludes(result.stdout, "17 pinned Lake Git dependencies");
+    const lockfile = JSON.parse(await Deno.readTextFile(output)) as {
+      results: Array<{ packages: Array<{ package: { name: string; commit: string } }> }>;
+    };
+    const packages = lockfile.results[0].packages;
+    assertEquals(packages.length, 17);
+    const names = new Set(packages.map((item) => item.package.name));
+    assert(names.has("github.com/leanprover/verso-blueprint"));
+    assert(names.has("github.com/ejgallego/lean-vir"));
+    assert(names.has("github.com/leanprover/verso-slides"));
+    assert(names.has("github.com/leanprover-community/mathlib4"));
+  } finally {
+    await Deno.remove(tmp, { recursive: true });
+  }
+});
+
+Deno.test("all-workspaces mode cannot be combined with a single manifest", () => {
+  const result = runLakeToOsv(
+    ["--all-workspaces", "--manifest", `${REPO_ROOT}lake-manifest.json`],
+    REPO_ROOT,
+  );
+  assertEquals(result.exitCode, 2);
+  assertStringIncludes(result.stderr, "cannot be combined with --manifest");
+});
+
 Deno.test("cli refuses oversized and symlinked manifests", async () => {
   const tmp = await Deno.makeTempDir();
   try {
