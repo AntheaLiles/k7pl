@@ -1,6 +1,6 @@
 # L1.1 — Candidate fork/join decomposition
 
-<badge>Working design — not normative</badge>
+**Status:** Candidate design — not normative.
 
 ## Status and scope
 
@@ -71,7 +71,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 - **Write-capability uniqueness:** H1 of `thm:surete_spatiale` remains open. H2 and H3 are separate premises; none may be inferred from H1.
 - **Read/write interference:** `ActorScale` does not specify a complete read-permission discipline. Snapshot isolation avoids sibling-write visibility, but its equivalence to the intended shared-arena model is not proved.
 - **Meaning of `mu_i`:** the source must define whether branch outputs are write deltas or full post-states. The overlay equation is conditional on the delta interpretation.
-- **`vmap` closure sharing:** the same thunked function value is applied in all branches while its context appears once in the typing rule. The `U_epsilon`/thunk rules must justify sharing without duplicating captured linear resources.
+- **`vmap` closure sharing:** the same thunked function value is applied in all branches while its context appears once in the typing rule. The `U_ε`/thunk rules must justify sharing without duplicating captured linear resources.
 - **Fresh identities:** no global event allocator or branch-disjointness condition is currently specified. `s` in the send rule is a payload-shaped descriptor, not a demonstrated unique occurrence identifier.
 - **Interpreter correspondence:** the target time channel linearises events; a proof must show that this sequence is a valid linear extension of the source partial order and does not add semantic causality.
 - **Environment and finality:** external message arrival, branch failure/cancellation, process completion and residual-mailbox policy remain unspecified.
