@@ -18,7 +18,7 @@ runs:
           poppler-utils \
           texlive-bibtex-extra \
           texlive-fonts-extra \
-          texlive-generic-recommended \
+          texlive-plain-generic \
           texlive-lang-european \
           texlive-latex-extra \
           texlive-luatex \
