@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecBib
 import SpecExt.Basic
 import SpecExt.Render
@@ -20,7 +21,6 @@ in order of first appearance, and `{bibliography}` prints the list of the works 
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -107,16 +107,16 @@ inline_extension Inline.cite (info : CiteInfo) where
       let st ← HtmlT.state
       let refsec := info.refsec.getD "root"
       let target := (st.getDomainObject? bibDomain refsec).bind (·.ids.toArray[0]?) >>= st.resolveId
-      let pieces : Array Output.Html := (info.ranges.map fun (a, b) =>
+      let pieces : Array Html := (info.ranges.map fun (a, b) =>
         let txt : String := if a == b then toString a else s!"{a}–{b}"
         let key? := info.keys[(info.numbers.findIdx? (· == a)).getD 0]?
         match target, key? with
         | some link, some key =>
-          {{<a href={{link.path.relativeLink (some (bibAnchor refsec key))}}>{{txt}}</a>}}
-        | _, _ => (Output.Html.text true txt)).toArray
-      let sep : Output.Html := Output.Html.text true ", "
-      let inner := Output.Html.seq (pieces.toList.intersperse sep).toArray
-      pure {{<span class="k7-cite">"["{{inner}}"]"</span>}}
+          html%{<a href={link.path.relativeLink (some (bibAnchor refsec key))}>{txt}</a>}
+        | _, _ => (Html.ofString true txt)).toArray
+      let sep : Html := Html.ofString true ", "
+      let inner := Html.ofArray (pieces.toList.intersperse sep).toArray
+      pure html%{<span class="k7-cite">"["{inner}"]"</span>}
   toTeX := some fun _ _ data _ => do
     match fromJson? (α := CiteInfo) data with
     | .error e => reportError e; pure .empty
@@ -134,7 +134,7 @@ inline_extension Inline.sc where
   data := Json.null
   traverse _ _ _ := pure none
   toHtml := some fun goI _ _ content => do
-    pure {{<span class="k7-sc">{{← content.mapM goI}}</span>}}
+    pure html%{<span class="k7-sc">{← content.mapM goI}</span>}
   toTeX := some fun goI _ _ content => do
     pure (.seq #[.raw "\\textsc{", .seq (← content.mapM goI), .raw "}"])
   extraCss := [".k7-sc { font-variant: small-caps; }"]
@@ -167,25 +167,25 @@ block_extension Block.bibliography (refsec : Option String) where
       let refsec := r.getD "root"
       let st ← HtmlT.state
       let order := refsecOrder st refsec
-      let mut items : Array Output.Html := #[]
+      let mut items : Array Html := #[]
       for key in order, i in [0:order.size] do
         let entry := SpecBib.entries.find? (·.1 == key)
         if entry.isNone then reportError s!"No bibliography entry for the key '{key}'"
-        let body : Output.Html := match entry with
+        let body : Html := match entry with
           | some (_, parts, doi, url) =>
-            let ps : Array Output.Html := parts.toArray.map fun (it, t) =>
-              if it then {{<em>{{t}}</em>}} else Output.Html.text true t
-            let link : Output.Html := match doi, url with
+            let ps : Array Html := parts.toArray.map fun (it, t) =>
+              if it then html%{<em>{t}</em>} else Html.ofString true t
+            let link : Html := match doi, url with
               | some d, _ =>
-                Output.Html.seq #[Output.Html.text true " DOI: ", {{<a href={{"https://doi.org/" ++ d}}>{{d}}</a>}}]
+                Html.ofArray #[Html.ofString true " DOI: ", html%{<a href={"https://doi.org/" ++ d}>{d}</a>}]
               | none, some u =>
-                Output.Html.seq #[Output.Html.text true " Disp. à l’adr. ", {{<a href={{u}}>{{u}}</a>}}]
+                Html.ofArray #[Html.ofString true " Disp. à l’adr. ", html%{<a href={u}>{u}</a>}]
               | none, none => .empty
-            Output.Html.seq (ps.push link)
-          | none => {{<span class="k7-ref-missing">{{s!"Référence inconnue : {key}"}}</span>}}
-        items := items.push {{<li id={{bibAnchor refsec key}} value={{toString (i + 1)}}>{{body}}</li>}}
+            Html.ofArray (ps.push link)
+          | none => html%{<span class="k7-ref-missing">{s!"Référence inconnue : {key}"}</span>}
+        items := items.push html%{<li id={bibAnchor refsec key} value={toString (i + 1)}>{body}</li>}
       if items.isEmpty then pure .empty
-      else pure {{<div class="k7-bib" {{st.htmlId id}}><div class="k7-bib-title">"Références"</div><ol>{{Output.Html.seq items}}</ol></div>}}
+      else pure html%{<div class="k7-bib" {st.htmlId id}><div class="k7-bib-title">"Références"</div><ol>{Html.ofArray items}</ol></div>}
   toTeX := some fun _ _ _ data _ => do
     match fromJson? (α := Option String) data with
     | .error e => reportError e; pure .empty
