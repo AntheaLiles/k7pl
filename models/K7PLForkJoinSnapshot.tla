@@ -92,8 +92,9 @@ MergeValue(loc) ==
 MergeMemory == [loc \in Locations |-> MergeValue(loc)]
 
 ExpectedMemory ==
-    ["x" |-> IF "Left" \in Branches THEN 1 ELSE 0,
-     "y" |-> IF "Right" \in Branches /\ ~UnsafeWriteOverlap THEN 1 ELSE 0]
+    [loc \in Locations |->
+        IF \E b \in Branches: WriteLoc(b) = loc
+        THEN 1 ELSE InitialMemory[loc]]
 
 Init ==
     /\ pc = [b \in Branches |-> 0]
