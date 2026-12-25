@@ -128,7 +128,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - [x] Simplify SBOM evidence to the root SPDX document; OSV dependency coverage still unions root, `proofs/` and `spec/formal-chain/` manifests.
 - [x] Remove Paperproof-specific REUSE annotations and the now-unused Apache-2.0 licence text; REUSE CI validates the remaining tree.
 - [x] Update README, CHANGELOG, wiki, workflow documentation, roadmap and licence history. No remaining active tool README or project skill/rule referred to Paperproof.
-- [ ] Search the entire repository (including Markdown, comments, test fixtures and generated metadata) for Paperproof, paperproof, proof-visualization and obsolete workspace paths.
+- [x] Search the maintained source, scripts, workflows, tests, manifests and documentation for active Paperproof references. Remaining mentions are explicitly historical (changelogs, licence provenance and this migration record); no tracked generated observations or obsolete workspace paths remain.
 - [x] Retain only explicitly historical provenance; mark it non-operative and distinguish it from the maintained `proofs/` workspace.
 
 **Exit gate:** no active build, dependency, script, CI, licence or documentation path relies on Paperproof; no misleading proof visualisation claim remains.

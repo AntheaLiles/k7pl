@@ -126,8 +126,6 @@ SPDX header template or example as text. Their own headers are `CECILL-2.1`,
 The former proof-visualization prototype carried `Apache-2.0` SPDX headers; those files were retired in P2 (2026-12-25). The license text
 `LICENSES/Apache-2.0.txt` was added by commit `2480b08` (2026-10-13) and removed in P2 (2026-12-25) after the last files carrying that licence were retired.
 
-| File | `Apache-2.0` header since |
-|------|---------------------------|
 
 The historical licence choice is recorded here for provenance only; no such source files remain in the maintained tree.
 

@@ -2,6 +2,8 @@
 --
 -- SPDX-License-Identifier: CC-BY-4.0
 
+-- Proof-visualisation support was retired; only maintained specification modules are imported.
+
 -- Converted from the Org-mode manuscript by scripts/org2verso/convert.py. From the commit that
 -- introduces this file on, the Verso source is the source of truth: edit it directly.
 

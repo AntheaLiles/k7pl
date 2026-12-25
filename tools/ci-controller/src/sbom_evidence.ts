@@ -147,7 +147,6 @@ function joinPath(...parts: string[]): string {
   return cleaned.join("/");
 }
 
-
 /** String comparison by Unicode code point, as Python sorts strings. */
 export function compareCodePoints(a: string, b: string): number {
   const aPoints = [...a];
