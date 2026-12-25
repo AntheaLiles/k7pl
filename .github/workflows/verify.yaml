@@ -540,9 +540,7 @@ jobs:
       - name: Install LuaLaTeX
         uses: ./.github/actions/setup-luatex
 
-      # SOURCE_DATE_EPOCH and `-Z deterministic-mode` remove two known sources of variation (the
-      # build date and absolute paths). They do not pin the TeX bundle, which Tectonic downloads
-      # at run time, and nothing here compares two builds.
+      # LuaLaTeX executes the Lua font-fallback directive emitted by Verso 4.36.
       - name: Compile the PDF
         working-directory: _out/spec/tex
         env:
