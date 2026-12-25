@@ -67,9 +67,15 @@ def tests : List (String × Bool) :=
 #guard firstAtomClass (tokenizeTree "name") == some .symbol
 
 -- Line/column locations are one-based; byte offsets count UTF-8 bytes.
-#guard tokenStart (tokenizeTree "[a\\n (b)]") 3 ==
+#guard tokenStart (tokenizeTree "[a\n (b)]") 3 ==
   some { offset := 4, line := 2, column := 2 }
 #guard tokenStart (tokenizeTree "🦊 x") 1 ==
   some { offset := 5, line := 1, column := 3 }
+
+-- A lone CR is layout; LF and CRLF are the two Newline forms.
+#guard tokenStart (tokenizeTree "[a\rb]") 2 ==
+  some { offset := 3, line := 1, column := 4 }
+#guard tokenStart (tokenizeTree "[a\r\nb]") 3 ==
+  some { offset := 4, line := 2, column := 1 }
 
 end FrontendTest
