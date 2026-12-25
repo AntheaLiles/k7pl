@@ -161,7 +161,7 @@ block_extension Block.theorem (info : ThmInfo) where
           out := out.push html%{<div class="k7-proof"><div class="k7-proof-head">Esquisse de preuve</div>{← s.content.mapM goB}<span class="k7-qed">□</span></div>}
         | "title" => pure ()
         | _ => out := out.push html%{<div>{← s.content.mapM goB}</div>}
-      pure html%{<div class="k7-theorem" {st.htmlId id}>{Html.ofArray out}</div>}
+      pure html%{<div class="k7-theorem" {...st.htmlId id}>{Html.ofArray out}</div>}
   toTeX := some fun goI goB id data contents => do
     match fromJson? (α := StatementInfo) data with
     | .error e => reportError e; pure .empty
