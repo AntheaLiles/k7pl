@@ -92,14 +92,18 @@ sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est
 ::::
 
 Ce contrat ne redéfinit pas les règles de réduction ci-dessous : il précise l'interface dans laquelle elles devront être
-représentées. Les règles pures relèvent de $`\mathsf{int}`. Une opération qui ajoute un événement à $`\tau`, y
-compris $`\mathbf{tick}` et $`\mathsf{move}`, porte une étiquette $`\mathsf{effect}(e)` ; le coût de
-$`\mathbf{tick}` n'est pas, à lui seul, un temps physique écoulé. Les règles $`\mathsf{send}` et $`\mathsf{guard}`
-portent les étiquettes de communication, tandis que $`\mathsf{spawn}`, $`\mathsf{new}` et $`\mathsf{free}`
-portent les étiquettes de cycle de vie ou de ressource. La défaillance de $`\mathsf{try}` est une action de
-l'environnement ; la déclassification conserve sa propre étiquette même si la règle actuelle n'ajoute pas d'événement
-à la trace. $`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte
-précise que la durée d'attente est comptée dans la traduction, non par cette relation.
+représentées. Les réductions pures, les éliminations de $`\mathsf{at}`, $`\mathsf{when}`, $`\mathsf{at}_n`, la
+découpe $`\mathsf{slice}`, le succès de $`\mathsf{try}` et les réductions structurelles relèvent de
+$`\mathsf{int}`. Les contextes d'évaluation préservent l'étiquette du pas qu'ils relèvent ; les étapes sous
+$`\mathsf{scoped}_f` héritent de l'étiquette du sous-calcul, tandis que la clôture du gestionnaire est interne si
+elle n'ajoute aucun événement. Une opération qui ajoute un événement à $`\tau`, y compris $`\mathbf{tick}` et
+$`\mathsf{move}`, porte une étiquette $`\mathsf{effect}(e)` ; le coût de $`\mathbf{tick}` n'est pas, à lui
+seul, un temps physique écoulé. Les règles $`\mathsf{send}` et $`\mathsf{guard}` portent les étiquettes de
+communication, tandis que $`\mathsf{spawn}`, $`\mathsf{new}` et $`\mathsf{free}` portent les étiquettes de
+cycle de vie ou de ressource. La défaillance de $`\mathsf{try}` est une action de l'environnement ; la
+déclassification conserve sa propre étiquette même si la règle actuelle n'ajoute pas d'événement à la trace.
+$`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte précise que
+la durée d'attente est comptée dans la traduction, non par cette relation.
 
 Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
 actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
