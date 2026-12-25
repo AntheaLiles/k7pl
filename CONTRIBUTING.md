@@ -17,8 +17,10 @@ By participating, you accept the [code of conduct](CODE_OF_CONDUCT.md).
 
 ```sh
 git clone https://github.com/AntheaLiles/k7pl.git && cd k7pl
-lake exe cache get   # precompiled Mathlib binaries (elan installs the right Lean version)
+lake exe cache get   # root workspace; elan installs Lean 4.36.0
 lake build && lake test
+(cd proofs && lake exe cache get && lake build)
+(cd spec/formal-chain && lake build)
 pip install reuse && reuse lint
 ```
 
