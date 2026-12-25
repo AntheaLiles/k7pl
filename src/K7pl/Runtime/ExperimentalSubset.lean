@@ -109,16 +109,12 @@ theorem successor_complete {expression next : Expr}
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
   | addRight left child ih =>
-      have mapped := congrArg
-        (Option.map (fun next => Expr.add (.integer left) next)) ih
-      simpa [successor?] using mapped
+      cases right <;> simp_all [successor?]
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
   | lessThanRight left child ih =>
-      have mapped := congrArg
-        (Option.map (fun next => Expr.lessThan (.integer left) next)) ih
-      simpa [successor?] using mapped
+      cases right <;> simp_all [successor?]
   | selectTrue => rfl
   | selectFalse => rfl
   | selectCondition child ih =>
@@ -316,9 +312,9 @@ theorem progress {expression : Expr} {ty : ValueType}
       intro ty typed
       cases typed with
       | add leftTyped rightTyped =>
-          rcases ihLeft .int leftTyped with leftValue | ⟨leftNext, leftStep⟩
+          rcases ihLeft leftTyped with leftValue | ⟨leftNext, leftStep⟩
           · rcases valueIntOfTyped leftTyped leftValue with ⟨n, rfl⟩
-            rcases ihRight .int rightTyped with rightValue | ⟨rightNext, rightStep⟩
+            rcases ihRight rightTyped with rightValue | ⟨rightNext, rightStep⟩
             · rcases valueIntOfTyped rightTyped rightValue with ⟨m, rfl⟩
               exact Or.inr ⟨.integer (n + m), .addRoot n m⟩
             · exact Or.inr ⟨.add (.integer n) rightNext, .addRight n rightStep⟩
@@ -338,7 +334,7 @@ theorem progress {expression : Expr} {ty : ValueType}
       intro ty typed
       cases typed with
       | select conditionTyped consequentTyped alternativeTyped =>
-          cases ihCondition .bool conditionTyped with
+          cases ihCondition conditionTyped with
           | inl conditionValue =>
               rcases valueBoolOfTyped conditionTyped conditionValue with ⟨b, rfl⟩
               cases b with
