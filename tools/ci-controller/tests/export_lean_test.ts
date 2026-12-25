@@ -45,7 +45,7 @@ async function fixture(): Promise<
   await Deno.mkdir(`${ws}/src/k/.build/kompiled`, { recursive: true });
   await Deno.writeTextFile(
     `${ws}/lean-toolchain`,
-    "leanprover/lean4:v4.34.0\n",
+    "leanprover/lean4:v4.36.0\n",
   );
   return { ws, tmp, cleanup: () => Deno.remove(tmp, { recursive: true }) };
 }
@@ -65,7 +65,7 @@ Deno.test("export_lean overwrites the toolchain, records the file list, and writ
     assertEquals(result.packageDir, `${tmp}/klean-output/k7pl2lean`);
     assertEquals(
       await Deno.readTextFile(`${result.packageDir}/lean-toolchain`),
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     assertEquals(result.files.length, EXPECTED_KLEAN_FILES.length);
     const recorded = await Deno.readTextFile(
@@ -76,12 +76,12 @@ Deno.test("export_lean overwrites the toolchain, records the file list, and writ
       await Deno.readTextFile(
         `${ws}/.formal-chain-evidence/klean-toolchain.txt`,
       ),
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     const summaryText = await Deno.readTextFile(summary);
     assertStringIncludes(summaryText, "## Generated Klean package\n");
     assertStringIncludes(summaryText, "## Generated toolchain\n");
-    assertStringIncludes(summaryText, "leanprover/lean4:v4.34.0\n");
+    assertStringIncludes(summaryText, "leanprover/lean4:v4.36.0\n");
     // Deliberate deviation: no literal backslash-n from the old '%s\\n'.
     assert(!summaryText.includes("\\n"), JSON.stringify(summaryText));
   } finally {
