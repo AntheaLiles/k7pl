@@ -13,15 +13,18 @@ set -euo pipefail
 lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 lake build
 lake test
+lake check
 
 (
   cd proofs
   lake exe cache get || echo "::warning::Proofs Mathlib cache unavailable, full rebuild ahead"
   lake build K7PLProofs
+  lake check
 )
 
 (
   cd spec/formal-chain
   lake exe cache get || echo "::warning::Formal-chain Mathlib cache unavailable, full rebuild ahead"
   lake build
+  lake check
 )
