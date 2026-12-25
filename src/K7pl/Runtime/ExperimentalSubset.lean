@@ -98,6 +98,37 @@ def successor? : Expr → Option Expr
   | .select condition consequent alternative =>
       (successor? condition).map (fun condition' => .select condition' consequent alternative)
 
+/--
+Every relational small-step transition is produced by the executable successor.
+This is completeness of the executable one-step function with respect to Step.
+-/
+theorem successor_complete {expression next : Expr}
+    (step : Step expression next) : successor? expression = some next := by
+  induction step with
+  | addRoot left right => rfl
+  | addLeft child ih =>
+      cases child <;> simp_all [successor?]
+  | addRight left child ih =>
+      simp [successor?, ih]
+  | lessThanRoot left right => rfl
+  | lessThanLeft child ih =>
+      cases child <;> simp_all [successor?]
+  | lessThanRight left child ih =>
+      simp [successor?, ih]
+  | selectTrue => rfl
+  | selectFalse => rfl
+  | selectCondition child ih =>
+      cases child <;> simp_all [successor?]
+
+/-- The relational small-step semantics is deterministic on this subset. -/
+theorem step_deterministic {expression first second : Expr}
+    (firstStep : Step expression first) (secondStep : Step expression second) :
+    first = second := by
+  have firstResult := successor_complete firstStep
+  have secondResult := successor_complete secondStep
+  have sameResults : some first = some second := firstResult.symm.trans secondResult
+  exact Option.some.inj sameResults
+
 /-- The executable big-step evaluator for the restricted subset. -/
 def evaluate : Expr → Option Value
   | .integer n => some (.integer n)
