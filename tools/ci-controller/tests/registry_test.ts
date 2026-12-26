@@ -61,7 +61,10 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   assert(byId.get("tla-models")!.excludes.includes("models/veil/"));
   assertEquals(byId.get("veil-models")!.roots, ["models/veil/"]);
   assertEquals(byId.get("veil-models")!.impactSurfaces, ["tla_model_check"]);
-  assertEquals(byId.get("veil-models")!.requiredChecks, ["veil-model-check"]);
+  assertEquals(byId.get("veil-models")!.requiredChecks, [
+    "veil-model-check",
+    "tla-veil-differential",
+  ]);
   assertEquals(
     registry.stageById.get("veil-model-check")!.component,
     "veil-models",
@@ -74,6 +77,16 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   assertEquals(
     registry.stageById.get("tla-veil-differential")!.requires,
     ["tla-model-check", "veil-model-check"],
+  );
+  assert(
+    byId.get("veil-models")!.readInputs.some((input) =>
+      input.path === "models/TLC-PROFILES.json"
+    ),
+  );
+  assert(
+    byId.get("veil-models")!.readInputs.some((input) =>
+      input.path === "scripts/ci/compare_tla_veil_evidence.py"
+    ),
   );
   // Read-by rules, now declared: python tests read wiki/assurance.md
   // and src/, the lean build reads SpecExt index files and Compliance.
