@@ -165,3 +165,37 @@ The machine-readable inventory `tests/type-constructor-inventory.json` records t
 Grades, effects and the tagged `TypeArgument` union are tracked separately and are not double-counted as productions of those three strata. The regression test `tests/python/test_type_constructor_inventory.py` checks the inventory against the corresponding inductive declarations in `src/K7pl/Language/Syntax.lean`.
 
 This is a structural drift guard only. It does not define the concrete syntax of grades/effects, binders, abbreviations or type applications; it does not implement a type parser, normalization or type checking. In particular, the normative distinction between productions and abbreviations in `TypeGrammar.lean` must be preserved by any future parser. P3.2 is complete only as an inventory task; the type-parser obligation remains open.
+
+## 12. Explicit concrete-syntax mapping gap — P3 gate
+
+The 50 entries in `tests/term-constructor-inventory.json` are **abstract core
+productions**, not concrete C5 input forms. The inventory now records this
+distinction per constructor. At the current baseline, all 50 entries have
+`surface_status = not-specified`, null concrete production/source,
+`elaboration_status = not-specified`, null elaboration rule, and
+`evidence_level = none`. These values are deliberate negative knowledge:
+they prevent an abstract notation such as `(v, v)` or `c.i` from being
+mistaken for a parser grammar or a proven C5 desugaring.
+
+A constructor mapping may advance only with all of the following evidence:
+
+1. a finite, unambiguous concrete production (or an explicit statement that
+   the form is not directly surface-expressible);
+2. a normative source location in C2/C3/C5, or a separately reviewed language
+   design decision where the normative text is silent;
+3. a deterministic elaboration rule naming the target core constructor(s);
+4. positive and negative parser/elaborator fixtures;
+5. a stated evidence level. Tests establish implementation behaviour, not
+   semantic preservation; the latter requires a separate theorem and proof.
+
+The machine-readable contract distinguishes `none`, `documentary`,
+`tested` and `proved`. It does not permit the inventory to infer a concrete
+form from the typography of the abstract grammar. The regression test checks
+that all 50 entries remain explicitly ungrounded until evidence is supplied.
+This is a baseline assertion, not a claim that the mappings can never be
+specified.
+
+This gate is separate from the six C5 elaboration families and the specialised
+notation inventory: a family-level example does not discharge a
+constructor-level mapping obligation. It is also separate from
+`ERR-TOP-001`, which remains an unresolved normative conflict.

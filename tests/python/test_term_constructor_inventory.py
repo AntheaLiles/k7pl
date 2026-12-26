@@ -67,3 +67,23 @@ def test_inventory_tags_and_lean_constructors_exist_in_the_canonical_ast():
         assert f"| {row['lean_constructor']} " in block or (
             f"| {row['lean_constructor']}" in block
         )
+
+
+def test_concrete_surface_mapping_gap_is_explicit_for_every_core_production():
+    inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
+    contract = inventory["surface_mapping_contract"]
+    assert contract["status"] == "not-specified-for-all-core-productions"
+    assert contract["completion_rule"]
+    assert contract["allowed_evidence_level"] == [
+        "none", "documentary", "tested", "proved"
+    ]
+
+    rows = inventory["constructors"]
+    assert len(rows) == 50
+    for row in rows:
+        assert row["surface_status"] == "not-specified", row["tag"]
+        assert row["surface_production"] is None, row["tag"]
+        assert row["surface_source"] is None, row["tag"]
+        assert row["elaboration_status"] == "not-specified", row["tag"]
+        assert row["elaboration_rule"] is None, row["tag"]
+        assert row["evidence_level"] == "none", row["tag"]
