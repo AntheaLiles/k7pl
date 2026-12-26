@@ -435,7 +435,7 @@ class TagTests(unittest.TestCase):
         check_tags(REAL_MANIFEST, recording)
         direct_urls = {p["url"] for p in REAL_MANIFEST["packages"] if p["inherited"] is False}
         self.assertEqual(set(queried), direct_urls)
-        self.assertEqual(len(queried), 3)
+        self.assertEqual(len(queried), 4)
 
     def queried_by(self, manifest):
         """Run `check_tags` with a recording double; return (errors, [(url, tag), ...])."""
@@ -461,7 +461,7 @@ class TagTests(unittest.TestCase):
                 errors, queried = self.queried_by(manifest_with(inputRev=tag))
                 self.assertTrue(any("not a plain tag name" in e for e in errors), errors)
                 self.assertNotIn(tag, [queried_tag for _, queried_tag in queried])
-                self.assertEqual(len(queried), 2)
+                self.assertEqual(len(queried), 3)
 
     def test_default_query_uses_an_argument_list_with_both_ref_forms(self):
         completed = mock.Mock(stdout=f"{'a' * 40}\trefs/tags/v1\n")
