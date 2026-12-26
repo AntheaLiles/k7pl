@@ -40,10 +40,10 @@ class TlcEvidenceParserTests(unittest.TestCase):
 
     def test_positive_log_records_verdict_and_state_counts(self) -> None:
         path = self.write_log(
-            "Checking 2 branches of temporal properties ...\\n"
-            "Finished checking temporal properties.\\n"
-            "Model checking completed. No error has been found.\\n"
-            "12 states generated, 6 distinct states found, 0 states left on queue.\\n"
+            "Checking 2 branches of temporal properties ...\n"
+            "Finished checking temporal properties.\n"
+            "Model checking completed. No error has been found.\n"
+            "12 states generated, 6 distinct states found, 0 states left on queue.\n"
         )
         try:
             result = parse_tlc_positive(path)
@@ -56,8 +56,8 @@ class TlcEvidenceParserTests(unittest.TestCase):
 
     def test_positive_log_without_temporal_check_is_rejected(self) -> None:
         path = self.write_log(
-            "Model checking completed. No error has been found.\\n"
-            "12 states generated, 6 distinct states found, 0 states left on queue.\\n"
+            "Model checking completed. No error has been found.\n"
+            "12 states generated, 6 distinct states found, 0 states left on queue.\n"
         )
         try:
             with self.assertRaisesRegex(SystemExit, "temporal-property checking marker"):
@@ -67,9 +67,9 @@ class TlcEvidenceParserTests(unittest.TestCase):
 
     def test_positive_log_without_temporal_completion_is_rejected(self) -> None:
         path = self.write_log(
-            "Checking 2 branches of temporal properties ...\\n"
-            "Model checking completed. No error has been found.\\n"
-            "12 states generated, 6 distinct states found, 0 states left on queue.\\n"
+            "Checking 2 branches of temporal properties ...\n"
+            "Model checking completed. No error has been found.\n"
+            "12 states generated, 6 distinct states found, 0 states left on queue.\n"
         )
         try:
             with self.assertRaisesRegex(SystemExit, "did not finish temporal-property checking"):
@@ -79,8 +79,8 @@ class TlcEvidenceParserTests(unittest.TestCase):
 
     def test_zero_temporal_branches_are_rejected(self) -> None:
         path = self.write_log(
-            "Checking 0 branches of temporal properties ...\\n"
-            "Finished checking temporal properties.\\n"
+            "Checking 0 branches of temporal properties ...\n"
+            "Finished checking temporal properties.\n"
         )
         try:
             with self.assertRaisesRegex(SystemExit, "no temporal-property branches"):
