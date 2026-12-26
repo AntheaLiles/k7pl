@@ -44,6 +44,25 @@ def tests : List (String × Bool) :=
       match readProgram "[f (g]" with
       | .error failure => failure.span.start.offset == 5
       | .ok _ => false),
+   ("leading sigils are interpreted without rewriting embedded sigils",
+      let p : Span := { start := { offset := 0, line := 1, column := 1 },
+        stop := { offset := 17, line := 1, column := 18 } }
+      atomHead? .calculation (.atom .symbol "?increment-bounded" p) ==
+          some (.attribute .precondition "increment-bounded") &&
+      atomHead? .calculation (.atom .symbol ":state" p) ==
+          some (.attribute .label "state") &&
+      atomHead? .calculation (.atom .symbol "name@domain" p) ==
+          some (.plain "name@domain") &&
+      atomHead? .pattern (.atom .symbol "@message" p) ==
+          some (.capture "message") &&
+      atomHead? .literal (.atom .symbol "@message" p) ==
+          some (.plain "@message") &&
+      atomHead? .pattern (.atom .symbol "@" p) ==
+          some (.plain "@") &&
+      atomHead? .calculation (.atom .symbol "#tag" p) ==
+          some (.attribute .hashAttribute "tag") &&
+      atomHead? .calculation (.atom .symbol "!ensures" p) ==
+          some (.attribute .postcondition "ensures")),
    ("delimiter interpretation depends on syntactic position",
       delimiterMeaning .calculation .square == .phaseBoundary .square &&
       delimiterMeaning .binding .square == .structural .square &&
@@ -72,6 +91,10 @@ def tests : List (String × Bool) :=
           | _ => false
       | .error _ => false)]
 
+#guard atomHead? .calculation (.atom .symbol "?increment-bounded" default) ==
+  some (.attribute .precondition "increment-bounded")
+#guard atomHead? .pattern (.atom .symbol "@message" default) == some (.capture "message")
+#guard atomHead? .literal (.atom .symbol "@message" default) == some (.plain "@message")
 #guard delimiterMeaning .calculation .square == .phaseBoundary .square
 #guard delimiterMeaning .binding .square == .structural .square
 #guard delimiterMeaning .pattern .brace == .structural .brace
