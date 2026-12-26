@@ -373,6 +373,16 @@ components:
       - lake-manifest.json
       - lean-toolchain
       - models/veil/
+      - tools/ci-controller/src/safety_profiles.ts
+      - models/K7PLMemoryCapabilities.tla
+      - models/K7PLReactivePipeline.tla
+      - models/TLA07-CapabilityLifetime.cfg
+      - models/TLA07-GenerationWrapControl.cfg
+      - models/TLA07-StaleAccessControl.cfg
+      - models/TLA07-RevocationRestoreControl.cfg
+      - models/TLA12-ReactivePipeline.cfg
+      - models/TLA12-UnauthorizedDOMWriteControl.cfg
+      - models/TLA12-ApplyAfterRevocationControl.cfg
       - models/K7PLScheduler.tla
       - models/K7PLReplicaConvergence.tla
       - models/TLA15-ConnectedGSet.cfg
@@ -409,9 +419,9 @@ components:
     allowed_claim_classes:
       - verification
     notes:
-      - "The Veil DSL pilot is a finite-state verification translation of TLA-03 and TLA-15; it emits verification evidence only, never proof claims."
+      - "The Veil DSL pilot is a finite-state verification translation of TLA-03, TLA-07, TLA-12 and TLA-15; it emits verification evidence only, never proof claims."
       - "The model suite reads the registered modules and configurations. Changing either reruns the TLC and Veil checks."
-      - "The pilot covers TLA-03 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The pilot covers TLA-03, TLA-07, TLA-12 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
       - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects

@@ -3,6 +3,12 @@
 // SPDX-License-Identifier: CECILL-2.1
 
 import { parseTlaProfiles } from "./tla_model_check.ts";
+import {
+  safetyFamilies,
+  safetyInputs,
+  safetyOutcomes,
+  witness,
+} from "./safety_profiles.ts";
 
 export const pilots = [
   {
@@ -59,7 +65,11 @@ function count(text: string): number {
   return n;
 }
 
-export function tlcResult(log: string, invariant?: string) {
+export function tlcResult(
+  log: string,
+  invariant?: string,
+  temporal = true,
+) {
   const counts = /([\d,]+) states generated, ([\d,]+) distinct states found/g;
   const last = [...log.matchAll(counts)].at(-1);
   check(last, "missing TLC state counts");
@@ -81,6 +91,11 @@ export function tlcResult(log: string, invariant?: string) {
       distinct,
     };
   }
+  const pass = "Model checking completed. No error has been found.";
+  if (!temporal) {
+    check(!log.includes("Error:") && log.includes(pass), "TLC failed");
+    return { verdict: "pass", generated, distinct };
+  }
   const start = /Checking (?:([\d,]+) branches of )?temporal properties/;
   const match = start.exec(log);
   check(match, "missing TLC liveness start");
@@ -89,7 +104,6 @@ export function tlcResult(log: string, invariant?: string) {
     match.index,
   );
   check(finish >= 0, "unfinished TLC liveness");
-  const pass = "Model checking completed. No error has been found.";
   check(!log.includes("Error:") && log.includes(pass, finish), "TLC failed");
   return {
     verdict: "pass",
@@ -237,6 +251,11 @@ function sourceFiles() {
       "models/" + p.negative + ".cfg",
     );
   }
+  for (const f of safetyFamilies) {
+    files.push("models/veil/" + f.lean + ".lean");
+    files.push("models/" + f.module + ".tla");
+    for (const [id] of f.cases) files.push("models/" + id + ".cfg");
+  }
   return files;
 }
 
@@ -287,6 +306,23 @@ async function observations(dir: string, p: Pilot) {
 const nameOf = (path: string) => path.split("/").at(-1) as string;
 const native = "native-cvc5-artifacts.sha256";
 
+type Family = typeof safetyFamilies[number];
+
+async function safetyRecord(dir: string, f: Family) {
+  const local = (file: string) => read(dir + "/" + file);
+  const configs = safetyInputs(f, local);
+  const file = f.lean + ".log";
+  return {
+    lean: f.lean,
+    module: f.module,
+    configs,
+    fairness: "none",
+    deadlock_check: false,
+    outcomes: safetyOutcomes(f, local(file)),
+    log_sha256: await digest(dir + "/" + file),
+  };
+}
+
 async function record(dir: string) {
   await Deno.mkdir(dir, { recursive: true });
   const dirName = ".lake/packages/cvc5/cvc5-Linux-x86_64-static";
@@ -309,11 +345,12 @@ async function record(dir: string) {
   }
   const files = [...Deno.readDirSync("models/veil")];
   const lean = files.map((f) => f.name).filter((f) => f.endsWith(".lean"));
-  const expected = pilots.map((p) => p.lean + ".lean");
+  const all = [...pilots, ...safetyFamilies];
+  const expected = all.map((p) => p.lean + ".lean");
   equal(lean.sort(), expected.sort(), "registered Veil models");
   const models = [];
-  for (const p of pilots) {
-    verifySource(p);
+  for (const p of all) {
+    if ("property" in p) verifySource(p);
     const file = p.lean + ".log";
     names.push(file);
     const args = ["env", "lean", "models/veil/" + p.lean + ".lean"];
@@ -322,10 +359,11 @@ async function record(dir: string) {
     await Deno.writeFile(dir + "/" + file, output.stdout);
     console.log(read(dir + "/" + file));
     check(output.success, p.lean);
-    models.push(await observations(dir, p));
+    if ("property" in p) models.push(await observations(dir, p));
+    else models.push(await safetyRecord(dir, p));
   }
   const meta = {
-    schema_version: 2,
+    schema_version: 3,
     run: identity(),
     attempt: Deno.env.get("GITHUB_RUN_ATTEMPT") ?? "1",
     lean: version("lean"),
@@ -365,7 +403,7 @@ async function compare(tlc: string, veil: string, out: string) {
   const t = await verify(tlc);
   const v = await verify(veil);
   const meta = JSON.parse(read(v("metadata.json")));
-  equal(meta.schema_version, 2, "schema");
+  equal(meta.schema_version, 3, "schema");
   equal(meta.run, identity(), "CI run and commits");
   equal(meta.veil, revision("veil"), "Veil");
   equal(meta.cvc5, revision("cvc5"), "CVC5 wrapper");
@@ -386,7 +424,8 @@ async function compare(tlc: string, veil: string, out: string) {
     }
   }
   const profiles = [];
-  equal(meta.models.length, pilots.length, "pilot count");
+  const size = pilots.length + safetyFamilies.length;
+  equal(meta.models.length, size, "pilot count");
   for (const [i, p] of pilots.entries()) {
     verifySource(p);
     v(p.lean + ".log");
@@ -416,6 +455,32 @@ async function compare(tlc: string, veil: string, out: string) {
         veil: positive
           ? model.verdict
           : { actions: model.actions, invariant: p.invariant },
+        verdicts_match: true,
+      });
+    }
+  }
+  for (const [index, f] of safetyFamilies.entries()) {
+    v(f.lean + ".log");
+    const model = await safetyRecord(veil, f);
+    equal(model, meta.models[pilots.length + index], f.lean);
+    for (const [i, cfg] of model.configs.entries()) {
+      const { id, invariant } = cfg;
+      const rows = registry.filter((r) => r.config === id + ".cfg");
+      check(rows.length === 1 && rows[0].module === f.module, id);
+      const row = rows[0];
+      equal(row.kind, invariant ? "negative" : "positive", id);
+      if (row.kind === "negative") equal(row.expectedInvariant, invariant, id);
+      const file = t(row.label + ".log");
+      const log = read(file);
+      const result = tlcResult(log, invariant, false);
+      const outcome = model.outcomes[i];
+      if (!invariant) equal(result.distinct, outcome.distinct, id);
+      profiles.push({
+        id,
+        tlc: result,
+        tlc_actions: invariant ? witness(log, false, invariant) : [],
+        log_sha256: await digest(file),
+        veil: outcome,
         verdicts_match: true,
       });
     }

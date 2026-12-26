@@ -148,7 +148,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          deno run --allow-read --allow-write --allow-env tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
+          deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
           lake exe sbomAudit lake-manifest.json "$RUNNER_TEMP/k7pl-lake.spdx.json" > "$RUNNER_TEMP/k7pl-sbom-audit.json"
           deno run --allow-read --allow-write --allow-run=lake --allow-env=GITHUB_ACTIONS,GITHUB_EVENT_PATH,RUNNER_TEMP,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,GITHUB_WORKFLOW,GITHUB_SHA,GITHUB_STEP_SUMMARY tools/ci-controller/src/sbom_evidence.ts --report "$RUNNER_TEMP/k7pl-sbom-audit.json" --manifest lake-manifest.json --sbom "$RUNNER_TEMP/k7pl-lake.spdx.json" --output "$RUNNER_TEMP/k7pl-sbom-evidence.json"
 
