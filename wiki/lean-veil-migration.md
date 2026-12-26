@@ -147,38 +147,64 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - Existing fixtures include lexical classes, valid/invalid layer nesting, refusal codes, delimiter recovery, comments, disabled trees, multiline strings and line-specific diagnostics. They should become parser conformance fixtures with expected AST/token spans and exact diagnostic codes/messages, not be treated as proof of full grammar coverage.
 - Therefore P3 must separate at least two deliverables: (1) a source reader/tokenizer and layer/refusal frontend matching `lexicon/syntax/`; (2) a parser/elaborator for the normative term/type grammar. Define a shared AST and source-span contract before implementing either. Keep K as differential oracle until those contracts and coverage are reviewed.
 
-### Phase 3 — Lean-native language definition and frontend
-- [x] Reconcile the constructor count: the complete grammar has 50 concrete productions (13 values and 37 computations); C3 governs 49 (13 values and 36 computations), while `fixPoint` is governed separately by C2. `Language.Syntax` preserves this provenance and checks the 13/36/1/49/50 cardinalities. This closes the inventory arithmetic only, not the surface grammar or elaborator.
+### Phase 3 — Migrate the existing K syntax readers to Lean
 
-- [ ] Define the grammar inventory from lexicon/ and the normative specification; record every production, token, precedence rule, lexical boundary, refusal and diagnostic.
-- [ ] Preserve lexicon/ and its meaningful directory structure. Decide file-by-file which K source remains a historical reference, which content becomes a language-neutral grammar artefact, and which obsolete K-only syntax is retired.
-- [ ] Implement the lexer/token model in Lean with source spans and deterministic error reporting.
-- [ ] Implement a grammar-based/tree parser in Lean.
-- [ ] Implement the independent sequential/stream reader if the current two-reader assurance contract remains applicable; do not replace two independent algorithms with aliases to one parser.
-- [ ] Define the canonical inductive AST and elaboration pipeline.
-- [ ] Define pretty-printing/round-trip properties and malformed-input refusal behaviour.
-- [ ] Port all positive and negative parser/layer fixtures; add property-based generation with Plausible where useful.
-- [ ] Differentially compare old K readers/checkers and Lean readers over the frozen corpus before retiring the old path.
-- [ ] Preserve diagnostic positions and update syntax documentation and examples.
+**Scope correction (2026-12-26):** P3 migrates the K Framework syntax/reader definitions that already exist under `lexicon/syntax/`. It does not implement a general K7PL parser, the complete normative language grammar, the 50-constructor core AST, macro expansion, or a new frontend architecture. Preserve the existing `lexicon/` directory hierarchy and all source files; do not rename, move, split or replace its `syntax/`, `lexemes/` or `models/` structure.
 
-**Exit gate:** parser conformance and negative-input behaviour are evidenced; all maintained language examples parse identically or have reviewed, documented semantic changes.
+Source-to-Lean correspondence:
 
-### Phase 4 — Lean-native operational semantics and runtime
-- [ ] Separate the first pure arithmetic/Boolean fragment from the full configuration semantics; complete both directions of the relational-step/executable-successor correspondence before claiming agreement.
+| Existing K source | Required Lean responsibility | Current evidence |
+|---|---|---|
+| `lexicon/syntax/layers.k` | Three delimiter classes, recursive layer grammar and admitted nesting relation | Initial relation and recursive reader in `src/K7pl/Frontend/LayeredText.lean` |
+| `lexicon/syntax/crossings.k` | Three forbidden nested-layer cases and their stable refusal codes | `nestingCode`, tree diagnostics and stream diagnostics in `LayeredText.lean` |
+| `lexicon/syntax/reader.k` | Top-level expression forest and distinct Train token class | Generic node forest and atom classes exist; complete K grammar equivalence remains unverified |
+| `lexicon/syntax/tokens.k` | Symbol, Train, Number, String, comment, semicolon and source-boundary rules | Initial tree token pass and lexical classifiers in `LayeredText.lean` |
+| `lexicon/syntax/stream.k` | Independent sequential scanner, including disabled-opening markers | Independent `tokenizeStream` exists |
+| `lexicon/syntax/balance.k` | Stack-based delimiter recovery, source lines and DLM refusals | `readStream` and `consumeClose` exist |
+| `lexicon/syntax/refusals.k` | Recursive layer-refusal traversal and diagnostic order | Tree-reader refusal collection exists |
+| `lexicon/syntax/codes.k` | Stable refusal identifiers and French messages | `DiagnosticCode.code` and `DiagnosticCode.message` exist |
 
-- [ ] Inventory every K cell, configuration item, rewrite rule, evaluation context, strategy and side condition used by the K7PL K definitions and executable workflows.
-- [ ] Define typed Lean configuration structures and explicit state components.
-- [ ] Define the relational small-step semantics as the canonical transition relation.
-- [ ] Define executable successor generation and evaluation; prove agreement with the relation or document and test any intentionally partial executable procedure.
-- [ ] Define evaluation contexts/strategy and distinguish deterministic evaluation from nondeterministic protocol transitions.
-- [ ] Encode local rewrite rules and configuration updates without hidden implicit cell-framing assumptions.
-- [ ] Define typing, grades, effects, capabilities, memory ownership, budgets and resource accounting in the semantic layer where the normative language requires them.
-- [ ] Prove preservation/progress and resource/capability invariants to the extent justified by the current language design; record unproved obligations explicitly.
-- [ ] Reimplement the concrete CLI/runtime behaviour required by K7PL tests; avoid claiming full K backend equivalence where K7PL only uses a subset.
-- [ ] Differentially execute the frozen K example corpus and Lean evaluator; compare outputs, failures and traces.
-- [ ] Remove K compilation/runtime only after all active consumers are migrated and evidence has been reviewed.
+- [x] Preserve the original `lexicon/` hierarchy and retain the K source files as migration references.
+- [x] Record the file-by-file source inventory and initial correspondence in `lexicon/INVENTORY.md`.
+- [x] Implement the initial Lean tree scanner/parser, source positions, nested-group representation and layer-refusal relation in the existing `K7pl.Frontend.LayeredText` module.
+- [x] Implement a separate sequential token pass and stack-based delimiter diagnostics in that same module.
+- [x] Add representative Lean regression cases for nesting, strings, comments, numeric tokens, glyph trains, disabled groups, source positions and delimiter recovery.
+- [ ] Audit every production and lexical boundary in the eight K syntax files against the Lean implementation; record exact matches, intentional differences and unresolved source ambiguities.
+- [ ] Port and run the complete frozen K fixture/probe corpus against Lean; compare acceptance, refusal codes, diagnostic ordering, source locations and messages.
+- [ ] Add file-driven differential tests that invoke the K reference readers and the Lean readers on the same corpus. Keep K as the oracle until this comparison is accepted.
+- [ ] Add property tests only for properties justified by the K definitions (for example token span monotonicity, balanced-input acceptance and reader agreement where the source contract requires it).
+- [ ] Resolve or explicitly disposition K-source proposals/ambiguities before claiming exact equivalence; do not silently choose a lexical rule.
+- [ ] Keep `Surface.lean`, the 50-constructor normative AST inventory and any broader K7PL grammar/elaboration work outside this phase's acceptance gate. Do not expand them as part of this K Framework migration.
 
-**Exit gate:** the Lean semantics is the single maintained operational definition; executable behaviour is connected to it; K is no longer required for maintained tests or runtime.
+**Current assessment:** P3 is partially implemented, not complete. The initial Lean reader is real code with tests, but it has not yet been shown equivalent to all K syntax modules and fixtures. A green build alone cannot close P3.
+
+**Exit gate:** every maintained K syntax rule and fixture in `lexicon/syntax/` has a reviewed Lean counterpart or an explicit disposition; differential tests establish agreement on the frozen corpus, including negative inputs and diagnostics. The original `lexicon/` structure remains unchanged.
+
+### Phase 4 — Migrate the existing K lexeme semantics to Lean
+
+**Scope correction (2026-12-26):** P4 migrates the executable K definitions in `lexicon/lexemes/`, not the complete K7PL runtime or every normative feature in the specification. Do not introduce a new runtime architecture or expand into unrelated effects, actors, capabilities, resources or concurrency unless a maintained K definition actually requires them.
+
+Source-to-Lean correspondence:
+
+| Existing K source | Required Lean responsibility | Current evidence |
+|---|---|---|
+| `lexicon/lexemes/literals.k` | Literal syntax, values and the deliberately partial `typeOf` classifier | Integer/Boolean subset exists in `src/K7pl/Runtime/ExperimentalSubset.lean`; exact coverage must be checked |
+| `lexicon/lexemes/add.k` | Prefix addition production, strictness, rewrite and partial type rule | Addition exists in the experimental subset |
+| `lexicon/lexemes/lt.k` | Prefix less-than production, strictness, rewrite and partial type rule | Less-than exists in the experimental subset |
+| `lexicon/lexemes/select.k` | Conditional production, condition-only strictness, branch rewrite and partial type rule | Conditional selection exists in the experimental subset |
+| `lexicon/lexicon.k` | Composition of the four executable lexeme modules and the K configuration | Still the K reference composition; no K retirement before differential acceptance |
+
+- [x] Implement an explicitly bounded Lean fragment for integer/Boolean literals, addition, less-than and conditional selection.
+- [x] Define relational small-step and executable successor/evaluation forms for that fragment, with the current correspondence theorems recorded in the source.
+- [ ] Compare every K production, strictness declaration, rewrite rule and partial type-classifier rule against the Lean definitions; document unsupported or undefined K cases rather than filling them by assumption.
+- [ ] Add differential execution of the frozen `lexicon/lexemes/` examples and negative cases against the K reference and Lean implementation.
+- [ ] Complete the missing direction(s) of relational-step/executable-successor correspondence and verify the exact arithmetic bounds/overflow behaviour of the K backend.
+- [ ] Preserve the condition-only strictness of `select`; test that the unchosen branch is not evaluated.
+- [ ] Verify the partial nature of `typeOf`: do not present the prototype classifier as the normative K7PL typing judgment.
+- [ ] Keep `lexicon/lexicon.k` and K execution available until the full lexeme corpus and all active consumers have passed the replacement gate.
+- [ ] Track `lexicon/models/native-boundary.k` separately as a K operational model to be handled with the model migration/refinement work; do not conflate it with the syntax reader or four lexeme modules.
+
+**Exit gate:** the Lean definitions reproduce the behaviour actually specified by the four K lexeme modules on the frozen corpus, with relational/executable agreement and explicit limits. Only then may their K execution/export consumers be retired.
 
 ### Phase 5 — Veil integration and complete model migration
 
