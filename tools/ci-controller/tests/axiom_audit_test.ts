@@ -238,9 +238,15 @@ Deno.test("repository proof escape audit can run against an isolated fixture", a
   const root = await Deno.makeTempDir();
   try {
     await Deno.mkdir(root + "/proofs");
-    await Deno.writeTextFile(root + "/proofs/Good.lean", "theorem good : True := by trivial");
+    await Deno.writeTextFile(
+      root + "/proofs/Good.lean",
+      "theorem good : True := by trivial",
+    );
     assertEquals(await auditNoProofEscapes(root), { code: 0, violations: [] });
-    await Deno.writeTextFile(root + "/proofs/Bad.lean", "theorem bad : True := by sorry");
+    await Deno.writeTextFile(
+      root + "/proofs/Bad.lean",
+      "theorem bad : True := by sorry",
+    );
     const result = await auditNoProofEscapes(root);
     assertEquals(result.code, 1);
     assert(result.violations[0].includes("proofs/Bad.lean:1:"));
