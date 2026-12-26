@@ -117,6 +117,12 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     tla_source_path = required_file(tlc_dir, "K7PLScheduler.tla")
     positive_cfg = positive_cfg_path.read_text(encoding="utf-8")
     negative_cfg = negative_cfg_path.read_text(encoding="utf-8")
+    tla_source = tla_source_path.read_text(encoding="utf-8")
+
+    require_contains(positive_cfg, "Fibres = {FibreA, FibreB}", positive_cfg_path.name)
+    require_contains(negative_cfg, "Fibres = {FibreA, FibreB}", negative_cfg_path.name)
+    require_contains(tla_source, 'pc = [f \\in Fibres |-> 0]', tla_source_path.name)
+    require_contains(tla_source, 'pc \\in [Fibres -> {0, 1}]', tla_source_path.name)
 
     for name, value in (
         ("FairPerFibre", "TRUE"),
@@ -176,6 +182,14 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
 
     copied_veil_source = required_file(veil_dir, "TLA03Scheduler.lean")
     copied_tla_source = required_file(veil_dir, "K7PLScheduler.tla")
+    veil_source = copied_veil_source.read_text(encoding="utf-8")
+    require_contains(veil_source, "fibre := Fin 2", copied_veil_source.name)
+    require_contains(veil_source, "enum ProgramCounter = {PC0, PC1}", copied_veil_source.name)
+    require_contains(
+        veil_source,
+        "enum FibreStatus = {Ready, Waiting, Terminated}",
+        copied_veil_source.name,
+    )
     copied_positive_cfg = required_file(veil_dir, "TLA03-FairScheduler.cfg")
     copied_negative_cfg = required_file(veil_dir, "TLA03-StarvationControl.cfg")
 
