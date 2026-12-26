@@ -30,8 +30,7 @@ REQUIRED_ELABORATION_FAMILIES = {
     "glyph-alias",
     "sugared-form",
     "actor-on-clause",
-    "r-expression",
-    "x-expression",
+    "r-x-expressions",
     "point-free-notation",
 }
 
@@ -115,6 +114,6 @@ def test_structural_reader_claims_match_the_current_implementation() -> None:
     assert "readSurfaceStructure" in surface
     assert "SyntacticPosition" in surface
     assert "delimiterMeaning" in surface
-    assert "Expr.atom" in surface
+    assert "| atom (atomClass : AtomClass)" in surface
     assert "trainGlyphs" in layered
     assert "classifyAtom" in layered
