@@ -110,7 +110,16 @@ cat > "$evidence_dir/metadata.json" <<EOF
     "tla_source_sha256": "$tla_sha",
     "veil_source": "models/veil/TLA03Scheduler.lean",
     "veil_source_sha256": "$model_sha",
-    "lake_manifest_sha256": "$manifest_sha"
+    "lake_manifest_sha256": "$manifest_sha",
+    "state_mapping": {
+      "fibre": {"FibreA": 0, "FibreB": 1},
+      "program_counter": {"0": "PC0", "1": "PC1"},
+      "fibre_status": {
+        "Ready": "Ready",
+        "Waiting": "Waiting",
+        "Terminated": "Terminated"
+      }
+    }
   },
   "profiles": [
     {
