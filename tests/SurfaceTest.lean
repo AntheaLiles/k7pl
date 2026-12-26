@@ -21,7 +21,7 @@ def tests : List (String × Bool) :=
               match expression with
               | .sequence .square items _ =>
                   items[0]?.map Expr.headSymbol? == some none &&
-                  items[2]?.map Expr.headSymbol? == some (some "mul")
+                  items[1]?.map Expr.headSymbol? == some (some "mul")
               | _ => false
           | none => false
       | .error _ => false),
@@ -48,7 +48,29 @@ def tests : List (String × Bool) :=
       delimiterMeaning .calculation .square == .phaseBoundary .square &&
       delimiterMeaning .binding .square == .structural .square &&
       delimiterMeaning .pattern .brace == .structural .brace &&
-      delimiterMeaning .literal .paren == .structural .paren)]
+      delimiterMeaning .literal .paren == .structural .paren),
+   ("structural surface read defers layer inclusion until context is known",
+      match readSurfaceStructure "[f (g x)]" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some (.sequence .square items _) =>
+              match items[1]? with
+              | some (.sequence .paren _ _) => true
+              | _ => false
+          | _ => false
+      | .error _ => false),
+   ("structural surface read still rejects malformed delimiters",
+      match readSurfaceStructure "[f (g]" with
+      | .error failure => failure.span.start.offset == 5
+      | .ok _ => false),
+   ("structural surface read preserves UTF-8 byte spans",
+      match readSurfaceStructure "🦊 [x]" with
+      | .ok program =>
+          match program.expressions[1]? with
+          | some (.sequence .square _ span) =>
+              span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
+          | _ => false
+      | .error _ => false)]
 
 #guard delimiterMeaning .calculation .square == .phaseBoundary .square
 #guard delimiterMeaning .binding .square == .structural .square
@@ -57,6 +79,28 @@ def tests : List (String × Bool) :=
 
 #guard match readProgram "[f (g x)]" with
   | .ok program => diagnosticCodes program.layerDiagnostics == #["ERR-TOP-001"]
+  | .error _ => false
+
+#guard match readSurfaceStructure "[f (g x)]" with
+  | .ok program =>
+      match program.expressions[0]? with
+      | some (.sequence .square items _) =>
+          match items[1]? with
+          | some (.sequence .paren _ _) => true
+          | _ => false
+      | _ => false
+  | .error _ => false
+
+#guard match readSurfaceStructure "[f (g]" with
+  | .error failure => failure.span.start.offset == 5
+  | .ok _ => false
+
+#guard match readSurfaceStructure "🦊 [x]" with
+  | .ok program =>
+      match program.expressions[1]? with
+      | some (.sequence .square _ span) =>
+          span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
+      | _ => false
   | .error _ => false
 
 #guard match readProgram "" with
