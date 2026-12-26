@@ -18,7 +18,7 @@ inputs:
       Deno version to install; the default is the version the
       CI controller is developed and tested against.
     required: false
-    default: v2.9.8
+    default: v2.9.10
 
 runs:
   using: composite
