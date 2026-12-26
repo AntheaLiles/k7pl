@@ -25,7 +25,9 @@ grep -Fq 'Violation: safety_failure (violates: NoStall)' "$log_file" || {
   exit 1
 }
 
-source_commit="${GITHUB_SHA:-$(git rev-parse HEAD)}"
+source_commit="${K7PL_HEAD_SHA:-${GITHUB_SHA:-$(git rev-parse HEAD)}}"
+verification_commit="${GITHUB_SHA:-$(git rev-parse HEAD)}"
+base_commit="${K7PL_BASE_SHA:-unknown}"
 run_id="${GITHUB_RUN_ID:-local}"
 run_attempt="${GITHUB_RUN_ATTEMPT:-1}"
 toolchain="$(cat lean-toolchain)"
@@ -51,7 +53,7 @@ manifest_sha="$(sha256sum lake-manifest.json | cut -d " " -f 1)"
 cat > "$evidence_dir/metadata.json" <<EOF
 {
   "schema_version": 1,
-  "run": {"id": "$run_id", "attempt": "$run_attempt", "source_commit": "$source_commit"},
+  "run": {"id": "$run_id", "attempt": "$run_attempt", "source_commit": "$source_commit", "verification_merge_commit": "$verification_commit", "base_commit": "$base_commit"},
   "toolchain": {"lean_toolchain": "$toolchain", "lean": "$lean_version", "lake": "$lake_version"},
   "veil": {"repository": "https://github.com/verse-lab/veil", "commit": "$veil_revision"},
   "native_solver": {
