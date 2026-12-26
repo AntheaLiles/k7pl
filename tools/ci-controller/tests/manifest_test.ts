@@ -872,10 +872,10 @@ Deno.test("a package listed only by an unverified dependency is refused", async 
   const fake = new FakeUpstream(documents);
   const errors = await checkUpstream(
     manifest,
-    new Set(["mathlib", "cslib"]),
+    new Set(["mathlib", "cslib", "veil"]),
     fake.fetch,
   );
-  assertEquals(fake.calls.length, 2);
+  assertEquals(fake.calls.length, 3);
   assert(!fake.calls.some((url) => url.includes("/verso/")));
   assertEquals(new Set(errors.map((e) => e.split(":")[0])), onlyInVerso);
 });
