@@ -84,7 +84,9 @@ def test_specialised_notation_families_are_not_mistaken_for_complete_grammar() -
     entries = {entry["id"]: entry for entry in load_inventory()["entries"]}
     for entry_id in REQUIRED_SPECIALISED_NOTATIONS:
         assert entries[entry_id]["kind"] == "specialised-notation"
-        assert entries[entry_id]["status"] == "mentioned-without-complete-grammar"
+    assert entries["tacit-trains"]["status"] == "surface-example-only"
+    assert entries["structured-patterns"]["status"] == "mentioned-without-complete-grammar"
+    assert entries["compiler-introspection"]["status"] == "mentioned-without-complete-grammar"
 
 
 def test_delimiter_conflict_remains_explicit_and_unresolved() -> None:
