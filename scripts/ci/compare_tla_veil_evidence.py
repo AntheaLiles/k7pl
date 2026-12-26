@@ -96,6 +96,16 @@ def require_config_constant(config: str, name: str, value: str, label: str) -> N
         fail(f"{label}: expected {name} = {value}")
 
 
+def load_veil_profiles(metadata: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return both named profiles or fail before any profile fields are accessed."""
+    profiles = {profile["id"]: profile for profile in metadata["profiles"]}
+    positive = profiles.get("TLA03-FairScheduler")
+    negative = profiles.get("TLA03-StarvationControl")
+    if positive is None or negative is None:
+        fail("Veil metadata does not contain both TLA-03 profiles")
+    return positive, negative
+
+
 def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     required_file(tlc_dir, "SHA256SUMS")
     subprocess.run(
@@ -205,11 +215,7 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     copied_positive_cfg = required_file(veil_dir, "TLA03-FairScheduler.cfg")
     copied_negative_cfg = required_file(veil_dir, "TLA03-StarvationControl.cfg")
 
-    veil_profiles = {profile["id"]: profile for profile in veil_metadata["profiles"]}
-    veil_positive = veil_profiles.get("TLA03-FairScheduler")
-    veil_negative = veil_profiles.get("TLA03-StarvationControl")
-    if veil_positive is None or veil_negative is None:
-        fail("Veil metadata does not contain both TLA-03 profiles")
+    veil_positive, veil_negative = load_veil_profiles(veil_metadata)
 
     hash_pairs = (
         (sha256(tla_source_path), model["tla_source_sha256"], "TLA source"),
