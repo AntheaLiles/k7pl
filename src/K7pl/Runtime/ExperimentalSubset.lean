@@ -120,25 +120,6 @@ theorem successor_complete {expression next : Expr}
   | selectCondition child ih =>
       cases child <;> simp_all [successor?]
 
-/--
-For a well-typed expression, every successful executable successor is justified
-by the relational small-step semantics. The typing premise is essential: the
-executable function is intentionally partial on ill-typed expressions.
--/
-theorem successor_sound_of_typed {expression next : Expr} {ty : ValueType}
-    (typed : HasType expression ty)
-    (result : successor? expression = some next) :
-    Step expression next := by
-  rcases progress typed with value | ⟨candidate, step⟩
-  · cases value with
-    | integer n => simp [successor?] at result
-    | boolean b => simp [successor?] at result
-  · have candidateResult := successor_complete step
-    have same : some next = some candidate := result.symm.trans candidateResult
-    have nextEq : next = candidate := Option.some.inj same
-    cases nextEq
-    exact step
-
 /-- The relational small-step semantics is deterministic on this subset. -/
 theorem step_deterministic {expression first second : Expr}
     (firstStep : Step expression first) (secondStep : Step expression second) :
@@ -362,6 +343,25 @@ theorem progress {expression : Expr} {ty : ValueType}
           | inr conditionStep =>
               rcases conditionStep with ⟨conditionNext, step⟩
               exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
+
+/--
+For a well-typed expression, every successful executable successor is justified
+by the relational small-step semantics. The typing premise is essential: the
+executable function is intentionally partial on ill-typed expressions.
+-/
+theorem successor_sound_of_typed {expression next : Expr} {ty : ValueType}
+    (typed : HasType expression ty)
+    (result : successor? expression = some next) :
+    Step expression next := by
+  rcases progress typed with value | ⟨candidate, step⟩
+  · cases value with
+    | integer n => simp [successor?] at result
+    | boolean b => simp [successor?] at result
+  · have candidateResult := successor_complete step
+    have same : some next = some candidate := result.symm.trans candidateResult
+    have nextEq : next = candidate := Option.some.inj same
+    cases nextEq
+    exact step
 
 /--
 The configuration envelope used by the normative sequential semantics is
