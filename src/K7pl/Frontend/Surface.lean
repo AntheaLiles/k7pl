@@ -196,7 +196,7 @@ def parseXExpression : Expr → Except XExpressionError XExpression
   | .sequence .paren items span =>
       match items[0]? with
       | none => .error { kind := .missingTag, span }
-      | some (.atom .symbol tag _) =>
+      | some (Expr.atom AtomClass.symbol tag _) =>
           let rest := items.extract 1 items.size
           match rest[0]? with
           | some (.sequence .square attributes _) =>
@@ -288,16 +288,22 @@ private partial def collectSourceMapEntries (path : SurfacePath) (expression : E
   }]
   if let .sequence _ items _ := expression then
     for index in [:items.size] do
-      entries := entries ++ collectSourceMapEntries
-        { indices := path.indices.push index } items[index]!
+      match items[index]? with
+      | some child =>
+          entries := entries ++ collectSourceMapEntries
+            { indices := path.indices.push index } child
+      | none => pure ()
   return entries
 
 /-- Build a source map for a top-level expression forest. -/
 private def sourceMapOfExpressions (expressions : Array Expr) : SourceMap := Id.run do
   let mut entries := #[]
   for index in [:expressions.size] do
-    entries := entries ++ collectSourceMapEntries
-      { indices := #[index] } expressions[index]!
+    match expressions[index]? with
+    | some expression =>
+        entries := entries ++ collectSourceMapEntries
+          { indices := #[index] } expression
+    | none => pure ()
   return { entries := entries }
 
 /-- Source provenance for every node in a successfully parsed program. -/

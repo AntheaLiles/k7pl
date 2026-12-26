@@ -128,6 +128,9 @@ jobs:
       - name: Check that every Lean file is built
         run: deno run --allow-read tools/ci-controller/src/lean_modules.ts
 
+      - name: Test the Deno CI controller and migration inventories
+        run: deno task test
+
       - name: Register the Lean problem matcher
         run: echo "::add-matcher::.github/lean-problem-matcher.json"
 
