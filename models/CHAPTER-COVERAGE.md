@@ -254,11 +254,11 @@ on the historical 40-profile manifest reached 37/40 expected outcomes
 (17/18 positive, 20/22 negative). The TLA job in run
 [51865595612](https://github.com/AntheaLiles/k7pl/actions/runs/51865595612)
 later reported that all 40 registered profiles matched their expected
-outcomes on predecessor head \`0f0bb06...\`. That job succeeded, but its
-workflow did not: commitlint failed and K semantics compilation remained
-in progress. The commit subject has since been corrected. None of these runs
-validates the current 48-profile manifest (21 positive, 27 negative), and no
-result is promoted to a current-head verdict.
+outcomes on predecessor head \`0f0bb06...\`. The workflow failed only at
+commitlint; K semantics compilation, Lean, Verso, PDF and the other
+verification jobs succeeded. The offending commit subject has since been
+corrected. None of these runs validates the current 48-profile manifest
+(21 positive, 27 negative), and no result is promoted to a current-head verdict.
 
 | Invariant / property | Transition that actually challenges it | Positive assumptions | Negative control | Observed TLC result | Vacuity / limit | Claim currently authorised |
 |---|---|---|---|---|---|---|
@@ -378,6 +378,8 @@ pending at last observation.
 | `tla08-early-join-snapshot` | negative | `JoinRequiresAllBranches` must be violated when the parent resumes before all branches complete | Pending TLC |
 | `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Pending TLC |
 | `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Pending TLC |
+
+The first 48-profile attempt, run [51867982409](https://github.com/AntheaLiles/k7pl/actions/runs/51867982409), failed before TLC could evaluate the eight new profiles: the config parser rejected sequence-valued constant assignments. REUSE also reported a missing SPDX header on the design note. Both issues were corrected in the next head; run [51868775888](https://github.com/AntheaLiles/k7pl/actions/runs/51868775888) is pending. No semantic counterexample was produced by those eight profiles in the failed attempt.
 
 The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. The model adopts the delta interpretation with a common snapshot as a candidate assumption; it does not resolve the source's conflicting state-slot and commentary cues for `mu_i`. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
 
