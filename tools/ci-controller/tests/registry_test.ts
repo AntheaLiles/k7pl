@@ -89,8 +89,9 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
       input.path === "scripts/ci/compare_tla_veil_evidence.py"
     ),
   );
-  // Read-by rules, now declared: python tests read wiki/assurance.md
-  // and src/, the lean build reads SpecExt index files and Compliance.
+  // Read-by rules, now declared: python tests read wiki/assurance.md,
+  // src/ and both machine-readable inventories; the lean build reads SpecExt
+  // index files and Compliance.
   assertEquals(byId.get("python-tooling")!.readInputs, [
     { path: "wiki/assurance.md", surfaces: null },
     { path: "src/", surfaces: null },
