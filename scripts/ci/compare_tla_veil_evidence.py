@@ -150,6 +150,7 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     for invariant in ("TypeOK", "NoStall", "NoTerminatedFibreExecutes"):
         require_contains(positive_cfg, f"INVARIANT {invariant}", positive_cfg_path.name)
     require_contains(positive_cfg, "PROPERTY EventuallyEachServed", positive_cfg_path.name)
+    require_contains(negative_cfg, "INVARIANT TypeOK", negative_cfg_path.name)
     require_contains(negative_cfg, "INVARIANT NoStall", negative_cfg_path.name)
     if "PROPERTY EventuallyEachServed" in negative_cfg:
         fail("negative TLC profile unexpectedly enables the liveness property")
@@ -191,6 +192,9 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     copied_veil_source = required_file(veil_dir, "TLA03Scheduler.lean")
     copied_tla_source = required_file(veil_dir, "K7PLScheduler.tla")
     veil_source = copied_veil_source.read_text(encoding="utf-8")
+    require_contains(veil_source, "TLA+ TypeOK invariant is enforced by Veil's typed state fields", copied_veil_source.name)
+    if model["type_invariant_encoding"] != "TLA TypeOK is enforced by Veil's typed state fields":
+        fail("Veil TypeOK encoding is not documented in evidence metadata")
     require_contains(veil_source, "fibre := Fin 2", copied_veil_source.name)
     require_contains(veil_source, "enum ProgramCounter = {PC0, PC1}", copied_veil_source.name)
     require_contains(
