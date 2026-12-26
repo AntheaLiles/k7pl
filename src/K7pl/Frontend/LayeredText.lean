@@ -414,6 +414,7 @@ private structure SequenceResult where
   nextIndex : Nat
   diagnostics : Array Diagnostic
   closingToken : Option Token
+  deriving Nonempty
 
 private def nestingDiagnostics (parent : Option Delimiter) (child : Delimiter)
     (span : Span) : Array Diagnostic :=
