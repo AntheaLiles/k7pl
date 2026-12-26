@@ -25,7 +25,7 @@ const syntaxSources = [
   "lexicon/syntax/codes.k",
 ];
 
-Deno.test("the original lexicon directory hierarchy and K sources are retained", () => {
+Deno.test("lexicon paths remain unchanged", () => {
   for (const path of [
     "lexicon/lexicon.k",
     ...syntaxSources,
@@ -56,7 +56,7 @@ Deno.test("the existing Lean reader exposes both K reader algorithms", () => {
   }
 });
 
-Deno.test("K refusal identifiers and messages are represented by the Lean reader", () => {
+Deno.test("K diagnostic codes are mirrored in Lean", () => {
   const k = source("lexicon/syntax/codes.k");
   const lean = source("src/K7pl/Frontend/LayeredText.lean");
   for (const code of [
@@ -73,7 +73,7 @@ Deno.test("K refusal identifiers and messages are represented by the Lean reader
   }
 });
 
-Deno.test("the Lean lexical pass covers the source-defined token families", () => {
+Deno.test("Lean covers the K lexical token classes", () => {
   const k = source("lexicon/syntax/tokens.k");
   const lean = source("src/K7pl/Frontend/LayeredText.lean");
   for (const token of ["Symbol", "Train", "Number", "String"]) {
@@ -96,5 +96,5 @@ Deno.test("the existing K syntax fixture corpora remain available", () => {
   assert(isFile("tests/lexical/classes.k7"));
   const layerFixtures = [...Deno.readDirSync(ROOT + "tests/layers")]
     .filter((entry) => entry.isFile && entry.name.endsWith(".k7"));
-  assert(layerFixtures.length > 0, "tests/layers must contain K reader fixtures");
+  assert(layerFixtures.length > 0, "tests/layers contains reader fixtures");
 });
