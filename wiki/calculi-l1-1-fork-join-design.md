@@ -11,7 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This note proposes a small-step refinement of the existing `parallel` and `vmap` macro rules. It is a candidate for analysis and bounded demonstration, not an accepted semantic change, a proof, or a claim that the current memory model is sound.
 
-The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a complete post-state; the commentary calls `mu_1` and `mu_2` the two writes with disjoint supports and says their union represents `mu` updated by both, suggesting deltas or a base-relative merge. Neither interpretation is given a distinct type or merge definition. Candidate A chooses explicit write deltas `Delta_i`; this is a design choice to be validated, not an already established source meaning.
+The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a branch-local post-state; the commentary calls `mu_1` and `mu_2` the two writes with disjoint supports and says their union represents `mu` updated by both, suggesting write deltas. Candidate A therefore separates the two objects: each branch returns a local post-state `mu_i` and an explicit write delta `Delta_i`, with `mu_i = apply(mu_0, Delta_i)`. The join merges the deltas, not the full post-states. This is a candidate formalization, not an established source meaning.
 
 ## Candidate A — fork-time snapshot with branch-local write overlays
 
@@ -42,13 +42,14 @@ This snapshot rule matches the written macro premise in which each branch is eva
 
 When a branch reaches a local terminal term, its result and final causal frontier are stored in its indexed slot. Completion is administrative (`int`). The parent cannot resume until every required branch slot is complete.
 
-A join is enabled only if the branch write overlays satisfy the source memory-merge invariant. Under the candidate delta interpretation:
+A join is enabled only if the branch write overlays satisfy the source memory-merge invariant. Under the candidate result-pair interpretation:
 
 \[
-\mu' = \mu_0 \oplus \Delta_1 \oplus \cdots \oplus \Delta_n,
+\mu_i = \operatorname{apply}(\mu_0, \Delta_i), \qquad
+\mu' = \operatorname{apply}(\mu_0, \biguplus_{i=1}^{n} \Delta_i),
 \]
 
-where the domains of all `Delta_i` are pairwise disjoint. If the disjointness condition is not derivable from the typing rules, the join rule is not justified; it must not silently overwrite conflicting writes.
+where the write supports of all `Delta_i` are pairwise disjoint. Each `Delta_i` records the locations written and their resulting values, including same-value writes; it must not be reconstructed solely as a difference between `mu_0` and `mu_i`. If disjointness is not derivable from the typing rules, the join rule is not justified; it must not silently overwrite conflicting writes.
 
 The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. The resumed parent frontier is the union of the branches' terminal frontiers, so every post-join event is causally after every completed branch.
 
@@ -75,7 +76,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 
 - **Write-capability uniqueness:** H1 of `thm:surete_spatiale` remains open. Its proof path is incomplete: `Slice` is provisional (`T-68`), the initial arena-elimination rule is absent, `Slice` uses `⊠₁` while `Par` uses `+`, the exchange condition in `GradedSystem.lean` remains open, and `EffectiveKernel.lean` keeps context composition abstract. H2 and H3 are separate premises; none may be inferred from H1.
 - **Read/write interference:** `ActorScale` does not specify a complete read-permission discipline. Snapshot isolation avoids sibling-write visibility, but its equivalence to the intended shared-arena model is not proved.
-- **State/delta distinction:** the judgement syntax suggests that `mu_i` are full post-states, while the commentary suggests write fragments or a base-relative merge. The source must choose and formalize one representation: either a typed `ArenaDelta` with `mu' = apply(mu_0, merge(Delta_i))`, or full post-states with an explicitly defined base-relative join. The overlay equation is conditional on the first choice.
+- **State/delta distinction:** the source should not overload one object for both roles. `mu_i` is the branch-local post-state needed to explain intra-branch reads; `Delta_i` is the explicit write set/delta needed for conflict checking and join. The branch result should expose both, with a defined `apply` operation and a delta union defined only for disjoint write supports. If the source intends a different representation, it must state how local reads and merge conflicts are represented.
 - **`vmap` closure sharing:** the same thunked function value is applied in all branches while its context appears once in the typing rule. The `U_ε`/thunk rules must justify sharing without duplicating captured linear resources.
 - **Fresh identities:** no global event allocator or branch-disjointness condition is currently specified. `s` in the send rule is a payload-shaped descriptor, not a demonstrated unique occurrence identifier.
 - **Interpreter correspondence:** the target time channel linearises events; a proof must show that this sequence is a valid linear extension of the source partial order and does not add semantic causality.
@@ -106,4 +107,4 @@ Bounded model checking is evidence for these finite instances only. It does not 
 
 ## Decision gate
 
-Do not replace the source macro rules with this candidate until the state/delta distinction for `mu_i`, the merge operation, memory premises, event identity, `vmap` sharing and projection relation have been resolved. The candidate is a design scaffold for the required demonstrations, not a decision to adopt snapshot semantics.
+Do not replace the source macro rules with this candidate until the branch result exposes a distinct local post-state and write delta, and the merge operation, memory premises, event identity, `vmap` sharing and projection relation have been resolved. The candidate is a design scaffold for the required demonstrations, not a decision to adopt snapshot semantics.
