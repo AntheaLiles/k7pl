@@ -436,10 +436,13 @@ export interface ForbiddenProofEscape {
 }
 
 /** Find proof escape tokens in Lean code, excluding comments and strings. */
-export function findForbiddenProofEscapes(source: string): ForbiddenProofEscape[] {
+export function findForbiddenProofEscapes(
+  source: string,
+): ForbiddenProofEscape[] {
   const code = leanCodeOnly(source);
   const found: ForbiddenProofEscape[] = [];
-  const token = /(^|[^A-Za-z0-9_'])((?:sorryAx|sorry|admit))(?=$|[^A-Za-z0-9_'])/g;
+  const token =
+    /(^|[^A-Za-z0-9_'])((?:sorryAx|sorry|admit))(?=$|[^A-Za-z0-9_'])/g;
   for (const match of code.matchAll(token)) {
     const index = (match.index ?? 0) + match[1].length;
     const before = code.slice(0, index);
@@ -454,15 +457,29 @@ export function findForbiddenProofEscapes(source: string): ForbiddenProofEscape[
   return found;
 }
 
-async function collectLeanFiles(root: string, relative = ""): Promise<string[]> {
-  const ignored = new Set([".git", ".lake", "node_modules", ".venv", "target", "dist", "build", "out"]);
+async function collectLeanFiles(
+  root: string,
+  relative = "",
+): Promise<string[]> {
+  const ignored = new Set([
+    ".git",
+    ".lake",
+    "node_modules",
+    ".venv",
+    "target",
+    "dist",
+    "build",
+    "out",
+  ]);
   const directory = relative === "" ? root : root + "/" + relative;
   const files: string[] = [];
   for await (const entry of Deno.readDir(directory)) {
     if (entry.isSymlink) continue;
     const child = relative === "" ? entry.name : relative + "/" + entry.name;
     if (entry.isDirectory) {
-      if (!ignored.has(entry.name)) files.push(...await collectLeanFiles(root, child));
+      if (!ignored.has(entry.name)) {
+        files.push(...await collectLeanFiles(root, child));
+      }
     } else if (entry.isFile && entry.name.endsWith(".lean")) {
       files.push(child);
     }
@@ -471,12 +488,17 @@ async function collectLeanFiles(root: string, relative = ""): Promise<string[]> 
 }
 
 /** Audit every maintained Lean source file, including separate Lake workspaces. */
-export async function auditNoProofEscapes(root = "."): Promise<{ code: number; violations: string[] }> {
+export async function auditNoProofEscapes(
+  root = ".",
+): Promise<{ code: number; violations: string[] }> {
   const violations: string[] = [];
   for (const path of await collectLeanFiles(root)) {
     const source = await Deno.readTextFile(root + "/" + path);
     for (const found of findForbiddenProofEscapes(source)) {
-      violations.push(path + ":" + found.line + ":" + found.column + ": forbidden " + found.token);
+      violations.push(
+        path + ":" + found.line + ":" + found.column + ": forbidden " +
+          found.token,
+      );
     }
   }
   return { code: violations.length === 0 ? 0 : 1, violations };
@@ -509,7 +531,9 @@ if (import.meta.main) {
     code = (await auditRoots({ directory, prefix, allow, runnerTemp })).code;
   } else if (mode === "no-sorry") {
     const result = await auditNoProofEscapes(rest[0] ?? ".");
-    for (const violation of result.violations) console.error("::error::" + violation);
+    for (const violation of result.violations) {
+      console.error("::error::" + violation);
+    }
     code = result.code;
   } else {
     console.error(usage());
