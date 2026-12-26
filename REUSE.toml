@@ -28,7 +28,8 @@ path = [
   "models/TLA02-16-ExpectedCounterexamples.json",
   "models/TLA12-Revocation-ExpectedCounterexample.json",
   "models/TLC-PROFILES.json",
-  "tests/term-constructor-inventory.json"
+  "tests/term-constructor-inventory.json",
+  "tests/surface-form-inventory.json"
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Cyprien PIERRE"
