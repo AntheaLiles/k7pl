@@ -19,8 +19,8 @@ def tests : List (String × Bool) :=
           | some expression =>
               expression.headSymbol? == some "add" &&
               match expression with
-              | .sequence .square items _ =>
-                  items[0]?.map Expr.headSymbol? == some none &&
+              | K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square items _ =>
+                  items[0]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some none &&
                   items[1]?.map Expr.headSymbol? == some (some "mul")
               | _ => false
           | none => false
@@ -55,7 +55,7 @@ def tests : List (String × Bool) :=
           match program.expressions[0]? with
           | some (.sequence .square items _) =>
               match items[1]? with
-              | some (.sequence .paren _ _) => true
+              | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.paren _ _) => true
               | _ => false
           | _ => false
       | .error _ => false),
