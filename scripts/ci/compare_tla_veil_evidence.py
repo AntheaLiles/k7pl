@@ -63,7 +63,7 @@ def parse_state_counts(log: str, label: str) -> dict[str, int | None]:
 def parse_tlc_liveness_completion(log: str, label: str) -> int:
     """Require TLC to start and finish checking at least one temporal branch."""
     match = re.search(
-        r"Checking\\s+([0-9,]+)\\s+branches of temporal properties",
+        r"Checking\s+([0-9,]+)\s+branches of temporal properties",
         log,
     )
     if match is None:
