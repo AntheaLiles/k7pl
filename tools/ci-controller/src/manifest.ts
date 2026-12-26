@@ -59,6 +59,14 @@ export const ALLOWED_PACKAGES: Readonly<Record<string, string>> = {
   illuminate: "leanprover/illuminate",
   MD4Lean: "acmepjz/md4lean",
   subverso: "leanprover/subverso",
+  veil: "verse-lab/veil",
+  lentil: "verse-lab/Lentil",
+  Lasso: "verse-lab/Lasso",
+  VerifiedHAMT: "verse-lab/VerifiedHAMT",
+  Loom: "verse-lab/loom",
+  smt: "verse-lab/lean-smt",
+  cvc5: "abdoo8080/lean-cvc5",
+  auto: "leanprover-community/lean-auto",
 };
 export const ALLOWED_REPOSITORIES: ReadonlySet<string> = new Set(
   Object.values(ALLOWED_PACKAGES),
@@ -386,8 +394,11 @@ export function checkUrl(
       problems.push(
         `the repository name ${pythonRepr(repo)} is not a plain name`,
       );
-    } else if (!allowed.has(`${owner}/${repo}`)) {
-      problems.push(`the repository ${owner}/${repo} is not in the allow-list`);
+    } else {
+      const canonicalRepo = repo.endsWith(".git") ? repo.slice(0, -4) : repo;
+      if (!allowed.has(`${owner}/${canonicalRepo}`)) {
+        problems.push(`the repository ${owner}/${repo} is not in the allow-list`);
+      }
     }
   }
   if (problems.length > 0) {
@@ -484,7 +495,8 @@ export function checkPackage(
   const url = package_["url"];
   if (
     expected !== undefined && typeof url === "string" &&
-    url !== `https://${ALLOWED_HOST}/${expected}`
+    url !== `https://${ALLOWED_HOST}/${expected}` &&
+    url !== `https://${ALLOWED_HOST}/${expected}.git`
   ) {
     errors.push(
       `${label}: url ${
