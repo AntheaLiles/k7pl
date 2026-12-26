@@ -51,7 +51,7 @@ inductive AtomSigil where
 /-- Context-sensitive interpretation of an atom head, before macro expansion. -/
 inductive AtomHead where
   | plain (spelling : String)
-  | attribute (sigil : AtomSigil) (name : String)
+  | sigiled (sigil : AtomSigil) (name : String)
   | capture (name : String)
   deriving Repr, DecidableEq, BEq
 
@@ -73,16 +73,16 @@ def atomHead? (position : SyntacticPosition) : Expr → Option AtomHead
       match spelling.toList with
       | '#' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .hashAttribute (String.ofList rest))
+          else some (.sigiled .hashAttribute (String.ofList rest))
       | ':' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .label (String.ofList rest))
+          else some (.sigiled .label (String.ofList rest))
       | '?' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .questionContract (String.ofList rest))
+          else some (.sigiled .questionContract (String.ofList rest))
       | '!' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .exclamationContract (String.ofList rest))
+          else some (.sigiled .exclamationContract (String.ofList rest))
       | '@' :: rest =>
           if rest.isEmpty then some (.plain spelling)
           else
