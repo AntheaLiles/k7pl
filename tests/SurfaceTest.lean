@@ -20,8 +20,8 @@ def tests : List (String × Bool) :=
               expression.headSymbol? == some "add" &&
               match expression with
               | K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square items _ =>
-                  items[0]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some none &&
-                  items[1]?.map Expr.headSymbol? == some (some "mul")
+                  items[0]?.map K7pl.Frontend.Surface.K7pl.Frontend.Surface.Expr.headSymbol? == some none &&
+                  items[2]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some (some "mul")
               | _ => false
           | none => false
       | .error _ => false),
@@ -29,7 +29,7 @@ def tests : List (String × Bool) :=
       match readProgram "🦊 [x]" with
       | .ok program =>
           match program.expressions[1]? with
-          | some (.sequence .square _ span) =>
+          | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square _ span) =>
               span.start.offset == 5 && span.start.column == 3 &&
               span.stop.offset == 8
           | _ => false
@@ -53,7 +53,7 @@ def tests : List (String × Bool) :=
       match readSurfaceStructure "[f (g x)]" with
       | .ok program =>
           match program.expressions[0]? with
-          | some (.sequence .square items _) =>
+          | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square items _) =>
               match items[1]? with
               | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.paren _ _) => true
               | _ => false
@@ -67,7 +67,7 @@ def tests : List (String × Bool) :=
       match readSurfaceStructure "🦊 [x]" with
       | .ok program =>
           match program.expressions[1]? with
-          | some (.sequence .square _ span) =>
+          | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square _ span) =>
               span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
           | _ => false
       | .error _ => false)]
@@ -84,9 +84,9 @@ def tests : List (String × Bool) :=
 #guard match readSurfaceStructure "[f (g x)]" with
   | .ok program =>
       match program.expressions[0]? with
-      | some (.sequence .square items _) =>
+      | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square items _) =>
           match items[1]? with
-          | some (.sequence .paren _ _) => true
+          | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.paren _ _) => true
           | _ => false
       | _ => false
   | .error _ => false
@@ -98,7 +98,7 @@ def tests : List (String × Bool) :=
 #guard match readSurfaceStructure "🦊 [x]" with
   | .ok program =>
       match program.expressions[1]? with
-      | some (.sequence .square _ span) =>
+      | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square _ span) =>
           span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
       | _ => false
   | .error _ => false
@@ -108,7 +108,7 @@ def tests : List (String × Bool) :=
   | .error _ => false
 
 #guard match readProgram "[add 1]" with
-  | .ok program => program.expressions[0]?.map Expr.headSymbol? == some (some "add")
+  | .ok program => program.expressions[0]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some (some "add")
   | .error _ => false
 
 end SurfaceTest
