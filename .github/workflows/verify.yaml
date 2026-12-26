@@ -210,7 +210,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends clang-15 lld-15 libc++-15-dev libc++abi-15-dev
           sudo update-alternatives --install /usr/bin/cc cc /usr/bin/clang-15 100
-          clang-15 --version
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 100
+          clang --version
           node --version
 
       - name: Set up Lean 4.36 and restore dependencies
