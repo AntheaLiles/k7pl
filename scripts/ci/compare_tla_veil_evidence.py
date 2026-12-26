@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -153,6 +154,13 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     checksums_path = required_file(veil_dir, "SHA256SUMS")
     checksums = checksums_path.read_text(encoding="utf-8")
     require_contains(checksums, "native-cvc5-artifacts.sha256", "Veil SHA256SUMS")
+    subprocess.run(
+        ["sha256sum", "-c", "SHA256SUMS"],
+        cwd=veil_dir,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     require_contains(native_hashes_path.read_text(encoding="utf-8"), "libcvc5", "native CVC5 hashes")
 
     model = veil_metadata["model"]
@@ -176,10 +184,10 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
         (sha256(copied_tla_source), model["tla_source_sha256"], "copied TLA source"),
         (sha256(copied_veil_source), model["veil_source_sha256"], "Veil source"),
         (sha256(veil_manifest_path), model["lake_manifest_sha256"], "Lake manifest"),
-        (sha256(positive_cfg_path), veil_metadata["profiles"][0]["config_sha256"], "positive config"),
-        (sha256(negative_cfg_path), veil_metadata["profiles"][1]["config_sha256"], "negative config"),
-        (sha256(copied_positive_cfg), veil_metadata["profiles"][0]["config_sha256"], "copied positive config"),
-        (sha256(copied_negative_cfg), veil_metadata["profiles"][1]["config_sha256"], "copied negative config"),
+        (sha256(positive_cfg_path), veil_positive["config_sha256"], "positive config"),
+        (sha256(negative_cfg_path), veil_negative["config_sha256"], "negative config"),
+        (sha256(copied_positive_cfg), veil_positive["config_sha256"], "copied positive config"),
+        (sha256(copied_negative_cfg), veil_negative["config_sha256"], "copied negative config"),
     )
     for actual, expected, label in hash_pairs:
         if actual != expected:
@@ -208,6 +216,7 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     if veil_negative["observed"]["invariant_violation"] != "NoStall":
         fail("Veil starvation control did not reproduce NoStall")
 
+    require_contains(veil_log, "No violation (explored ", "Veil log")
     require_contains(veil_log, "No liveness violation (checked 1 properties", "Veil log")
     require_contains(
         veil_log,
@@ -220,12 +229,40 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
         fail("TLA-to-Veil fibre mapping changed without updating the comparison")
     if state_mapping["program_counter"] != {"0": "PC0", "1": "PC1"}:
         fail("TLA-to-Veil program-counter mapping changed without updating the comparison")
+    if state_mapping["fibre_status"] != {
+        "Ready": "Ready",
+        "Waiting": "Waiting",
+        "Terminated": "Terminated",
+    }:
+        fail("TLA-to-Veil fibre-status mapping changed without updating the comparison")
+
+    for profile, expected in (
+        (veil_positive, {
+            "fairPerFibre": True,
+            "allowStarvation": False,
+            "allowSuspend": False,
+            "allowTerminate": False,
+        }),
+        (veil_negative, {
+            "fairPerFibre": False,
+            "allowStarvation": True,
+            "allowSuspend": False,
+            "allowTerminate": False,
+        }),
+    ):
+        if profile["constants"] != expected:
+            fail(f"{profile['id']}: Veil constants differ from the TLC configuration")
 
     return {
         "schema_version": 1,
         "run": run,
         "veil_revision": veil_revision,
         "tlc_profiles_manifest_sha256": sha256(profile_manifest_path),
+        "tlc_tool_sha256": (
+            required_file(tlc_dir, "tla2tools.jar.sha256").read_text(encoding="utf-8").strip()
+            if (tlc_dir / "tla2tools.jar.sha256").is_file()
+            else None
+        ),
         "source_hashes": {
             "tla": sha256(tla_source_path),
             "veil": sha256(copied_veil_source),
