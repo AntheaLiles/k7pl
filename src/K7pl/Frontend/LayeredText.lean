@@ -237,7 +237,7 @@ private partial def complexSplit (leadingChars rest : List Char) : Bool :=
       let sign := current == '+' || current == '-'
       let exponentSign := previous == some 'e' || previous == some 'E'
       let found := sign && !leadingChars.isEmpty && !exponentSign &&
-        validDecimal leadingChars && validDecimal (current :: tail)
+        validDecimal leadingChars && validUnsignedDecimal tail
       found || complexSplit (leadingChars ++ [current]) tail
 
 private def isNumber (text : String) : Bool :=
