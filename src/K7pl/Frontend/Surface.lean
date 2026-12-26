@@ -40,6 +40,50 @@ def delimiterMeaning (position : SyntacticPosition) (delimiter : Delimiter) :
   | .calculation => .phaseBoundary delimiter
   | .binding | .pattern | .literal => .structural delimiter
 
+/-- Sigils that Phase 0 interprets at the beginning of a surface atom. -/
+inductive AtomSigil where
+  | hashAttribute
+  | label
+  | precondition
+  | postcondition
+  deriving Repr, DecidableEq, BEq
+
+/-- Context-sensitive interpretation of an atom head, before macro expansion. -/
+inductive AtomHead where
+  | plain (spelling : String)
+  | attribute (sigil : AtomSigil) (name : String)
+  | capture (name : String)
+  deriving Repr, DecidableEq, BEq
+
+/--
+Interpret only leading sigils; embedded sigils remain part of an ordinary atom.
+The at-sign is a capture marker only in pattern position. A bare at-sign and
+email-like atoms therefore remain ordinary symbols.
+-/
+def atomHead? (position : SyntacticPosition) : Expr → Option AtomHead
+  | .atom AtomClass.symbol spelling _ =>
+      match spelling.toList with
+      | '#' :: rest =>
+          if rest.isEmpty then none
+          else some (.attribute .hashAttribute (String.ofList rest))
+      | ':' :: rest =>
+          if rest.isEmpty then none
+          else some (.attribute .label (String.ofList rest))
+      | '?' :: rest =>
+          if rest.isEmpty then none
+          else some (.attribute .precondition (String.ofList rest))
+      | '!' :: rest =>
+          if rest.isEmpty then none
+          else some (.attribute .postcondition (String.ofList rest))
+      | '@' :: rest =>
+          if rest.isEmpty then some (.plain spelling)
+          else
+            match position with
+            | .pattern => some (.capture (String.ofList rest))
+            | _ => some (.plain spelling)
+      | _ => some (.plain spelling)
+  | _ => none
+
 /-- A located node of the universal prefix surface language. -/
 inductive Expr where
   | atom (atomClass : AtomClass) (spelling : String) (span : Span)
