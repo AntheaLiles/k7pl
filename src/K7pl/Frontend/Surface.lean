@@ -154,6 +154,73 @@ def readSurfaceStructure (source : String) : Except ParseFailure StructuralProgr
   let parsed ← readTreeStructure source
   pure { expressions := parsed.nodes.map fromNode }
 
+/-!
+The structurally specified outer form of a C5 X-expression.
+
+The attribute group is retained as surface expressions: C5 gives its position
+and delimiter but does not yet provide a complete attribute grammar here.
+-/
+structure XExpression where
+  /-- Symbolic tag at the head of the parenthesized form. -/
+  tag : String
+  /-- Optional square-delimited attribute expressions, kept uninterpreted. -/
+  attributes : Option (Array Expr)
+  /-- Child expressions following the optional attribute group. -/
+  children : Array Expr
+  /-- Source range of the complete X-expression. -/
+  span : Span
+  deriving Repr, BEq
+
+/-- Reasons why a structural expression is not an X-expression. -/
+inductive XExpressionErrorKind where
+  | expectedParenthesizedForm
+  | missingTag
+  | tagMustBeSymbol
+  deriving Repr, DecidableEq, BEq
+
+/-- A located error from the bounded X-expression outer-form parser. -/
+structure XExpressionError where
+  kind : XExpressionErrorKind
+  span : Span
+  deriving Repr, BEq
+
+/--
+Parse only the C5 X-expression outer skeleton `(tag [attributes] children...)`.
+
+This deliberately does not parse attribute key/value syntax, interpret child
+expressions, expand macros, or assign core constructors. The square group is
+treated as attributes only in the second position, as specified by the C5
+surface example; all remaining children retain their original located trees.
+-/
+def parseXExpression : Expr → Except XExpressionError XExpression
+  | .sequence .paren items span =>
+      match items[0]? with
+      | none => .error { kind := .missingTag, span }
+      | some (.atom .symbol tag _) =>
+          let rest := items.extract 1 items.size
+          match rest[0]? with
+          | some (.sequence .square attributes _) =>
+              .ok {
+                tag := tag
+                attributes := some attributes
+                children := rest.extract 1 rest.size
+                span
+              }
+          | _ =>
+              .ok {
+                tag := tag
+                attributes := none
+                children := rest
+                span
+              }
+      | some tagExpression =>
+          .error { kind := .tagMustBeSymbol, span := tagExpression.span }
+  | expression =>
+      .error {
+        kind := .expectedParenthesizedForm
+        span := expression.span
+      }
+
 /-- One macro-expansion step retained in source provenance. -/
 structure MacroExpansionSite where
   /-- Source range of the macro invocation. -/

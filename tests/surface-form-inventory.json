@@ -173,18 +173,22 @@
     {
       "id": "r-x-expressions",
       "kind": "elaboration-family",
-      "status": "surface-example-only",
-      "surface_evidence": "R-expressions and X-expressions are treated as one of the six elaboration families; an X-expression is shown as a tagged form with optional attributes and child expressions.",
+      "status": "surface-outer-form-parser-implemented",
+      "surface_evidence": "C5 specifies an X-expression as (tag-symbol [attributes] children...), with the attribute group optional. The frontend parses only this outer skeleton, retains attributes and children as located Expr nodes, and emits typed located errors for malformed outer forms.",
       "sources": [
         "spec/Spec/C5/ElaborationTheorem.lean",
         "spec/Spec/C5/SpecialisedNotations.lean"
       ],
       "core_image": "The corresponding S-expression.",
       "open_obligations": [
-        "Complete the R-expression lexical and grammatical productions and connect them to the C4 execution semantics.",
-        "Specify X-expression attribute grammar, evaluation contexts and layer restrictions.",
-        "Define the let-materialization rule for layer-2 values in X-expression attributes.",
-        "Implement parsing, binding and source-span preservation for both forms."
+        "Specify and implement the attribute key/value grammar; attributes are currently retained as opaque located expressions.",
+        "Specify and implement the R-expression lexical and grammatical productions and connect them to C4 execution semantics.",
+        "Define evaluation contexts and layer restrictions for X-expression attributes, including the let-materialization rule for layer-2 values.",
+        "Implement binding, macro expansion and source-span provenance for R- and X-expressions.",
+        "Define and prove or test the exact X-expression elaboration mapping to the canonical core."
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/Surface.lean"
       ]
     },
     {

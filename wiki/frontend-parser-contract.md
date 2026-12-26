@@ -199,3 +199,21 @@ This gate is separate from the six C5 elaboration families and the specialised
 notation inventory: a family-level example does not discharge a
 constructor-level mapping obligation. It is also separate from
 `ERR-TOP-001`, which remains an unresolved normative conflict.
+
+## 13. Bounded X-expression outer-form parser
+
+C5 gives one concrete outer form: `(tag-symbole [attributs] enfants...)`, with
+the attribute group optional. The frontend now exposes
+`parseXExpression`, which accepts only a parenthesized sequence whose first
+item is a symbolic tag. It recognises a square-delimited group in the second
+position as the optional attribute group and retains all attribute and child
+items as located `Expr` trees.
+
+This is intentionally not an attribute parser or an elaborator. Attribute
+key/value syntax, evaluation contexts, layer restrictions, R-expression
+syntax, binding, macro expansion, and the mapping to canonical core remain
+open. The parser reports typed, located errors for a missing tag, a
+non-symbolic tag, and a non-parenthesized outer form. Positive and negative
+fixtures cover this exact boundary. No claim is made that arbitrary
+parenthesized forms can be classified as X-expressions without an expected
+syntactic context.

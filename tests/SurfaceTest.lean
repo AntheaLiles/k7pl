@@ -77,6 +77,63 @@ def tests : List (String × Bool) :=
               | _ => false
           | _ => false
       | .error _ => false),
+   ("X-expression outer form parses a symbolic tag, attributes and children",
+      match readSurfaceStructure "(node [id 7 role item] child)" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some expression =>
+              match parseXExpression expression with
+              | .ok parsed =>
+                  parsed.tag == "node" &&
+                  parsed.attributes.map Array.size == some 3 &&
+                  parsed.children.size == 1 &&
+                  parsed.span == expression.span
+              | .error _ => false
+          | none => false
+      | .error _ => false),
+   ("X-expression outer form accepts an omitted attribute group",
+      match readSurfaceStructure "(node child)" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some expression =>
+              match parseXExpression expression with
+              | .ok parsed =>
+                  parsed.tag == "node" && parsed.attributes.isNone &&
+                  parsed.children.size == 1
+              | .error _ => false
+          | none => false
+      | .error _ => false),
+   ("X-expression parser reports a missing tag at the enclosing form",
+      match readSurfaceStructure "()" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some expression =>
+              match parseXExpression expression with
+              | .error failure =>
+                  failure.kind == .missingTag && failure.span == expression.span
+              | .ok _ => false
+          | none => false
+      | .error _ => false),
+   ("X-expression parser rejects a non-symbolic tag",
+      match readSurfaceStructure "(\"not-a-tag\")" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some expression =>
+              match parseXExpression expression with
+              | .error failure => failure.kind == .tagMustBeSymbol
+              | .ok _ => false
+          | none => false
+      | .error _ => false),
+   ("X-expression parser does not accept a square-delimited outer form",
+      match readSurfaceStructure "[node child]" with
+      | .ok program =>
+          match program.expressions[0]? with
+          | some expression =>
+              match parseXExpression expression with
+              | .error failure => failure.kind == .expectedParenthesizedForm
+              | .ok _ => false
+          | none => false
+      | .error _ => false),
    ("structural source map records every node and preserves provenance paths",
       match readSurfaceStructure "🦊 [f [g x]]" with
       | .ok program =>
@@ -143,6 +200,38 @@ def tests : List (String × Bool) :=
       entries[3]?.map (fun entry => entry.surfacePath.indices) == some #[1, 1] &&
       entries[3]?.map (fun entry => entry.origin.primarySpan.start.offset) == some 8 &&
       entries.all (fun entry => entry.corePath.isNone && entry.origin.expansionStack.isEmpty)
+  | .error _ => false
+
+#guard match readSurfaceStructure "(node [id 7] child)" with
+  | .ok program =>
+      match program.expressions[0]? with
+      | some expression =>
+          match parseXExpression expression with
+          | .ok parsed =>
+              parsed.tag == "node" && parsed.attributes.map Array.size == some 1 &&
+              parsed.children.size == 1
+          | .error _ => false
+      | none => false
+  | .error _ => false
+
+#guard match readSurfaceStructure "()" with
+  | .ok program =>
+      match program.expressions[0]? with
+      | some expression =>
+          match parseXExpression expression with
+          | .error failure => failure.kind == .missingTag
+          | .ok _ => false
+      | none => false
+  | .error _ => false
+
+#guard match readSurfaceStructure "(\"not-a-tag\")" with
+  | .ok program =>
+      match program.expressions[0]? with
+      | some expression =>
+          match parseXExpression expression with
+          | .error failure => failure.kind == .tagMustBeSymbol
+          | .ok _ => false
+      | none => false
   | .error _ => false
 
 #guard match readProgram "" with
