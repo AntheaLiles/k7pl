@@ -41,7 +41,7 @@ def atomLexemes (tokens : Array Token) : Array String :=
 def atomClasses (tokens : Array Token) : Array AtomClass :=
   tokens.foldl (fun found token =>
     match token.kind with
-    | .atom atomClass => found.push class
+    | .atom atomClass => found.push atomClass
     | _ => found) #[]
 
 /-- Count closed string tokens, including strings that contain line breaks. -/
