@@ -109,16 +109,12 @@ theorem successor_complete {expression next : Expr}
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
   | addRight left child ih =>
-      unfold successor?
-      rw [ih]
-      rfl
+      cases child <;> simp_all [successor?]
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
   | lessThanRight left child ih =>
-      unfold successor?
-      rw [ih]
-      rfl
+      cases child <;> simp_all [successor?]
   | selectTrue => rfl
   | selectFalse => rfl
   | selectCondition child ih =>
