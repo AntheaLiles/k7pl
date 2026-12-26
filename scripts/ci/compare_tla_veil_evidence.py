@@ -345,6 +345,7 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
             "TLC and Veil agree on the positive safety/liveness verdicts.",
             "TLC and Veil reproduce the same NoStall invariant violation in the starvation control.",
             "State counts are recorded, not required to be numerically equal across distinct state encodings.",
+            "Raw TLC and Veil traces are retained, but trace equivalence/bisimulation is not established by this verdict comparison.",
             "Veil's CLI does not expose transition counts; null is preserved rather than inferred.",
         ],
     }
