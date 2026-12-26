@@ -108,21 +108,13 @@ theorem successor_complete {expression next : Expr}
   | addRoot left right => rfl
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
-  | addRight left right right' child ih =>
-      simpa [successor?] using
-        congrArg
-          (fun result : Option Expr =>
-            result.map (fun nextRight => Expr.add (.integer left) nextRight))
-          ih
+  | addRight left child ih =>
+      simp [successor?, ih]
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
-  | lessThanRight left right right' child ih =>
-      simpa [successor?] using
-        congrArg
-          (fun result : Option Expr =>
-            result.map (fun nextRight => Expr.lessThan (.integer left) nextRight))
-          ih
+  | lessThanRight left child ih =>
+      simp [successor?, ih]
   | selectTrue => rfl
   | selectFalse => rfl
   | selectCondition child ih =>
