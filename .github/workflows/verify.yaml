@@ -47,6 +47,11 @@ on:
         required: false
         type: boolean
         default: false
+      veil_models:
+        description: "Compiler Veil et exécuter les profils TLA migrés"
+        required: false
+        type: boolean
+        default: false
       deploy_pages:
         description: "Publier la spécification sur GitHub Pages après validation"
         required: false
@@ -182,6 +187,43 @@ jobs:
       - name: Audit the axioms (tests)
         if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
         run: deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit-roots tests
+
+  veil-models:
+    name: Veil model checks (Lean 4.36)
+    if: ${{ inputs.full || inputs.veil_models }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Install Veil native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-15 lld-15 libc++-15-dev libc++abi-15-dev
+          sudo update-alternatives --install /usr/bin/cc cc /usr/bin/clang-15 100
+          clang-15 --version
+          node --version
+
+      - name: Set up Lean 4.36 and restore dependencies
+        uses: ./.github/actions/setup-lean
+        with:
+          lake-cache-key: ${{ inputs.use_cache && format('lake-deps-veil-{0}', hashFiles('lake-manifest.json', 'lean-toolchain')) || '' }}
+          mathlib-cache: "true"
+
+      - name: Build the pinned Veil library
+        run: lake build Veil
+
+      - name: Check the TLA-03 positive, liveness and negative profiles
+        run: bash scripts/ci/run_veil_models.sh
 
   lake-check:
     name: Lake kernel replay (root workspace)
