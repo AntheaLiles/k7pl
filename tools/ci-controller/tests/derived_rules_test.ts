@@ -270,3 +270,14 @@ Deno.test("case-insensitive markdown extensions", () => {
   assert(result.docs_links);
   assert(!result.full);
 });
+
+Deno.test("Lean migration inputs trigger the K differential", () => {
+  const inputs = [
+    "tests/MigrationOracle.lean",
+    "src/K7pl/Frontend/LayeredText.lean",
+    "src/K7pl/Runtime/ExperimentalSubset.lean",
+    "tools/layer-check/src/differential.ts",
+    "tests/lexical/classes.k7",
+  ];
+  for (const path of inputs) assert(classify([path]).surfaces.k_examples, path);
+});

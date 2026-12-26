@@ -244,7 +244,7 @@ jobs:
 
       # The layer checker's unit tests run in the controller-binary job.
       - name: Check the listings and .k7 files against the grammar of the layers
-        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check"
+        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check" PREBUILT_LEXICON=1
 
       - name: Install the pinned Klean generator
         run: k7pl-ci install-klean

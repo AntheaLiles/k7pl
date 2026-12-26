@@ -254,6 +254,15 @@ components:
       - path: lib/
         surfaces:
           - k_examples
+      - path: tests/MigrationOracle.lean
+        surfaces:
+          - k_examples
+      - path: src/K7pl/Frontend/LayeredText.lean
+        surfaces:
+          - k_examples
+      - path: src/K7pl/Runtime/ExperimentalSubset.lean
+        surfaces:
+          - k_examples
       - path: tools/layer-check/
         surfaces:
           - k_examples
