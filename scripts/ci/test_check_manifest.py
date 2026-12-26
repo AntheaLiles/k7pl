@@ -695,7 +695,7 @@ class UpstreamTests(unittest.TestCase):
     def test_a_faithful_upstream_is_accepted(self):
         errors, fetch = self.errors_for(REAL_MANIFEST)
         self.assertEqual(errors, [])
-        self.assertEqual(len(fetch.calls), 3)
+        self.assertEqual(len(fetch.calls), 4)
         for parent in (p for p in REAL_MANIFEST["packages"] if p["name"] in DIRECT):
             owner_repo = parent["url"].removeprefix("https://github.com/")
             expected = f"https://raw.githubusercontent.com/{owner_repo}/{parent['rev']}/lake-manifest.json"
@@ -735,7 +735,7 @@ class UpstreamTests(unittest.TestCase):
         only_in_verso = names(lambda is_verso: is_verso) - names(lambda is_verso: not is_verso)
         self.assertTrue(only_in_verso)
         errors, fetch = self.errors_for(REAL_MANIFEST, documents, verified={"mathlib", "cslib", "veil"})
-        self.assertEqual(len(fetch.calls), 2)
+        self.assertEqual(len(fetch.calls), 3)
         self.assertFalse(any("/verso/" in url for url in fetch.calls))
         self.assertEqual({e.split(":")[0] for e in errors}, only_in_verso)
 
@@ -814,7 +814,7 @@ class WiringTests(unittest.TestCase):
         code, out, _ = self.run_main("--check-tags", ls_remote=tags, fetch=fetch)
         self.assertEqual(code, 0)
         self.assertIn("including upstream tags", out)
-        self.assertEqual(len(tags.calls), 3)
+        self.assertEqual(len(tags.calls), 4)
         self.assertEqual(fetch.calls, [])  # --check-tags alone never fetches a manifest
 
     def test_check_tags_failure_is_reported_with_status_1(self):
