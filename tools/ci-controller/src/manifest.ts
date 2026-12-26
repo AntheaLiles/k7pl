@@ -60,13 +60,13 @@ export const ALLOWED_PACKAGES: Readonly<Record<string, string>> = {
   MD4Lean: "acmepjz/md4lean",
   subverso: "leanprover/subverso",
   veil: "verse-lab/veil",
-  lentil: "verse-lab/Lentil",
-  Lasso: "verse-lab/Lasso",
-  VerifiedHAMT: "verse-lab/VerifiedHAMT",
-  Loom: "verse-lab/loom",
-  smt: "verse-lab/lean-smt",
-  cvc5: "abdoo8080/lean-cvc5",
-  auto: "leanprover-community/lean-auto",
+  lentil: "verse-lab/Lentil.git",
+  Lasso: "verse-lab/Lasso.git",
+  VerifiedHAMT: "verse-lab/VerifiedHAMT.git",
+  Loom: "verse-lab/loom.git",
+  smt: "verse-lab/lean-smt.git",
+  cvc5: "abdoo8080/lean-cvc5.git",
+  auto: "leanprover-community/lean-auto.git",
 };
 export const ALLOWED_REPOSITORIES: ReadonlySet<string> = new Set(
   Object.values(ALLOWED_PACKAGES),
@@ -394,11 +394,8 @@ export function checkUrl(
       problems.push(
         `the repository name ${pythonRepr(repo)} is not a plain name`,
       );
-    } else {
-      const canonicalRepo = repo.endsWith(".git") ? repo.slice(0, -4) : repo;
-      if (!allowed.has(`${owner}/${canonicalRepo}`)) {
-        problems.push(`the repository ${owner}/${repo} is not in the allow-list`);
-      }
+    } else if (!allowed.has(`${owner}/${repo}`)) {
+      problems.push(`the repository ${owner}/${repo} is not in the allow-list`);
     }
   }
   if (problems.length > 0) {
@@ -495,8 +492,7 @@ export function checkPackage(
   const url = package_["url"];
   if (
     expected !== undefined && typeof url === "string" &&
-    url !== `https://${ALLOWED_HOST}/${expected}` &&
-    url !== `https://${ALLOWED_HOST}/${expected}.git`
+    url !== `https://${ALLOWED_HOST}/${expected}`
   ) {
     errors.push(
       `${label}: url ${
