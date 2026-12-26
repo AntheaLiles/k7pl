@@ -53,6 +53,11 @@ structure Program where
   layerDiagnostics : Array Diagnostic
   deriving Repr, BEq
 
+/-- A located delimiter tree before context-sensitive layer validation. -/
+structure StructuralProgram where
+  expressions : Array Expr
+  deriving Repr, BEq
+
 /-- Source span of a surface expression. -/
 def Expr.span : Expr → Span
   | .atom _ _ span => span
@@ -87,6 +92,18 @@ def readProgram (source : String) : Except ParseFailure Program := do
     expressions := parsed.nodes.map fromNode
     layerDiagnostics := parsed.diagnostics
   }
+
+/--
+Read only the located surface structure, deferring phase-layer validation.
+
+Unlike `readProgram`, this operation does not apply the context-free nesting
+refusals from `readTree`. A later contextual parser must determine each
+delimiter's syntactic position and decide whether it announces a phase or is
+structural syntax. Malformed delimiters and unterminated strings still fail.
+-/
+def readSurfaceStructure (source : String) : Except ParseFailure StructuralProgram := do
+  let parsed ← readTreeStructure source
+  pure { expressions := parsed.nodes.map fromNode }
 
 /-- Count all nested surface expressions, including sequence nodes. -/
 private partial def expressionCount (expression : Expr) : Nat :=
