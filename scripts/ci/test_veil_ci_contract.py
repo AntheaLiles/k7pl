@@ -56,14 +56,20 @@ class VeilCiContractTests(unittest.TestCase):
         self.assertIn("run: lake build Veil.DSL", verify)
         self.assertIn("run: bash scripts/ci/run_veil_models.sh", verify)
         self.assertIn("veil-model-check-evidence-${{ github.run_id }}", verify)
+        self.assertIn("model-differential:", ci)
+        self.assertIn("compare_tla_veil_evidence.py", ci)
+        self.assertIn("tla-veil-differential-${{ github.run_id }}", ci)
 
     def test_formal_semantics_is_part_of_the_blocking_ci_result(self) -> None:
         ci = (ROOT / ".github/workflows/ci.yaml").read_text(encoding="utf-8")
         self.assertIn(
-            "needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics]",
+            "needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics, model-differential]",
             ci,
         )
         self.assertIn("SEMANTICS_RESULT: ${{ needs.semantics.result }}", ci)
+        self.assertIn("MODEL_DIFFERENTIAL_RESULT: ${{ needs.model-differential.result }}", ci)
+        self.assertIn("MODEL_DIFFERENTIAL_REQUIRED:", ci)
+        self.assertIn('[ "$MODEL_DIFFERENTIAL_RESULT" = success ]', ci)
         self.assertIn("SEMANTICS_REQUIRED:", ci)
         for surface in (
             "k_compile",
@@ -88,6 +94,10 @@ class VeilCiContractTests(unittest.TestCase):
         self.assertIn("Violation: safety_failure (violates: NoStall)", script)
         self.assertIn("native-cvc5-artifacts.sha256", script)
         self.assertIn('"license_review": "open"', script)
+        comparison = (ROOT / "scripts/ci/compare_tla_veil_evidence.py").read_text(encoding="utf-8")
+        self.assertIn("overall_match", comparison)
+        self.assertIn("NoStall", comparison)
+        self.assertIn("TLC and Veil agree", comparison)
 
 
 if __name__ == "__main__":
