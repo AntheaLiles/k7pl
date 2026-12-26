@@ -596,3 +596,20 @@ A separate branch, `work/p3-structural-context`, contains the first implementati
 - `SurfaceTest` adds positive coverage for a parenthesized group nested in a square group in structural mode, checks UTF-8 byte/line-column span preservation, and adds negative coverage for mismatched delimiters.
 
 This is a separation-of-concerns step, not a completed parser. The context resolver, grammar productions, bindings, macro expansion, core elaboration and type parser remain unimplemented. The C5 parenthesis ambiguity remains a normative blocker for claiming conformance on the disputed case. These changes have not yet been compiled by Lean CI.
+
+
+## Integration CI checkpoint — 2026-12-26
+
+The first integrated PR run after adding the Veil pilot was [run 51929156412](https://github.com/AntheaLiles/k7pl/actions/runs/51929156412). It failed before the Lean, TLC, Veil and differential jobs could run:
+
+- Impact analysis and OSV preparation rejected the eight newly introduced Veil dependency repositories because the TypeScript and Python manifest allow-lists had not yet been extended.
+- Commitlint rejected the existing `proof(semantics)` commit type, which was used in the migration history but absent from the allowed type list.
+- The downstream verification jobs, including the new TLC/Veil differential job, were skipped; this run provides no evidence about their correctness.
+
+Corrections staged on the integration branch:
+
+- Added exact package-to-repository pins for Veil and its seven transitive Lake dependencies to both manifest validators. The `.git` suffix remains part of the allow-list identity where it is present in the Lake manifest; only the generated OSV package identity strips that suffix.
+- Updated the Python and TypeScript OSV projections and their tests to use canonical `github.com/owner/repository` identities; the all-workspace lockfile expectation is now 25 unique pinned repositories.
+- Added the established `proof` commit type to commitlint and documented it in `CONTRIBUTING.md`.
+
+These corrections are not yet validated by a subsequent CI run. P3, P5, P7 and P9 remain open; in particular, the Veil pilot and TLC/Veil differential evidence must not be described as passing until the corresponding jobs succeed.
