@@ -19,7 +19,8 @@ The C3 term grammar is a grammar of core constructors. It is not, by itself, a c
 
 ## 2. Existing implementation boundary
 
-- `Frontend.LayeredText` tokenizes source, preserves UTF-8 byte offsets and line/column positions, reads generic delimiter trees, and independently reads sequential delimiter streams.
+- `Frontend.LayeredText` tokenizes source, preserves UTF-8 byte offsets and line/column positions, reads generic delimiter trees, and independently reads sequential delimiter streams. It now exposes both strict `readTree` (which retains the legacy context-free layer refusals) and `readTreeStructure` (which validates only lexical/delimiter structure and defers layer legality).
+- `Frontend.Surface` now exposes `readSurfaceStructure`, a located structural forest that does not apply layer refusals before syntactic roles are known; the existing `readProgram` remains the strict compatibility path. Neither function is yet a contextual grammar parser.
 - `Language.Syntax` declares canonical syntactic domains and the 50 term constructors. It has no source parser, source spans, binder-resolution layer, or elaborator.
 - `TermGrammar.lean` gives the normative abstract value/computation productions.
 - `UniversalSExpressions.lean` defines the universal prefix surface language and its phase/delimiter conventions.
@@ -32,7 +33,7 @@ The implementation should keep the following boundaries observable and testable.
 
 | Stage | Input | Output | Required property |
 |---|---|---|---|
-| 0a — lexical tree reader | source text | tokens and generic forest | exact spans; token classes; comments and strings handled |
+| 0a — lexical/structural tree reader | source text | tokens and generic forest | exact spans; token classes; comments and strings handled; structural mode does not prejudge contextual layer legality |
 | 0b — sequential reader | source text | ordered delimiter diagnostics | independent scanner and stack recovery; stable diagnostic order |
 | 1 — contextual surface parser | generic forest | surface AST with source locations | delimiter roles resolved by syntactic position; bindings, motifs, literals and computation groups distinguished |
 | 2 — macro expansion | surface AST + macro environment | expanded surface/core forms | deterministic expansion; explicit hygiene and occurrence accounting |
@@ -76,7 +77,7 @@ A source span must continue to use UTF-8 byte offsets and one-based Unicode-scal
 ## 7. Immediate open obligations
 
 - **Concrete syntax to core mapping:** the abstract C3 productions do not fully specify how every C5 surface construct desugars. A per-constructor mapping must cite a normative rule or be marked as a new language-design obligation.
-- **Delimiter role resolution:** C5 says delimiters mark fragments only in calculation positions; in binding, pattern and literal positions they have another syntactic role. The contextual parser must encode this distinction without weakening the independent delimiter-nesting rules.
+- **Delimiter role resolution:** C5 says delimiters mark fragments only in calculation positions; in binding, pattern and literal positions they have another syntactic role. The new `readSurfaceStructure` path preserves the complete delimiter tree for this decision, but no contextual role resolver exists yet. The contextual parser must encode this distinction without weakening the independent delimiter-nesting rules. The strict `readProgram` path remains only a compatibility observation, not the future contextual parser.
 - **Macro expansion:** the surface language relies on macros and wrappers. The expansion environment, phase separation, source-origin tracking and failure model must be explicit before claims of complete surface parsing.
 - **Binding representation:** the current core AST stores identifiers as strings. Capture avoidance, alpha-equivalence, shadowing and the relationship between surface names and core binders are not yet represented by a verified binding discipline.
 - **Type syntax:** the core type AST exists, but parsing and normalization of grades, effects, sessions, indexed families and abbreviations remain separate obligations.
