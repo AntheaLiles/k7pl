@@ -27,7 +27,7 @@ def treeHasParseFailure (source : String) : Bool :=
 /-- The first token's lexical class, when it is an atom. -/
 def firstAtomClass (tokens : Array Token) : Option AtomClass :=
   match tokens[0]? with
-  | some ⟨.atom class, _, _⟩ => some class
+  | some ⟨.atom atomClass, _, _⟩ => some atomClass
   | _ => none
 
 /-- Collect the source spellings of every atom, omitting delimiters and text. -/
@@ -41,7 +41,7 @@ def atomLexemes (tokens : Array Token) : Array String :=
 def atomClasses (tokens : Array Token) : Array AtomClass :=
   tokens.foldl (fun found token =>
     match token.kind with
-    | .atom class => found.push class
+    | .atom atomClass => found.push class
     | _ => found) #[]
 
 /-- Count closed string tokens, including strings that contain line breaks. -/
