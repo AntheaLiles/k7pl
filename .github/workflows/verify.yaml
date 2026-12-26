@@ -131,6 +131,9 @@ jobs:
       - name: Register the Lean problem matcher
         run: echo "::add-matcher::.github/lean-problem-matcher.json"
 
+      - name: Reject proof escapes in all Lean sources
+        run: deno run --allow-read tools/ci-controller/src/axiom_audit.ts no-sorry
+
       - name: Build the implementation and the tests
         run: lake build K7pl K7plTests K7plCompliance sbomAudit
 
