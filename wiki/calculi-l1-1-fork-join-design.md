@@ -6,7 +6,7 @@
 
 This note proposes a small-step refinement of the existing `parallel` and `vmap` macro rules. It is a candidate for analysis and bounded demonstration, not an accepted semantic change, a proof, or a claim that the current memory model is sound.
 
-The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. The source does not yet formally state whether the branch results `mu_i` are write deltas or complete post-states. The proposal assumes they are write deltas and requires that ambiguity to be resolved before implementation.
+The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a complete post-state; the commentary calls `mu_1` and `mu_2` the two writes with disjoint supports and says their union represents `mu` updated by both, suggesting deltas or a base-relative merge. Neither interpretation is given a distinct type or merge definition. Candidate A chooses explicit write deltas `Delta_i`; this is a design choice to be validated, not an already established source meaning.
 
 ## Candidate A — fork-time snapshot with branch-local write overlays
 
@@ -70,7 +70,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 
 - **Write-capability uniqueness:** H1 of `thm:surete_spatiale` remains open. Its proof path is incomplete: `Slice` is provisional (`T-68`), the initial arena-elimination rule is absent, `Slice` uses `⊠₁` while `Par` uses `+`, the exchange condition in `GradedSystem.lean` remains open, and `EffectiveKernel.lean` keeps context composition abstract. H2 and H3 are separate premises; none may be inferred from H1.
 - **Read/write interference:** `ActorScale` does not specify a complete read-permission discipline. Snapshot isolation avoids sibling-write visibility, but its equivalence to the intended shared-arena model is not proved.
-- **Meaning of `mu_i`:** the source must define whether branch outputs are write deltas or full post-states. The overlay equation is conditional on the delta interpretation.
+- **State/delta distinction:** the judgement syntax suggests that `mu_i` are full post-states, while the commentary suggests write fragments or a base-relative merge. The source must choose and formalize one representation: either a typed `ArenaDelta` with `mu' = apply(mu_0, merge(Delta_i))`, or full post-states with an explicitly defined base-relative join. The overlay equation is conditional on the first choice.
 - **`vmap` closure sharing:** the same thunked function value is applied in all branches while its context appears once in the typing rule. The `U_ε`/thunk rules must justify sharing without duplicating captured linear resources.
 - **Fresh identities:** no global event allocator or branch-disjointness condition is currently specified. `s` in the send rule is a payload-shaped descriptor, not a demonstrated unique occurrence identifier.
 - **Interpreter correspondence:** the target time channel linearises events; a proof must show that this sequence is a valid linear extension of the source partial order and does not add semantic causality.
@@ -101,4 +101,4 @@ Bounded model checking is evidence for these finite instances only. It does not 
 
 ## Decision gate
 
-Do not replace the source macro rules with this candidate until the meaning of `mu_i`, the memory premises, event identity, `vmap` sharing and the projection relation have been resolved. The candidate is a design scaffold for the required demonstrations, not a decision to adopt snapshot semantics.
+Do not replace the source macro rules with this candidate until the state/delta distinction for `mu_i`, the merge operation, memory premises, event identity, `vmap` sharing and projection relation have been resolved. The candidate is a design scaffold for the required demonstrations, not a decision to adopt snapshot semantics.

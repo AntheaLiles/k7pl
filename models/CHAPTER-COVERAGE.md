@@ -379,7 +379,7 @@ pending at last observation.
 | `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Pending TLC |
 | `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Pending TLC |
 
-The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
+The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. The model adopts the delta interpretation with a common snapshot as a candidate assumption; it does not resolve the source's conflicting state-slot and commentary cues for `mu_i`. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
 
 ### 4.8 Order of further modelling work
 
