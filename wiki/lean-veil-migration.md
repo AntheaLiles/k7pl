@@ -555,3 +555,16 @@ Added `tests/term-constructor-inventory.json`, a machine-readable cross-chapter 
 This check is deliberately structural: it detects inventory drift but does not claim that a concrete surface parser or elaborator exists. The 50 rows preserve the 13 value / 37 computation split, the 49 C3-governed constructors, and the separately C2-governed `fixPoint`.
 
 The inventory and test are now part of the migration branch. Their CI validation is pending on the current head; they are not yet a closed P3 gate.
+
+
+## P3 implementation checkpoint — 2026-12-26
+
+A separate branch, `work/p3-structural-context`, contains the first implementation step for a context-sensitive frontend:
+
+- `LayeredText.readTreeStructure` reuses the delimiter parser while disabling context-free phase-layer refusals. It still rejects malformed delimiters and unterminated strings.
+- The existing `LayeredText.readTree` remains strict and preserves its historical refusal diagnostics.
+- `Surface.readSurfaceStructure` exposes the located structural forest without prematurely classifying delimiter roles.
+- `Surface.readProgram` remains the strict compatibility API; it is not presented as the future contextual parser.
+- `SurfaceTest` adds positive coverage for a parenthesized group nested in a square group in structural mode, and negative coverage for mismatched delimiters.
+
+This is a separation-of-concerns step, not a completed parser. The context resolver, grammar productions, bindings, macro expansion, core elaboration and type parser remain unimplemented. The C5 parenthesis ambiguity remains a normative blocker for claiming conformance on the disputed case. These changes have not yet been compiled by Lean CI.
