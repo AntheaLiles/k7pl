@@ -89,7 +89,7 @@ invariant [NoTerminatedFibreExecutes]
 -- Veil has no fairness in the specification; encode it as the antecedent.
 -- The property is checked under per-fibre weak fairness, not as an invariant.
 temporal (only := check) [EventuallyEachServed]
-  (fairPerFibre → ∀ f, 𝒲ℱ (RunStep f)) → ∀ f, ◇ ⌜ served f ⌝
+  (⌜ fairPerFibre ⌝ → ∀ f, 𝒲ℱ (RunStep f)) → ∀ f, ◇ ⌜ served f ⌝
 
 #gen_spec
 #gen_executable
