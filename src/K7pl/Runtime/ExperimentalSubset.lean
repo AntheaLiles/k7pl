@@ -350,8 +350,11 @@ The configuration envelope used by the normative sequential semantics is
 the arithmetic subset neither inspects nor updates either domain.
 -/
 structure Configuration (Memory : Type) (Trace : Type) where
+  /-- Current expression being evaluated. -/
   computation : Expr
+  /-- Abstract memory state carried unchanged by this pure subset. -/
   memory : Memory
+  /-- Execution trace carried unchanged by this pure subset. -/
   trace : Trace
   deriving Repr, BEq, DecidableEq
 
