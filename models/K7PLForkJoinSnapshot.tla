@@ -6,7 +6,7 @@
 EXTENDS FiniteSets, Naturals, Sequences
 
 CONSTANTS
-    BranchOrder,
+    BranchCount,
     UnsafeSharedRead,
     UnsafeWriteOverlap,
     UnsafeEarlyJoin,
@@ -35,9 +35,7 @@ VARIABLES
     parentFrontier
 
 ASSUME
-    /\ BranchOrder \in Seq({"Left", "Right"})
-    /\ \A i, j \in 1..Len(BranchOrder):
-          i # j => BranchOrder[i] # BranchOrder[j]
+    /\ BranchCount \in {0, 1, 2}
     /\ UnsafeSharedRead \in BOOLEAN
     /\ UnsafeWriteOverlap \in BOOLEAN
     /\ UnsafeEarlyJoin \in BOOLEAN
@@ -53,6 +51,10 @@ vars ==
 
 
 AllBranches == {"Left", "Right"}
+BranchOrder ==
+    IF BranchCount = 0 THEN <<>>
+    ELSE IF BranchCount = 1 THEN <<"Left">>
+    ELSE <<"Left", "Right">>
 Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
 Locations == {"x", "y"}
 Values == {0, 1}
