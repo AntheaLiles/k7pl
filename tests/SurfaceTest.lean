@@ -48,9 +48,9 @@ def tests : List (String × Bool) :=
       let p : Span := { start := { offset := 0, line := 1, column := 1 },
         stop := { offset := 17, line := 1, column := 18 } }
       atomHead? .calculation (.atom .symbol "?increment-bounded" p) ==
-          some (.attribute .questionContract "increment-bounded") &&
+          some (.sigiled .questionContract "increment-bounded") &&
       atomHead? .calculation (.atom .symbol ":state" p) ==
-          some (.attribute .label "state") &&
+          some (.sigiled .label "state") &&
       atomHead? .calculation (.atom .symbol "name@domain" p) ==
           some (.plain "name@domain") &&
       atomHead? .pattern (.atom .symbol "@message" p) ==
@@ -60,9 +60,9 @@ def tests : List (String × Bool) :=
       atomHead? .pattern (.atom .symbol "@" p) ==
           some (.plain "@") &&
       atomHead? .calculation (.atom .symbol "#tag" p) ==
-          some (.attribute .hashAttribute "tag") &&
+          some (.sigiled .hashAttribute "tag") &&
       atomHead? .calculation (.atom .symbol "!ensures" p) ==
-          some (.attribute .exclamationContract "ensures")),
+          some (.sigiled .exclamationContract "ensures")),
    ("delimiter interpretation depends on syntactic position",
       delimiterMeaning .calculation .square == .phaseBoundary .square &&
       delimiterMeaning .binding .square == .structural .square &&
