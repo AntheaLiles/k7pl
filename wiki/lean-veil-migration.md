@@ -646,3 +646,20 @@ No Lean, TLC, Veil or differential result is available from this run. The test c
 - The Python suite ran 502 tests and had four failures, all stale expected call counts after the root workspace gained a fourth direct dependency (`veil`). The failing assertions were in the faithful-upstream fixture, the unverified-upstream fixture, and the CLI wiring tests for tag/upstream checks. Their expected counts have been corrected to four verified direct dependencies, or three where one direct dependency is deliberately excluded.
 
 The four Python assertion corrections and a corresponding Deno fixture clarification are staged. The Lean, TLC, Veil and differential jobs remain skipped because impact analysis still failed. The SPDX namespace parity is now validated by both Python and Deno tests at `b54341b8…`; the OSV path is green.
+
+
+## Fifth integrated CI checkpoint — 2026-12-26
+
+[Run 51930939389](https://github.com/AntheaLiles/k7pl/actions/runs/51930939389) passed impact analysis, the Python suite, OSV preparation and scan, TLC for D01/R9/TLA-01..16, the D01 evidence job, the CI controller build, quick checks, and the Lean 4.36 workspace proofs. The implementation and tests also compiled successfully; the two right-context successor proof cases are therefore now compiler-validated.
+
+The implementation job nevertheless failed after compilation:
+
+- `lake test` and the test axiom audit could not resolve `SurfaceTest` because that module was imported by `MainTest` but omitted from the `K7plTests` Lake roots.
+- `lake lint` reported 32 missing field docstrings across `LayeredText`, `Surface`, `Language.Syntax` and `ExperimentalSubset`.
+
+Corrections staged on the integration branch:
+
+- Registered `SurfaceTest` as a `K7plTests` root.
+- Added field-level documentation for the 32 reported declarations.
+
+The Klean/KORE pipeline, root kernel replay, Veil model checks and Verso specification build were still running when this checkpoint was recorded. Their results are not inferred from this run's partial status. The Lake-root and documentation corrections require a subsequent CI run.
