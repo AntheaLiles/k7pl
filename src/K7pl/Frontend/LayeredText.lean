@@ -17,14 +17,19 @@ namespace K7pl.Frontend.LayeredText
 
 /-- A position uses UTF-8 byte offsets and one-based Unicode-scalar line/columns. -/
 structure Position where
+  /-- UTF-8 byte offset from the beginning of the source. -/
   offset : Nat
+  /-- One-based source line number. -/
   line : Nat
+  /-- One-based column counted in Unicode scalar values. -/
   column : Nat
   deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- A half-open source range. -/
 structure Span where
+  /-- Inclusive start position of the half-open source range. -/
   start : Position
+  /-- Exclusive end position of the half-open source range. -/
   stop : Position
   deriving Repr, BEq, DecidableEq, Inhabited
 
@@ -50,8 +55,11 @@ inductive TokenKind where
 
 /-- A token retains its spelling and exact source span. -/
 structure Token where
+  /-- Lexical category retained by the scanner. -/
   kind : TokenKind
+  /-- Exact source spelling of the token. -/
   lexeme : String
+  /-- Source range occupied by the token. -/
   span : Span
   deriving Repr, BEq, DecidableEq, Inhabited
 
@@ -90,14 +98,19 @@ def DiagnosticCode.message : DiagnosticCode → String
 
 /-- A diagnostic points to its source site and, optionally, a related opener. -/
 structure Diagnostic where
+  /-- Stable refusal or recovery code. -/
   code : DiagnosticCode
+  /-- Source range at which the diagnostic is reported. -/
   span : Span
+  /-- Related source range, such as the matching opener, when available. -/
   relatedSpan : Option Span := none
   deriving Repr, BEq, DecidableEq
 
 /-- A syntactic parse failure, distinct from a language refusal after parsing. -/
 structure ParseFailure where
+  /-- Human-readable description of the structural parsing failure. -/
   message : String
+  /-- Source range at which parsing could not continue. -/
   span : Span
   deriving Repr, BEq, DecidableEq
 
@@ -110,12 +123,15 @@ inductive Node where
 
 /-- A parsed forest and its forbidden-layer-inclusion diagnostics. -/
 structure TreeReadResult where
+  /-- Parsed top-level nodes in source order. -/
   nodes : Array Node
+  /-- Layer-inclusion diagnostics emitted while reading the tree. -/
   diagnostics : Array Diagnostic
   deriving Repr, BEq
 
 /-- A structural tree result; phase-layer legality has not been checked. -/
 structure StructuralTreeReadResult where
+  /-- Parsed top-level nodes before layer-inclusion validation. -/
   nodes : Array Node
   deriving Repr, BEq
 
