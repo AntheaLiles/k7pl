@@ -171,34 +171,20 @@
       ]
     },
     {
-      "id": "r-expression",
-      "kind": "elaboration-family",
-      "status": "surface-semantics-partial",
-      "sources": [
-        "spec/Spec/C5/ElaborationTheorem.lean",
-        "spec/Spec/C5/SpecialisedNotations.lean"
-      ],
-      "core_image": "The corresponding S-expression or canonical pattern representation.",
-      "open_obligations": [
-        "Complete the lexical and grammatical productions.",
-        "Specify binding and matching behavior and preserve source provenance.",
-        "Connect the C4 execution semantics to the C5 surface elaboration."
-      ]
-    },
-    {
-      "id": "x-expression",
+      "id": "r-x-expressions",
       "kind": "elaboration-family",
       "status": "surface-example-only",
-      "surface_evidence": "A tagged form with optional attributes and child expressions.",
+      "surface_evidence": "R-expressions and X-expressions are treated as one of the six elaboration families; an X-expression is shown as a tagged form with optional attributes and child expressions.",
       "sources": [
         "spec/Spec/C5/ElaborationTheorem.lean",
         "spec/Spec/C5/SpecialisedNotations.lean"
       ],
       "core_image": "The corresponding S-expression.",
       "open_obligations": [
-        "Specify attribute grammar, evaluation contexts and layer restrictions.",
-        "Define the let-materialization rule for layer-2 values in attributes.",
-        "Implement parsing and source-span preservation."
+        "Complete the R-expression lexical and grammatical productions and connect them to the C4 execution semantics.",
+        "Specify X-expression attribute grammar, evaluation contexts and layer restrictions.",
+        "Define the let-materialization rule for layer-2 values in X-expression attributes.",
+        "Implement parsing, binding and source-span preservation for both forms."
       ]
     },
     {
