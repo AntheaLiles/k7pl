@@ -214,7 +214,7 @@ Deno.test("document namespace matches the Python root generator", async () => {
   const root = await generate();
   assertEquals(
     root.documentNamespace,
-    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-d18a2cabca99f9698d5ff203549d4d596c81a97ce4d27eaf371aca30976f885c",
+    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-b54341b87ee9b81c5e8985349c2eb8187cdfbb461f68a8099e3d6e25c73a9664",
   );
 });
 
@@ -245,9 +245,9 @@ Deno.test("cli writes to stdout when output is omitted", async () => {
   assertEquals(completed.exitCode, 0, completed.stderr);
   assertStringIncludes(
     completed.stderr,
-    "Generated scoped SPDX 2.3 inventory with 14 Lake package entries",
+    "Generated scoped SPDX 2.3 inventory with 22 Lake package entries",
   );
   const document = JSON.parse(completed.stdout);
   assertEquals(document["spdxVersion"], "SPDX-2.3");
-  assertEquals(document["packages"].length, 14);
+  assertEquals(document["packages"].length, 22);
 });
