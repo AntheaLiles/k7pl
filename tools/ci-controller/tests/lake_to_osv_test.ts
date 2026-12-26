@@ -59,7 +59,7 @@ Deno.test("real manifest is converted without losing revisions", () => {
   for (const pkg of packagesOf(REAL_MANIFEST)) {
     const url = String(pkg["url"]);
     const name = url.startsWith("https://")
-      ? url.slice("https://".length)
+      ? url.slice("https://".length).replace(/\.git$/, "")
       : url;
     assertEquals(byUrl.get(name), pkg["rev"]);
   }
@@ -200,14 +200,14 @@ Deno.test("all maintained workspaces contribute to one OSV lockfile", async () =
       REPO_ROOT,
     );
     assertEquals(result.exitCode, 0, result.stderr);
-    assertStringIncludes(result.stdout, "17 pinned Lake Git dependencies");
+    assertStringIncludes(result.stdout, "25 pinned Lake Git dependencies");
     const lockfile = JSON.parse(await Deno.readTextFile(output)) as {
       results: Array<
         { packages: Array<{ package: { name: string; commit: string } }> }
       >;
     };
     const packages = lockfile.results[0].packages;
-    assertEquals(packages.length, 17);
+    assertEquals(packages.length, 25);
     const names = new Set(packages.map((item) => item.package.name));
     assert(names.has("github.com/leanprover/verso-blueprint"));
     assert(names.has("github.com/ejgallego/lean-vir"));
