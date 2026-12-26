@@ -323,12 +323,57 @@ jobs:
           name: tla-model-check-evidence
           path: tla-model-check-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
+
+  model-differential:
+    name: TLA-03 TLC/Veil differential evidence
+    needs: [impact, r9-tlc, verify]
+    if: ${{ needs.impact.outputs.tla_model_check == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download TLC model-check evidence
+        uses: actions/download-artifact@9000827f7f5a3b1a1e2f5c5b6c8a9e3f2a4b5c6d # v8.0.2
+        with:
+          name: tla-model-check-evidence
+          path: ${{ runner.temp }}/tlc-evidence
+
+      - name: Download Veil model-check evidence
+        uses: actions/download-artifact@9000827f7f5a3b1a1e2f5c5b6c8a9e3f2a4b5c6d # v8.0.2
+        with:
+          name: veil-model-check-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/veil-evidence
+
+      - name: Compare TLA-03 TLC and Veil results
+        env:
+          K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/compare_tla_veil_evidence.py \
+            --tlc "${{ runner.temp }}/tlc-evidence" \
+            --veil "${{ runner.temp }}/veil-evidence" \
+            --output "${{ runner.temp }}/tla-veil-differential/comparison.json"
+
+      - name: Upload TLC/Veil differential evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tla-veil-differential-${{ github.run_id }}
+          path: ${{ runner.temp }}/tla-veil-differential/
+          if-no-files-found: warn
+          retention-days: 90
 
   ci-ok:
     name: CI OK
     if: ${{ always() }}
-    needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics]
+    needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics, model-differential]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -344,6 +389,8 @@ jobs:
           R9_TLC_RESULT: ${{ needs.r9-tlc.result }}
           TLA_MODEL_CHECK: ${{ needs.impact.outputs.tla_model_check }}
           SEMANTICS_RESULT: ${{ needs.semantics.result }}
+          MODEL_DIFFERENTIAL_RESULT: ${{ needs.model-differential.result }}
+          MODEL_DIFFERENTIAL_REQUIRED: ${{ needs.impact.outputs.tla_model_check == 'true' }}
           SEMANTICS_REQUIRED: ${{ needs.impact.outputs.k_compile == 'true' || needs.impact.outputs.k_examples == 'true' || needs.impact.outputs.klean_export == 'true' || needs.impact.outputs.tla_model_check == 'true' || needs.impact.outputs.axiom_audit == 'true' }}
         run: |
           set -euo pipefail
@@ -379,7 +426,17 @@ jobs:
             echo "::error::résultat inattendu du workflow de sémantique formelle (semantics=$SEMANTICS_RESULT)"
             exit 1
           fi
+          if [ "$MODEL_DIFFERENTIAL_REQUIRED" = true ]; then
+            [ "$MODEL_DIFFERENTIAL_RESULT" = success ] || {
+              echo "::error::la comparaison différentielle TLC/Veil requise n'est pas en succès (model-differential=$MODEL_DIFFERENTIAL_RESULT)"
+              exit 1
+            }
+          elif [ "$MODEL_DIFFERENTIAL_RESULT" != success ] && [ "$MODEL_DIFFERENTIAL_RESULT" != skipped ]; then
+            echo "::error::résultat inattendu de la comparaison TLC/Veil (model-differential=$MODEL_DIFFERENTIAL_RESULT)"
+            exit 1
+          fi
           echo "semantics=$SEMANTICS_RESULT (required=$SEMANTICS_REQUIRED)"
+          echo "model-differential=$MODEL_DIFFERENTIAL_RESULT (required=$MODEL_DIFFERENTIAL_REQUIRED)"
           echo "CI OK"
   status:
     name: Generated status
