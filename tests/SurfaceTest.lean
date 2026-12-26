@@ -62,7 +62,15 @@ def tests : List (String × Bool) :=
    ("structural surface read still rejects malformed delimiters",
       match readSurfaceStructure "[f (g]" with
       | .error failure => failure.span.start.offset == 5
-      | .ok _ => false)]
+      | .ok _ => false),
+   ("structural surface read preserves UTF-8 byte spans",
+      match readSurfaceStructure "🦊 [x]" with
+      | .ok program =>
+          match program.expressions[1]? with
+          | some (.sequence .square _ span) =>
+              span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
+          | _ => false
+      | .error _ => false)]
 
 #guard delimiterMeaning .calculation .square == .phaseBoundary .square
 #guard delimiterMeaning .binding .square == .structural .square
@@ -86,6 +94,14 @@ def tests : List (String × Bool) :=
 #guard match readSurfaceStructure "[f (g]" with
   | .error failure => failure.span.start.offset == 5
   | .ok _ => false
+
+#guard match readSurfaceStructure "🦊 [x]" with
+  | .ok program =>
+      match program.expressions[1]? with
+      | some (.sequence .square _ span) =>
+          span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
+      | _ => false
+  | .error _ => false
 
 #guard match readProgram "" with
   | .ok program => program.expressions.isEmpty && program.nodeCount == 0
