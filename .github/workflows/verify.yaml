@@ -231,11 +231,18 @@ jobs:
       - name: Build the pinned Veil library
         run: lake build Veil.DSL
 
-      - name: Check the TLA-03 positive, liveness and negative profiles
+      - uses: ./.github/actions/setup-deno
+
+      - name: Check safety, liveness and replay negative controls
         env:
           K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
-        run: bash scripts/ci/run_veil_models.sh
+        run: >-
+          deno run --allow-read --allow-write="${{ runner.temp }}/veil-model-check-evidence"
+          --allow-run=lake,lean
+          --allow-env=GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA
+          tools/ci-controller/src/model_evidence.ts record
+          "${{ runner.temp }}/veil-model-check-evidence"
 
       - name: Upload Veil model-check evidence
         if: ${{ always() }}
@@ -243,7 +250,7 @@ jobs:
         with:
           name: veil-model-check-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/veil-model-check-evidence/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
   lake-check:
@@ -601,22 +608,16 @@ jobs:
   verification-result:
     name: Résultat de la vérification
     if: always()
-    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf]
+    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf, veil-models]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Accept successful or intentionally skipped jobs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-deno
+      - name: Require each selected job to have succeeded
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          set -euo pipefail
-          echo "results: $RESULTS"
-          for result in $RESULTS; do
-            case "$result" in
-              success|skipped) ;;
-              *)
-                echo "::error::un contrôle requis a échoué ou a été interrompu ($result)"
-                exit 1
-                ;;
-            esac
-          done
+          JOBS: ${{ toJSON(needs) }}
+          FLAGS: ${{ toJSON(inputs) }}
+        run: deno run --allow-env=JOBS,FLAGS tools/ci-controller/src/verification.ts

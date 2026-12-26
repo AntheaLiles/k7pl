@@ -50,7 +50,7 @@ toolchains:
     version: "3.13"
     source: actions/setup-python
   - id: deno
-    version: 2.9.8
+    version: 2.9.10
     source: denoland/deno and denoland/setup-deno
     note: The jobs that run the controller install Deno
       through the shared composite action, which pins setup-deno v2.0.5 at
@@ -367,17 +367,20 @@ components:
     roots:
       - models/veil/
     build_command: lake build Veil.DSL
-    check_command: bash scripts/ci/run_veil_models.sh
+    check_command: deno run --allow-read --allow-write --allow-run=lean,lake --allow-env tools/ci-controller/src/model_evidence.ts record veil-model-check-evidence
     cache_determinants:
       - lakefile.lean
       - lake-manifest.json
       - lean-toolchain
       - models/veil/
       - models/K7PLScheduler.tla
+      - models/K7PLReplicaConvergence.tla
+      - models/TLA15-ConnectedGSet.cfg
+      - models/TLA15-OverwriteMergeControl.cfg
       - models/TLA03-FairScheduler.cfg
       - models/TLA03-StarvationControl.cfg
       - models/TLC-PROFILES.json
-      - scripts/ci/compare_tla_veil_evidence.py
+      - tools/ci-controller/src/model_evidence.ts
     depends_on: []
     required_checks:
       - veil-model-check
@@ -397,18 +400,18 @@ components:
       - path: models/TLC-PROFILES.json
         surfaces:
           - tla_model_check
-      - path: scripts/ci/run_veil_models.sh
+      - path: scripts/ci/cvc5-provenance.json
         surfaces:
           - tla_model_check
-      - path: scripts/ci/compare_tla_veil_evidence.py
+      - path: tools/ci-controller/src/model_evidence.ts
         surfaces:
           - tla_model_check
     allowed_claim_classes:
       - verification
     notes:
-      - "The Veil DSL pilot is a finite-state verification translation of TLA-03; it emits verification evidence only, never proof claims."
-      - "The TLA source and both TLC profiles are explicit read inputs. Changing either reruns the TLC and Veil checks."
-      - "Only TLA-03 is migrated in this pilot. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The Veil DSL pilot is a finite-state verification translation of TLA-03 and TLA-15; it emits verification evidence only, never proof claims."
+      - "The model suite reads the registered modules and configurations. Changing either reruns the TLC and Veil checks."
+      - "The pilot covers TLA-03 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
       - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects

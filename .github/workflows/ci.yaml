@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   # A newer PR commit supersedes stale verification; main and manual runs remain non-cancellable.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -326,7 +326,7 @@ jobs:
           retention-days: 90
 
   model-differential:
-    name: TLA-03 TLC/Veil differential evidence
+    name: TLC/Veil differential evidence
     needs: [impact, r9-tlc, verify]
     if: ${{ needs.impact.outputs.tla_model_check == 'true' }}
     runs-on: ubuntu-latest
@@ -350,16 +350,19 @@ jobs:
           name: veil-model-check-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/veil-evidence
 
-      - name: Compare TLA-03 TLC and Veil results
+      - uses: ./.github/actions/setup-deno
+
+      - name: Compare TLC and Veil verdicts and replay traces
         env:
           K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
         run: |
           set -euo pipefail
-          python3 scripts/ci/compare_tla_veil_evidence.py \
-            --tlc "${{ runner.temp }}/tlc-evidence" \
-            --veil "${{ runner.temp }}/veil-evidence" \
-            --output "${{ runner.temp }}/tla-veil-differential/comparison.json"
+          deno run --allow-read --allow-write="$RUNNER_TEMP/tla-veil-differential" \
+            --allow-env=GITHUB_RUN_ID,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA \
+            tools/ci-controller/src/model_evidence.ts compare \
+            "$RUNNER_TEMP/tlc-evidence" "$RUNNER_TEMP/veil-evidence" \
+            "$RUNNER_TEMP/tla-veil-differential"
 
       - name: Upload TLC/Veil differential evidence
         if: ${{ always() }}
@@ -367,7 +370,7 @@ jobs:
         with:
           name: tla-veil-differential-${{ github.run_id }}
           path: ${{ runner.temp }}/tla-veil-differential/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 90
 
   ci-ok:

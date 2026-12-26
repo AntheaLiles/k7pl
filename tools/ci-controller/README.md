@@ -62,7 +62,7 @@ the binary trusts the same source as the Deno installation it replaces.
 
 ## Runtime
 
-- Deno **2.9.8**, installed in CI by the shared composite action
+- Deno **2.9.10**, installed in CI by the shared composite action
   `.github/actions/setup-deno`, which pins `denoland/setup-deno` by full SHA and
   this exact version.
 - Zero runtime dependencies: Deno standard facilities only. `deno.lock` is
