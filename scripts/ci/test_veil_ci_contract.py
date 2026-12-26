@@ -35,6 +35,9 @@ class VeilCiContractTests(unittest.TestCase):
         formal = git_packages(manifest("spec/formal-chain/lake-manifest.json"))
 
         self.assertEqual(root["veil"]["rev"], VEIL_REVISION)
+        lakefile = (ROOT / "lakefile.lean").read_text(encoding="utf-8")
+        self.assertIn("script veilModelCheckBuild", lakefile)
+        self.assertIn('"veil/veilModelCheckBuild"', lakefile)
         self.assertFalse(root["veil"]["inherited"])
         for name in VEIL_DEPENDENCIES:
             with self.subTest(package=name):
