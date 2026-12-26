@@ -245,14 +245,15 @@ Ces trois familles de travaux sont de nature différente : H1–H3 sont d'abord 
 ### 4.7 Property sensitivity and observed bounded evidence
 
 The following table distinguishes source-level reasoning from actual TLC
-observations. The only complete archive inspected in this snapshot is run
+observations. This table preserves detailed per-profile observations from run
 [41308633862](https://github.com/AntheaLiles/k7pl/actions/runs/41308633862),
-on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`. It ran the previous
-39-profile inventory (18 positive, 21 negative), not the current 48-profile
-inventory (21 positive, 27 negative). Its results are historical evidence for that exact SHA only.
-The run did not validate the later TLA-02/TLA-07 parser corrections or the
-TLA-12 revocation extension. No result below is promoted to a current-head
-verdict.
+on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`, using the historical
+39-profile inventory (18 positive, 21 negative). A later aggregate run
+[41310176908](https://github.com/AntheaLiles/k7pl/actions/runs/41310176908)
+on the historical 40-profile manifest reached 37/40 expected outcomes
+(17/18 positive, 20/22 negative). Neither run validates the current 48-profile
+manifest (21 positive, 27 negative), and neither result is promoted to a
+current-head verdict.
 
 | Invariant / property | Transition that actually challenges it | Positive assumptions | Negative control | Observed TLC result | Vacuity / limit | Claim currently authorised |
 |---|---|---|---|---|---|---|
