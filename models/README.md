@@ -71,7 +71,7 @@ TLA-14 and TLA-15 are executable conditional profiles, not adopted library or di
 The pilot is pinned to Veil 2.0 commit
 `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc` (whose `lean-toolchain` is Lean 4.36.0). The root Lake manifest locks Veil and its complete transitive Lake dependency graph. The Veil Lake repositories inspected at their locked revisions declare Apache-2.0. The `lean-cvc5` wrapper downloads a separate CVC5 1.3.2 native release: CVC5 uses a modified BSD licence and links by default to GMP (LGPL-3.0), CaDiCaL (MIT), and LibPoly (`libpicpoly`/`libpicpolyxx`; LGPL-3.0-or-later), with additional bundled notices (MiniSat, SymFPU and libc++/LLVM exceptions). The static link of the LGPL-3.0 components must be reviewed for redistribution/relinking obligations, and the release build must be checked for the default `--no-gpl` configuration; the native archive and all notices must be represented in the P9 SBOM/licence review.
 
-The blocking `Veil model checks` job builds only the `Veil.DSL` module (not the optional UPDR synthesizer) and currently runs:
+The dedicated `veil-models` component and `veil-model-check` verification stage are separate from the TLC component; both are triggered by the shared `tla_model_check` surface. The blocking `Veil model checks` job builds only the `Veil.DSL` module (not the optional UPDR synthesizer) and currently runs:
 - the complete finite positive safety profile for two fibres;
 - the per-fibre weak-fairness liveness property;
 - the negative starvation control, which must reproduce the `NoStall` counterexample.
