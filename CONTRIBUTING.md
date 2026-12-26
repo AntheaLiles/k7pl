@@ -61,7 +61,7 @@ CI checks every commit of a pull request with commitlint (`.github/workflows/com
 Its configuration, `.commitlintrc.yaml`, extends `@commitlint/config-conventional` and sets:
 
 - **Types**: the standard types `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-  `build`, `ci`, `chore` and `revert`, plus two project types used in the history: `licensing`
+  `build`, `ci`, `chore` and `revert`, plus three project types used in the history: `security` (security hardening and supply-chain controls), `licensing`
   (SPDX headers, REUSE, license texts) and `a11y` (accessibility).
 - **Scope**: in lower case (`parser`, `spec`, `ci`…), or in upper case for chapter scopes such
   as `C8`.
