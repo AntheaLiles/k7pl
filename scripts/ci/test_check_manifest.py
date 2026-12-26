@@ -494,7 +494,7 @@ def upstream_documents(manifest):
     """What the four direct dependencies' upstream manifests would say about this manifest.
 
     Every inherited package is listed (name, url, rev) by one direct dependency, and `batteries` by
-    all three, as the real upstream manifests overlap. Keyed by the URL that is fetched.
+    all four, as the real upstream manifests overlap. Keyed by the URL that is fetched.
     """
     direct = [p for p in manifest["packages"] if p["inherited"] is False]
     inherited = [p for p in manifest["packages"] if p["inherited"] is True]
