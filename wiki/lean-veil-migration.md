@@ -142,7 +142,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 - Therefore P3 must separate at least two deliverables: (1) a source reader/tokenizer and layer/refusal frontend matching `lexicon/syntax/`; (2) a parser/elaborator for the normative term/type grammar. Define a shared AST and source-span contract before implementing either. Keep K as differential oracle until those contracts and coverage are reviewed.
 
 ### Phase 3 — Lean-native language definition and frontend
-- [ ] Resolve the production-to-AST cardinality: the current normative formula has 13 value alternatives and 37 computation alternatives (50 concrete alternatives); an older migration description said 49 constructors. Record any deliberate AST grouping before fixing the canonical AST.
+- [x] Reconcile the constructor count: the complete grammar has 50 concrete productions (13 values and 37 computations); C3 governs 49 (13 values and 36 computations), while `fixPoint` is governed separately by C2. `Language.Syntax` preserves this provenance and checks the 13/36/1/49/50 cardinalities. This closes the inventory arithmetic only, not the surface grammar or elaborator.
 
 - [ ] Define the grammar inventory from lexicon/ and the normative specification; record every production, token, precedence rule, lexical boundary, refusal and diagnostic.
 - [ ] Preserve lexicon/ and its meaningful directory structure. Decide file-by-file which K source remains a historical reference, which content becomes a language-neutral grammar artefact, and which obsolete K-only syntax is retired.
@@ -176,7 +176,7 @@ Veil's support for weak/strong fairness and temporal checks is a promising fit, 
 
 ### Phase 5 — Veil integration and complete model migration
 
-- [ ] Add Veil 2.x at an exact compatible revision for Lean 4.36.0; lock its dependencies and document native build prerequisites (including CVC5/Clang/LLVM requirements).
+- [x] Select Veil 2.0 commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`; its pinned `lean-toolchain` is Lean 4.36.0. The root, proofs and formal-chain Lake manifests now carry the locked dependency graph on the work branch. The native CVC5/Clang prerequisites and SBOM boundary are documented; the lockfile validation still awaits CI.
 - [ ] Establish reproducible local and CI commands for explicit-state checks, temporal checks, symbolic bounded checks, invariant synthesis and Lean proof integration.
 - [ ] Create a K7PL model wrapper/convention for state types, actions, invariants, temporal properties, fairness, finite parameters, bounds and expected counterexamples.
 - [ ] Port pilot models TLA-03 (fair scheduling), TLA-15 (replica convergence), TLA-07 (capability lifetime/revocation) and TLA-12 (reactive pipeline).
@@ -503,7 +503,7 @@ The full corpus critique, corrections and revised phase criteria are recorded in
 ### 9.2 Corrections to the opportunity studies
 
 - The normative term grammar has **50 concrete productions**: 13 values and 37 computations. The count 49 is the C3-governed subtotal (13 values, 36 computations); the additional fixed-point form is governed separately by C2 equation eq:regle-fix.
-- Veil has a v4.36.0 tag/release compatible with Lean 4.36.0, at commit d618dab314bf67d96f78e1ef226e9b2eb45f9080. Pin the exact commit; do not describe the project as untagged.
+- Veil 2.0 is pinned for this migration to immutable commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`; its committed `lean-toolchain` is `leanprover/lean4:v4.36.0`. The complete upstream Lake dependency graph is locked in all three maintained manifests. Do not replace this with a floating `main` dependency.
 - Veil issues reproduced on v4.36.0 or older revisions must be classified by exact reproduction SHA. In particular, #256 and #257 require explicit handling; #260 was still an open proposed fix at review time. An open issue reproduced on an older revision is not automatically proof of a defect on a newer SHA.
 - CSLib v4.36.0 exists at commit 22b39634cb3dc80d829683ad1f65c5680b722309. It contains useful LTS, simulation/bisimulation, CCS/HML, automata, epsilon-transducer, typed-lambda-calculus and linear-logic material, but not every area suggested by its name is a mature delivered library. Use a narrow local adapter and version-pinned imports.
 - Matching state/transition counts are useful diagnostics, not a proof of semantic equivalence. Refinement and property-preservation relations remain required.
@@ -555,3 +555,27 @@ Added `tests/term-constructor-inventory.json`, a machine-readable cross-chapter 
 This check is deliberately structural: it detects inventory drift but does not claim that a concrete surface parser or elaborator exists. The 50 rows preserve the 13 value / 37 computation split, the 49 C3-governed constructors, and the separately C2-governed `fixPoint`.
 
 The inventory and test are now part of the migration branch. Their CI validation is pending on the current head; they are not yet a closed P3 gate.
+
+
+## P5/P7 implementation checkpoint — 2026-12-26
+
+A parallel work branch, `work/veil-p5-pilot-ci`, has been created from the migration branch head to prepare the first Veil integration without interrupting the still-running CI for the PR head.
+
+### P5 — Veil dependency and TLA-03 pilot
+
+- Selected Veil 2.0 commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`; the upstream `lean-toolchain` is exactly Lean 4.36.0.
+- Locked Veil plus its transitive Lake graph in root, `proofs/` and `spec/formal-chain/` manifests. The graph adds Veil, Lentil, Lasso, VerifiedHAMT, Loom, lean-smt, lean-cvc5 and lean-auto; existing dependencies have matching immutable revisions.
+- Added `models/veil/TLA03Scheduler.lean`, mirroring the TLA-03 actions, state, invariants and weak-fairness liveness property. The positive profile uses two fibres; the negative control enables scheduler starvation and expects the `NoStall` counterexample.
+- Added `scripts/ci/run_veil_models.sh`, which requires the positive safety result, liveness result and exact negative invariant violation.
+- Added a dedicated blocking Veil model job in `verify.yaml`, routed from model changes. It uses Ubuntu 24.04, Node 24 and the native dependencies used by Veil's own CI (Clang 15, LLD 15 and libc++ 15).
+- The pilot is implemented but **not yet validated**: no Lean/Veil build or model result is claimed until the integrated CI run completes. TLC remains the migration oracle.
+
+The Veil Lake dependency repositories inspected at their locked revisions declare Apache-2.0. The lean-cvc5 package downloads a separate native CVC5 release; its licence/provenance must be included in the P9 supply-chain review rather than inferred from the wrapper repository's licence.
+
+### P7 — formal semantics made blocking
+
+The aggregate `CI OK` job now includes the formal-semantics workflow in its dependency set. It requires success whenever K compilation, K examples, KLean export, TLC model checking or the axiom audit is selected; a skipped semantics workflow is accepted only when none of those surfaces is required. The change is staged on the work branch and remains unvalidated until CI.
+
+### Current execution discipline
+
+The migration PR #350 remains open and draft. Its current head and in-flight CI are being left untouched while this integration branch is prepared. The Veil pilot, lockfile graph and blocking-gate changes will be integrated into the migration branch only after the current run is resolved and the prepared diff has been reviewed. No merge to `main` is authorised.
