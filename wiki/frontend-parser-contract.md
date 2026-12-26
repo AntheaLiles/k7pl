@@ -93,3 +93,38 @@ The C5 source currently contains two incompatible statements about a parenthesiz
 Source: `spec/Spec/C5/UniversalSExpressions.lean`, section `sec:c5-s-expressions-universelles` (the two paragraphs discussing the scope of `ERR-TOP-001`). This is a normative contradiction, not an implementation detail. The separate rule that delimiter meaning applies only in calculation positions does not resolve it: a parenthesized calculation is precisely the disputed case.
 
 **Implementation decision:** do not silently choose either reading. Preserve the existing reader behaviour as a provisional compatibility observation, keep the disputed case explicit in the fixture corpus, and treat its normative resolution as a blocking language-design obligation. The parser must not claim conformance for this case until the specification is amended or clarified. No normative source has been changed by this engineering note.
+
+## 10. C5 elaboration-form inventory (bounded scope)
+
+The six entries below are exactly the six families enumerated by
+`Spec.C5.ElaborationTheorem`. They are an inventory of elaboration families,
+not an exhaustive lexical grammar: declarations, binders, attributes, literal
+forms, patterns and type expressions still require their own productions and
+context rules.
+
+| Surface family | Stated surface role | Stated core image | Evidence status for P3 |
+|---|---|---|---|
+| Ordinary macro | Named, parameterised abbreviation | Substituted body | Expansion model is described; hygiene, occurrence accounting and source-origin preservation still require executable contracts and tests. |
+| Glyph | Unicode point mapped by the glyph table | Associated library macro | Alias identity is stated; arity-sensitive lookup and canonical AST equality need tests against the normative glyph table. |
+| Sugared form | Familiar notation for a core construction | The construction itself | The mapping is asserted in C5; each sugar needs a concrete production and a constructor-level elaboration test. |
+| Actor `:on` clause | Associates a message with a pure transition | Handler inferred by the `Result` rule | An example and derivation are described; general preconditions, error cases and the exact generated handler representation need formalization. |
+| R-expression / X-expression | Dense notation for a recurring pattern | Corresponding S-expression | The correspondence is stated; the complete grammar, precedence/escaping rules and round-trip tests remain to be established. |
+| Point-free notation | Composition without naming the argument | Explicit core composition | Composition examples and arity principles are described; a complete arity-directed elaborator and negative ambiguity tests remain open. |
+
+The theorem in `ElaborationTheorem.lean` is explicitly marked
+`under-review` with `proofsketch` evidence. Its own note leaves the typing
+and scope conditions to be stated and the commutation obligations to be
+discharged. Consequently, the table above is a traceability index, not proof
+that the six mappings are implemented or semantics-preserving.
+
+For each family, implementation acceptance must eventually record:
+
+1. a normative source location and a finite grammar/recognizer contract;
+2. a deterministic elaboration function into named canonical constructors;
+3. preservation of source spans and macro-origin chains;
+4. positive fixtures and malformed/ill-typed negative fixtures;
+5. a semantic preservation statement with discharged assumptions.
+
+Until those records exist, a family may be structurally recognized or
+documented without being claimed as fully elaborated. P3 closure requires the
+actual supported subset and every exclusion to be explicit.
