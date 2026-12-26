@@ -376,9 +376,116 @@ export async function auditRoots(
   return { code: status, errors, audited };
 }
 
+
+/** Remove Lean comments and strings while preserving line breaks. */
+export function leanCodeOnly(source: string): string {
+  const out: string[] = [];
+  let i = 0;
+  let blockDepth = 0;
+  let inString = false;
+  while (i < source.length) {
+    const ch = source[i];
+    const pair = source.slice(i, i + 2);
+    if (blockDepth > 0) {
+      if (pair === "/-") {
+        blockDepth++;
+        out.push("  ");
+        i += 2;
+      } else if (pair === "-/") {
+        blockDepth--;
+        out.push("  ");
+        i += 2;
+      } else {
+        out.push(ch === "\n" || ch === "\r" ? ch : " ");
+        i++;
+      }
+    } else if (inString) {
+      if (ch === "\\" && i + 1 < source.length) {
+        out.push("  ");
+        i += 2;
+      } else {
+        out.push(ch === "\n" || ch === "\r" ? ch : " ");
+        if (ch === '"') inString = false;
+        i++;
+      }
+    } else if (pair === "--") {
+      while (i < source.length && source[i] !== "\n" && source[i] !== "\r") {
+        out.push(" ");
+        i++;
+      }
+    } else if (pair === "/-") {
+      blockDepth = 1;
+      out.push("  ");
+      i += 2;
+    } else if (ch === '"') {
+      inString = true;
+      out.push(" ");
+      i++;
+    } else {
+      out.push(ch);
+      i++;
+    }
+  }
+  return out.join("");
+}
+
+export interface ForbiddenProofEscape {
+  token: "sorry" | "admit" | "sorryAx";
+  line: number;
+  column: number;
+}
+
+/** Find proof escape tokens in Lean code, excluding comments and strings. */
+export function findForbiddenProofEscapes(source: string): ForbiddenProofEscape[] {
+  const code = leanCodeOnly(source);
+  const found: ForbiddenProofEscape[] = [];
+  const token = /(^|[^A-Za-z0-9_'])((?:sorryAx|sorry|admit))(?=$|[^A-Za-z0-9_'])/g;
+  for (const match of code.matchAll(token)) {
+    const index = (match.index ?? 0) + match[1].length;
+    const before = code.slice(0, index);
+    const line = (before.match(/\n/g)?.length ?? 0) + 1;
+    const lastNewline = before.lastIndexOf("\n");
+    found.push({
+      token: match[2] as ForbiddenProofEscape["token"],
+      line,
+      column: index - lastNewline,
+    });
+  }
+  return found;
+}
+
+async function collectLeanFiles(root: string, relative = ""): Promise<string[]> {
+  const ignored = new Set([".git", ".lake", "node_modules", ".venv", "target", "dist", "build", "out"]);
+  const directory = relative === "" ? root : root + "/" + relative;
+  const files: string[] = [];
+  for await (const entry of Deno.readDir(directory)) {
+    if (entry.isSymlink) continue;
+    const child = relative === "" ? entry.name : relative + "/" + entry.name;
+    if (entry.isDirectory) {
+      if (!ignored.has(entry.name)) files.push(...await collectLeanFiles(root, child));
+    } else if (entry.isFile && entry.name.endsWith(".lean")) {
+      files.push(child);
+    }
+  }
+  return files.sort();
+}
+
+/** Audit every maintained Lean source file, including separate Lake workspaces. */
+export async function auditNoProofEscapes(root = "."): Promise<{ code: number; violations: string[] }> {
+  const violations: string[] = [];
+  for (const path of await collectLeanFiles(root)) {
+    const source = await Deno.readTextFile(root + "/" + path);
+    for (const found of findForbiddenProofEscapes(source)) {
+      violations.push(path + ":" + found.line + ":" + found.column + ": forbidden " + found.token);
+    }
+  }
+  return { code: violations.length === 0 ? 0 : 1, violations };
+}
+
 function usage(): string {
   return "usage: axiom_audit.ts audit <root> [lake-target...]\n" +
-    "       axiom_audit.ts audit-roots <directory> [module-prefix]";
+    "       axiom_audit.ts audit-roots <directory> [module-prefix]\n" +
+    "       axiom_audit.ts no-sorry [repository-root]";
 }
 
 if (import.meta.main) {
@@ -400,6 +507,10 @@ if (import.meta.main) {
       Deno.exit(2);
     }
     code = (await auditRoots({ directory, prefix, allow, runnerTemp })).code;
+  } else if (mode === "no-sorry") {
+    const result = await auditNoProofEscapes(rest[0] ?? ".");
+    for (const violation of result.violations) console.error("::error::" + violation);
+    code = result.code;
   } else {
     console.error(usage());
     Deno.exit(2);
