@@ -60,7 +60,12 @@ cat > "$evidence_dir/metadata.json" <<EOF
     "wrapper": "lean-cvc5",
     "wrapper_commit": "$cvc5_wrapper_revision",
     "native_release": "cvc5-1.3.2 Linux-x86_64-static",
-    "native_release_url": "https://github.com/abdoo8080/cvc5/releases/tag/cvc5-1.3.2",
+    "native_release_url": "https://github.com/abdoo8080/cvc5/releases/download/cvc5-1.3.2/cvc5-Linux-x86_64-static.zip",
+    "license_sources": [
+      "https://github.com/abdoo8080/cvc5/blob/cvc5-1.3.2/COPYING",
+      "https://github.com/SRI-CSL/libpoly",
+      "https://www.gnu.org/licenses/lgpl-3.0.html"
+    ],
     "native_artifacts_sha256_file": "native-cvc5-artifacts.sha256",
     "license_review": "open",
     "known_components": {
