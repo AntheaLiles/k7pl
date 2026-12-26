@@ -39,7 +39,7 @@ def convert_manifest(
     assert isinstance(packages, list)
     dependencies = []
     for item in sorted(packages, key=lambda package: (package["url"], package["rev"])):
-        repository = item["url"].removeprefix("https://")
+        repository = item["url"].removeprefix("https://").removesuffix(".git")
         dependencies.append({"package": {"name": repository, "commit": item["rev"]}})
 
     return {"results": [{"packages": dependencies}]}
