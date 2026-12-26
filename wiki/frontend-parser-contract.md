@@ -53,6 +53,23 @@ The canonical core AST currently contains no spans. The parser must not discard 
 
 A source span must continue to use UTF-8 byte offsets and one-based Unicode-scalar line/columns, matching `Frontend.LayeredText.Position`.
 
+### 4.1 Source-map representation
+
+The structural frontend now derives a deterministic preorder source map from
+the located surface forest. Each entry records a surface-tree path, the
+original span, an initially empty macro-expansion chain, and an optional core
+path. The core path is deliberately absent until an elaborator emits a
+corresponding canonical node. The relation permits one surface node to expand
+to several core nodes and several source origins to contribute to one core
+node.
+
+The macro-expansion stack is ordered outermost invocation first. Expansion
+must append call-site/definition-site pairs and preserve the original source
+span. The current reader only creates empty stacks and does not claim to
+implement macro expansion or Surface-to-Core provenance. Tests verify complete
+node coverage, deterministic paths and UTF-8 byte offsets on nested Unicode
+input.
+
 ## 5. Normative and implementation constraints
 
 - Preserve all 50 core term constructors, including distinct `letOne` and `split` forms and the C2-governed `fixPoint`.

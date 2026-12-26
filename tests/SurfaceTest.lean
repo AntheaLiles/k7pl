@@ -77,6 +77,17 @@ def tests : List (String × Bool) :=
               | _ => false
           | _ => false
       | .error _ => false),
+   ("structural source map records every node and preserves provenance paths",
+      match readSurfaceStructure "🦊 [f [g x]]" with
+      | .ok program =>
+          let entries := program.sourceMap.entries
+          entries.size == 6 &&
+          entries[0]?.map (fun entry => entry.surfacePath.indices) == some #[0] &&
+          entries[1]?.map (fun entry => entry.surfacePath.indices) == some #[1] &&
+          entries[3]?.map (fun entry => entry.surfacePath.indices) == some #[1, 1] &&
+          entries[3]?.map (fun entry => entry.origin.primarySpan.start.offset) == some 8 &&
+          entries.all (fun entry => entry.corePath.isNone && entry.origin.expansionStack.isEmpty)
+      | .error _ => false),
    ("structural surface read still rejects malformed delimiters",
       match readSurfaceStructure "[f (g]" with
       | .error failure => failure.span.start.offset == 5
@@ -123,6 +134,15 @@ def tests : List (String × Bool) :=
       | some (K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square _ span) =>
           span.start.offset == 5 && span.start.column == 3 && span.stop.offset == 8
       | _ => false
+  | .error _ => false
+
+#guard match readSurfaceStructure "🦊 [f [g x]]" with
+  | .ok program =>
+      let entries := program.sourceMap.entries
+      entries.size == 6 &&
+      entries[3]?.map (fun entry => entry.surfacePath.indices) == some #[1, 1] &&
+      entries[3]?.map (fun entry => entry.origin.primarySpan.start.offset) == some 8 &&
+      entries.all (fun entry => entry.corePath.isNone && entry.origin.expansionStack.isEmpty)
   | .error _ => false
 
 #guard match readProgram "" with

@@ -154,6 +154,93 @@ def readSurfaceStructure (source : String) : Except ParseFailure StructuralProgr
   let parsed ← readTreeStructure source
   pure { expressions := parsed.nodes.map fromNode }
 
+/-- One macro-expansion step retained in source provenance. -/
+structure MacroExpansionSite where
+  /-- Source range of the macro invocation. -/
+  callSite : Span
+  /-- Source range of the macro definition that produced the expansion. -/
+  definitionSite : Span
+  deriving Repr, BEq
+
+/--
+Source provenance for a surface or elaborated node.
+
+The expansion stack is ordered from the outermost macro invocation to the
+innermost one. The structural reader initializes it to empty; macro expansion
+must append entries rather than replacing the original source span.
+-/
+structure SourceOrigin where
+  /-- Original source range associated with this node. -/
+  primarySpan : Span
+  /-- Macro expansion chain, outermost invocation first. -/
+  expansionStack : Array MacroExpansionSite
+  deriving Repr, BEq
+
+/-- A path identifies a node in the parsed surface forest. -/
+structure SurfacePath where
+  /-- Child indices from the top-level forest to the node. -/
+  indices : Array Nat
+  deriving Repr, BEq
+
+/-- A path identifies a node in the canonical core tree. -/
+structure CorePath where
+  /-- Child indices from the core root to the node. -/
+  indices : Array Nat
+  deriving Repr, BEq
+
+/--
+One provenance relation between a surface node and an optional core node.
+
+Multiple entries may share a surface path when one macro expands to several
+core nodes. Multiple origins may point to a core path when an elaborator
+combines surface forms. The structural reader only fills surfacePath and
+origin; corePath remains none until elaboration records the correspondence.
+-/
+structure SourceMapEntry where
+  /-- Node path in the parsed surface forest. -/
+  surfacePath : SurfacePath
+  /-- Corresponding core node path, when elaboration has produced one. -/
+  corePath : Option CorePath
+  /-- Original source and macro-expansion provenance. -/
+  origin : SourceOrigin
+  deriving Repr, BEq
+
+/-- Source-to-core provenance relations, kept in deterministic preorder. -/
+structure SourceMap where
+  /-- Entries in surface-tree preorder; elaboration may add core mappings. -/
+  entries : Array SourceMapEntry
+  deriving Repr, BEq
+
+/-- Collect source provenance for one expression in preorder. -/
+private partial def collectSourceMapEntries (path : SurfacePath) (expression : Expr) :
+    Array SourceMapEntry := Id.run do
+  let mut entries := #[{
+    surfacePath := path
+    corePath := none
+    origin := { primarySpan := expression.span, expansionStack := #[] }
+  }]
+  if let .sequence _ items _ := expression then
+    for index in [:items.size] do
+      entries := entries ++ collectSourceMapEntries
+        { indices := path.indices.push index } items[index]!
+  return entries
+
+/-- Build a source map for a top-level expression forest. -/
+private def sourceMapOfExpressions (expressions : Array Expr) : SourceMap := Id.run do
+  let mut entries := #[]
+  for index in [:expressions.size] do
+    entries := entries ++ collectSourceMapEntries
+      { indices := #[index] } expressions[index]!
+  return { entries := entries }
+
+/-- Source provenance for every node in a successfully parsed program. -/
+def Program.sourceMap (program : Program) : SourceMap :=
+  sourceMapOfExpressions program.expressions
+
+/-- Source provenance for every node before contextual layer validation. -/
+def StructuralProgram.sourceMap (program : StructuralProgram) : SourceMap :=
+  sourceMapOfExpressions program.expressions
+
 /-- Count all nested surface expressions, including sequence nodes. -/
 private partial def expressionCount (expression : Expr) : Nat :=
   match expression with
