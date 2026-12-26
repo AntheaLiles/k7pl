@@ -29,6 +29,7 @@ path = [
   "models/TLA12-Revocation-ExpectedCounterexample.json",
   "models/TLC-PROFILES.json",
   "tests/term-constructor-inventory.json",
+  "tests/type-constructor-inventory.json",
   "tests/surface-form-inventory.json"
 ]
 precedence = "override"
