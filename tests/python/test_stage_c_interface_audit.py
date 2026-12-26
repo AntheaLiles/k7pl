@@ -79,6 +79,19 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # bc618228...), TypeGrammar.lean (7799b142..., replacing 45e86062...) and
     # TypingRules.lean (1ce42652..., replacing 2b3e2755...). A pin re-sync, not a
     # ratification of any changed content.
+    # 2026-12-25 (PR #352): GradedSystem.lean adds a Girard 1987 citation as historical
+    # context, with an explicit caveat against claiming direct descent for every graded
+    # system. No definition, rule, interface string or proof status changes; re-sync the
+    # historical source pin while retaining the independent interface-string assertions.
+    # 2026-12-25 (PR #352, audit baseline 05576c9): TypingRules.lean adds primary citations
+    # to Levy (1999) and Moggi (1991) for the CBPV/effects distinction, and replaces the
+    # ungrounded temporal-origin paragraph with a cautious Kozen (1983) μ-calculus anchor.
+    # The paragraph explicitly distinguishes modal μ from K7PL's type modalities and keeps
+    # next discrete. No typing rule or selected interface signature changes; the source
+    # pin is updated while the independent interface assertions remain in place.
+    # 2026-12-26 (PR #352): the concluding Par paragraph is qualified as design intent;
+    # branch independence and the spatial-capability premises remain open proof obligations.
+    # The wording-only clarification does not change typing rules or their interface.
     # 2026-11-03, PDF fix: GradedSystem.lean loses two stray dollar signs after a display
     # formula (64dacc7a... -> bfd8ebbb...), and the script capital R written U+1D4AD, an
     # unassigned code point, becomes U+211B in GradedSystem.lean and
@@ -86,9 +99,9 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # not a ratification of any changed content.
     integrated_source_blobs = {
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
-        "spec/Spec/C3/GradedSystem.lean": "bfd8ebbb5818cf28e4049f048658c3e63101204c",
+        "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
-        "spec/Spec/C3/TypingRules.lean": "1ce42652fb80c6550762fa593f63134f2d713c24",
+        "spec/Spec/C3/TypingRules.lean": "94b89ee53feaa1a488b649adc2984847d8598118",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():

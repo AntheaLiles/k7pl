@@ -177,7 +177,7 @@ rester explicite.
 ::::
 Une seconde voie existe pour les cas de la couche 3, plus directe, et elle rejoint un choix déjà fait. Le fragment
 séquentiel déterministe du calcul cible est essentiellement le $`\lambda`-calcul en style à passage de continuations, de
-sorte que toute transformée CPS y plonge le $`\lambda`-calcul {cite "fournetReflexiveCHAMJoincalculus1996"}[], et K7PL a
+sorte que toute transformée CPS y plonge le $`\lambda`-calcul {cite "milnerFunctionsProcesses1992"}[], et K7PL a
 retenu l'appel par poussée de valeur, cadre où cette transformée se lit sans détour. L'inclusion qu'affirme l'équation
 du chapitre 1 cesse ainsi d'être une affirmation pour devenir un plongement nommé.
 

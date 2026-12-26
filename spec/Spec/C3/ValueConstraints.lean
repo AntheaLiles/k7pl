@@ -164,7 +164,14 @@ chapitre 2 ait eu à fournir (§{num "sec:c2-la-categorie-ambiante"}[]). La dual
 arguments : $`\tau_1 \multimap \tau_2` est dual de $`\tau_2 \multimap \tau_1`, *le constructeur de fonction linéaire
 étant dual de lui-même*. Émettre et recevoir sont les deux lectures d'une même flèche, selon le côté où l'on se tient.
 Il n'y a pas d'involution à définir, pas de squelette à munir de duaux, pas de théorème d'adéquation à démontrer entre
-une involution syntaxique et une négation catégorique. C'est la démarche minimale attestée pour ajouter des sessions à
+une involution syntaxique et une négation catégorique. Les types de session sont introduits par Honda {cite "hondaTypesDyadicInteraction1993"}[]. Leur lecture comme
+propositions linéaires intuitionnistes est développée par Caires et Pfenning
+{cite "cairesSessionTypesIntuitionistic2010"}[] ; Wadler établit une correspondance avec les propositions de la
+logique linéaire classique {cite "wadlerPropositionsSessions2012"}[]. L'encodage décrit ici, par implication
+linéaire sans négation, se situe du côté intuitionniste. Cette généalogie situe la construction sans préjuger de sa
+préservation des types, qui reste une obligation ouverte.
+
+C'est la démarche minimale attestée pour ajouter des sessions à
 un $`\lambda`-calcul linéaire, où l'on obtient absence de blocage et progrès global du seul système de types linéaire,
 par des preuves plus courtes que celles des systèmes à constructeurs dédiés
 {cite "jacobsSelfDualDistillationSession2022"}[]. Un bénéfice second, et il n'est pas mince : l'ambiante _C_ n'a besoin

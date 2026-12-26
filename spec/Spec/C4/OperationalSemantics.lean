@@ -31,7 +31,116 @@ Le cadre est fixé, et la relation doit être définie sur les configurations co
 ⟨c | μ | τ⟩ où c est un calcul, μ un état d'arène (une application des régions vers leur contenu) et τ la trace d'effets
 d'exécution. Dans le fragment séquentiel, cette trace est un mot ; sous concurrence, les obligations de préservation
 lisent son ordre comme un ordre partiel étiqueté le long de chaque chaîne, sans imposer de séquencement entre événements
-indépendants. La relation de réduction est définie par les schémas suivants, donnés en style à petits pas.
+indépendants.
+
+::::definition (label := "def:lts-k7pl") (level := "langage") (state := "not-applicable") (evidence := "none") (scope := "operational-semantics")
+:::title
+système de transitions étiqueté de K7PL
+:::
+
+:::statement +titled
+Contrat de transition sur les configurations complètes
+
+L'espace des configurations est la somme disjointe de deux formes, sans identification implicite entre elles :
+
+$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
+
+Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ;
+une configuration concurrente est de la forme
+$`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
+actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres.
+$`\mathsf{Conf}_{\mathrm{admin}}` est réservé aux états administratifs de fourche/jointure ; ses champs et sa projection
+vers les configurations source restent à définir. La trace $`\tau` est un mot dans le fragment séquentiel et un ordre
+partiel étiqueté dans le fragment concurrent.
+
+Un système de transitions étiqueté est le triplet
+$`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
+où, pour chaque $`\alpha\in\mathsf{Act}`,
+$`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions typées.
+Un événement distingue son occurrence de son contenu :
+
+$$`\mathsf{Event}=\mathsf{Occ}\times\mathsf{Payload}.`
+
+Un identifiant d'occurrence est frais et unique globalement dans l'exécution ; le payload est
+l'événement de trace porté par cette occurrence. Les règles existantes n'explicitent pas encore cette séparation,
+qui reste une obligation de réalisation.
+
+- $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
+- $`\mathsf{effect}(e)` : événement d'effet $`e` effectivement ajouté à la trace ;
+- $`\mathsf{send}(\iota,m,e)` : émission du message $`m` dans la localisation $`\iota`, avec l'occurrence $`e`
+  ajoutée à la trace ;
+- $`\mathsf{receive}(\iota,S)` : consommation atomique, dans $`\iota`, d'un multi-ensemble fini non vide $`S`
+  de couples message/occurrence $`(m,e)`. Le cas à un message est le singleton ; la garde conjonctive conserve
+  toutes les occurrences consommées ;
+- $`\mathsf{spawn}(p,q,e)` : création par le processus parent $`p` du processus frais $`q`, avec l'occurrence
+  d'événement de création $`e` ;
+- $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : création et libération d'une localisation ; les règles
+  actuelles n'ajoutent pas d'événement de trace pour ces deux transitions ;
+- $`\mathsf{environment}(e)` : transition provenant de l'environnement, notamment la défaillance qui déclenche
+  une portée de récupération et ajoute l'occurrence $`e` à la trace ;
+- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification, sans
+  événement de trace dans la règle actuelle.
+
+Le contrat d'effacement distingue les règles primitives des règles macro. Pour chaque règle primitive, l'effacement
+de l'étiquette doit retrouver le pas source correspondant. Les règles de $`\parallel` et $`\mathsf{vmap}` sont
+actuellement macro : leur décomposition introduira des états administratifs absents de la configuration source
+actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
+et par un chemin fini, non par une égalité à un pas. Les états intermédiaires devront être explicitement reconnus comme
+administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
+Cette projection et cette relation faible restent à définir. Les champs de
+$`\mathsf{Conf}_{\mathrm{admin}}` et sa projection doivent être spécifiés avant que cette correspondance puisse être
+instanciée. Aucune équivalence globale
+à un pas n'est revendiquée ici.
+Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
+triplet et dépend du programme, de son état initial et du contrat d'environnement.
+
+Les termes que le théorème de progrès qualifie de terminaux définissent une terminalité locale du calcul séquentiel.
+Elle ne définit pas la terminaison du système concurrent. On distingue donc la quiescence
+$$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
+\neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`
+de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
+dont l'environnement n'a pas encore fourni d'entrée ; ces cas ne sont pas équivalents.
+
+Aucun prédicat générique de terminaison globale n'est fixé ici : chaque instance doit préciser le cycle de vie des
+processus, le sort des messages résiduels et la fermeture de l'environnement. Dans les règles actuelles,
+$`\mathsf{environment}(e)` ne couvre que la défaillance de $`\mathsf{try}` ; aucune transition d'arrivée de message
+externe n'est définie.
+
+Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
+$`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence
+d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
+$`\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $`\alpha_i=\mathsf{int}` à chaque
+étape. Une exécution infinie productive n'est donc pas, par définition, une divergence silencieuse.
+
+La fonction qui détermine ce qu'un observateur voit n'est pas incluse dans le triplet : elle dépend de l'observateur et
+sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est interne par construction ; les autres
+étiquettes identifient la nature de l'action, sans présumer qu'elle est visible par tout observateur.
+:::
+::::
+
+Ce contrat ne redéfinit pas les règles de réduction ci-dessous : il précise l'interface dans laquelle elles devront être
+représentées. Les réductions pures, les éliminations de $`\mathsf{at}`, $`\mathsf{when}`, $`\mathsf{at}_n`, la
+découpe $`\mathsf{slice}`, le succès de $`\mathsf{try}` et les réductions structurelles relèvent de
+$`\mathsf{int}`. Les contextes d'évaluation préservent l'étiquette du pas qu'ils relèvent ; les étapes sous
+$`\mathsf{scoped}_f` héritent de l'étiquette du sous-calcul, tandis que la clôture du gestionnaire est interne si
+elle n'ajoute aucun événement. Une opération qui ajoute un événement à $`\tau`, y compris $`\mathbf{tick}` et
+$`\mathsf{move}`, porte une étiquette $`\mathsf{effect}(e)` ; le coût de $`\mathbf{tick}` n'est pas, à lui
+seul, un temps physique écoulé. Les règles $`\mathsf{send}` et $`\mathsf{guard}` portent les étiquettes de
+communication, tandis que $`\mathsf{spawn}`, $`\mathsf{new}` et $`\mathsf{free}` portent les étiquettes de
+cycle de vie ou de ressource. La défaillance de $`\mathsf{try}` est une action de l'environnement ; la
+déclassification conserve sa propre étiquette même si la règle actuelle n'ajoute pas d'événement à la trace.
+$`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte précise que
+la durée d'attente est comptée dans la traduction, non par cette relation.
+
+Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
+actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
+sont pas encore des pas élémentaires du système étiqueté ; il faudra les décomposer en configurations intermédiaires
+où les branches peuvent progresser indépendamment. Deuxièmement, la forme exacte des événements, les identifiants
+d'acteurs et de messages, le contrat de l'environnement et la fonction d'observation restent à préciser. En
+particulier, la quiescence ne doit pas être assimilée au blocage mutuel, et une exécution infinie ne doit pas être
+assimilée à une divergence silencieuse.
+
+La relation de réduction est définie par les schémas suivants, donnés en style à petits pas.
 
 La latence d'attente environnementale de When reste observable séparément du coût d'exécution de l'automate déclenché :
 elle ne s'ajoute ni à son effet ε ni à $`\mathrm{Cost}_{\mathrm{Budget}}`. La représentation et le type exacts de cette

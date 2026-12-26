@@ -1,0 +1,138 @@
+<!--
+SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# K7PL — Calculi foundations execution plan
+
+Planning baseline: 2026-12-25  
+Current status: L1.1 has started; L1.2–L7 remain unstarted.  
+Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).  
+Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).  
+L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
+
+## 1. Governance
+
+This plan orders the remaining work by potential impact on the normative specification. The 93 open items counted in the initial roadmap remain the detailed inventory. The lots below group them by semantic dependency, deliverable and acceptance condition.
+
+No lot is closed by a literature citation, a prose explanation, a sketch, or a bounded model check alone. Every claim must be matched to the evidence class that supports it: Lean proof, mathematical proof, bounded model checking, runtime experiment, or documentary comparison. No result established for a source calculus transfers automatically to K7PL.
+
+## 2. Priority order
+
+### L1 — Transition semantics and property logic (critical)
+
+**Current status:** L1.1 in progress. The anchor in C1 and the cautious temporal paragraph in C3 already exist; do not rewrite them.
+
+1. Define the complete state space: sequential and concurrent configurations, process/mailbox state, arena state, event trace and initial-state contract.
+2. Define a labelled transition system, its action alphabet and erasure to the current unlabelled reduction.
+3. Decompose the current big-step `parallel`/`vmap` rules into elementary interleaving transitions.
+4. Define local terminality, global finality, quiescence, deadlock, infinite execution and silent divergence separately.
+5. Define observations, barbs if needed, traces, contexts, strong/weak bisimulation and congruence.
+6. Select the property-logic fragment actually required by K7PL: syntax, interpretation, positivity, μ/ν fixed points and modalities.
+7. Decide whether alternation, name quantification, data operators or spatial operators are required by a concrete property.
+8. Define safety, liveness, progress, starvation and weak/strong fairness over explicit enabled transitions and executions.
+9. Keep `next` discrete as currently stated. Dense or continuous time is a separate extension.
+10. Establish decidability bounds for the chosen logic and transition-system class; construct witness models, counterexamples and reproducible checks.
+
+**Acceptance:** a complete LTS contract and rule mapping; justified property fragment; explicit fairness and environment assumptions; reproducible positive and negative models; no unsupported transfer of Hennessy–Milner, Janin–Walukiewicz, automata or parity-game results.
+
+### L2 — Equivalences and λ-to-π translation (critical)
+
+1. Fix each source λ fragment actually used: pure, linear/affine, polymorphic, control and evaluation strategy.
+2. Fix the π target: synchronous/asynchronous communication, restriction, names, replication, structural congruence and observations.
+3. Define adequacy over complete configurations (term, arena state and trace).
+4. Separate type preservation, forward simulation, backward simulation, bisimulation, observational equivalence and full abstraction.
+5. Assess Gorla's five criteria independently: compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity.
+6. Give a constructor-by-constructor encoding, proofs and counterexamples.
+7. Treat Böhm trees, Lévy–Longo trees and Lassen's normal-form bisimulation only under an explicit observation and evaluation strategy.
+8. Compare typed, linear and asynchronous π fragments only where K7PL's channel discipline requires it.
+
+**Acceptance:** a defined encoding with criterion-by-criterion evidence and a precise boundary on every fidelity claim.
+
+### L3 — Session types, linearity and process calculi (very high)
+
+1. Prove type preservation for K7PL's session encoding.
+2. Separate protocol duality, local/global progress, deadlock freedom, starvation freedom and termination under fairness.
+3. Prove the simulation between the static dependency graph and dynamic wait-for graph, rule by rule; retain cyclic counterexamples outside the hypotheses.
+4. Decide whether leftover typing and graded channel sharing are adopted, adapted or excluded.
+5. Construct and verify the proposed psi-calculus instance: equivariance, sorts, compatibility predicates and subsort relation.
+6. Prove join-pattern coverage and determinism; measure matching cost on a declared workload.
+7. Separate choreography from orchestration and global types from global states; prove projection or provide a counterexample.
+
+**Acceptance:** explicit session guarantees, type preservation and graph simulation under stated hypotheses; checked psi-calculus obligations; reproducible join demonstration.
+
+### L4 — Functional substrate, grades, effects and control (very high)
+
+1. Specify the exact λ fragments used by K7PL, including grammar, typing, reduction and evaluation strategy.
+2. Instantiate relevant C2 metatheory schemas: substitution commutation, translation preservation, induction/coinduction, termination/productivity, coherence and refinement.
+3. Separate coeffects, grades, modes, effects and time costs; verify composition laws on actual K7PL operations.
+4. Establish the CBPV/F ⊣ U correspondence and its thunkability conditions.
+5. Verify algebraic-effect and handler signatures/laws, including scoped effects.
+6. Prove transformer-monoid laws and normal-form claims; give counterexamples outside assumptions.
+7. Bound λμ, shift/reset, explicit substitutions, differential λ, κ-calculus, combinatory logic and dependent Π to fragments actually used; otherwise record a reasoned exclusion.
+
+**Acceptance:** coherent functional core; instantiated metatheory obligations; proofs/counterexamples for each adopted mechanism; explicit separation of inherited results and K7PL adaptations.
+
+### L5 — Concurrent, temporal and neighbouring semantics (high)
+
+1. Distinguish the original actor model, later Agha-style models and industrial Erlang/OTP semantics.
+2. Source the actor, CSP/Hoare and Pony claims that remain in C4.
+3. Define fairness over transitions; separate scheduler fairness, memory propagation, message delivery and environment assumptions.
+4. Bound the Petri-net analogy: markings, atomic transitions, partial orders and join patterns.
+5. Separate deterministic delay, dense/continuous time and exponential rates; PEPA is a performance model, not a deadline guarantee.
+6. Separate probability from scheduling nondeterminism; retain probabilistic calculi outside the core unless the scope is reopened.
+7. Compare CCS/CSP/π only for labels, silent actions, hiding, divergence, traces, failures and congruence actually used.
+8. Treat ambients/authority/arenas, name fusion, bigraphs and CHAM as targeted contrasts, not automatic K7PL sublanguages.
+
+**Acceptance:** sourced lineage, explicit fairness and time assumptions, and no transfer of guarantees across distinct models.
+
+### L6 — Neighbouring calculi and case studies (medium/high)
+
+1. Resolve the C4/C7 Datalog scope tension: language extension or descriptive case study.
+2. Define the relation domain, order, height, immediate-consequence operator and monotonicity hypotheses.
+3. Source and prove stratified negation only if retained.
+4. Build a minimal reproducible naïve and semi-naïve engine with rule/data fixtures and per-round deltas.
+5. Measure rounds, locality/accesses, fact volume, coercion cost and memory on declared datasets.
+6. Treat provenance/semiring annotations only if in scope; otherwise explicitly exclude them.
+7. Tie destinations/property, refinements, chord diagrams, graded parametricity and differential λ to a concrete K7PL claim or remove nominal comparisons.
+
+**Acceptance:** explicit scope decision, reproducible engine, termination proof under exact hypotheses, measured results and limits.
+
+### L7 — Boundaries, exclusions, bibliography and editorial consolidation (structural)
+
+1. Resolve remaining notation collisions with occurrence, meaning, context and notation decision; do not repeat distinctions already fixed in C1.
+2. Add primary-source references only where a specific K7PL passage uses them.
+3. Add missing sources for Gorla, Apt–Blair–Walker, Bancilhon–Ramakrishnan and actor lineage if the corresponding work is retained.
+4. Reconcile uncited-reference decisions with actual citations.
+5. Regenerate `tools/SpecBib.lean` through the repository generator; never edit generated output manually.
+6. Produce the calculus × chapter × status × evidence matrix and the reproducibility dossier.
+
+**Acceptance:** coherent bibliography, traceable primary citations, non-redundant glossary and claim/evidence matrix.
+
+## 3. Dependencies
+
+- L1 precedes claims about observations, temporal logic, fairness and equivalence.
+- L2 depends on L1's transition and observation contracts.
+- L3 depends on L1 and L2.
+- L4 may specify the functional core in parallel, but preservation claims depend on L1/L2.
+- L5 depends on the state/action and observation distinctions from L1–L3.
+- L6 follows stabilization of the compared formalisms.
+- L7 is maintained continuously and closed after L1–L6.
+
+## 4. Common evidence protocol
+
+Every demonstration receives a stable identifier and records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
+
+A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refinement proof are different evidence classes. They must not be reported as interchangeable.
+
+## 5. Current execution ledger
+
+| Work item | Status | Evidence |
+| --- | --- | --- |
+| Initial evidence audit and plan | Published | PR #352 documentation |
+| Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
+| L1.1 — LTS contract | In progress; action matrix audited; candidate fork/join design recorded but not ratified; identity, memory non-interference, trace correspondence, erasure refinement and global finality remain open | `def:lts-k7pl`; primitive one-step erasure is distinct from finite-path projection for `parallel`/`vmap`; candidate snapshot/overlay semantics separates the branch-local post-state from its write delta, while C4's judgement slot and commentary currently overload `mu_i`; C4 write-disjointness depends on open H1 (provisional Slice T-68, missing arena elimination, unresolved context-composition laws); ActorScale does not specify read permissions; Vmap closure sharing needs proof; interpreter time channel linearises events against a source partial order; process completion, residual messages and environment closure are unspecified; TLA-08 remains a bounded partial witness, not a source correspondence |
+| L1.2 onward | Not started | Awaiting L1.1 completion |
+| L2–L7 | Not started | Awaiting dependencies and review |
+
+The execution plan does not authorize work beyond the lot explicitly started by the owner.
