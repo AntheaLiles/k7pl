@@ -135,6 +135,7 @@ jobs:
         run: deno run --allow-read --allow-env=RUNNER_TEMP,AXIOM_AUDIT_ALLOW tools/ci-controller/src/axiom_audit.ts no-sorry
 
       - name: Build the implementation and the tests
+        id: build
         run: lake build K7pl K7plTests K7plCompliance sbomAudit
 
       # Generate the root inventory, audit it in Lean, and record reproducible evidence.
@@ -162,7 +163,7 @@ jobs:
         run: lake test
 
       - name: Lint
-        if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: lake lint
 
       - name: Summary
