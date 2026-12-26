@@ -565,6 +565,6 @@ A separate branch, `work/p3-structural-context`, contains the first implementati
 - The existing `LayeredText.readTree` remains strict and preserves its historical refusal diagnostics.
 - `Surface.readSurfaceStructure` exposes the located structural forest without prematurely classifying delimiter roles.
 - `Surface.readProgram` remains the strict compatibility API; it is not presented as the future contextual parser.
-- `SurfaceTest` adds positive coverage for a parenthesized group nested in a square group in structural mode, and negative coverage for mismatched delimiters.
+- `SurfaceTest` adds positive coverage for a parenthesized group nested in a square group in structural mode, checks UTF-8 byte/line-column span preservation, and adds negative coverage for mismatched delimiters.
 
 This is a separation-of-concerns step, not a completed parser. The context resolver, grammar productions, bindings, macro expansion, core elaboration and type parser remain unimplemented. The C5 parenthesis ambiguity remains a normative blocker for claiming conformance on the disputed case. These changes have not yet been compiled by Lean CI.
