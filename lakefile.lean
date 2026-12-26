@@ -52,6 +52,9 @@ require cslib from git
 require verso from git
   "https://github.com/leanprover/verso" @ "v4.36.0"
 
+/-- Veil 2.0, pinned to a Lean 4.36-compatible immutable revision. -/
+require veil from git "https://github.com/verse-lab/veil" @ "d7f140a3ceb4e979b7be5f22edca87b5e861e5cc"
+
 /-- Implementation of the language (src/). -/
 @[default_target]
 lean_lib K7pl where
