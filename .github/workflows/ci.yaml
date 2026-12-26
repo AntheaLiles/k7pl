@@ -130,9 +130,9 @@ jobs:
   semantics:
     name: Formal semantics
     needs: impact
-    # Cutover C2: the semantics workflow is called, not path-triggered.
-    # It is deliberately NOT in ci-ok's needs (owner decision 2026-10-28):
-    # as before, its failure does not block CI OK.
+    # P7: formal-semantics checks are part of the blocking CI result whenever
+    # their impact surfaces are selected. The aggregator below accepts "skipped"
+    # only when none of those surfaces is required.
     if: ${{ needs.impact.outputs.k_compile == 'true' || needs.impact.outputs.k_examples == 'true' || needs.impact.outputs.klean_export == 'true' || needs.impact.outputs.tla_model_check == 'true' || needs.impact.outputs.axiom_audit == 'true' }}
     permissions:
       contents: read
@@ -328,7 +328,7 @@ jobs:
   ci-ok:
     name: CI OK
     if: ${{ always() }}
-    needs: [impact, verify, reuse, commitlint, security, r9-tlc]
+    needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -343,6 +343,8 @@ jobs:
           SECURITY_RESULT: ${{ needs.security.result }}
           R9_TLC_RESULT: ${{ needs.r9-tlc.result }}
           TLA_MODEL_CHECK: ${{ needs.impact.outputs.tla_model_check }}
+          SEMANTICS_RESULT: ${{ needs.semantics.result }}
+          SEMANTICS_REQUIRED: ${{ needs.impact.outputs.k_compile == 'true' || needs.impact.outputs.k_examples == 'true' || needs.impact.outputs.klean_export == 'true' || needs.impact.outputs.tla_model_check == 'true' || needs.impact.outputs.axiom_audit == 'true' }}
         run: |
           set -euo pipefail
           for pair in \
@@ -368,6 +370,16 @@ jobs:
             echo "::error::le contrôle r9-tlc=$R9_TLC_RESULT n'est pas en succès"
             exit 1
           fi
+          if [ "$SEMANTICS_REQUIRED" = true ]; then
+            [ "$SEMANTICS_RESULT" = success ] || {
+              echo "::error::les contrôles de sémantique formelle requis ne sont pas en succès (semantics=$SEMANTICS_RESULT)"
+              exit 1
+            }
+          elif [ "$SEMANTICS_RESULT" != success ] && [ "$SEMANTICS_RESULT" != skipped ]; then
+            echo "::error::résultat inattendu du workflow de sémantique formelle (semantics=$SEMANTICS_RESULT)"
+            exit 1
+          fi
+          echo "semantics=$SEMANTICS_RESULT (required=$SEMANTICS_REQUIRED)"
           echo "CI OK"
   status:
     name: Generated status
