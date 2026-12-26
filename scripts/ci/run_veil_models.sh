@@ -46,6 +46,10 @@ print(match.group(1).replace(",", ""))
 PY
 )"
 
+cp models/veil/TLA03Scheduler.lean models/K7PLScheduler.tla \
+  models/TLA03-FairScheduler.cfg models/TLA03-StarvationControl.cfg \
+  lake-manifest.json "$evidence_dir/"
+
 source_commit="${K7PL_HEAD_SHA:-${GITHUB_SHA:-$(git rev-parse HEAD)}}"
 verification_commit="${GITHUB_SHA:-$(git rev-parse HEAD)}"
 base_commit="${K7PL_BASE_SHA:-unknown}"
@@ -168,7 +172,9 @@ EOF
 
 (
   cd "$evidence_dir"
-  sha256sum metadata.json TLA03Scheduler.log native-cvc5-artifacts.sha256 > SHA256SUMS
+  sha256sum metadata.json TLA03Scheduler.log native-cvc5-artifacts.sha256 \
+    TLA03Scheduler.lean K7PLScheduler.tla TLA03-FairScheduler.cfg \
+    TLA03-StarvationControl.cfg lake-manifest.json > SHA256SUMS
 )
 
 echo "Veil TLA-03: positive safety, weak-fairness liveness, and expected starvation counterexample all observed."
