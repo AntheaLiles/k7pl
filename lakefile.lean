@@ -83,7 +83,7 @@ lean_lib K7pl where
 lean_lib K7plTests where
   srcDir := "tests"
   roots := #[`ArithTest, `SemanticsTest, `SpecToolsTest, `SbomAuditTest,
-    `JsonStringCompatibilityTest, `FrontendTest, `RuntimeSubsetTest,
+    `JsonStringCompatibilityTest, `FrontendTest, `SurfaceTest, `RuntimeSubsetTest,
     `LanguageSyntaxTest]
   leanOptions := k7plBaseOptions
 
