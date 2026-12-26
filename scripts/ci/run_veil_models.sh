@@ -118,7 +118,10 @@ cat > "$evidence_dir/metadata.json" <<EOF
         "Ready": "Ready",
         "Waiting": "Waiting",
         "Terminated": "Terminated"
-      }
+      },
+      "served": "TLA set membership maps to a Boolean relation over fibre",
+      "stalled": "Boolean identity",
+      "terminated_at_pc": "same finite program-counter mapping as pc"
     }
   },
   "profiles": [
