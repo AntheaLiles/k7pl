@@ -11,7 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ## 1. Objet, méthode et statut des affirmations
 
-Cette consolidation réunit la matrice comparative des systèmes, l'étude des opportunités Lean par besoin, le plan d'ensemble MUSE, la revue d'opportunité déjà présente dans le dépôt et l'état observable de la branche de migration. Les conclusions sont classées en quatre catégories :
+Cette consolidation réunit la matrice comparative des systèmes, l'étude des opportunités Lean par besoin, le plan d'ensemble MUSE, la revue d'opportunité déjà présente dans le dépôt et l'état observable de la branche de migration. Les rapports détaillés de recherche mentionnés dans les synthèses ne sont pas tous présents dans le dépôt ni dans les fichiers récupérables de cette session ; je n'en revendique donc pas une relecture intégrale. Les synthèses transmises servent de registre d'hypothèses, et les faits techniques sensibles ont été recoupés ponctuellement avec les sources primaires, les pins du dépôt et les API GitHub. Aucun build local des dépendances candidates n'a été exécuté dans cette consolidation. Les conclusions sont classées en quatre catégories :
 
 - **Fait de dépôt ou de source primaire** : contenu effectivement présent dans un fichier, une révision, un tag, un manifeste, un workflow ou une documentation amont.
 - **Capacité démontrée par l'outil** : fonction documentée ou testée par son projet ; cela ne prouve pas encore son adéquation à K7PL.
@@ -55,7 +55,7 @@ La matrice transmise annonce 105 composants répartis en 15 thèmes. Les plages 
 | CI — Assurance | CI1–CI6 | 6 |
 | **Total des plages** | | **103** |
 
-L'écart de deux identifiants n'est pas résolu par les éléments disponibles. Il ne faut ni inventer deux besoins ni corriger arbitrairement le total. La matrice doit rester marquée « 103 identifiants recensés / 105 annoncés — rapprochement requis ». Le registre canonique de besoins devra fournir pour chaque ligne : identifiant stable, formulation atomique, clause normative, hypothèses, propriété attendue, statut de formalisation, outil, preuve, test, relation de correspondance et phase.
+L'écart de deux identifiants n'est pas résolu par les éléments disponibles. Les descriptions atomiques des 105 lignes ne sont pas toutes présentes dans le corpus accessible : cette consolidation ne prétend donc pas fournir une couverture ligne-par-ligne exhaustive des 105 composants. Il ne faut ni inventer deux besoins ni corriger arbitrairement le total. La matrice doit rester marquée « 103 identifiants recensés / 105 annoncés — rapprochement requis ». Le registre canonique de besoins devra fournir pour chaque ligne : identifiant stable, formulation atomique, clause normative, hypothèses, propriété attendue, statut de formalisation, outil, preuve, test, relation de correspondance et phase.
 
 ### 2.2 Grammaire et constructeurs
 
