@@ -45,8 +45,7 @@ def tests : List (String × Bool) :=
       | .error failure => failure.span.start.offset == 5
       | .ok _ => false),
    ("leading sigils are interpreted without rewriting embedded sigils",
-      let p : Span := { start := { offset := 0, line := 1, column := 1 },
-        stop := { offset := 17, line := 1, column := 18 } }
+      let p : Span := default
       atomHead? .calculation (.atom .symbol "?increment-bounded" p) ==
           some (.sigiled .questionContract "increment-bounded") &&
       atomHead? .calculation (.atom .symbol ":state" p) ==
@@ -92,7 +91,7 @@ def tests : List (String × Bool) :=
       | .error _ => false)]
 
 #guard atomHead? .calculation (.atom .symbol "?increment-bounded" default) ==
-  some (.attribute .precondition "increment-bounded")
+  some (.sigiled .questionContract "increment-bounded")
 #guard atomHead? .pattern (.atom .symbol "@message" default) == some (.capture "message")
 #guard atomHead? .literal (.atom .symbol "@message" default) == some (.plain "@message")
 #guard delimiterMeaning .calculation .square == .phaseBoundary .square
