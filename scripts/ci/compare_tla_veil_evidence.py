@@ -1,0 +1,289 @@
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+"""Fail-closed differential check for the TLA-03 TLC and Veil evidence bundles."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+from typing import Any
+
+
+def fail(message: str) -> None:
+    raise SystemExit(f"evidence comparison failed: {message}")
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        fail(f"cannot read {path}: {error}")
+
+
+def required_file(directory: Path, name: str) -> Path:
+    path = directory / name
+    if not path.is_file():
+        fail(f"missing evidence file: {path}")
+    return path
+
+
+def require_contains(text: str, fragment: str, label: str) -> None:
+    if fragment not in text:
+        fail(f"{label} does not contain expected marker {fragment!r}")
+
+
+def parse_state_counts(log: str, label: str) -> dict[str, int | None]:
+    match = re.search(
+        r"([0-9,]+) states generated, ([0-9,]+) distinct states found",
+        log,
+    )
+    if match is None:
+        fail(f"{label}: TLC state counts are absent from the log")
+    return {
+        "generated": int(match.group(1).replace(",", "")),
+        "distinct": int(match.group(2).replace(",", "")),
+    }
+
+
+def parse_tlc_positive(path: Path) -> dict[str, Any]:
+    log = path.read_text(encoding="utf-8", errors="replace")
+    require_contains(
+        log,
+        "Model checking completed. No error has been found.",
+        path.name,
+    )
+    return {
+        "verdict": "pass",
+        **parse_state_counts(log, path.name),
+        "log_sha256": sha256(path),
+    }
+
+
+def parse_tlc_negative(path: Path, invariant: str) -> dict[str, Any]:
+    log = path.read_text(encoding="utf-8", errors="replace")
+    require_contains(log, f"Error: Invariant {invariant} is violated.", path.name)
+    require_contains(log, "Error: The behavior up to this point is:", path.name)
+    trace_states = len(re.findall(r"^State [0-9]+:", log, flags=re.MULTILINE))
+    if trace_states < 2:
+        fail(f"{path.name}: expected a counterexample trace with at least two states")
+    return {
+        "verdict": "expected_violation",
+        "violated_invariant": invariant,
+        "trace_states": trace_states,
+        **parse_state_counts(log, path.name),
+        "log_sha256": sha256(path),
+    }
+
+
+def require_config_constant(config: str, name: str, value: str, label: str) -> None:
+    pattern = rf"^\s*{re.escape(name)}\s*=\s*{re.escape(value)}\s*$"
+    if re.search(pattern, config, flags=re.MULTILINE) is None:
+        fail(f"{label}: expected {name} = {value}")
+
+
+def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
+    profile_manifest_path = required_file(tlc_dir, "TLC-PROFILES.json")
+    profile_manifest = read_json(profile_manifest_path)
+    tlc_profiles = {profile["label"]: profile for profile in profile_manifest["profiles"]}
+
+    positive_profile = tlc_profiles.get("tla03-fair-scheduler")
+    negative_profile = tlc_profiles.get("tla03-starvation-control")
+    if positive_profile is None or negative_profile is None:
+        fail("TLC profile manifest does not contain both TLA-03 profiles")
+    if positive_profile.get("kind") != "positive":
+        fail("TLA03-FairScheduler is not declared as a positive TLC profile")
+    if negative_profile.get("kind") != "negative":
+        fail("TLA03-StarvationControl is not declared as a negative TLC profile")
+    if negative_profile.get("expectedInvariant") != "NoStall":
+        fail("TLC starvation control does not expect NoStall")
+
+    positive_cfg_path = required_file(tlc_dir, positive_profile["config"])
+    negative_cfg_path = required_file(tlc_dir, negative_profile["config"])
+    tla_source_path = required_file(tlc_dir, "K7PLScheduler.tla")
+    positive_cfg = positive_cfg_path.read_text(encoding="utf-8")
+    negative_cfg = negative_cfg_path.read_text(encoding="utf-8")
+
+    for name, value in (
+        ("FairPerFibre", "TRUE"),
+        ("AllowStarvation", "FALSE"),
+        ("AllowSuspend", "FALSE"),
+        ("AllowTerminate", "FALSE"),
+    ):
+        require_config_constant(positive_cfg, name, value, positive_cfg_path.name)
+    for name, value in (
+        ("FairPerFibre", "FALSE"),
+        ("AllowStarvation", "TRUE"),
+        ("AllowSuspend", "FALSE"),
+        ("AllowTerminate", "FALSE"),
+    ):
+        require_config_constant(negative_cfg, name, value, negative_cfg_path.name)
+
+    for invariant in ("TypeOK", "NoStall", "NoTerminatedFibreExecutes"):
+        require_contains(positive_cfg, f"INVARIANT {invariant}", positive_cfg_path.name)
+    require_contains(positive_cfg, "PROPERTY EventuallyEachServed", positive_cfg_path.name)
+    require_contains(negative_cfg, "INVARIANT NoStall", negative_cfg_path.name)
+    if "PROPERTY EventuallyEachServed" in negative_cfg:
+        fail("negative TLC profile unexpectedly enables the liveness property")
+
+    tlc_positive = parse_tlc_positive(required_file(tlc_dir, "tla03-fair-scheduler.log"))
+    tlc_negative = parse_tlc_negative(
+        required_file(tlc_dir, "tla03-starvation-control.log"),
+        "NoStall",
+    )
+
+    veil_metadata_path = required_file(veil_dir, "metadata.json")
+    veil_metadata = read_json(veil_metadata_path)
+    veil_log_path = required_file(veil_dir, "TLA03Scheduler.log")
+    veil_log = veil_log_path.read_text(encoding="utf-8", errors="replace")
+    native_hashes_path = required_file(veil_dir, "native-cvc5-artifacts.sha256")
+    checksums_path = required_file(veil_dir, "SHA256SUMS")
+    checksums = checksums_path.read_text(encoding="utf-8")
+    require_contains(checksums, "native-cvc5-artifacts.sha256", "Veil SHA256SUMS")
+    require_contains(native_hashes_path.read_text(encoding="utf-8"), "libcvc5", "native CVC5 hashes")
+
+    model = veil_metadata["model"]
+    veil_revision = veil_metadata["veil"]["commit"]
+    veil_manifest_path = required_file(veil_dir, "lake-manifest.json")
+    veil_manifest = read_json(veil_manifest_path)
+    manifest_veil = next(
+        package for package in veil_manifest["packages"]
+        if package["name"] == "veil"
+    )
+    if manifest_veil["rev"] != veil_revision:
+        fail("Veil metadata revision does not match the copied Lake manifest")
+
+    copied_veil_source = required_file(veil_dir, "TLA03Scheduler.lean")
+    copied_tla_source = required_file(veil_dir, "K7PLScheduler.tla")
+    copied_positive_cfg = required_file(veil_dir, "TLA03-FairScheduler.cfg")
+    copied_negative_cfg = required_file(veil_dir, "TLA03-StarvationControl.cfg")
+
+    hash_pairs = (
+        (sha256(tla_source_path), model["tla_source_sha256"], "TLA source"),
+        (sha256(copied_tla_source), model["tla_source_sha256"], "copied TLA source"),
+        (sha256(copied_veil_source), model["veil_source_sha256"], "Veil source"),
+        (sha256(veil_manifest_path), model["lake_manifest_sha256"], "Lake manifest"),
+        (sha256(positive_cfg_path), veil_metadata["profiles"][0]["config_sha256"], "positive config"),
+        (sha256(negative_cfg_path), veil_metadata["profiles"][1]["config_sha256"], "negative config"),
+        (sha256(copied_positive_cfg), veil_metadata["profiles"][0]["config_sha256"], "copied positive config"),
+        (sha256(copied_negative_cfg), veil_metadata["profiles"][1]["config_sha256"], "copied negative config"),
+    )
+    for actual, expected, label in hash_pairs:
+        if actual != expected:
+            fail(f"{label} SHA-256 does not match the Veil evidence metadata")
+
+    expected_run_id = os.environ.get("GITHUB_RUN_ID")
+    expected_source = os.environ.get("K7PL_HEAD_SHA")
+    expected_verification = os.environ.get("GITHUB_SHA")
+    run = veil_metadata["run"]
+    if expected_run_id and run["id"] != expected_run_id:
+        fail("TLC and Veil artifacts do not belong to the same GitHub run")
+    if expected_source and run["source_commit"] != expected_source:
+        fail("Veil evidence source commit does not match the checked-out PR head")
+    if expected_verification and run["verification_merge_commit"] != expected_verification:
+        fail("Veil evidence merge commit does not match the current CI run")
+
+    veil_profiles = {profile["id"]: profile for profile in veil_metadata["profiles"]}
+    veil_positive = veil_profiles.get("TLA03-FairScheduler")
+    veil_negative = veil_profiles.get("TLA03-StarvationControl")
+    if veil_positive is None or veil_negative is None:
+        fail("Veil metadata does not contain both TLA-03 profiles")
+    if veil_positive["observed"]["safety"] != "pass":
+        fail("Veil positive safety profile did not pass")
+    if veil_positive["observed"]["liveness"] != "pass":
+        fail("Veil positive liveness profile did not pass")
+    if veil_negative["observed"]["invariant_violation"] != "NoStall":
+        fail("Veil starvation control did not reproduce NoStall")
+
+    require_contains(veil_log, "No liveness violation (checked 1 properties", "Veil log")
+    require_contains(
+        veil_log,
+        "Violation: safety_failure (violates: NoStall)",
+        "Veil log",
+    )
+
+    state_mapping = model["state_mapping"]
+    if state_mapping["fibre"] != {"FibreA": 0, "FibreB": 1}:
+        fail("TLA-to-Veil fibre mapping changed without updating the comparison")
+    if state_mapping["program_counter"] != {"0": "PC0", "1": "PC1"}:
+        fail("TLA-to-Veil program-counter mapping changed without updating the comparison")
+
+    return {
+        "schema_version": 1,
+        "run": run,
+        "veil_revision": veil_revision,
+        "tlc_profiles_manifest_sha256": sha256(profile_manifest_path),
+        "source_hashes": {
+            "tla": sha256(tla_source_path),
+            "veil": sha256(copied_veil_source),
+            "positive_config": sha256(positive_cfg_path),
+            "negative_config": sha256(negative_cfg_path),
+            "lake_manifest": sha256(veil_manifest_path),
+        },
+        "profiles": [
+            {
+                "id": "TLA03-FairScheduler",
+                "tlc": tlc_positive,
+                "veil": {
+                    "safety": veil_positive["observed"]["safety"],
+                    "safety_explored_states": veil_positive["observed"]["safety_explored_states"],
+                    "liveness": veil_positive["observed"]["liveness"],
+                    "liveness_explored_product_states": veil_positive["observed"]["liveness_explored_product_states"],
+                    "transition_count": veil_positive["observed"]["transition_count"],
+                },
+                "verdicts_match": True,
+            },
+            {
+                "id": "TLA03-StarvationControl",
+                "tlc": tlc_negative,
+                "veil": {
+                    "invariant_violation": veil_negative["observed"]["invariant_violation"],
+                    "counterexample_trace": veil_negative["observed"]["counterexample_trace"],
+                    "explored_state_count": veil_negative["observed"]["explored_state_count"],
+                    "transition_count": veil_negative["observed"]["transition_count"],
+                },
+                "verdicts_match": True,
+            },
+        ],
+        "overall_match": True,
+        "interpretation": [
+            "TLC and Veil agree on the positive safety/liveness verdicts.",
+            "TLC and Veil reproduce the same NoStall invariant violation in the starvation control.",
+            "State counts are recorded, not required to be numerically equal across distinct state encodings.",
+            "Veil's CLI does not expose transition counts; null is preserved rather than inferred.",
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tlc", type=Path, required=True)
+    parser.add_argument("--veil", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    result = compare(args.tlc, args.veil)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print("TLA-03 TLC/Veil differential verification: PASS")
+    print(f"Comparison evidence: {args.output}")
+
+
+if __name__ == "__main__":
+    main()
