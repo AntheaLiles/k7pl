@@ -19,6 +19,7 @@ namespace K7pl.Language.Syntax
 
 /-- A lexical identifier after source parsing. -/
 structure Identifier where
+  /-- Source spelling of the identifier. -/
   spelling : String
   deriving Repr, DecidableEq, BEq, Inhabited
 
@@ -30,9 +31,13 @@ inductive Monotonicity where
 
 /-- The four syntactic components of a grade. -/
 structure Grade where
+  /-- Identifier for the resource-usage component. -/
   usage : Identifier
+  /-- Whether the order component is deterministic or monotone. -/
   monotonicity : Monotonicity
+  /-- Identifier for the confidentiality component. -/
   confidentiality : Identifier
+  /-- Identifier for the budget component. -/
   budget : Identifier
   deriving Repr, DecidableEq, BEq
 
@@ -44,8 +49,11 @@ inductive ExtendedNat where
 
 /-- One level-indexed pair in the temporal component of an effect. -/
 structure TemporalEffect where
+  /-- Identifier of the temporal-effect level. -/
   level : Identifier
+  /-- First extended-natural coordinate at this level. -/
   first : ExtendedNat
+  /-- Second extended-natural coordinate at this level. -/
   second : ExtendedNat
   deriving Repr, DecidableEq, BEq
 
@@ -55,7 +63,9 @@ representation of the level-indexed temporal coordinates. The semantic
 well-formedness of the level map is checked by later elaboration.
 -/
 structure Effect where
+  /-- Identifier for the algebraic effect component. -/
   algebraic : Identifier
+  /-- Finite source representation of level-indexed temporal coordinates. -/
   temporal : Array TemporalEffect
   deriving Repr, DecidableEq, BEq
 
