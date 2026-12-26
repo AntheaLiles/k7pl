@@ -634,3 +634,15 @@ The formatting and canonical-set corrections are staged but remain unvalidated u
 - The SPDX tests retained the previous 14-package root inventory and its old namespace. The current root manifest has 22 packages; the TypeScript and Python tests now assert the 22-entry inventory and the newly generated namespace `b54341b8…`.
 
 No Lean, TLC, Veil or differential result is available from this run. The test corrections are staged and await CI validation. The namespace parity assertion is deliberately duplicated in the Python and TypeScript test suites so that a future change in either canonicalization path is detected.
+
+
+## Fourth integrated CI checkpoint — 2026-12-26
+
+[Run 51930732563](https://github.com/AntheaLiles/k7pl/actions/runs/51930732563) made the following progress:
+
+- Commitlint passed.
+- Lake dependency preparation and the actual OSV scan passed.
+- The Deno test suite passed: 349 tests, zero failures. This includes the manifest-registry tests and the updated 22-package SPDX inventory.
+- The Python suite ran 502 tests and had four failures, all stale expected call counts after the root workspace gained a fourth direct dependency (`veil`). The failing assertions were in the faithful-upstream fixture, the unverified-upstream fixture, and the CLI wiring tests for tag/upstream checks. Their expected counts have been corrected to four verified direct dependencies, or three where one direct dependency is deliberately excluded.
+
+The four Python assertion corrections and a corresponding Deno fixture clarification are staged. The Lean, TLC, Veil and differential jobs remain skipped because impact analysis still failed. The SPDX namespace parity is now validated by both Python and Deno tests at `b54341b8…`; the OSV path is green.
