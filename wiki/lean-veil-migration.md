@@ -663,3 +663,8 @@ Corrections staged on the integration branch:
 - Added field-level documentation for the 32 reported declarations.
 
 The Klean/KORE pipeline, root kernel replay, Veil model checks and Verso specification build were still running when this checkpoint was recorded. Their results are not inferred from this run's partial status. The Lake-root and documentation corrections require a subsequent CI run.
+
+
+### Veil pilot result from run 51930939389
+
+The pinned Veil library itself built successfully (2,154 Lake jobs), and the root Lake wrapper successfully invoked the model-check workflow. The positive safety check explored nine states without a violation; the negative control produced the expected `NoStall` counterexample. The liveness declaration did not elaborate: `fairPerFibre` is a Boolean state value and must be embedded as a state predicate using `⌜ fairPerFibre ⌝`. That correction is staged, with a regression assertion in `test_veil_ci_contract.py`. Because the temporal property was not checked, the Veil job failed and its uploaded artifact is not valid differential evidence.
