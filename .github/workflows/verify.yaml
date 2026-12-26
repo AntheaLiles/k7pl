@@ -226,6 +226,15 @@ jobs:
       - name: Check the TLA-03 positive, liveness and negative profiles
         run: bash scripts/ci/run_veil_models.sh
 
+      - name: Upload Veil model-check evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veil-model-check-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/veil-model-check-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
   lake-check:
     name: Lake kernel replay (root workspace)
     if: ${{ inputs.full || inputs.lean_build || inputs.spec_build }}
