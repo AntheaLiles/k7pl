@@ -11,6 +11,10 @@ SPDX-License-Identifier: CC-BY-4.0
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
 **Scope:** the complete repository, its open pull requests and issues, documentation, licences, CI/CD, formal models, release and publication processes.
 
+## Consolidated Lean coverage and ecosystem surveillance
+
+The detailed need-by-need coverage matrix, Lean tool roles, adoption gates and automatic-watch design are maintained in [wiki/lean4-coverage-and-watch.md](lean4-coverage-and-watch.md). It distinguishes expressibility, formalisation, automation, independent checking and refinement; it also records the unresolved 103/105 inventory discrepancy and the 50-production versus 49-C3-rule distinction. This document is a decision-support matrix, not a normative amendment.
+
 ## 1. Goal and completion contract
 
 Migrate K7PL to a single, coherent Lean-centred formal development, using Lean 4.36.0 as the target toolchain and Veil 2.x as the primary transition-system verification environment. Replace the active K Framework and TLC responsibilities only after their K7PL-relevant capabilities have been reimplemented and their results have been related to the new canonical definitions.
@@ -745,3 +749,7 @@ The run also validates the recent frontend regression fix for CRLF and escaped s
 6. **P8–P10:** continue documentation/licence/open-work disposition and final cutover only after their stated evidence gates are met.
 
 **No migration phase beyond the explicitly evidenced sub-tasks is closed by this CI run.**
+
+## P7 trust-check update — 2026-12-26
+
+The root verification workflow has been upgraded to lake check --paranoid under Lean 4.36.0. This does not yet establish equivalent coverage for proofs/ or spec/formal-chain/; those workspaces remain explicit follow-up gates. The Deno proof-escape scanner must be run with only the environment permissions it actually reads, including AXIOM_AUDIT_ALLOW where the shared CLI reads it.

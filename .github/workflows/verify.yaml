@@ -132,7 +132,7 @@ jobs:
         run: echo "::add-matcher::.github/lean-problem-matcher.json"
 
       - name: Reject proof escapes in all Lean sources
-        run: deno run --allow-read --allow-env=RUNNER_TEMP tools/ci-controller/src/axiom_audit.ts no-sorry
+        run: deno run --allow-read --allow-env=RUNNER_TEMP,AXIOM_AUDIT_ALLOW tools/ci-controller/src/axiom_audit.ts no-sorry
 
       - name: Build the implementation and the tests
         run: lake build K7pl K7plTests K7plCompliance sbomAudit
@@ -260,8 +260,8 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 
-      - name: Replay default root targets through the Lean kernel
-        run: lake check
+      - name: Replay default root targets through Lean and external checkers
+        run: lake check --paranoid
 
   proofs-workspace:
     name: Workspace proofs (Lean 4.36)
