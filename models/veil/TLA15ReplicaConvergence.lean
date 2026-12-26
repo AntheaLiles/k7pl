@@ -88,10 +88,10 @@ temporal (only := check) [EventuallyConverged]
 #gen_spec
 #gen_executable
 
-#model_check interpreted { connected := true, fairDelivery := true, overwrite := false }
-#temporal_check interpreted { connected := true, fairDelivery := true, overwrite := false }
+#model_check interpreted {} { connected := true, fairDelivery := true, overwrite := false }
+#temporal_check interpreted {} { connected := true, fairDelivery := true, overwrite := false }
 
 set_option veil.violationIsError false in
-  #model_check interpreted { connected := true, fairDelivery := false, overwrite := true }
+  #model_check interpreted {} { connected := true, fairDelivery := false, overwrite := true }
 
 end K7PLReplicaConvergence

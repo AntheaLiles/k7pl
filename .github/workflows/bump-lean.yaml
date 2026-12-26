@@ -16,8 +16,8 @@
 #            the artifact as untrusted data, checks the exact file set, and only then opens the PR.
 #
 # What open-pr checks before copying the artifact:
-# - root manifest: scripts/ci/check_manifest.py --check-tags --check-upstream;
-# - proofs/formal-chain manifests: scripts/ci/check_lean_workspaces.py, including exact path
+# - root manifest: tools/ci-controller/src/manifest.ts --check-tags --check-upstream;
+# - proofs/formal-chain manifests: tools/ci-controller/src/workspaces.ts, including exact path
 #   dependencies and equality with the root + pinned VersoBlueprint dependency graphs.
 #   - root structure: strict Lake manifest/package keys, fixed directories, package allow-list,
 #     40-character revisions, valid repository URLs and safe inputRev/path fields;
@@ -72,6 +72,8 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: ./.github/actions/setup-deno
+
       - name: Find the latest common release
         id: version
         run: bash scripts/ci/bump_lean_find_version.sh
@@ -104,11 +106,11 @@ jobs:
       # authoritative check is made by the open-pr job on a clean checkout.
       - name: Check the resolved root manifest (early)
         if: steps.version.outputs.newer == 'true'
-        run: python3 scripts/ci/check_manifest.py
+        run: deno run --allow-read --allow-env=GITHUB_ACTIONS tools/ci-controller/src/manifest.ts
 
       - name: Check all maintained workspace lockfiles (early)
         if: steps.version.outputs.newer == 'true'
-        run: python3 scripts/ci/check_lean_workspaces.py
+        run: deno run --allow-read --allow-net=raw.githubusercontent.com tools/ci-controller/src/workspaces.ts
 
       - name: Build and test
         if: steps.version.outputs.newer == 'true'
@@ -166,6 +168,8 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: ./.github/actions/setup-deno
+
       - name: Validate the version
         run: bash scripts/ci/bump_lean_validate_versions.sh
 
@@ -200,7 +204,10 @@ jobs:
       # Read from this clean checkout, for the pull request body only. The format is checked so
       # that nothing but a toolchain name reaches the body.
       - name: Validate the manifest and put it in place
-        run: bash scripts/ci/bump_lean_validate_manifest.sh
+        run: >-
+          deno run --allow-read --allow-run=git --allow-net=raw.githubusercontent.com
+          --allow-write=lake-manifest.json,proofs/lake-manifest.json,spec/formal-chain/lake-manifest.json
+          tools/ci-controller/src/workspaces.ts "$RUNNER_TEMP/untrusted"
 
       - name: Check that exactly the expected files differ
         run: bash scripts/ci/bump_lean_check_diff.sh
@@ -220,7 +227,7 @@ jobs:
             Les trois `lean-toolchain` et le pin Blueprint sont régénérés par `scripts/bump-lean.sh`.
             Les trois `lake-manifest.json` viennent du job `build` (qui a exécuté du code amont) ;
             le manifeste racine est contrôlé avec les tags et manifestes upstream, puis le graphe
-            multi-workspace est vérifié par `scripts/ci/check_lean_workspaces.py`.
+            multi-workspace est vérifié par `tools/ci-controller/src/workspaces.ts`.
             Les builds racine et proofs passent ; `lake test` et le contrôle noyau sandboxé du workspace racine passent également. Le build/render formal-chain est validé par la CI de la PR après l'export KLean.
             Penser à ajouter une ligne dans `CHANGELOG.md`.
           add-paths: |

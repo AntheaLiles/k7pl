@@ -5,8 +5,7 @@
 """Dry runs of bump-lean workflow shell steps.
 
 Tests use stub commands and throw-away repositories, without network or token. They cover version
-selection, the root/proofs build sequence and the root kernel check, the untrusted
-multi-manifest artifact contract, and the exact eight-file pull-request diff.
+selection, the root/proofs build sequence and the root kernel check, and the exact eight-file pull-request diff.
 """
 
 from __future__ import annotations
@@ -14,8 +13,6 @@ from __future__ import annotations
 import unittest
 
 from step_script_testing import StepScriptCase
-
-BLUEPRINT_REV = "17844f7c0cc57c454a495a83af6988fe0c30c421"
 
 
 class FindVersionTests(StepScriptCase):
@@ -100,86 +97,6 @@ class OpenPullRequestTests(StepScriptCase):
                 result = self.run_script("bump_lean_validate_versions.sh", LATEST=latest, CURRENT=current)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("::error::version invalide", result.stdout)
-
-    def untrusted(self):
-        directory = self.runner_temp / "untrusted"
-        (directory / "root").mkdir(parents=True)
-        (directory / "proofs").mkdir()
-        (directory / "formal-chain").mkdir()
-        (directory / "blueprint-rev").write_text(BLUEPRINT_REV + "\n")
-        for relative in (
-            "root/lake-manifest.json",
-            "proofs/lake-manifest.json",
-            "formal-chain/lake-manifest.json",
-        ):
-            (directory / relative).write_text('{"new": 1}\n')
-
-        (self.work / "lake-manifest.json").write_text('{"old": 1}\n')
-        (self.work / "proofs").mkdir()
-        (self.work / "proofs" / "lake-manifest.json").write_text('{"old": 1}\n')
-        (self.work / "spec" / "formal-chain").mkdir(parents=True)
-        (self.work / "spec" / "formal-chain" / "lake-manifest.json").write_text('{"old": 1}\n')
-        (self.work / "spec" / "formal-chain" / "lakefile.lean").write_text(
-            'require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint"@"'
-            + BLUEPRINT_REV + '"\n'
-        )
-        return directory
-
-    def validate(self, status: int = 0):
-        self.stub("python3", f"exit {status}")
-        return self.run_script("bump_lean_validate_manifest.sh")
-
-    def test_all_manifests_are_checked_before_they_are_installed(self):
-        directory = self.untrusted()
-        result = self.validate()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        calls = [row[1:] for row in self.calls("python3")]
-        self.assertEqual(
-            calls,
-            [
-                [
-                    "scripts/ci/check_manifest.py", "--manifest", str(directory / "root" / "lake-manifest.json"),
-                    "--check-tags", "--check-upstream",
-                ],
-                [
-                    "scripts/ci/check_lean_workspaces.py",
-                    "--root-manifest", str(directory / "root" / "lake-manifest.json"),
-                    "--proofs-manifest", str(directory / "proofs" / "lake-manifest.json"),
-                    "--formal-chain-manifest", str(directory / "formal-chain" / "lake-manifest.json"),
-                ],
-            ],
-        )
-        self.assertEqual((self.work / "lake-manifest.json").read_text(), '{"new": 1}\n')
-        self.assertEqual((self.work / "proofs" / "lake-manifest.json").read_text(), '{"new": 1}\n')
-        self.assertEqual((self.work / "spec/formal-chain/lake-manifest.json").read_text(), '{"new": 1}\n')
-
-    def test_a_manifest_rejected_by_the_check_is_not_put_in_place(self):
-        self.untrusted()
-        self.assertNotEqual(self.validate(status=1).returncode, 0)
-        self.assertEqual((self.work / "lake-manifest.json").read_text(), '{"old": 1}\n')
-        self.assertEqual((self.work / "proofs" / "lake-manifest.json").read_text(), '{"old": 1}\n')
-        self.assertEqual((self.work / "spec/formal-chain/lake-manifest.json").read_text(), '{"old": 1}\n')
-
-    def test_an_unexpected_artifact_is_refused_before_the_check(self):
-        layouts = {
-            "extra file": lambda d: (d / "unexpected.txt").write_text(""),
-            "symlink": lambda d: (d / "root" / "lake-manifest.json").unlink() or
-                (d / "root" / "lake-manifest.json").symlink_to(self.work / "lake-manifest.json"),
-            "directory": lambda d: (d / "root" / "lake-manifest.json").unlink() or
-                (d / "root" / "lake-manifest.json").mkdir(),
-            "other name": lambda d: (d / "root" / "lake-manifest.json").rename(d / "root" / "manifest.json"),
-            "empty": lambda d: [path.unlink() for path in d.rglob("*") if path.is_file()],
-        }
-        for name, layout in layouts.items():
-            with self.subTest(layout=name):
-                self.setUp()
-                directory = self.untrusted()
-                layout(directory)
-                result = self.validate()
-                self.assertEqual(result.returncode, 1)
-                self.assertIn("::error::", result.stdout)
-                self.assertEqual(self.calls("python3"), [])
-                self.assertEqual((self.work / "lake-manifest.json").read_text(), '{"old": 1}\n')
 
     def bumped_repository(self):
         files = (

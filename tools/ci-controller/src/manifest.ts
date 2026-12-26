@@ -826,6 +826,13 @@ export async function verifyTags(
       );
       continue;
     }
+    // An immutable requirement is checked against the trusted lakefile by
+    // checkConsistency. Its upstream manifest is fetched at that exact SHA.
+    if (fullmatch(REV_RE, tag)) {
+      if (tag !== rev) errors.push(pythonStr(name) + ": commit mismatch");
+      else verified.add(String(name));
+      continue;
+    }
     let lines: string[];
     try {
       lines = await lsRemote(String(url), tag);
@@ -1059,8 +1066,24 @@ export async function checkUpstream(
  */
 const MAX_JSON_DEPTH = 1000;
 
-function parseJsonBounded(text: string): unknown {
+export function parseJsonBounded(text: string): unknown {
   const value = JSON.parse(text);
+  // Scan object keys before the parsed result is consumed. JSON.parse alone
+  // silently keeps the last value, including for escaped duplicate keys.
+  const keys: Set<string>[] = [];
+  const tokens = /"(?:[^"\\]|\\.)*"\s*:?|[{}]/g;
+  for (const [token] of text.matchAll(tokens)) {
+    if (token === "{") keys.push(new Set());
+    else if (token === "}") keys.pop();
+    else if (token.endsWith(":")) {
+      const current = keys.at(-1);
+      const key = JSON.parse(token.slice(0, -1));
+      if (!current || current.has(key)) {
+        throw new Error("duplicate JSON key");
+      }
+      current.add(key);
+    }
+  }
   const stack: Array<{ value: unknown; depth: number }> = [{ value, depth: 0 }];
   while (stack.length > 0) {
     const { value: current, depth } = stack.pop()!;

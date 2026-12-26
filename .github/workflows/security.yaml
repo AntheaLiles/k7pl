@@ -148,7 +148,7 @@ jobs:
         uses: ./.github/actions/setup-deno
 
       - name: Validate the maintained workspace dependency graph
-        run: python3 scripts/ci/check_lean_workspaces.py
+        run: deno run --allow-read --allow-net=raw.githubusercontent.com tools/ci-controller/src/workspaces.ts
 
       - name: Validate and convert all maintained Lake manifests
         run: deno run --allow-read --allow-write tools/ci-controller/src/lake_to_osv.ts --all-workspaces --output lake-osv-scanner.json

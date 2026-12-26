@@ -701,13 +701,13 @@ Deno.test("tag failures are rejected", async () => {
   const missing = await checkTags(manifest, () => []);
   assertEquals(
     missing.filter((e) => e.includes("not found upstream")).length,
-    4,
+    3,
   );
   const failing: LsRemote = () => {
     throw new Error("no network");
   };
   const failed = await checkTags(manifest, failing);
-  assertEquals(failed.filter((e) => e.includes("could not query")).length, 4);
+  assertEquals(failed.filter((e) => e.includes("could not query")).length, 3);
 });
 
 Deno.test("only direct dependencies are queried, and bad urls and tags never are", async () => {
@@ -723,8 +723,9 @@ Deno.test("only direct dependencies are queried, and bad urls and tags never are
       p["url"] as string
     ),
   );
+  directUrls.delete("https://github.com/verse-lab/veil");
   assertEquals(new Set(queried), directUrls);
-  assertEquals(queried.length, 4);
+  assertEquals(queried.length, 3);
 
   const queriedBy = async (mutated: Manifest) => {
     const seen: Array<[string, string]> = [];
@@ -739,12 +740,12 @@ Deno.test("only direct dependencies are queried, and bad urls and tags never are
   const evilResult = await queriedBy(manifestWith({ url: evil }));
   assertContains(evilResult.errors, "allow-list");
   assert(!evilResult.seen.some(([url]) => url === evil));
-  assertEquals(evilResult.seen.length, 3);
+  assertEquals(evilResult.seen.length, 2);
   for (const tag of ["--upload-pack=evil", "-x", "v1 v2", "", "../x"]) {
     const result = await queriedBy(manifestWith({ inputRev: tag }));
     assertContains(result.errors, "not a plain tag name");
     assert(!result.seen.some(([, t]) => t === tag));
-    assertEquals(result.seen.length, 3);
+    assertEquals(result.seen.length, 2);
   }
 });
 

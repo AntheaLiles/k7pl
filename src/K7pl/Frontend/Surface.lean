@@ -180,7 +180,9 @@ inductive XExpressionErrorKind where
 
 /-- A located error from the bounded X-expression outer-form parser. -/
 structure XExpressionError where
+  /-- Reason for rejecting the outer form. -/
   kind : XExpressionErrorKind
+  /-- Span of the rejected form or tag. -/
   span : Span
   deriving Repr, BEq
 
@@ -199,7 +201,7 @@ def parseXExpression : Expr → Except XExpressionError XExpression
       | some (Expr.atom AtomClass.symbol tag _) =>
           let rest := items.extract 1 items.size
           match rest[0]? with
-          | some (.sequence .square attributes _) =>
+          | some (Expr.sequence Delimiter.square attributes _) =>
               .ok {
                 tag := tag
                 attributes := some attributes
