@@ -66,7 +66,7 @@ script veilModelCheckBuild (args) do
   let lake := (← IO.getEnv "LAKE").getD "lake"
   let result ← IO.Process.output {
     cmd := lake
-    args := #["script", "run", "veil/veilModelCheckBuild"] ++ args.toArray
+    args := #["script", "run", "veil/veilModelCheckBuild"] ++ args
   }
   IO.print result.stdout
   IO.print result.stderr
