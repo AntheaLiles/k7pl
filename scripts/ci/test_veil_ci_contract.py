@@ -62,6 +62,14 @@ class VeilCiContractTests(unittest.TestCase):
         )
         self.assertIn("SEMANTICS_RESULT: ${{ needs.semantics.result }}", ci)
         self.assertIn("SEMANTICS_REQUIRED:", ci)
+        for surface in (
+            "k_compile",
+            "k_examples",
+            "klean_export",
+            "tla_model_check",
+            "axiom_audit",
+        ):
+            self.assertIn(surface, ci)
         self.assertIn('[ "$SEMANTICS_RESULT" = success ]', ci)
         self.assertIn('[ "$SEMANTICS_RESULT" != skipped ]', ci)
 
