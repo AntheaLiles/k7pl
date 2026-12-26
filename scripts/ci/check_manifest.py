@@ -88,13 +88,13 @@ ALLOWED_PACKAGES = {
     "MD4Lean": "acmepjz/md4lean",
     "subverso": "leanprover/subverso",
     "veil": "verse-lab/veil",
-    "lentil": "verse-lab/Lentil",
-    "Lasso": "verse-lab/Lasso",
-    "VerifiedHAMT": "verse-lab/VerifiedHAMT",
-    "Loom": "verse-lab/loom",
-    "smt": "verse-lab/lean-smt",
-    "cvc5": "abdoo8080/lean-cvc5",
-    "auto": "leanprover-community/lean-auto",
+    "lentil": "verse-lab/Lentil.git",
+    "Lasso": "verse-lab/Lasso.git",
+    "VerifiedHAMT": "verse-lab/VerifiedHAMT.git",
+    "Loom": "verse-lab/loom.git",
+    "smt": "verse-lab/lean-smt.git",
+    "cvc5": "abdoo8080/lean-cvc5.git",
+    "auto": "leanprover-community/lean-auto.git",
 }
 ALLOWED_REPOSITORIES = frozenset(ALLOWED_PACKAGES.values())
 ALLOWED_HOST = "github.com"
@@ -190,10 +190,8 @@ def check_url(label: str, url: object, allowed: frozenset[str] = ALLOWED_REPOSIT
         owner, repo = segments[1], segments[2]
         if not SEGMENT_RE.fullmatch(repo):
             problems.append(f"the repository name {repo!r} is not a plain name")
-        else:
-            canonical_repo = repo.removesuffix(".git")
-            if f"{owner}/{canonical_repo}" not in allowed:
-                problems.append(f"the repository {owner}/{repo} is not in the allow-list")
+        elif f"{owner}/{repo}" not in allowed:
+            problems.append(f"the repository {owner}/{repo} is not in the allow-list")
     if problems:
         return [f"{label}: url {url!r} rejected: " + "; ".join(problems)]
     return []
@@ -246,10 +244,7 @@ def check_package(index: int, package: object, seen: set[str], workspace: Worksp
     errors.extend(check_url(label, package.get("url"), workspace.allowed_repositories))
     expected = allowed_packages.get(name) if isinstance(name, str) else None
     url = package.get("url")
-    if expected is not None and isinstance(url, str) and url not in (
-        f"https://{ALLOWED_HOST}/{expected}",
-        f"https://{ALLOWED_HOST}/{expected}.git",
-    ):
+    if expected is not None and isinstance(url, str) and url != f"https://{ALLOWED_HOST}/{expected}":
         errors.append(f"{label}: url {url!r} is not the repository of this package ({expected})")
     input_rev = package.get("inputRev")
     if input_rev is not None and (
