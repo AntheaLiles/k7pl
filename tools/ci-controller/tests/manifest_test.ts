@@ -739,12 +739,12 @@ Deno.test("only direct dependencies are queried, and bad urls and tags never are
   const evilResult = await queriedBy(manifestWith({ url: evil }));
   assertContains(evilResult.errors, "allow-list");
   assert(!evilResult.seen.some(([url]) => url === evil));
-  assertEquals(evilResult.seen.length, 2);
+  assertEquals(evilResult.seen.length, 3);
   for (const tag of ["--upload-pack=evil", "-x", "v1 v2", "", "../x"]) {
     const result = await queriedBy(manifestWith({ inputRev: tag }));
     assertContains(result.errors, "not a plain tag name");
     assert(!result.seen.some(([, t]) => t === tag));
-    assertEquals(result.seen.length, 2);
+    assertEquals(result.seen.length, 3);
   }
 });
 
