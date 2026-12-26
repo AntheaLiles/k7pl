@@ -196,6 +196,7 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     expected_run_id = os.environ.get("GITHUB_RUN_ID")
     expected_source = os.environ.get("K7PL_HEAD_SHA")
     expected_verification = os.environ.get("GITHUB_SHA")
+    expected_base = os.environ.get("K7PL_BASE_SHA")
     run = veil_metadata["run"]
     if expected_run_id and run["id"] != expected_run_id:
         fail("TLC and Veil artifacts do not belong to the same GitHub run")
@@ -203,6 +204,8 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
         fail("Veil evidence source commit does not match the checked-out PR head")
     if expected_verification and run["verification_merge_commit"] != expected_verification:
         fail("Veil evidence merge commit does not match the current CI run")
+    if expected_base and expected_base != "unknown" and run["base_commit"] != expected_base:
+        fail("Veil evidence base commit does not match the current PR base")
 
     veil_profiles = {profile["id"]: profile for profile in veil_metadata["profiles"]}
     veil_positive = veil_profiles.get("TLA03-FairScheduler")
