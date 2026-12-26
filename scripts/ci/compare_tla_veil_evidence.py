@@ -97,6 +97,14 @@ def require_config_constant(config: str, name: str, value: str, label: str) -> N
 
 
 def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
+    tlc_checksums_path = required_file(tlc_dir, "SHA256SUMS")
+    subprocess.run(
+        ["sha256sum", "-c", "SHA256SUMS"],
+        cwd=tlc_dir,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     profile_manifest_path = required_file(tlc_dir, "TLC-PROFILES.json")
     profile_manifest = read_json(profile_manifest_path)
     tlc_profiles = {profile["label"]: profile for profile in profile_manifest["profiles"]}
