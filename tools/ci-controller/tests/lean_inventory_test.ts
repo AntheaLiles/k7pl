@@ -119,12 +119,12 @@ Deno.test("all 50 constructors retain explicit unknown surface and elaboration m
     assertEquals(r.evidence_level, "none", String(r.tag));
   }
   const s = source("src/K7pl/Language/Syntax.lean");
-  const enum = s.split("inductive TermConstructor where", 2)[1]?.split("deriving", 2)[0] ?? "";
+  const constructorInventory = s.split("inductive TermConstructor where", 2)[1]?.split("deriving", 2)[0] ?? "";
   const values = s.split("inductive Value where", 2)[1]?.split("/-- The thirty-seven computation forms", 2)[0] ?? "";
   const computations = s.split("inductive Computation where", 2)[1] ?? "";
   for (const r of rows) {
     const tag = String(r.tag), ctor = String(r.lean_constructor);
-    assert(enum.includes(`| ${tag}`) || enum.includes(` ${tag}`), tag);
+    assert(constructorInventory.includes(`| ${tag}`) || enum.includes(` ${tag}`), tag);
     const block = r.category === "value" ? values : computations;
     assert(block.includes(`| ${ctor} `) || block.includes(`| ${ctor}`), ctor);
   }
