@@ -4,7 +4,7 @@
 
 module
 
-public import Veil
+public import Veil.DSL
 
 /-!
 # TLA-03 scheduler: first TLA-to-Veil migration pilot
