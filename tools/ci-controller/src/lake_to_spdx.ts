@@ -11,7 +11,7 @@
  * dependency graph. Unknown licence and copyright data remain
  * NOASSERTION. It does not inventory build tools, GitHub Actions,
  * or generated artifacts. One document describes one Lake
- * workspace; the Paperproof document's name and comments say so.
+ * workspace; its name and comments describe that workspace.
  *
  * Manifest validation is the shared port in lake_to_osv.ts (see
  * its header note); this file imports validatedManifest and the
@@ -43,7 +43,6 @@ import {
   type LakePackage,
   loadWorkspaceInputs,
   manifestLabel,
-  PAPERPROOF_WORKSPACE,
   pyStr,
   ROOT_WORKSPACE,
   sortedJson,
@@ -282,10 +281,7 @@ export async function generateSbom(
   const name = isRoot
     ? DOCUMENT_NAME
     : `${DOCUMENT_NAME} (${workspace.directory})`;
-  const scopeText = isRoot ? "" : (
-    "This is the isolated Lake workspace of the Paperproof proof-visualization extractor, used to " +
-    "build the specification site; it is not a dependency of the k7pl Lake package. "
-  );
+  const scopeText = isRoot ? "" : `Workspace: ${workspace.directory}. `;
   return {
     spdxVersion: "SPDX-2.3",
     dataLicense: "CC0-1.0",
@@ -431,7 +427,6 @@ export async function runLakeToSpdx(
 
 // Re-exported so callers of the SPDX port need not import the OSV
 // module for the workspace that describes a document.
-export { PAPERPROOF_WORKSPACE };
 
 /** Direct CLI entry point with a narrow SOURCE_DATE_EPOCH environment read. */
 if (import.meta.main) {

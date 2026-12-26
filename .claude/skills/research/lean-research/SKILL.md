@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: lean-research
 description: Rechercher et vérifier l'état réel de Lean 4, Mathlib, CSLib ou Verso avant de proposer une solution.
 ---

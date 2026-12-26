@@ -185,9 +185,9 @@ jobs:
 
   k-smoke:
     needs: [d01-tlc, controller-binary]
-    # Cutover C2: always() disables the implicit success() gate so a skipped
+    # Cutover C2: !cancelled() disables the implicit success() gate so a skipped
     # d01 (TLA+ unchanged) does not skip k-smoke; a failed d01 still does.
-    if: ${{ always() && (github.event_name == 'workflow_dispatch' || inputs.k_compile || inputs.k_examples || inputs.klean_export || inputs.axiom_audit) && (needs.d01-tlc.result == 'success' || needs.d01-tlc.result == 'skipped') && needs.controller-binary.result == 'success' }}
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || inputs.k_compile || inputs.k_examples || inputs.klean_export || inputs.axiom_audit) && (needs.d01-tlc.result == 'success' || needs.d01-tlc.result == 'skipped') && needs.controller-binary.result == 'success' }}
     name: Compile K semantics, execute examples, export to Lean
     runs-on: ubuntu-22.04
     timeout-minutes: 45
@@ -244,7 +244,7 @@ jobs:
 
       # The layer checker's unit tests run in the controller-binary job.
       - name: Check the listings and .k7 files against the grammar of the layers
-        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check"
+        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check" PREBUILT_LEXICON=1
 
       - name: Install the pinned Klean generator
         run: k7pl-ci install-klean
@@ -291,6 +291,12 @@ jobs:
           path: ${{ runner.temp }}/k7pl-axiom-audit.json
           retention-days: 14
           if-no-files-found: error
+
+      # spec/formal-chain/ is a separate Lake workspace; its own cache must be
+      # populated or the Blueprint build recompiles Mathlib from source.
+      - name: Fetch the Mathlib cache for the formal-chain workspace
+        working-directory: spec/formal-chain
+        run: lake exe cache get
 
       - name: Render Verso Blueprint documentation
         id: blueprint

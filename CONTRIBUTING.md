@@ -17,8 +17,10 @@ By participating, you accept the [code of conduct](CODE_OF_CONDUCT.md).
 
 ```sh
 git clone https://github.com/AntheaLiles/k7pl.git && cd k7pl
-lake exe cache get   # precompiled Mathlib binaries (elan installs the right Lean version)
+lake exe cache get   # root workspace; elan installs Lean 4.36.0
 lake build && lake test
+(cd proofs && lake exe cache get && lake build)
+(cd spec/formal-chain && lake build)
 pip install reuse && reuse lint
 ```
 
@@ -59,7 +61,7 @@ CI checks every commit of a pull request with commitlint (`.github/workflows/com
 Its configuration, `.commitlintrc.yaml`, extends `@commitlint/config-conventional` and sets:
 
 - **Types**: the standard types `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-  `build`, `ci`, `chore` and `revert`, plus two project types used in the history: `licensing`
+  `build`, `ci`, `chore` and `revert`, plus four project types used in the history: `proof` (formal proof work), `security` (security hardening and supply-chain controls), `licensing`
   (SPDX headers, REUSE, license texts) and `a11y` (accessibility).
 - **Scope**: in lower case (`parser`, `spec`, `ci`…), or in upper case for chapter scopes such
   as `C8`.

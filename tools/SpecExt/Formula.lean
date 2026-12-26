@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 import SpecExt.Render
 import SpecExt.Slots
@@ -20,7 +21,6 @@ LaTeX math environment (`align*`, `gather*`, `equation*`…), and optionally a `
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -61,17 +61,17 @@ block_extension Block.formula (info : FormulaInfo) where
       let st ← HtmlT.state
       let n := info.number.getD 0
       let (slots, others) := splitSlots contents
-      let mut out : Array Output.Html := #[]
+      let mut out : Array Html := #[]
       for b in others do
         match b with
         | .code tex =>
           let tex := if info.kind == "equation" then tagEquation tex n else tex
-          out := out.push {{<div class="k7-math"><code class="math display">{{tex}}</code></div>}}
+          out := out.push html%{<div class="k7-math"><code class="math display">{tex}</code></div>}
         | other => out := out.push (← goB other)
       if let some cap := findSlot slots "caption" then
         let nm := if info.kind == "formule" then s!"Formule {n}" else ""
-        out := out.push {{<div class="k7-caption"><span class="k7-capno">{{nm}}</span>{{" : "}}{{← cap.content.mapM goB}}</div>}}
-      pure {{<div class="k7-formula" {{st.htmlId id}}>{{Output.Html.seq out}}</div>}}
+        out := out.push html%{<div class="k7-caption"><span class="k7-capno">{nm}</span>{" : "}{← cap.content.mapM goB}</div>}
+      pure html%{<div class="k7-formula" {...st.htmlId id}>{Html.ofArray out}</div>}
   toTeX := some fun _ goB id data contents => do
     match fromJson? (α := FormulaInfo) data with
     | .error e => reportError e; pure .empty

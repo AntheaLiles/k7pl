@@ -32,6 +32,11 @@ on:
         required: false
         type: boolean
         default: false
+      axiom_audit:
+        description: "Construire indépendamment le workspace proofs/"
+        required: false
+        type: boolean
+        default: false
       python_tests:
         description: "Exécuter les tests de l'outillage Python"
         required: false
@@ -42,13 +47,18 @@ on:
         required: false
         type: boolean
         default: false
+      veil_models:
+        description: "Compiler Veil et exécuter les profils TLA migrés"
+        required: false
+        type: boolean
+        default: false
       deploy_pages:
         description: "Publier la spécification sur GitHub Pages après validation"
         required: false
         type: boolean
         default: false
       use_cache:
-        description: "Restaurer les caches Lake et Tectonic (false : construction à froid, par exemple pour une release)"
+        description: "Restaurer les caches Lake (false : construction à froid, par exemple pour une release)"
         required: false
         type: boolean
         default: true
@@ -57,11 +67,6 @@ on:
 # ci.yaml, not of this reusable workflow.
 permissions:
   contents: read # checkout
-
-env:
-  # The isolated Lake workspace of the Paperproof extractor. scripts/ci/check_manifest.py
-  # (PAPERPROOF_DIRECTORY) and build_proof_visualizations.py (DEFAULT_EXTRACTOR_DIR) name it too.
-  PAPERPROOF_WORKSPACE: tools/paperproof-export
 
 jobs:
   quick:
@@ -123,25 +128,29 @@ jobs:
       - name: Check that every Lean file is built
         run: deno run --allow-read tools/ci-controller/src/lean_modules.ts
 
+      - name: Test the Deno CI controller and migration inventories
+        working-directory: tools/ci-controller
+        run: deno task test
+
       - name: Register the Lean problem matcher
         run: echo "::add-matcher::.github/lean-problem-matcher.json"
 
+      - name: Reject proof escapes in all Lean sources
+        run: deno run --allow-read --allow-env=RUNNER_TEMP,AXIOM_AUDIT_ALLOW tools/ci-controller/src/axiom_audit.ts no-sorry
+
       - name: Build the implementation and the tests
+        id: build
         run: lake build K7pl K7plTests K7plCompliance sbomAudit
 
-      # Generate both inventories and the Lean audit report, then let the Deno evidence
-      # checker validate the report, replay four negative inputs through `lake exe sbomAudit`,
-      # check Paperproof's separate manifest/SPDX pair, and write the evidence JSON and job summary.
-      # The old shell/Python orchestrator remains in-tree during the staged migration.
+      # Generate the root inventory, audit it in Lean, and record reproducible evidence.
       - name: Audit the scoped Lake-to-SPDX inventory
         # Path resolution uses Deno.cwd(), which requires the env permission.
         shell: bash
         run: |
           set -euo pipefail
           deno run --allow-read --allow-write --allow-env tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
-          deno run --allow-read --allow-write --allow-env tools/ci-controller/src/lake_to_spdx.ts --manifest "$PAPERPROOF_WORKSPACE/lake-manifest.json" --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-paperproof-export-lake.spdx.json"
           lake exe sbomAudit lake-manifest.json "$RUNNER_TEMP/k7pl-lake.spdx.json" > "$RUNNER_TEMP/k7pl-sbom-audit.json"
-          deno run --allow-read --allow-write --allow-run=lake --allow-env=GITHUB_ACTIONS,GITHUB_EVENT_PATH,RUNNER_TEMP,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,GITHUB_WORKFLOW,GITHUB_SHA,GITHUB_STEP_SUMMARY tools/ci-controller/src/sbom_evidence.ts --report "$RUNNER_TEMP/k7pl-sbom-audit.json" --manifest lake-manifest.json --sbom "$RUNNER_TEMP/k7pl-lake.spdx.json" --extra-inventory "$PAPERPROOF_WORKSPACE/lake-manifest.json" "$RUNNER_TEMP/k7pl-paperproof-export-lake.spdx.json" --output "$RUNNER_TEMP/k7pl-sbom-evidence.json"
+          deno run --allow-read --allow-write --allow-run=lake --allow-env=GITHUB_ACTIONS,GITHUB_EVENT_PATH,RUNNER_TEMP,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,GITHUB_WORKFLOW,GITHUB_SHA,GITHUB_STEP_SUMMARY tools/ci-controller/src/sbom_evidence.ts --report "$RUNNER_TEMP/k7pl-sbom-audit.json" --manifest lake-manifest.json --sbom "$RUNNER_TEMP/k7pl-lake.spdx.json" --output "$RUNNER_TEMP/k7pl-sbom-evidence.json"
 
       - name: Upload scoped SBOM audit evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -149,17 +158,16 @@ jobs:
           name: k7pl-sbom-evidence-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/k7pl-lake.spdx.json
-            ${{ runner.temp }}/k7pl-paperproof-export-lake.spdx.json
             ${{ runner.temp }}/k7pl-sbom-audit.json
             ${{ runner.temp }}/k7pl-sbom-evidence.json
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: error
 
       - name: Test
         run: lake test
 
       - name: Lint
-        if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: lake lint
 
       - name: Summary
@@ -187,6 +195,110 @@ jobs:
       - name: Audit the axioms (tests)
         if: ${{ !cancelled() && steps.lean.outcome == 'success' }}
         run: deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit-roots tests
+
+  veil-models:
+    name: Veil model checks (Lean 4.36)
+    if: ${{ inputs.full || inputs.veil_models }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Install Veil native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-15 lld-15 libc++-15-dev libc++abi-15-dev
+          sudo update-alternatives --install /usr/bin/cc cc /usr/bin/clang-15 100
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 100
+          clang --version
+          node --version
+
+      - name: Set up Lean 4.36 and restore dependencies
+        uses: ./.github/actions/setup-lean
+        with:
+          lake-cache-key: ${{ inputs.use_cache && format('lake-deps-veil-{0}', hashFiles('lake-manifest.json', 'lean-toolchain')) || '' }}
+          mathlib-cache: "true"
+
+      - name: Build the pinned Veil library
+        run: lake build Veil.DSL
+
+      - uses: ./.github/actions/setup-deno
+
+      - name: Check safety, liveness and replay negative controls
+        env:
+          K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
+        run: >-
+          deno run --allow-read --allow-write="${{ runner.temp }}/veil-model-check-evidence"
+          --allow-run=lake,lean
+          --allow-env=GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA
+          tools/ci-controller/src/model_evidence.ts record
+          "${{ runner.temp }}/veil-model-check-evidence"
+
+      - name: Upload Veil model-check evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veil-model-check-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/veil-model-check-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  lake-check:
+    name: Lake kernel replay (root workspace)
+    if: ${{ inputs.full || inputs.lean_build || inputs.spec_build }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Lean and bubblewrap
+        uses: ./.github/actions/setup-lean
+        with:
+          mathlib-cache: "false"
+          lake-check: "true"
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
+
+      - name: Replay default root targets through Lean and external checkers
+        run: lake check --paranoid
+
+  proofs-workspace:
+    name: Workspace proofs (Lean 4.36)
+    if: ${{ inputs.full || inputs.lean_build || inputs.axiom_audit }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Lean 4.36
+        uses: ./.github/actions/setup-lean
+        with:
+          mathlib-cache: "false"
+
+      - name: Fetch Mathlib cache for the proofs workspace
+        working-directory: proofs
+        run: lake exe cache get || echo "::warning::Proofs Mathlib cache unavailable, full rebuild ahead"
+
+      # K7PL2Lean is generated by the K export pipeline and is intentionally not built here.
+      # K7PLProofs is the maintained domain library and is independently buildable.
+      - name: Build the maintained proofs library
+        working-directory: proofs
+        run: lake build K7PLProofs
 
   python-tests:
     name: Tests de l'outillage Python
@@ -225,15 +337,7 @@ jobs:
         run: python3 -m pytest tests/python -q
 
       - name: Generate deterministic SPDX 2.3 validation input
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/lake_manifest_to_spdx.py \
-            --created 2026-10-10T00:00:00Z \
-            --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
-          python3 scripts/ci/lake_manifest_to_spdx.py \
-            --manifest "$PAPERPROOF_WORKSPACE/lake-manifest.json" \
-            --created 2026-10-10T00:00:00Z \
-            --output "$RUNNER_TEMP/k7pl-paperproof-export-spdx-validation.spdx.json"
+        run: python3 scripts/ci/lake_manifest_to_spdx.py --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
 
       - name: Validate SPDX 2.3 with spdx-tools
         run: bash scripts/ci/verify_validate_spdx.sh
@@ -260,8 +364,6 @@ jobs:
           path: |
             ${{ runner.temp }}/k7pl-spdx-validation.spdx.json
             ${{ runner.temp }}/k7pl-spdx-validation.json
-            ${{ runner.temp }}/k7pl-paperproof-export-spdx-validation.spdx.json
-            ${{ runner.temp }}/k7pl-paperproof-export-spdx-validation.json
             ${{ runner.temp }}/k7pl-spdx-validation-benchmark.json
             ${{ runner.temp }}/k7pl-spdx-negative-probes.json
           retention-days: 14
@@ -273,8 +375,8 @@ jobs:
   tikz-assets:
     name: TikZ figure assets
     if: ${{ inputs.full || inputs.spec_build }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     env:
       SOURCE_DATE_EPOCH: "946684800"
     steps:
@@ -282,32 +384,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Poppler SVG converter
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends poppler-utils
-
-      # Version and SHA-256 are recorded in the action, once for both Tectonic jobs.
-      - name: Install pinned Tectonic
-        id: tectonic
-        uses: ./.github/actions/setup-tectonic
-
-      # The TikZ and PDF jobs pull different LaTeX packages: each has its own key prefix. With a
-      # shared key, the first job to save made the other one's exact hit, and that job never saved
-      # its own packages.
-      - name: Cache Tectonic files
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/Tectonic
-          key: tectonic-tikz-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-${{ hashFiles('tools/SpecExt/**', 'tools/SpecMain.lean', 'lake-manifest.json', 'spec/figures/tikz/**') }}
-          restore-keys: |
-            tectonic-tikz-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-
+      - name: Install LuaLaTeX
+        uses: ./.github/actions/setup-luatex
 
       - name: Generate TikZ figures
-        env:
-          TECTONIC_BIN_DIR: ${{ steps.tectonic.outputs.bin-dir }}
-        run: PATH="$TECTONIC_BIN_DIR:$PATH" bash scripts/ci/build_tikz_figures.sh
+        run: bash scripts/ci/build_tikz_figures.sh
 
       - name: Validate generated TikZ figure assets
         run: python3 scripts/ci/check_tikz_figures.py --generated out/tikz-production
@@ -322,8 +403,6 @@ jobs:
 
       - name: Summarise TikZ figure assets
         if: ${{ success() }}
-        env:
-          TECTONIC_VERSION: ${{ steps.tectonic.outputs.version }}
         run: bash scripts/ci/verify_summary.sh tikz
 
   spec:
@@ -394,34 +473,6 @@ jobs:
         with:
           name: tikz-figure-assets
           path: spec/figures
-
-      # Offline checks of the workspace's manifest (its own allow-list, pins and toolchain) before
-      # `lake exe cache get` clones and runs code from the packages it names.
-      - name: Set up Deno for manifest validation
-        uses: ./.github/actions/setup-deno
-
-      - name: Check the Paperproof workspace manifest
-        run: deno run --allow-read --allow-env=GITHUB_ACTIONS tools/ci-controller/src/manifest.ts --manifest "$PAPERPROOF_WORKSPACE/lake-manifest.json"
-
-      # Keyed on the workspace's own manifest and toolchain: its packages differ from the root's.
-      - name: Restore the Paperproof workspace's Lake packages
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ env.PAPERPROOF_WORKSPACE }}/.lake/packages
-          key: lake-deps-paperproof-${{ hashFiles(format('{0}/lake-manifest.json', env.PAPERPROOF_WORKSPACE), format('{0}/lean-toolchain', env.PAPERPROOF_WORKSPACE)) }}
-
-      - name: Restore pinned Paperproof extraction dependencies
-        working-directory: ${{ env.PAPERPROOF_WORKSPACE }}
-        run: lake exe cache get
-
-      - name: Extract structured proof observations for Verso
-        run: >-
-          python3 scripts/ci/build_proof_visualizations.py
-          --repo-root .
-          --data-dir _out/proof-visualizations/data
-          --ref "$GITHUB_SHA"
-          --extractor-dir "$PAPERPROOF_WORKSPACE"
 
       - name: Render the specification (HTML and TeX)
         run: lake exe spec --output _out/spec --with-tex
@@ -502,8 +553,8 @@ jobs:
     name: PDF de la spécification
     if: ${{ inputs.full || inputs.spec_build }}
     needs: spec
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -514,30 +565,14 @@ jobs:
           name: spec-tex
           path: _out/spec/tex
 
-      - name: Install Tectonic
-        id: tectonic
-        uses: ./.github/actions/setup-tectonic
+      - name: Install LuaLaTeX
+        uses: ./.github/actions/setup-luatex
 
-      - name: Cache Tectonic files
-        if: ${{ inputs.use_cache }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/Tectonic
-          # An exact hit is never rewritten: the key follows the sources, so that a new LaTeX
-          # package pulled in by the specification is saved by the next run. The prefix differs from
-          # the TikZ job's (see there).
-          key: tectonic-pdf-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-${{ hashFiles('tools/SpecExt/**', 'tools/SpecMain.lean', 'lake-manifest.json', 'spec/figures/tikz/**') }}
-          restore-keys: |
-            tectonic-pdf-${{ runner.os }}-${{ steps.tectonic.outputs.version }}-
-
-      # SOURCE_DATE_EPOCH and `-Z deterministic-mode` remove two known sources of variation (the
-      # build date and absolute paths). They do not pin the TeX bundle, which Tectonic downloads
-      # at run time, and nothing here compares two builds.
+      # LuaLaTeX executes the Lua font-fallback directive emitted by Verso 4.36.
       - name: Compile the PDF
         working-directory: _out/spec/tex
         env:
           SOURCE_DATE_EPOCH: ${{ needs.spec.outputs.source_date_epoch }}
-          TECTONIC_BIN_DIR: ${{ steps.tectonic.outputs.bin-dir }}
         run: bash "$GITHUB_WORKSPACE/scripts/ci/verify_compile_pdf.sh"
 
       - name: Reject unresolved index page references
@@ -573,22 +608,16 @@ jobs:
   verification-result:
     name: Résultat de la vérification
     if: always()
-    needs: [quick, impl, python-tests, tikz-assets, spec, spec-pdf]
+    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf, veil-models]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Accept successful or intentionally skipped jobs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-deno
+      - name: Require each selected job to have succeeded
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          set -euo pipefail
-          echo "results: $RESULTS"
-          for result in $RESULTS; do
-            case "$result" in
-              success|skipped) ;;
-              *)
-                echo "::error::un contrôle requis a échoué ou a été interrompu ($result)"
-                exit 1
-                ;;
-            esac
-          done
+          JOBS: ${{ toJSON(needs) }}
+          FLAGS: ${{ toJSON(inputs) }}
+        run: deno run --allow-env=JOBS,FLAGS tools/ci-controller/src/verification.ts

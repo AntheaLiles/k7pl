@@ -31,7 +31,7 @@ class ConversionTests(unittest.TestCase):
         by_url = {item["package"]["name"]: item["package"]["commit"] for item in packages}
         for package in REAL_MANIFEST["packages"]:
             self.assertEqual(
-                by_url[package["url"].removeprefix("https://")],
+                by_url[package["url"].removeprefix("https://").removesuffix(".git")],
                 package["rev"],
             )
 
@@ -64,7 +64,7 @@ class ConversionTests(unittest.TestCase):
 
     def test_lakefile_revision_mismatch_is_rejected(self):
         mismatched_lakefile = REAL_LAKEFILE.replace(
-            '"https://github.com/leanprover/verso" @ "v4.34.0"',
+            '"https://github.com/leanprover/verso" @ "v4.36.0"',
             '"https://github.com/leanprover/verso" @ "v4.33.0"',
         )
         self.assertNotEqual(mismatched_lakefile, REAL_LAKEFILE)
@@ -142,7 +142,7 @@ class ConversionTests(unittest.TestCase):
                 }
                 for package in REAL_MANIFEST["packages"]:
                     self.assertEqual(
-                        projected_pins[package["url"].removeprefix("https://")],
+                        projected_pins[package["url"].removeprefix("https://").removesuffix(".git")],
                         package["rev"],
                     )
 
@@ -150,36 +150,10 @@ class SharedLoadingTests(unittest.TestCase):
     """Loading and validation come from check_manifest.py: the same rules, the same workspace choice."""
 
     SCRIPT = ROOT / "scripts" / "ci" / "lake_manifest_to_osv.py"
-    PAPERPROOF = ROOT / check_manifest.PAPERPROOF_DIRECTORY
 
     def run_cli(self, *args):
         return subprocess.run([sys.executable, str(self.SCRIPT), *args], cwd=ROOT, check=False,
                               capture_output=True, text=True)
-
-    def test_the_paperproof_workspace_is_converted_under_its_own_rules(self):
-        manifest = json.loads((self.PAPERPROOF / "lake-manifest.json").read_text(encoding="utf-8"))
-        lakefile = (self.PAPERPROOF / "lakefile.lean").read_text(encoding="utf-8")
-        toolchain = (self.PAPERPROOF / "lean-toolchain").read_text(encoding="utf-8")
-        result = convert_manifest(manifest, lakefile, toolchain, check_manifest.PAPERPROOF_WORKSPACE)
-        names = {item["package"]["name"] for item in result["results"][0]["packages"]}
-        self.assertIn("github.com/Paper-Proof/paperproof", names)
-        self.assertEqual(len(names), len(manifest["packages"]))
-        with self.assertRaisesRegex(ValueError, "invalid Lake manifest"):
-            convert_manifest(manifest, lakefile, toolchain)  # the root workspace refuses Paperproof
-
-    def test_cli_picks_the_workspace_from_the_manifest_path(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            output = Path(tmp) / "osv.json"
-            completed = self.run_cli("--manifest", str(self.PAPERPROOF / "lake-manifest.json"),
-                                     "--output", str(output))
-            self.assertEqual(completed.returncode, 0, completed.stderr)
-            self.assertIn("10 pinned Lake Git dependencies", completed.stdout)
-            # The same bytes elsewhere are judged by the root workspace's rules, and refused.
-            copied = Path(tmp) / "lake-manifest.json"
-            copied.write_bytes((self.PAPERPROOF / "lake-manifest.json").read_bytes())
-            completed = self.run_cli("--manifest", str(copied), "--output", str(output))
-            self.assertEqual(completed.returncode, 1)
-            self.assertIn("Paperproof: not one of the known packages", completed.stderr)
 
     def test_cli_refuses_oversized_and_symlinked_manifests(self):
         with tempfile.TemporaryDirectory() as tmp:

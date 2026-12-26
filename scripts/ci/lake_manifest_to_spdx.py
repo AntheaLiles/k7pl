@@ -10,8 +10,7 @@ complete direct/transitive dependency graph. Unknown licence and copyright data 
 NOASSERTION. It does not inventory build tools, GitHub Actions, or generated artifacts.
 
 One document describes one Lake workspace. By default it is the root workspace (the `k7pl`
-package); `--manifest <workspace>/lake-manifest.json` with the isolated Paperproof extraction
-workspace (`check_manifest.PAPERPROOF_DIRECTORY`) describes that workspace instead, in a separate
+package); `--manifest <workspace>/lake-manifest.json` describes another maintained workspace in a separate
 document whose name and comments say so.
 The manifest is read and validated by `check_manifest.py` (`load_workspace_inputs`,
 `validated_manifest`) against the lakefile and toolchain of its own workspace.
@@ -133,10 +132,7 @@ def generate_sbom(
         )
 
     name = DOCUMENT_NAME if workspace.is_root else f"{DOCUMENT_NAME} ({workspace.directory})"
-    scope = "" if workspace.is_root else (
-        "This is the isolated Lake workspace of the Paperproof proof-visualization extractor, used to "
-        "build the specification site; it is not a dependency of the k7pl Lake package. "
-    )
+    scope = "" if workspace.is_root else f"Workspace: {workspace.directory}. "
     return {
         "spdxVersion": "SPDX-2.3",
         "dataLicense": "CC0-1.0",

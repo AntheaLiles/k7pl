@@ -69,7 +69,8 @@ balance-kompile:
 # Checks the listings of the specification and the .k7 files with both readers, which must agree,
 # the codes and messages that K emits against annex A, the lexical probes of tests/lexical/ and
 # the glyphs of the reader against the table of chapter 1.
-layers-check: layers-kompile balance-kompile
+layers-check: layers-kompile balance-kompile $(if $(PREBUILT_LEXICON),,kompile)
+	cd ../.. && lake build migrationOracle
 	cd ../.. && $(LAYER_CHECK) check --definition "src/k/$(LAYERS_DEFINITION)" --balance "src/k/$(BALANCE_DEFINITION)" --krun "$(KRUN)" --kast "$(KAST)"
 
 export-lean: kompile

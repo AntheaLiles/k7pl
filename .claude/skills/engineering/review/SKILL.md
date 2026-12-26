@@ -1,11 +1,8 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: review
-description: Revoir une modification k7pl selon plusieurs axes indépendants : correction technique, fidélité à la demande, cohérence normative et risque de régression.
+description: "Revoir une modification k7pl selon plusieurs axes indépendants : correction technique, fidélité à la demande, cohérence normative et risque de régression."
 ---
 
 # Revue

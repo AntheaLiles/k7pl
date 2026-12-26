@@ -14,7 +14,7 @@ second_dir="$out_dir/.second"
 : "${SOURCE_DATE_EPOCH:=946684800}"
 export SOURCE_DATE_EPOCH
 
-command -v tectonic >/dev/null || { echo "tectonic is required" >&2; exit 2; }
+command -v lualatex >/dev/null || { echo "lualatex is required" >&2; exit 2; }
 command -v pdftocairo >/dev/null || { echo "pdftocairo (Poppler) is required" >&2; exit 2; }
 
 rm -rf "$out_dir"
@@ -27,7 +27,8 @@ build_one() {
   cp "$source_dir/$source" "$build_dir/main.tex"
   (
     cd "$build_dir"
-    tectonic -X compile --keep-logs -Z deterministic-mode main.tex
+    lualatex -jobname=main -interaction=nonstopmode -halt-on-error -file-line-error -no-shell-escape \
+      '\pdfvariable suppressoptionalinfo=767 \input{main.tex}'
     pdftocairo -svg main.pdf "$destination/$stem.svg"
   )
   if [[ -f "$destination/$stem-1.svg" ]]; then

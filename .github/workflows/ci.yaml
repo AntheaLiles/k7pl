@@ -24,8 +24,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A newer PR commit supersedes stale verification; main and manual runs remain non-cancellable.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   impact:
@@ -78,6 +79,9 @@ jobs:
       - name: Check the Lake manifest
         run: deno run --allow-read --allow-env=GITHUB_ACTIONS tools/ci-controller/src/manifest.ts
 
+      - name: Check all maintained Lean workspaces and lockfiles
+        run: python3 scripts/ci/check_lean_workspaces.py
+
       # The registry is the classifier's only source of routing: an
       # invalid registry fails the gate before anything is decided
       # from it.
@@ -117,16 +121,18 @@ jobs:
       spec_check: ${{ needs.impact.outputs.spec_check == 'true' }}
       spec_build: ${{ needs.impact.outputs.spec_build == 'true' }}
       lean_build: ${{ needs.impact.outputs.lean_build == 'true' }}
+      axiom_audit: ${{ needs.impact.outputs.axiom_audit == 'true' }}
       python_tests: ${{ needs.impact.outputs.python_tests == 'true' }}
       tracking_views: ${{ needs.impact.outputs.tracking_views == 'true' }}
+      veil_models: ${{ needs.impact.outputs.tla_model_check == 'true' }}
       deploy_pages: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.impact.outputs.spec_build == 'true' }}
 
   semantics:
     name: Formal semantics
     needs: impact
-    # Cutover C2: the semantics workflow is called, not path-triggered.
-    # It is deliberately NOT in ci-ok's needs (owner decision 2026-10-28):
-    # as before, its failure does not block CI OK.
+    # P7: formal-semantics checks are part of the blocking CI result whenever
+    # their impact surfaces are selected. The aggregator below accepts "skipped"
+    # only when none of those surfaces is required.
     if: ${{ needs.impact.outputs.k_compile == 'true' || needs.impact.outputs.k_examples == 'true' || needs.impact.outputs.klean_export == 'true' || needs.impact.outputs.tla_model_check == 'true' || needs.impact.outputs.axiom_audit == 'true' }}
     permissions:
       contents: read
@@ -317,12 +323,60 @@ jobs:
           name: tla-model-check-evidence
           path: tla-model-check-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
+
+  model-differential:
+    name: TLC/Veil differential evidence
+    needs: [impact, r9-tlc, verify]
+    if: ${{ needs.impact.outputs.tla_model_check == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download TLC model-check evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tla-model-check-evidence
+          path: ${{ runner.temp }}/tlc-evidence
+
+      - name: Download Veil model-check evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: veil-model-check-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/veil-evidence
+
+      - uses: ./.github/actions/setup-deno
+
+      - name: Compare TLC and Veil verdicts and replay traces
+        env:
+          K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
+        run: |
+          set -euo pipefail
+          deno run --allow-read --allow-write="$RUNNER_TEMP/tla-veil-differential" \
+            --allow-env=GITHUB_RUN_ID,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA \
+            tools/ci-controller/src/model_evidence.ts compare \
+            "$RUNNER_TEMP/tlc-evidence" "$RUNNER_TEMP/veil-evidence" \
+            "$RUNNER_TEMP/tla-veil-differential"
+
+      - name: Upload TLC/Veil differential evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tla-veil-differential-${{ github.run_id }}
+          path: ${{ runner.temp }}/tla-veil-differential/
+          if-no-files-found: error
+          retention-days: 90
 
   ci-ok:
     name: CI OK
     if: ${{ always() }}
-    needs: [impact, verify, reuse, commitlint, security, r9-tlc]
+    needs: [impact, verify, reuse, commitlint, security, r9-tlc, semantics, model-differential]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -337,6 +391,10 @@ jobs:
           SECURITY_RESULT: ${{ needs.security.result }}
           R9_TLC_RESULT: ${{ needs.r9-tlc.result }}
           TLA_MODEL_CHECK: ${{ needs.impact.outputs.tla_model_check }}
+          SEMANTICS_RESULT: ${{ needs.semantics.result }}
+          MODEL_DIFFERENTIAL_RESULT: ${{ needs.model-differential.result }}
+          MODEL_DIFFERENTIAL_REQUIRED: ${{ needs.impact.outputs.tla_model_check == 'true' }}
+          SEMANTICS_REQUIRED: ${{ needs.impact.outputs.k_compile == 'true' || needs.impact.outputs.k_examples == 'true' || needs.impact.outputs.klean_export == 'true' || needs.impact.outputs.tla_model_check == 'true' || needs.impact.outputs.axiom_audit == 'true' }}
         run: |
           set -euo pipefail
           for pair in \
@@ -362,6 +420,26 @@ jobs:
             echo "::error::le contrôle r9-tlc=$R9_TLC_RESULT n'est pas en succès"
             exit 1
           fi
+          if [ "$SEMANTICS_REQUIRED" = true ]; then
+            [ "$SEMANTICS_RESULT" = success ] || {
+              echo "::error::les contrôles de sémantique formelle requis ne sont pas en succès (semantics=$SEMANTICS_RESULT)"
+              exit 1
+            }
+          elif [ "$SEMANTICS_RESULT" != success ] && [ "$SEMANTICS_RESULT" != skipped ]; then
+            echo "::error::résultat inattendu du workflow de sémantique formelle (semantics=$SEMANTICS_RESULT)"
+            exit 1
+          fi
+          if [ "$MODEL_DIFFERENTIAL_REQUIRED" = true ]; then
+            [ "$MODEL_DIFFERENTIAL_RESULT" = success ] || {
+              echo "::error::la comparaison différentielle TLC/Veil requise n'est pas en succès (model-differential=$MODEL_DIFFERENTIAL_RESULT)"
+              exit 1
+            }
+          elif [ "$MODEL_DIFFERENTIAL_RESULT" != success ] && [ "$MODEL_DIFFERENTIAL_RESULT" != skipped ]; then
+            echo "::error::résultat inattendu de la comparaison TLC/Veil (model-differential=$MODEL_DIFFERENTIAL_RESULT)"
+            exit 1
+          fi
+          echo "semantics=$SEMANTICS_RESULT (required=$SEMANTICS_REQUIRED)"
+          echo "model-differential=$MODEL_DIFFERENTIAL_RESULT (required=$MODEL_DIFFERENTIAL_REQUIRED)"
           echo "CI OK"
   status:
     name: Generated status

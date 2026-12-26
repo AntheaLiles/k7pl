@@ -74,7 +74,7 @@ async function withToolFixture(
   try {
     await Deno.writeTextFile(
       `${repo}/lean-toolchain`,
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     const tool = `${runnerTemp}/axiom-audit-${AXIOM_AUDIT_SHA}`;
     await Deno.mkdir(`${tool}/.lake/build/bin`, { recursive: true });
@@ -83,7 +83,7 @@ async function withToolFixture(
     await Deno.chmod(bin, 0o755);
     await Deno.writeTextFile(
       `${tool}/lean-toolchain`,
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
     await fn({ repo, runnerTemp, tool });
   } finally {
@@ -136,7 +136,7 @@ Deno.test("non-pinned checkout is rebuilt from the pinned commit", async () => {
     // The rebuilt tool's lean-toolchain is the project's, copied by the audit.
     assertEquals(
       await Deno.readTextFile(`${tool}/lean-toolchain`),
-      "leanprover/lean4:v4.34.0\n",
+      "leanprover/lean4:v4.36.0\n",
     );
   });
 });
@@ -214,4 +214,42 @@ Deno.test("fan-out lists real roots from the repository lakefile", async () => {
   assertEquals(result.code, 0);
   assert(result.audited.length > 0);
   assert(result.audited.every((root) => root.length > 0));
+});
+
+Deno.test("proof escape audit ignores comments and strings but finds sorry, admit and sorryAx", async () => {
+  const { findForbiddenProofEscapes } = await import("../src/axiom_audit.ts");
+  const source = [
+    "-- sorry in a line comment",
+    "/- sorry in a block comment /- admit nested -/ -/",
+    'def harmless := "sorry admit sorryAx"',
+    "theorem bad₁ : True := by sorry",
+    "theorem bad₂ : True := by admit",
+    "axiom bad₃ : True := sorryAx _",
+  ].join("\n");
+  assertEquals(
+    findForbiddenProofEscapes(source).map((item) => item.token),
+    ["sorry", "admit", "sorryAx"],
+  );
+});
+
+Deno.test("repository proof escape audit can run against an isolated fixture", async () => {
+  const { auditNoProofEscapes } = await import("../src/axiom_audit.ts");
+  const root = await Deno.makeTempDir();
+  try {
+    await Deno.mkdir(root + "/proofs");
+    await Deno.writeTextFile(
+      root + "/proofs/Good.lean",
+      "theorem good : True := by trivial",
+    );
+    assertEquals(await auditNoProofEscapes(root), { code: 0, violations: [] });
+    await Deno.writeTextFile(
+      root + "/proofs/Bad.lean",
+      "theorem bad : True := by sorry",
+    );
+    const result = await auditNoProofEscapes(root);
+    assertEquals(result.code, 1);
+    assert(result.violations[0].includes("proofs/Bad.lean:1:"));
+  } finally {
+    await Deno.remove(root, { recursive: true });
+  }
 });

@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Set up LuaLaTeX
+description: Install the LuaTeX/TeX Live toolchain and the STIX Two fallback font used by Verso.
+
+runs:
+  using: composite
+  steps:
+    - name: Install LuaLaTeX and required TeX packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends \
+          latexmk \
+          poppler-utils \
+          texlive-bibtex-extra \
+          texlive-fonts-extra \
+          texlive-plain-generic \
+          texlive-lang-european \
+          texlive-latex-extra \
+          texlive-luatex \
+          texlive-pictures
+        command -v lualatex
+        command -v latexmk
+        command -v pdftocairo
+        font="$(kpsewhich STIXTwoMath-Regular.otf)"
+        test -n "$font" && test -f "$font"
+        echo "STIX Two Math: $font"
+        # luaotfload maintains its own font database; refresh it after installing
+        # TeX Live's OTF fonts so Verso's filename-based fallback can resolve.
+        luaotfload-tool --update
+        cat > "$RUNNER_TEMP/lualatex-smoke.tex" <<'EOF'
+        \documentclass{article}
+        \usepackage{fontspec}
+        \usepackage[normalem]{ulem}
+        \directlua{luaotfload.add_fallback("versofallback", {"STIXTwoMath-Regular.otf:mode=node;"})}
+        \defaultfontfeatures[\rmfamily,\sffamily,\ttfamily]{RawFeature={fallback=versofallback}}
+        \begin{document}
+        Smoke test: $x \to y$.
+        \end{document}
+        EOF
+        lualatex -interaction=nonstopmode -halt-on-error \
+          -output-directory "$RUNNER_TEMP" "$RUNNER_TEMP/lualatex-smoke.tex"
+        lualatex --version | sed -n '1,2p'

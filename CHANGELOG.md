@@ -41,7 +41,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 - R3 OS-design research: define relational confidentiality/integrity obligations, observation boundaries, controlled declassification and endorsement, timing-channel limits, and adversarial test cases. Non-normative; no global information-flow guarantee is claimed.- R0 OS-design research: add a versioned threat model, observation model, assurance matrix, falsification cases, and architecture gates. Non-normative; no OS guarantee is promoted to established status.
 
 - GitHub Wiki publication from docs/, excluding docs/archives/**, with deterministic page names, export tests, navigation indexes, and a commit-bound SHA-256 manifest.
-- Proof visualizations: observations of five selected Lean proofs, extracted with Paperproof in an
+- Retired in P2 (2026-12-25): the experimental proof-visualization prototype used observations of five selected Lean proofs, extracted with Paperproof in an
   isolated Lake workspace (`tools/paperproof-export`, Lean 4.34.0) and rendered natively by a Verso
   extension (`tools/SpecExt/ProofVisualization.lean`) in HTML and TeX (#216); transition layout (#221).
   These are non-normative observations; their human review is tracked in
@@ -61,6 +61,19 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 - CI: automated checks of the OpenSSF badge criteria (#129).
 
 ### Changed
+
+- Lean 4.36.0 migration: align the root, `proofs/` and `spec/formal-chain/`
+  workspaces and lockfiles; pin VersoBlueprint to the immutable commit for its
+  `v4.36.0` branch. The maintained proof library is now the sole default target
+  of `proofs/`; generated KLean output and the historical archive remain
+  explicit targets for the K export pipeline.
+- CI: add independent builds and sandboxed `lake check` kernel replays for the
+  root, maintained proofs and formal-chain workspaces; validate the three
+  dependency graphs together and update them atomically in the secretless
+  toolchain-bump job.
+- Specification PDF and TikZ: replace Tectonic/XeTeX with LuaLaTeX/TeX Live,
+  including an explicit STIX Two Math font-presence check for Verso 4.36's
+  LuaTeX fallback directive.
 
 - French file names are renamed in English (owner request of 2026-10-27), with every import, script, test, workflow and document that names them: the 51 module files of `spec/Spec/` (`AnnexeA/` becomes `AnnexA/`, `C5/MiseEnPratique.lean` becomes `C5/InPractice.lean`…; titles, labels, tags and HTML pages are unchanged); `scripts/controle.py` becomes `scripts/check_spec.py` and the package `scripts/controles/` becomes `scripts/spec_checks/` (`algebre` → `algebra`, `couverture` → `statement_coverage`, `croise` → `cross_check`, `indexation` → `indexing`, `semantique` → `semantics`, `singularites` → `singularities`, `vocabulaire` → `vocabulary`, `donnees/sondes.json` → `data/probes.json`); `scripts/verif_singularites.py` becomes `scripts/check_singularities.py` and `tests/python/test_controles.py` becomes `tests/python/test_spec_checks.py`; the figure assets `matrice-contraction-affaiblissement` and `specialisation-du-jugement` become `contraction-weakening-matrix` and `judgement-specialisation`; the K7OS dossier files of `theoretical-projects/k7os/` get English names (the three R0–R2 briefs, which sit beside their English reports, are named `R0-brief-…`, `R1-brief-…`, `R2-brief-…`). The CI impact tables (`scripts/ci/impact.py` and its Deno port) and the component registry follow. File contents are not translated. The frozen pre-migration inventory of `wiki/assurance.md` and the notes of the audit pins name the files by their English names, by the author's instruction that no correspondence be kept; the digest that pins the inventory is re-synced, its rows, labels, line numbers and levels unchanged.
 - CI, cutover C4: the impact classifier derived from `.github/ci/components.yaml`

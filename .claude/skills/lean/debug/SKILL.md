@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: debug
 description: Diagnostiquer et corriger un problème Lean 4 par reproduction, réduction, hypothèse testée et régression.
 ---

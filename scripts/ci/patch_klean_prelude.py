@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 # SPDX-License-Identifier: CC0-1.0
-"""Apply a narrow compatibility shim to pinned Klean output for Lean 4.34.0.
+"""Apply a narrow compatibility shim to pinned Klean output for Lean 4.36.0.
 
 Klean 7.1.337 emits a local ByteArray.decEq definition that collides with
-the same declaration provided by Lean 4.34.0. Remove only that generated
+the same declaration provided by Lean 4.36.0. Remove only that generated
 definition, preserving the generated DecidableEq SortBytes instance which
 uses the Lean-provided declaration. If the expected template changes, fail
 closed and require a human review instead of silently editing arbitrary code.
@@ -59,7 +59,7 @@ def main() -> int:
     args.prelude.write_text(patched, encoding="utf-8")
     print(
         f"Patched {args.prelude}: removed duplicate declaration {DECLARATION!r}; "
-        f"retained instance {INSTANCE!r} to use the declaration provided by Lean 4.34.0."
+        f"retained instance {INSTANCE!r} to use the declaration provided by Lean 4.36.0."
     )
     return 0
 

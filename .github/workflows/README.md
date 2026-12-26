@@ -51,7 +51,7 @@ Les surfaces sont les suivantes.
 | `unclassified` | informatif : un chemin inconnu force `full` |
 | `axiom_audit` | audit des axiomes du projet de preuves (`k-smoke`) |
 | `k_compile`, `k_examples`, `klean_export` | compilation K, exemples, export Klean vers Lean (`k-smoke`) |
-| `tla_model_check` | vérifications TLC D01, R9 et TLA-01..16 (18 profils positifs + 21 contrôles négatifs) ; `tla-model-check-evidence` conserve D01 + R9 + les 39 profils et leurs logs. D01 est exécuté dans `r9-tlc` pour le gate `CI OK`, puis dans `d01-tlc` du workflow sémantique pour produire `d01-tlc-evidence`, consommé par `k-smoke` (redondance intentionnelle, à supprimer seulement avec un transfert d'artefact vérifié). |
+| `tla_model_check` | vérifications TLC D01, R9 et TLA-01..16 (18 profils positifs + 22 contrôles négatifs) ; `tla-model-check-evidence` conserve D01 + R9 + les 40 profils et leurs logs. D01 est exécuté dans `r9-tlc` pour le gate `CI OK`, puis dans `d01-tlc` du workflow sémantique pour produire `d01-tlc-evidence`, consommé par `k-smoke` (redondance intentionnelle, à supprimer seulement avec un transfert d'artefact vérifié). |
 
 Exemples de chemins (vérifiés avec le classifieur dérivé) :
 
@@ -59,7 +59,7 @@ Exemples de chemins (vérifiés avec le classifieur dérivé) :
 |---|---|
 | `src/**`, `tests/**` (hors `src/k/`) | `lean_build` (et `spec_check`, `python_tests` pour `src/` via les `read_inputs`) |
 | `src/k/` | `k_compile`, `k_examples`, `klean_export`, plus `spec_check` et `python_tests` via les `read_inputs` |
-| `proofs/**` | `axiom_audit` |
+| `proofs/**` | `axiom_audit` (K7PL proof-chain audit) + blocking independent build of `K7PLProofs` in `verify.yaml` |
 | Modèles TLA (`models/`, D01, R9, TLA-01 et futurs modèles K7PL) | `tla_model_check` |
 | `spec/Spec.lean`, `spec/Spec/**`, `spec/formal-chain/**`, `tools/SpecMain.lean`, `tools/SpecExt/**` | `spec_check`, `spec_build`, `python_tests`, plus les surfaces K |
 | `scripts/check_spec.py`, `scripts/spec_checks/**`, `scripts/biblio/**`, `scripts/manuscript_metrics.py`, `wiki/references.json` | `spec_check`, `spec_build`, `python_tests` (`docs_links` en plus pour `wiki/references.json`) |
@@ -79,6 +79,35 @@ Depuis C2, les surfaces dérivées pilotent l'orchestration : le job `semantics`
 Les surfaces se cumulent. Par exemple, une PR modifiant `src/**` et `spec/**` exécute les chaînes Lean et Verso.
 
 Le routage ne dépend pas du préfixe Conventional Commit. Un commit `docs:` ne reçoit donc pas automatiquement un passe-droit et un commit `feat:` ne déclenche pas automatiquement davantage de contrôles.
+
+## Workspaces Lean secondaires
+
+Les workspaces secondaires sont compilés indépendamment du workspace racine :
+
+- `proofs/` : le job `proofs-workspace` compile explicitement `K7PLProofs`, la bibliothèque de preuves maintenue. Il ne tente pas de compiler `K7PL2Lean`, qui est générée par l'export K et reste contrôlée dans la chaîne sémantique dédiée. Les changements sous `proofs/` déclenchent `axiom_audit`, transmis à `verify.yaml` pour rendre ce build bloquant via `CI OK`.
+- `spec/formal-chain/` : le job `formal-chain-workspace` compile le workspace Blueprint avec son pin immuable VersoBlueprint. Les changements sous `spec/` déclenchent le build de spécification et donc ce contrôle indépendant.
+- `scripts/ci/check_lean_workspaces.py` vérifie à chaque PR l'égalité des trois toolchains, l'identité des dépendances Git de `proofs/` avec le manifeste racine, puis l'union des dépendances racine et Blueprint dans le manifeste `spec/formal-chain/`. Il vérifie le pin Blueprint contre le manifeste amont du commit exact.
+
+Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique Paperproof et son extracteur ont été retirés en P2.
+
+Le job racine exécute `lake check` sous le sandbox Linux de Lake
+(`bubblewrap`) : il construit les cibles par défaut du workspace racine et
+rejoue leur export dans le noyau Lean. Le workspace `proofs/` est compilé
+indépendamment ; son `lake check` n'est pas exécuté, car son package local
+racine est hors du sandbox. Nous ne désactivons pas ce sandbox.
+
+Le workspace `spec/formal-chain/` n'est pas compilé depuis un checkout isolé :
+il importe des modules KLean générés. Son build et son rendu Blueprint sont
+exécutés dans le job Formal semantics, après export KORE→Lean et staging des
+modules générés, avec son propre cache Mathlib. Le build de ce workspace ne
+reçoit pas de replay noyau sandboxé. L'audit d'axiomes des preuves reste un
+contrôle distinct.
+
+Le projet n'utilise pas encore `lake comparator` : cette commande juge une
+solution par rapport à un challenge indépendant et une configuration
+d'axiomes ; le dépôt n'a pas encore de séparation stable entre ces deux
+artefacts. Ce point est réévaluable après formalisation d'un contrat
+challenge/solution. [Documentation Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/).
 
 ## Contrôles invariants
 
@@ -118,14 +147,14 @@ deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/
 deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit SpecExt SpecExt
 deno run --allow-read --allow-run --allow-env --allow-write tools/ci-controller/src/axiom_audit.ts audit SpecBib SpecBib
 lake exe spec --output _out/spec --with-tex
-tectonic -X compile --keep-logs -Z deterministic-mode main.tex     # avec SOURCE_DATE_EPOCH
+latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=0 main.tex
 ```
 
 La bibliothèque `Spec` a deux racines : le document `Spec` et le noyau Lean des règles effectives `Spec.C3.EffectiveKernel`. Ce dernier importe Mathlib ; il reste hors des modules Verso, où la commande `lemma` de Mathlib rendrait ambiguë la directive `lemma` de `SpecExt`. Comme `axiom-audit` n'audite que la clôture d'import de la racine qu'il reçoit, le noyau a son propre audit.
 
-`SOURCE_DATE_EPOCH` vaut la date du commit construit ; sur un événement `pull_request`, c'est celle du commit de fusion synthétique de GitHub. Avec `-Z deterministic-mode`, cela retire deux sources de variation connues (date de construction, chemins absolus). Cela ne démontre **pas** que deux compilations donnent les mêmes octets : le bundle TeX de Tectonic est téléchargé à l'exécution et n'est pas épinglé, et aucun contrôle ne compile deux fois ni ne compare deux empreintes. Le PDF n'est donc **pas** présenté comme reproductible. Le journal de compilation est conservé (artefact `spec-pdf-log`) et résumé, sans seuil bloquant : aucun build sain n'a encore été observé.
+`SOURCE_DATE_EPOCH` vaut la date du commit construit ; sur un événement `pull_request`, c'est celle du commit de fusion synthétique de GitHub. Le PDF est compilé avec LuaLaTeX car Verso 4.36 émet une directive Lua (`\\directlua`) pour charger le fallback de glyphes STIX Two Math. Le job installe TeX Live et ses polices depuis les dépôts Ubuntu, vérifie explicitement la présence de `STIXTwoMath-Regular.otf`, puis utilise `latexmk` pour les passes de références, index et bibliographie. Les versions APT ne sont pas encore figées par snapshot ; le PDF n'est donc pas présenté comme strictement reproductible. Le journal de compilation est conservé (artefact `spec-pdf-log`) et résumé.
 
-L'entrée `use_cache` de `verify.yaml` (défaut `true`) permet de construire sans restaurer les caches de `.lake/packages` et de Tectonic : `release.yaml` l'utilise à `false`.
+L'entrée `use_cache` de `verify.yaml` (défaut `true`) permet de construire sans restaurer les caches de `.lake/packages` : `release.yaml` l'utilise à `false`.
 
 Une modification de `wiki/research.md` (table Primitive inventory) nécessite les contrôles statiques mais pas le build/rendu Verso, car cette table est consommée directement par `scripts/spec_checks/cross_check.py`.
 
@@ -192,18 +221,21 @@ Les releases sont séparées de la CI de PR. Les releases GitHub de ce dépôt s
 
 **Statut.** Ce flux est écrit et vérifié par `actionlint`, `zizmor` hors ligne et des tests de ses blocs de script, mais **n'a jamais été exécuté de bout en bout**. La seule release existante (`spec-v0.0.0-alpha.1`) n'a aucun artefact joint et ne peut plus en recevoir. La première release produite par ce flux doit être précédée d'une répétition sur le sandbox Zenodo.
 
-## Intégrité de Tectonic
+## Chaîne de construction TeX
 
-Tectonic est téléchargé depuis une URL versionnée et son archive Linux x86_64 musl est vérifiée avant extraction :
+Les jobs TikZ et PDF utilisent le même moteur LuaLaTeX. L'action composite
+`.github/actions/setup-luatex` installe depuis les dépôts Ubuntu les paquets
+`texlive-luatex`, `texlive-latex-extra`, `texlive-pictures`,
+`texlive-bibtex-extra`, `texlive-fonts-extra`, `texlive-lang-european`,
+`latexmk` et Poppler. Elle échoue si `kpsewhich` ne trouve pas
+`STIXTwoMath-Regular.otf`, nécessaire au fallback généré par Verso 4.36.
 
-```
-TECTONIC_VERSION = 0.15.0
-TECTONIC_SHA256  = dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407
-```
-
-Cette somme est enregistrée dans le même dépôt : elle détecte une dérive de l'archive, elle n'en prouve pas l'authenticité. Le bundle TeX que Tectonic télécharge ensuite n'est pas épinglé.
-
-Les actions GitHub sont appelées par SHA et annotées par leur version lisible. Ce que les actions composites téléchargent à leur tour (elan, actionlint, images Docker par tag…) n'est pas vérifié par empreinte : voir « Limites connues » dans `SECURITY.md`.
+Cette approche exécute bien la directive Lua de Verso et évite la divergence
+XeTeX/LuaTeX de Tectonic. En revanche, les versions des paquets APT ne sont pas
+encore figées par snapshot ; la chaîne n'est donc pas annoncée comme
+reproductible bit à bit. Le contrôle TikZ compile deux fois chaque figure et
+compare les PDF/SVG, ce qui vérifie la stabilité dans un même environnement
+de runner, pas entre deux images Ubuntu différentes.
 
 ## Publication Zenodo et identifiants
 
