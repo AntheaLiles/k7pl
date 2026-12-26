@@ -224,6 +224,26 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
         "Veil log",
     )
 
+    repo_root = Path(__file__).resolve().parents[2]
+    repository_inputs = (
+        (repo_root / "models/K7PLScheduler.tla", model["tla_source_sha256"], "checkout TLA source"),
+        (repo_root / "models/veil/TLA03Scheduler.lean", model["veil_source_sha256"], "checkout Veil source"),
+        (repo_root / "models/TLA03-FairScheduler.cfg", veil_positive["config_sha256"], "checkout positive config"),
+        (repo_root / "models/TLA03-StarvationControl.cfg", veil_negative["config_sha256"], "checkout negative config"),
+        (repo_root / "lake-manifest.json", model["lake_manifest_sha256"], "checkout Lake manifest"),
+        (repo_root / "models/TLC-PROFILES.json", sha256(profile_manifest_path), "checkout TLC profile manifest"),
+    )
+    for path, expected, label in repository_inputs:
+        if sha256(path) != expected:
+            fail(f"{label} differs from the evidence artifacts")
+
+    root_manifest = read_json(repo_root / "lake-manifest.json")
+    root_packages = {package["name"]: package for package in root_manifest["packages"]}
+    if root_packages["veil"]["rev"] != veil_revision:
+        fail("checked-out Veil revision does not match the evidence")
+    if root_packages["cvc5"]["rev"] != veil_metadata["native_solver"]["wrapper_commit"]:
+        fail("checked-out CVC5 wrapper revision does not match the evidence")
+
     state_mapping = model["state_mapping"]
     if state_mapping["fibre"] != {"FibreA": 0, "FibreB": 1}:
         fail("TLA-to-Veil fibre mapping changed without updating the comparison")
