@@ -33,6 +33,10 @@ class SbomTests(unittest.TestCase):
     def test_real_manifest_preserves_every_package_url_and_revision(self):
         result = self.generate()
         self.assertEqual(result["spdxVersion"], "SPDX-2.3")
+        self.assertEqual(
+            result["documentNamespace"],
+            "https://spdx.org/spdxdocs/k7pl-lake-dependencies-b54341b87ee9b81c5e8985349c2eb8187cdfbb461f68a8099e3d6e25c73a9664",
+        )
         self.assertEqual(result["dataLicense"], "CC0-1.0")
         self.assertEqual(len(result["packages"]), len(REAL_MANIFEST["packages"]))
         by_name = {package["name"]: package for package in result["packages"]}
