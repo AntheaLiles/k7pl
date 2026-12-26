@@ -216,7 +216,6 @@ Deno.test("fan-out lists real roots from the repository lakefile", async () => {
   assert(result.audited.every((root) => root.length > 0));
 });
 
-
 Deno.test("proof escape audit ignores comments and strings but finds sorry, admit and sorryAx", async () => {
   const { findForbiddenProofEscapes } = await import("../src/axiom_audit.ts");
   const source = [
