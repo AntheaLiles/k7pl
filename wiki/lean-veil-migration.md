@@ -624,3 +624,13 @@ The next run, [51929691152](https://github.com/AntheaLiles/k7pl/actions/runs/519
 - The OSV scan, Lean verification, TLC, Veil and differential jobs did not provide results in this run.
 
 The formatting and canonical-set corrections are staged but remain unvalidated until a subsequent CI run.
+
+
+## Third integrated CI checkpoint — 2026-12-26
+
+[Run 51929950663](https://github.com/AntheaLiles/k7pl/actions/runs/51929950663) passed commitlint and the OSV preparation/scan path. Impact analysis then failed in six tests:
+
+- The Deno and Python manifest tests still modeled only three direct dependencies. The root workspace now has four: mathlib, cslib, verso and veil. Their fixtures and expected upstream-query counts have been updated.
+- The SPDX tests retained the previous 14-package root inventory and its old namespace. The current root manifest has 22 packages; the TypeScript and Python tests now assert the 22-entry inventory and the newly generated namespace `b54341b8…`.
+
+No Lean, TLC, Veil or differential result is available from this run. The test corrections are staged and await CI validation. The namespace parity assertion is deliberately duplicated in the Python and TypeScript test suites so that a future change in either canonicalization path is detected.
