@@ -699,3 +699,22 @@ After embedding the Boolean fairness flag as a state predicate, the Veil pilot p
 - Negative starvation control: the expected `NoStall` violation was found. The trace starts with both fibres Ready and `stalled = false`, then `StallScheduler` sets `stalled = true`.
 
 The job uploaded nine evidence files as [artifact 17906403839](https://github.com/AntheaLiles/k7pl/actions/runs/51932951447/artifacts/17906403839), SHA-256 digest `ec86915f383c00513fc1761a99e65cef357152e249d83c44245204f99409ec50`. The TLC/Veil differential gate did not execute in this run because the independent Python inventory assertion and Lean SurfaceTest compilation were still failing.
+
+
+## Sixth integrated CI checkpoint — 2026-12-26
+
+[Run 51932951447](https://github.com/AntheaLiles/k7pl/actions/runs/51932951447) completed with the following validated results:
+
+- Impact analysis, REUSE, commitlint, security workflow audits, OSV preparation and actual OSV scan passed.
+- TLC passed for D01, R9 and TLA-01..16; the D01 evidence job passed.
+- Veil TLA-03 passed positive safety (9 states), weak-fairness liveness (one property, 12 product states) and the expected negative `NoStall` control; the nine-file evidence artifact was uploaded.
+- Lean 4.36 workspace proofs and root kernel replay passed.
+- K/K7OS compilation and examples, Klean KORE export, generated Lean project build and exact axiom audits passed; formal-chain Blueprint rendering and evidence packaging passed.
+- Standalone Verso specification and PDF builds passed.
+
+Two independent failures still prevented the verification aggregate and the TLC/Veil differential gate:
+
+1. The Python tooling suite had 155/156 tests pass. The sole failure was a wording assertion in the new surface-inventory test; that assertion has been corrected.
+2. The Lean implementation build reached the new `SurfaceTest` root but rejected shorthand constructor patterns in the test file. The patterns are now fully qualified, and the nested `mul` head assertion was corrected from child index 1 to index 2. `lake lint` itself passed after the 32 field docstrings were added.
+
+These two corrections are staged for the next run. The differential evidence job remains unexecuted; the separate TLC and Veil artifacts are not being described as a completed differential proof.
