@@ -381,7 +381,7 @@ class RunTests(unittest.TestCase):
 
 
 class TagTests(unittest.TestCase):
-    DIRECT = ("mathlib", "cslib", "verso")
+    DIRECT = ("mathlib", "cslib", "verso", "veil")
 
     @staticmethod
     def upstream(manifest, peeled=()):
