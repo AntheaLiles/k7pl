@@ -376,7 +376,6 @@ export async function auditRoots(
   return { code: status, errors, audited };
 }
 
-
 /** Remove Lean comments and strings while preserving line breaks. */
 export function leanCodeOnly(source: string): string {
   const out: string[] = [];
