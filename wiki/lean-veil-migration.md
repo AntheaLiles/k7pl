@@ -567,10 +567,10 @@ A parallel work branch, `work/veil-p5-pilot-ci`, has been created from the migra
 - Locked Veil plus its transitive Lake graph in root, `proofs/` and `spec/formal-chain/` manifests. The graph adds Veil, Lentil, Lasso, VerifiedHAMT, Loom, lean-smt, lean-cvc5 and lean-auto; existing dependencies have matching immutable revisions.
 - Added `models/veil/TLA03Scheduler.lean`, mirroring the TLA-03 actions, state, invariants and weak-fairness liveness property. The positive profile uses two fibres; the negative control enables scheduler starvation and expects the `NoStall` counterexample.
 - Added `scripts/ci/run_veil_models.sh`, which requires the positive safety result, liveness result and exact negative invariant violation.
-- Added a dedicated blocking Veil model job in `verify.yaml`, routed from model changes. It uses Ubuntu 24.04, Node 24 and the native dependencies used by Veil's own CI (Clang 15, LLD 15 and libc++ 15).
+- Added a dedicated blocking Veil model job in `verify.yaml`, routed from model changes. It builds the minimal `Veil.DSL` module (not the optional UPDR synthesizer) and uses Ubuntu 24.04, Node 24 and the native dependencies used by Veil's own CI (Clang 15, LLD 15 and libc++ 15).
 - The pilot is implemented but **not yet validated**: no Lean/Veil build or model result is claimed until the integrated CI run completes. TLC remains the migration oracle.
 
-The Veil Lake dependency repositories inspected at their locked revisions declare Apache-2.0. The lean-cvc5 package downloads a separate native CVC5 release; its licence/provenance must be included in the P9 supply-chain review rather than inferred from the wrapper repository's licence.
+The Veil Lake dependency repositories inspected at their locked revisions declare Apache-2.0. The DSL imports the lean-cvc5 wrapper, which downloads a separate CVC5 1.3.2 native release. CVC5 uses a modified BSD licence and links by default to GMP (LGPL-3.0) and CaDiCaL (MIT), with additional bundled notices (MiniSat, SymFPU and libc++/LLVM exceptions). P9 must verify the exact release configuration uses the default `--no-gpl` setting and account for the native archive and notices in the SBOM/licence review.
 
 ### P7 — formal semantics made blocking
 
