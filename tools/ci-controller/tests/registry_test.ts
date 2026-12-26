@@ -61,6 +61,11 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   assert(byId.get("tla-models")!.excludes.includes("models/veil/"));
   assert(
     byId.get("implementation")!.excludes.includes(
+      "tests/type-constructor-inventory.json",
+    ),
+  );
+  assert(
+    byId.get("implementation")!.excludes.includes(
       "tests/surface-form-inventory.json",
     ),
   );
@@ -100,6 +105,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
     { path: "wiki/assurance.md", surfaces: null },
     { path: "src/", surfaces: null },
     { path: "tests/term-constructor-inventory.json", surfaces: null },
+    { path: "tests/type-constructor-inventory.json", surfaces: null },
     { path: "tests/surface-form-inventory.json", surfaces: null },
   ]);
   assertEquals(byId.get("implementation")!.readInputs, [
