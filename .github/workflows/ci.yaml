@@ -124,6 +124,7 @@ jobs:
       axiom_audit: ${{ needs.impact.outputs.axiom_audit == 'true' }}
       python_tests: ${{ needs.impact.outputs.python_tests == 'true' }}
       tracking_views: ${{ needs.impact.outputs.tracking_views == 'true' }}
+      veil_models: ${{ needs.impact.outputs.tla_model_check == 'true' }}
       deploy_pages: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.impact.outputs.spec_build == 'true' }}
 
   semantics:
