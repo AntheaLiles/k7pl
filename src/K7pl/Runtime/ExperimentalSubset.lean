@@ -109,18 +109,14 @@ theorem successor_complete {expression next : Expr}
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
   | addRight left child ih =>
-      change (successor? _).map
-        (fun right' => Expr.add (Expr.integer left) right') =
-        some (Expr.add (Expr.integer left) _)
+      unfold successor?
       rw [ih]
       rfl
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
   | lessThanRight left child ih =>
-      change (successor? _).map
-        (fun right' => Expr.lessThan (Expr.integer left) right') =
-        some (Expr.lessThan (Expr.integer left) _)
+      unfold successor?
       rw [ih]
       rfl
   | selectTrue => rfl
