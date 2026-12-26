@@ -108,12 +108,12 @@ theorem successor_complete {expression next : Expr}
   | addRoot left right => rfl
   | addLeft child ih =>
       cases child <;> simp_all [successor?]
-  | addRight left right right' child ih =>
+  | addRight left child ih =>
       cases right <;> simp_all [successor?]
   | lessThanRoot left right => rfl
   | lessThanLeft child ih =>
       cases child <;> simp_all [successor?]
-  | lessThanRight left right right' child ih =>
+  | lessThanRight left child ih =>
       cases right <;> simp_all [successor?]
   | selectTrue => rfl
   | selectFalse => rfl
@@ -323,9 +323,9 @@ theorem progress {expression : Expr} {ty : ValueType}
       intro ty typed
       cases typed with
       | lessThan leftTyped rightTyped =>
-          rcases ihLeft .int leftTyped with leftValue | ⟨leftNext, leftStep⟩
+          rcases ihLeft leftTyped with leftValue | ⟨leftNext, leftStep⟩
           · rcases valueIntOfTyped leftTyped leftValue with ⟨n, rfl⟩
-            rcases ihRight .int rightTyped with rightValue | ⟨rightNext, rightStep⟩
+            rcases ihRight rightTyped with rightValue | ⟨rightNext, rightStep⟩
             · rcases valueIntOfTyped rightTyped rightValue with ⟨m, rfl⟩
               exact Or.inr ⟨.boolean (n < m), .lessThanRoot n m⟩
             · exact Or.inr ⟨.lessThan (.integer n) rightNext, .lessThanRight n rightStep⟩
