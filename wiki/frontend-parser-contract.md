@@ -85,3 +85,11 @@ A source span must continue to use UTF-8 byte offsets and one-based Unicode-scal
 ## 8. Acceptance evidence
 
 P3 evidence must include the exact source SHA and toolchain, the complete token/grammar/constructor inventory, per-fixture expected and actual parse trees, negative diagnostics with spans, tree/stream differential results, property-test seeds, core mapping coverage, and a list of unsupported surface forms. A green build alone is insufficient.
+
+## 9. Normative ambiguity that blocks delimiter elaboration
+
+The C5 source currently contains two incompatible statements about a parenthesized expression inside a square-bracketed block. In the first account of `ERR-TOP-001`, it says that a parenthesis inside `[ ]` may be legitimate when the operation is already compatible with the Cartesian fragment. A later account in the same section says that a parenthesis inside `[ ]` is never legitimate because `( )` always announces layer 2.
+
+Source: `spec/Spec/C5/UniversalSExpressions.lean`, section `sec:c5-s-expressions-universelles` (the two paragraphs discussing the scope of `ERR-TOP-001`). This is a normative contradiction, not an implementation detail. The separate rule that delimiter meaning applies only in calculation positions does not resolve it: a parenthesized calculation is precisely the disputed case.
+
+**Implementation decision:** do not silently choose either reading. Preserve the existing reader behaviour as a provisional compatibility observation, keep the disputed case explicit in the fixture corpus, and treat its normative resolution as a blocking language-design obligation. The parser must not claim conformance for this case until the specification is amended or clarified. No normative source has been changed by this engineering note.
