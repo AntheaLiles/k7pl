@@ -10,7 +10,24 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from compare_tla_veil_evidence import parse_tlc_negative, parse_tlc_positive
+from compare_tla_veil_evidence import (
+    load_veil_profiles,
+    parse_tlc_negative,
+    parse_tlc_positive,
+)
+
+
+class VeilProfileMetadataTests(unittest.TestCase):
+    def test_loads_both_profiles_by_stable_id(self) -> None:
+        positive = {"id": "TLA03-FairScheduler", "config_sha256": "positive"}
+        negative = {"id": "TLA03-StarvationControl", "config_sha256": "negative"}
+        result = load_veil_profiles({"profiles": [positive, negative]})
+        self.assertIs(result[0], positive)
+        self.assertIs(result[1], negative)
+
+    def test_missing_profile_fails_before_profile_fields_are_used(self) -> None:
+        with self.assertRaisesRegex(SystemExit, "does not contain both TLA-03 profiles"):
+            load_veil_profiles({"profiles": [{"id": "TLA03-FairScheduler"}]})
 
 
 class TlcEvidenceParserTests(unittest.TestCase):
