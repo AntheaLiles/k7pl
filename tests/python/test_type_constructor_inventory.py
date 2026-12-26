@@ -53,7 +53,7 @@ def test_each_type_stratum_matches_the_lean_ast_constructor_names() -> None:
         if lean_type == "ValueType":
             block = block.split("inductive ComputationType where", 1)[0]
         elif lean_type == "ComputationType":
-            block = block.split("\\nend", 1)[0]
+            block = block.split("\nend", 1)[0]
         else:
             block = block.split("deriving", 1)[0]
         actual = {
