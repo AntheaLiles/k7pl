@@ -205,6 +205,12 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     copied_positive_cfg = required_file(veil_dir, "TLA03-FairScheduler.cfg")
     copied_negative_cfg = required_file(veil_dir, "TLA03-StarvationControl.cfg")
 
+    veil_profiles = {profile["id"]: profile for profile in veil_metadata["profiles"]}
+    veil_positive = veil_profiles.get("TLA03-FairScheduler")
+    veil_negative = veil_profiles.get("TLA03-StarvationControl")
+    if veil_positive is None or veil_negative is None:
+        fail("Veil metadata does not contain both TLA-03 profiles")
+
     hash_pairs = (
         (sha256(tla_source_path), model["tla_source_sha256"], "TLA source"),
         (sha256(copied_tla_source), model["tla_source_sha256"], "copied TLA source"),
@@ -233,11 +239,6 @@ def compare(tlc_dir: Path, veil_dir: Path) -> dict[str, Any]:
     if expected_base and expected_base != "unknown" and run["base_commit"] != expected_base:
         fail("Veil evidence base commit does not match the current PR base")
 
-    veil_profiles = {profile["id"]: profile for profile in veil_metadata["profiles"]}
-    veil_positive = veil_profiles.get("TLA03-FairScheduler")
-    veil_negative = veil_profiles.get("TLA03-StarvationControl")
-    if veil_positive is None or veil_negative is None:
-        fail("Veil metadata does not contain both TLA-03 profiles")
     if veil_positive["observed"]["safety"] != "pass":
         fail("Veil positive safety profile did not pass")
     if veil_positive["observed"]["liveness"] != "pass":
