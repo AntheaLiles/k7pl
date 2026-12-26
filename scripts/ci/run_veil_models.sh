@@ -114,6 +114,14 @@ cat > "$evidence_dir/metadata.json" <<EOF
       "instance": "Fin 2",
       "max_depth": null,
       "deadlock_check": false,
+      "constants": {
+        "fairPerFibre": true,
+        "allowStarvation": false,
+        "allowSuspend": false,
+        "allowTerminate": false
+      },
+      "safety_properties": ["NoStall", "NoTerminatedFibreExecutes"],
+      "liveness_properties": ["EventuallyEachServed"],
       "fairness": "per-fibre weak fairness of RunStep",
       "expected": {"safety": "pass", "liveness": "pass"},
       "observed": {
@@ -132,6 +140,14 @@ cat > "$evidence_dir/metadata.json" <<EOF
       "instance": "Fin 2",
       "max_depth": null,
       "deadlock_check": false,
+      "constants": {
+        "fairPerFibre": false,
+        "allowStarvation": true,
+        "allowSuspend": false,
+        "allowTerminate": false
+      },
+      "safety_properties": ["NoStall", "NoTerminatedFibreExecutes"],
+      "liveness_properties": [],
       "fairness": "disabled",
       "expected": {"invariant_violation": "NoStall"},
       "observed": {
