@@ -688,3 +688,14 @@ The two long-running independent jobs completed successfully:
 - Root kernel replay passed.
 
 The run's only blocking failures were the implementation Lean test/lint issues and the Veil liveness elaboration issue described above. Consequently the TLC/Veil differential job was skipped, and the overall run remained failed. The corrections for both failures, plus the P3.1 inventory, are staged for the next run.
+
+
+### Veil TLA-03 evidence from run 51932951447
+
+After embedding the Boolean fairness flag as a state predicate, the Veil pilot passed all three profiles:
+
+- Positive safety: no violation, 9 states explored.
+- Weak-fairness liveness: no liveness violation, one property checked, 12 product states explored.
+- Negative starvation control: the expected `NoStall` violation was found. The trace starts with both fibres Ready and `stalled = false`, then `StallScheduler` sets `stalled = true`.
+
+The job uploaded nine evidence files as [artifact 17906403839](https://github.com/AntheaLiles/k7pl/actions/runs/51932951447/artifacts/17906403839), SHA-256 digest `ec86915f383c00513fc1761a99e65cef357152e249d83c44245204f99409ec50`. The TLC/Veil differential gate did not execute in this run because the independent Python inventory assertion and Lean SurfaceTest compilation were still failing.
