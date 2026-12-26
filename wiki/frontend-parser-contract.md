@@ -134,3 +134,17 @@ actual supported subset and every exclusion to be explicit.
 ### Machine-readable surface-form traceability
 
 The bounded inventory in `tests/surface-form-inventory.json` records the six C5 elaboration families, the three specialised-notation families, delimiter contexts, source references, current implementation status and unresolved obligations. It deliberately distinguishes a family being *mentioned*, having an interface or example, and having a complete parse/elaboration implementation. It is not a replacement for a formal grammar, and it makes no claim that the under-review elaboration theorem has been proved.
+
+
+## 11. Canonical type-production inventory — P3.2
+
+The machine-readable inventory `tests/type-constructor-inventory.json` records the three normative type strata against the current Lean AST schema:
+
+- 15 value-type productions;
+- 6 computation-type productions;
+- 8 session-type productions;
+- 29 productions in total.
+
+Grades, effects and the tagged `TypeArgument` union are tracked separately and are not double-counted as productions of those three strata. The regression test `tests/python/test_type_constructor_inventory.py` checks the inventory against the corresponding inductive declarations in `src/K7pl/Language/Syntax.lean`.
+
+This is a structural drift guard only. It does not define the concrete syntax of grades/effects, binders, abbreviations or type applications; it does not implement a type parser, normalization or type checking. In particular, the normative distinction between productions and abbreviations in `TypeGrammar.lean` must be preserved by any future parser. P3.2 is complete only as an inventory task; the type-parser obligation remains open.
