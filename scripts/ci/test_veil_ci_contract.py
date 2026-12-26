@@ -90,6 +90,7 @@ class VeilCiContractTests(unittest.TestCase):
         script = (ROOT / "scripts/ci/run_veil_models.sh").read_text(encoding="utf-8")
         self.assertIn("public import Veil.DSL", model)
         self.assertIn("[EventuallyEachServed]", model)
+        self.assertIn("⌜ fairPerFibre ⌝", model)
         self.assertIn("#temporal_check", model)
         self.assertIn("set_option veil.violationIsError false", model)
         self.assertIn("No violation (explored ", script)
