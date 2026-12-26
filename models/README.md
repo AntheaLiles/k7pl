@@ -62,3 +62,18 @@ The `r9-tlc` job runs the 18 positive and 21 negative TLA-01..16 profiles from `
 The finite-profile manifest is an execution inventory, not a second specification of model semantics. The move from function-valued TLC constants to operators/domains internalised in modules makes the current instances reproducible but reduces parameterisation: changing actor, message or graph domains now requires a reviewed module edit. Preserve that limitation rather than silently treating these models as generic families.
 
 TLA-14 and TLA-15 are executable conditional profiles, not adopted library or distributed-runtime requirements. TLA-16 models an atomic abstract ring and does not model weak-memory behaviours. The first TLC run established expected results for 22 of 39 profiles. The second run on the parser-corrected source established the expected outcomes for 32 of 39 profiles; TLA-02 still has a TypeOK evaluation failure, TLA-07 still has a parser error in WriteCell, and TLA-12 still has an incomplete AdvanceFrame successor. No all-green suite or model-status promotion is claimed until those issues are corrected and the final PR head completes CI. No current result establishes K/Lean correspondence or changes normative K7PL semantics. Remediation and refinement work is sequenced in [REMEDIATION-ROADMAP-P0-P4.md](REMEDIATION-ROADMAP-P0-P4.md); the missing implementation-refinement work (MMU, IOMMU/DMA, physical-page reclamation, weak memory and additional runtime protocols) is mapped in [CHAPTER-COVERAGE.md](CHAPTER-COVERAGE.md).
+
+
+## Veil migration pilot
+
+`veil/` is the deliberate exception to the flat TLA+ layout: it contains Lean/Veil translations of selected TLA+ models, not additional TLA+ source modules. The first pilot is `veil/TLA03Scheduler.lean`, a translation of `K7PLScheduler.tla` and its positive/negative TLC profiles.
+
+The pilot is pinned to Veil 2.0 commit
+`d7f140a3ceb4e979b7be5f22edca87b5e861e5cc` (whose `lean-toolchain` is Lean 4.36.0). The root Lake manifest locks Veil and its complete transitive Lake dependency graph. The current Veil dependency graph's Lean repositories declare Apache-2.0; the downloaded CVC5 native release remains a separate third-party artefact whose licence and provenance must be included in the release/SBOM review.
+
+The blocking `Veil model checks` job currently runs:
+- the complete finite positive safety profile for two fibres;
+- the per-fibre weak-fairness liveness property;
+- the negative starvation control, which must reproduce the `NoStall` counterexample.
+
+The translation is a pilot, not yet a proof of correspondence. TLC remains the migration oracle; the comparison report must record exact source/configuration revisions, assumptions, bounds, properties, fairness, deadlock policy, verdicts and traces. No other TLA family is considered migrated by this pilot.
