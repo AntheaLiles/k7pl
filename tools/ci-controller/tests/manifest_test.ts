@@ -101,7 +101,7 @@ function noNetwork(): never {
   throw new Error("unexpected network query");
 }
 
-const DIRECT = ["mathlib", "cslib", "verso"] as const;
+const DIRECT = ["mathlib", "cslib", "verso", "veil"] as const;
 
 Deno.test("real manifest passes the offline checks", () => {
   const manifest = readRealManifest();
@@ -701,13 +701,13 @@ Deno.test("tag failures are rejected", async () => {
   const missing = await checkTags(manifest, () => []);
   assertEquals(
     missing.filter((e) => e.includes("not found upstream")).length,
-    3,
+    4,
   );
   const failing: LsRemote = () => {
     throw new Error("no network");
   };
   const failed = await checkTags(manifest, failing);
-  assertEquals(failed.filter((e) => e.includes("could not query")).length, 3);
+  assertEquals(failed.filter((e) => e.includes("could not query")).length, 4);
 });
 
 Deno.test("only direct dependencies are queried, and bad urls and tags never are", async () => {
@@ -724,7 +724,7 @@ Deno.test("only direct dependencies are queried, and bad urls and tags never are
     ),
   );
   assertEquals(new Set(queried), directUrls);
-  assertEquals(queried.length, 3);
+  assertEquals(queried.length, 4);
 
   const queriedBy = async (mutated: Manifest) => {
     const seen: Array<[string, string]> = [];
@@ -786,7 +786,7 @@ Deno.test("a faithful upstream is accepted", async () => {
   const manifest = readRealManifest();
   const fake = new FakeUpstream(upstreamDocuments(manifest));
   assertEquals(await checkUpstream(manifest, new Set(DIRECT), fake.fetch), []);
-  assertEquals(fake.calls.length, 3);
+  assertEquals(fake.calls.length, 4);
   for (
     const parent of packagesOf(manifest).filter((p) =>
       DIRECT.includes(p["name"] as typeof DIRECT[number])
