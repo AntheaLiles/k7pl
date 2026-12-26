@@ -61,6 +61,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   assert(byId.get("tla-models")!.excludes.includes("models/veil/"));
   assertEquals(byId.get("veil-models")!.roots, ["models/veil/"]);
   assertEquals(byId.get("veil-models")!.impactSurfaces, ["tla_model_check"]);
+  assertEquals(byId.get("veil-models")!.requiredChecks, ["veil-model-check"]);
   assertEquals(
     registry.stageById.get("veil-model-check")!.component,
     "veil-models",
