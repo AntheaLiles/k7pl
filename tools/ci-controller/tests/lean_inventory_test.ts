@@ -61,9 +61,10 @@ Deno.test("ERR-TOP-001 remains unresolved and sourced", () => {
   const c = rows.find((r) => r.id === "ERR-TOP-001-parentheses-inside-square-forms");
   assert(c !== undefined);
   assertEquals(c.status, "unresolved");
-  assertEquals(new Set(c.sources as string[]), new Set([
-    "spec/Spec/C5/UniversalSExpressions.lean", "spec/Spec/C5/InPractice.lean",
-  ]));
+  assertEquals([...(c.sources as string[])].sort(), [
+    "spec/Spec/C5/InPractice.lean",
+    "spec/Spec/C5/UniversalSExpressions.lean",
+  ]);
 });
 
 Deno.test("elaboration theorem remains a proof sketch under review", () => {

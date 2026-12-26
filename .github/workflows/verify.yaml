@@ -129,6 +129,7 @@ jobs:
         run: deno run --allow-read tools/ci-controller/src/lean_modules.ts
 
       - name: Test the Deno CI controller and migration inventories
+        working-directory: tools/ci-controller
         run: deno task test
 
       - name: Register the Lean problem matcher
