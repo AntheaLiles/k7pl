@@ -35,7 +35,7 @@ veil_revision="$(python3 -c 'import json; print(next(p["rev"] for p in json.load
 cvc5_wrapper_revision="$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "cvc5"))')"
 cvc5_dir=".lake/packages/cvc5/cvc5-Linux-x86_64-static"
 test -d "$cvc5_dir" || { echo "::error::pinned CVC5 native release directory is missing"; exit 1; }
-find "$cvc5_dir" -type f \\( -name '*.a' -o -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \\) -print0 |
+find "$cvc5_dir" -type f \( -name '*.a' -o -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \) -print0 |
   sort -z | xargs -0 -r sha256sum > "$evidence_dir/native-cvc5-artifacts.sha256"
 grep -q 'libcvc5' "$evidence_dir/native-cvc5-artifacts.sha256" || {
   echo "::error::CVC5 native archive checksum inventory is incomplete"
