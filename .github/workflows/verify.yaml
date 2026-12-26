@@ -152,7 +152,7 @@ jobs:
             ${{ runner.temp }}/k7pl-lake.spdx.json
             ${{ runner.temp }}/k7pl-sbom-audit.json
             ${{ runner.temp }}/k7pl-sbom-evidence.json
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: error
 
       - name: Test
