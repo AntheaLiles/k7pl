@@ -60,6 +60,26 @@ def parse_state_counts(log: str, label: str) -> dict[str, int | None]:
     }
 
 
+def parse_tlc_liveness_completion(log: str, label: str) -> int:
+    """Require TLC to start and finish checking at least one temporal branch."""
+    match = re.search(
+        r"Checking\\s+([0-9,]+)\\s+branches of temporal properties",
+        log,
+    )
+    if match is None:
+        fail(f"{label}: TLC temporal-property checking marker is absent")
+    branches = int(match.group(1).replace(",", ""))
+    if branches < 1:
+        fail(f"{label}: TLC reported no temporal-property branches")
+    start = match.start()
+    finish = log.find("Finished checking temporal properties", match.end())
+    if finish < 0:
+        fail(f"{label}: TLC did not finish temporal-property checking")
+    if finish < start:
+        fail(f"{label}: temporal-property completion precedes its start marker")
+    return branches
+
+
 def parse_tlc_positive(path: Path) -> dict[str, Any]:
     log = path.read_text(encoding="utf-8", errors="replace")
     require_contains(
@@ -69,6 +89,7 @@ def parse_tlc_positive(path: Path) -> dict[str, Any]:
     )
     return {
         "verdict": "pass",
+        "liveness_branches": parse_tlc_liveness_completion(log, path.name),
         **parse_state_counts(log, path.name),
         "log_sha256": sha256(path),
     }
