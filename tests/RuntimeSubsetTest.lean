@@ -32,7 +32,7 @@ theorem sample_configuration_step :
 #guard evaluate sample == some (.integer 6)
 #guard successor? sample == some (.add (.integer 1) (.integer 5))
 #guard evaluate (.select (.boolean false) (.integer 7) (.integer 9)) == some (.integer 9)
-#guard HasType sample .int
+theorem sample_is_well_typed : HasType sample .int := sample_typed
 #guard configSuccessor? sampleConfiguration ==
   some { computation := .add (.integer 1) (.integer 5), memory := (), trace := () }
 
