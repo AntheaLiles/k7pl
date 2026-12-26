@@ -10,6 +10,19 @@ rm -rf "$evidence_dir"
 mkdir -p "$evidence_dir"
 log_file="$evidence_dir/TLA03Scheduler.log"
 
+# Veil 4.36 defaults veil.smt.trust to true. Require explicit proof reconstruction
+# in every maintained model before invoking the DSL.
+while IFS= read -r -d '' model; do
+  grep -Fxq 'set_option veil.smt.trust false' "$model" || {
+    echo "::error::SMT proof reconstruction is not explicitly enabled in $model"
+    exit 1
+  }
+  if grep -Fxq 'set_option veil.smt.trust true' "$model"; then
+    echo "::error::SMT solver trust is explicitly enabled in $model"
+    exit 1
+  fi
+done < <(find models/veil -type f -name '*.lean' -print0)
+
 lake env lean models/veil/TLA03Scheduler.lean 2>&1 | tee "$log_file"
 
 grep -Fq 'No violation (explored ' "$log_file" || {

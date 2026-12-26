@@ -6,6 +6,9 @@ module
 
 public import Veil.DSL
 
+-- Veil defaults to trusting SMT unsat results; reconstruct all solver proofs.
+set_option veil.smt.trust false
+
 /-!
 # TLA-03 scheduler: first TLA-to-Veil migration pilot
 

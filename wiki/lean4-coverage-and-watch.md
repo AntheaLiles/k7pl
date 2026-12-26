@@ -129,6 +129,8 @@ Le workflow observé lance lake check sur le workspace racine, sans --paranoid. 
 
 Le mode paranoid exige que les contrôleurs effectivement distribués acceptent l'export. Le rapport d'évidence doit nommer chaque contrôleur, version, verdict et erreur. Ce contrôle ne démontre pas l'indépendance statistique ou architecturale de tous les vérificateurs, et ne corrige pas un énoncé mal spécifié. La disponibilité des contrôleurs évolue : les notes de Lean 4.38.0-rc2 annoncent le retrait temporaire de lean4lean et nanoda du bundle paranoid ; cette évolution est un signal de veille, pas une raison de modifier la toolchain 4.36.0 de la PR.
 
+**Frontière de confiance SMT vérifiée sur le pin Veil K7PL.** Dans `Veil/Base.lean` au commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`, `veil.smt.trust` est enregistré avec `defValue := true`. L'absence de réglage dans un modèle signifie donc que les résultats UNSAT du solveur sont crus. Tous les modèles K7PL doivent fixer explicitement `set_option veil.smt.trust false`. Le pilote TLA-03 initial ne le faisait pas ; ses résultats safety/liveness restent des verdicts observés, pas des preuves dont la reconstruction est établie. Le modèle, le script CI et le test de contrat imposent désormais ce réglage ; le nouveau run doit confirmer le comportement sur le même SHA Veil.
+
 ### 5.3 Mathlib et CSLib
 
 Mathlib est la bibliothèque mathématique générale, non le langage K7PL. Son apport est réel pour catégories, ordre, algèbre, quantales, fibrations et preuves arithmétiques. Toute utilisation doit être liée à une propriété K7PL identifiée.
@@ -137,7 +139,7 @@ CSLib v4.36.0 est épinglé dans le workspace racine. Les éléments utiles rele
 
 ### 5.4 Veil 2.0
 
-Veil est un candidat de vérification des systèmes de transitions, des invariants et de certaines propriétés temporelles. Il ne remplace ni la grammaire K7PL, ni l'AST, ni le système de types, ni la sémantique opérationnelle. La PR a déjà un pilote TLA-03 validé ; le portage des autres familles reste à réaliser.
+Veil est un candidat de vérification des systèmes de transitions, des invariants et de certaines propriétés temporelles. Il ne remplace ni la grammaire K7PL, ni l'AST, ni le système de types, ni la sémantique opérationnelle. Le pilote TLA-03 a produit les verdicts attendus, mais sa première exécution n'avait pas désactivé explicitement la confiance SMT : elle ne constitue donc pas encore une validation de reconstruction de preuves. Le portage des autres familles reste à réaliser.
 
 La branche racine épingle actuellement le commit Veil d7f140a3ceb4e979b7be5f22edca87b5e861e5cc, daté du 25 décembre, compatible avec la toolchain 4.36.0 selon le registre de versions consulté. Ce commit n'est pas le tag v4.36.0 : celui-ci pointe sur d618dab314bf67d96f78e1ef226e9b2eb45f9080. Le pin SHA plus récent est immuable, mais l'ADR doit expliquer pourquoi il est préféré au tag et enregistrer son delta. Ne pas écrire « tag v4.36.0 » pour désigner le commit d7f140a.
 
