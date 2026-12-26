@@ -613,3 +613,14 @@ Corrections staged on the integration branch:
 - Added the established `proof` commit type to commitlint and documented it in `CONTRIBUTING.md`.
 
 These corrections are not yet validated by a subsequent CI run. P3, P5, P7 and P9 remain open; in particular, the Veil pilot and TLC/Veil differential evidence must not be described as passing until the corresponding jobs succeed.
+
+
+## Second integrated CI checkpoint — 2026-12-26
+
+The next run, [51929691152](https://github.com/AntheaLiles/k7pl/actions/runs/51929691152), confirms that the commit-type correction works: commitlint passed. The run still did not reach formal verification:
+
+- Impact analysis failed on Deno formatting in `tools/ci-controller/src/lake_to_osv.ts`; the formatting correction is staged.
+- OSV preparation then rejected the formal-chain dependency-set comparison. The root package allow-list now preserves `.git` in exact Lake URLs, while the OSV lockfile correctly emits canonical repository identities without that suffix. One comparison still used the raw allow-list URL and therefore misclassified the new Veil dependencies as formal-chain-only extras. That comparison now canonicalizes the suffix before membership testing.
+- The OSV scan, Lean verification, TLC, Veil and differential jobs did not provide results in this run.
+
+The formatting and canonical-set corrections are staged but remain unvalidated until a subsequent CI run.
