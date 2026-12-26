@@ -427,8 +427,8 @@ private def nestingDiagnostics (parent : Option Delimiter) (child : Delimiter)
 
 /-- Recursively parse a tree and emit layer errors in opening-site order. -/
 private partial def parseSequence (tokens : Array Token) (start : Nat)
-    (closing : Option Delimiter) (parent : Option Delimiter) (opening : Option Token) :
-    Except ParseFailure SequenceResult := do
+    (closing : Option Delimiter) (parent : Option Delimiter) (opening : Option Token)
+    (checkLayers : Bool) : Except ParseFailure SequenceResult := do
   let mut nodes : Array Node := #[]
   let mut diagnostics : Array Diagnostic := #[]
   let mut i := start
@@ -447,8 +447,8 @@ private partial def parseSequence (tokens : Array Token) (start : Nat)
         throw { message := "unterminated string literal", span := token.span }
     | .newline => i := i + 1
     | .opening d _ =>
-        let here := nestingDiagnostics parent d token.span
-        let child ← parseSequence tokens (i + 1) (some d) (some d) (some token)
+        let here := if checkLayers then nestingDiagnostics parent d token.span else #[]
+        let child ← parseSequence tokens (i + 1) (some d) (some d) (some token) checkLayers
         let closeToken ← match child.closingToken with
           | some found => pure found
           | none => throw { message := "missing closing token", span := token.span }
@@ -478,8 +478,21 @@ private partial def parseSequence (tokens : Array Token) (start : Nat)
 
 /-- Parse a source text into a tree and collect forbidden layer inclusions. -/
 def readTree (input : String) : Except ParseFailure TreeReadResult := do
-  let parsed ← parseSequence (tokenizeTree input) 0 none none none
+  let parsed ← parseSequence (tokenizeTree input) 0 none none none true
   pure { nodes := parsed.nodes, diagnostics := parsed.diagnostics }
+
+/--
+Read delimiter structure without applying phase-layer inclusion rules.
+
+This is the structural pass for a context-sensitive frontend: it validates
+lexical and delimiter well-formedness, but leaves layer legality to a later
+parser that knows whether each delimiter occurs in calculation, binding,
+pattern, or literal position. The legacy `readTree` remains the strict,
+context-free reader and continues to emit the three layer-refusal diagnostics.
+-/
+def readTreeStructure (input : String) : Except ParseFailure TreeReadResult := do
+  let parsed ← parseSequence (tokenizeTree input) 0 none none none false
+  pure { nodes := parsed.nodes, diagnostics := #[] }
 
 private structure OpenFrame where
   delimiter : Delimiter
