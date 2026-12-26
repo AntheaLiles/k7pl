@@ -322,7 +322,7 @@ async function record(dir: string) {
 async function verify(dir: string) {
   const files = new Set<string>();
   for (const line of read(dir + "/SHA256SUMS").trimEnd().split("\n")) {
-    const m = /^([a-f0-9]{64})  (?:\.\/)?([\w./-]+)$/.exec(line);
+    const m = /^([a-f0-9]{64}) {2}(?:\.\/)?([\w./-]+)$/.exec(line);
     check(m && !m[2].includes("..") && !m[2].startsWith("/"), line);
     check(!files.has(m[2]), "duplicate checksum");
     equal(await digest(dir + "/" + m[2]), m[1], m[2]);
