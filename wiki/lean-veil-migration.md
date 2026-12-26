@@ -668,3 +668,12 @@ The Klean/KORE pipeline, root kernel replay, Veil model checks and Verso specifi
 ### Veil pilot result from run 51930939389
 
 The pinned Veil library itself built successfully (2,154 Lake jobs), and the root Lake wrapper successfully invoked the model-check workflow. The positive safety check explored nine states without a violation; the negative control produced the expected `NoStall` counterexample. The liveness declaration did not elaborate: `fairPerFibre` is a Boolean state value and must be embedded as a state predicate using `⌜ fairPerFibre ⌝`. That correction is staged, with a regression assertion in `test_veil_ci_contract.py`. Because the temporal property was not checked, the Veil job failed and its uploaded artifact is not valid differential evidence.
+
+
+## P3.1 — Bounded surface-form inventory added
+
+A machine-readable, deliberately bounded inventory now exists at `tests/surface-form-inventory.json`, with regression checks in `tests/python/test_surface_form_inventory.py`. It tracks the six C5 elaboration families (ordinary macro, glyph, sugared form, actor `:on`, the combined R/X-expression family, and point-free notation), the three specialised-notation families, delimiter roles, C3 core grammars, normative sources and open obligations.
+
+The inventory explicitly distinguishes structural parsing, lexical recognition, interface-level specification, examples, and concepts that still lack a concrete grammar. It records the elaboration theorem as `under-review/proofsketch` and the square/parenthesis conflict as unresolved. The JSON is CC0 metadata; its test is part of the Python tooling surface, and the Lean implementation component excludes the JSON from Lean-build classification.
+
+This closes only the *inventory/traceability* subtask of P3. It does not close P3: contextual parsing, macro expansion, binding resolution, type parsing, surface-to-core mappings and differential corpus validation remain open.
