@@ -68,7 +68,10 @@ class VeilCiContractTests(unittest.TestCase):
         )
         self.assertIn("SEMANTICS_RESULT: ${{ needs.semantics.result }}", ci)
         self.assertIn("MODEL_DIFFERENTIAL_RESULT: ${{ needs.model-differential.result }}", ci)
-        self.assertIn("MODEL_DIFFERENTIAL_REQUIRED:", ci)
+        self.assertIn(
+            "MODEL_DIFFERENTIAL_REQUIRED: ${{ needs.impact.outputs.tla_model_check == 'true' }}",
+            ci,
+        )
         self.assertIn('[ "$MODEL_DIFFERENTIAL_RESULT" = success ]', ci)
         self.assertIn("SEMANTICS_REQUIRED:", ci)
         for surface in (
