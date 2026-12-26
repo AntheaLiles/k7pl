@@ -582,3 +582,16 @@ The aggregate `CI OK` job now includes the formal-semantics workflow in its depe
 ### Current execution discipline
 
 The migration PR #350 remains open and draft. Its current head and in-flight CI are being left untouched while this integration branch is prepared. The Veil pilot, lockfile graph and blocking-gate changes will be integrated into the migration branch only after the current run is resolved and the prepared diff has been reviewed. No merge to `main` is authorised.
+
+
+## P3 implementation checkpoint — 2026-12-26
+
+A separate branch, `work/p3-structural-context`, contains the first implementation step for a context-sensitive frontend:
+
+- `LayeredText.readTreeStructure` reuses the delimiter parser while disabling context-free phase-layer refusals. It still rejects malformed delimiters and unterminated strings.
+- The existing `LayeredText.readTree` remains strict and preserves its historical refusal diagnostics.
+- `Surface.readSurfaceStructure` exposes the located structural forest without prematurely classifying delimiter roles.
+- `Surface.readProgram` remains the strict compatibility API; it is not presented as the future contextual parser.
+- `SurfaceTest` adds positive coverage for a parenthesized group nested in a square group in structural mode, checks UTF-8 byte/line-column span preservation, and adds negative coverage for mismatched delimiters.
+
+This is a separation-of-concerns step, not a completed parser. The context resolver, grammar productions, bindings, macro expansion, core elaboration and type parser remain unimplemented. The C5 parenthesis ambiguity remains a normative blocker for claiming conformance on the disputed case. These changes have not yet been compiled by Lean CI.
