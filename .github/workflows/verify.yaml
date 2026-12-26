@@ -221,7 +221,7 @@ jobs:
           mathlib-cache: "true"
 
       - name: Build the pinned Veil library
-        run: lake build Veil
+        run: lake build Veil.DSL
 
       - name: Check the TLA-03 positive, liveness and negative profiles
         run: bash scripts/ci/run_veil_models.sh
