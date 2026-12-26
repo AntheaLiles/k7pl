@@ -55,9 +55,9 @@ No model establishes K/TLA+ or Lean/TLA+ correspondence, no result changes norma
 
 The live profile manifest on PR #352 snapshot head `69c045c03a4b68a6e9c43750c510feefe8182662` contains 48 TLA-01..16 profiles (21 positive, 27 negative), including eight TLA-08 snapshot/overlay profiles. This is an inventory statement; no 48-profile run has completed.
 
-The latest complete TLC archive inspected is run [41310176908](https://github.com/AntheaLiles/k7pl/actions/runs/41310176908) on source SHA `a7a6d631f0c19876b0437276e6cd6e8bec79a3de`, using the historical 40-profile manifest. It reached 37/40 expected outcomes (17/18 positive, 20/22 negative). It predates the eight new TLA-08 profiles and cannot validate the current manifest.
+The latest completed TLA profile job inspected is run [51865595612](https://github.com/AntheaLiles/k7pl/actions/runs/51865595612) on predecessor source SHA `0f0bb06f19551ef21142086d77158ad3e423cc46`: the log states that all 40 registered TLA profiles matched their expected results. This is a successful TLA job, not a successful workflow; commitlint failed and the K semantics compilation remained in progress. The commit subject has since been corrected by rewriting the offending commit and its descendants while preserving their file trees. The TLA job predates the eight new TLA-08 profiles and cannot validate the current 48-profile manifest.
 
-At this snapshot, CI run [51867606474](https://github.com/AntheaLiles/k7pl/actions/runs/51867606474) is pending for PR #352 head `69c045c03a4b68a6e9c43750c510feefe8182662`. No green status or current-head TLC result is claimed.
+At this snapshot, CI run [51867805280](https://github.com/AntheaLiles/k7pl/actions/runs/51867805280) is pending for PR #352 head `b28db1d5870cb7a610ee5e0669432ccaaf459259`. No green status or current-head 48-profile TLC result is claimed.
 
 ## Historical source and execution evidence — 2026-11-01
 

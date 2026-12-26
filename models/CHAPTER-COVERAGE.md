@@ -251,9 +251,14 @@ on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`, using the historica
 39-profile inventory (18 positive, 21 negative). A later aggregate run
 [41310176908](https://github.com/AntheaLiles/k7pl/actions/runs/41310176908)
 on the historical 40-profile manifest reached 37/40 expected outcomes
-(17/18 positive, 20/22 negative). Neither run validates the current 48-profile
-manifest (21 positive, 27 negative), and neither result is promoted to a
-current-head verdict.
+(17/18 positive, 20/22 negative). The TLA job in run
+[51865595612](https://github.com/AntheaLiles/k7pl/actions/runs/51865595612)
+later reported that all 40 registered profiles matched their expected
+outcomes on predecessor head \`0f0bb06...\`. That job succeeded, but its
+workflow did not: commitlint failed and K semantics compilation remained
+in progress. The commit subject has since been corrected. None of these runs
+validates the current 48-profile manifest (21 positive, 27 negative), and no
+result is promoted to a current-head verdict.
 
 | Invariant / property | Transition that actually challenges it | Positive assumptions | Negative control | Observed TLC result | Vacuity / limit | Claim currently authorised |
 |---|---|---|---|---|---|---|
