@@ -368,6 +368,7 @@ components:
     depends_on: []
     required_checks:
       - veil-model-check
+      - tla-veil-differential
     impact_surfaces:
       - tla_model_check
     read_inputs:
@@ -553,6 +554,15 @@ stages:
   - id: veil-model-check
     component: veil-models
     requires: []
+    allowed_claim_classes:
+      - verification
+    required_claim_classes:
+      - verification
+  - id: tla-veil-differential
+    component: veil-models
+    requires:
+      - tla-model-check
+      - veil-model-check
     allowed_claim_classes:
       - verification
     required_claim_classes:
