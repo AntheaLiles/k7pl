@@ -30,7 +30,7 @@ REAL_MANIFEST = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf
 REAL_LAKEFILE = (ROOT / "lakefile.lean").read_text(encoding="utf-8")
 REAL_TOOLCHAIN = (ROOT / "lean-toolchain").read_text(encoding="utf-8")
 SCRIPT = ROOT / "scripts" / "ci" / "check_manifest.py"
-DIRECT = ("mathlib", "cslib", "verso")
+DIRECT = ("mathlib", "cslib", "verso", "veil")
 
 
 def no_network(url, tag):
@@ -51,7 +51,7 @@ class RealRepositoryTests(unittest.TestCase):
     def test_real_manifest_has_the_expected_shape(self):
         # Guards the premise of the other tests: a real, non-trivial manifest.
         names = [p["name"] for p in REAL_MANIFEST["packages"]]
-        self.assertTrue({"mathlib", "cslib", "verso"} <= set(names))
+        self.assertTrue({"mathlib", "cslib", "verso", "veil"} <= set(names))
         self.assertGreaterEqual(len(names), 10)
 
 
@@ -417,13 +417,13 @@ class TagTests(unittest.TestCase):
 
     def test_missing_tag_and_failing_query_are_rejected(self):
         errors = check_tags(REAL_MANIFEST, lambda url, tag: [])
-        self.assertEqual(sum("not found upstream" in e for e in errors), 3, errors)
+        self.assertEqual(sum("not found upstream" in e for e in errors), 4, errors)
 
         def failing(url, tag):
             raise OSError("no network")
 
         errors = check_tags(REAL_MANIFEST, failing)
-        self.assertEqual(sum("could not query" in e for e in errors), 3, errors)
+        self.assertEqual(sum("could not query" in e for e in errors), 4, errors)
 
     def test_only_direct_dependencies_are_queried(self):
         queried = []
@@ -453,7 +453,7 @@ class TagTests(unittest.TestCase):
         errors, queried = self.queried_by(manifest_with(url=evil))
         self.assertTrue(any("allow-list" in e for e in errors), errors)
         self.assertNotIn(evil, [url for url, _ in queried])
-        self.assertEqual(len(queried), 2)  # the two other direct dependencies
+        self.assertEqual(len(queried), 3)  # the three other direct dependencies
 
     def test_tag_names_that_could_act_as_options_are_never_queried(self):
         for tag in ("--upload-pack=evil", "-x", "v1 v2", "", "../x"):
@@ -491,7 +491,7 @@ def manifest_with_top_level(**changes):
 
 
 def upstream_documents(manifest):
-    """What the three direct dependencies' upstream manifests would say about this manifest.
+    """What the four direct dependencies' upstream manifests would say about this manifest.
 
     Every inherited package is listed (name, url, rev) by one direct dependency, and `batteries` by
     all three, as the real upstream manifests overlap. Keyed by the URL that is fetched.
@@ -734,7 +734,7 @@ class UpstreamTests(unittest.TestCase):
 
         only_in_verso = names(lambda is_verso: is_verso) - names(lambda is_verso: not is_verso)
         self.assertTrue(only_in_verso)
-        errors, fetch = self.errors_for(REAL_MANIFEST, documents, verified={"mathlib", "cslib"})
+        errors, fetch = self.errors_for(REAL_MANIFEST, documents, verified={"mathlib", "cslib", "veil"})
         self.assertEqual(len(fetch.calls), 2)
         self.assertFalse(any("/verso/" in url for url in fetch.calls))
         self.assertEqual({e.split(":")[0] for e in errors}, only_in_verso)
