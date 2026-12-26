@@ -57,6 +57,10 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
     "klean_export",
   ]);
   assertEquals(byId.get("tla-models")!.impactSurfaces, ["tla_model_check"]);
+  assertEquals(byId.get("veil-models")!.roots, ["models/veil/"]);
+  assertEquals(byId.get("veil-models")!.impactSurfaces, ["tla_model_check"]);
+  assertEquals(registry.stageById.get("veil-model-check")!.component, "veil-models");
+  assertEquals(registry.stageById.get("veil-model-check")!.allowedClaimClasses, ["verification"]);
   // Read-by rules, now declared: python tests read wiki/assurance.md
   // and src/, the lean build reads SpecExt index files and Compliance.
   assertEquals(byId.get("python-tooling")!.readInputs, [
