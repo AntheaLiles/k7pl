@@ -55,6 +55,14 @@ inductive AtomHead where
   | capture (name : String)
   deriving Repr, DecidableEq, BEq
 
+
+/-- A located node of the universal prefix surface language. -/
+inductive Expr where
+  | atom (atomClass : AtomClass) (spelling : String) (span : Span)
+  | text (spelling : String) (span : Span)
+  | sequence (delimiter : Delimiter) (items : Array Expr) (span : Span)
+  deriving Repr, BEq, Nonempty
+
 /--
 Interpret only leading sigils; embedded sigils remain part of an ordinary atom.
 The at-sign is a capture marker only in pattern position. A bare at-sign and
@@ -84,12 +92,6 @@ def atomHead? (position : SyntacticPosition) : Expr → Option AtomHead
       | _ => some (.plain spelling)
   | _ => none
 
-/-- A located node of the universal prefix surface language. -/
-inductive Expr where
-  | atom (atomClass : AtomClass) (spelling : String) (span : Span)
-  | text (spelling : String) (span : Span)
-  | sequence (delimiter : Delimiter) (items : Array Expr) (span : Span)
-  deriving Repr, BEq, Nonempty
 
 /-- The located surface expression forest and independent layer refusals. -/
 structure Program where
