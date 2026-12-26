@@ -502,7 +502,9 @@ export function convertAllMaintainedWorkspaces(
   }
   const rootPackageNames = new Set(
     Object.entries(ALLOWED_PACKAGES)
-      .filter(([, repository]) => rootMap.has("github.com/" + repository))
+      .filter(([, repository]) =>
+        rootMap.has("github.com/" + repository.replace(/\\.git$/, ""))
+      )
       .map(([name]) => name),
   );
   const formalExtra = [...formal.keys()].filter((name) =>
