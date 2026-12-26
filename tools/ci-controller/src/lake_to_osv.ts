@@ -124,9 +124,11 @@ export function convertManifest(
   });
   const dependencies: OsvPackage[] = sorted.map((item) => {
     const url = String(item["url"]);
-    const repository = (url.startsWith("https://")
-      ? url.slice("https://".length)
-      : url).replace(/\.git$/, "");
+    const repository =
+      (url.startsWith("https://") ? url.slice("https://".length) : url).replace(
+        /\.git$/,
+        "",
+      );
     return { package: { name: repository, commit: String(item["rev"]) } };
   });
   return { results: [{ packages: dependencies }] };
@@ -534,7 +536,10 @@ export function convertAllMaintainedWorkspaces(
   }
 
   const packages = [...formal.values()].map((item) => ({
-    package: { name: item.url.slice("https://".length).replace(/\.git$/, ""), commit: item.rev },
+    package: {
+      name: item.url.slice("https://".length).replace(/\.git$/, ""),
+      commit: item.rev,
+    },
   })).sort((left, right) => {
     if (left.package.name !== right.package.name) {
       return left.package.name < right.package.name ? -1 : 1;
