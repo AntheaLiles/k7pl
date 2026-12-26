@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
 # L1.1 — Candidate fork/join decomposition
 
 **Status:** Candidate design — not normative.
