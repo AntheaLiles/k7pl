@@ -59,4 +59,12 @@ def tests : List (String × Bool) :=
   | .ok program => diagnosticCodes program.layerDiagnostics == #["ERR-TOP-001"]
   | .error _ => false
 
+#guard match readProgram "" with
+  | .ok program => program.expressions.isEmpty && program.nodeCount == 0
+  | .error _ => false
+
+#guard match readProgram "[add 1]" with
+  | .ok program => program.expressions[0]?.map Expr.headSymbol? == some (some "add")
+  | .error _ => false
+
 end SurfaceTest
