@@ -64,9 +64,24 @@ def firstDiagnosticLine (source : String) : Nat :=
   | some diagnostic => diagnostic.span.start.line
   | none => 0
 
+/-- The two independent token passes agree on inputs without disabled-group markers. -/
+def tokenizerParityCorpus : List String :=
+  ["[f [g x]]",
+   "(f (g [x]))",
+   "{record {} (list () [vector []])}",
+   "[f ;; comment with ( [ { and \" quotes\\r\\n (g x)]",
+   "\"string with ( [ { delimiters, escaped \\\" quote and é ≠\"",
+   "42 -2 3.25 1.5e-3 1_000_000 1/3 3+4i -1.5-2i inf -inf nan",
+   "+ - × ÷ ⌊ ⌈ ≠ ⊏ ⊔ ⍋ ⍒ ↕ ∾ ⊣ ⊢ ⥊ ∧ ∨ ¬ = < > ≤ ≥ ⍟ ⊘ ↢ ↣ ´ ¨",
+   "a; a;b increase-counter x-1 ^= ?pure !impure :label @linear #comptime",
+   "[alpha\\r\\n(beta\\r\\n  🦊)]",
+   "{a\\rb\\n[c]}"]
+
 /-- Runtime checks for the historical reader and lexer fixture families. -/
 def tests : List (String × Bool) :=
-  [("all three forbidden layer inclusions are diagnosed",
+  [("tree and stream tokenizers agree across the shared lexical corpus",
+      tokenizerParityCorpus.all (fun source => tokenizeTree source == tokenizeStream source)),
+   ("all three forbidden layer inclusions are diagnosed",
       treeCodes "[f (g x)]" == #["ERR-TOP-001"] &&
       treeCodes "[f {g x}]" == #["ERR-TOP-002"] &&
       treeCodes "(f {g x})" == #["ERR-TOP-003"]),
@@ -94,6 +109,11 @@ def tests : List (String × Bool) :=
    ("a multiline string preserves following source line numbers",
       stringTokenCount (tokenizeTree "(f \"first line\nsecond line\")\n(g x") == 1 &&
       firstDiagnosticLine "(f \"first line\nsecond line\")\n(g x" == 3)]
+
+-- Independent tree and stream token passes agree where no disabled-group
+-- marker is present; this corpus spans nesting, comments, strings, numbers,
+-- glyphs, symbol boundaries, Unicode and CR/LF/CRLF positions.
+#guard tokenizerParityCorpus.all (fun source => tokenizeTree source == tokenizeStream source)
 
 -- All three forbidden layer inclusions, and the nested refusal in an already
 -- refused child, are retained in source order.
