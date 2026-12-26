@@ -129,3 +129,8 @@ For each family, implementation acceptance must eventually record:
 Until those records exist, a family may be structurally recognized or
 documented without being claimed as fully elaborated. P3 closure requires the
 actual supported subset and every exclusion to be explicit.
+
+
+### Machine-readable surface-form traceability
+
+The bounded inventory in `tests/surface-form-inventory.json` records the six C5 elaboration families, the three specialised-notation families, delimiter contexts, source references, current implementation status and unresolved obligations. It deliberately distinguishes a family being *mentioned*, having an interface or example, and having a complete parse/elaboration implementation. It is not a replacement for a formal grammar, and it makes no claim that the under-review elaboration theorem has been proved.
