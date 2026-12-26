@@ -32,6 +32,15 @@ toolchain="$(cat lean-toolchain)"
 lean_version="$(lean --version | head -n 1)"
 lake_version="$(lake --version | head -n 1)"
 veil_revision="$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "veil"))')"
+cvc5_wrapper_revision="$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "cvc5"))')"
+cvc5_dir=".lake/packages/cvc5/cvc5-Linux-x86_64-static"
+test -d "$cvc5_dir" || { echo "::error::pinned CVC5 native release directory is missing"; exit 1; }
+find "$cvc5_dir" -type f \\( -name '*.a' -o -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'NOTICE*' \\) -print0 |
+  sort -z | xargs -0 -r sha256sum > "$evidence_dir/native-cvc5-artifacts.sha256"
+grep -q 'libcvc5' "$evidence_dir/native-cvc5-artifacts.sha256" || {
+  echo "::error::CVC5 native archive checksum inventory is incomplete"
+  exit 1
+}
 model_sha="$(sha256sum models/veil/TLA03Scheduler.lean | cut -d " " -f 1)"
 tla_sha="$(sha256sum models/K7PLScheduler.tla | cut -d " " -f 1)"
 positive_cfg_sha="$(sha256sum models/TLA03-FairScheduler.cfg | cut -d " " -f 1)"
@@ -45,6 +54,23 @@ cat > "$evidence_dir/metadata.json" <<EOF
   "run": {"id": "$run_id", "attempt": "$run_attempt", "source_commit": "$source_commit"},
   "toolchain": {"lean_toolchain": "$toolchain", "lean": "$lean_version", "lake": "$lake_version"},
   "veil": {"repository": "https://github.com/verse-lab/veil", "commit": "$veil_revision"},
+  "native_solver": {
+    "wrapper": "lean-cvc5",
+    "wrapper_commit": "$cvc5_wrapper_revision",
+    "native_release": "cvc5-1.3.2 Linux-x86_64-static",
+    "native_artifacts_sha256_file": "native-cvc5-artifacts.sha256",
+    "license_review": "open",
+    "known_components": {
+      "cvc5": "modified BSD",
+      "gmp": "LGPL-3.0",
+      "cadical": "MIT",
+      "libpoly": "licence pending verification",
+      "minisat": "separate upstream notice",
+      "symfpu": "separate upstream notice",
+      "libc++": "Apache-2.0 WITH LLVM-exception"
+    },
+    "optional_gpl_libraries": "not yet verified; upstream COPYING states --no-gpl is the default"
+  },
   "model": {
     "id": "TLA-03",
     "tla_source": "models/K7PLScheduler.tla",
@@ -84,7 +110,7 @@ EOF
 
 (
   cd "$evidence_dir"
-  sha256sum metadata.json TLA03Scheduler.log > SHA256SUMS
+  sha256sum metadata.json TLA03Scheduler.log native-cvc5-artifacts.sha256 > SHA256SUMS
 )
 
 echo "Veil TLA-03: positive safety, weak-fairness liveness, and expected starvation counterexample all observed."
