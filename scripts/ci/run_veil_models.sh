@@ -111,6 +111,7 @@ cat > "$evidence_dir/metadata.json" <<EOF
     "veil_source": "models/veil/TLA03Scheduler.lean",
     "veil_source_sha256": "$model_sha",
     "lake_manifest_sha256": "$manifest_sha",
+    "type_invariant_encoding": "TLA TypeOK is enforced by Veil's typed state fields",
     "state_mapping": {
       "fibre": {"FibreA": 0, "FibreB": 1},
       "program_counter": {"0": "PC0", "1": "PC1"},
