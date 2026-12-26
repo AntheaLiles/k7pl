@@ -828,8 +828,8 @@ class WiringTests(unittest.TestCase):
         code, out, _ = self.run_main("--check-upstream", ls_remote=tags, fetch=fetch)
         self.assertEqual(code, 0)
         self.assertIn("including upstream tags and manifests", out)
-        self.assertEqual(len(tags.calls), 3)  # --check-upstream implies the tag check
-        self.assertEqual(len(fetch.calls), 3)
+        self.assertEqual(len(tags.calls), 4)  # --check-upstream implies the tag check
+        self.assertEqual(len(fetch.calls), 4)
 
     def test_check_upstream_alone_still_refuses_a_wrong_tag(self):
         tags = FakeTags(manifest_changing("cslib", rev="0" * 40))
