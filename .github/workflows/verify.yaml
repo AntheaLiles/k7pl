@@ -224,6 +224,9 @@ jobs:
         run: lake build Veil.DSL
 
       - name: Check the TLA-03 positive, liveness and negative profiles
+        env:
+          K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
         run: bash scripts/ci/run_veil_models.sh
 
       - name: Upload Veil model-check evidence
