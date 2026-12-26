@@ -10,11 +10,9 @@ import {
   TOOL_NAME,
   TOOL_VERSION,
 } from "../src/lake_to_spdx.ts";
-import { loadWorkspaceInputs, PAPERPROOF_WORKSPACE } from "../src/manifest.ts";
 import {
   checkReport,
   EvidenceError,
-  inputSha256,
   main,
   mutateFirstRevision,
   pythonJson,
@@ -47,8 +45,6 @@ const REAL_MANIFEST = JSON.parse(
 const REAL_LAKEFILE = await Deno.readTextFile(`${REPO_ROOT}/lakefile.lean`);
 const REAL_TOOLCHAIN = await Deno.readTextFile(`${REPO_ROOT}/lean-toolchain`);
 const CREATED = "2026-10-10T00:00:00Z";
-const PAPERPROOF_MANIFEST_PATH =
-  `${REPO_ROOT}/tools/paperproof-export/lake-manifest.json`;
 
 function leanReport(
   status = "PASS",
@@ -786,186 +782,5 @@ Deno.test("errors are annotations without injected commands", async () => {
     assert(lines[0].startsWith("::error::"));
   }, {
     report: { ...leanReport(), status: "FAIL\n::notice::pwned" },
-  });
-});
-
-async function paperproofSbom(
-  ws: Workspace,
-  mutate?: (doc: {
-    packages: Record<string, unknown>[];
-    relationships: Record<string, unknown>[];
-    spdxVersion: string;
-  }) => void,
-): Promise<string> {
-  const inputs = loadWorkspaceInputs(REPO_ROOT, PAPERPROOF_MANIFEST_PATH);
-  const sbom = await generateSbom(
-    inputs.manifest,
-    inputs.lakefile,
-    inputs.toolchain,
-    CREATED,
-    inputs.workspace,
-  );
-  if (mutate) {
-    mutate(
-      sbom as unknown as {
-        packages: Record<string, unknown>[];
-        relationships: Record<string, unknown>[];
-        spdxVersion: string;
-      },
-    );
-  }
-  const path = `${ws.dir}/k7pl-paperproof-export-lake.spdx.json`;
-  await Deno.writeTextFile(path, pythonJson(sbom));
-  return path;
-}
-
-Deno.test("the separate document is recorded and summarised", async () => {
-  await withWorkspace(async (ws) => {
-    const sbom = await paperproofSbom(ws);
-    const { code, err } = await ws.run(undefined, undefined, [
-      "--extra-inventory",
-      PAPERPROOF_MANIFEST_PATH,
-      sbom,
-    ]);
-    assertEquals(code, 0);
-    assertEquals(err, "");
-    const evidence = JSON.parse(await Deno.readTextFile(ws.output));
-    const [inventory] = evidence["additionalInventories"];
-    assertEquals(inventory["workspace"], PAPERPROOF_WORKSPACE.directory);
-    assertEquals(
-      inventory["components"],
-      (JSON.parse(
-        await Deno.readTextFile(PAPERPROOF_MANIFEST_PATH),
-      )["packages"] as unknown[]).length,
-    );
-    assertEquals(inventory["auditedBySbomAudit"], false);
-    assertEquals(
-      (inventory["inputs"] as Record<string, unknown>[]).map((item) =>
-        item["artifact"]
-      ),
-      [
-        `${PAPERPROOF_WORKSPACE.directory}/lake-manifest.json`,
-        `${PAPERPROOF_WORKSPACE.directory}/lakefile.lean`,
-        `${PAPERPROOF_WORKSPACE.directory}/lean-toolchain`,
-        "k7pl-paperproof-export-lake.spdx.json",
-      ],
-    );
-    assertEquals(
-      (inventory["inputs"] as Record<string, unknown>[])[0]["sha256"],
-      await sha256File(PAPERPROOF_MANIFEST_PATH),
-    );
-    assertEquals(
-      (inventory["inputs"] as Record<string, unknown>[])[3]["sha256"],
-      await sha256File(sbom),
-    );
-    // The root inventory is untouched by the extra document.
-    assertEquals(
-      inputSha256(evidence, "k7pl-lake.spdx.json"),
-      await sha256File(ws.sbom),
-    );
-    const summary = await Deno.readTextFile(ws.summary);
-    assertStringIncludes(
-      summary,
-      `- Separate inventory of \`${PAPERPROOF_WORKSPACE.directory}\`: ${
-        inventory["components"]
-      } components, ` +
-        `SPDX SHA-256 \`${await sha256File(sbom)}\``,
-    );
-    assertStringIncludes(summary, "not audited by sbomAudit");
-  });
-});
-
-Deno.test("without extra inventory the evidence has no such key", async () => {
-  await withWorkspace(async (ws) => {
-    assertEquals((await ws.run()).code, 0);
-    const evidence = JSON.parse(await Deno.readTextFile(ws.output));
-    assert(!("additionalInventories" in evidence));
-  });
-});
-
-Deno.test("a document that does not match its manifest is refused", async () => {
-  const mutations: Record<
-    string,
-    (doc: {
-      packages: Record<string, unknown>[];
-      relationships: Record<string, unknown>[];
-      spdxVersion: string;
-    }) => void
-  > = {
-    revision: (doc) => {
-      doc.packages[0]["versionInfo"] = "0".repeat(40);
-    },
-    url: (doc) => {
-      doc.packages[0]["downloadLocation"] = "https://github.com/evil/x";
-    },
-    "extra package": (doc) => {
-      doc.packages.push({
-        ...doc.packages[0],
-        name: "extra",
-        SPDXID: "SPDXRef-x",
-      });
-    },
-    "missing package": (doc) => {
-      doc.packages.pop();
-    },
-    "missing relationship": (doc) => {
-      doc.relationships.pop();
-    },
-    "dependency edge": (doc) => {
-      doc.relationships.push({
-        spdxElementId: doc.packages[0]["SPDXID"],
-        relationshipType: "DEPENDS_ON",
-        relatedSpdxElement: doc.packages[1]["SPDXID"],
-      });
-    },
-    version: (doc) => {
-      doc.spdxVersion = "SPDX-2.2";
-    },
-  };
-  for (const [label, mutate] of Object.entries(mutations)) {
-    try {
-      await withWorkspace(async (ws) => {
-        const sbom = await paperproofSbom(ws, mutate);
-        const { code, err } = await ws.run(undefined, undefined, [
-          "--extra-inventory",
-          PAPERPROOF_MANIFEST_PATH,
-          sbom,
-        ]);
-        assertEquals(code, 1);
-        assertStringIncludes(err, PAPERPROOF_WORKSPACE.directory);
-        assertEquals(await exists(ws.output), false);
-      });
-    } catch (error) {
-      throw new Error(`mutation ${label}: ${error}`);
-    }
-  }
-});
-
-Deno.test("the root manifest is not an extra inventory", async () => {
-  await withWorkspace(async (ws) => {
-    const { code, err } = await ws.run(undefined, undefined, [
-      "--extra-inventory",
-      `${REPO_ROOT}/lake-manifest.json`,
-      ws.sbom,
-    ]);
-    assertEquals(code, 1);
-    assertStringIncludes(err, "not the root one");
-  });
-});
-
-Deno.test("two documents cannot share a name", async () => {
-  await withWorkspace(async (ws) => {
-    const sameName = `${ws.dir}/copy`;
-    await Deno.mkdir(sameName);
-    const sbom = await paperproofSbom(ws);
-    const clash = `${sameName}/k7pl-lake.spdx.json`;
-    await Deno.copyFile(sbom, clash);
-    const { code, err } = await ws.run(undefined, undefined, [
-      "--extra-inventory",
-      PAPERPROOF_MANIFEST_PATH,
-      clash,
-    ]);
-    assertEquals(code, 1);
-    assertStringIncludes(err, "two documents with the same name");
   });
 });

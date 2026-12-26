@@ -27,13 +27,7 @@
  *      FAIL/1, `SBOM-MANIFEST-EMPTY-IDENTITY` and
  *      `SBOM-PACKAGE-EMPTY-IDENTITY`;
  *
- * 3. for each `--extra-inventory MANIFEST SBOM` (the separate SPDX
- *    document of another Lake workspace of the repository, such as
- *    the Paperproof extractor's), checks that the document lists
- *    exactly the manifest's (name, url, rev) with one DESCRIBES
- *    relationship each. `sbomAudit` does not cover these
- *    documents: its contract requires the manifest name `k7pl`;
- * 4. writes the evidence JSON (`k7pl.ci-evidence/v1`) and a
+ * 3. writes the evidence JSON (`k7pl.ci-evidence/v1`) and a
  *    summary for the job.
  *
  * It runs only inside GitHub Actions: `GITHUB_RUN_ID`,
@@ -76,22 +70,13 @@
  *   uncaught `AttributeError` (traceback, also exit 1). A
  *   non-string `sha` is normalized to null instead of being
  *   embedded.
- * - `checkInventory` checks that every name, url and rev is a
- *   string before sorting; Python sorts first and can raise
- *   `TypeError` on mixed types. Both paths fail the run; only
- *   the error text differs in that edge case.
  * - File-system errors carry Deno's error names (`NotFound`,
  *   ...) rather than Python's `OSError` subclass names; the
  *   `Name: message` format of the error line is preserved.
  */
 
 import { sha256File } from "./file_digest.ts";
-import {
-  clean,
-  isRootWorkspace,
-  manifestLabel,
-  workspaceFor,
-} from "./manifest.ts";
+import { clean } from "./manifest.ts";
 import {
   TOOL_NAME as SBOM_TOOL_NAME,
   TOOL_VERSION as SBOM_TOOL_VERSION,
@@ -160,11 +145,6 @@ function joinPath(...parts: string[]): string {
     return partOut;
   }).filter((part, index) => part !== "" || index === 0);
   return cleaned.join("/");
-}
-
-function baseName(path: string): string {
-  const slash = path.lastIndexOf("/");
-  return slash === -1 ? path : path.slice(slash + 1);
 }
 
 /** String comparison by Unicode code point, as Python sorts strings. */
@@ -731,156 +711,6 @@ export function manifestComponentCount(manifestPath: string): number {
   return (packages as unknown[]).length;
 }
 
-function compareTuples(
-  a: unknown[],
-  b: unknown[],
-): number {
-  const shared = Math.min(a.length, b.length);
-  for (let i = 0; i < shared; i++) {
-    const diff = compareCodePoints(String(a[i]), String(b[i]));
-    if (diff !== 0) return diff;
-  }
-  return a.length - b.length;
-}
-
-/** Python cross-check of a document that sbomAudit does not audit; returns its package count.
- *
- * The SPDX packages must be exactly the manifest's (name, url, rev),
- * without duplicates, and each must be the target of one DESCRIBES
- * relationship from the document, and nothing else.
- */
-export function checkInventory(
-  manifest: unknown,
-  sbom: unknown,
-  label: string,
-): number {
-  requireEvidence(
-    isRecord(manifest) && Array.isArray(manifest["packages"]) &&
-      manifest["packages"].length > 0,
-    `${label}: the manifest has no package list`,
-  );
-  requireEvidence(
-    isRecord(sbom) && sbom["spdxVersion"] === "SPDX-2.3" &&
-      sbom["SPDXID"] === "SPDXRef-DOCUMENT",
-    `${label}: not an SPDX-2.3 document`,
-  );
-  const packages = (sbom as Record<string, unknown>)["packages"];
-  const relationships = (sbom as Record<string, unknown>)["relationships"];
-  requireEvidence(
-    Array.isArray(packages) && Array.isArray(relationships),
-    `${label}: no package or relationship list`,
-  );
-  const manifestPackages =
-    (manifest as Record<string, unknown>)["packages"] as unknown[];
-  const packageList = packages as unknown[];
-  const relationshipList = relationships as unknown[];
-  requireEvidence(
-    [...manifestPackages, ...packageList, ...relationshipList].every((item) =>
-      isRecord(item)
-    ),
-    `${label}: an entry is not an object`,
-  );
-  const expected = (manifestPackages as Record<string, unknown>[]).map(
-    (item) => [item["name"], item["url"], item["rev"]],
-  );
-  const found = (packageList as Record<string, unknown>[]).map((item) => [
-    item["name"],
-    item["downloadLocation"],
-    item["versionInfo"],
-  ]);
-  requireEvidence(
-    [...expected, ...found].flat().every((item) => typeof item === "string"),
-    `${label}: a name, url or rev is missing`,
-  );
-  requireEvidence(
-    new Set(expected.map((item) => JSON.stringify(item))).size ===
-      expected.length,
-    `${label}: the manifest lists a package twice`,
-  );
-  const sortedExpected = [...expected].sort(compareTuples);
-  const sortedFound = [...found].sort(compareTuples);
-  requireEvidence(
-    JSON.stringify(sortedFound) === JSON.stringify(sortedExpected),
-    `${label}: the SPDX packages differ from the manifest's (name, url, rev)`,
-  );
-  const ids = (packages as Record<string, unknown>[]).map((item) =>
-    item["SPDXID"]
-  );
-  const sortedIds = [...ids].sort((a, b) =>
-    compareCodePoints(String(a), String(b))
-  );
-  requireEvidence(
-    new Set(ids).size === ids.length,
-    `${label}: duplicate SPDXID`,
-  );
-  const described = (relationships as Record<string, unknown>[]).map(
-    (item) => [
-      item["spdxElementId"],
-      item["relationshipType"],
-      item["relatedSpdxElement"],
-    ],
-  ).sort(compareTuples);
-  const expectedDescribed = sortedIds.map((id) => [
-    "SPDXRef-DOCUMENT",
-    "DESCRIBES",
-    id,
-  ]);
-  requireEvidence(
-    JSON.stringify(described) === JSON.stringify(expectedDescribed),
-    `${label}: the relationships are not exactly one DESCRIBES per package`,
-  );
-  return expected.length;
-}
-
-/** Evidence for the separate SPDX documents of the repository's other Lake workspaces. */
-export async function extraInventories(
-  pairs: [string, string][],
-  root: string,
-  sbomNames: Set<string>,
-): Promise<Record<string, unknown>[]> {
-  const results: Record<string, unknown>[] = [];
-  for (const [manifestPath, sbomPath] of pairs) {
-    const workspace = workspaceFor(root, manifestPath);
-    requireEvidence(
-      !isRootWorkspace(workspace),
-      `${manifestPath}: --extra-inventory is for another Lake workspace of the repository, not the root one`,
-    );
-    const sbomName = baseName(sbomPath);
-    requireEvidence(
-      !sbomNames.has(sbomName),
-      `${sbomName}: two documents with the same name`,
-    );
-    sbomNames.add(sbomName);
-    const manifest = parseJson(Deno.readTextFileSync(manifestPath));
-    const sbom = parseJson(Deno.readTextFileSync(sbomPath));
-    const components = checkInventory(manifest, sbom, workspace.directory);
-    const sources: Record<string, unknown>[] = [];
-    for (const name of ["lakefile.lean", "lean-toolchain"]) {
-      sources.push({
-        artifact: `${workspace.directory}/${name}`,
-        sha256: await sha256File(joinPath(root, workspace.directory, name)),
-      });
-    }
-    results.push({
-      workspace: workspace.directory,
-      inputs: [
-        {
-          artifact: manifestLabel(workspace),
-          sha256: await sha256File(manifestPath),
-        },
-        ...sources,
-        { artifact: sbomName, sha256: await sha256File(sbomPath) },
-      ],
-      components,
-      checkedBy:
-        "scripts/ci/sbom_evidence.py: the SPDX packages are exactly the manifest's " +
-        "(name, url, rev), each with one DESCRIBES relationship",
-      auditedBySbomAudit: false,
-    });
-  }
-  return results;
-}
-
 export interface SbomEvidenceArgs {
   report: string;
   manifest: string;
@@ -888,7 +718,6 @@ export interface SbomEvidenceArgs {
   output: string;
   root: string;
   scratchDir: string | null;
-  extraInventory: [string, string][];
 }
 
 export async function produce(
@@ -918,13 +747,6 @@ export async function produce(
     args.root,
     env,
   );
-  if (args.extraInventory.length > 0) {
-    evidence["additionalInventories"] = await extraInventories(
-      args.extraInventory,
-      args.root,
-      new Set([baseName(args.sbom)]),
-    );
-  }
   Deno.writeTextFileSync(
     args.output,
     pythonJsonSorted(evidence) + "\n",
@@ -933,21 +755,6 @@ export async function produce(
     evidence,
     manifestComponentCount(args.manifest),
   );
-  const additional = evidence["additionalInventories"] as
-    | Record<string, unknown>[]
-    | undefined;
-  for (const inventory of additional ?? []) {
-    const inputs = inventory["inputs"] as Record<string, unknown>[];
-    lines.push(
-      `- Separate inventory of \`${inventory["workspace"]}\`: ${
-        inventory["components"]
-      } components, ` +
-        `SPDX SHA-256 \`${
-          inputs[inputs.length - 1]["sha256"]
-        }\`; cross-checked against its manifest by ` +
-        "sbom_evidence.py, not audited by sbomAudit (its contract requires the manifest name k7pl).",
-    );
-  }
   Deno.writeTextFileSync(summaryPath, lines.join("\n") + "\n", {
     append: true,
   });
@@ -956,11 +763,10 @@ export async function produce(
 
 const USAGE =
   "usage: sbom_evidence.ts --report REPORT --manifest MANIFEST --sbom SBOM --output OUTPUT " +
-  "[--root ROOT] [--scratch-dir SCRATCH_DIR] [--extra-inventory MANIFEST SBOM]";
+  "[--root ROOT] [--scratch-dir SCRATCH_DIR]";
 
 function parseArgs(argv: string[]): SbomEvidenceArgs | null {
   const values = new Map<string, string>();
-  const extraInventory: [string, string][] = [];
   let i = 0;
   const next = (): string | null => {
     i++;
@@ -971,15 +777,7 @@ function parseArgs(argv: string[]): SbomEvidenceArgs | null {
     const eq = arg.indexOf("=");
     const flag = eq === -1 ? arg : arg.slice(0, eq);
     const inline = eq === -1 ? null : arg.slice(eq + 1);
-    if (flag === "--extra-inventory") {
-      const first = inline ?? next();
-      const second = next();
-      if (first === null || second === null) {
-        console.error(USAGE);
-        return null;
-      }
-      extraInventory.push([first, second]);
-    } else if (
+    if (
       flag === "--report" || flag === "--manifest" || flag === "--sbom" ||
       flag === "--output" || flag === "--root" || flag === "--scratch-dir"
     ) {
@@ -1013,7 +811,6 @@ function parseArgs(argv: string[]): SbomEvidenceArgs | null {
     output,
     root: values.get("--root") ?? DEFAULT_ROOT,
     scratchDir: values.get("--scratch-dir") ?? null,
-    extraInventory,
   };
 }
 

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "claim_scope": "Bounded traceability inventory of surface-form families explicitly discussed by C3/C5. It is not a complete grammar, a parser specification, or evidence that elaboration is implemented.",
+  "normative_documents": [
+    "spec/Spec/C3/TermGrammar.lean",
+    "spec/Spec/C3/TypeGrammar.lean",
+    "spec/Spec/C5/UniversalSExpressions.lean",
+    "spec/Spec/C5/InPractice.lean",
+    "spec/Spec/C5/SpecialisedNotations.lean",
+    "spec/Spec/C5/WhatAMacroDeclares.lean",
+    "spec/Spec/C5/ElaborationTheorem.lean"
+  ],
+  "elaboration_theorem": {
+    "source": "spec/Spec/C5/ElaborationTheorem.lean",
+    "state": "under-review",
+    "evidence": "proofsketch",
+    "implication": "No surface-family entry in this inventory is evidence of a proved surface-to-core semantics-preservation theorem."
+  },
+  "entries": [
+    {
+      "id": "universal-prefix-sexpressions",
+      "kind": "structural-syntax",
+      "status": "structural-reader-implemented",
+      "description": "Universal prefix-expression structure over square, parenthesis and brace delimiters.",
+      "sources": [
+        "spec/Spec/C5/UniversalSExpressions.lean",
+        "spec/Spec/C5/InPractice.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/LayeredText.lean",
+        "src/K7pl/Frontend/Surface.lean"
+      ],
+      "open_obligations": [
+        "Implement grammar-directed contextual parsing of heads, operands, declarations, bindings and patterns.",
+        "Define deterministic productions for the supported surface subset.",
+        "Resolve or explicitly exclude the ERR-TOP-001 normative conflict before claiming conformance."
+      ]
+    },
+    {
+      "id": "square-delimiter",
+      "kind": "delimiter",
+      "status": "unresolved-normative-conflict",
+      "surface": "[...]",
+      "contextual_roles": [
+        "calculation",
+        "binding",
+        "pattern",
+        "literal"
+      ],
+      "sources": [
+        "spec/Spec/C5/UniversalSExpressions.lean",
+        "spec/Spec/C5/InPractice.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/LayeredText.lean",
+        "src/K7pl/Frontend/Surface.lean"
+      ],
+      "open_obligations": [
+        "Resolve the contradictory statements governing parenthesized forms inside square-delimited forms.",
+        "Specify whether the rule depends on syntactic position, the nested expression class, or both."
+      ]
+    },
+    {
+      "id": "parenthesis-delimiter",
+      "kind": "delimiter",
+      "status": "position-model-implemented",
+      "surface": "(...)",
+      "contextual_roles": [
+        "calculation",
+        "binding",
+        "pattern",
+        "literal"
+      ],
+      "sources": [
+        "spec/Spec/C5/UniversalSExpressions.lean",
+        "spec/Spec/C5/InPractice.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/LayeredText.lean",
+        "src/K7pl/Frontend/Surface.lean"
+      ],
+      "open_obligations": [
+        "Connect the position model to grammar productions rather than requiring callers to supply positions manually.",
+        "Complete negative and recovery tests for every supported context."
+      ]
+    },
+    {
+      "id": "brace-delimiter",
+      "kind": "delimiter",
+      "status": "position-model-implemented",
+      "surface": "{...}",
+      "contextual_roles": [
+        "calculation",
+        "binding",
+        "pattern",
+        "literal"
+      ],
+      "sources": [
+        "spec/Spec/C5/UniversalSExpressions.lean",
+        "spec/Spec/C5/InPractice.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/LayeredText.lean",
+        "src/K7pl/Frontend/Surface.lean"
+      ],
+      "open_obligations": [
+        "Connect the position model to grammar productions.",
+        "Specify and test the complete interaction between brace nesting and the other delimiter classes."
+      ]
+    },
+    {
+      "id": "ordinary-macro",
+      "kind": "elaboration-family",
+      "status": "interface-specified",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean",
+        "spec/Spec/C5/WhatAMacroDeclares.lean",
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "core_image": "Expanded macro body after substitution.",
+      "open_obligations": [
+        "Specify the concrete source grammar for macro declarations and calls.",
+        "Implement expansion, provenance and capture-avoiding hygiene.",
+        "Enforce the declared argument grades and distinguish expansion effects from effects of generated code."
+      ]
+    },
+    {
+      "id": "glyph-alias",
+      "kind": "elaboration-family",
+      "status": "lexical-recognition-only",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean",
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "core_image": "The library macro associated with the glyph and its arity.",
+      "implemented_by": [
+        "src/K7pl/Frontend/LayeredText.lean"
+      ],
+      "open_obligations": [
+        "Provide a versioned glyph-to-alias registry.",
+        "Resolve glyphs using typed arity rather than spelling alone.",
+        "Prove or test AST equivalence between glyph and textual alias forms."
+      ]
+    },
+    {
+      "id": "sugared-form",
+      "kind": "elaboration-family",
+      "status": "concept-only",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean"
+      ],
+      "core_image": "The corresponding canonical core construction.",
+      "open_obligations": [
+        "Inventory each supported sugared form and its exact source production.",
+        "Specify its deterministic desugaring and diagnostics.",
+        "Demonstrate that no additional semantics are introduced."
+      ]
+    },
+    {
+      "id": "actor-on-clause",
+      "kind": "elaboration-family",
+      "status": "concept-only",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean"
+      ],
+      "core_image": "A handler derived from the actor message transition rule.",
+      "open_obligations": [
+        "Specify the concrete actor declaration and :on clause grammar.",
+        "Define binding, message-pattern and transition constraints.",
+        "Implement elaboration and type-checking obligations."
+      ]
+    },
+    {
+      "id": "r-x-expressions",
+      "kind": "elaboration-family",
+      "status": "surface-outer-form-parser-implemented",
+      "surface_evidence": "C5 specifies an X-expression as (tag-symbol [attributes] children...), with the attribute group optional. The frontend parses only this outer skeleton, retains attributes and children as located Expr nodes, and emits typed located errors for malformed outer forms.",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean",
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "core_image": "The corresponding S-expression.",
+      "open_obligations": [
+        "Specify and implement the attribute key/value grammar; attributes are currently retained as opaque located expressions.",
+        "Specify and implement the R-expression lexical and grammatical productions and connect them to C4 execution semantics.",
+        "Define evaluation contexts and layer restrictions for X-expression attributes, including the let-materialization rule for layer-2 values.",
+        "Implement binding, macro expansion and source-span provenance for R- and X-expressions.",
+        "Define and prove or test the exact X-expression elaboration mapping to the canonical core."
+      ],
+      "implemented_by": [
+        "src/K7pl/Frontend/Surface.lean"
+      ]
+    },
+    {
+      "id": "point-free-notation",
+      "kind": "elaboration-family",
+      "status": "concept-only",
+      "sources": [
+        "spec/Spec/C5/ElaborationTheorem.lean",
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "core_image": "Explicit composition in the canonical core.",
+      "open_obligations": [
+        "Specify the complete train grammar and precedence/association rules.",
+        "Resolve operators and modifiers using typed arities.",
+        "Implement desugaring and establish equivalence with explicit composition."
+      ]
+    },
+    {
+      "id": "tacit-trains",
+      "kind": "specialised-notation",
+      "status": "surface-example-only",
+      "sources": [
+        "spec/Spec/C5/SpecialisedNotations.lean",
+        "spec/Spec/C5/UniversalSExpressions.lean"
+      ],
+      "open_obligations": [
+        "Turn the monadic/dyadic examples and modifiers into complete productions.",
+        "Specify right-to-left stack composition for arbitrary train length.",
+        "Define diagnostics for ambiguous or ill-typed arity combinations."
+      ]
+    },
+    {
+      "id": "structured-patterns",
+      "kind": "specialised-notation",
+      "status": "mentioned-without-complete-grammar",
+      "sources": [
+        "spec/Spec/C3/TermGrammar.lean",
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "open_obligations": [
+        "Specify concrete surface productions beyond the core guard-pattern grammar.",
+        "Define the mapping to canonical pattern constructors and binding scopes."
+      ]
+    },
+    {
+      "id": "compiler-introspection",
+      "kind": "specialised-notation",
+      "status": "mentioned-without-complete-grammar",
+      "sources": [
+        "spec/Spec/C5/SpecialisedNotations.lean"
+      ],
+      "open_obligations": [
+        "Specify the introspection forms, their permitted AST observations and their phase/effect constraints.",
+        "Define their elaboration and security boundary."
+      ]
+    },
+    {
+      "id": "core-term-grammar",
+      "kind": "core-grammar",
+      "status": "grammar-specified",
+      "sources": [
+        "spec/Spec/C3/TermGrammar.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Language/Syntax.lean",
+        "tests/term-constructor-inventory.json"
+      ],
+      "open_obligations": [
+        "Complete the surface-production-to-constructor mapping for all 50 canonical constructors."
+      ]
+    },
+    {
+      "id": "core-type-grammar",
+      "kind": "core-grammar",
+      "status": "grammar-specified",
+      "sources": [
+        "spec/Spec/C3/TypeGrammar.lean"
+      ],
+      "implemented_by": [
+        "src/K7pl/Language/Syntax.lean"
+      ],
+      "open_obligations": [
+        "Define concrete surface productions and parser/elaborator mappings for value, computation, session, grade and effect types."
+      ]
+    }
+  ],
+  "normative_conflicts": [
+    {
+      "id": "ERR-TOP-001-parentheses-inside-square-forms",
+      "status": "unresolved",
+      "sources": [
+        "spec/Spec/C5/UniversalSExpressions.lean",
+        "spec/Spec/C5/InPractice.lean"
+      ],
+      "consequence": "The current reader diagnostic is an implementation behavior, not a settled resolution of the contradictory normative statements."
+    }
+  ]
+}

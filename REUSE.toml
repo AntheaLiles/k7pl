@@ -14,8 +14,6 @@ path = [
   "spec/formal-chain/lean-toolchain",
   "spec/formal-chain/lake-manifest.json",
   "lake-manifest.json",
-  "tools/paperproof-export/lean-toolchain",
-  "tools/paperproof-export/lake-manifest.json",
   "zenodo.json",
   "zenodo.files.json",
   ".claude/settings.json",
@@ -29,7 +27,10 @@ path = [
   "models/D01-NativeBoundary-ExpectedCounterexample.json",
   "models/TLA02-16-ExpectedCounterexamples.json",
   "models/TLA12-Revocation-ExpectedCounterexample.json",
-  "models/TLC-PROFILES.json"
+  "models/TLC-PROFILES.json",
+  "tests/term-constructor-inventory.json",
+  "tests/type-constructor-inventory.json",
+  "tests/surface-form-inventory.json"
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Cyprien PIERRE"

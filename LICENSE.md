@@ -24,7 +24,6 @@ Licenses used
 | `CECILL-C`      | CeCILL-C Free Software License Agreement       | `LICENSES/CECILL-C.txt`    |
 | `CC-BY-4.0`     | Creative Commons Attribution 4.0 International | `LICENSES/CC-BY-4.0.txt`   |
 | `CC0-1.0`       | Creative Commons Zero v1.0 Universal           | `LICENSES/CC0-1.0.txt`     |
-| `Apache-2.0`    | Apache License 2.0                             | `LICENSES/Apache-2.0.txt`  |
 
 Policy
 ------
@@ -91,9 +90,7 @@ This map describes the licenses actually declared, not the policy. It was
 computed with `reuse spdx` (reuse 6.2.0) and by reading the SPDX headers, on
 the commit that introduced it (based on `main` at `7af5581`). Run `reuse spdx`
 to recompute it; where this map and `reuse spdx` disagree, `reuse spdx`
-describes the current state. Counts are numbers of files. The former `tooling/`
-directory has since been folded into `tools/`: its two rows give the new paths
-and the new file names of the B/C/D prototypes, with unchanged counts.
+describes the current state. Counts are numbers of files. **P2 note (2026-12-25): these counts are a pre-retirement snapshot and are not current file counts.** The Paperproof prototype files were removed; `reuse spdx` and the REUSE workflow are authoritative for the current tree. The former `tooling/` directory has since been folded into `tools/`; its two rows give the new paths and the new file names of the B/C/D prototypes, with unchanged counts.
 
 | Path | License | Declared by | Exceptions and notes |
 |------|---------|-------------|----------------------|
@@ -103,11 +100,10 @@ and the new file names of the B/C/D prototypes, with unchanged counts.
 | `tests/*.lean` | `CECILL-2.1` (6) | headers | none |
 | `tests/examples/` | `CECILL-C` (2) | `REUSE.toml` (`tests/examples/**`) | `add.k7`, `select.k7` |
 | `tests/python/` | `CECILL-2.1` (8), `CC0-1.0` (7) | headers | `CC0-1.0`: `test_build_figure_provenance.py`, `test_build_semantic_graph.py`, `test_check_navigation_outputs.py`, `test_stage_c_effective_rule_matrix.py`, `test_stage_c_interface_audit.py`, `test_stage_c_substitution_audit.py`, `test_statement_inventory.py` |
-| `tools/` | `CECILL-2.1` (22) | headers | `tools/SpecBib.lean`: `CC0-1.0` (generated; header and `REUSE.toml` override); `tools/SpecExt/ProofVisualization.lean`: `Apache-2.0`; `tools/layer-check/` (added later, not in the count): TypeScript `CECILL-2.1` (10, headers), `README.md` `CC-BY-4.0`, `deno.json` and the test fixtures `CC0-1.0` (`REUSE.toml`) |
-| `scripts/` | `CECILL-2.1` (55) | headers | `Apache-2.0` (2): `scripts/ci/build_proof_visualizations.py`, `scripts/ci/test_build_proof_visualizations.py`. `CC-BY-4.0` (2): `scripts/ci/navigation_graph/README.md`, `scripts/ci/navigation_graph/navigation_explanations.py`. `CC0-1.0` (19): `scripts/ci/build_figure_provenance.py`, `scripts/ci/build_semantic_graph.py`, `scripts/ci/build_tikz_figures.sh`, `scripts/ci/check_navigation_outputs.py`, `scripts/ci/check_tikz_figures.py`, `scripts/ci/enrich_figure_svg_metadata.py`, `scripts/ci/test_enrich_figure_svg_metadata.py`, `scripts/ci/patch_klean_prelude.py`, `scripts/ci/test_patch_klean_prelude.py`, the five Python files of `scripts/ci/navigation_graph/` other than `navigation_explanations.py`, `scripts/spec_checks/statement_inventory.py`, `scripts/requirements-ci.txt`, `scripts/requirements-spdx-validator.txt` (headers), and `scripts/ci/badge_criteria_registry.json`, `scripts/spec_checks/data/probes.json` (`REUSE.toml`) |
+| `tools/` | `CECILL-2.1` (22) | headers | `tools/SpecBib.lean`: `CC0-1.0` (generated; header and `REUSE.toml` override); `tools/layer-check/` (added later, not in the count): TypeScript `CECILL-2.1` (10, headers), `README.md` `CC-BY-4.0`, `deno.json` and the test fixtures `CC0-1.0` (`REUSE.toml`) |
+| `scripts/` | `CECILL-2.1` (55) | headers | `CC-BY-4.0` (2): `scripts/ci/navigation_graph/README.md`, `scripts/ci/navigation_graph/navigation_explanations.py`. `CC0-1.0` (19): `scripts/ci/build_figure_provenance.py`, `scripts/ci/build_semantic_graph.py`, `scripts/ci/build_tikz_figures.sh`, `scripts/ci/check_navigation_outputs.py`, `scripts/ci/check_tikz_figures.py`, `scripts/ci/enrich_figure_svg_metadata.py`, `scripts/ci/test_enrich_figure_svg_metadata.py`, `scripts/ci/patch_klean_prelude.py`, `scripts/ci/test_patch_klean_prelude.py`, the five Python files of `scripts/ci/navigation_graph/` other than `navigation_explanations.py`, `scripts/spec_checks/statement_inventory.py`, `scripts/requirements-ci.txt`, `scripts/requirements-spdx-validator.txt` (headers), and `scripts/ci/badge_criteria_registry.json`, `scripts/spec_checks/data/probes.json` (`REUSE.toml`) |
 | `lakefile.lean` | `CECILL-2.1` | header | none |
 | `proofs/` | `CC0-1.0` (10), `CC-BY-4.0` (1) | headers | `README.md`: `CC-BY-4.0`; the Lean files `K7PL.lean` and `K7PL/*.lean` (5) are `CC0-1.0`, like the Lake files and `Makefile` |
-| `tools/paperproof-export/` | mixed (4) | headers and `REUSE.toml` | `lakefile.lean`: `CECILL-2.1`; `lake-manifest.json`, `lean-toolchain`: `CC0-1.0` (`REUSE.toml`); `README.md`: `CC-BY-4.0` |
 | `tools/prototypes-bcd/` | `CC-BY-4.0` (4) | headers | `AnnexB.lean`, `AnnexC.lean`, `AnnexD.lean`, `README.md` |
 | `lib/` | `CECILL-C` (1) | header and `REUSE.toml` (`lib/**`) | `lib/README.md`: `CC-BY-4.0` (header and `REUSE.toml` override) |
 | `spec/` (except `spec/formal-chain/`) | `CC-BY-4.0` (94) | headers; `REUSE.toml` for `spec/figures/**` | none |
@@ -127,19 +123,11 @@ SPDX header template or example as text. Their own headers are `CECILL-2.1`,
 
 ### Apache-2.0 files
 
-Three files carry an `Apache-2.0` SPDX header. The license text
-`LICENSES/Apache-2.0.txt` was added by commit `2480b08` (2026-10-13).
+The former proof-visualization prototype carried `Apache-2.0` SPDX headers; those files were retired in P2 (2026-12-25). The license text
+`LICENSES/Apache-2.0.txt` was added by commit `2480b08` (2026-10-13) and removed in P2 (2026-12-25) after the last files carrying that licence were retired.
 
-| File | `Apache-2.0` header since |
-|------|---------------------------|
-| `tools/SpecExt/ProofVisualization.lean` | its creation, commit `97cf161` |
-| `scripts/ci/build_proof_visualizations.py` | commit `bd541ed` (created under `CECILL-2.1` in `8e94a2f`) |
-| `scripts/ci/test_build_proof_visualizations.py` | commit `9b87ae3` (created under `CECILL-2.1` in `8e94a2f`) |
 
-These files are `Apache-2.0` per their SPDX headers. No rationale for this
-choice is recorded in the repository: the commit messages above have no body,
-and `docs/tracking/PROOF-VISUALIZATION-COVERAGE.md` records the state (adapter
-and extension under Apache-2.0) without a reason.
+The historical licence choice is recorded here for provenance only; no such source files remain in the maintained tree.
 
 ### Observed heterogeneity
 
@@ -150,8 +138,7 @@ The following facts are recorded without any decision.
   `CC0-1.0` for 28, `CC-BY-4.0` for 4 and `Apache-2.0` for 3. By directory:
   `src/` 11 `CECILL-2.1`; `tests/` 14 `CECILL-2.1` and 7 `CC0-1.0`; `tools/`
   22 `CECILL-2.1`, 1 `CC0-1.0` and 1 `Apache-2.0`; `scripts/` 53
-  `CECILL-2.1`, 15 `CC0-1.0`, 2 `Apache-2.0` and 1 `CC-BY-4.0`; `tooling/` (now
-  `tools/paperproof-export/` and `tools/prototypes-bcd/`) 1 `CECILL-2.1` and 3 `CC-BY-4.0`; `proofs/` 5 `CC0-1.0`; `lakefile.lean`
+  `CECILL-2.1`, 15 `CC0-1.0`, 2 `Apache-2.0` and 1 `CC-BY-4.0`; `tools/prototypes-bcd/` 3 `CC-BY-4.0`; `proofs/` 5 `CC0-1.0`; `lakefile.lean`
   `CECILL-2.1`.
 - The policy above and `.claude/skills/writing-rules.md` (at `7af5581`)
   give `CECILL-2.1` for project software: the table of section 4 of

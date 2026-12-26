@@ -518,11 +518,9 @@ class RealRepositoryTests(unittest.TestCase):
     def test_real_nested_workspaces_are_named_not_hidden(self):
         workspaces = check.nested_workspaces(REPO_ROOT, list(check.DEFAULT_SCAN_DIRS))
         self.assertIn(REPO_ROOT / "spec" / "formal-chain", workspaces)
-        self.assertIn(REPO_ROOT / "tools" / "paperproof-export", workspaces)
         code, out, _ = run(REPO_ROOT)
         self.assertEqual(code, 0, out)
         self.assertIn("not scanned: spec/formal-chain/, a separate Lake workspace", out)
-        self.assertIn("not scanned: tools/paperproof-export/, a separate Lake workspace", out)
 
     def test_every_source_directory_of_the_package_is_scanned(self):
         # Every srcDir is a scanned directory or lies under one (tools/prototypes-bcd/ is scanned

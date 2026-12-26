@@ -27,6 +27,7 @@ Deno.test("registry contains every expected component", () => {
     "specification",
     "theoretical-projects",
     "tla-models",
+    "veil-models",
     "wiki",
   ]);
 });
@@ -57,11 +58,55 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
     "klean_export",
   ]);
   assertEquals(byId.get("tla-models")!.impactSurfaces, ["tla_model_check"]);
-  // Read-by rules, now declared: python tests read wiki/assurance.md
-  // and src/, the lean build reads SpecExt index files and Compliance.
+  assert(byId.get("tla-models")!.excludes.includes("models/veil/"));
+  assert(
+    byId.get("implementation")!.excludes.includes(
+      "tests/type-constructor-inventory.json",
+    ),
+  );
+  assert(
+    byId.get("implementation")!.excludes.includes(
+      "tests/surface-form-inventory.json",
+    ),
+  );
+  assertEquals(byId.get("veil-models")!.roots, ["models/veil/"]);
+  assertEquals(byId.get("veil-models")!.impactSurfaces, ["tla_model_check"]);
+  assertEquals(byId.get("veil-models")!.requiredChecks, [
+    "veil-model-check",
+    "tla-veil-differential",
+  ]);
+  assertEquals(
+    registry.stageById.get("veil-model-check")!.component,
+    "veil-models",
+  );
+  assertEquals(registry.stageById.get("veil-model-check")!.requires, []);
+  assertEquals(
+    registry.stageById.get("veil-model-check")!.allowedClaimClasses,
+    ["verification"],
+  );
+  assertEquals(
+    registry.stageById.get("tla-veil-differential")!.requires,
+    ["tla-model-check", "veil-model-check"],
+  );
+  assert(
+    byId.get("veil-models")!.readInputs.some((input) =>
+      input.path === "models/TLC-PROFILES.json"
+    ),
+  );
+  assert(
+    byId.get("veil-models")!.readInputs.some((input) =>
+      input.path === "scripts/ci/compare_tla_veil_evidence.py"
+    ),
+  );
+  // Read-by rules, now declared: python tests read wiki/assurance.md,
+  // src/ and both machine-readable inventories; the lean build reads SpecExt
+  // index files and Compliance.
   assertEquals(byId.get("python-tooling")!.readInputs, [
     { path: "wiki/assurance.md", surfaces: null },
     { path: "src/", surfaces: null },
+    { path: "tests/term-constructor-inventory.json", surfaces: null },
+    { path: "tests/type-constructor-inventory.json", surfaces: null },
+    { path: "tests/surface-form-inventory.json", surfaces: null },
   ]);
   assertEquals(byId.get("implementation")!.readInputs, [
     { path: "tools/SpecExt/IndexCore.lean", surfaces: null },

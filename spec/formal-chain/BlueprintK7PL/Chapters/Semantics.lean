@@ -66,8 +66,7 @@ continuation.
 :::
 
 :::proof "machine_preservation"
-Le workflow CI compile le théorème sur les constructeurs générés et bloque si
-`sorryAx` apparaît. L’audit `#print axioms` rapporte `[propext]`.
+Le workflow CI compile le théorème sur les constructeurs générés et bloque si un axiome de preuve incomplète apparaît. L’audit `#print axioms` rapporte `[propext]`.
 :::
 
 :::theorem "machine_end_to_end" (parent := "subset") (lean := "K7PL.MachineSoundness.end_to_end_preservation")
@@ -86,7 +85,7 @@ utilise `Rewrites.k7AddEval`.
 :::
 
 :::proof "root_add_klean_safety"
-Le pont d’exemple rapporte `[propext]`; la CI interdit `sorryAx`.
+Le pont d’exemple rapporte `[propext]`; la CI interdit les axiomes de preuve incomplète.
 :::
 
 :::theorem "root_add_rule_bridge" (parent := "subset") (lean := "K7PL.Bridge.add_root_is_klean_rewrite")

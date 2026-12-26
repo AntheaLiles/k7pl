@@ -31,7 +31,7 @@ version: 1
 
 toolchains:
   - id: lean
-    version: leanprover/lean4:v4.34.0
+    version: leanprover/lean4:v4.36.0
     source: lean-toolchain
   - id: k-framework
     version: "7.1.337"
@@ -144,6 +144,9 @@ components:
       # the legacy classifier's rule order (python_tests
       # before lean_build) does not.
       - tests/python/
+      - tests/term-constructor-inventory.json
+      - tests/type-constructor-inventory.json
+      - tests/surface-form-inventory.json
     build_command: lake build K7pl K7plTests K7plCompliance sbomAudit
     check_command: lake test
     cache_determinants:
@@ -322,6 +325,7 @@ components:
       - models/REMEDIATION-ROADMAP-P0-P4.md
       - models/REMEDIATION-EXECUTION-PROMPT.md
       - models/SPEC-COVERAGE-AUDIT-2026-10-31.md
+      - models/veil/
     build_command: deno run --allow-read tools/ci-controller/src/tla_model_check.ts --model-dir models --validate-only
     check_command: deno run --allow-read --allow-write --allow-run=java,sha256sum tools/ci-controller/src/tla_model_check.ts --model-dir models --tlc-jar tla2tools.jar --evidence tla-model-check-evidence
     cache_determinants:
@@ -348,6 +352,55 @@ components:
       - "R9-CancelRace-Test-Vector.md intentionally remains inside this component's trigger surface: changing the executable test vector reruns the R9/TLA evidence job."
       - "Deliberately no dependency on k-semantics: the D01/R9 models are hand-written models of a design, not artefacts derived from the K semantics. A future stage generating a model from K would be a new component with its own contract; it must not be implied by this entry."
       - "TLC is bounded model checking: verification claims only, never proof claims."
+
+  - id: veil-models
+    name: Veil translations of TLA+ models
+    roots:
+      - models/veil/
+    build_command: lake build Veil.DSL
+    check_command: bash scripts/ci/run_veil_models.sh
+    cache_determinants:
+      - lakefile.lean
+      - lake-manifest.json
+      - lean-toolchain
+      - models/veil/
+      - models/K7PLScheduler.tla
+      - models/TLA03-FairScheduler.cfg
+      - models/TLA03-StarvationControl.cfg
+      - models/TLC-PROFILES.json
+      - scripts/ci/compare_tla_veil_evidence.py
+    depends_on: []
+    required_checks:
+      - veil-model-check
+      - tla-veil-differential
+    impact_surfaces:
+      - tla_model_check
+    read_inputs:
+      - path: models/K7PLScheduler.tla
+        surfaces:
+          - tla_model_check
+      - path: models/TLA03-FairScheduler.cfg
+        surfaces:
+          - tla_model_check
+      - path: models/TLA03-StarvationControl.cfg
+        surfaces:
+          - tla_model_check
+      - path: models/TLC-PROFILES.json
+        surfaces:
+          - tla_model_check
+      - path: scripts/ci/run_veil_models.sh
+        surfaces:
+          - tla_model_check
+      - path: scripts/ci/compare_tla_veil_evidence.py
+        surfaces:
+          - tla_model_check
+    allowed_claim_classes:
+      - verification
+    notes:
+      - "The Veil DSL pilot is a finite-state verification translation of TLA-03; it emits verification evidence only, never proof claims."
+      - "The TLA source and both TLC profiles are explicit read inputs. Changing either reruns the TLC and Veil checks."
+      - "Only TLA-03 is migrated in this pilot. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects
     name: Theoretical projects (documentation)
@@ -388,6 +441,9 @@ components:
     read_inputs:
       - wiki/assurance.md
       - src/
+      - tests/term-constructor-inventory.json
+      - tests/type-constructor-inventory.json
+      - tests/surface-form-inventory.json
     allowed_claim_classes:
       - execution
       - verification
@@ -503,6 +559,22 @@ stages:
   - id: tla-model-check
     component: tla-models
     requires: []
+    allowed_claim_classes:
+      - verification
+    required_claim_classes:
+      - verification
+  - id: veil-model-check
+    component: veil-models
+    requires: []
+    allowed_claim_classes:
+      - verification
+    required_claim_classes:
+      - verification
+  - id: tla-veil-differential
+    component: veil-models
+    requires:
+      - tla-model-check
+      - veil-model-check
     allowed_claim_classes:
       - verification
     required_claim_classes:

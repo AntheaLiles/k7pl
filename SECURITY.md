@@ -72,9 +72,9 @@ couvre pas ce qu'elles téléchargent ensuite.
 - Le toolchain Lean est installé par elan, que `leanprover/lean-action` récupère par un script
   distant de la branche `master` d'elan, puis un binaire `latest`, sans empreinte ; elan télécharge
   ensuite le toolchain sans vérification (constat par recherche de motifs, non exhaustif).
-- Le bundle TeX de Tectonic est téléchargé à l'exécution et n'est pas épinglé. La somme SHA-256 de
-  l'archive de Tectonic, enregistrée dans ce dépôt, détecte une dérive mais n'authentifie pas
-  l'archive.
+- LuaLaTeX/TeX Live est installé depuis les dépôts Ubuntu du runner. Les versions des paquets
+  ne sont pas encore figées par snapshot : l'authenticité repose sur la chaîne APT Ubuntu, mais
+  deux exécutions à des dates différentes peuvent résoudre des versions différentes.
 - D'autres actions téléchargent des binaires (`actionlint` en `latest`, gitleaks, lychee) ou
   construisent des images Docker par tag (`fsfe/reuse`, `node`, `scorecard-action`), sans empreinte.
 - Le cache binaire de Mathlib (`lake exe cache get`) n'est pas revérifié par le noyau à l'import.

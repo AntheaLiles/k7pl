@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 
 /-!
@@ -15,7 +16,6 @@ import SpecExt.Basic
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -50,7 +50,7 @@ block_extension Block.label (name : String) (display : Option String) where
     | none => pure .empty
   toHtml := some fun _ _ id _ _ => do
     let st ← HtmlT.state
-    pure {{<span class="k7-anchor" {{st.htmlId id}}></span>}}
+    pure html%{<span class="k7-anchor" {...st.htmlId id}></span>}
 
 section
 variable {m : Type → Type} [Monad m] [MonadError m]
@@ -101,20 +101,20 @@ inline_extension Inline.num (name : String) where
     | .ok name =>
       let st ← HtmlT.state
       match st.getDomainObject? labelDomain name with
-      | none => reportError s!"No label '{name}'"; pure {{<span class="k7-ref-missing">"??"</span>}}
+      | none => reportError s!"No label '{name}'"; pure html%{<span class="k7-ref-missing">??</span>}
       | some obj =>
         let text := (obj.data >>= fun d => (fromJson? (α := LabelData) d).toOption).map (·.text)
         let text := text.getD "??"
         match obj.ids.toArray[0]? >>= st.resolveId with
-        | some link => pure {{<a class="k7-ref" href={{link.relativeLink}}>{{text}}</a>}}
-        | none => pure {{<span class="k7-ref-missing">{{text}}</span>}}
+        | some link => pure html%{<a class="k7-ref" href={link.relativeLink}>{text}</a>}
+        | none => pure html%{<span class="k7-ref-missing">{text}</span>}
 
 inline_extension Inline.missing (name : String) where
   data := toJson name
   traverse _ _ _ := pure none
   toHtml := some fun _ _ data _ => do
     let name := (fromJson? (α := String) data).toOption.getD "?"
-    pure {{<span class="k7-ref-missing" title={{"Référence non résolue : " ++ name}}>"??"</span>}}
+    pure html%{<span class="k7-ref-missing" title={"Référence non résolue : " ++ name}>??</span>}
   toTeX := some fun _ _ _ _ => pure (.raw "\\textbf{??}")
   extraCss := [".k7-ref-missing { color: #b00020; font-weight: bold; }"]
 

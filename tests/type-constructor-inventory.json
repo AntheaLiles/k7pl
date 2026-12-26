@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "scope": "canonical-type-grammar",
+  "status": "inventory-only; does not define concrete type parsing, normalization, or type checking",
+  "normative_source": "spec/Spec/C3/TypeGrammar.lean",
+  "ast_source": "src/K7pl/Language/Syntax.lean",
+  "counts": {
+    "value_types": 15,
+    "computation_types": 6,
+    "session_types": 8,
+    "total": 29
+  },
+  "strata": [
+    {
+      "category": "value-type",
+      "lean_type": "ValueType",
+      "productions": [
+        [
+          "base",
+          "b"
+        ],
+        [
+          "located",
+          "@_n V"
+        ],
+        [
+          "unit",
+          "1"
+        ],
+        [
+          "tensor",
+          "V ⊗ V"
+        ],
+        [
+          "sum",
+          "⊕ᵢ Vᵢ"
+        ],
+        [
+          "vector",
+          "Vec n V"
+        ],
+        [
+          "arena",
+          "Arena V"
+        ],
+        [
+          "capability",
+          "Cap ρ"
+        ],
+        [
+          "graded",
+          "!ᵣ V"
+        ],
+        [
+          "unrestricted",
+          "Uε C"
+        ],
+        [
+          "existsType",
+          "∃ α. V"
+        ],
+        [
+          "mu",
+          "μα. V"
+        ],
+        [
+          "always",
+          "□ V"
+        ],
+        [
+          "eventually",
+          "◇ V"
+        ],
+        [
+          "next",
+          "○ V"
+        ]
+      ]
+    },
+    {
+      "category": "computation-type",
+      "lean_type": "ComputationType",
+      "productions": [
+        [
+          "effectful",
+          "Fε V"
+        ],
+        [
+          "linearArrow",
+          "V ⊸ C"
+        ],
+        [
+          "withFamily",
+          "&ᵢ Cᵢ"
+        ],
+        [
+          "universal",
+          "∀ α. C"
+        ],
+        [
+          "nu",
+          "να. C"
+        ],
+        [
+          "next",
+          "○ C"
+        ]
+      ]
+    },
+    {
+      "category": "session-type",
+      "lean_type": "SessionType",
+      "productions": [
+        [
+          "endSession",
+          "End"
+        ],
+        [
+          "send",
+          "V ⊗ S"
+        ],
+        [
+          "receive",
+          "V ⊸ S"
+        ],
+        [
+          "select",
+          "⊕{ℓᵢ : Sᵢ}"
+        ],
+        [
+          "offer",
+          "&{ℓᵢ : Sᵢ}"
+        ],
+        [
+          "next",
+          "○ S"
+        ],
+        [
+          "always",
+          "□ S"
+        ],
+        [
+          "eventually",
+          "◇ S"
+        ]
+      ]
+    }
+  ],
+  "explicitly_separate": [
+    {
+      "category": "grade",
+      "lean_type": "Grade",
+      "note": "Four-component annotation, not a ValueType/ComputationType/SessionType constructor."
+    },
+    {
+      "category": "effect",
+      "lean_type": "Effect",
+      "note": "Algebraic plus level-indexed temporal component; not a type-stratum constructor."
+    },
+    {
+      "category": "type-argument",
+      "lean_type": "TypeArgument",
+      "note": "Tagged union of value, computation and session type arguments; not an additional production."
+    }
+  ],
+  "limitations": [
+    "The inventory records abstract normative productions and their current Lean AST constructor names only.",
+    "It does not specify concrete token spellings, precedence, delimiters, abbreviations, binder scope, or normalization.",
+    "It does not claim that any type parser, elaborator, or type checker exists.",
+    "Abbreviations such as ◇C, @_n C and !ℓA are not counted as new productions, following TypeGrammar.lean."
+  ]
+}

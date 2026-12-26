@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: review-spec
 description: Revoir une section de la spécification k7pl sur les plans conceptuel, formel, interchapitres et épistémique, sans la modifier.
 ---

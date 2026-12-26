@@ -81,7 +81,7 @@ krun --definition src/k/.build/kompiled tests/examples/add.k7
 
 To also run the export to Lean, the proofs and the
 Verso exposition, with `klean` `kframework==7.1.337`
-and Lean `v4.34.0`:
+and Lean `v4.36.0`:
 
 ```sh
 make formal-chain

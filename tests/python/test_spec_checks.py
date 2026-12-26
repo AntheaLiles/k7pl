@@ -241,6 +241,17 @@ def test_croise_selftest_passes():
     assert not failures_of()
 
 
+def test_cross_chapter_fix_constructor_requires_grammar_and_c2_rule():
+    from spec_checks import cross_check
+
+    grammar = r"\mathbf{fix}\;v"
+    rule = r"\mathbf{fix}\;f"
+    formula_for = lambda label: rule if label == "eq:regle-fix" else ""
+    assert cross_check.cross_chapter_missing(grammar, formula_for) == []
+    assert cross_check.cross_chapter_missing("", formula_for) == ["Fix"]
+    assert cross_check.cross_chapter_missing(grammar, lambda label: "") == ["Fix"]
+
+
 def test_unknown_typing_rule_is_declared_or_fails(patched):
     """A rule absent from the EXPECTED table must surface as a failure (no silent coverage)."""
     from spec_checks import cross_check
