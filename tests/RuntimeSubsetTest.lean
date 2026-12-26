@@ -36,4 +36,19 @@ theorem sample_is_well_typed : HasType sample .int := sample_typed
 #guard configSuccessor? sampleConfiguration ==
   some { computation := .add (.integer 1) (.integer 5), memory := (), trace := () }
 
+private def bad : Expr := .add (.boolean false) (.integer 1)
+
+#guard classify? sample == some .int
+#guard classify? bad == none
+#guard classify? (.select (.boolean true) (.integer 7) bad) == none
+#guard classify? (.select (.boolean true) (.integer 7) (.boolean true)) == none
+#guard successor? (.select (.boolean false) bad sample) == some sample
+#guard successor? (.select (.boolean true) sample bad) == some sample
+#guard successor? (.select (.lessThan (.integer 1) (.integer 2)) sample bad) ==
+  some (.select (.boolean true) sample bad)
+#guard evaluate (.select (.boolean false) bad sample) == some (.integer 6)
+#guard evaluate bad == none
+#guard evaluate (.add (.integer 9223372036854775807) (.integer 1)) ==
+  some (.integer 9223372036854775808)
+
 end RuntimeSubsetTest

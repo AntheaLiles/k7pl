@@ -15,7 +15,11 @@ export const pilots = [
     fairness: "weak per RunStep(f)",
     bounds: "FibreA=0, FibreB=1, PC0=0, PC1=1, Ready/Waiting/Terminated",
     typeOK: "typed fields, Fin 2 fibres, two program counters",
-    constants: ["Fibres = {FibreA, FibreB}", "AllowSuspend = FALSE", "AllowTerminate = FALSE"],
+    constants: [
+      "Fibres = {FibreA, FibreB}",
+      "AllowSuspend = FALSE",
+      "AllowTerminate = FALSE",
+    ],
     switches: ["FairPerFibre", "AllowStarvation"],
     safety: ["TypeOK", "NoStall", "NoTerminatedFibreExecutes"],
   },
@@ -29,7 +33,11 @@ export const pilots = [
     fairness: "weak for GossipAB, DeliverAB, GossipBA and DeliverBA",
     bounds: "UpdateA, UpdateB, four sets encoded as pairs of membership bits",
     typeOK: "each Boolean pair denotes a subset of Updates",
-    constants: ["InitialA = {UpdateA}", "InitialB = {UpdateB}", "NetworkConnected = TRUE"],
+    constants: [
+      "InitialA = {UpdateA}",
+      "InitialB = {UpdateB}",
+      "NetworkConnected = TRUE",
+    ],
     switches: ["RequireFairDelivery", "UnsafeOverwriteMerge"],
     safety: ["TypeOK", "AllIssuedUpdatesRetained"],
   },
@@ -76,7 +84,10 @@ export function tlcResult(log: string, invariant?: string) {
   const start = /Checking (?:([\d,]+) branches of )?temporal properties/;
   const match = start.exec(log);
   check(match, "missing TLC liveness start");
-  const finish = log.indexOf("Finished checking temporal properties", match.index);
+  const finish = log.indexOf(
+    "Finished checking temporal properties",
+    match.index,
+  );
   check(finish >= 0, "unfinished TLC liveness");
   const pass = "Model checking completed. No error has been found.";
   check(!log.includes("Error:") && log.includes(pass, finish), "TLC failed");
@@ -90,7 +101,8 @@ export function tlcResult(log: string, invariant?: string) {
 
 export function veilResult(log: string, invariant: string) {
   const safety = /No violation \(explored ([\d,]+) states\)/g;
-  const live = /No liveness violation \(checked 1 properties, explored ([\d,]+) product states\)/g;
+  const live =
+    /No liveness violation \(checked 1 properties, explored ([\d,]+) product states\)/g;
   const s = [...log.matchAll(safety)];
   const l = [...log.matchAll(live)];
   const v = [...log.matchAll(/Violation: (.+)/g)];
@@ -132,7 +144,9 @@ export function replay(log: string, veil: boolean, scheduler: boolean) {
     }
     if (scheduler) {
       const zero = veil ? "{0 ↦ PC0, 1 ↦ PC0}" : "(FibreA :> 0 @@ FibreB :> 0)";
-      const ready = veil ? "{0 ↦ Ready, 1 ↦ Ready}" : '(FibreA :> "Ready" @@ FibreB :> "Ready")';
+      const ready = veil
+        ? "{0 ↦ Ready, 1 ↦ Ready}"
+        : '(FibreA :> "Ready" @@ FibreB :> "Ready")';
       equal(fields.get("fibreStatus"), ready, "fibreStatus");
       equal(fields.get("pc"), zero, "pc");
       equal(fields.get("terminatedAtPc"), zero, "terminatedAtPc");
@@ -141,7 +155,10 @@ export function replay(log: string, veil: boolean, scheduler: boolean) {
       equal(fields.get("stalled"), veil ? flag : flag.toUpperCase(), "stall");
     } else {
       const names = ["replicaA", "replicaB", "outAB", "outBA"];
-      const bits = [["aa", "ab"], ["ba", "bb"], ["outABA", "outABB"], ["outBAA", "outBAB"]];
+      const bits = [["aa", "ab"], ["ba", "bb"], ["outABA", "outABB"], [
+        "outBAA",
+        "outBAB",
+      ]];
       const expected = [
         !ab && i === 2 ? "B" : "A",
         ab && i === 2 ? "A" : "B",
@@ -153,7 +170,11 @@ export function replay(log: string, veil: boolean, scheduler: boolean) {
           equal(fields.get(bits[j][0]), String(value === "A"), bits[j][0]);
           equal(fields.get(bits[j][1]), String(value === "B"), bits[j][1]);
         } else {
-          equal(fields.get(names[j]), value ? `{Update${value}}` : "{}", names[j]);
+          equal(
+            fields.get(names[j]),
+            value ? `{Update${value}}` : "{}",
+            names[j],
+          );
         }
       }
     }
@@ -230,7 +251,10 @@ function verifySource(p: Pilot) {
     check(tla.includes("pc = [f \\in Fibres |-> 0]"), "initial pc");
     check(tla.includes("pc \\in [Fibres -> {0, 1}]"), "pc type");
     check(src.includes("enum ProgramCounter = {PC0, PC1}"), "pc enum");
-    check(src.includes("enum FibreStatus = {Ready, Waiting, Terminated}"), "status");
+    check(
+      src.includes("enum FibreStatus = {Ready, Waiting, Terminated}"),
+      "status",
+    );
     check(src.includes("fibre := Fin 2"), "fibre bound");
   }
 }
@@ -311,7 +335,10 @@ async function record(dir: string) {
     solver: JSON.parse(read("scripts/ci/cvc5-provenance.json")),
     models,
   };
-  await Deno.writeTextFile(dir + "/metadata.json", JSON.stringify(meta, null, 2));
+  await Deno.writeTextFile(
+    dir + "/metadata.json",
+    JSON.stringify(meta, null, 2),
+  );
   const sums = [];
   for (const name of names) {
     sums.push(await digest(dir + "/" + name) + "  " + name);
@@ -342,7 +369,11 @@ async function compare(tlc: string, veil: string, out: string) {
   equal(meta.run, identity(), "CI run and commits");
   equal(meta.veil, revision("veil"), "Veil");
   equal(meta.cvc5, revision("cvc5"), "CVC5 wrapper");
-  equal(meta.solver, JSON.parse(read("scripts/ci/cvc5-provenance.json")), native);
+  equal(
+    meta.solver,
+    JSON.parse(read("scripts/ci/cvc5-provenance.json")),
+    native,
+  );
   check(read(v(native)).includes("libcvc5"), "missing native CVC5 archive");
   const inventory = t("TLC-PROFILES.json");
   equal(read(inventory), read("models/TLC-PROFILES.json"), "registry");
@@ -367,7 +398,9 @@ async function compare(tlc: string, veil: string, out: string) {
       check(rows.length === 1 && rows[0].module === p.module, id);
       const row = rows[0];
       equal(row.kind, positive ? "positive" : "negative", id);
-      if (row.kind === "negative") equal(row.expectedInvariant, p.invariant, id);
+      if (row.kind === "negative") {
+        equal(row.expectedInvariant, p.invariant, id);
+      }
       const file = t(row.label + ".log");
       const log = read(file);
       const result = tlcResult(log, positive ? undefined : p.invariant);
@@ -380,7 +413,9 @@ async function compare(tlc: string, veil: string, out: string) {
         id,
         tlc: result,
         log_sha256: await digest(file),
-        veil: positive ? model.verdict : { actions: model.actions, invariant: p.invariant },
+        veil: positive
+          ? model.verdict
+          : { actions: model.actions, invariant: p.invariant },
         verdicts_match: true,
       });
     }
@@ -391,16 +426,21 @@ async function compare(tlc: string, veil: string, out: string) {
     tlc_profiles_manifest_sha256: await digest(inventory),
     tlc_tool_sha256: read(t("tla2tools.jar.sha256")).trim(),
     overall_match: true,
-    scope: "Finite verdicts and replayed witnesses only. No bisimulation claim.",
+    scope:
+      "Finite verdicts and replayed witnesses only. No bisimulation claim.",
   };
   await Deno.mkdir(out, { recursive: true });
-  await Deno.writeTextFile(out + "/comparison.json", JSON.stringify(report, null, 2));
+  await Deno.writeTextFile(
+    out + "/comparison.json",
+    JSON.stringify(report, null, 2),
+  );
   console.log("TLC and Veil agree on " + profiles.length + " profiles");
 }
 
 if (import.meta.main) {
   const [mode, dir, veil, out] = Deno.args;
   if (mode === "record" && dir) await record(dir);
-  else if (mode === "compare" && dir && veil && out) await compare(dir, veil, out);
-  else throw new Error("record DIR | compare TLC_DIR VEIL_DIR OUTPUT_DIR");
+  else if (mode === "compare" && dir && veil && out) {
+    await compare(dir, veil, out);
+  } else throw new Error("record DIR | compare TLC_DIR VEIL_DIR OUTPUT_DIR");
 }

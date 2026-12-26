@@ -344,24 +344,83 @@ theorem progress {expression : Expr} {ty : ValueType}
               rcases conditionStep with ⟨conditionNext, step⟩
               exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
 
-/--
-For a well-typed expression, every successful executable successor is justified
-by the relational small-step semantics. The typing premise is essential: the
-executable function is intentionally partial on ill-typed expressions.
--/
+private theorem liftSuccessor {child source next : Expr} (wrap : Expr → Expr)
+    (ih : ∀ {e}, successor? child = some e → Step child e)
+    (lift : ∀ {e}, Step child e → Step source (wrap e))
+    (h : (successor? child).map wrap = some next) : Step source next := by
+  cases eq : successor? child with
+  | none => simp [eq] at h
+  | some e =>
+      rw [eq] at h
+      have same : wrap e = next := Option.some.inj h
+      rw [← same]
+      exact lift (ih eq)
+
+/-- Every returned successor has a derivation, including on untyped inputs. -/
+theorem successor_sound {expression next : Expr}
+    (result : successor? expression = some next) : Step expression next := by
+  induction expression generalizing next with
+  | integer n => simp [successor?] at result
+  | boolean b => simp [successor?] at result
+  | add left right il ir =>
+      cases left with
+      | integer n =>
+          cases right with
+          | integer m =>
+              simp [successor?] at result
+              cases result
+              exact .addRoot n m
+          | _ => exact liftSuccessor (Expr.add (.integer n)) ir (Step.addRight n) result
+      | _ => exact liftSuccessor (fun e => .add e right) il Step.addLeft result
+  | lessThan left right il ir =>
+      cases left with
+      | integer n =>
+          cases right with
+          | integer m =>
+              simp [successor?] at result
+              cases result
+              exact .lessThanRoot n m
+          | _ => exact liftSuccessor (Expr.lessThan (.integer n)) ir (Step.lessThanRight n) result
+      | _ => exact liftSuccessor (fun e => .lessThan e right) il Step.lessThanLeft result
+  | select condition yes no ic _ _ =>
+      cases condition with
+      | boolean b =>
+          cases b <;> simp [successor?] at result <;> cases result
+          · exact .selectFalse
+          · exact .selectTrue
+      | _ => exact liftSuccessor (fun e => .select e yes no) ic Step.selectCondition result
+
+/-- Agreement for the fixed left-to-right strategy, including stuck terms. -/
+theorem successor_iff {e next : Expr} :
+    successor? e = some next ↔ Step e next :=
+  ⟨successor_sound, successor_complete⟩
+
+/-- The typed corollary retained for clients of the first prototype. -/
 theorem successor_sound_of_typed {expression next : Expr} {ty : ValueType}
-    (typed : HasType expression ty)
+    (_typed : HasType expression ty)
     (result : successor? expression = some next) :
-    Step expression next := by
-  rcases progress typed with value | ⟨candidate, step⟩
-  · cases value with
-    | integer n => simp [successor?] at result
-    | boolean b => simp [successor?] at result
-  · have candidateResult := successor_complete step
-    have same : some next = some candidate := result.symm.trans candidateResult
-    have nextEq : next = candidate := Option.some.inj same
-    cases nextEq
-    exact step
+    Step expression next := successor_sound result
+
+/-- Partial classifier of the four K lexemes. A missing result denotes
+an expression with no ground IntType or BoolType classification. -/
+def classify? : Expr → Option ValueType
+  | .integer _ => some .int
+  | .boolean _ => some .bool
+  | .add a b =>
+      if classify? a = some .int ∧ classify? b = some .int then some .int else none
+  | .lessThan a b =>
+      if classify? a = some .int ∧ classify? b = some .int then some .bool else none
+  | .select c a b =>
+      if classify? c = some .bool ∧ classify? a = classify? b then classify? a else none
+
+/-- A derivation in the fragment determines the classifier's answer. -/
+theorem classify_complete {e : Expr} {ty : ValueType} (h : HasType e ty) :
+    classify? e = some ty := by
+  induction h with
+  | intLit _ | boolLit _ => rfl
+  | add _ _ il ir | lessThan _ _ il ir => simp [classify?, il, ir]
+  | select _ _ _ ic ia ib =>
+      simp [classify?, ic, ia, ib]
 
 /--
 The configuration envelope used by the normative sequential semantics is
