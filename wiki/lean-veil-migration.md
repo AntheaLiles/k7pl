@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Complete migration plan: Lean 4.36, Veil, and K7PL verification
 
-**Status (live checkpoint, 2026-12-25):** P0, P1 and P2 are closed on their recorded evidence; P3/P4 are partial and not CI-validated; P5–P10 remain open. The latest code-level full CI inspected is [51839468446](https://github.com/AntheaLiles/k7pl/actions/runs/51839468446), on code head f2565eef96724f6ca041db23487c47f00c749361, and it failed in Lean implementation, root kernel replay, Python audit, Verso and downstream gates. See the [critical Lean 4 opportunity review](lean4-opportunity-review.md) and the live checkpoint at the end of this file.  
+**Status (live checkpoint, 2026-12-26):** P0, P1 and P2 are closed on recorded evidence. P3 and P4 remain open and materially incomplete: the frontend has a structural reader and inventories, not a contextual parser/elaborator; runtime semantics cover only an experimental arithmetic/Boolean subset. P5 has a validated Veil 2.0 TLA-03 pilot (positive safety, weak-fairness liveness and expected negative counterexample), while the other model families/profiles remain on TLC. P7 now has formal semantics included in the blocking aggregate `CI OK` gate, but the workflow still contains transitional K/KLean/TLC paths. P6 and P8–P10 remain open. Latest validated head: `0d801254e601f334152fd455d826087cf977576e`; CI run [51942046982](https://github.com/AntheaLiles/k7pl/actions/runs/51942046982) completed successfully, including Lean 4.36 implementation/tests/lint/axiom audits, root kernel replay, proofs workspace, Verso/PDF, TLC, Veil TLA-03 and TLC/Veil differential verdict checks. This validates the current slice only, not the migration completion contract.  
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
 **Baseline commit:** ede6d3654900e3050f554a983d0c9eb54395bb57  
@@ -718,3 +718,30 @@ Two independent failures still prevented the verification aggregate and the TLC/
 2. The Lean implementation build reached the new `SurfaceTest` root but rejected shorthand constructor patterns in the test file. The patterns are now fully qualified, and the nested `mul` head assertion was corrected from child index 1 to index 2. `lake lint` itself passed after the 32 field docstrings were added.
 
 These two corrections are staged for the next run. The differential evidence job remains unexecuted; the separate TLC and Veil artifacts are not being described as a completed differential proof.
+
+
+## Validated integration checkpoint — 2026-12-26, PR head 0d801254
+
+The latest pull-request CI run [51942046982](https://github.com/AntheaLiles/k7pl/actions/runs/51942046982) completed with conclusion **success** on source head `0d801254e601f334152fd455d826087cf977576e`. The run's relevant verification jobs all completed successfully:
+
+- Lean 4.36 implementation: every maintained Lean file built; tests, lint and axiom audits passed.
+- Root workspace: sandboxed Lake kernel replay passed.
+- `proofs/`: maintained proof workspace built under Lean 4.36.
+- `spec/`: Verso specification, B/C/D prototypes, axiom audits, HTML/TeX rendering, navigation validation and LuaLaTeX PDF compilation passed.
+- TLC: D01, R9 and all registered TLA-01..16 profiles passed their expected outcomes.
+- Veil 2.0: the TLA-03 positive safety profile passed, weak-fairness liveness passed, and the negative starvation control produced the expected `NoStall` counterexample.
+- TLC/Veil differential gate: the positive safety/liveness verdicts and expected negative control matched. This is verdict-level evidence only; it is not trace equivalence, simulation or bisimulation.
+- Security, REUSE, OSV, actionlint, zizmor, gitleaks, Python and Deno controller/tooling checks passed.
+
+The run also validates the recent frontend regression fix for CRLF and escaped strings in the parity corpus. It does **not** close P3: there is still no contextual surface parser, macro expansion, binder resolution, complete type parser or core elaborator. Nor does it close P4: `ExperimentalSubset` remains explicitly limited to integer/Boolean literals, addition, integer comparison and conditional selection. P5 remains partial because only TLA-03 has a Veil implementation and differential evidence; TLA-01..02 and TLA-04..16, plus the 40-profile migration matrix, have not been ported to Veil. P6 refinement relations remain unproved/unreviewed. K/KLean and TLC therefore remain active migration oracles and must not be removed.
+
+### Immediate next sequence
+
+1. **P3 — contextual frontend:** freeze the surface grammar obligations and resolve the normative C5 delimiter contradiction before claiming conformance for the disputed parenthesized-calculation case. Implement the located contextual parser in small, traceable slices; keep unsupported constructs as explicit located diagnostics. Add independent reader differential tests and parser fixtures before broadening elaboration.
+2. **P4 — semantic vertical slice:** extend the arithmetic/Boolean fragment only after specifying its boundary, then establish both directions of correspondence between relational and executable semantics (including successor soundness, not only completeness). Add typing preservation/progress only where the fragment's assumptions are explicit. Do not extrapolate these results to the full 50-constructor language.
+3. **P5 — model migration:** use TLA-03 as the validated integration template; port the remaining model families and profiles incrementally, preserving exact positive/negative expectations, fairness, stuttering, simultaneous-update semantics and machine-readable evidence. Differential agreement is a migration check, not a refinement proof.
+4. **P6 — refinement:** define and discharge per-family abstraction/refinement obligations before presenting Veil properties as properties of the concrete K7PL semantics.
+5. **P7 — CI assurance:** retain the blocking aggregate gate and test impact routing, skipped-job logic, cancellation and event coverage. Do not call P7 complete while active K/TLC-specific paths and transitional dependencies remain.
+6. **P8–P10:** continue documentation/licence/open-work disposition and final cutover only after their stated evidence gates are met.
+
+**No migration phase beyond the explicitly evidenced sub-tasks is closed by this CI run.**
