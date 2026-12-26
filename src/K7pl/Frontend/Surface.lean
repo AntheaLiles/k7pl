@@ -49,12 +49,15 @@ inductive Expr where
 
 /-- The located surface expression forest and independent layer refusals. -/
 structure Program where
+  /-- Top-level surface expressions in source order. -/
   expressions : Array Expr
+  /-- Layer-inclusion diagnostics retained from the structural reader. -/
   layerDiagnostics : Array Diagnostic
   deriving Repr, BEq
 
 /-- A located delimiter tree before context-sensitive layer validation. -/
 structure StructuralProgram where
+  /-- Top-level expressions before contextual layer validation. -/
   expressions : Array Expr
   deriving Repr, BEq
 
