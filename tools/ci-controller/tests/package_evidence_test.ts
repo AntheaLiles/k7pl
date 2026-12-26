@@ -20,7 +20,7 @@ async function fixture(
     const rel of [
       "lexicon/lexicon.k",
       "lexicon/models/native-boundary.k",
-      "src/k/.build/generated/check_k_examples.py",
+      "src/k/.build/generated/example-results.json",
       "src/k/Makefile",
       "tests/examples/add.k7",
       "tests/examples/select.k7",

@@ -45,11 +45,13 @@ export async function observations(paths: string[]): Promise<Observation[]> {
 }
 
 export async function lexemes(root: string, krun: string, scratch: string): Promise<void> {
-  const cases = new Map([
-    ["add.k7", "6"],
-    ["select.k7", "3"],
-  ]);
-  const paths = [...cases.keys()].map((name) => `${root}/tests/examples/${name}`);
+  const source = await Deno.readTextFile(`${root}/src/k/.build/generated/example-results.json`);
+  const cases = new Map<string, string>(Object.entries(JSON.parse(source)));
+  const dir = `${root}/tests/examples`;
+  const files = [...Deno.readDirSync(dir)].filter((e) => e.isFile && e.name.endsWith(".k7"));
+  if (!files.length) throw new Error("empty example corpus");
+  compare("example inventory", [...cases.keys()].sort(), files.map((e) => e.name).sort());
+  const paths = [...cases.keys()].map((name) => `${dir}/${name}`);
   const probes = [
     ["(< 2 1)", "false"],
     ["(select true 7 (+ false 1))", "7"],
@@ -73,7 +75,7 @@ export async function lexemes(root: string, krun: string, scratch: string): Prom
       if (!raw.includes('"k7Add"')) throw new Error(`${label}: no residual addition`);
       compare(label, tokens.map((t) => t.token), ["true", "1"]);
     } else {
-      const sort = expected === "false" ? "Bool" : "Int";
+      const sort = expected === "false" || expected === "true" ? "Bool" : "Int";
       compare(label, [[sort, expected]], tokens.map((t) => [t.sort, t.token]));
     }
     console.log(`PASS K/Lean ${label} => ${expected}`);

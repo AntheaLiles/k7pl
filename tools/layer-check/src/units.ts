@@ -7,7 +7,7 @@
  *
  * In a Verso source, a unit is the body of a fenced code block without a language, inside a
  * `listing` directive (`::::listing (label := "...")`, closed by a line of the same colons).
- * Blocks with a language (`K`, `pythonScript`, ...) are not K7PL text, and inline code spans
+ * Blocks with a language (`K`, `exampleResults`, ...) are not K7PL text, and inline code spans
  * are not read: nothing in their markup says which ones are K7PL.
  */
 

@@ -140,6 +140,10 @@ jobs:
         uses: ./.github/actions/setup-deno
 
       # Formerly run with Deno inside k-smoke; the binary has no test runner.
+      - name: Test the Verso and K extraction contract
+        working-directory: tools/ci-controller
+        run: deno test --allow-read tests/code_artifacts_test.ts
+
       - name: Test the Klean/Lean compatibility shim
         working-directory: tools/ci-controller
         run: deno test --allow-read --allow-write tests/klean_prelude_test.ts
@@ -233,18 +237,15 @@ jobs:
       - name: Record K toolchain
         run: k7pl-ci record-toolchain
 
-      - name: Test Verso executable-code extraction contract
-        run: python3 scripts/ci/test_code_artifact_contract.py
-
       - name: Compile K definition and run examples
-        run: make -C src/k check
+        run: make -C src/k check LAYER_CHECK="k7pl-layer-check"
 
       - name: Compile and exercise the separate K7OS native-boundary profile model
         run: make -C src/k boundary-check OS_BOUNDARY_CHECK="k7pl-ci os-boundary-check"
 
       # The layer checker's unit tests run in the controller-binary job.
       - name: Check the listings and .k7 files against the grammar of the layers
-        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check" PREBUILT_LEXICON=1
+        run: make -C src/k layers-check LAYER_CHECK="k7pl-layer-check"
 
       - name: Install the pinned Klean generator
         run: k7pl-ci install-klean

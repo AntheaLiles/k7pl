@@ -113,7 +113,6 @@ export async function check(args: string[]): Promise<number> {
       verdicts.push(verdict);
       console.log(formatVerdict(verdict));
     }
-    await lexemes(root, krun, scratch);
   } finally {
     await Deno.remove(scratch, { recursive: true });
   }
@@ -137,6 +136,15 @@ export async function check(args: string[]): Promise<number> {
 
 if (import.meta.main) {
   const [command, ...rest] = Deno.args;
+  if (command === "examples") {
+    const scratch = await Deno.makeTempDir({ prefix: "lexemes-" });
+    try {
+      await lexemes(option(rest, "--root", "."), option(rest, "--krun", "krun"), scratch);
+    } finally {
+      await Deno.remove(scratch, { recursive: true });
+    }
+    Deno.exit(0);
+  }
   if (command !== "check") {
     console.error(
       "usage: main.ts check --definition <kompiled> --balance <kompiled> [--krun <krun>] [--kast <kast>] [--root <dir>]",

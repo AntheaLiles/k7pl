@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Lexicon inventory and migration boundaries
 
-This directory contains 14 K source files and this inventory. It is intentionally
+This directory contains 14 K source files, a model README and this inventory. It is intentionally
 retained during the Lean migration. The normative language specification is in
 `spec/`; executable K definitions are migration references, not proof of
 correspondence with the specification.
@@ -38,14 +38,45 @@ the three layer-inclusion codes, four delimiter/string codes, and the historical
 nearest-matching-opener recovery rule. The current Lean tests exercise
 representative historical cases in `tests/FrontendTest.lean`.
 
-This does not yet provide:
-- a canonical AST for the normative value/computation grammar;
-- Surface-to-Core elaboration or a normative typing derivation;
-- a file-driven differential runner over every historical `.k7` fixture;
-- property-based generators, round-trip laws or Plausible integration;
-- a reviewed disposition for every K-only build artefact.
+## Differential contract
 
-## Grammar-count issue to resolve before the canonical AST
+The two passes observe different interfaces. The tree grammar admits six
+parent/child pairs directly. The three crossing productions complete the nine
+pairs for parsing, then report forbidden inclusions in traversal order.
+The stream scanner recognises disabled openers as a unit. The tree scanner
+keeps the semicolon separate. On a mismatched closer the stack reader searches
+for the nearest compatible opener and reports intervening missing closes.
+At EOF it drains the stack from the inside out. Tree parse failure has its own
+outcome. Only the stream reports line sites and related opener locations.
+
+Run `make -C src/k layers-check` from the repository root. The controller
+feeds each file and extracted listing to both implementations and compares
+ordered code/message tuples, stream sites and the lexical classes and spellings
+in the probes. The signed-number probes include doubled signs. The Lean suite
+also generates 108 balanced cases. These checks do not compare arbitrary trees
+node by node. The permissive backslash escape and proposed DLM-004 wording
+follow the K oracle for compatibility. Changes to their normative status
+require a separate specification decision.
+
+## Executable lexemes
+
+Run `make -C src/k check`. Verso exports the expected example values as JSON.
+The controller requires the same filenames in the manifest and example directory
+and checks K and Lean against those values. Additional cases exercise a stuck
+addition, comparison, both lazy branches and addition across signed 64-bit range.
+
+| K declaration | Lean behaviour and limit |
+|---|---|
+| Integer and Boolean values | Values are terminal. Partial classification returns their respective tags. |
+| Addition and comparison | Both require two integers. A stuck operand leaves no result. K strictness permits evaluation of either operand. Lean chooses left first. |
+| Selection | Evaluate only the condition before choosing a branch. Classification separately requires a Boolean guard and matching branch types, including the unchosen branch. |
+
+The successor equivalence theorem concerns the Lean strategy. It cannot
+establish equality of intermediate traces for both K operand orders.
+A large-integer regression alone cannot establish unbounded arithmetic for
+the K backend. The classifier covers only the four lexeme modules.
+
+## Normative grammar counts outside P3
 
 The current normative formula in `spec/Spec/C3/TermGrammar.lean` enumerates
 13 value alternatives and 37 computation alternatives: 50 concrete grammar

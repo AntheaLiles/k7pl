@@ -35,32 +35,7 @@ if ! [[ "$blueprint_rev" =~ ^[0-9a-f]{40}$ ]]; then
   exit 1
 fi
 
-for workspace in . proofs spec/formal-chain; do
-  printf 'leanprover/lean4:%s\n' "$version" > "$workspace/lean-toolchain"
-done
-
-sed -E -i.bak \
-  's#^(  "https://github\.com/(leanprover-community/mathlib4|leanprover/cslib|leanprover/verso)" @ )"v[^"]*"#\1"'"$version"'"#' \
-  lakefile.lean
-rm -f lakefile.lean.bak
-
-python3 - "$blueprint_rev" <<'PY'
-from pathlib import Path
-import re
-import sys
-
-revision = sys.argv[1]
-path = Path("spec/formal-chain/lakefile.lean")
-source = path.read_text(encoding="utf-8")
-pattern = re.compile(
-    r'(^require VersoBlueprint from git "https://github\.com/leanprover/verso-blueprint"@")[0-9a-f]{40}("$)',
-    re.MULTILINE,
-)
-updated, count = pattern.subn(r"\g<1>" + revision + r"\g<2>", source)
-if count != 1:
-    raise SystemExit(f"{path}: expected exactly one immutable VersoBlueprint pin, found {count}")
-path.write_text(updated, encoding="utf-8")
-PY
+deno run --allow-read --allow-write tools/ci-controller/src/bump_lean.ts "$version" "$blueprint_rev"
 
 if [ "$(grep -c "@ \"$version\"" lakefile.lean)" -ne 3 ]; then
   echo "lakefile.lean: expected 3 requirements pinned to $version" >&2

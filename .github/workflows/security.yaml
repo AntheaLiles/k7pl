@@ -45,6 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-deno
       - name: Compare pinned criteria blob IDs with upstream
         run: bash scripts/ci/security_badge_criteria_drift.sh
       - name: Upload drift SARIF to Code Scanning
@@ -85,6 +86,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup-deno
       - name: Audit workflow definitions
         id: zizmor
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
@@ -102,23 +104,7 @@ jobs:
         env:
           SARIF: ${{ steps.zizmor.outputs.output-file }}
         run: |
-          python3 -I - "$SARIF" <<'PY'
-          import json
-          import sys
-
-          with open(sys.argv[1], encoding="utf-8") as stream:
-              sarif = json.load(stream)
-          results = [result for run in sarif["runs"] for result in run["results"]]
-          for result in results:
-              location = (result.get("locations") or [{}])[0].get("physicalLocation", {})
-              uri = location.get("artifactLocation", {}).get("uri", "?")
-              line = location.get("region", {}).get("startLine", "?")
-              print(f"{result.get('ruleId', '?')}: {uri!r}, line {line}")
-          if results:
-              print(f"::error::zizmor reported {len(results)} finding(s), listed above")
-              sys.exit(1)
-          print("zizmor reported no finding.")
-          PY
+          deno run --allow-read="$SARIF" tools/ci-controller/src/zizmor.ts "$SARIF"
 
   gitleaks:
     runs-on: ubuntu-latest

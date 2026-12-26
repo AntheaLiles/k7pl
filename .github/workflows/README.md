@@ -74,7 +74,7 @@ Exemples de chemins (vérifiés avec le classifieur dérivé) :
 | `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` | vérification complète |
 | `scripts/sync_zenodo.py`, `scripts/requirements-zenodo.txt` | vérification complète |
 
-Depuis C2, les surfaces dérivées pilotent l'orchestration : le job `semantics` de `ci.yaml` appelle `k7pl-semantics.yaml` quand l'une des cinq surfaces dérivées est vraie, et `r9-tlc` ne tourne que si `tla_model_check` est vraie. Depuis C3, le classifieur dérivé décide les treize surfaces. `CI OK` exige les mêmes jobs qu'avant (`impact`, `verify`, `reuse`, `commitlint`, `security`, `r9-tlc`) : le workflow sémantique appelé ne le bloque pas, et `r9-tlc` en `skipped` est accepté exactement quand `tla_model_check` est absente.
+Le contrôle `CI OK` exige le succès des contrôles sélectionnés, y compris les contrôles sémantiques. Le contrôleur vérifie aussi le résultat de chaque job requis dans `verify.yaml`. Un job requis ignoré ou annulé bloque la validation. Le rapprochement TLC/Veil compare les profils migrés quand les deux jeux de résultats sont demandés.
 
 Les surfaces se cumulent. Par exemple, une PR modifiant `src/**` et `spec/**` exécute les chaînes Lean et Verso.
 
@@ -82,15 +82,15 @@ Le routage ne dépend pas du préfixe Conventional Commit. Un commit `docs:` ne 
 
 ## Workspaces Lean secondaires
 
-Les workspaces secondaires sont compilés indépendamment du workspace racine :
+Les deux workspaces secondaires ont des conditions de compilation distinctes.
 
 - `proofs/` : le job `proofs-workspace` compile explicitement `K7PLProofs`, la bibliothèque de preuves maintenue. Il ne tente pas de compiler `K7PL2Lean`, qui est générée par l'export K et reste contrôlée dans la chaîne sémantique dédiée. Les changements sous `proofs/` déclenchent `axiom_audit`, transmis à `verify.yaml` pour rendre ce build bloquant via `CI OK`.
-- `spec/formal-chain/` : le job `formal-chain-workspace` compile le workspace Blueprint avec son pin immuable VersoBlueprint. Les changements sous `spec/` déclenchent le build de spécification et donc ce contrôle indépendant.
-- `scripts/ci/check_lean_workspaces.py` vérifie à chaque PR l'égalité des trois toolchains, l'identité des dépendances Git de `proofs/` avec le manifeste racine, puis l'union des dépendances racine et Blueprint dans le manifeste `spec/formal-chain/`. Il vérifie le pin Blueprint contre le manifeste amont du commit exact.
+- Le job de sémantique formelle compile `spec/formal-chain/` après génération des modules KLean.
+- `tools/ci-controller/src/workspaces.ts` vérifie à chaque PR l'égalité des trois toolchains, l'identité des dépendances Git de `proofs/` avec le manifeste racine, puis l'union des dépendances racine et Blueprint dans le manifeste `spec/formal-chain/`. Il vérifie le pin Blueprint contre le manifeste amont du commit exact.
 
 Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique Paperproof et son extracteur ont été retirés en P2.
 
-Le job racine exécute `lake check` sous le sandbox Linux de Lake
+Le job racine exécute `lake check --paranoid` sous le sandbox Linux de Lake
 (`bubblewrap`) : il construit les cibles par défaut du workspace racine et
 rejoue leur export dans le noyau Lean. Le workspace `proofs/` est compilé
 indépendamment ; son `lake check` n'est pas exécuté, car son package local
@@ -109,6 +109,8 @@ d'axiomes ; le dépôt n'a pas encore de séparation stable entre ces deux
 artefacts. Ce point est réévaluable après formalisation d'un contrat
 challenge/solution. [Documentation Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/).
 
+Toute modification des fichiers Lake ou des toolchains des trois workspaces, du registre `models/TLC-PROFILES.json`, de `tests/MigrationOracle.lean`, de `tools/ci-controller/` ou de `tools/layer-check/` déclenche la vérification complète. Cette règle prévaut sur les lignes du tableau ci-dessus.
+
 ## Contrôles invariants
 
 Les contrôles REUSE, Conventional Commits et Security sont exécutés sur toutes les PR via des workflows réutilisables appelés par `ci.yaml`. Ils ne sont pas supprimés par l'analyse d'impact.
@@ -120,7 +122,7 @@ Cette séparation permet à `CI OK` de rester l'unique check obligatoire tout en
 La surface Lean exécute :
 
 ```
-python3 scripts/ci/check_lean_modules.py
+deno run --allow-read tools/ci-controller/src/lean_modules.ts
 lake build K7pl K7plTests
 lake test
 lake lint

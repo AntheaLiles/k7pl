@@ -337,7 +337,7 @@ jobs:
         run: python3 -m pytest tests/python -q
 
       - name: Generate deterministic SPDX 2.3 validation input
-        run: python3 scripts/ci/lake_manifest_to_spdx.py --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
+        run: deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
 
       - name: Validate SPDX 2.3 with spdx-tools
         run: bash scripts/ci/verify_validate_spdx.sh
@@ -448,7 +448,7 @@ jobs:
         run: lake build Spec
 
       # The B/C/D prototypes (tools/prototypes-bcd/) are a non-default lean_lib that `Spec` does not
-      # import. check_lean_modules.py counts their roots as reachable, so this job builds them.
+      # import. lean_modules.ts counts their roots as reachable, so this job builds them.
       - name: Build the B/C/D prototypes
         run: lake build K7plPrototypes
 

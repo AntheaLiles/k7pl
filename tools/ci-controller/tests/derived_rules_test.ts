@@ -248,13 +248,24 @@ Deno.test("spec markdown adds link check to spec surfaces", () => {
   );
 });
 
-Deno.test("proofs paths run the axiom audit, not full (decided D2)", () => {
-  for (
-    const path of ["proofs/archive/KLean/Proof.lean", "proofs/lakefile.lean"]
-  ) {
-    const result = classify([path]);
-    assert(result.surfaces.axiom_audit, path);
-    assert(!result.full && !result.unclassified, path);
+Deno.test("proof sources select the audit, workspace pins select all", () => {
+  const result = classify(["proofs/archive/KLean/Proof.lean"]);
+  assert(result.surfaces.axiom_audit);
+  assert(!result.full && !result.unclassified);
+  const inputs = [
+    "proofs/lakefile.lean",
+    "spec/formal-chain/lean-toolchain",
+    "proofs/lake-manifest.json",
+    "tools/ci-controller/src/derived.ts",
+    "tools/layer-check/src/main.ts",
+    "tests/MigrationOracle.lean",
+    "models/TLC-PROFILES.json",
+    "__proto__",
+    "constructor",
+  ];
+  for (const path of inputs) {
+    const all = classify([path]);
+    assert(all.full && Object.values(all.surfaces).every(Boolean), path);
   }
 });
 

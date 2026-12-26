@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 # SPDX-License-Identifier: CC0-1.0
 
-PYTHON ?= python3
 DENO ?= deno
 KOMPILE ?= kompile
 KRUN ?= krun
@@ -18,20 +17,18 @@ DEFINITION := .build/kompiled
 BOUNDARY_DEFINITION := .build/native-boundary-kompiled
 LAYERS_DEFINITION := .build/layers-kompiled
 BALANCE_DEFINITION := .build/balance-kompiled
-GENERATED_DIR := .build/generated
 K_SOURCE := $(LEXICON)/lexicon.k
 BOUNDARY_SOURCE := $(LEXICON)/models/native-boundary.k
 LAYERS_SOURCE := $(LEXICON)/syntax/refusals.k
 BALANCE_SOURCE := $(LEXICON)/syntax/balance.k
-PYTHON_CHECK := $(GENERATED_DIR)/check_k_examples.py
 EXAMPLES := ../../tests/examples
 KLEAN_OUTPUT := .build/klean-output
 
 .PHONY: all extract-code kompile run-example check boundary-kompile boundary-check layers-kompile balance-kompile layers-check export-lean clean
 all: check boundary-check layers-check
 
-# The K sources live in lexicon/, which the Verso K blocks display. Verso still generates the
-# Python checker under ignored .build/, and checks that every K file of lexicon/ is displayed.
+# The K sources live in lexicon/, which the Verso K blocks display. Verso extracts the
+# expected results into .build/ and checks that every K source is displayed.
 extract-code:
 	cd ../.. && lake exe spec --extract-code-only
 
@@ -43,7 +40,8 @@ run-example: kompile
 	$(KRUN) --definition $(DEFINITION) $(EXAMPLES)/add.k7
 
 check: kompile extract-code
-	$(PYTHON) $(PYTHON_CHECK) --definition "$(DEFINITION)" --examples "$(EXAMPLES)" --krun "$(KRUN)"
+	cd ../.. && lake build migrationOracle
+	cd ../.. && $(LAYER_CHECK) examples --krun "$(KRUN)"
 
 # This separately compiled model is non-normative and is not exported by the default KLean pipeline.
 boundary-kompile:
@@ -69,7 +67,7 @@ balance-kompile:
 # Checks the listings of the specification and the .k7 files with both readers, which must agree,
 # the codes and messages that K emits against annex A, the lexical probes of tests/lexical/ and
 # the glyphs of the reader against the table of chapter 1.
-layers-check: layers-kompile balance-kompile $(if $(PREBUILT_LEXICON),,kompile)
+layers-check: layers-kompile balance-kompile
 	cd ../.. && lake build migrationOracle
 	cd ../.. && $(LAYER_CHECK) check --definition "src/k/$(LAYERS_DEFINITION)" --balance "src/k/$(BALANCE_DEFINITION)" --krun "$(KRUN)" --kast "$(KAST)"
 
