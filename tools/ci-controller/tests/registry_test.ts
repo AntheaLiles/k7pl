@@ -59,6 +59,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   ]);
   assertEquals(byId.get("tla-models")!.impactSurfaces, ["tla_model_check"]);
   assert(byId.get("tla-models")!.excludes.includes("models/veil/"));
+  assert(byId.get("implementation")!.excludes.includes("tests/surface-form-inventory.json"));
   assertEquals(byId.get("veil-models")!.roots, ["models/veil/"]);
   assertEquals(byId.get("veil-models")!.impactSurfaces, ["tla_model_check"]);
   assertEquals(byId.get("veil-models")!.requiredChecks, [
@@ -94,6 +95,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
     { path: "wiki/assurance.md", surfaces: null },
     { path: "src/", surfaces: null },
     { path: "tests/term-constructor-inventory.json", surfaces: null },
+    { path: "tests/surface-form-inventory.json", surfaces: null },
   ]);
   assertEquals(byId.get("implementation")!.readInputs, [
     { path: "tools/SpecExt/IndexCore.lean", surfaces: null },
