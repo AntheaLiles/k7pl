@@ -124,7 +124,7 @@ Deno.test("all 50 constructors retain explicit unknown surface and elaboration m
   const computations = s.split("inductive Computation where", 2)[1] ?? "";
   for (const r of rows) {
     const tag = String(r.tag), ctor = String(r.lean_constructor);
-    assert(constructorInventory.includes(`| ${tag}`) || enum.includes(` ${tag}`), tag);
+    assert(constructorInventory.includes(`| ${tag}`) || constructorInventory.includes(` ${tag}`), tag);
     const block = r.category === "value" ? values : computations;
     assert(block.includes(`| ${ctor} `) || block.includes(`| ${ctor}`), ctor);
   }
