@@ -44,8 +44,8 @@ def delimiterMeaning (position : SyntacticPosition) (delimiter : Delimiter) :
 inductive AtomSigil where
   | hashAttribute
   | label
-  | precondition
-  | postcondition
+  | questionContract
+  | exclamationContract
   deriving Repr, DecidableEq, BEq
 
 /-- Context-sensitive interpretation of an atom head, before macro expansion. -/
@@ -79,10 +79,10 @@ def atomHead? (position : SyntacticPosition) : Expr → Option AtomHead
           else some (.attribute .label (String.ofList rest))
       | '?' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .precondition (String.ofList rest))
+          else some (.attribute .questionContract (String.ofList rest))
       | '!' :: rest =>
           if rest.isEmpty then none
-          else some (.attribute .postcondition (String.ofList rest))
+          else some (.attribute .exclamationContract (String.ofList rest))
       | '@' :: rest =>
           if rest.isEmpty then some (.plain spelling)
           else
