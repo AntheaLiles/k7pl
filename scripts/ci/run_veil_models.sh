@@ -29,7 +29,7 @@ safety_states="$(python3 - "$log_file" <<'PY'
 import re
 import sys
 text = open(sys.argv[1], encoding="utf-8").read()
-match = re.search(r"No violation \\(explored ([0-9,]+) states\\)", text)
+match = re.search(r"No violation \(explored ([0-9,]+) states\)", text)
 if match is None:
     raise SystemExit("positive safety state count missing from Veil output")
 print(match.group(1).replace(",", ""))
@@ -39,7 +39,7 @@ liveness_states="$(python3 - "$log_file" <<'PY'
 import re
 import sys
 text = open(sys.argv[1], encoding="utf-8").read()
-match = re.search(r"No liveness violation \\(checked 1 properties, explored ([0-9,]+) product states\\)", text)
+match = re.search(r"No liveness violation \(checked 1 properties, explored ([0-9,]+) product states\)", text)
 if match is None:
     raise SystemExit("liveness product-state count missing from Veil output")
 print(match.group(1).replace(",", ""))
