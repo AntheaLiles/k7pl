@@ -365,6 +365,8 @@ components:
       - models/K7PLScheduler.tla
       - models/TLA03-FairScheduler.cfg
       - models/TLA03-StarvationControl.cfg
+      - models/TLC-PROFILES.json
+      - scripts/ci/compare_tla_veil_evidence.py
     depends_on: []
     required_checks:
       - veil-model-check
@@ -381,7 +383,13 @@ components:
       - path: models/TLA03-StarvationControl.cfg
         surfaces:
           - tla_model_check
+      - path: models/TLC-PROFILES.json
+        surfaces:
+          - tla_model_check
       - path: scripts/ci/run_veil_models.sh
+        surfaces:
+          - tla_model_check
+      - path: scripts/ci/compare_tla_veil_evidence.py
         surfaces:
           - tla_model_check
     allowed_claim_classes:
