@@ -20,7 +20,7 @@ def tests : List (String × Bool) :=
               expression.headSymbol? == some "add" &&
               match expression with
               | K7pl.Frontend.Surface.Expr.sequence K7pl.Frontend.LayeredText.Delimiter.square items _ =>
-                  items[0]?.map K7pl.Frontend.Surface.K7pl.Frontend.Surface.Expr.headSymbol? == some none &&
+                  items[0]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some none &&
                   items[2]?.map K7pl.Frontend.Surface.Expr.headSymbol? == some (some "mul")
               | _ => false
           | none => false
