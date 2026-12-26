@@ -677,3 +677,14 @@ A machine-readable, deliberately bounded inventory now exists at `tests/surface-
 The inventory explicitly distinguishes structural parsing, lexical recognition, interface-level specification, examples, and concepts that still lack a concrete grammar. It records the elaboration theorem as `under-review/proofsketch` and the square/parenthesis conflict as unresolved. The JSON is CC0 metadata; its test is part of the Python tooling surface, and the Lean implementation component excludes the JSON from Lean-build classification.
 
 This closes only the *inventory/traceability* subtask of P3. It does not close P3: contextual parsing, macro expansion, binding resolution, type parsing, surface-to-core mappings and differential corpus validation remain open.
+
+
+### Final result for run 51930939389
+
+The two long-running independent jobs completed successfully:
+
+- K semantics, K7OS native-boundary checks, Klean export, generated Lean project build and axiom audits all passed; Verso Blueprint rendering and attachment of the checked TLC model/counterexample to the formal-chain evidence also passed.
+- The standalone Verso specification build and PDF compilation passed.
+- Root kernel replay passed.
+
+The run's only blocking failures were the implementation Lean test/lint issues and the Veil liveness elaboration issue described above. Consequently the TLC/Veil differential job was skipped, and the overall run remained failed. The corrections for both failures, plus the P3.1 inventory, are staged for the next run.
