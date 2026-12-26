@@ -21,7 +21,7 @@ def tests : List (String × Bool) :=
               match expression with
               | .sequence .square items _ =>
                   items[0]?.map Expr.headSymbol? == some none &&
-                  items[2]?.map Expr.headSymbol? == some (some "mul")
+                  items[1]?.map Expr.headSymbol? == some (some "mul")
               | _ => false
           | none => false
       | .error _ => false),
@@ -54,7 +54,7 @@ def tests : List (String × Bool) :=
       | .ok program =>
           match program.expressions[0]? with
           | some (.sequence .square items _) =>
-              match items[2]? with
+              match items[1]? with
               | some (.sequence .paren _ _) => true
               | _ => false
           | _ => false
@@ -77,7 +77,7 @@ def tests : List (String × Bool) :=
   | .ok program =>
       match program.expressions[0]? with
       | some (.sequence .square items _) =>
-          match items[2]? with
+          match items[1]? with
           | some (.sequence .paren _ _) => true
           | _ => false
       | _ => false
