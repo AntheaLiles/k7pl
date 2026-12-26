@@ -10,9 +10,9 @@ rules:
   type-enum:
     - 2
     - always
-    # Standard Conventional Commits types, plus the three project types used in the history:
-    # `licensing` (SPDX headers, REUSE, license texts) and `a11y` (accessibility).
-    - [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert, security, licensing, a11y]
+    # Standard Conventional Commits types, plus project types used in the history:
+    # `proof` (formal proof work), `security`, `licensing` and `a11y`.
+    - [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert, security, licensing, a11y, proof]
   # Chapter scopes are written in upper case (for example `C8`).
   scope-case: [2, always, [lower-case, upper-case]]
   # Dependabot writes sentence-case subjects ("Bump …").
