@@ -25,6 +25,27 @@ grep -Fq 'Violation: safety_failure (violates: NoStall)' "$log_file" || {
   exit 1
 }
 
+safety_states="$(python3 - "$log_file" <<'PY'
+import re
+import sys
+text = open(sys.argv[1], encoding="utf-8").read()
+match = re.search(r"No violation \\(explored ([0-9,]+) states\\)", text)
+if match is None:
+    raise SystemExit("positive safety state count missing from Veil output")
+print(match.group(1).replace(",", ""))
+PY
+)"
+liveness_states="$(python3 - "$log_file" <<'PY'
+import re
+import sys
+text = open(sys.argv[1], encoding="utf-8").read()
+match = re.search(r"No liveness violation \\(checked 1 properties, explored ([0-9,]+) product states\\)", text)
+if match is None:
+    raise SystemExit("liveness product-state count missing from Veil output")
+print(match.group(1).replace(",", ""))
+PY
+)"
+
 source_commit="${K7PL_HEAD_SHA:-${GITHUB_SHA:-$(git rev-parse HEAD)}}"
 verification_commit="${GITHUB_SHA:-$(git rev-parse HEAD)}"
 base_commit="${K7PL_BASE_SHA:-unknown}"
@@ -95,7 +116,14 @@ cat > "$evidence_dir/metadata.json" <<EOF
       "deadlock_check": false,
       "fairness": "per-fibre weak fairness of RunStep",
       "expected": {"safety": "pass", "liveness": "pass"},
-      "observed": {"safety": "pass", "liveness": "pass"},
+      "observed": {
+        "safety": "pass",
+        "safety_explored_states": $safety_states,
+        "liveness": "pass",
+        "liveness_explored_product_states": $liveness_states,
+        "transition_count": null,
+        "transition_count_note": "not emitted by the Veil CLI; action-coverage statistics are InfoView-only"
+      },
       "config": "models/TLA03-FairScheduler.cfg",
       "config_sha256": "$positive_cfg_sha"
     },
@@ -106,7 +134,12 @@ cat > "$evidence_dir/metadata.json" <<EOF
       "deadlock_check": false,
       "fairness": "disabled",
       "expected": {"invariant_violation": "NoStall"},
-      "observed": {"invariant_violation": "NoStall"},
+      "observed": {
+        "invariant_violation": "NoStall",
+        "counterexample_trace": "embedded in TLA03Scheduler.log",
+        "explored_state_count": null,
+        "transition_count": null
+      },
       "config": "models/TLA03-StarvationControl.cfg",
       "config_sha256": "$negative_cfg_sha"
     }
