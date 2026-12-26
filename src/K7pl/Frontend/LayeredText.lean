@@ -114,6 +114,11 @@ structure TreeReadResult where
   diagnostics : Array Diagnostic
   deriving Repr, BEq
 
+/-- A structural tree result; phase-layer legality has not been checked. -/
+structure StructuralTreeReadResult where
+  nodes : Array Node
+  deriving Repr, BEq
+
 private def utf8Size (c : Char) : Nat :=
   let n := c.toNat
   if n <= 0x7F then 1 else if n <= 0x7FF then 2 else if n <= 0xFFFF then 3 else 4
@@ -490,9 +495,9 @@ parser that knows whether each delimiter occurs in calculation, binding,
 pattern, or literal position. The legacy `readTree` remains the strict,
 context-free reader and continues to emit the three layer-refusal diagnostics.
 -/
-def readTreeStructure (input : String) : Except ParseFailure TreeReadResult := do
+def readTreeStructure (input : String) : Except ParseFailure StructuralTreeReadResult := do
   let parsed ← parseSequence (tokenizeTree input) 0 none none none false
-  pure { nodes := parsed.nodes, diagnostics := #[] }
+  pure { nodes := parsed.nodes }
 
 private structure OpenFrame where
   delimiter : Delimiter
