@@ -31,7 +31,7 @@ class ConversionTests(unittest.TestCase):
         by_url = {item["package"]["name"]: item["package"]["commit"] for item in packages}
         for package in REAL_MANIFEST["packages"]:
             self.assertEqual(
-                by_url[package["url"].removeprefix("https://").removesuffix(".git").removesuffix(".git")],
+                by_url[package["url"].removeprefix("https://").removesuffix(".git")],
                 package["rev"],
             )
 
@@ -142,7 +142,7 @@ class ConversionTests(unittest.TestCase):
                 }
                 for package in REAL_MANIFEST["packages"]:
                     self.assertEqual(
-                        projected_pins[package["url"].removeprefix("https://")],
+                        projected_pins[package["url"].removeprefix("https://").removesuffix(".git")],
                         package["rev"],
                     )
 
