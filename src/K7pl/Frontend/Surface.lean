@@ -45,7 +45,7 @@ inductive Expr where
   | atom (atomClass : AtomClass) (spelling : String) (span : Span)
   | text (spelling : String) (span : Span)
   | sequence (delimiter : Delimiter) (items : Array Expr) (span : Span)
-  deriving Repr, BEq
+  deriving Repr, BEq, Nonempty
 
 /-- The located surface expression forest and independent layer refusals. -/
 structure Program where
@@ -63,7 +63,7 @@ def Expr.span : Expr → Span
 def Expr.headSymbol? : Expr → Option String
   | .sequence _ items _ =>
       match items[0]? with
-      | some (.atom .symbol spelling _) => some spelling
+      | some (Expr.atom AtomClass.symbol spelling _) => some spelling
       | _ => none
   | _ => none
 
