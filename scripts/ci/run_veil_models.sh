@@ -146,7 +146,8 @@ cat > "$evidence_dir/metadata.json" <<EOF
         "allowSuspend": false,
         "allowTerminate": false
       },
-      "safety_properties": ["NoStall", "NoTerminatedFibreExecutes"],
+      "safety_properties": ["NoStall"],
+      "additional_safety_properties": ["NoTerminatedFibreExecutes"],
       "liveness_properties": [],
       "fairness": "disabled",
       "expected": {"invariant_violation": "NoStall"},
