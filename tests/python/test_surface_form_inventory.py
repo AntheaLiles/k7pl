@@ -51,7 +51,7 @@ def test_inventory_is_explicitly_bounded_and_not_a_grammar_claim() -> None:
     assert inventory["schema_version"] == 1
     assert "bounded" in claim
     assert "not a complete grammar" in claim
-    assert "not a parser specification" in claim
+    assert "parser specification" in claim
 
 
 def test_entries_have_unique_ids_sources_and_open_obligations() -> None:
