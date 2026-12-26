@@ -55,6 +55,23 @@ require verso from git
 /-- Veil 2.0, pinned to a Lean 4.36-compatible immutable revision. -/
 require veil from git "https://github.com/verse-lab/veil" @ "d7f140a3ceb4e979b7be5f22edca87b5e861e5cc"
 
+/--
+Forward Veil's compiled model-checker build script from the root workspace.
+
+Veil's elaborator invokes `lake script run veilModelCheckBuild` without a package
+qualifier. When Veil is a dependency, that command resolves against this root
+package; delegate explicitly to the script owned by the pinned `veil` package.
+-/
+script veilModelCheckBuild (args) do
+  let lake := (← IO.getEnv "LAKE").getD "lake"
+  let result ← IO.Process.output {
+    cmd := lake
+    args := #["script", "run", "veil/veilModelCheckBuild"] ++ args.toArray
+  }
+  IO.print result.stdout
+  IO.print result.stderr
+  return result.exitCode
+
 /-- Implementation of the language (src/). -/
 @[default_target]
 lean_lib K7pl where
