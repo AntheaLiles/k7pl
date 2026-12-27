@@ -876,12 +876,17 @@ rend cette exigence tenable est le traitement _algébrique_ des effets. Un effet
 calcul pur, avec sa théorie équationnelle ; il n'est pas une propriété ambiante à défaire. La pureté n'a donc rien à
 recouvrer, puisqu'elle n'a rien perdu.
 
-Deux conséquences suivent de ce choix, et elles se lisent partout dans la suite. La première est que les trois foncteurs
-sont des _inclusions_ et non des rétractions : on monte vers le libre en oubliant une contrainte, on ne descend pas vers
-le pur en capturant quelque chose. La seconde est que la charge de la preuve change de camp. Dans la lecture inverse, la
-démonstration porterait sur la modalité : qu'elle capture bien _toute_ la pureté. Ici, la démonstration porte sur un
-point : ajouter une opération ne détruit rien de ce qui était acquis, ce que la théorie des effets algébriques établit,
-et ce que ce document n'a donc pas à refaire.
+Les inclusions visées portent sur les règles structurelles.
+Le passage du linéaire à l'affine admet l'affaiblissement, celui de l'affine au cartésien ajoute la contraction.
+L'ordre change pour les effets. La couche 3 ne porte ni les opérations de la couche 2 ni ses entrelacements.
+La flèche vers le calcul de processus concerne la traduction de chaque fragment.
+
+Une extension conservative doit préserver et refléter les égalités sur le fragment initial.
+Chez Hyland, Plotkin et Power, les injections canoniques dans une somme de théories de Lawvere
+peuvent identifier des morphismes distincts (§3, après le théorème 3) {cite "hylandCombiningEffects2006"}[].
+Si les équations d'une théorie identifient tous les termes de même sorte, la somme peut perdre les distinctions
+de l'autre théorie. Ce contre-exemple porte sur la somme, sans préjuger de la construction graduée.
+Pour chaque extension de K7PL, la fidélité des transports et leur compatibilité avec les effets restent à établir.
 
 ::::k7table (label := "tab:sedimentation") (align := "lZ{1.05}lZ{0.87}Z{1.08}")
 :::caption
@@ -920,21 +925,16 @@ $`\pi_{\mathbb{U}}^{-1}(\{1\})`, images réciproques de singletons de $`\mathbb{
 ci-dessus ; les modalités de type du chapitre 3 sont, elles, des intervalles, que la table ne liste pas et dont ces
 trois fragments sont des cas particuliers.
 
-Deux lectures s'y ajoutent, qui ne se voient pas au premier passage et dont le reste du document se sert. La première
-est que la sédimentation ne fait pas qu'_ordonner_ des garanties : elle _accueille_ ce que la couche supérieure refuse.
-Ce qui n'entre par aucune des trois portes de terminaison ne disparaît pas du langage, il descend en couche 2 comme
-effet ou comme processus. C'est cette lecture de recours qui rend la stratification utile au programmeur, et non
-seulement au métathéoricien : la couche inférieure n'est pas un fragment dégradé, c'est le lieu où va ce qui ne se
-prouve pas plus haut.
+La sédimentation offre un recours au programmeur.
+Un calcul dont la terminaison reste hors de portée en couche 3 peut être reformulé en effet ou en processus
+de couche 2. Il doit alors satisfaire les obligations de productivité propres aux observations attendues.
+Une boucle silencieuse ne les satisfait pas par simple changement de couche.
 
-La seconde tient dans la quatrième colonne, et elle porte plus loin qu'une correspondance. Les algèbres initiales
-$`\mu F` sont en couche 3, les coalgèbres terminales $`\nu F` en couche 2 : _l'axe de sédimentation est l'axe de
-polarité_. La couche ne dit donc pas seulement quelles règles structurelles sont admises, elle dit si l'on est du côté
-inductif ou du côté coinductif, et par conséquent laquelle des deux garanties duales, terminaison ou productivité, est
-celle qu'on doit établir. Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) en fait le paramètre d'un
-théorème unique plutôt que d'en écrire deux, et le chapitre 4 (§{num "sec:c4-echelle-locale"}[]) en tire son vocabulaire
-d'exécution. Une limite s'y lit du même coup : la couche 1 n'est ni $`\mu` ni $`\nu`, et l'axe de polarité ne court donc
-que sur deux des trois couches.
+La polarité concerne deux couches.
+Les algèbres initiales $`\mu F` éclairent la terminaison en couche 3.
+Les coalgèbres terminales $`\nu F` éclairent la productivité en couche 2.
+Le schéma {num "thm:progression_polarisee"}[] vise une présentation commune des deux garanties.
+La couche 1 impose ses propres contraintes d'usage linéaire.
 
 Une voie reste ouverte du côté de la construction. Cette table présente la sédimentation comme une _lecture_ : trois
 fragments d'une même catégorie, reliés par des inclusions fidèles. Elle pourrait recevoir une _construction_ : la

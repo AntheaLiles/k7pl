@@ -629,11 +629,12 @@ disponible puisque $`0 \le \omega`) et de produits binaires ($`\otimes` restrein
 $`c_{\omega,\omega}`, la somme y étant absorbante). La formalisation corrigée rappelée ci-dessus établit précisément que
 cette structure satisfait les lois d'une catégorie cartésienne.
 
-Deux statuts se distinguent ici, et les confondre serait se dénigrer. Que les foncteurs d'inclusion entre fragments
-soient fidèles est immédiat, vérifiable sur la construction. Que la catégorie de co-Kleisli du grade absorbant soit
-authentiquement cartésienne n'est pas assumé non plus : cela suit de la définition de catégorie linéaire retenue
-ci-dessus, dont la preuve est publiée et dont des formulations équivalentes sont établies {cite "SCHALK"}[],
-{cite "biermanWhatCategoricalModel1995"}[].
+La fidélité des inclusions entre fragments exige l'injectivité sur chaque ensemble de morphismes.
+Les inclusions de règles décrites ci-dessous en motivent la construction sur les dérivations.
+Elles laissent à établir la préservation des identités, de la composition et de la dénotation.
+La structure cartésienne au grade absorbant pose une question distincte.
+Les modèles de logique linéaire fournissent le cadre de comparaison {cite "SCHALK"}[]
+{cite "biermanWhatCategoricalModel1995"}[]. Son application au grade absorbant dépend des lois de l'exponentielle.
 
 Ce que ce document assume est le théorème de cohérence proprement dit (celui qui garantit que les diagrammes construits
 à partir des isomorphismes naturels commutent), et il l'assume comme le fait la littérature primaire dont il reprend les

@@ -4648,6 +4648,37 @@
    "urldate": "2025-05-07",
    "volume": "7"
   },
+  "hylandCombiningEffects2006": {
+   "date": "2006",
+   "doi": "10.1016/j.tcs.2006.03.013",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "1-3",
+   "pages": "70--99",
+   "persons": {
+    "author": [
+     {
+      "first": "Martin",
+      "last": "Hyland",
+      "lineage": ""
+     },
+     {
+      "first": "Gordon",
+      "last": "Plotkin",
+      "lineage": ""
+     },
+     {
+      "first": "John",
+      "last": "Power",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Combining Effects: Sum and Tensor",
+   "type": "article",
+   "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/17919624/Hyland_Plotkin_ET_AL_2006_Combining_Effects_Sum_and_Tensor.pdf",
+   "volume": "357"
+  },
   "ieeeIEEEStandardFloatingPoint2019": {
    "date": "2019-07-22",
    "doi": "10.1109/IEEESTD.2019.8766229",
