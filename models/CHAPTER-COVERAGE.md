@@ -364,22 +364,28 @@ changes are not validated by this 40-profile run. The source-head CI run for
 \`a173e227...\` is [41311344952](https://github.com/AntheaLiles/k7pl/actions/runs/41311344952),
 pending at last observation.
 
-### 4.7.2 Current TLA-08 snapshot/overlay extension — pending TLC
+### 4.7.2 TLA-08 snapshot/overlay extension
 
-**Current manifest:** 48 profiles (21 positive, 27 negative). The eight profiles below were added with `K7PLForkJoinSnapshot.tla` after the historical 40-profile run. They have not yet been executed by TLC; the expected properties below are configuration declarations, not observed results.
+Local execution on 2026-12-27 with Deno 2.9.8 and TLC 2.19 (release 1.7.4, one worker) matched the 48 declared outcomes. The positive rows show generated / distinct states and depth. Negative rows report the first invariant violation and search depth, with exploration stopped at that point.
 
-| Profile | Kind | Intended bounded check | Status |
+| Profile | Kind | Intended bounded check | Local result |
 |---|---|---|---|
-| `tla08-snapshot-overlay` | positive | Two branches read from a common snapshot, write disjoint overlays, merge without lost updates, preserve branch-local causal order, and resume the parent after the union frontier | Pending TLC |
-| `tla08-vmap-zero` | positive | Empty branch vector joins with an empty result vector and no closure use | Pending TLC |
-| `tla08-vmap-one` | positive | Single branch produces one indexed result; a linear capture is used at most once | Pending TLC |
-| `tla08-shared-read-control` | negative | `SnapshotIsolation` must be violated when a branch reads the sibling's write through shared mutable memory | Pending TLC |
-| `tla08-write-overlap-control` | negative | `NoWriteOverlap` must be violated when both branches write the same location | Pending TLC |
-| `tla08-early-join-snapshot` | negative | `JoinRequiresAllBranches` must be violated when the parent resumes before all branches complete | Pending TLC |
-| `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Pending TLC |
-| `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Pending TLC |
+| `tla08-snapshot-overlay` | positive | Two branches read from a common snapshot, write disjoint overlays, merge without lost updates, preserve branch-local causal order, and resume the parent after the union frontier | 72 / 58, depth 10 |
+| `tla08-vmap-zero` | positive | Empty branch vector joins with an empty result vector and no closure use | 4 / 4, depth 4 |
+| `tla08-vmap-one` | positive | Single branch produces one indexed result; a linear capture is used at most once | 7 / 7, depth 7 |
+| `tla08-shared-read-control` | negative | `SnapshotIsolation` must be violated when a branch reads the sibling's write through shared mutable memory | Named violation, depth 5 |
+| `tla08-write-overlap-control` | negative | `NoWriteOverlap` must be violated when both branches write the same location | Named violation, depth 4 |
+| `tla08-early-join-snapshot` | negative | `JoinRequiresAllBranches` must be violated when the parent resumes before all branches complete | Named violation, depth 3 |
+| `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Named violation, depth 4 |
+| `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Named violation, depth 4 |
 
-The first 48-profile attempt, run [51867982409](https://github.com/AntheaLiles/k7pl/actions/runs/51867982409), failed before TLC could evaluate the eight new profiles: the config parser rejected sequence-valued constant assignments. REUSE also reported a missing SPDX header on the design note. Both issues were corrected in the next head; run [51868775888](https://github.com/AntheaLiles/k7pl/actions/runs/51868775888) is pending. No semantic counterexample was produced by those eight profiles in the failed attempt.
+[Run 52032016349](https://github.com/AntheaLiles/k7pl/actions/runs/52032016349) failed before exploration because a conjunct was missing in `ForkTokenConsumedOnce`. The repaired positive profiles also check `LocalView` at both locations and `NoPrematureStop` before the parent continuation. The latter requires an enabled action, without excluding infinite stuttering. Three local mutations of the two-branch profile independently confirmed sensitivity. Reading the base instead of an own write broke `LocalView`, disabling join broke `NoPrematureStop`, and reversing the two result slots broke `ResultOrder`.
+
+Reproduce from the repository root with the verified jar from the CI workflow and an absolute jar path.
+
+```sh
+deno run --allow-read --allow-write --allow-run=java,sha256sum tools/ci-controller/src/tla_model_check.ts --model-dir models --tlc-jar "$PWD/tla2tools.jar" --evidence tla-model-check-evidence
+```
 
 The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. The model represents each branch-local view as the common base plus a separate write overlay; the overlay is the candidate `Delta_i`, while the computed view is the branch-local post-state. It does not resolve the source's current overloading of `mu_i` between the judgement's state slot and the commentary's write description. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
 
@@ -389,8 +395,7 @@ Do not assign TLA-17+ identifiers merely to expand the directory. The
 highest-value next work is to strengthen the contracts and observable
 transitions already present:
 
-1. Validate the new TLA-08 snapshot/overlay profiles on the current 48-profile
-   manifest. Then reconcile the bounded candidate with the C4 macro rules,
+1. Reconcile the bounded candidate with the C4 macro rules,
    H1–H3 and `U_ε` closure-sharing proof. A TLC result is not source-level
    correspondence evidence.
 2. The candidate TLA-12 interleaving between event handling, revocation and

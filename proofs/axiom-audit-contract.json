@@ -347,6 +347,57 @@
       "name": "K7PL.Proofs.Metatheory.preservesInvariant",
       "axioms": [],
       "role": "finite multi-step invariant preservation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.project_branches",
+      "axioms": [],
+      "role": "projection of finite interleavings to independent paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.schedule_branches",
+      "axioms": [],
+      "role": "witness schedule for independent finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.join_reachable_iff",
+      "axioms": [],
+      "role": "join predicate reachability for independent slots"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.fold_merged",
+      "axioms": [
+        "propext"
+      ],
+      "role": "disjoint fold preserves writes and untouched locations"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.merged_eq_fold",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "uniqueness of the pointwise merged arena"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.merge_perm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "permutation independence of a separated merge"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.same_value_write",
+      "axioms": [],
+      "role": "equal post-states can conceal conflicting writes"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.snapshot_join_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "finite independent paths with a separated snapshot join"
     }
   ]
 }

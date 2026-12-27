@@ -7,6 +7,8 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Status:** Candidate design — not normative.
 
+The [checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-decomposition-and-checked-fragment) gives the Lean and bounded results and their assumptions.
+
 ## Status and scope
 
 This note proposes a small-step refinement of the existing `parallel` and `vmap` macro rules. It is a candidate for analysis and bounded demonstration, not an accepted semantic change, a proof, or a claim that the current memory model is sound.
@@ -51,7 +53,7 @@ A join is enabled only if the branch write overlays satisfy the source memory-me
 
 where the write supports of all `Delta_i` are pairwise disjoint. Each `Delta_i` records the locations written and their resulting values, including same-value writes; it must not be reconstructed solely as a difference between `mu_0` and `mu_i`. If disjointness is not derivable from the typing rules, the join rule is not justified; it must not silently overwrite conflicting writes.
 
-The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. The resumed parent frontier is the union of the branches' terminal frontiers, so every post-join event is causally after every completed branch.
+The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. With no branches the parent retains the pre-fork frontier. Otherwise take the union of terminal frontiers as predecessors, retaining the inherited frontier for a silent branch. If a frontier must consist only of maximal events, remove dominated predecessors after union. The bounded profiles exercise the empty vector and emitting branches. The mixed silent/emitting case remains open.
 
 The join transition is administrative (`int`). It resumes the parent with the pair of branch results for `parallel`, or the vector of results in original index order for `vmap`.
 
@@ -94,7 +96,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 
 ### Bounded model obligations
 
-Extend TLA-08 with branch-local computations, a common base arena, overlays, a fork/join frame, indexed results, event occurrence identities, and causal frontiers. At minimum, exercise:
+TLA-08 now includes a single frame with indexed results, overlays and causal frontiers. The full set of required cases follows. See the [bounded results](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension) for the subset exercised.
 
 - two branches with disjoint writes and reads from the common snapshot;
 - a read/write overlap and a write/write conflict (either prove untypable or expose the missing guard);

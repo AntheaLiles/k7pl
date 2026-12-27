@@ -9,8 +9,8 @@ organised by theoretical domain, not by the language name:
 - `Grades/`: usage intervals, specification/implementation grade correspondence,
   the implementation's structural modes, and its `ℕ∞` budget contract.
 - `Structural/`: separation properties over the implementation's actual finite memory ranges.
-- `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation.
-- `Metatheory/`: generic multi-step closure and invariant preservation.
+- `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation, and a candidate snapshot merge for separated writes.
+- `Metatheory/`: generic multi-step closure, invariant preservation and finite interleavings of independent branches.
 
 The root modules `Grades.lean`, `Structural.lean`, `Memory.lean` and
 `Metatheory.lean` are the human-facing domain index. No `K7PL/` source

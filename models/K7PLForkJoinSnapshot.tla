@@ -74,12 +74,15 @@ WriteLoc(b) ==
 
 ReadLoc(b) == IF b = "Left" THEN "y" ELSE "x"
 
+BranchView(b, loc) ==
+    IF overlay[b][loc] # NoWrite
+    THEN overlay[b][loc]
+    ELSE InitialMemory[loc]
+
 ReadValue(b) ==
     IF UnsafeSharedRead
     THEN sharedMemory[ReadLoc(b)]
-    ELSE IF overlay[b][ReadLoc(b)] # NoWrite
-         THEN overlay[b][ReadLoc(b)]
-         ELSE InitialMemory[ReadLoc(b)]
+    ELSE BranchView(b, ReadLoc(b))
 
 MergeValue(loc) ==
     IF "Left" \in Branches THEN
@@ -267,6 +270,17 @@ TypeOK ==
     /\ parentEventEmitted \in BOOLEAN
     /\ parentFrontier \subseteq NodeIds
 
+\* The scripted read targets a sibling location. Check the entire local
+\* view independently against the branch program counter, including own writes.
+LocalView ==
+    \A b \in Branches, loc \in Locations:
+        BranchView(b, loc) =
+            (IF pc[b] >= 2 /\ loc = WriteLoc(b) THEN 1 ELSE InitialMemory[loc])
+
+\* CHECK_DEADLOCK is off for the intended terminal state. Detect stuck
+\* prefixes explicitly, including the empty fork. No fairness is assumed.
+NoPrematureStop == parentEventEmitted \/ ENABLED Next
+
 SnapshotIsolation ==
     \A b \in Branches:
         reads[b] # NoRead => reads[b] = InitialMemory[ReadLoc(b)]
@@ -286,7 +300,7 @@ JoinRequiresAllBranches ==
 ForkTokenConsumedOnce ==
     /\ (forkToken <=> (forked /\ ~parentResumed))
     /\ (parentSuspended <=> forkToken)
-    parentResumed => forked
+    /\ (parentResumed => forked)
 
 ResultOrder ==
     parentResumed =>

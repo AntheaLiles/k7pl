@@ -14,6 +14,8 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- Chapitre 4, PR #352. La lecture des règles de fourche et jointure distingue l’état final et les écritures de chaque branche. La séparation des écritures reste une obligation de preuve.
+
 - Passe rédactionnelle de la spécification (PR #334, pré-audit du 1er novembre 2026, lots arbitrés par l'autrice) : un résumé de l'ouvrage en tête de la spécification (`Spec.lean`), sur les trois exigences fondatrices (performance bas niveau native et parallèle ; sûreté de la mémoire sans ramasse-miettes ni comptage de références ; résilience), la vérification formelle y étant un moyen et non une exigence.
 - Conclusion générale « APOGOMÈNES » (`Spec.Conclusion`), incluse après le chapitre 7, en écho aux « PROLÉGOMÈNES » du chapitre 1 (PR #334, lot A2).
 - Chapitre 3, proposition `thm:echange_contraction` (état `under-review`, sans évidence, obligation ouverte) : la condition d'échange écrite au niveau des modes (PR #334, arbitrage de l'autrice).
