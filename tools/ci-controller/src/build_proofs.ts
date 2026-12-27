@@ -112,6 +112,7 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Memory.Snapshot.snapshot_join_iff",
   "K7PL.Proofs.Memory.Snapshot.write_origin",
   "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
+  "K7PL.Proofs.Memory.Snapshot.Witness.handoff_overlap",
 ] as const;
 
 /**

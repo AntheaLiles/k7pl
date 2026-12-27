@@ -411,6 +411,14 @@
         "propext"
       ],
       "role": "exclusive initial grants and local write discipline imply separated deltas"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.Witness.handoff_overlap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive ownership along one hand-off path permits overlapping write histories"
     }
   ]
 }

@@ -131,7 +131,7 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | --- | --- | --- |
 | Initial evidence audit and plan | Published | PR #352 documentation |
 | Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
-| L1.1 — LTS contract | In progress. Rule mapping audited. The execution policy remains open. | [Checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-decomposition-and-checked-fragment) and [TLA-08 results](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension). Lean relates independent finite paths and disjoint snapshot joins. Initial exclusivity and local permission laws still need source derivations. |
+| L1.1 — LTS contract | In progress. Rule mapping audited. The execution policy remains open. | [Checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-decomposition-and-checked-fragment) and [TLA-08 results](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension). Lean relates independent finite paths and disjoint snapshot joins. A checked hand-off witness separates instantaneous ownership from historical separation. Initial exclusivity and local permission laws still need source derivations. |
 | L1.1 — source correspondence | Open | Prove local write instrumentation, closure sharing, event identity, causal projection and primitive erasure. Specify process completion, residual messages and environment closure. |
 | L1.2 onward | Not started | Awaiting L1.1 completion |
 | L2–L7 | Not started | Awaiting dependencies and review |

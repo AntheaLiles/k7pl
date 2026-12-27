@@ -3,3 +3,4 @@
 import Memory.CapabilityOwnership
 import Memory.EntityRef
 import Memory.SnapshotJoin
+import Memory.SnapshotWitness
