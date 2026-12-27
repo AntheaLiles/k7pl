@@ -824,6 +824,7 @@
   },
   "aghaFoundationActorComputation1997": {
    "date": "1997-01",
+   "doi": "10.1017/S095679689700261X",
    "journaltitle": "Journal of Functional Programming",
    "langid": "english",
    "number": "1",
@@ -4571,6 +4572,7 @@
   },
   "hoareCommunicatingProcesses1978": {
    "date": "1978-08",
+   "doi": "10.1145/359576.359585",
    "journaltitle": "Communications of the ACM",
    "langid": "english",
    "number": "8",
@@ -5624,6 +5626,7 @@
   },
   "lamportTemporalLogicActions1994": {
    "date": "1994-05",
+   "doi": "10.1145/177492.177726",
    "journaltitle": "ACM Transactions on Programming Languages and Systems",
    "langid": "english",
    "number": "3",
@@ -8287,6 +8290,7 @@
   },
   "tarskiLatticeFixpoint1955": {
    "date": "1955",
+   "doi": "10.2140/pjm.1955.5.285",
    "journaltitle": "Pacific Journal of Mathematics",
    "langid": "english",
    "number": "2",
@@ -8721,7 +8725,12 @@
    "volume": "7"
   },
   "wilkeAlternatingTreeAutomata": {
+   "date": "2001",
+   "doi": "10.36045/bbms/1102714178",
+   "journaltitle": "Bulletin of the Belgian Mathematical Society - Simon Stevin",
    "langid": "english",
+   "number": "2",
+   "pages": "359--391",
    "persons": {
     "author": [
      {
@@ -8732,8 +8741,9 @@
     ]
    },
    "title": "Alternating Tree Automata, Parity Games, and Modal μ-Calculus",
-   "type": "misc",
-   "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf"
+   "type": "article",
+   "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf",
+   "volume": "8"
   },
   "xieConaturalNumbersForm2025": {
    "booktitle": "Proceedings of the 10th {{ACM SIGPLAN International Workshop}} on {{Type-Driven Development}}",
