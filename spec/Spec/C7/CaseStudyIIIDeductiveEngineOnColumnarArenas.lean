@@ -32,12 +32,19 @@ nouvelles jusqu'à saturation. C'est le cas d'emploi canonique d'un moteur dédu
 auto-applicable : le compilateur de K7PL construit lui-même un graphe de dépendances en Phase 2, et rien n'interdirait
 qu'il l'interroge de cette façon.
 
-La composition est celle que le chapitre 4 décrit, et aucune pièce n'y est nouvelle. Les arêtes connues occupent une
-arène de couche 1, deux colonnes de sommets dans la disposition du théorème {num "thm:isomorphisme_memoire"}[].
-L'analyse est un acteur de couche 2, qui reçoit les faits, calcule et répond aux requêtes. Le calcul lui-même est un
-$`\mathbf{fix}` de couche 3 sur le type des relations, dont la hauteur finie tient au nombre fini de sommets. Le
-théorème {num "thm:terminaison_lfp"}[] en donne la terminaison sans qu'aucune annotation soit écrite, la fonction de
-dérivation étant monotone par construction.
+L'étude décrit une requête du fragment positif de Datalog. Elle ne postule ni une extension de la
+syntaxe de K7PL ni la disponibilité d'un compilateur de règles. La réalisation envisagée combine une
+arène colonnaire de couche 1, un acteur de couche 2 et une itération de couche 3. Son admission au
+titre de {num "thm:terminaison_lfp"}[] demande de vérifier les hypothèses pour ce domaine précis.
+
+Soient $`V` l'ensemble fini des sommets et $`E \subseteq V \times V` les arêtes. Les faits forment
+une partie de $`V \times V` ordonnée par inclusion, avec l'ensemble vide pour minimum. On part de
+$`R_0 = E` et l'on pose $`R_{i+1} = R_i \cup (R_i \circ E)`, où le produit ajoute une arête à droite.
+Chaque témoin de composition subsiste lorsque la relation croît. Chaque tour strict ajoute au moins
+un couple. Il y a donc au plus $`|V|^2 - |E|` tours stricts, auxquels peut s'ajouter le contrôle de stabilité.
+Par induction sur les tours, chaque couple produit décrit un chemin non vide. Réciproquement, la
+relation stable contient les arêtes et se ferme par prolongement, donc contient tout chemin non vide.
+Un sommet n'est accessible depuis lui-même que s'il appartient à un cycle.
 
 Cette étude met en tension deux exigences que les deux premières n'opposaient pas. La couche 1 pose l'allocation en
 $`O(1)` comme norme ; or une itération à point fixe fait croître ses relations à chaque tour, et la taille finale n'est
@@ -48,27 +55,23 @@ l'amortissement suppose une réallocation dont le coût se répartit, or il n'y 
 et ce qui croît est son taux de remplissage et non sa taille. Ce n'est pas l'allocation qui croît, c'est le taux de
 remplissage. La borne d'espace est donc statique et le budget de temps se lit en nombre de tours, que la hauteur majore.
 
-Une seconde tension, moins soluble, se rapporte au chapitre 3. L'évaluation semi-naïve exige de distinguer à chaque tour
-les faits nouveaux des anciens, ce qui suppose de conserver deux versions de la même relation. Sous une discipline
-linéaire stricte, cette conservation serait une duplication interdite ; c'est la lecture graduée qui la permet, la
-relation de travail portant un grade non contraint tant qu'elle demeure interne au point fixe, et redevenant linéaire à
-la sortie. Le passage de l'un à l'autre est une coercion et non une exception, mais il se signale : c'est le point de
-cette étude où le système gradué fait un travail qu'un système linéaire strict ne ferait pas.
+Pour cette règle linéaire, l'évaluation semi-naïve {cite "bancilhonRamakrishnan1986"}[] peut ne prolonger
+que les découvertes du tour précédent. Les prolongements des faits plus anciens sont déjà dans la
+relation. Une table à ajout seul peut repérer les faits récents par deux indices, en figeant la borne
+supérieure au début du tour. Les ajouts ne deviennent des entrées qu'au tour suivant. Il n'est donc
+pas nécessaire de copier toute la relation pour distinguer l'ancien du nouveau.
 
-Ce que cette étude n'établit pas doit être dit aussi. Elle ne comporte aucune mesure : le nombre de tours effectif sur
-un graphe réel, la localité des accès en régime semi-naïf, le coût de la coercion, et ces trois grandeurs décideront de
-la praticabilité. La négation stratifiée, absente ici, changerait le tableau sans le rompre : une règle qui conclut de
-l'_absence_ d'un fait n'est pas monotone, mais une requête dont les négations se stratifient s'évalue strate par strate,
-chacune relevant du théorème {num "thm:terminaison_lfp"}[] : c'est le corollaire {num "thm:terminaison_strates"}[],
-proposé et non démontré. Le compilateur découpe la requête en strates, et refuse celle dont une dépendance cyclique
-traverse une négation (`ERR-TER-002`).
+Cette représentation soulève une question de typage précise. Peut-on lire une tranche figée tout
+en écrivant dans une plage disjointe, puis réunir les droits au tour suivant ? Il reste à typer ce
+protocole dans K7PL. Le besoin d'une conversion entre grades dépend de cette représentation.
+La borne sur les tours ne mesure ni les accès à l'index, ni la localité, ni le coût d'une conversion.
+Une expérience sur des graphes synthétiques peut compter les accès sans établir la latence du moteur
+sur une arène réelle.
 
-Aucun mécanisme nouveau n'a dû être introduit dans ces études : elles n'ont fait que composer ce qui existait, ce qui
-est la preuve la plus convaincante que ce document puisse offrir que la sédimentation annoncée au chapitre 1 n'était pas
-qu'une image. Deux réserves l'accompagnent. Trois combinaisons ne prouvent pas qu'une combinatoire tienne partout :
-d'autres, non examinées, pourraient révéler des frictions qu'aucun chapitre n'a anticipées. Et les garanties de
-performance avancées ci-dessus sont des conséquences de propriétés énoncées plus haut (arènes en $`O(1)`, _diffing_
-borné), non des mesures : ce document raisonne sur ce que le système de types garantit, il n'a chronométré aucun rendu.
+La négation stratifiée relève de {num "thm:terminaison_strates"}[], encore à démontrer. La preuve
+ci-dessus concerne uniquement les ensembles de faits positifs, sans multiplicité ni annotation de
+provenance. Une représentation plus riche demanderait son propre ordre et son propre argument de
+terminaison.
 
 La distance est ainsi parcourue entre quatre postulats et un programme qui s'exécute : d'un jugement unique à la
 catégorie qui l'interprète, au système de types qui en tire ses conséquences, aux automates qui l'exécutent, à la

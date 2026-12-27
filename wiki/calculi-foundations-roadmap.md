@@ -9,6 +9,8 @@ Reference date: 2026-12-25
 Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.  
 Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A, as analysed in the report. This roadmap preserves the report's statuses; it does not turn a resemblance into a demonstrated inheritance.
 
+See the [claim matrix](calculi-specification-evidence.md) for checked fragments. A compound action remains open when only part has been delivered. The [PR checklist](https://github.com/AntheaLiles/k7pl/pull/352) separates partial results from their parent actions.
+
 ## Treatment rules
 
 - **Constitutive:** state the lineage, fragment, inherited properties and limits.
@@ -21,7 +23,7 @@ Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A
 ## Priority 1 — The three poles
 
 ### λ-calculus — constitutive
-- [ ] Name the reference calculus for the pure fragment (simply typed, System F, or another justified choice).
+- [x] Name the reference calculus for the pure fragment (simply typed, System F, or another justified choice). C1 limits the simply typed comparison to the monomorphic value/return/application fragment after erasure.
 - [ ] State β-reduction, capture-avoiding substitution and inherited properties (confluence, normalisation, safety); distinguish what must be reproved under grading and concurrency.
 - [x] Cite Church from a primary source.
 - [ ] **Required demonstration:** compare Lévy–Longo and Böhm tree equality with Lassen's eager normal-form bisimilarity; establish a definition and discriminating examples of observational equivalence for layer 3.
@@ -29,14 +31,14 @@ Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A
 ### π-calculus — constitutive
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
 - [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
-- [ ] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately.
+- [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
 - [ ] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
 - [ ] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
 - [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
-### Modal μ-calculus — functionally constitutive, theoretically absent
+### Modal μ-calculus — property logic under review
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
-- [ ] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
+- [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
 - [ ] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
 - [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
 - [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
@@ -115,8 +117,8 @@ Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A
 - [ ] **Required demonstration:** graphical proof of a composition of join/session patterns and a coherence check.
 
 ### Quantum calculi — out of scope
-- [ ] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.
-- [ ] No direct demonstration.
+- [x] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.
+- [x] Record the exclusion of a direct quantum demonstration.
 
 ## Process calculi and neighbouring models
 
@@ -124,8 +126,8 @@ Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A
 - [ ] Cite Fournet–Gonthier; explain the cost of exhaustive coverage, matching cost and locality; distinguish join reflection from macro homoiconicity.
 - [ ] **Required demonstration:** exhaustive join example, determinism proof/check, matching-cost measurement and comparison with join receive.
 
-### Psi-calculi — constitutive as a claimed instance
-- [ ] List instance conditions as verified/in progress/open; do not present the instance as established before verification.
+### Psi-calculi — partial borrowing, instance unproved
+- [x] List instance conditions as verified/in progress/open; do not present the instance as established before verification. See the [sort obligations](calculi-specification-evidence.md#sort-obligations).
 - [ ] **Required demonstration:** mechanised minimal instance and effective inheritance of bisimulation/congruence, or a counterexample to a missing condition.
 
 ### Session calculi — constitutive
@@ -203,8 +205,8 @@ Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A
 - [ ] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
 - [ ] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
 - [ ] For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link.
-- [ ] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.
-- [ ] Do not present this PR as a completed implementation: it opens the programme of specification corrections and demonstrations.
+- [x] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.
+- [x] Do not present this PR as a completed implementation: it opens the programme of specification corrections and demonstrations.
 
 ## Explicitly out of scope
 

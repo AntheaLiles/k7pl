@@ -84,7 +84,7 @@ C4 defines the process metalanguage and cites CHAM/Join. The K7PL translation re
 
 Still required: fix source and target fragments; define adequacy on complete configurations; separate simulations from equivalences; assess all five Gorla criteria independently; provide constructor-level proofs/counterexamples; limit Böhm/Lévy–Longo/Lassen comparisons to a declared observation and evaluation strategy.
 
-Missing primary-source notice: Gorla (2010), *Towards a Unified Approach to Encodability and Separation Results for Process Calculi*, DOI [10.1016/j.ic.2010.05.002](https://doi.org/10.1016/j.ic.2010.05.002).
+At baseline the missing notice was Gorla (2010), *Towards a Unified Approach to Encodability and Separation Results for Process Calculi*, DOI [10.1016/j.ic.2010.05.002](https://doi.org/10.1016/j.ic.2010.05.002).
 
 ### L3 — Sessions and process calculi
 
@@ -112,18 +112,22 @@ Potential missing sources:
 
 ### L7 — Boundaries and consolidation
 
-C1 already resolves the principal μ, Π/π and classical/quantum-linear-logic distinctions. C4 uses μ for arena state and τ for effect trace; future LTS notation must avoid overloading τ as a silent action. The bibliography has 283 entries in both `references.json` and generated `SpecBib.lean`; the prose index had incorrectly stated 254. Wadler 2012 is cited in C3 and must not remain classified as uncited.
+C1 already resolves the principal μ, Π/π and classical/quantum-linear-logic distinctions. C4 uses μ for arena state and τ for effect trace; future LTS notation must avoid overloading τ as a silent action. The initial bibliography had 283 entries in both `references.json` and generated `SpecBib.lean`; the prose index had incorrectly stated 254. Wadler 2012 is cited in C3 and must not remain classified as uncited.
 
 Still required: resolve residual notation collisions, reconcile bibliography decisions, add only primary references used by a specific passage, regenerate SpecBib with the repository generator, and produce the calculus × chapter × status × evidence matrix.
 
-## 4. Bibliography and CI correction
+## 4. Initial bibliography and CI correction
 
 The branch's C3/GradedSystem source contains a three-line citation to Girard's 1987 linear-logic paper, explicitly caveated as historical context rather than a direct genealogy for every graded system. The Stage C audit test's historical pin was refreshed while retaining its independent interface assertions.
 
 The branch's `TypingRules.lean` adds Levy (1999) and Moggi (1991) anchors for the CBPV/effects distinction and a bounded Kozen (1983) μ-calculus context. Its concluding `Par` prose is now qualified: static independence is the design target, while the derivation from the typing rules and the spatial-capability premises remain open. No typing rule or selected interface signature changed; the source pin was refreshed.
 
-The statement inventory now includes `def:lts-k7pl` as a companion definition, not a theorem; the expected inventory counts and classification table were updated. The bibliography prose count is corrected from 254 to 283. The stale decision classifying Wadler 2012 as uncited is removed because C3/ValueConstraints cites it. No reference was added or removed from `references.json`, so `tools/SpecBib.lean` is not regenerated or edited.
+The statement inventory now includes `def:lts-k7pl` as a companion definition, not a theorem; the expected inventory counts and classification table were updated. The bibliography prose count is corrected from 254 to 283. The stale decision classifying Wadler 2012 as uncited is removed because C3/ValueConstraints cites it. That initial pass did not change bibliography entries.
 
 ## 5. Evidence rule
 
 Every claim must identify its exact source passage, the primary publication result it uses, the difference between that published model and K7PL, its formal or experimental artefact, acceptance criterion and limits. Documentation is not proof; a citation is not a transferred theorem; a bounded model check is not an unbounded proof.
+
+## 5. Follow-up against the specification
+
+The [claim matrix](calculi-specification-evidence.md) supersedes the baseline for the passages revised in C1, C3, C4, C6 and C7. Gorla (2010) and Bancilhon and Ramakrishnan (1986) are now cited and the generated bibliography contains 285 entries. The positive call-graph case has synthetic operation counts, without runtime claims for K7PL. The interpreter statement now specifies the direction of the conditional implication. Its proof remains under review.

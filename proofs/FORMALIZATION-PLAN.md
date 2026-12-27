@@ -39,7 +39,7 @@ La classification distingue :
 
 ## Composition du périmètre d'assurance
 
-Le contrat suit 64 déclarations de domaine sur 79 au total. Les neuf modules de la PR #352 ajoutent trente-quatre résultats au périmètre initial.
+Le contrat suit 92 déclarations de domaine sur 107 au total. Les quatorze modules de la PR #352 ajoutent soixante-deux résultats au périmètre initial.
 
 | Nature | Déclarations exposées | Nombre | Portée |
 |---|---|---:|---|
@@ -49,11 +49,16 @@ Le contrat suit 64 déclarations de domaine sur 79 au total. Les neuf modules de
 | Fourche et jointure | 3 résultats sur les chemins, 5 sur les instantanés, 2 sur les droits et 1 contre-exemple | 11 | Modèle indépendant paramétré par une relation locale |
 | Découpe et autorisation | 3 résultats sur les plages, 6 sur les usages et les écritures, 2 témoins | 11 | Arène abstraite et projection des usages de C3 |
 | Traces causales | 5 résultats sur l’ordre et la frontière, 4 sur les extensions linéaires, 3 sur les préfixes | 12 | Identités locales à une fourche sans communication |
+| Historique causal | `Metatheory/CausalHistory` | 10 | Journal conservé, prédécesseurs explicites |
+| Jonctions et sortes | `Metatheory/ProcessBoundaries` | 4 | Deux contre-exemples et deux propriétés locales |
+| Substitution | `Grades/ValueSubstitution` | 5 | Valeurs sans lieur de C3 et cas conditionnel de retour |
+| Accessibilité | `Metatheory/CallGraph` | 5 | Relations booléennes finies, règle positive linéaire |
+| Modalités | `Metatheory/FiniteModal` | 4 | Chemins finis, état terminal explicite |
 
-Le total `12 + 4 + 14 + 11 + 11 + 12 = 64` décrit le périmètre d'audit, pas un décompte
+Le total `12 + 4 + 14 + 11 + 11 + 12 + 10 + 4 + 5 + 5 + 4 = 92` décrit le périmètre d'audit, pas un décompte
 de théorèmes de sûreté K7PL établis. Les ré-expositions augmentent la
 traçabilité de l'assurance ; les quatre résultats définitionnels ne sont pas
-des preuves de raffinement ; les quarante-huit autres restent limités à leurs
+des preuves de raffinement ; les soixante-seize autres restent limités à leurs
 modèles et hypothèses explicites.
 
 ## Dépendances théoriques
@@ -172,24 +177,24 @@ dépendance du modèle Lean.
 La prochaine tranche CI devrait fournir deux niveaux d'assurance distincts :
 
 1. **Contrôle de domaine autonome :** compiler `K7PLProofs` seul, extraire les
-   64 déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
+   92 déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
    `#print axioms` en matching exact. La sélection doit être dérivée du
    contrat maître `axiom-audit-contract.json` et échouer si un nom manque ou
    apparaît en double ; elle ne doit ni dupliquer la politique d'axiomes ni
    l'assouplir. L'évidence publiée doit porter explicitement le scope
    « domaine » et ne pas être présentée comme l'audit complet du paquet.
 2. **Contrôle d'intégration complet :** conserver le pipeline K → KLean,
-   compiler les trois bibliothèques, puis exécuter l'audit exact des 79
+   compiler les trois bibliothèques, puis exécuter l'audit exact des 107
    déclarations et le packaging de la formal-chain/Blueprint. C'est ce niveau
    qui autorise une affirmation globale sur le paquet de preuves historiques
    et de domaine.
 
 Critères d'acceptation : une panne injectée dans l'export KLean ne doit pas
-empêcher le build et l'audit autonome des 64 théorèmes de domaine ; une
+empêcher le build et l'audit autonome des 92 théorèmes de domaine ; une
 déclaration absente, un axiome supplémentaire ou `sorryAx` doit faire
 échouer ce contrôle ; le rapport partiel ne doit jamais satisfaire le contrat
-global de 79 déclarations ; le contrôle d'intégration doit toujours exiger
-les trois bibliothèques et les 79 ensembles exacts. La séparation des jobs
+global de 107 déclarations ; le contrôle d'intégration doit toujours exiger
+les trois bibliothèques et les 107 ensembles exacts. La séparation des jobs
 n'établit aucune propriété K7PL supplémentaire : elle améliore l'observabilité
 et l'isolation des défaillances de l'assurance.
 

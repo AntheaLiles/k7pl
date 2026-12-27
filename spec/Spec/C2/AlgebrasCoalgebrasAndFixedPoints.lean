@@ -184,18 +184,14 @@ induit par $`\alpha`, caractérisé par
 Pour $`F(X) = A \otimes X`, $`\nu F` est le type des flux infinis de $`A` et $`\text{ana}(\alpha)` engendre le flux
 élément par élément depuis un état initial.
 
-Le théorème qui précède porte sur une couche prise isolément. Or la thèse du chapitre 1 n'est pas que les couches
-existent séparément, c'est qu'elles s'emboîtent : du fini pur à l'intérieur de l'infini productif. Cet emboîtement
-demande son propre énoncé, et il n'est pas gratuit : sur des points fixes imbriqués, approcher l'objet en itérant sur
-l'un des deux seulement ne converge pas, et l'itération porte sur les deux simultanément
-{cite "kurzApproximationNestedFixpoints2015"}[]. Deux propriétés y pourvoient. Les conteneurs préservent les plus petits
-et les plus grands points fixes (§{num "sec:c2-adjonctions-et-enrichissement"}[])
-{cite "damatoFormalisingInductiveCoinductive2024,altenkirchIndexedContainers2015"}[], de sorte que l'emboîtement ne sort
-pas de la classe où le théorème précédent a été établi. Et une version coalgébrique du lemme de Bekič réduit le système
-simultané à un point fixe unique, dont l'objet visé est la coalgèbre finale
-{cite "kurzApproximationNestedFixpoints2015"}[].
+La sédimentation place un calcul fini de couche 3 dans le déroulement productif d'un processus de couche 2.
+Dans le modèle des flux, Ghani, Hancock et Pattinson emboîtent un arbre de lectures dans un producteur.
+Chaque chemin dans cet arbre atteint une sortie après un nombre fini de lectures.
+Le théorème 3.1 porte sur la représentation des fonctions continues entre flux.
+Son domaine suppose des entrées disponibles {cite "ghaniStreamProcessors2009"}[].
+Un acteur attendant un message externe demande en plus un contrat d'environnement.
 
-::::literature (label := "thm:sedimentation") (level := "langage") (state := "not-applicable") (evidence := "literature") (scope := "literature") (source := "unresolved: Kurz et al.; source bibliographique du résultat non gradué de points fixes imbriqués à relier au point 4 (traçabilité bibliographique)")
+::::literature (label := "thm:sedimentation") (level := "langage") (state := "not-applicable") (evidence := "literature") (scope := "literature") (source := "unresolved: extension des troncatures au cas mixte général. Voir Damato et al. 13-14 et Kurz et al. 10, 15.")
 :::title
 bonne définition de la sédimentation
 :::
@@ -203,20 +199,24 @@ bonne définition de la sédimentation
 :::statement +titled
 Convergence des points fixes imbriqués
 
-Soient $`F` et $`G` des conteneurs, $`F` engendrant les structures finies de couche 3 et $`G` l'état des générateurs de
-couche 2. Alors l'objet $`\nu Y.\, G(\mu X.\, F(X,Y))` est bien défini, et la suite de ses approximations finies
-converge vers lui. Cet énoncé vaut pour des conteneurs _non gradués_ : c'est un résultat de la littérature, repris ici.
-Le cas des conteneurs gradués fait l'objet de l'exigence qui suit.
+Pour un conteneur paramétré, les théorèmes 13 et 14 de Damato, Altenkirch et Ljungström donnent respectivement
+une représentation par conteneur de l'algèbre initiale et de la coalgèbre terminale
+{cite "damatoFormalisingInductiveCoinductive2025"}[].
+Le premier construit les arbres bien fondés. Le second admet aussi les arbres infinis.
+L'objet visé ici est $`\nu Y.\,G(\mu X.\,F(X,Y))`.
+Son approximation demande de préciser la représentation du foncteur composé et la notion de limite.
 :::
 :::proofsketch
-Les conteneurs préservant les deux points fixes, $`\mu X.\, F(X,Y)` est encore un conteneur en $`Y`, et $`\nu Y.\, G(-)`
-appliqué à celui-ci reste dans la classe. Reste la convergence, qui ne se déduit pas de l'itération sur un seul des deux
-points fixes : elle s'obtient en traitant le système comme simultané, sa réduction à un point fixe unique donnant
-l'objet visé pour coalgèbre finale, limite de ses approximations finies.
+La clôture permet d'étudier le conteneur intérieur en gardant $`Y` comme paramètre.
+La composition avec $`G` doit encore satisfaire les hypothèses de la construction extérieure.
+Pour les foncteurs polynomiaux multisortes de Kurz et ses coauteurs, la proposition 10 établit
+la convergence des troncatures canoniques {cite "kurzApproximationNestedFixpoints2015"}[].
+L'exemple 11 montre qu'une suite convergente peut garder des trous. Le théorème 15 caractérise la productivité.
 :::
 :::note
-_Obligation ouverte._ La source exacte du résultat cité et ses hypothèses précises restent à relier (provenance encore
-non résolue). Le résultat ne se transfère pas de lui-même au cas gradué.
+Le corollaire 4 de Kurz et ses coauteurs traite le regroupement coalgébrique des points fixes.
+Son emploi pour des points fixes terminaux imbriqués ne justifie pas une permutation de $`\mu` et $`\nu`.
+Le passage aux troncatures du composé mixte général reste à relier à un résultat publié.
 :::
 ::::
 
@@ -228,12 +228,12 @@ extension graduée de la sédimentation
 :::statement +titled
 Extension graduée
 
-Pour des conteneurs _gradués_, c'est une exigence ouverte, dont la route est une démonstration et dont la contrainte
-d'outil est nommée (note ci-dessous).
+La sédimentation graduée exige que les changements de mode respectent la construction des deux points fixes.
+La projection d'une observation finie doit aussi respecter les usages de chaque ressource.
 :::
 :::note
-_Obligation ouverte._ Restent à énoncer la préservation des points fixes et la convergence attendues pour des conteneurs
-gradués, puis la route de preuve envisagée. La contrainte d'outil est celle que nomme la note de bas de page ci-après.
+_À surveiller dans la littérature._ Le résultat recherché doit relier composition des conteneurs, transport
+des grades et convergence des observations finies. La clôture non graduée couvre une partie de cette exigence.
 :::
 ::::
 

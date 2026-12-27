@@ -143,10 +143,14 @@ ne sont pas des canaux d'effet mais les continuations de l'un d'eux (§{num "sec
 ligne (on ne transmet qu'un nom de programme, ou son propre maillon suivant), un terme traduit ne peut ni _créer_ ni
 _recevoir_ un nom d'effet : il ne peut donc en mentionner aucun qu'il n'ait reçu de la traduction elle-même.
 
-_La substitution_ est prise discrète, et ce n'est pas une paresse : c'est ce qui rend le seul théorème à redémontrer
-immédiat. Le cadre emprunté dérive en général deux préordres d'usage et n'exige de la substitution qu'elle _raffine_ la
-sorte ; en prenant $`\#` égal à l'égalité, ces préordres deviennent l'identité et la clôture se lit sans induction. Le
-typage est déjà fait par les types de session, et les sortes n'ont pas à le refaire.
+_La substitution_ conserve ici la sorte du nom remplacé. Les préordres d'usage des termes et des motifs
+se calculent séparément, à partir des compatibilités d'émission et de réception
+{cite "borgstromSortedSemanticFramework2016"}[] (définitions 2.3 et 2.4). Deux opérations distinctes
+$`a` et $`b` à un même niveau en donnent un test. Leurs sortes ont les mêmes possibilités comme canaux
+et comme objets des deux prédicats du tableau {num "tab:capacites"}[]. Elles sont donc mutuellement
+comparables pour les deux préordres. Pourtant $`\#` interdit de substituer l'une à l'autre. La preuve
+de clôture doit utiliser l'égalité des sortes effectivement substituées, sans supposer que les préordres
+se réduisent à l'identité.
 
 # Le bon sortage
 %%%
@@ -187,7 +191,7 @@ La quatrième clause est l'endroit où l'on sort du cadre emprunté, et cela se 
 _binaire_ ; ses auteurs signalent qu'ils héritent du $`\pi`-calcul l'encodage du join-calculus plutôt que d'en traiter
 les primitives. Or K7PL tient l'atomicité d'un motif de jonction pour primitive : c'est une transition de réseau de
 Petri consommant plusieurs places d'un seul tenant, et c'est P1 qui le veut. On ajoute donc la clause, _qui est une
-conjonction de la deuxième_, et l'on redémontre ci-dessous ce que l'on n'hérite plus.
+conjonction de la deuxième_, et l'on examine ci-dessous la clôture du jugement de sortes. Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
 
 ::::lemma (label := "thm:cloture_sortage") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title
