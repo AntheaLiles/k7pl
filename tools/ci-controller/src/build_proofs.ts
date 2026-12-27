@@ -166,6 +166,10 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.FiniteModal.wrong_boundary",
   "K7PL.Proofs.Metatheory.ActionFairness.eventuallyAlways_infinitelyOften",
   "K7PL.Proofs.Metatheory.ActionFairness.strong_implies_weak",
+  "K7PL.Proofs.Metatheory.Tarski.greatest",
+  "K7PL.Proofs.Metatheory.Tarski.least",
+  "K7PL.Proofs.Metatheory.Tarski.fixedJoin",
+  "K7PL.Proofs.Metatheory.Tarski.complete",
 ] as const;
 
 /**
