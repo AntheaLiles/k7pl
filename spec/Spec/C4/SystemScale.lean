@@ -242,18 +242,16 @@ partition si les mises à jour finissent par leur parvenir et si elles appliquen
 garantit pas à lui seul la livraison des mises à jour ; les hypothèses de communication et de reprise restent à préciser
 pour le profil concerné.
 
-Cette population d'acteurs ne s'assemble pas librement. Le compilateur construit, en amont de toute exécution, le graphe
-de dépendances entre gabarits d'acteurs et le prouve acyclique. Cette construction suppose une condition restée
-implicite et qui s'écrit : *le type d'état est unique par gabarit d'acteur*. Cette acyclicité n'est pas ajoutée par
-K7PL : elle est ce que produit toute composition fondée sur la logique linéaire, dont il est établi que les réseaux
-d'interconnexion engendrés sont strictement moins expressifs que ceux d'un calcul de sessions multipartites, et qu'ils
-excluent les interconnexions circulaires entre trois participants ou plus
-{cite "toninhoInterconnectabilitySessionBasedLogical2018"}[].
+K7PL exige un graphe statique acyclique des dépendances entre gabarits d'acteurs.
+Le type d'état est unique par gabarit pour identifier le nœud et rechercher son gestionnaire
+(§{num "sec:c5-mise-en-pratique"}[]).
+Toninho et Yoshida comparent les réseaux de leur interprétation classique de la logique linéaire
+à ceux d'un calcul de sessions multipartites {cite "toninhoInterconnectabilitySessionBasedLogical2018"}[].
+La restriction d'interconnexion dépend de la discipline de composition étudiée.
 
-C'est cette unicité qui identifie un nœud du graphe, et c'est elle qui rend aboutissante la recherche du gestionnaire
-décrite au chapitre 5 (§{num "sec:c5-mise-en-pratique"}[]). La preuve d'acyclicité est portée par un paramètre fantôme
-sur le type de l'acteur : chaque instance dynamique hérite de l'acyclicité de son gabarit, sans qu'aucune vérification
-circulaire ne soit recalculée à l'exécution.
+Le paramètre fantôme du type de l'acteur doit porter le certificat statique.
+Pour l'appliquer à une instance dynamique, il reste à relier chaque attente aux arêtes de son gabarit.
+Cette simulation conditionne la garantie visée sans nouveau contrôle de cycles à l'exécution.
 
 Un point de vocabulaire doit être fixé ici, car ce document a employé les deux et ce ne sont pas deux façons de dire la
 même chose. La composition _est_ la coupure, et la coupure est l'endroit où la logique linéaire classique et
@@ -352,7 +350,7 @@ notamment la garde productive.
 messages deviennent observables. Le cas d'une file interrogée sous modèle mémoire faible donne une raison concrète
 d'invoquer l'équité mémoire : sans propagation équitable des écritures, un consommateur peut continuer à sonder sans
 observer la publication d'un producteur {cite "lahavMakingWeakMemory2021"}[]. L'absence de blocage est une autre
-propriété, établie seulement sous la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
+propriété, qui requiert la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
 ni le progrès global ni la terminaison équitable {cite "jacobsSelfDualDistillationSession2022"}[] {cite "PADOVANI"}[].
 Ces dernières propriétés dépendent aussi du profil d'ordonnancement et des hypothèses de communication ; elles ne sont
 pas déduites du seul typage.

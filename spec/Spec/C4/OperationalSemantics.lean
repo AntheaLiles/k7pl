@@ -22,10 +22,10 @@ tag := "g-semantique"
 {label "sec:g-semantique"}
 
 Cette section et les deux suivantes portent la sémantique sur laquelle les énoncés des chapitres 2 à 4 se raisonnent,
-après la grammaire et les règles de typage du chapitre 3 (§{num "sec:g-regles"}[]). La relation de réduction est donnée
-schéma par schéma, une réduction par forme d'élimination. La préservation et le progrès sont démontrés, le second sous
-deux hypothèses nommées, sur les constructeurs que la relation réduit, et le lemme de substitution l'est également au
-chapitre 3.
+après la grammaire et les règles de typage du chapitre 3 (§{num "sec:g-regles"}[]).
+La relation de réduction est donnée par schémas.
+La préservation, le progrès et le lemme de substitution du chapitre 3 restent à démontrer dans leur portée annoncée.
+Les esquisses précisent les constructeurs traités et les hypothèses nécessaires.
 
 Le cadre est fixé, et la relation doit être définie sur les configurations complètes. Une configuration est un triplet
 ⟨c | μ | τ⟩ où c est un calcul, μ un état d'arène (une application des régions vers leur contenu) et τ la trace d'effets
@@ -608,11 +608,11 @@ ce pour tout $`\mu` et tout $`\tau`.
 :::
 
 :::proofsketch
-_La forme globale de l'énoncé, d'abord._ Sous concurrence, le progrès ne porte pas sur un calcul mais sur le
-multi-ensemble $`\mathcal{P}` : celui-ci avance s'il contient au moins un membre réductible. Un membre bloqué sur
-{sc}[Guard] ne contredit donc pas le progrès tant qu'un autre peut avancer, et le cas où _tous_ sont bloqués est
-exactement le blocage mutuel, que l'acyclicité du graphe de dépendances exclut (chapitre 3). Le progrès global est ainsi
-la conjonction du progrès local, ci-dessous, et de cette exclusion.
+Le progrès global vise un pas du multi-ensemble $`\mathcal P` hors des états finaux du profil fermé.
+Une garde bloquée laisse à un autre membre la possibilité d'avancer.
+Si toutes les gardes attendent, la quiescence peut provenir d'une entrée externe absente.
+Le théorème {num "thm:deadlock_acyclique"}[] demande de relier les attentes aux dépendances statiques.
+Il reste à distinguer le blocage mutuel de la fin normale et de l'attente de l'environnement.
 
 _Le progrès local_, par récurrence sur la dérivation de typage, à l'aide du lemme des formes canoniques. Ce lemme donne
 la forme de toute valeur close : $`()` au type $`\mathbf{1}`, une paire au type $`V_1 \otimes V_2`, un
@@ -625,9 +625,9 @@ d'introduction, qui sont dirigées par la syntaxe et dont aucune n'est admissibl
 Les cas d'introduction donnent des termes terminaux. Chaque cas d'élimination examine son sujet : s'il est déjà une
 valeur, la forme canonique fournit le rédex correspondant et le schéma de ({num "eq:reductions-pures"}[]) s'applique ;
 sinon, l'hypothèse de récurrence donne un pas et la congruence le relève, le sujet étant en position d'évaluation dans
-les contextes $`E`. Les opérations à effet avancent inconditionnellement, comme le point fixe, qui se déplie toujours.
-Sous concurrence, une garde dont la boîte ne contient aucun message attendu est bloquée : c'est le cas que la forme
-globale ci-dessus renvoie à l'acyclicité du graphe de dépendances.
+les contextes $`E`. Une opération à effet demande la totalité de sa réalisation.
+Le dépliage d'un point fixe fournit un pas dans les cas couverts par sa règle.
+Une garde ne peut consommer que les occurrences présentes qui satisfont son motif.
 
 L'induction ne porte que sur les formes que les blocs ({num "eq:reductions-pures"}[]),
 ({num "eq:reductions-pures-suite"}[]), ({num "eq:reductions-effets"}[]) et ({num "eq:reductions-couche2"}[]) réduisent,
@@ -649,7 +649,8 @@ donc ces deux points comme hypothèses de module, et non comme lemmes.
 :::note
 _Obligation ouverte._ L'énoncé porte sur le progrès local d'un calcul clos. Le progrès global d'un pool en est
 distinct : il demande en outre la configuration du pool, le critère « au moins un membre avance » et la prémisse
-d'acyclicité qui exclut le blocage mutuel, et le progrès local ne suffit pas à l'établir. Les deux hypothèses nommées
+d'acyclicité avec (Sim), ainsi qu'un argument de disponibilité des transitions.
+Les deux hypothèses nommées
 dans l'esquisse (totalité de chaque opération à effet sur ses arguments bien typés, conformité de l'arène à
 l'abaissement) sont des prémisses de l'énoncé et non des détails de réalisation.
 :::

@@ -822,6 +822,41 @@
    "urldate": "2026-09-09",
    "version": "2.9.0"
   },
+  "aghaFoundationActorComputation1997": {
+   "date": "1997-01",
+   "journaltitle": "Journal of Functional Programming",
+   "langid": "english",
+   "number": "1",
+   "pages": "1--72",
+   "persons": {
+    "author": [
+     {
+      "first": "Gul A.",
+      "last": "Agha",
+      "lineage": ""
+     },
+     {
+      "first": "Ian A.",
+      "last": "Mason",
+      "lineage": ""
+     },
+     {
+      "first": "Scott F.",
+      "last": "Smith",
+      "lineage": ""
+     },
+     {
+      "first": "Carolyn L.",
+      "last": "Talcott",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Foundation for Actor Computation",
+   "type": "article",
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E9A5266BA5D37A1856D50C939679F31C/S095679689700261Xa.pdf/a-foundation-for-actor-computation.pdf",
+   "volume": "7"
+  },
   "algehedSimpleNoninterferenceParametricity2019": {
    "date": "2019-07-26",
    "doi": "10.1145/3341693",
@@ -2462,6 +2497,85 @@
    "type": "article",
    "volume": "58"
   },
+  "clebschDenyCapabilities2015": {
+   "booktitle": "AGERE! 2015",
+   "date": "2015",
+   "doi": "10.1145/2824815.2824816",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Sylvan",
+      "last": "Clebsch",
+      "lineage": ""
+     },
+     {
+      "first": "Sophia",
+      "last": "Drossopoulou",
+      "lineage": ""
+     },
+     {
+      "first": "Sebastian",
+      "last": "Blessing",
+      "lineage": ""
+     },
+     {
+      "first": "Andy",
+      "last": "McNeil",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Deny Capabilities for Safe, Fast Actors",
+   "type": "inproceedings",
+   "url": "https://www.ponylang.io/media/papers/fast-cheap.pdf"
+  },
+  "clebschOrca2017": {
+   "date": "2017",
+   "doi": "10.1145/3133896",
+   "journaltitle": "Proceedings of the ACM on Programming Languages",
+   "langid": "english",
+   "number": "OOPSLA",
+   "pages": "72:1--72:28",
+   "persons": {
+    "author": [
+     {
+      "first": "Sylvan",
+      "last": "Clebsch",
+      "lineage": ""
+     },
+     {
+      "first": "Juliana",
+      "last": "Franco",
+      "lineage": ""
+     },
+     {
+      "first": "Sophia",
+      "last": "Drossopoulou",
+      "lineage": ""
+     },
+     {
+      "first": "Albert Mingkun",
+      "last": "Yang",
+      "lineage": ""
+     },
+     {
+      "first": "Tobias",
+      "last": "Wrigstad",
+      "lineage": ""
+     },
+     {
+      "first": "Jan",
+      "last": "Vitek",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Orca: GC and Type System Co-Design for Actor Languages",
+   "type": "article",
+   "url": "https://www.ponylang.io/media/papers/orca_gc_and_type_system_co-design_for_actor_languages.pdf",
+   "volume": "1"
+  },
   "clingerHygienicMacroTechnology": {
    "date": "2020-06-14",
    "doi": "10.1145/3386330",
@@ -3218,6 +3332,30 @@
    "type": "bathesis",
    "url": "https://hdl.handle.net/2077/86472",
    "urldate": "2026-08-27"
+  },
+  "erlangExpressions": {
+   "langid": "english",
+   "persons": {},
+   "title": "Erlang/OTP 29.2.1: Expressions",
+   "type": "online",
+   "url": "https://www.erlang.org/doc/system/expressions.html",
+   "urldate": "2026-12-27"
+  },
+  "erlangProcesses": {
+   "langid": "english",
+   "persons": {},
+   "title": "Erlang/OTP 29.2.1: Processes",
+   "type": "online",
+   "url": "https://www.erlang.org/doc/system/ref_man_processes.html",
+   "urldate": "2026-12-27"
+  },
+  "erlangSupervisorBehaviour": {
+   "langid": "english",
+   "persons": {},
+   "title": "Erlang/OTP 29.2.1: Supervisor Behaviour",
+   "type": "online",
+   "url": "https://www.erlang.org/doc/system/sup_princ.html",
+   "urldate": "2026-12-27"
   },
   "erwigInductiveGraphsFunctional2001": {
    "date": "2001-09",
@@ -4304,6 +4442,34 @@
    "url": "https://arxiv.org/abs/2401.14763",
    "urldate": "2026-08-02"
   },
+  "hewittUniversalModularActor1973": {
+   "booktitle": "IJCAI 1973",
+   "date": "1973",
+   "langid": "english",
+   "pages": "235--245",
+   "persons": {
+    "author": [
+     {
+      "first": "Carl",
+      "last": "Hewitt",
+      "lineage": ""
+     },
+     {
+      "first": "Peter",
+      "last": "Bishop",
+      "lineage": ""
+     },
+     {
+      "first": "Richard",
+      "last": "Steiger",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Universal Modular ACTOR Formalism for Artificial Intelligence",
+   "type": "inproceedings",
+   "url": "https://ijcai.org/proceedings/1973/0031.pdf"
+  },
   "hickeyHistoryClojure2020": {
    "date": "2020-06-14",
    "doi": "10.1145/3386321",
@@ -4402,6 +4568,26 @@
    "url": "https://www.cambridge.org/core/product/identifier/S0956796815000258/type/journal_article",
    "urldate": "2025-05-19",
    "volume": "26"
+  },
+  "hoareCommunicatingProcesses1978": {
+   "date": "1978-08",
+   "journaltitle": "Communications of the ACM",
+   "langid": "english",
+   "number": "8",
+   "pages": "666--677",
+   "persons": {
+    "author": [
+     {
+      "first": "C. A. R.",
+      "last": "Hoare",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Communicating Sequential Processes",
+   "type": "article",
+   "url": "https://www.cs.cmu.edu/afs/cs/user/crary/www/819-f09/Hoare78.pdf",
+   "volume": "21"
   },
   "hoekstraCombinatorNdimensionalArray": {
    "date": "2024-03-18",

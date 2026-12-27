@@ -133,9 +133,13 @@ C2 explicitly treats its six metatheory schemas as conditional templates, not K7
 
 ### L5 — Concurrent, temporal and neighbouring semantics
 
-C4/ActorScale states actor, CSP/Hoare and Pony lineages without direct primary citations at the opening paragraph. C4/SystemScale already cites PEPA and memory/session work. Source the retained lineage and separate scheduler fairness, memory propagation, message delivery, environment assumptions, deterministic delay, continuous time and stochastic rates.
-
-Potential primary sources include Hewitt–Bishop–Steiger (IJCAI 1973) and Agha (MIT Press, 1986). Add them only if the corresponding claims remain.
+At the parent, C4/ActorScale named Hewitt, Hoare and Pony without the corresponding citations.
+[Actor scale](../spec/Spec/C4/ActorScale.lean) now cites the original actor account, Agha et al. (1997)
+for open configurations, Hoare for rendezvous, and the Pony papers for reference capabilities and Orca.
+The 1997 operational account addresses the interface used here. The earlier Agha monograph is not used
+as a substitute for that result. The production Orca paper directly refutes the original GC-free analogy.
+The OTP comparison leaves the fault profile and policy choices open. Scheduler fairness, memory propagation,
+delivery and environmental inputs still need distinct assumptions.
 
 ### L6 — Neighbouring calculi and case studies
 

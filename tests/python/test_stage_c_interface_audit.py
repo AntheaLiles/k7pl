@@ -108,7 +108,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "1eb9b8fe19f21ff6ea7cf8b0f3626d1de70fa041",
         "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
-        "spec/Spec/C3/TypingRules.lean": "f9c30719362de43188b072bb1d0ce0020d8682b9",
+        # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
+        "spec/Spec/C3/TypingRules.lean": "673c02e6bc825003d2c6fadc0744d13291e801d9",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():
