@@ -824,6 +824,7 @@
   },
   "aghaFoundationActorComputation1997": {
    "date": "1997-01",
+   "doi": "10.1017/S095679689700261X",
    "journaltitle": "Journal of Functional Programming",
    "langid": "english",
    "number": "1",
@@ -4571,6 +4572,7 @@
   },
   "hoareCommunicatingProcesses1978": {
    "date": "1978-08",
+   "doi": "10.1145/359576.359585",
    "journaltitle": "Communications of the ACM",
    "langid": "english",
    "number": "8",
@@ -5624,6 +5626,7 @@
   },
   "lamportTemporalLogicActions1994": {
    "date": "1994-05",
+   "doi": "10.1145/177492.177726",
    "journaltitle": "ACM Transactions on Programming Languages and Systems",
    "langid": "english",
    "number": "3",
@@ -8287,6 +8290,7 @@
   },
   "tarskiLatticeFixpoint1955": {
    "date": "1955",
+   "doi": "10.2140/pjm.1955.5.285",
    "journaltitle": "Pacific Journal of Mathematics",
    "langid": "english",
    "number": "2",
