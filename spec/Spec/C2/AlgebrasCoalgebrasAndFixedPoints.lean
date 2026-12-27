@@ -237,20 +237,11 @@ des grades et convergence des observations finies. La clôture non graduée couv
 :::
 ::::
 
-S'il tient, c'est lui (et non la juxtaposition des énoncés par couche) qui autorise le chapitre 1 à parler de
-sédimentation : l'emboîtement est un objet, pas une figure de style. S'il tombe, les deux couches restent l'une et
-l'autre bien fondées, mais rien ne garantit plus que leur emboîtement le soit, et la sédimentation redevient une thèse à
-établir cas par cas.
-
-La préservation invoquée ici a été établie deux fois, et les deux cadres ne se recouvrent pas. Le résultat existe ; sa
-version graduée n'existe pas encore, et c'est là que ce document met sa demande. Le second l'obtient dans la catégorie
-sauvage des types, c'est-à-dire sans supposer l'unicité des preuves d'identité
-{cite "altenkirchIndexedContainers2015"}[], de sorte que la réserve qu'on pourrait opposer (celle d'une extensionnalité
-postulée) tombe. Ce qui ne tombe pas est que ces résultats valent sur des types et non sur des types gradués. La
-transposition à la gradation reste à faire, et c'est ce que ce document demande.[^fn1]
-
-[^fn1]: La technique qui rend la preuve possible est le type de chemin d'une théorie cubique, que l'assistant visé au
-chapitre 6 n'offre pas.
+Les conteneurs indexés donnent des formes normales aux familles strictement positives
+{cite "altenkirchIndexedContainers2015"}[].
+La formalisation des deux clôtures par Damato et ses coauteurs emploie Agda cubique.
+Sa transcription en Lean 4 demande de préciser la notion d'égalité utilisée à chaque étape.
+Ce travail porte d'abord sur les hypothèses publiées. Le raccord aux grades reste ouvert.
 
 Un schéma manque encore, et il est celui que la couche 2 exécute le plus souvent. Un gestionnaire d'acteur consomme un
 flux de messages et le replie en un état fini : c'est un anamorphisme suivi d'un catamorphisme, autrement dit un
