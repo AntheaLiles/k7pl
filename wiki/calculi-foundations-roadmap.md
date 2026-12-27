@@ -5,8 +5,8 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # K7PL — Calculi foundations and demonstrations
 
-Reference date: 2026-12-25  
-Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.  
+Reference date: 2026-12-25
+Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.
 Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A, as analysed in the report. This roadmap preserves the report's statuses; it does not turn a resemblance into a demonstrated inheritance.
 
 See the [claim matrix](calculi-specification-evidence.md) for checked fragments. A compound action remains open when only part has been delivered. The [PR checklist](https://github.com/AntheaLiles/k7pl/pull/352) separates partial results from their parent actions.
@@ -19,6 +19,15 @@ See the [claim matrix](calculi-specification-evidence.md) for checked fragments.
 - **Out of scope:** state the absence explicitly where this prevents a false attribution.
 - **Demonstration:** every “opportunity” in the report is a required deliverable, not an optional direction. Each demonstration must have a statement, a minimal reproducible artefact (Lean proof, execution, model, test or formal example, as appropriate), an expected result, limitations and a primary reference. A demonstration that cannot be mechanised must be a reproducible analytical example, not an illustration alone.
 - Never claim inheritance, encoding, equivalence, full abstraction, decidability or preservation without defining the relevant relations and supplying the corresponding proof.
+
+The current [execution plan](calculi-foundations-execution-plan.md#4-common-evidence-protocol) gives priority
+to reconstructing published proofs in Lean 4. An analytical comparison can document a boundary but cannot
+discharge a proof obligation. The open items below remain the target inventory across phases.
+
+A neighbour or contrast may be proposed for reclassification only at its individual item. Preserve the
+original wording, proposed replacement, evidence gap, scientific loss, cost and reopening condition.
+Record the author's explicit disposition there before changing scope. A delay leaves the box open.
+Combinatory logic and fusion remain required. The conditional scope of pattern rewriting is unchanged.
 
 ## Priority 1 — The three poles
 
@@ -187,14 +196,27 @@ See the [claim matrix](calculi-specification-evidence.md) for checked fragments.
 - [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
 ### Petri nets — direct neighbour, semantic model
+
+Dropping the unfolding would lose the comparison of reachable markings and causal histories.
+Revisit with explicit occurrences, binding and freshness. No downgrade approved.
+
 - [ ] Bound the analogy: marking/tensor versus multiset mailbox; join/atomic firing; partial-order trace versus pomsets/event structures; state that basic Petri nets lack binders/fresh names.
 - [ ] **Required demonstration:** unfold a K7PL example into an event structure and compare reachability/complexity.
 
 ### Timed and stochastic calculi — direct neighbour
+
+Dropping PEPA would lose rate-based evaluation. A deadline check cannot replace it.
+Revisit when workload rates and a measurement profile are available. No downgrade approved.
+
 - [ ] Distinguish TeCCS/TiCCS/TCCS, deterministic delay and exponential rates; state for each modality whether it guarantees a delay or estimates a rate; include or exclude PEPA.
 - [ ] **Required demonstration:** timed automaton/TCTL for bounded delay and a separate PEPA model for performance estimation.
 
 ### Probabilistic process calculi — useful contrast
+
+Dropping election would lose the almost-sure claim under every scheduler.
+Identify the scheduler class and progress assumptions of the primary source before applying it.
+Restricting the quantifier requires a decision. No downgrade approved.
+
 - [ ] Keep probability outside the safety core; distinguish internal probabilistic choice from nondeterministic scheduling.
 - [ ] **Required demonstration:** almost-sure election under every scheduler, clearly separated from deterministic guarantees.
 

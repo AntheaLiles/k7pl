@@ -5,15 +5,15 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # K7PL — Calculi foundations execution plan
 
-Planning baseline: 2026-12-25  
+Planning baseline: 2026-12-25
 Current status: L1.1 and independent checks in L1–L4, L6 and L7 are in progress. No full lot is closed.
-Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).  
-Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).  
+Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).
+Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).
 L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
 
 ## 1. Governance
 
-This plan orders the remaining work by potential impact on the normative specification. The 93 open items counted in the initial roadmap remain the detailed inventory. The lots below group them by semantic dependency, deliverable and acceptance condition.
+This plan orders the remaining work by potential impact on the normative specification. The roadmap is the live inventory. Its [historical reconciliation](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) distinguishes review snapshots. The lots below group them by semantic dependency, deliverable and acceptance condition.
 
 No lot is closed by a literature citation, a prose explanation, a sketch, or a bounded model check alone. Every claim must be matched to the evidence class that supports it: Lean proof, mathematical proof, bounded model checking, runtime experiment, or documentary comparison. No result established for a source calculus transfers automatically to K7PL.
 
@@ -21,7 +21,7 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 ### L1 — Transition semantics and property logic (critical)
 
-**Current status:** L1.1 in progress. The anchor in C1 and the cautious temporal paragraph in C3 already exist; do not rewrite them.
+**Current status:** L1.1 in progress. C1 and C3 now distinguish the restored design targets from correspondence results.
 
 1. Define the complete state space: sequential and concurrent configurations, process/mailbox state, arena state, event trace and initial-state contract.
 2. Define a labelled transition system, its action alphabet and erasure to the current unlabelled reduction.
@@ -102,7 +102,7 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 1. Resolve remaining notation collisions with occurrence, meaning, context and notation decision; do not repeat distinctions already fixed in C1.
 2. Add primary-source references only where a specific K7PL passage uses them.
-3. Add missing sources for Gorla, Apt–Blair–Walker, Bancilhon–Ramakrishnan and actor lineage if the corresponding work is retained.
+3. Check the existing Gorla and Bancilhon–Ramakrishnan citations. Verify the stratification and actor sources before citing.
 4. Reconcile uncited-reference decisions with actual citations.
 5. Regenerate `tools/SpecBib.lean` through the repository generator; never edit generated output manually.
 6. Produce the calculus × chapter × status × evidence matrix and the reproducibility dossier.
@@ -111,21 +111,42 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 ## 3. Dependencies
 
-Independent textual audits, counterexamples and restricted proofs may run before these dependencies are discharged. The dependencies below govern transfer of results to K7PL. See the [claim matrix](calculi-specification-evidence.md).
+The work packages below refer to the plan. Language layers are named explicitly.
+The project uses sedimentation to test the compatibility of published theories across the three layers.
+Native parallel performance, memory safety without GC or reference counting, and durable isolated execution
+are the design objectives. Formal verification serves those objectives.
 
-- L1 precedes claims about observations, temporal logic, fairness and equivalence.
-- L2 depends on L1's transition and observation contracts.
-- L3 depends on L1 and L2.
-- L4 may specify the functional core in parallel, but preservation claims depend on L1/L2.
-- L5 depends on the state/action and observation distinctions from L1–L3.
-- L6 follows stabilization of the compared formalisms.
-- L7 is maintained continuously and closed after L1–L6.
+- First, develop the modal property logic on parameterized systems. Translate the published results on
+  fairness and automata. Binding them to K7PL requires an observation function and environment contract.
+- In parallel, L2 compares each Gorla criterion against the available translation clauses. Track typing,
+  contextual full abstraction and modal transport separately. Study published operational relations now.
+  L1.1 blocks the complete configuration correspondence, not the literature work.
+- L3 can transcribe the published session results and isolate their context and graph invariants now.
+  Guard, timeout, delegation and recovery require a separate transfer analysis. No dependency on H1
+  is presumed for abstract process results.
+- Continue foundational genealogy and explicit contrasts, in that order. L4–L7 remain open.
+  Give each imported law its hypotheses, including composition, units, associativity and exchange.
+- Restrict kernel-dependent deferral to the rows in §6. The cost is an unresolved source guarantee
+  for parallel writes and reads. Snapshot experiments cannot choose the native memory model.
+  Resume at the missing rule or interface, independently of other branches.
 
 ## 4. Common evidence protocol
 
-Every demonstration receives a stable identifier and records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
+Use the existing statement, declaration or profile as the unit of review. Each demonstration records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
 
 A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refinement proof are different evidence classes. They must not be reported as interchangeable.
+
+Current phase. Reconstruct the proofs used from the literature in Lean 4 before attempting original
+K7PL proofs. At each declaration give the canonical reference key, exact result or equation, direction,
+domain and assumptions. Link back from the corresponding claim. Audit the axiom set and replay the kernel.
+A reconstruction verifies the source result under the recorded interpretation. To transfer it, match all
+hypotheses and the conclusion to the relevant layer. Report changed hypotheses explicitly.
+Keep earlier independent K7PL lemmas as local evidence. Never assign them a retrospective source.
+
+For a missing connection, search for the specific law and both constructions, including variant notation.
+Record the primary result examined, its boundary and the next literature trigger at the affected claim.
+If the search is inconclusive, mark it « à surveiller dans la littérature ». Do not assert nonexistence,
+invent a connecting theorem or impose a new restriction merely to make a source theorem applicable.
 
 ## 5. Current execution ledger
 
@@ -137,13 +158,13 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | L1.1 — causal traces | Proved for one independent frame | [Lean results and counterexample](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork). Normalized frontier, exact recovery of causality and prefix updates for arbitrary finite branch lengths. |
 | L1.1 — source correspondence | Kernel-dependent proofs deferred to §6 | Continue work on global identity, message dependencies, nested frames, process completion, residual messages and environment closure. |
 | L1.1 — nested occurrences | Candidate proof | [Append-only history and message dependencies](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies). Relate identifiers, guard selection and effects to source steps. |
-| L1 — property logic | Finite paths checked | Weak and strong next give different terminal verdicts. Branching and execution classes remain open. |
-| L2 — translation | Criteria audited | C4/C6 limit fidelity to conditional forward correspondence. No Gorla criterion is proved for the full translation. |
-| L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. Full instance and session results remain open. |
+| L1 — property logic | Formulas specified and one published implication transcribed | [Lamport §5.3](../proofs/Metatheory/ActionFairness.lean) treats one action. Runtime projection, fair paths and automaton transfer remain open. |
+| L2 — translation | Criteria audited | Conditional forward correspondence is an intermediate step toward full fidelity. [Five separate checks](calculi-specification-evidence.md#translation-criteria) remain open for the full translation. |
+| L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. The [session sources](calculi-specification-evidence.md#published-results-and-lean-transcriptions) identify distinct progress and preservation hypotheses. Full transfer remains open. |
 | L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
 | L5 — neighbouring semantics | Not started as a full comparison | The join example does not settle actor lineage, fairness or implementation costs. |
 | L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
-| L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), two new notices and a regenerated bibliography of 285 entries. |
+| L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 
 Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.
 
