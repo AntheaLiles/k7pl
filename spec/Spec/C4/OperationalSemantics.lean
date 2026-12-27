@@ -183,7 +183,14 @@ Les réductions pures : une par forme d'élimination, chacune consommant l'intro
 :::
 ::::
 
-Deux d'entre elles appellent un mot. Le parcours d'un vecteur non vide se déplie en une étape et une suite,
+La réduction de l'application substitue une valeur en évitant la capture. Dans le fragment des
+variables, de l'unité et des paires, aucun lieur n'est traversé. Un renommage injectif commute
+avec cette substitution ({num "thm:schema_commutation"}[]). Si le renommage identifie $`x` et $`y`
+distincts, substituer l'unité à $`x` dans $`y` puis renommer rend une variable. Renommer d'abord
+puis substituer rend l'unité. La preuve pour les corps sous lieur exige en plus un traitement de la
+fraîcheur.
+
+Deux autres réductions appellent un mot. Le parcours d'un vecteur non vide se déplie en une étape et une suite,
 $`\mathsf{iter}_{V}\;[v_0,\ldots,v_{n-1}]\;c \longrightarrow \mathsf{let}\;\_ \leftarrow
 c[v_0/x]\;\mathsf{in}\;\mathsf{iter}_{V}\;[v_1,\ldots,v_{n-1}]\;c`, ce qui est la lecture opérationnelle du produit
 $`\prod_{i<n}\varepsilon(i)` que {sc}[VecE] synthétise : l'effet du parcours se compose donc pas à pas, et non d'un
@@ -351,6 +358,14 @@ Fourche et jointure, découpe sans contenu, garde à motif conjonctif, défailla
 :::
 ::::
 
+Pour lire la trace avant sa réduction à un effet composé, considérons des branches séquentielles
+indépendantes. Si toutes sont silencieuses, y compris pour un vecteur vide, le parent conserve sa
+frontière causale. Sinon, celle-ci contient le dernier événement de chaque branche émettrice.
+Une branche silencieuse conserve localement la frontière d'entrée, mais ses éléments ont des
+successeurs dans toute branche émettrice. Il faut donc ne garder que les éléments maximaux de
+l'union. Une dépendance de message entre branches peut encore rendre un dernier événement non
+maximal. Le passage de cet ordre à l'effet unique de {num "eq:reductions-orientees"}[] reste à justifier.
+
 La jointure suppose que les écritures des branches ont des supports disjoints. La dérivation de cette condition
 à partir de {sc}[Par] reste ouverte sous les hypothèses du théorème {num "thm:surete_spatiale"}[]. Dans les
 prémisses, $`\mu_i` occupe la place de l'état final de la branche. L'union disjointe doit toutefois porter sur les
@@ -361,9 +376,12 @@ La disjonction des écritures seule ne garantit pas qu'une branche ne lise pas u
 
 Le jeton $`\kappa` est une valeur d'exécution comme les localisations de la couche
 2 : close, sans contenu, typée $`\mathsf{Cap}\;\rho` pour tout segment $`\rho`, et elle n'apparaît que par la réduction
-d'une découpe ; elle est effacée avec les grades. Quand plusieurs messages conviennent au motif de la garde, celui que
-l'on retient est le premier dans l'ordre fixe des émetteurs, que la structure de la boîte du
-§{num "sec:c4-echelle-du-systeme"}[] impose ; seul le choix de la fibrille qui avance reste libre. La défaillance peut
+d'une découpe ; elle est effacée avec les grades. Pour une position du motif, l'ordre fixe des émetteurs du
+§{num "sec:c4-echelle-du-systeme"}[] donne une priorité entre anneaux. Pour un motif conjonctif,
+il reste à ordonner les tuples admissibles, à traiter les ex æquo et à interdire l'emploi d'une
+même occurrence à deux positions. La garde ajoute comme prédécesseurs les identifiants des émissions
+consommées, sans créer une émission de réception. Deux charges identiques peuvent avoir des passés
+distincts. La défaillance peut
 survenir à tout moment avant la fin du corps, et elle ne rend pas l'arène : le grade affine de la couche 2 autorise
 l'abandon de ce que le corps détenait. Cette orientation n'est pas la plus fidèle pour la mise en parallèle :
 l'entrelacement avec une trace par branche, ordre partiel dès la couche 3, la prolongerait, et c'est elle que la fourche

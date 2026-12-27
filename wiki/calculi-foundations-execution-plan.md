@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 # K7PL — Calculi foundations execution plan
 
 Planning baseline: 2026-12-25  
-Current status: L1.1 has started; L1.2–L7 remain unstarted.  
+Current status: L1.1 and independent checks in L1–L4, L6 and L7 are in progress. No full lot is closed.
 Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).  
 Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).  
 L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
@@ -111,6 +111,8 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 ## 3. Dependencies
 
+Independent textual audits, counterexamples and restricted proofs may run before these dependencies are discharged. The dependencies below govern transfer of results to K7PL. See the [claim matrix](calculi-specification-evidence.md).
+
 - L1 precedes claims about observations, temporal logic, fairness and equivalence.
 - L2 depends on L1's transition and observation contracts.
 - L3 depends on L1 and L2.
@@ -134,10 +136,16 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | L1.1 — LTS contract | In progress. Rule mapping audited. The execution policy remains open. | [Checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-decomposition-and-checked-fragment) and [TLA-08 results](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension). Lean relates independent finite paths and disjoint snapshot joins. A checked hand-off witness separates instantaneous ownership from historical separation. The [partitioned fork](calculi-l1-1-transition-system.md#58-from-c3-usage-to-cell-level-separation) derives cell exclusivity and the local write law for a single pre-partitioned arena under a projected usage bound. |
 | L1.1 — causal traces | Proved for one independent frame | [Lean results and counterexample](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork). Normalized frontier, exact recovery of causality and prefix updates for arbitrary finite branch lengths. |
 | L1.1 — source correspondence | Kernel-dependent proofs deferred to §6 | Continue work on global identity, message dependencies, nested frames, process completion, residual messages and environment closure. |
-| L1.2 onward | Not started | Awaiting L1.1 completion |
-| L2–L7 | Not started | Awaiting dependencies and review |
+| L1.1 — nested occurrences | Candidate proof | [Append-only history and message dependencies](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies). Relate identifiers, guard selection and effects to source steps. |
+| L1 — property logic | Finite paths checked | Weak and strong next give different terminal verdicts. Branching and execution classes remain open. |
+| L2 — translation | Criteria audited | C4/C6 limit fidelity to conditional forward correspondence. No Gorla criterion is proved for the full translation. |
+| L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. Full instance and session results remain open. |
+| L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
+| L5 — neighbouring semantics | Not started as a full comparison | The join example does not settle actor lineage, fairness or implementation costs. |
+| L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
+| L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), two new notices and a regenerated bibliography of 285 entries. |
 
-The execution plan does not authorize work beyond the lot explicitly started by the owner.
+Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.
 
 ## 6. Deferred until the initial kernel is available
 

@@ -213,6 +213,18 @@ An unchanged delta cannot detect a second write of the same value to an already 
 
 **Limits.** The counters describe event prefixes. They say nothing about silent machine steps, termination, the availability of a join or the set of schedules the interpreter realizes. The proof assumes a chain in each slot and no cross-slot edges. Nested forks, communication, the payload and grade of the composite effect, global allocation of identities, admissible source programs and the actual translation to the time channel all need separate evidence. Two arbitrary observed runs need not recover the order.
 
+## 5.10. Nested occurrences and message dependencies
+
+**K7PL requirement.** The concurrent guard in [C4](../spec/Spec/C4/OperationalSemantics.lean) consumes occurrences and updates causal predecessors. The next emission must reflect the consumed sends, including their prior history. The guard creates no additional emission. Two messages carrying the same value still have separate identities.
+
+**Candidate and evidence.** [CausalHistory](../proofs/Metatheory/CausalHistory.lean) assigns a lane to each child by prepending the invocation and slot to its parent lane. Equal child lanes require equality of all three components. The next occurrence pairs its lane with the number of its previous emissions. Proof by induction from the empty history establishes freshness and uniqueness even if a lane is used again. The proof assumes a single append-only history retaining retired lanes. Discarding that history and restarting counters could reissue an identifier.
+
+A valid entry cites only earlier identifiers. Its causal past consists exactly of those identifiers and their pasts. Appending it preserves the past of every old occurrence. Lean checks the endpoints, irreflexivity and transitivity of this order. The receive lemma adds all known send identifiers to the local predecessors of the next emission. The nested witness compares three occurrences. An emission from a grandchild and one from a sibling are unordered without a dependency. Adding the first as a predecessor of the second orders them and carries that dependency to the parent through the second.
+
+**Boundary.** The recorded dependencies are inputs. Validity does not guarantee that all required local edges were supplied, that the chosen messages were available or consumed exactly once, or that a retired frame cannot resume. Lane uniqueness as a process identity needs a fresh invocation policy. Relating this history to §5.9, implementing allocation without a shared log and proving projection to the single composite effect remain open. The two block schedules of §5.9 need not respect message edges.
+
+**Reproduction.** Run `lake build Metatheory.CausalHistory` in `proofs/` with Lean 4.34.0. The domain audit includes all ten results. See the [claim matrix](calculi-specification-evidence.md) for the separate matching and sort counterexamples.
+
 ## 6. Open obligations — L1.1 is not closed
 
 - Define actor/process identifiers and message/event identity, including globally fresh occurrence identifiers distinct from event payloads; require disjoint occurrence sets before composing forked branch traces.
@@ -224,7 +236,7 @@ An unchanged delta cannot detect a second write of the same value to an already 
 - Give the concurrent configuration a typed account of each active process and each mailbox.
 - Specify the fork/join administrative state (parent continuation, fresh child identities, indexed result slots and completion condition) before replacing the big-step `parallel`/`vmap` macros with elementary interleaving transitions.
 - Resolve the read/write visibility mismatch between evaluating branches from a common fork-time arena and interleaving them against a shared mutable arena; disjoint write/write support is not sufficient by itself.
-- Extend §5.9 to nested frames and communication edges. Relate the occurrence counters to actual branch transitions and prove that the interpreter produces a permitted linear extension.
+- Connect §5.9 to the explicit dependency history of §5.10 and justify the required edges for each rule. Relate the occurrence counters to actual branch transitions and prove that the interpreter produces a permitted linear extension.
 - Relate the TLA-08 snapshot companion to the Lean definitions and the eventual source semantics. Account for identity, local views, result positions, frontier inheritance and completion.
 - Specify the environment's transition contract; do not model arbitrary environment actions without a source-level justification.
 - Decide whether global finality is defined by process termination, actor deactivation, empty mailboxes or another explicit lifecycle condition.

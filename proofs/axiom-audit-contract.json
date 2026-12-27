@@ -614,6 +614,216 @@
         "propext"
       ],
       "role": "cuts around any emission in a linear extension differ by one counter increment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.child_identity",
+      "axioms": [
+        "propext"
+      ],
+      "role": "child lane equality requires matching parent, invocation and slot"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.fresh",
+      "axioms": [
+        "propext"
+      ],
+      "role": "lane counters do not reissue any recorded occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.unique_ids",
+      "axioms": [
+        "propext"
+      ],
+      "role": "all recorded occurrence identifiers are pairwise distinct"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.endpoints",
+      "axioms": [
+        "propext"
+      ],
+      "role": "causal edges in a valid history have recorded endpoints"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.stable",
+      "axioms": [
+        "propext"
+      ],
+      "role": "appending an entry preserves the past of old occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.incoming",
+      "axioms": [
+        "propext"
+      ],
+      "role": "the new past consists exactly of supplied dependencies and their histories"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.acyclic",
+      "axioms": [
+        "propext"
+      ],
+      "role": "no occurrence belongs to its own causal past"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.transitive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "causal histories are transitively closed"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.receive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "known send identifiers become predecessors of the continuation emission"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.nested_witness",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a message orders otherwise independent nested and sibling emissions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.role_collision",
+      "axioms": [
+        "propext"
+      ],
+      "role": "distinct operation sorts can agree on all send and receive roles"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.guard_sorts",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "equal sorts preserve the componentwise input checks of a guard"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.partitioned",
+      "axioms": [],
+      "role": "each candidate tuple has exactly one Boolean clause"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.competing",
+      "axioms": [],
+      "role": "one clause can select two tuples leaving distinct residual mailboxes"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.rename_subst",
+      "axioms": [
+        "propext"
+      ],
+      "role": "injective renaming commutes with substitution of C3 values"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.collision",
+      "axioms": [],
+      "role": "a noninjective name map can invalidate substitution commutation"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.replace_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "replacement demand distributes over the pointwise pair context"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.typed_subst",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "substitution preserves C3 value typing with exact projected demand"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.return_beta",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a returning beta redex and its contractum share projected indices under explicit laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.monotone_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "positive one-edge extension is monotone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.delta_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "previously processed facts can be omitted from right extension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.delta_round",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "successive call graph rounds can use the latest delta alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.saturation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "finite call graphs reach the least closed superset within the pair capacity bound"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.exact_paths",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the stable relation consists exactly of nonempty paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.fixed_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a fixed terminal convention determines a unique finite path solution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.always_weak",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "weak next yields all-state truth on finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.eventually_strong",
+      "axioms": [
+        "propext"
+      ],
+      "role": "strong next yields a witness on finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.wrong_boundary",
+      "axioms": [
+        "propext"
+      ],
+      "role": "swapping terminal conventions degenerates the two temporal tests"
     }
   ]
 }

@@ -1187,6 +1187,30 @@
    "urldate": "2025-05-19",
    "volume": "9"
   },
+  "bancilhonRamakrishnan1986": {
+   "booktitle": "Proceedings of the 1986 ACM SIGMOD International Conference on Management of Data",
+   "date": "1986",
+   "doi": "10.1145/16894.16859",
+   "langid": "english",
+   "pages": "16--52",
+   "persons": {
+    "author": [
+     {
+      "first": "François",
+      "last": "Bancilhon",
+      "lineage": ""
+     },
+     {
+      "first": "Raghu",
+      "last": "Ramakrishnan",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM",
+   "title": "An Amateur's Introduction to Recursive Query Processing Strategies",
+   "type": "inproceedings"
+  },
   "beckerCompilerErrorMessages2019": {
    "booktitle": "Proceedings of the {{Working Group Reports}} on {{Innovation}} and {{Technology}} in {{Computer Science Education}}",
    "date": "2019-12-18",
@@ -3805,6 +3829,26 @@
    "url": "http://arxiv.org/abs/1808.02010",
    "urldate": "2025-07-02",
    "volume": "43"
+  },
+  "gorlaEncodability2010": {
+   "date": "2010-09",
+   "doi": "10.1016/j.ic.2010.05.002",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "9",
+   "pages": "1031--1053",
+   "persons": {
+    "author": [
+     {
+      "first": "Daniele",
+      "last": "Gorla",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Towards a Unified Approach to Encodability and Separation Results for Process Calculi",
+   "type": "article",
+   "volume": "208"
   },
   "gouniSecurityReasoningSubstructural2026": {
    "date": "2026-01-08",

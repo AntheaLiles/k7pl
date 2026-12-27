@@ -14,6 +14,8 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- PR #352, chapitres 1, 3, 4, 6 et 7. Le texte distingue usage et pureté, modalités et fins de chemin, sélection des messages et couverture des motifs, sortes de substitution et préordres d’usage. La fidélité de l’interpréteur est limitée à la correspondance avant conditionnelle sur chemins finis. L’étude III précise sa borne de convergence et la représentation des faits récents. Les références à Gorla et à Bancilhon et Ramakrishnan sont ajoutées.
+
 - Chapitres 3 et 4, PR #352. Les commentaires de `Slice`, `Par` et `Vmap` distinguent l’unicité de la capacité initiale, la séparation des cellules, la borne d’usage et le partage des captures. Les règles affichées et les états de preuve sont inchangés.
 
 - Chapitre 4, PR #352. La lecture des règles de fourche et jointure distingue l’état final et les écritures de chaque branche. La note de sûreté spatiale précise pourquoi le type d’une fonction ne suffit pas à prouver la détention d’une capacité.

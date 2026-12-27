@@ -495,11 +495,19 @@ tag := "g-regles-les-deux-autres-modalites-temporelles"
 %%%
 
 La logique temporelle possède un ancrage hérité, mais son interprétation comme modalité de type ne s'en déduit pas.
-Sur un système de transitions linéaire et discret, la permanence d'une proposition $`p` s'exprime par
+Sur une exécution discrète infinie à successeur unique, la permanence d'une proposition $`p` s'exprime par
 $`\nu Z.(p \land \bigcirc Z)` et son éventualité par $`\mu Z.(p \lor \bigcirc Z)` dans le
 μ-calcul propositionnel {cite "kozenPropositionalMuCalculus1983"}[]. Les modalités de type $`\Box` et
 $`\Diamond` de K7PL portent ici sur la disponibilité des valeurs : leur rapprochement avec ces points fixes
-est une correspondance de forme, non un théorème de correspondance déjà établi. Le délai
+est une correspondance de forme, non un théorème de correspondance déjà établi. Sur un chemin fini, la convention au dernier état compte. Avec un
+suivant fort, faux en absence de successeur, la formule de permanence échoue au dernier état même si
+$`p` y est vraie. En remontant tout chemin fini, cette
+convention rendrait la permanence toujours fausse. Avec un suivant faible, vrai en fin de chemin,
+la permanence demande exactement que chaque état vérifie $`p`. Pour l'éventualité, c'est l'inverse.
+Le suivant fort exige un témoin sur le chemin, tandis que le suivant faible rendrait la formule
+toujours vraie. Sur un système
+branchant, il faut en outre distinguer l'existence d'un successeur de la quantification universelle.
+Ces choix relèvent de la logique de propriétés. Le délai
 $`\bigcirc` représente un pas suivant dans les calendriers discrets bornés des couches 1 et 2 ; il ne
 définit pas un modèle de temps continu. L'interaction de ces modalités avec la gradation reste propre à ce langage.
 
@@ -1672,6 +1680,16 @@ conversions de $`Sub` et $`SubBox` doivent être considérées avec les domaines
 s'appliquent.
 
 ## Cible de preuve : substitution
+
+Un cas délimite ce que le fragment effectif permet de vérifier. Pour une valeur formée de variables,
+de l'unité et de paires, notons $`\Gamma` sa demande d'usage et $`\Delta'` celle de la valeur qui
+remplace $`x`. La demande après substitution est
+$`\Gamma[x \mapsto 0] + \mathrm{Scale}_{\mathrm{Usage}}(\Gamma(x),\Delta')`.
+La paire $`(x,x)` demande ainsi deux fois les usages de l'argument. Cette équation se démontre par
+induction sur les trois règles de valeur. Elle calcule une demande, dont l'admissibilité doit encore
+être vérifiée. Le passage au corps d'une abstraction qui retourne cette valeur requiert que la
+composition de l'application coïncide ici avec cette somme et que l'effet unité se compose avec lui-même
+en l'unité. Le cas général ci-dessous fait intervenir les indices, les lieurs et les autres effets.
 
 ::::lemma (label := "thm:substitution") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title

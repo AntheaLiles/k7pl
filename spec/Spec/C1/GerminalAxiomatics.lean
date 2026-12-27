@@ -694,47 +694,37 @@ Sur une composante, la clôture est en outre acquise comme résultat : les types
 (chapitre 2, §{num "sec:c2-adjonctions-et-enrichissement"}[]), un nombre fixe de constructeurs suffit à toute famille
 strictement positive {cite "altenkirchIndexedContainers2009"}[].
 
-Cette unification a une seconde lecture, purement calculatoire. Le fragment $`\Delta_{\omega} \vdash \cdot`, où tout est
-de grade non contraint, est un $`\lambda`-calcul linéaire pur : c'est le micro-modèle d'exécution d'une fibrille. Le
-fragment où des grades contraints apparaissent relève, lui, de la traduction vers un $`\pi`-calcul enrichi de motifs de
-jonction : celle de la couche 2 séquentielle est un fragment d'un tel calcul, acteurs, boîtes aux lettres et jonctions
-étant des objets de la cible et de l'abaissement : c'est le macro-modèle des acteurs et des clusters. K7PL se résume
-ainsi à l'équation fondamentale $`K7PL = (\lambda\text{-linéaire}) \subset (\pi\text{-calcul} + \text{Join Patterns})`.
+Cette unification a une seconde lecture, calculatoire. Au sein du calcul gradué, $`\Delta_{\omega}` autorise
+la réutilisation des liaisons. Ce seul fait ne rend un terme ni pur ni strictement linéaire. Pour isoler le
+fragment fonctionnel, on fixe ses constructeurs et ses effets. L'application
+$`(\lambda x.c)\,v \longrightarrow c[v/x]` prend une valeur pour argument
+({num "eq:reductions-pures"}[]). La distinction entre valeurs et calculs subsiste même sans effet observable.
+Dans le fragment monomorphe réduit aux variables, à l'unité, aux paires, au retour, à l'abstraction et à
+l'application, le calcul simplement typé à produits fournit un point de comparaison après effacement des usages.
+L'étendre à la quantification de la grammaire {num "eq:grammaire-types"}[] demanderait un argument distinct.
+Ni la normalisation ni la confluence du langage entier ne découlent de cette comparaison.
 
-Cette équation n'est pas une devise : elle nomme une traduction, et chacun de ses termes a un correspondant construit
-dans les chapitres qui suivent. Un processus est un acteur, coalgèbre terminale d'un foncteur de comportement (chapitre
-2, §{num "sec:c2-algebres-coalgebres-et-points"}[]). Un canal est une session typée, dont la dualité se déduit du
-retournement des arguments de l'implication linéaire (chapitre 3, §{num "sec:c3-les-contraintes-de-valeur"}[]). Une
-réception jointe est un motif de jonction, c'est-à-dire une transition de réseau de Petri dont plusieurs places d'entrée
-sont consommées d'un seul tenant. Le séquencement des actions est le produit non commutatif de la quantale d'effets, et
-son itération l'opération induite. La couche 2 n'est donc pas définie par soustraction (ni pure, ni linéaire stricte)
-mais par cette liste positive : c'est un calcul de processus dont ce document construit chaque constituant avant de les
-nommer ensemble. La frontière est déclarée ici, faute de quoi « couche 2 » désignerait deux objets : (a) le fragment
-affine du $`\lambda`-calcul gradué, dont les règles sont écrites au §{num "sec:g-regles"}[], et (b) le calcul de
-processus (acteurs, canaux, boîtes aux lettres, jonctions, arènes, supervision) que les chapitres 4 et 7 décrivent et
-que la traduction construit dans la cible. Le noyau formel contient (a) et les règles de la couche 2 concurrente écrites
-au §{num "sec:g-couche2"}[] ; (b) est l'image de (a) sous la traduction, non une identification du langage source à un
-langage concurrent. Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) construit ce métalangage, donne la
-traduction et en tire trois conséquences : le foncteur d'effacement, celui de l'échelle du système, et la voie vers la
-fidélité de l'interpréteur de référence (chapitre 6, §{num "sec:c6-strategies-de-verification-et"}[]).
-
-L'équation se projette directement sur la sédimentation triadique introduite ci-après (emboîtement dont le chapitre 2
-(§{num "sec:c2-algebres-coalgebres-et-points"}[]) établit qu'il est bien défini sur des types non gradués, la
-transposition à la gradation restant à faire), par un théorème propre et non par la juxtaposition de ceux qui régissent
-chaque couche.
+Le passage aux processus est une traduction à justifier. Les règles du §{num "sec:g-regles"}[] décrivent
+l'usage des ressources, celles du §{num "sec:g-couche2"}[] ajoutent les opérations concurrentes de la source.
+Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) propose pour cible un calcul de processus à sessions,
+motifs de jonction et canaux d'effet. Une jonction y consomme ensemble plusieurs occurrences de messages.
+L'analogie avec le tir d'une transition de réseau de Petri porte sur cette consommation, sans expliquer la
+liaison des noms ni leur création. La traduction ne constitue pas une inclusion ensembliste de la source
+dans la cible. Sa préservation du typage et sa simulation restent à établir
+({num "thm:traduction_metalangage"}[] et {num "thm:simulation"}[]).
 
 Trois calculs jouent des rôles distincts dans ce document. Le $`\lambda`-calcul, dont Church donne une première
 formulation dans son système de fondation de la logique {cite "churchSetPostulatesFoundationLogic1932"}[], fournit le
 substrat fonctionnel ; son rôle dans la définition de la calculabilité effective est explicité en 1936
 {cite "churchUnsolvableProblem1936"}[]. Le $`\pi`-calcul de Milner, Parrow et Walker
-{cite "milnerCalculusMobileProcessesI1992"}[] {cite "milnerCalculusMobileProcessesII1992"}[] fournit le calcul de
-processus et la cible de la traduction du chapitre 4. Le $`\mu`-calcul propositionnel de Kozen
+{cite "milnerCalculusMobileProcessesI1992"}[] {cite "milnerCalculusMobileProcessesII1992"}[] fournit une référence pour la
+mobilité des noms dans le métalangage du chapitre 4. Le $`\mu`-calcul propositionnel de Kozen
 {cite "kozenPropositionalMuCalculus1983"}[] fournit un cadre à points fixes pour spécifier des propriétés de systèmes
 de transition. Ces rôles ne se confondent pas : λ est le substrat, π le calcul de processus emprunté, μ le langage de
 propriétés auquel raccorder la spécification.
 
 Le fragment sans points fixes du μ-calcul comprend la logique modale de Hennessy-Milner. Sur des systèmes
-image-finis, l'équivalence logique caractérise l'équivalence observationnelle dans le cadre de Hennessy et Milner
+image-finis, l'équivalence logique caractérise la bisimilarité forte pour les actions considérées par Hennessy et Milner
 {cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
 monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
 μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
@@ -743,12 +733,15 @@ Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques,
 notamment chez Dam
 {cite "damProofSystemsPiCalculus2003"}[]. Ce précédent ne fixe pas le fragment retenu au chapitre 6.
 
-Trois emplois de μ doivent être distingués. Le $`\mu F` des algèbres initiales et le $`\nu G` des
+La notation μ demande de préciser l'objet sur lequel elle porte. Le $`\mu F` des algèbres initiales et le $`\nu G` des
 coalgèbres terminales sont des points fixes de foncteurs sur les types. Les $`\mu Z.\varphi` et
 $`\nu Z.\varphi` du μ-calcul sont des points fixes de formules interprétées sur les états d'un système de
 transition. Le μ du λμ-calcul de Parigot désigne un constructeur de contrôle lié aux continuations
 {cite "parigotLambdaMuCalculus1992"}[] ; K7PL n'introduit pas ce constructeur comme syntaxe. Il ne désigne
-ni l'un ni l'autre de ces points fixes.
+ni l'un ni l'autre de ces points fixes. Enfin, dans la notation de protocole $`\mu X.S`, $`X` désigne la
+reprise d'une session récursive. La production des sessions de {num "eq:grammaire-types"}[] ne comporte
+pas ce lieur. La récursion de protocole demande donc une représentation et une condition de garde explicites.
+Le $`\mu` des configurations du chapitre 4 désigne quant à lui un état d'arène.
 
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
@@ -759,16 +752,17 @@ La linéarité des couches est une discipline classique de ressource et de non-c
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.
 Une couche l'est lorsque sa composition avec la couche inférieure implémente l'interface qu'elle expose à la couche
 supérieure. C'est le critère des architectures à couches d'abstraction certifiées, où une interface est une signature
-d'objet plus une stratégie. La condition que les modèles antérieurs peinaient à satisfaire (l'encapsulation de l'état)
-est ici acquise, les acteurs de K7PL n'exposant que leur comportement observable (chapitre 4,
-§{num "sec:c4-echelle-de-l-acteur"}[]) {cite "oliveiravaleLayeredObjectbasedGame2022"}[]. Ce critère est ici acquis
-plutôt que supposé : il suit de la terminalité de la coalgèbre qui définit un acteur, comme le chapitre 1
-(§{num "sec:c1-axiomatique-germinale"}[]) l'établit. La projection est alors la suivante. Le $`\lambda`-calcul linéaire
-correspond aux fragments cartésien et affine : couche 3 pour la pureté, couche 2 pour la productivité. Ce sont deux
-restrictions structurelles l'une de l'autre, où les ressources sont respectivement partagées ou abandonnées. Le
-$`\pi`-calcul et les motifs de jonction correspondent aux synchronisations de $`\Delta` en couche 1 (linéarité stricte)
-et couche 2 (affaiblissement), garantissant respectivement l'absence de _data race_ non supervisée (P3) et le
-déterminisme distribué (P4).
+d'objet plus une stratégie. Le modèle d'acteur (§{num "sec:c4-echelle-de-l-acteur"}[])
+motive l'encapsulation de l'état {cite "oliveiravaleLayeredObjectbasedGame2022"}[]. La terminalité d'une
+coalgèbre ne prouve pas qu'une implantation interdit l'accès direct à cet état. Cette isolation relève
+de la représentation des ressources et des opérations autorisées.
+
+La distinction importe pour les postulats du langage. P3 exige de rendre compte du coût, notamment
+celui de la recherche d'une jonction et de la manipulation des messages. L'absence de courses demande
+en outre une discipline de lecture et d'écriture. Pour P4, l'atomicité d'une réaction n'impose pas
+un choix unique entre plusieurs réactions possibles. Le rejeu exige de fixer ce choix ou de
+l'enregistrer avec l'identité des occurrences consommées. Ni la mobilité des noms ni la linéarité
+ne garantissent à elles seules le déterminisme distribué.
 
 Spécialisation par couche. Le jugement germinal n'est jamais employé sous sa forme la plus générale : chaque couche de
 K7PL en est une instance, obtenue en restreignant la forme admissible de $`\Delta`, l'algèbre $`\mathcal{G}` où ses

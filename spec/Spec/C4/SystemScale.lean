@@ -278,8 +278,9 @@ mutuellement) exigerait des interconnexions circulaires et mettrait donc l'acycl
 récursion d'un tel moteur n'est pas un cycle de communication mais le plus petit point fixe d'une fonction monotone,
 calculé par itération locale depuis le plus petit élément d'un semi-treillis (chapitre 2,
 §{num "sec:c2-adjonctions-et-enrichissement"}[]). Un ensemble de règles se compile en un terme de point fixe porté par
-un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique, sous les
-seules propriétés que l'évaluation semi-naïve incrémentale réclame {cite "sahebolamriBringYourOwn2023"}[]. Le graphe de
+un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique
+{cite "sahebolamriBringYourOwn2023"}[]. Cette lecture est une étude de cas, l'extension du langage
+par des règles Datalog restant hors périmètre. Le graphe de
 gabarits reste acyclique sans qu'aucune concession lui soit faite, et la clôture du chapitre 1 n'est pas mise à
 l'épreuve : le point fixe se projette sur $`\Delta` et $`\mathcal{G}` comme n'importe quel pli.
 
@@ -293,15 +294,14 @@ $`\mathbf{fix}\,f`. Sa terminaison dépend des propriétés du domaine des relat
 terminaison de couche 3 demeure un invariant du langage : les calculs admis doivent respecter le schéma récursif à
 indice décroissant défini par C1/C2. Le constructeur supplémentaire de point fixe n'est admissible que si son typage
 impose les hypothèses de son théorème ({num "thm:terminaison_lfp"}[]) : minimum, hauteur finie du domaine et monotonie
-de $`f`. Cet énoncé reste en revue. Un univers de constantes fini ne suffit pas à prouver que le domaine des relations a
-une hauteur finie ; cette correspondance doit encore être établie.
+de $`f`. Cet énoncé reste en revue. Dans l'étude de cas III, le domaine est l'ensemble des parties du carré
+d'un ensemble fini de sommets. La cardinalité des relations y borne le nombre de croissances strictes.
+Ce raisonnement demande une nouvelle justification si les faits portent des annotations.
 
-Deux précisions achèvent le tableau. L'itération naïve recalcule à chaque tour ce qu'elle savait déjà ; l'évaluation
-_semi-naïve_ ne considère que les faits nouveaux du tour précédent, et c'est elle qui rend le dispositif praticable.
-Elle n'est pas une optimisation extérieure au cadre : elle exploite la différence entre deux éléments consécutifs de la
-chaîne croissante, différence que l'ordre fournit. Et le semi-anneau sur lequel cette évaluation se fait n'est pas
-$`\mathcal{R}` (le §{num "sec:c2-la-comonade-exponentielle-et"}[] l'a noté) mais un semi-anneau propre à l'extension, le
-booléen pour des règles ordinaires : une structure supplémentaire, non un réemploi.
+Pour une règle positive qui prolonge chaque chemin par une arête, l'évaluation semi-naïve
+{cite "bancilhonRamakrishnan1986"}[] joint les découvertes du dernier tour à la relation des arêtes.
+La différence est ici une différence ensembliste. Un ordre quelconque ne fournit pas une opération
+de différence. L'appartenance est booléenne et se distingue du semi-anneau d'usage $`\mathcal{R}`.
 
 Cette restriction répond en outre à une question que le chapitre 6 aurait rencontrée sans elle : comment un compilateur
 constate-t-il qu'une obligation est indécidable _avant_ de tenter de la décharger. Il ne le constate pas, et il ne le
@@ -462,13 +462,15 @@ Un motif de jonction, dont la couverture des combinaisons de messages se vérifi
 ```
 (define-join-pattern traite-resultat
   ((msg-fini id resultat) (traite-succes resultat))
-  ((msg-tic delai)        (traite-abandon id)))
+  ((msg-tic id delai)        (traite-abandon id)))
 ```
 ::::
 
-Un acteur peut exprimer l'attente simultanée d'un résultat et d'une échéance par deux clauses d'un même motif. Dans le
-profil qui adopte la couverture exhaustive, les combinaisons admissibles non couvertes sont à rejeter en compilation ;
-l'analyse exacte dépend du prédicat d'appariement qui reste à formaliser.
+Ces deux clauses proposent des alternatives. Chacune lie son propre identifiant. Pour exiger
+simultanément le résultat et l'échéance, il faudrait une seule clause conjonctive, avec une condition
+sur les identifiants si les deux messages doivent concerner la même demande. La couverture d'un
+domaine de charges et l'unicité d'un choix dans une boîte sont des questions distinctes. Elles
+dépendent du prédicat d'appariement et de la politique de sélection.
 
 Une réalisation qui utilise une file en mémoire partagée doit respecter le modèle mémoire choisi. Les tailles des lignes
 de cache et les mesures prises pour limiter le faux partage dépendent de la cible ; séparer les curseurs de production
@@ -533,20 +535,14 @@ fini est le service répliqué $`n` fois sur un canal de la boîte ; la traducti
 grade $`\omega`. La reprise formelle de leurs énoncés sur cette définition unique reste à faire : c'est une réécriture,
 non une découverte.
 
-La structure physique de cette boîte tient en une phrase : _un anneau SPSC par couple (émetteur, boîte), et une file de
-jonction par acteur_. La capacité d'écriture d'un canal est linéaire, de sorte qu'un anneau n'a qu'un producteur, et la
-boîte n'a qu'un consommateur, l'acteur qui la détient ; l'indexation de $`\mathsf{Mailbox}` par canal est cette même
-partition. Aucune des deux extrémités n'a besoin de comparer-et-échanger, et les deux barrières de ce chapitre
-(libération à la publication, acquisition à la consommation) suffisent. La file de jonction est l'état que l'acteur
-tient pour ses motifs en attente, au sens du calcul de jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[] : pour
-chaque motif, l'ensemble des anneaux non vides dont il a besoin, lisible par masquage binaire. L'appariement atomique
-n'est alors pas un protocole entre pairs : l'acteur étant l'unique consommateur de ses anneaux, consommer deux messages
-revient à avancer deux curseurs de consommation que lui seul écrit, et les producteurs, qui ne lisent ce curseur que
-pour savoir s'il reste de la place, tolèrent de le voir en retard. Quand plusieurs anneaux portent un message qui
-convient au motif, l'acteur les examine dans l'ordre fixe des identifiants d'émetteur : le choix est une fonction de
-l'état de la boîte, que le journal restitue, et non une source de non-déterminisme de plus. Deux coûts se nomment. Une
-file à plusieurs producteurs simplifierait la topologie, mais au prix d'un comparer-et-échanger que P3 refuse ; et le
-nombre d'anneaux croît avec celui des émetteurs. Cette borne mémoire est connue à la compilation : le graphe de câblage
+Une réalisation candidate utilise un anneau SPSC par couple (émetteur, boîte) et une file de jonction
+par acteur. Elle suppose un producteur par anneau et un seul consommateur. Pour chaque motif de
+jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[], un masque peut indiquer les anneaux non vides.
+Il ne vérifie ni les charges ni la disponibilité de plusieurs occurrences distinctes exigées dans un
+même anneau. L'ordre des identifiants d'émetteur offre une priorité entre anneaux pour une position.
+La sélection d'un tuple complet, le point de prise d'effet du retrait groupé et la visibilité
+des mises à jour des curseurs restent à justifier. Le nombre d'anneaux croît avec le nombre d'émetteurs.
+Cette borne mémoire est connue à la compilation : le graphe de câblage
 est donné en entier, et chaque anneau a une capacité qui est un grade ; une boîte créée à l'exécution par {sc}[New]
 porte le sien.
 

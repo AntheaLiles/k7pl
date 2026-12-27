@@ -69,19 +69,17 @@ interpréteur de référence servant d'oracle à un testeur) a été construit e
 exactement cet usage {cite "wattWasmRefisabelleVerifiedMonadic2023"}[]. L'hypothèse de confiance énoncée ci-dessus n'est
 donc pas une limite de principe : elle a un prix, et ce prix a été payé au moins une fois.
 
-C'est la troisième voie que ce document retient, et le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) la
-construit : le métalangage y est défini, la traduction donnée, et sa préservation du typage énoncée en théorème. La
-dette change alors de nature. Il ne s'agit plus de prouver l'interpréteur correct construction par construction, mais
-d'établir que la traduction préserve le typage (le métalangage étant interprété une fois pour toutes, correction et
-adéquation s'y raisonnent) {cite "cairesLinearSessionAbstract2026"}[]. Cette dette-là reste ouverte, et elle est plus
-étroite : le théorème {num "thm:traduction_metalangage"}[] l'énonce et n'en donne qu'une esquisse, et la fidélité
-elle-même demande en outre la simulation du théorème {num "thm:simulation"}[], qui l'accompagne.
+La troisième voie guide le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]). Son contrôle
+distingue la préservation du typage {num "thm:traduction_metalangage"}[], la simulation des
+configurations {num "thm:simulation"}[] et l'adéquation de la machine pour les observations retenues.
+La machine à sessions de référence {cite "cairesLinearSessionAbstract2026"}[] motive ce dernier
+objectif. Il reste à relier ses constructions aux jonctions et aux canaux réservés de K7PL.
 
-Sa portée, en revanche, ne l'est plus. Le §{num "sec:c4-le-calcul-de-processus"}[] étend le métalangage pour que les
-effets y aient une image, sous la forme de communications sur des canaux distingués. Un interpréteur prouvé fidèle l'est
-donc à la structure de communication, au contrôle _et_ aux effets, dont le temps. Ce que ce choix déplace n'est pas la
-difficulté mais son lieu : la discipline qui garantit qu'aucun programme traduit n'accède aux canaux distingués reste à
-écrire, et elle conditionne la valeur de l'énoncé.
+Pour le temps, une suite enregistrée doit respecter les dépendances causales. Deux émissions
+indépendantes peuvent apparaître dans les deux ordres. Si le test impose l'égalité de mots, il doit
+fixer une politique de rejeu commune. Sinon il lui faut comparer les observations définies sur les
+traces partielles et vérifier la correspondance des occurrences. La simulation avant, même établie,
+ne suffirait pas à exclure des exécutions supplémentaires de l'interpréteur.
 
 Reste le protocole du test différentiel, que ce chapitre invoque sans l'avoir écrit. Il compare, sur un même programme,
 l'exécution du binaire optimisé et celle de l'interpréteur de référence. Le corpus est composé de trois sources (les
