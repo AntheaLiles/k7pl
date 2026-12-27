@@ -50,6 +50,11 @@ Son collecteur Orca associe le transfert sans copie au suivi des références en
 K7PL vise le transfert sans copie et la sûreté sans ramasse-miettes ni comptage de références.
 La récupération d'une arène exige notamment de justifier le sort des références en transit.
 
+Une arène délimite des allocations. L'autorité ambiante concerne les droits disponibles sans transfert explicite.
+La comparaison avec les _ambients_ mobiles de Cardelli et Gordon reste ouverte.
+Ce modèle d'acteur ne donne aucune règle pour déplacer ou ouvrir une frontière contenant des processus.
+Le transfert d'une référence d'arène ne décrit aucune de ces deux opérations.
+
 Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) décrit le comportement par une coalgèbre.
 L'espace d'état de l'acteur fournit le porteur de cette coalgèbre.
 La sémantique visée relie chaque état à son comportement dans la coalgèbre terminale.
