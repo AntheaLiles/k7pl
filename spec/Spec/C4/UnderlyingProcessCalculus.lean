@@ -36,6 +36,11 @@ la politique de sélection des messages et le canal du temps de K7PL demandent l
 d'observation. Une émission interne sur le fil du temps ne devient pas automatiquement observable
 dans cette comparaison.
 
+Le calcul des systèmes communicants de Milner (CCS) reste à confronter à ce modèle.
+Cette section ne donne ni traduction de CCS ni correspondance entre ses synchronisations et les pas internes.
+Le pas $`\mathsf{int}` de {num "def:lts-k7pl"}[] ne fournit à lui seul aucune loi de bisimulation faible.
+La comparaison devra préciser les pas internes que l'observateur peut ignorer et le traitement de la divergence.
+
 Les calculs psi triés {cite "borgstromSortedSemanticFramework2016"}[] fournissent un cadre pour étudier
 les sortes. K7PL en reprend les compatibilités de noms ({num "tab:capacites"}[]). La fonction de
 sorte doit commuter avec les permutations admissibles de noms. Il reste à vérifier cette propriété,
