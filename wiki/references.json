@@ -8721,7 +8721,12 @@
    "volume": "7"
   },
   "wilkeAlternatingTreeAutomata": {
+   "date": "2001",
+   "doi": "10.36045/bbms/1102714178",
+   "journaltitle": "Bulletin of the Belgian Mathematical Society - Simon Stevin",
    "langid": "english",
+   "number": "2",
+   "pages": "359--391",
    "persons": {
     "author": [
      {
@@ -8732,8 +8737,9 @@
     ]
    },
    "title": "Alternating Tree Automata, Parity Games, and Modal μ-Calculus",
-   "type": "misc",
-   "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf"
+   "type": "article",
+   "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf",
+   "volume": "8"
   },
   "xieConaturalNumbersForm2025": {
    "booktitle": "Proceedings of the 10th {{ACM SIGPLAN International Workshop}} on {{Type-Driven Development}}",
