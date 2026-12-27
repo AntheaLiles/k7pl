@@ -51,7 +51,9 @@ K7PL vise le transfert sans copie et la sûreté sans ramasse-miettes ni comptag
 La récupération d'une arène exige notamment de justifier le sort des références en transit.
 
 Une arène délimite des allocations. L'autorité ambiante concerne les droits disponibles sans transfert explicite.
-La comparaison avec les _ambients_ mobiles de Cardelli et Gordon reste ouverte.
+Les _ambients_ mobiles de Cardelli et Gordon {cite "cardelliMobileAmbients2000"}[] délimitent des processus.
+Les capacités `in` et `out` règlent le franchissement d'une frontière, `open` sa dissolution.
+La comparaison avec les capacités de K7PL reste ouverte.
 Ce modèle d'acteur ne donne aucune règle pour déplacer ou ouvrir une frontière contenant des processus.
 Le transfert d'une référence d'arène ne décrit aucune de ces deux opérations.
 

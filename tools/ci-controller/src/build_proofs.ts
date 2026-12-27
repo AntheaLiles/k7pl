@@ -172,6 +172,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Tarski.complete",
   "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
   "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
+  "K7PL.Proofs.Metatheory.HennessyMilner.greatest",
+  "K7PL.Proofs.Metatheory.HennessyMilner.bounded",
+  "K7PL.Proofs.Metatheory.HennessyMilner.characterization",
+  "K7PL.Proofs.Metatheory.SilentChoice.silent_prefix",
+  "K7PL.Proofs.Metatheory.SilentChoice.choice_separates",
 ] as const;
 
 /**
