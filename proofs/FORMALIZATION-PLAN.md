@@ -30,22 +30,24 @@ La classification distingue :
 | Mémoire | `Memory/CapabilityOwnership` | Préservation de l'unicité après allocation, exclusion de deux écrivains dans un état parallèle globalement unique, bornes de comptage | Modèle abstrait de comptage ; pas de simulation des règles K |
 | Mémoire | `Memory/EntityRef` | Invalidation après incrément de génération | Génération `Nat` non bornée ; pas de concurrence |
 | Métathéorie | `Metatheory/MultiStep` | Fermeture réflexive-transitive et préservation d'invariant | Pas de propriété temporelle ni de simulation |
+| Métathéorie | `Metatheory/Interleaving` | Projection et construction de chemins finis à positions fixes | Branches indépendantes, sans rendez-vous |
+| Mémoire | `Memory/SnapshotJoin` | Fusion extensionnelle, stabilité par permutation, écritures de même valeur et correspondance des chemins avec jointure | Séparation supposée, sans typage ni trace causale de C4 |
 
 ## Composition du périmètre d'assurance
 
-Le contrat d'axiomes suit 30 déclarations. Leur présence dans ce périmètre ne
-signifie pas que les 30 preuves sont nouvelles dans cette tranche :
+Le contrat suit 38 déclarations de domaine sur 53 au total. Les deux modules de la PR #352 ajoutent huit résultats au périmètre initial.
 
 | Nature | Déclarations exposées | Nombre | Portée |
 |---|---|---:|---|
 | Réutilisation / ré-exposition | 5 morphismes de modes, 4 résultats budgétaires, 2 résultats de propriété des capacités, 1 lemme de séparation des plages | 12 | Théorèmes déjà établis dans les modules canoniques de l'implémentation, désormais audités dans le paquet de preuves |
 | Correspondance définitionnelle | Conversions des grades, projection d'usage et commutation du scaling | 4 | Garde-fous de cohérence entre deux représentations champ-à-champ identiques ; les preuves sont définitionnelles (`rfl`) |
 | Contenu de preuve nouveau | 6 relations d'intervalles, 2 lois de disjonction, 2 bornes de comptage, 2 bornes budgétaires, 1 invalidation par génération, 1 préservation multi-pas | 14 | Résultats nouvellement formalisés dans ce paquet, dans les modèles et limites décrits ci-dessous |
+| Fourche et jointure | 3 résultats sur les chemins et 5 sur les instantanés | 8 | Modèle indépendant paramétré par une relation locale |
 
-Le total `12 + 4 + 14 = 30` décrit le périmètre d'audit, pas un décompte
+Le total `12 + 4 + 14 + 8 = 38` décrit le périmètre d'audit, pas un décompte
 de théorèmes de sûreté K7PL établis. Les ré-expositions augmentent la
 traçabilité de l'assurance ; les quatre résultats définitionnels ne sont pas
-des preuves de raffinement ; les quatorze autres restent limités à leurs
+des preuves de raffinement ; les vingt-deux autres restent limités à leurs
 modèles et hypothèses explicites.
 
 ## Dépendances théoriques
@@ -158,24 +160,24 @@ dépendance du modèle Lean.
 La prochaine tranche CI devrait fournir deux niveaux d'assurance distincts :
 
 1. **Contrôle de domaine autonome :** compiler `K7PLProofs` seul, extraire les
-   30 déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
+   38 déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
    `#print axioms` en matching exact. La sélection doit être dérivée du
    contrat maître `axiom-audit-contract.json` et échouer si un nom manque ou
    apparaît en double ; elle ne doit ni dupliquer la politique d'axiomes ni
    l'assouplir. L'évidence publiée doit porter explicitement le scope
    « domaine » et ne pas être présentée comme l'audit complet du paquet.
 2. **Contrôle d'intégration complet :** conserver le pipeline K → KLean,
-   compiler les trois bibliothèques, puis exécuter l'audit exact des 45
+   compiler les trois bibliothèques, puis exécuter l'audit exact des 53
    déclarations et le packaging de la formal-chain/Blueprint. C'est ce niveau
    qui autorise une affirmation globale sur le paquet de preuves historiques
    et de domaine.
 
 Critères d'acceptation : une panne injectée dans l'export KLean ne doit pas
-empêcher le build et l'audit autonome des 30 théorèmes de domaine ; une
+empêcher le build et l'audit autonome des 38 théorèmes de domaine ; une
 déclaration absente, un axiome supplémentaire ou `sorryAx` doit faire
 échouer ce contrôle ; le rapport partiel ne doit jamais satisfaire le contrat
-global de 45 déclarations ; le contrôle d'intégration doit toujours exiger
-les trois bibliothèques et les 45 ensembles exacts. La séparation des jobs
+global de 53 déclarations ; le contrôle d'intégration doit toujours exiger
+les trois bibliothèques et les 53 ensembles exacts. La séparation des jobs
 n'établit aucune propriété K7PL supplémentaire : elle améliore l'observabilité
 et l'isolation des défaillances de l'assurance.
 

@@ -102,6 +102,14 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Memory.arena_count_le_one",
   "K7PL.Proofs.Memory.reuse_invalidates_previous_reference",
   "K7PL.Proofs.Metatheory.preservesInvariant",
+  "K7PL.Proofs.Metatheory.project_branches",
+  "K7PL.Proofs.Metatheory.schedule_branches",
+  "K7PL.Proofs.Metatheory.join_reachable_iff",
+  "K7PL.Proofs.Memory.Snapshot.fold_merged",
+  "K7PL.Proofs.Memory.Snapshot.merged_eq_fold",
+  "K7PL.Proofs.Memory.Snapshot.merge_perm",
+  "K7PL.Proofs.Memory.Snapshot.same_value_write",
+  "K7PL.Proofs.Memory.Snapshot.snapshot_join_iff",
 ] as const;
 
 /**

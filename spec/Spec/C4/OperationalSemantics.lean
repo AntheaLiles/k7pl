@@ -351,9 +351,15 @@ Fourche et jointure, découpe sans contenu, garde à motif conjonctif, défailla
 :::
 ::::
 
-Les lectures sont les suivantes. Les deux écritures $`\mu_1` et $`\mu_2` ont des supports disjoints, ce que l'addition
-des contextes de {sc}[Par] garantit par la linéarité des capacités d'écriture, de sorte que $`\mu_1 \uplus \mu_2` est
-l'arène $`\mu` mise à jour des deux. Le jeton $`\kappa` est une valeur d'exécution comme les localisations de la couche
+La jointure suppose que les écritures des branches ont des supports disjoints. La dérivation de cette condition
+à partir de {sc}[Par] reste ouverte sous les hypothèses du théorème {num "thm:surete_spatiale"}[]. Dans les
+prémisses, $`\mu_i` occupe la place de l'état final de la branche. L'union disjointe doit toutefois porter sur les
+écritures, puisque deux états complets peuvent partager des cellules inchangées. Une écriture de la valeur initiale
+ne se déduit pas de la différence entre les états. Il reste donc à préciser comment chaque branche conserve son
+support d'écriture et comment la jointure applique les mises à jour à $`\mu`, y compris pour un vecteur vide.
+La disjonction des écritures seule ne garantit pas qu'une branche ne lise pas une écriture de l'autre.
+
+Le jeton $`\kappa` est une valeur d'exécution comme les localisations de la couche
 2 : close, sans contenu, typée $`\mathsf{Cap}\;\rho` pour tout segment $`\rho`, et elle n'apparaît que par la réduction
 d'une découpe ; elle est effacée avec les grades. Quand plusieurs messages conviennent au motif de la garde, celui que
 l'on retient est le premier dans l'ordre fixe des émetteurs, que la structure de la boîte du
