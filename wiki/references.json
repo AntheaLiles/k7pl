@@ -6984,6 +6984,32 @@
    "urldate": "2025-05-05",
    "volume": "4"
   },
+  "petersAnalysingEncodability2015": {
+   "booktitle": "EXPRESS/SOS 2015",
+   "date": "2015",
+   "doi": "10.4204/EPTCS.190.4",
+   "langid": "english",
+   "pages": "46--60",
+   "persons": {
+    "author": [
+     {
+      "first": "Kirstin",
+      "last": "Peters",
+      "lineage": ""
+     },
+     {
+      "first": "Rob",
+      "last": "van Glabbeek",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Electronic Proceedings in Theoretical Computer Science",
+   "title": "Analysing and Comparing Encodability Criteria",
+   "type": "inproceedings",
+   "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/298485300/Analysing_and_Comparing_PETERS_DOA19072015_VOR_CC_BY.pdf",
+   "volume": "190"
+  },
   "phipps-costinContinuingWebAssemblyEffect2023": {
    "date": "2023-10-16",
    "doi": "10.1145/3622814",

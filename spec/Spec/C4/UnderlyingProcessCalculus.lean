@@ -239,6 +239,28 @@ fragment source et à une cible explicitement délimités.
   Le succès global dépend aussi du contrat des acteurs encore actifs.
 
 Les cinq critères restent ouverts pour la traduction complète.
+
+Peters et van Glabbeek distinguent plusieurs formes de correspondance {cite "petersAnalysingEncodability2015"}[].
+La variante faible de leur définition 3.10 emploie la clôture réflexive et transitive des réductions.
+Pour un préordre cible $`R_T`, ses deux clauses s'écrivent
+
+$$`S\Rightarrow S' \implies
+\exists T.\ \llbracket S\rrbracket\Rightarrow T \land \llbracket S'\rrbracket\,R_T\,T`
+
+$$`\llbracket S\rrbracket\Rightarrow T \implies
+\exists S',T'.\ S\Rightarrow S' \land T\Rightarrow T' \land \llbracket S'\rrbracket\,R_T\,T'`
+
+La seconde clause admet un état intermédiaire $`T` qui doit encore évoluer pour rejoindre un état relié.
+Dans leur définition 3.12, une _simulation de correspondance_ impose ces deux conditions à chaque paire reliée,
+en remplaçant le graphe de la traduction par la relation de simulation.
+Le lemme 3.14 suppose que $`R_T` est lui-même une telle simulation.
+Les deux clauses équivalent alors à l'existence d'un préordre sur la réunion disjointe des termes source et cible.
+Ce préordre simule au sens précédent, contient le graphe de la traduction et se restreint à $`R_T` sur la cible.
+Toute paire mixte $`(S,T)` qu'il relie dans ce sens doit vérifier $`\llbracket S\rrbracket\,R_T\,T`.
+Ce résultat concerne les réductions sans étiquette. Il ne garantit ni le coût ni la fidélité des traces.
+Pour K7PL, le choix de $`R_T` doit distinguer les observations requises par le profil.
+Une relation universelle accepterait même des résultats incompatibles dans les deux clauses.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.

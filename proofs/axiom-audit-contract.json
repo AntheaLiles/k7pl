@@ -858,6 +858,11 @@
       "name": "K7PL.Proofs.Metatheory.Tarski.complete",
       "axioms": [],
       "role": "Tarski (1955), Theorem 1, (6): nonemptiness and completeness in the inherited order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 3.14: weak operational correspondence and the mixed preorder"
     }
   ]
 }

@@ -30,6 +30,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
 | Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
+| [Peters and van Glabbeek](https://doi.org/10.4204/EPTCS.190.4), Lemma 3.14 and [Isabelle theory](https://isa-afp.org/browser_info/current/AFP/Encodability_Process_Calculi/OperationalCorrespondence.html) | Both directions for weak operational correspondence with a target preorder that is a correspondence simulation. Unlabelled reduction only. | [OperationalCorrespondence.weak_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -46,7 +47,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | --- | --- | --- |
 | Compositionality | Partial clauses for return, let, tick and operation | Provide a target context per constructor and free-name set, including all binders and administrative forms. |
 | Name invariance | Open. The value renaming lemma concerns only source syntax. | Define the name policy. Check equality up to renaming for injective substitutions and target equivalence for noninjective ones. Account for the private time channel. |
-| Operational correspondence | Forward direction sketched. Reverse direction open. | Relate complete configurations and match both source steps and reachable target computations, allowing justified administrative paths. |
+| Operational correspondence | C4 sketches the forward direction. Lemma 3.14 above characterizes the weak variant. | Exhibit the target preorder, prove its simulation clauses and relate complete configurations. For each intermediate target derivative, obtain a further path to a related state. Neither direction is verified for K7PL. |
 | Divergence reflection | Open | Exclude spurious infinite administrative execution or exhibit a counterexample. |
 | Success sensitivity | Open | Define and compare reachability of distinguished success. A local return and global success can differ. |
 
@@ -97,7 +98,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence)
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
