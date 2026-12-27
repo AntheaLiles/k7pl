@@ -53,7 +53,7 @@ A join is enabled only if the branch write overlays satisfy the source memory-me
 
 where the write supports of all `Delta_i` are pairwise disjoint. Each `Delta_i` records the locations written and their resulting values, including same-value writes; it must not be reconstructed solely as a difference between `mu_0` and `mu_i`. If disjointness is not derivable from the typing rules, the join rule is not justified; it must not silently overwrite conflicting writes.
 
-The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. With no branches the parent retains the pre-fork frontier. Otherwise take the union of terminal frontiers as predecessors, retaining the inherited frontier for a silent branch. If a frontier must consist only of maximal events, remove dominated predecessors after union. The bounded profiles exercise the empty vector and emitting branches. The mixed silent/emitting case remains open.
+The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. With no branches the parent retains the pre-fork frontier. Otherwise take the union of terminal frontiers as predecessors, retaining the inherited frontier for a silent branch. If a frontier must consist only of maximal events, remove dominated predecessors after union. The bounded profiles exercise the empty vector and emitting branches. The [single-frame Lean proof](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork) covers mixed silent and emitting chains for arbitrary finite lengths. This case is still absent from the bounded profiles.
 
 The join transition is administrative (`int`). It resumes the parent with the pair of branch results for `parallel`, or the vector of results in original index order for `vmap`.
 
@@ -64,7 +64,7 @@ The join transition is administrative (`int`). It resumes the parent with the pa
 3. **Memory isolation:** each branch reads `mu_0 ⊕ Delta_i`; no sibling overlay is visible before join.
 4. **Merge safety:** write domains are pairwise disjoint and the merge preserves all untouched locations from `mu_0`.
 5. **Event identity:** event occurrence identifiers are globally unique across all branches; payload equality does not imply occurrence identity.
-6. **Causal frontier:** all branches inherit the pre-fork frontier; the parent after join inherits the union of branch terminal frontiers.
+6. **Causal frontier:** all branches inherit the pre-fork frontier; the parent after join inherits the maximal elements of the terminal union, retaining the input frontier for zero branches.
 7. **Result order:** `vmap` stores results by input index, independent of branch completion order.
 8. **Failure policy:** the semantics must specify whether one branch failure cancels siblings, waits for them, or is impossible in the typed fragment. No policy is inferred here.
 
@@ -92,7 +92,7 @@ The [single-arena derivation](calculi-l1-1-transition-system.md#58-from-c3-usage
 
 - Connect H1/H2/H3 and the typing rules to the initial permissions and local step law required by `separation_of_fork`. In particular, account for allocation and any transfer of permissions.
 - Prove that the overlay merge preserves the macro rule's arena result and all untouched locations.
-- Prove that fork inheritance and join frontier union preserve the source partial-order trace.
+- Relate the checked single-frame frontier and linear extensions to source effects. Extend the proof to message dependencies and nested forks.
 - Prove a finite-path refinement from the macro `parallel`/`vmap` rules to the administrative LTS.
 - Prove the `vmap` result order and the legality of sharing its function closure.
 

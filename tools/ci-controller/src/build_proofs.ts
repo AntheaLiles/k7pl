@@ -124,6 +124,18 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Memory.Partitioned.separated_join",
   "K7PL.Proofs.Memory.Partitioned.Examples.vmap_capture_gap",
   "K7PL.Proofs.Memory.Partitioned.Examples.alias_witness",
+  "K7PL.Proofs.Metatheory.ForkTrace.strict_order",
+  "K7PL.Proofs.Metatheory.ForkTrace.normalize",
+  "K7PL.Proofs.Metatheory.ForkTrace.frontier_iff",
+  "K7PL.Proofs.Metatheory.ForkTrace.covers_live",
+  "K7PL.Proofs.Metatheory.ForkTrace.mixed_witness",
+  "K7PL.Proofs.Metatheory.ForkTrace.block_extension",
+  "K7PL.Proofs.Metatheory.ForkTrace.two_orders",
+  "K7PL.Proofs.Metatheory.ForkTrace.forced_iff",
+  "K7PL.Proofs.Metatheory.ForkTrace.sibling_orders",
+  "K7PL.Proofs.Metatheory.ForkTrace.advance_live",
+  "K7PL.Proofs.Metatheory.ForkTrace.advance_frontier",
+  "K7PL.Proofs.Metatheory.ForkTrace.prefix_step",
 ] as const;
 
 /**

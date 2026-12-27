@@ -195,18 +195,36 @@ An unchanged delta cannot detect a second write of the same value to an already 
 
 **Source boundary.** The conclusions use the projection in [EffectiveKernel](../spec/Spec/C3/EffectiveKernel.lean), the [Slice and Par rules](../spec/Spec/C3/TypingRules.lean) and the [spatial safety obligations](../spec/Spec/C4/MemoryModels.lean). Neither `ContextComposition` nor the operator used by `Slice` has been identified with addition. No theorem here establishes physical non-aliasing, read/write independence, admissibility of a shared closure, or correctness of the global event trace.
 
+## 5.9. Causality and linear extensions of a single fork
+
+**Question.** What information survives a linear recording of independent branch events? Consider the parallel trace product in `eq:reductions-orientees` and the time-channel obligation in `thm:simulation`. We isolate the order constraint common to both. The following Lean results concern a candidate trace model, independently of any initial expression or arena.
+
+**Carrier.** Keep the pre-fork frontier as an antichain of `p` inherited occurrences. Earlier history is outside the carrier. Each of `n` independent branches contributes a finite chain of length `d i`. The two constructors distinguish an inherited occurrence from an emission identified by its slot and zero-based offset. The predicate `Live` bounds those offsets. Each inherited occurrence precedes every emission. Two emissions are ordered precisely when they have the same slot and increasing offsets. Payloads do not enter the identity or order. The frame identifier is implicit, so reusing these identifiers across frames would be unsound.
+
+| Question | Lean result | Consequence |
+| --- | --- | --- |
+| Which events must the parent inherit? | [ForkTrace](../proofs/Metatheory/ForkTrace.lean) proves strict order, `normalize`, `frontier_iff` and `covers_live`. | Removing dominated contributions from the terminal union yields exactly the maximal live occurrences. Taking these occurrences and all their predecessors recovers the entire carrier. |
+| Which comparisons are forced by causality? | [ForkLinearization](../proofs/Metatheory/ForkLinearization.lean) constructs two linear extensions. They reverse the inherited order and the order of whole branch blocks while preserving local offsets. `two_orders` and `forced_iff` recover causality by intersection. | A live pair is ordered in every linear extension exactly when it is causally ordered. The two constructed orders suffice for this particular family of traces. One recording alone can order independent occurrences arbitrarily. |
+| Does this interpretation also work between emissions? | [ForkPrefix](../proofs/Metatheory/ForkPrefix.lean) proves `prefix_step`, `advance_live` and `advance_frontier`. | Immediately before any live emission in any extension, each branch has emitted an initial segment. Advancing its slot inserts exactly that emission and removes only its causal predecessors from the old frontier. No sibling is retired by scheduler order. |
+
+**Counterexample.** Let the input frontier be `{u}` and the two lengths be 0 and 1. The silent slot contributes `u`, the other its emission `e`. Their union contains both, although `u` precedes `e`. The checked `mixed_witness` excludes `u` from the normalized frontier. For zero slots or all silent slots the entire inherited frontier survives, even if it is empty. With two emitting slots, `sibling_orders` shows that their occurrences are distinct and exchange order in the two extensions.
+
+**Reproduction.** From `proofs/` with Lean 4.34.0 run `lake build Metatheory.ForkPrefix`. The twelve public results are included in the exact axiom audit. This proof uses neither TLC nor a source-kernel derivation.
+
+**Limits.** The counters describe event prefixes. They say nothing about silent machine steps, termination, the availability of a join or the set of schedules the interpreter realizes. The proof assumes a chain in each slot and no cross-slot edges. Nested forks, communication, the payload and grade of the composite effect, global allocation of identities, admissible source programs and the actual translation to the time channel all need separate evidence. Two arbitrary observed runs need not recover the order.
+
 ## 6. Open obligations — L1.1 is not closed
 
 - Define actor/process identifiers and message/event identity, including globally fresh occurrence identifiers distinct from event payloads; require disjoint occurrence sets before composing forked branch traces.
 - Define a branch result exposing both local post-state `mu_i` and write delta `Delta_i`; specify the write footprint (including same-value writes), branch-local read view, delta application and disjoint merge.
-- Discharge H1 (unique `WriteCap` introduction) and derive read/write non-interference, or adopt fork-time snapshots/overlays; do not treat the current `thm:surete_spatiale` proof sketch as a theorem.
-- Prove that the `Vmap` thunked function can be shared across `n` branches without duplicating captured linear resources.
+- [Deferred to the initial kernel](calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available). Discharge H1 (unique `WriteCap` introduction) and derive read/write non-interference, or adopt fork-time snapshots/overlays; do not treat the current `thm:surete_spatiale` proof sketch as a theorem.
+- Deferred to the initial kernel. Prove that the `Vmap` thunked function can be shared across `n` branches without duplicating captured linear resources.
 - Define the source-to-interpreter trace relation: explain how a linear time-channel execution represents a linear extension of the source partial order without making independent events causally ordered.
 - Replace the strict global one-step erasure equation with one-step correspondence for primitive rules and a proved finite-path projection for decomposed `parallel`/`vmap` macros; specify visibility of branch events before join.
 - Give the concurrent configuration a typed account of each active process and each mailbox.
 - Specify the fork/join administrative state (parent continuation, fresh child identities, indexed result slots and completion condition) before replacing the big-step `parallel`/`vmap` macros with elementary interleaving transitions.
 - Resolve the read/write visibility mismatch between evaluating branches from a common fork-time arena and interleaving them against a shared mutable arena; disjoint write/write support is not sufficient by itself.
-- Define fork inheritance and join union of causal frontiers, preserving the distinction between scheduler transition order and the event partial order.
+- Extend §5.9 to nested frames and communication edges. Relate the occurrence counters to actual branch transitions and prove that the interpreter produces a permitted linear extension.
 - Relate the TLA-08 snapshot companion to the Lean definitions and the eventual source semantics. Account for identity, local views, result positions, frontier inheritance and completion.
 - Specify the environment's transition contract; do not model arbitrary environment actions without a source-level justification.
 - Decide whether global finality is defined by process termination, actor deactivation, empty mailboxes or another explicit lifecycle condition.

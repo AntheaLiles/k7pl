@@ -10,7 +10,7 @@ organised by theoretical domain, not by the language name:
   the implementation's structural modes, and its `ℕ∞` budget contract.
 - `Structural/`: separation properties over the implementation's actual finite memory ranges, including exact coverage of a recursively partitioned arena.
 - `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation, and a candidate snapshot merge for separated writes, and its specialization to bounded C3 usages and a log of writes.
-- `Metatheory/`: generic multi-step closure, invariant preservation and finite interleavings of independent branches.
+- `Metatheory/`: generic multi-step closure, invariant preservation and finite interleavings of independent branches. The [single-frame trace proofs](../wiki/calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork) cover maximal frontiers, linear extensions and emission prefixes.
 
 The root modules `Grades.lean`, `Structural.lean`, `Memory.lean` and
 `Metatheory.lean` are the human-facing domain index. No `K7PL/` source

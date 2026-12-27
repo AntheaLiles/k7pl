@@ -132,8 +132,22 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | Initial evidence audit and plan | Published | PR #352 documentation |
 | Bibliography count and stale Wadler decision | Corrected | `references.json`, `SpecBib.lean`, C3 citation |
 | L1.1 — LTS contract | In progress. Rule mapping audited. The execution policy remains open. | [Checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-decomposition-and-checked-fragment) and [TLA-08 results](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension). Lean relates independent finite paths and disjoint snapshot joins. A checked hand-off witness separates instantaneous ownership from historical separation. The [partitioned fork](calculi-l1-1-transition-system.md#58-from-c3-usage-to-cell-level-separation) derives cell exclusivity and the local write law for a single pre-partitioned arena under a projected usage bound. |
-| L1.1 — source correspondence | Open | Justify single root issuance, binding-to-cell mapping, admissibility, write instrumentation and closure sharing from the source. Prove event identity, causal projection and primitive erasure. Specify process completion, residual messages and environment closure. |
+| L1.1 — causal traces | Proved for one independent frame | [Lean results and counterexample](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork). Normalized frontier, exact recovery of causality and prefix updates for arbitrary finite branch lengths. |
+| L1.1 — source correspondence | Kernel-dependent proofs deferred to §6 | Continue work on global identity, message dependencies, nested frames, process completion, residual messages and environment closure. |
 | L1.2 onward | Not started | Awaiting L1.1 completion |
 | L2–L7 | Not started | Awaiting dependencies and review |
 
 The execution plan does not authorize work beyond the lot explicitly started by the owner.
+
+## 6. Deferred until the initial kernel is available
+
+These source-level demonstrations remain required for the corresponding K7PL claims. The current effective fragment supports the checks in [§5.8](calculi-l1-1-transition-system.md#58-from-c3-usage-to-cell-level-separation). It does not supply the missing premises below. Resume each item when its own input exists.
+
+| Deferred demonstration | Input needed to resume | Evidence required for closure |
+| --- | --- | --- |
+| Initial arena and unique write authority (H1) | An initial-state judgement and a rule eliminating an arena into capabilities | Derive one root per arena, show that splitting consumes the parent and exclude duplicate live write authorities. Keep H2 and H3 separate. |
+| From contexts to cells | Binding semantics, admissibility and rules relating the composition operators of `Slice` and `Par` | Derive the projected bound and faithful key-to-cell mapping. Account for aliasing and read permissions. |
+| Sharing the `vmap` function | Capture, thunk introduction and forcing rules for the kernel | Derive admissibility for each length or exhibit a typed counterexample. Count captured linear grants across all invocations. |
+| Faithful operational projection | Executable or inductive primitive rules for the relevant source fragment, including stores and permission changes | Prove primitive erasure, preserve same-value writes in the log, and justify the discipline under allocation, release and transfer. Then instantiate the macro projection and interpreter correspondence on that fragment. |
+
+Independent work can continue on trace composition, explicit communication edges, frame identity, completion policies and their counterexamples. A conditional result does not clear a deferred item.

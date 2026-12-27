@@ -23,6 +23,8 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Added
 
+- PR #352 proves how a single independent fork preserves causality across linearizations and updates its frontier. A silent branch can leave a dominated event in the raw union. The execution plan records the source proofs deferred until the initial kernel is available.
+
 - PR #352 verifies separation and merge for a partitioned arena with bounded C3 usages. Lean witnesses cover duplicate demand, aliasing between distinct keys and replicated closure grants.
 
 - PR #352 adds Lean proofs for finite independent branch paths and disjoint snapshot joins. The TLA-08 companion now checks local reads and detects stuck prefixes before the parent continuation. The C4 typing and trace obligations remain open.

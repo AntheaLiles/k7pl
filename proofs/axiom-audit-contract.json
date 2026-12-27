@@ -514,6 +514,106 @@
         "propext"
       ],
       "role": "bounded distinct keys alone can grant writes to the same abstract cell"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.strict_order",
+      "axioms": [
+        "propext"
+      ],
+      "role": "frame-local causality is irreflexive and transitive"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.normalize",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "maximal terminal contributions give the normalized fork frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.frontier_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the normalized frontier contains exactly the maximal live occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.covers_live",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the causal past of the frontier including itself is exactly the live carrier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.mixed_witness",
+      "axioms": [
+        "propext"
+      ],
+      "role": "a silent slot and an emitting slot can leave a dominated input in the raw union"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.block_extension",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "both branch block schedules linearly extend frame-local causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.two_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the intersection of the two block orders recovers strict causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.forced_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the live pairs ordered in every linear extension are exactly the causal pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.sibling_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "distinct sibling occurrences exchange order across the two schedules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_live",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "advancing one local counter inserts exactly its next occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_frontier",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "one emission retires only its predecessors from the frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.prefix_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "cuts around any emission in a linear extension differ by one counter increment"
     }
   ]
 }
