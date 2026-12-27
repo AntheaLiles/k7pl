@@ -102,6 +102,10 @@ Le $`\mu`-calcul modal propositionnel de Kozen interprète les formules sur des 
 {cite "kozenPropositionalMuCalculus1983"}[].
 Le système de transitions {num "def:lts-k7pl"}[] fixe les pas. Chaque profil doit fixer les états initiaux,
 les observations et les hypothèses d'environnement.
+Une classe $`a` sélectionne des triplets $`(s,\alpha,t)` tels que $`s\xrightarrow{\alpha}t` dans ce système.
+Elle peut dépendre de l'étiquette et des configurations aux deux extrémités du pas.
+Par exemple, la réception de l'occurrence $`e` sélectionne les pas $`\mathsf{receive}(\iota,S)`
+pour lesquels $`(m,e)\in S` pour un message $`m`. Deux messages de même contenu peuvent ainsi être distingués.
 
 On part de prédicats atomiques, de leurs négations et de variables d'ensembles d'états.
 La conjonction et la disjonction dénotent l'intersection et l'union.
@@ -125,13 +129,23 @@ Pour une demande identifiée $`i` sans annulation, $`G(demande_i\Rightarrow F\,s
 Une famine par privation persistante se décrit par $`FG(attente_i\land\neg service_i)\land GF\,possible_i`.
 L'activation récurrente distingue ce cas de l'attente perpétuelle d'une entrée externe absente.
 
-À la position $`n`, $`E_a` signifie qu'un pas de classe $`a` est possible et $`T_a` que le pas choisi en relève.
+Pour l'équité, le profil fixe une projection $`f` des configurations.
+On retient dans $`a` les pas de $`a_f=\{(s,\alpha,t)\in a\mid f(s)\ne f(t)\}`.
+Sur le chemin $`s_n\xrightarrow{\alpha_n}s_{n+1}`, l'activation et la réalisation se lisent ainsi.
+
+$$`E_a(n)\iff\exists\alpha,t.\;(s_n,\alpha,t)\in a_f,\qquad
+T_a(n)\iff(s_n,\alpha_n,s_{n+1})\in a_f.`
+
 Pour une classe fixée, les conditions d'équité faible et forte s'écrivent respectivement
 
 $$`WF(a)=(GF\,T_a\lor GF\,\neg E_a),\qquad SF(a)=(GF\,T_a\lor FG\,\neg E_a).`
 
 Ces schémas reprennent les formules 17 et 18 de Lamport {cite "lamportTemporalLogicActions1994"}[].
-En TLA, les pas retenus changent la projection d'état choisie. Le profil doit préciser celle-ci.
+_Obligation de transfert._ L'action de la transcription est une relation entre états.
+Si deux étiquettes relient les mêmes états et qu'une seule appartient à la classe, le couple perd cette distinction.
+Chaque profil doit justifier que le couple détermine l'appartenance ou expliciter la mémorisation de l'action.
+Il reste à vérifier que cette représentation préserve l'activation et la réalisation sur les chemins du profil.
+
 Une action activée un pas sur deux et jamais choisie satisfait seulement la première condition.
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
