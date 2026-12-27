@@ -5405,6 +5405,26 @@
    "urldate": "2025-05-07",
    "volume": "5"
   },
+  "lamportTemporalLogicActions1994": {
+   "date": "1994-05",
+   "journaltitle": "ACM Transactions on Programming Languages and Systems",
+   "langid": "english",
+   "number": "3",
+   "pages": "872--923",
+   "persons": {
+    "author": [
+     {
+      "first": "Leslie",
+      "last": "Lamport",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Temporal Logic of Actions",
+   "type": "article",
+   "url": "https://lamport.azurewebsites.net/pubs/lamport-actions.pdf",
+   "volume": "16"
+  },
   "leeProblemThreads2006": {
    "date": "2006-01-10",
    "institution": "EECS Department, University of California, Berkeley",
@@ -8436,6 +8456,21 @@
    "url": "https://dl.acm.org/doi/10.1145/3591224",
    "urldate": "2025-05-07",
    "volume": "7"
+  },
+  "wilkeAlternatingTreeAutomata": {
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Thomas",
+      "last": "Wilke",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Alternating Tree Automata, Parity Games, and Modal μ-Calculus",
+   "type": "misc",
+   "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf"
   },
   "xieConaturalNumbersForm2025": {
    "booktitle": "Proceedings of the 10th {{ACM SIGPLAN International Workshop}} on {{Type-Driven Development}}",
