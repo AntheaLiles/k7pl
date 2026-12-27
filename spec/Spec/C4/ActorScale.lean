@@ -21,18 +21,39 @@ tag := "c4-echelle-de-l-acteur"
 
 {label "sec:c4-echelle-de-l-acteur"}
 
-Trois filiations se rejoignent ici. Le modèle d'acteurs de Hewitt, Bishop et Steiger donne la brique : une entité dont
-le comportement se définit par la réaction à un message plutôt que par un état partagé : ce que le chapitre 2 reformule
-en coalgèbre terminale. Le calcul de processus communicants de Hoare complète l'intuition côté communication, un canal
-typé dont l'alternance stricte d'émission et de réception fonde la dualité des protocoles du chapitre 3 et la
-synchronisation par anneaux verrou-libres du §{num "sec:c4-echelle-du-systeme"}[]. Pony montre enfin, plus près de K7PL,
-qu'un modèle d'acteurs zéro-copie et sans ramasse-miettes peut reposer sur des capacités de référence prouvées à la
-compilation plutôt que sur un arbitrage à l'exécution : la lecture graduée que ce chapitre hérite du
-§{num "sec:c3-le-systeme-gradue"}[].
+Hewitt, Bishop et Steiger décrivent l'envoi d'un message à un acteur {cite "hewittUniversalModularActor1973"}[].
+L'envoi n'engage pas le destinataire à répondre.
+Agha, Mason, Smith et Talcott distinguent les acteurs d'une configuration de son interface avec l'environnement
+{cite "aghaFoundationActorComputation1997"}[].
+K7PL reprend la réaction à un message. La productivité des réponses dépend des entrées que le profil garantit.
 
-La coalgèbre terminale qui définit un acteur (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[]) a besoin d'un
-lieu où loger son espace d'état ; cette section décrit ce lieu et les opérations qui le maintiennent cohérent d'un pas
-de transition au suivant.
+Dans les processus séquentiels communicants de Hoare (CSP), entrée et sortie se synchronisent
+{cite "hoareCommunicatingProcesses1978"}[].
+Le sigle désigne ici un calcul de processus, à distinguer des problèmes de satisfaction de contraintes.
+En K7PL, le dépôt en boîte et le retrait peuvent survenir à des instants distincts.
+Le rendez-vous ne justifie donc ni la dualité des sessions ni le transport par anneaux sans verrou.
+
+Erlang sélectionne avec `receive` le premier message de la file qui satisfait une clause
+{cite "erlangExpressions"}[]. Une jonction de K7PL peut demander plusieurs occurrences à la fois.
+Un lien Erlang est bidirectionnel. Un moniteur notifie la fin d'un processus à un observateur
+{cite "erlangProcesses"}[].
+Dans un arbre de supervision OTP, la stratégie fixe quels enfants redémarrer.
+Le superviseur limite aussi la fréquence des redémarrages {cite "erlangSupervisorBehaviour"}[].
+Relancer un processus laisse ouverte la reconstruction de son état logique.
+Le postulat P4 exige cette reconstruction à partir du journal, sous les hypothèses du profil.
+Le choix des notifications, de la stratégie et du seuil de reprise reste à relier au modèle de panne de K7PL.
+
+Pony emploie des capacités de référence pour restreindre les accès concurrents
+{cite "clebschDenyCapabilities2015"}[].
+Son collecteur Orca associe le transfert sans copie au suivi des références entre acteurs
+{cite "clebschOrca2017"}[].
+K7PL vise le transfert sans copie et la sûreté sans ramasse-miettes ni comptage de références.
+La récupération d'une arène exige notamment de justifier le sort des références en transit.
+
+Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) décrit le comportement par une coalgèbre.
+L'espace d'état de l'acteur fournit le porteur de cette coalgèbre.
+La sémantique visée relie chaque état à son comportement dans la coalgèbre terminale.
+L'implantation demande un lieu où loger cet état et des opérations qui le maintiennent cohérent.
 
 Ce lieu est privé, et il vaut la peine de dire ce que cette privauté rapporte. K7PL ne se passe pas d'état global par
 hygiène : dans une sémantique par objets, l'état n'est pas caché par convention, il est partie de la structure interne
@@ -60,12 +81,12 @@ trou documenté dans lequel ce langage se place exactement : les descriptions ma
 construisent indépendamment et il n'existe aucune abstraction pour _composer_ leurs garanties
 {cite "zagieboyloUsingInformationFlow2019"}[]. Un unikernel est la jonction des deux.
 
-Le second tient au pont entre les deux vocabulaires que ce chapitre emploie sans les relier. Il pose que l'espace d'état
-d'un acteur est une instance de coalgèbre terminale, et le chapitre 3 pose les types de session ; le pont entre les deux
-est affirmé et non construit. Il l'a été ailleurs, et littéralement : les types de session _sont_ des états de
-coalgèbres, et la dualité des protocoles, que le chapitre 3 pose comme définition, s'y obtient comme conséquence
-{cite "keizerSessionCoalgebrasCoalgebraic2021"}[]. C'est l'unification que ce chapitre annonce en ouverture, appliquée à
-l'endroit précis où il ne l'a pas faite.
+Le second concerne le lien entre le comportement de l'acteur et le protocole de chaque canal.
+Dans les coalgèbres de session, les états décrivent les protocoles.
+Keizer et ses coauteurs définissent leur dualité par le plus grand point fixe d'un opérateur sur les relations
+{cite "keizerSessionCoalgebrasCoalgebraic2021"}[].
+Un état d'acteur peut porter plusieurs sessions. Sa projection sur chaque extrémité doit suivre le protocole
+résiduel malgré les messages en attente. L'accord avec la traduction du chapitre 3 reste à établir.
 
 Un mot de vocabulaire s'impose avant d'y venir, car ce chapitre nomme une chose et en emploie deux. Une _arène_ est une
 *disposition* : un bloc contigu, des composants rangés par famille, des références qui sont des décalages. Une _région_
