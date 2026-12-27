@@ -694,11 +694,40 @@ Sur une composante, la clôture est en outre acquise comme résultat : les types
 (chapitre 2, §{num "sec:c2-adjonctions-et-enrichissement"}[]), un nombre fixe de constructeurs suffit à toute famille
 strictement positive {cite "altenkirchIndexedContainers2009"}[].
 
-Cette unification a une seconde lecture, calculatoire. Au sein du calcul gradué, $`\Delta_{\omega}` autorise
-la réutilisation des liaisons. Ce seul fait ne rend un terme ni pur ni strictement linéaire. Pour isoler le
-fragment fonctionnel, on fixe ses constructeurs et ses effets. L'application
-$`(\lambda x.c)\,v \longrightarrow c[v/x]` prend une valeur pour argument
-({num "eq:reductions-pures"}[]). La distinction entre valeurs et calculs subsiste même sans effet observable.
+La sédimentation organise la convergence des théories dont procède K7PL.
+Son _équation fondamentale_ exprime deux engagements de conception.
+
+$$`\mathrm{K7PL}=\mathrm{Sed}_{3,2,1}(\lambda_{\mathrm{lin,grad}}^{\mathrm{CBPV}})
+\ \hookrightarrow\ \pi_{\mathrm{sessions}}+\mathrm{Join}`
+
+$$`\mathcal T_S(P),s\models_{\mu}\varphi
+\quad\Longleftrightarrow\quad
+\mathcal T_C(\llbracket P\rrbracket),t\models_{\mu}\varphi`
+
+La notation $`\mathrm{Sed}` désigne ici les trois restrictions du jugement germinal décrites ci-dessous.
+L'appel par poussée de valeur distingue valeurs et calculs {cite "levyCallByPushValue1999"}[].
+Les modes règlent les opérations structurelles. Les grades quantifient notamment la demande de ressources.
+Les coeffets décrivent les exigences envers le contexte, les effets algébriques les opérations du calcul.
+Leur articulation dans ce régime d'évaluation a un précédent {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+
+La couche 3 cartésienne exige la pureté et la terminaison.
+La couche 2 affine accueille les effets et exige la productivité des processus sous leurs hypothèses d'entrée.
+La couche 1 linéaire stricte impose l'usage des ressources physiques selon leurs capacités.
+La sédimentation demande de justifier le passage entre ces régimes et la conservation des garanties annoncées.
+
+La flèche précise l'inclusion visée par l'équation initiale.
+Le plongement doit respecter la composition et distinguer les comportements que distingue la source.
+Le signe $`+` associe au calcul de processus les motifs de jonction. Il ne désigne pas le choix entre processus.
+Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) examine les précédents et les conditions du plongement.
+
+La seconde ligne concerne les systèmes de transitions source et cible, pour des états reliés $`s` et $`t`.
+Elle vise la conservation et la réflexion des propriétés du fragment modal commun aux deux observations.
+Le programme $`P`, sa traduction et les deux systèmes doivent partager une interprétation des actions observables.
+Les pas internes peuvent invalider une formule qui compte les pas. Le choix du fragment est donc substantiel.
+L'équation est une formulation propre à K7PL. Ces deux engagements restent à établir.
+
+Le grade $`\omega` autorise la réutilisation. La pureté dépend aussi du domaine des effets.
+L'application $`(\lambda x.c)\,v \longrightarrow c[v/x]` prend une valeur pour argument ({num "eq:reductions-pures"}[]).
 Dans le fragment monomorphe réduit aux variables, à l'unité, aux paires, au retour, à l'abstraction et à
 l'application, le calcul simplement typé à produits fournit un point de comparaison après effacement des usages.
 L'étendre à la quantification de la grammaire {num "eq:grammaire-types"}[] demanderait un argument distinct.
@@ -709,19 +738,16 @@ l'usage des ressources, celles du §{num "sec:g-couche2"}[] ajoutent les opérat
 Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) propose pour cible un calcul de processus à sessions,
 motifs de jonction et canaux d'effet. Une jonction y consomme ensemble plusieurs occurrences de messages.
 L'analogie avec le tir d'une transition de réseau de Petri porte sur cette consommation, sans expliquer la
-liaison des noms ni leur création. La traduction ne constitue pas une inclusion ensembliste de la source
-dans la cible. Sa préservation du typage et sa simulation restent à établir
-({num "thm:traduction_metalangage"}[] et {num "thm:simulation"}[]).
+liaison des noms ni leur création.
+La préservation du typage et la simulation restent ouvertes.
+Les énoncés {num "thm:traduction_metalangage"}[] et {num "thm:simulation"}[] en précisent la portée.
 
-Trois calculs jouent des rôles distincts dans ce document. Le $`\lambda`-calcul, dont Church donne une première
-formulation dans son système de fondation de la logique {cite "churchSetPostulatesFoundationLogic1932"}[], fournit le
-substrat fonctionnel ; son rôle dans la définition de la calculabilité effective est explicité en 1936
-{cite "churchUnsolvableProblem1936"}[]. Le $`\pi`-calcul de Milner, Parrow et Walker
-{cite "milnerCalculusMobileProcessesI1992"}[] {cite "milnerCalculusMobileProcessesII1992"}[] fournit une référence pour la
-mobilité des noms dans le métalangage du chapitre 4. Le $`\mu`-calcul propositionnel de Kozen
-{cite "kozenPropositionalMuCalculus1983"}[] fournit un cadre à points fixes pour spécifier des propriétés de systèmes
-de transition. Ces rôles ne se confondent pas : λ est le substrat, π le calcul de processus emprunté, μ le langage de
-propriétés auquel raccorder la spécification.
+L'ancrage du $`\lambda`-calcul retient la définissabilité effective étudiée par Church en 1936.
+Cette filiation concerne le calcul des fonctions {cite "churchUnsolvableProblem1936"}[].
+La mobilité des noms vient du $`\pi`-calcul de Milner, Parrow et Walker
+{cite "milnerCalculusMobileProcessesI1992"}[] {cite "milnerCalculusMobileProcessesII1992"}[].
+Les jonctions suivent Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculus1996"}[].
+Le $`\mu`-calcul propositionnel de Kozen donne la logique des propriétés {cite "kozenPropositionalMuCalculus1983"}[].
 
 Le fragment sans points fixes du μ-calcul comprend la logique modale de Hennessy-Milner. Sur des systèmes
 image-finis, l'équivalence logique caractérise la bisimilarité forte pour les actions considérées par Hennessy et Milner
@@ -745,9 +771,12 @@ Le $`\mu` des configurations du chapitre 4 désigne quant à lui un état d'arè
 
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
-pas du langage un calcul général $`\lambda\Pi`. 
-La linéarité des couches est une discipline classique de ressource et de non-clonage
-{cite "girardLinearLogic1987"}[] ; elle n'implique aucune sémantique quantique.
+pas du langage un calcul général $`\lambda\Pi`.
+
+:::note
+La linéarité exprime ici une discipline classique des ressources {cite "girardLinearLogic1987"}[].
+L'interdiction de copier une capacité ne confère au langage aucune sémantique quantique.
+:::
 
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.
 Une couche l'est lorsque sa composition avec la couche inférieure implémente l'interface qu'elle expose à la couche

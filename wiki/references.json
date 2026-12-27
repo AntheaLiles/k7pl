@@ -2442,26 +2442,6 @@
    "type": "article",
    "volume": "10"
   },
-  "churchSetPostulatesFoundationLogic1932": {
-   "date": "1932",
-   "doi": "10.2307/1968337",
-   "journaltitle": "The Annals of Mathematics",
-   "langid": "english",
-   "number": "2",
-   "pages": "346--366",
-   "persons": {
-    "author": [
-     {
-      "first": "Alonzo",
-      "last": "Church",
-      "lineage": ""
-     }
-    ]
-   },
-   "title": "A Set of Postulates for the Foundation of Logic",
-   "type": "article",
-   "volume": "33"
-  },
   "churchUnsolvableProblem1936": {
    "date": "1936",
    "doi": "10.2307/2371045",
@@ -5547,7 +5527,7 @@
    "date": "1999",
    "doi": "10.1007/3-540-48959-2_17",
    "langid": "english",
-   "pages": "228--242",
+   "pages": "228--243",
    "persons": {
     "author": [
      {
