@@ -8073,6 +8073,26 @@
    "urldate": "2025-05-05",
    "volume": "4"
   },
+  "tarskiLatticeFixpoint1955": {
+   "date": "1955",
+   "journaltitle": "Pacific Journal of Mathematics",
+   "langid": "english",
+   "number": "2",
+   "pages": "285--309",
+   "persons": {
+    "author": [
+     {
+      "first": "Alfred",
+      "last": "Tarski",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Lattice-Theoretical Fixpoint Theorem and Its Applications",
+   "type": "article",
+   "url": "https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf",
+   "volume": "5"
+  },
   "tejiscakDependentlyTypedCalculus2020": {
    "date": "2020-08-02",
    "doi": "10.1145/3408973",

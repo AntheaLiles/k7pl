@@ -387,28 +387,24 @@ fonction de l'indice que porte $`S`.
 :::
 
 :::proofsketch
-La croissance s'obtient par récurrence : $`x_0 = \bot \sqsubseteq x_1` puisque $`\bot` est minimal, et si $`x_n
-\sqsubseteq x_{n+1}` alors $`f(x_n) \sqsubseteq f(x_{n+1})` par monotonie de $`f` : c'est ici, et seulement ici, que la
-marque du grade sert : elle dispense de vérifier la monotonie sur le terme, puisque le typage l'a déjà exigée. Une
-chaîne strictement croissante dans un ordre de hauteur $`h` ne peut compter plus de $`h` pas ; la suite est donc
-stationnaire au plus tard au rang $`h`, et l'égalité décidable de $`S` détecte ce rang. La valeur atteinte est un point
-fixe par stationnarité, et le plus petit par le théorème de Knaster et Tarski, tout point fixe majorant la chaîne issue
-de $`\bot`.
+Le minimum vérifie $`x_0 \sqsubseteq x_1`. La monotonie propage cette inégalité d'un rang au suivant.
+Si $`h` compte les hausses strictes maximales, la suite se stabilise au plus tard au rang $`h`.
+Un point fixe $`y` majore $`x_0`. Par monotonie, il majore donc chaque $`x_n`.
+La valeur stationnaire est elle-même fixe et minorante de tous les points fixes.
 :::
 
 :::note
-_Obligation ouverte._ Restent à citer la définition exacte de $`\mathsf{Trellis}_{\text{fin}}` et de son ordre, les
-propriétés de support fini, de minimum, de borne supérieure et de hauteur qu'emploie l'esquisse, à vérifier la
-convention « au plus $`h` étapes » et à nommer le résultat de complétude qui donne le plus petit point fixe. La
-monotonie de $`f` reste une prémisse ; les constructions non monotones demeurent exclues.
+_Obligation ouverte._ Le théorème 1 de Tarski {cite "tarskiLatticeFixpoint1955"}[] donne les points fixes
+extrêmes d'une application monotone d'un treillis complet dans lui-même.
+La borne d'itération demande de préciser l'ordre, la hauteur et le support de $`\mathsf{Trellis}_{\text{fin}}`.
+Constater $`x_h = x_{h+1}` par comparaison peut demander une évaluation supplémentaire.
+Le coût de cette comparaison relève de P3. La monotonie reste une prémisse à garantir par le typage.
 :::
 ::::
-C'est le troisième critère de terminaison de ce document, et les trois sont de même nature. Le pli dépendamment typé
-termine parce que son type porte un indice décroissant, la coinduction produit parce que son type porte une taille, et
-`fix` termine parce que son type est de hauteur finie. Aucun des trois n'inspecte la syntaxe du terme, ce qui est la
-position que P3 énonce. S'il tient, l'opérateur n'affaiblit pas la garantie de terminaison de la couche 3 mais l'étend à
-un schéma qu'elle n'atteignait pas ; s'il tombe, le point fixe déductif doit sortir du langage, et l'extension déductive
-du chapitre 4 avec lui.
+La couche 3 vise la terminaison du pli par décroissance et celle du point fixe déductif par hauteur finie.
+Ce dernier étend la classe des calculs admis sans autoriser la récursion générale.
+En couche 2, la profondeur d'observation porte une exigence distincte de productivité.
+Les trois contrôles reposent sur des informations de type dont la suffisance reste à établir.
 
 Deux réserves bornent l'énoncé. La borne $`h` est celle du type et non du calcul : une itération peut converger bien
 plus tôt, et rien n'est dit du nombre d'itérations effectif : une borne serrée relèverait de la strate des obligations,
