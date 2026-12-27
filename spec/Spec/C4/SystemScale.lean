@@ -535,16 +535,20 @@ fini est le service répliqué $`n` fois sur un canal de la boîte ; la traducti
 grade $`\omega`. La reprise formelle de leurs énoncés sur cette définition unique reste à faire : c'est une réécriture,
 non une découverte.
 
-Une réalisation candidate utilise un anneau SPSC par couple (émetteur, boîte) et une file de jonction
-par acteur. Elle suppose un producteur par anneau et un seul consommateur. Pour chaque motif de
+Le profil natif privilégie un anneau SPSC par couple (émetteur, boîte) et une file de jonction par acteur.
+L'unicité du producteur et du consommateur par anneau vise à éviter la concurrence sur chaque curseur.
+L'objectif est un retrait sans verrou ni comparaison et échange sur les extrémités.
+La publication et l'acquisition doivent rendre les charges visibles avant leur consommation.
+La justification dépend du modèle mémoire matériel et du protocole de réemploi des cases.
+Pour chaque motif de
 jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[], un masque peut indiquer les anneaux non vides.
 Il ne vérifie ni les charges ni la disponibilité de plusieurs occurrences distinctes exigées dans un
 même anneau. L'ordre des identifiants d'émetteur offre une priorité entre anneaux pour une position.
 La sélection d'un tuple complet, le point de prise d'effet du retrait groupé et la visibilité
 des mises à jour des curseurs restent à justifier. Le nombre d'anneaux croît avec le nombre d'émetteurs.
-Cette borne mémoire est connue à la compilation : le graphe de câblage
-est donné en entier, et chaque anneau a une capacité qui est un grade ; une boîte créée à l'exécution par {sc}[New]
-porte le sien.
+Pour un câblage statique, le nombre d'anneaux et leurs capacités déterminent la place réservée aux messages.
+La borne totale doit aussi inclure les métadonnées et les boîtes vivantes créées par {sc}[New].
+Le coût de sélection doit distinguer l'inspection des anneaux, le filtrage des charges et le retrait groupé.
 
 L'énoncé est _local_ : il porte sur une jonction prise isolément. L'atomicité locale est esquissée ; la localité ne
 l'est pas, et les deux mots ne disent pas la même chose. La propriété dont l'architecture a besoin est distincte et ne

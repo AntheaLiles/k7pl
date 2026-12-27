@@ -1385,12 +1385,10 @@ des erreurs hors du domaine considéré et la dérivation de l'indépendance des
 3.
 :::
 ::::
-Ce que cet énoncé vise mérite d'être dit, car il fixe une propriété de conception importante. Le parallélisme de
-couche 3 est conçu pour ne pas nécessiter d'analyse d'indépendance dynamique conduite par le compilateur : la garantie
-devrait découler de la structure statique du fragment. Elle n'est toutefois pas établie à ce stade. La note ci-dessus
-laisse ouverte la dérivation de l'indépendance à partir des règles de couche 3, et la sûreté spatiale dépend encore de
-H1/H2/H3. Tant que ces obligations ne sont pas déchargées, cette phrase décrit une cible de conception, non un résultat
-démontré.
+Le parallélisme de couche 3 vise une garantie statique de sûreté et de déterminisme.
+Le compilateur doit pouvoir exploiter cette garantie sans analyse dynamique d'indépendance.
+Restent à dériver l'indépendance des branches et les hypothèses de sûreté spatiale H1, H2 et H3.
+Une expérience par instantanés peut isoler les lectures. Elle ne fixe ni le comportement source ni le coût natif.
 
 ## La couche 2 : concurrence asynchrone à boîtes aux lettres
 %%%

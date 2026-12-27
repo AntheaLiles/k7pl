@@ -786,12 +786,16 @@ motive l'encapsulation de l'état {cite "oliveiravaleLayeredObjectbasedGame2022"
 coalgèbre ne prouve pas qu'une implantation interdit l'accès direct à cet état. Cette isolation relève
 de la représentation des ressources et des opérations autorisées.
 
-La distinction importe pour les postulats du langage. P3 exige de rendre compte du coût, notamment
-celui de la recherche d'une jonction et de la manipulation des messages. L'absence de courses demande
-en outre une discipline de lecture et d'écriture. Pour P4, l'atomicité d'une réaction n'impose pas
-un choix unique entre plusieurs réactions possibles. Le rejeu exige de fixer ce choix ou de
-l'enregistrer avec l'identité des occurrences consommées. Ni la mobilité des noms ni la linéarité
-ne garantissent à elles seules le déterminisme distribué.
+L'encapsulation impose que les opérations autorisées soient les seules voies d'accès à l'état privé.
+La distribution doit préserver cette isolation lors des transferts et des reprises après défaillance.
+La maîtrise des coûts exige de borner la recherche des jonctions, les transferts et la mémoire des boîtes.
+La sûreté parallèle exige de séparer les accès incompatibles sans ramasse-miettes ni comptage de références.
+
+Le déterminisme distribué et la fidélité du rejeu ont des quantifications différentes.
+Le premier compare les exécutions admissibles à entrées fixées pour les observations du profil.
+Le second compare une exécution et sa reconstruction à partir du journal.
+Consigner un choix permet de le reproduire même si deux choix admissibles ont des effets différents.
+Une jonction atomique peut encore choisir entre deux couples d'occurrences.
 
 Spécialisation par couche. Le jugement germinal n'est jamais employé sous sa forme la plus générale : chaque couche de
 K7PL en est une instance, obtenue en restreignant la forme admissible de $`\Delta`, l'algèbre $`\mathcal{G}` où ses
