@@ -24,8 +24,10 @@ variable {S T : Type}
 def Preordered {A : Type} (R : A → A → Prop) : Prop :=
   (∀ a, R a a) ∧ ∀ {a b c}, R a b → R b c → R a c
 
-/-- Definition 3.12. The second match allows a further path from the derivative. -/
-def Simulation {A : Type} (path R : A → A → Prop) : Prop :=
+/-- Peters and van Glabbeek, Definition 3.12 (weak reduction correspondence simulation).
+The second match allows a further path from the derivative. This predicate is a parameter
+of the published characterization, with no simulation of a K7PL translation established. -/
+def CorrespondenceSimulation {A : Type} (path R : A → A → Prop) : Prop :=
   ∀ {p q}, R p q →
     (∀ {p'}, path p p' → ∃ q', path q q' ∧ R p' q') ∧
     (∀ {q'}, path q q' → ∃ p' q'', path p p' ∧ path q' q'' ∧ R p' q'')
@@ -46,14 +48,14 @@ def induced (enc : S → T) (R : T → T → Prop) : S ⊕ T → S ⊕ T → Pro
   | .inr _, .inl _ => False
   | .inr t, .inr t' => R t t'
 
-/-- Lemma 3.14, including the target preorder and simulation on the left of the equivalence. -/
+/-- Lemma 3.14, including the target preorder and correspondence simulation on the left of the equivalence. -/
 theorem weak_iff (src : S → S → Prop) (tgt : T → T → Prop) (enc : S → T) (R : T → T → Prop) :
-    (Weak src tgt enc R ∧ Preordered R ∧ Simulation (MultiStep tgt) R) ↔
+    (Weak src tgt enc R ∧ Preordered R ∧ CorrespondenceSimulation (MultiStep tgt) R) ↔
     ∃ B : S ⊕ T → S ⊕ T → Prop,
       (∀ s, B (.inl s) (.inr (enc s))) ∧
       (∀ t u, B (.inr t) (.inr u) ↔ R t u) ∧
       (∀ s t, B (.inl s) (.inr t) → R (enc s) t) ∧
-      Preordered B ∧ Simulation (Path src tgt) B := by
+      Preordered B ∧ CorrespondenceSimulation (Path src tgt) B := by
   constructor
   · rintro ⟨⟨complete, sound⟩, ⟨reflR, transR⟩, sim⟩
     refine ⟨induced enc R, fun s => reflR (enc s), fun _ _ => Iff.rfl, fun _ _ h => h, ?_, ?_⟩
