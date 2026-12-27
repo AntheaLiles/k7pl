@@ -253,18 +253,19 @@ Le paramètre fantôme du type de l'acteur doit porter le certificat statique.
 Pour l'appliquer à une instance dynamique, il reste à relier chaque attente aux arêtes de son gabarit.
 Cette simulation conditionne la garantie visée sans nouveau contrôle de cycles à l'exécution.
 
-Un point de vocabulaire doit être fixé ici, car ce document a employé les deux et ce ne sont pas deux façons de dire la
-même chose. La composition _est_ la coupure, et la coupure est l'endroit où la logique linéaire classique et
-l'intuitionniste diffèrent : un canal à droite, ou plusieurs. La classique est strictement plus expressive ; mais la
-_localité des noms partagés_ est imposée par l'intuitionniste et non par la classique, celle-ci interdisant en outre les
-envois vides sur canaux reçus, et les deux contraintes découlent de la même exigence d'exactement un canal à droite
-{cite "heuvelComparingSessionType2024"}[]. Or ce chapitre revendique la localité comme une propriété _structurelle_ et
-non comme une discipline maintenue. Elle vient donc du typage _intuitionniste_, et c'est celui-ci que K7PL retient
-partout : au chapitre 3 pour les types de session, et ici pour le métalangage. Ce qui se paie en retour est
-l'expressivité que la classique aurait donnée, et ce prix est le même que celui de l'acyclicité : il est payé une fois,
-pour deux bénéfices.
+La composition des processus par coupure suit la lecture intuitionniste retenue au chapitre 3.
+Van den Heuvel et Pérez {cite "heuvelComparingSessionType2024"}[] comparent deux systèmes de types.
+Dans leur système intuitionniste, le jugement offre exactement un canal à droite.
+Il exclut la réception répliquée et l'envoi vide sur un canal reçu.
+Le système classique étudié admet des processus supplémentaires qui emploient ces opérations.
 
-Son coût est triple. Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
+K7PL vise une localité des noms partagés garantie par le typage.
+L'argument doit porter sur les règles de réception et la création de services dans la traduction.
+Sa portée reste ouverte tant que les variantes avec et sans délégation sont à l'étude.
+Une preuve pour les seules charges de données laisserait à traiter le cas d'une extrémité en transit.
+
+L'acyclicité impose une autre restriction. Son coût est triple.
+Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
 monoïdaux interprètent en formant une catégorie à rétroaction {cite "dilavoreMonoidalStreamsDataflow2022"}[]. Elle prive
 le langage d'une _trace_, donc de la voie canonique vers une partie compacte close : la construction Int, qui plonge
 toute catégorie tracée dans une catégorie tortile {cite "HASEGAWA-TRACED"}[]. Et elle exclut les topologies circulaires
@@ -318,27 +319,27 @@ aux bornes usuelles (polynomiale en la taille des données) que sous une exigenc
 restrictions, ou renoncerait à l'arithmétique : hors d'elles, ce n'est pas la prédictibilité que le langage perdrait,
 c'est la décidabilité.
 
-L'acyclicité est enfin _levable_, et le prix en est mieux connu qu'il n'y paraît. Il n'exige pas de type global : la
-compatibilité multipartite s'établit sans qu'aucun type ne chorégraphie les processus, et l'on peut même vérifier des
-protocoles pour lesquels aucun type global n'existe {cite "horneSessionSubtypingMultiparty2020"}[]. Ce qui remplace
-l'acyclicité est une condition supplémentaire, vérifiable statiquement : liberté de course, formulée comme un problème
-d'inférence de types, ou annotations de priorité sur les canaux dont le typage est décidable et la décidabilité
-mécanisée {cite "saffrichBorrowingSessionTypes2025"}[]. L'extension reste hors périmètre ici ; mais elle ne coûterait
-pas ce que ce document annonçait, et la localité de l'architecture n'y serait pas engagée.
+Deux résultats éclairent le coût de la restriction aux graphes acycliques.
+Horne établit l'absence de blocage pour les réseaux compatibles au sens multipartite et exempts de courses
+{cite "horneSessionSubtypingMultiparty2020"}[] (théorème 12).
+Il formule l'absence de courses comme un problème d'inférence de type.
+Son analyse se passe de type global. Une entrée peut encore attendre indéfiniment pendant que le réseau progresse.
 
-Reste à dire pourquoi ce document ne l'emprunte pas, et la raison n'est pas la prudence : elle suit de choix déjà
-arrêtés ailleurs. Depuis que la couche 2 se lit comme un calcul de processus (§{num "sec:c4-le-calcul-de-processus"}[]),
-l'acyclicité n'est plus une hypothèse mais une conséquence : un terme y est un arbre de coupures, et un arbre n'a pas de
-cycle. Admettre des interconnexions circulaires produirait des termes qui ne sont pas des arbres, donc hors de l'image
-de la traduction, donc hors de portée de l'énoncé de fidélité que le chapitre 6 en tire. Et la localité, qui est l'une
-des deux modifications définissant le calcul cible et ce qui le rend distribuable, cesserait d'être acquise par
-construction pour redevenir une discipline à maintenir. Le cadre qui lève l'acyclicité est en outre non commutatif, ce
-qui rouvrirait la question du produit ordonné que l'encodage des protocoles dans $`\multimap` (chapitre 3) a précisément
-permis d'éviter.
+Dans BGV, les priorités ordonnent les communications pour prévenir les blocages liés aux emprunts (§3.3).
+La décidabilité mécanisée en Agda porte sur le typage sans priorités (§4.4)
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La preuve de correction de cet algorithme laisse ouverte la vérification des contraintes de priorité.
 
-Les trois coûts recensés plus haut changent donc de statut. Ils ne sont pas des concessions que K7PL ferait faute de
-mieux, mais les conséquences d'une architecture dont l'acyclicité, la localité et la commutativité limitée sont trois
-faces. Les lever demanderait de défaire ces trois choix ensemble, et non d'ajouter une règle de composition.
+K7PL conserve l'exigence d'acyclicité du graphe des gabarits.
+L'arbre des coupures de la traduction (§{num "sec:c4-le-calcul-de-processus"}[]) est acyclique par construction.
+Pour exclure une attente circulaire à l'exécution, la simulation doit relier les attentes aux dépendances
+statiques ({num "thm:deadlock_acyclique"}[]), y compris après une jonction ou une reprise.
+
+Une extension aux topologies circulaires demanderait de préciser les réseaux admis et leur traduction.
+La fidélité visée au chapitre 6 devrait couvrir ces réseaux.
+Le chapitre 3 encode la séquence du protocole par $`\multimap`. Un ordre entre sessions demande un argument distinct.
+La localité des réceptions et les restrictions de l'échange au chapitre 3 ont chacune leurs propres obligations.
+Leur lien avec l'ordre des communications reste à établir pour les deux variantes de délégation.
 
 Deux propriétés de progrès expliquent pourquoi la vivacité intervient dans cette architecture. En couche 2, la
 productivité coinductive exige qu'un acteur ou un flux bien typé produise chaque observation en temps fini, sans exiger

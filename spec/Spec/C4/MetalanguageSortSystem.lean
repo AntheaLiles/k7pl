@@ -468,9 +468,12 @@ ce qui se vérifie clause par clause. La définition est par récurrence sur $`S
 relevant de la formule ({num "eq:relation-logique"}[]) pour leurs points fixes ; $`\mathsf{Chan}\;S` ne contenant $`S`
 que comme sous-terme, la récurrence sur la paire $`(V, S)` est bien fondée.
 
-Trois choses n'y sont pas écrites, et elles se disent. La _délégation_, l'échange d'un canal de session comme valeur
-($`V = \mathsf{Chan}\;S'`), demande de relier aussi le processus qui tient l'autre extrémité ; la clause ne traite que
-les données et les localisations. Le contenu des trois modalités temporelles (ce que « après un délai » ou « à tout
+La clause compare les données et les localisations. Le choix concernant la délégation reste ouvert.
+Sans délégation, il reste à relier la restriction sur les charges au typage des messages.
+Avec délégation, pour $`V = \mathsf{Chan}\;S'`, la relation doit suivre le détenteur de chaque extrémité,
+la correspondance des noms et l'état du protocole pendant le transfert.
+
+Le contenu des trois modalités temporelles (ce que « après un délai » ou « à tout
 instant » veut dire à l'exécution) suppose une horloge que la relation → n'a pas : la clause se borne à y comparer les
 fils, et la lecture de $`\bigcirc`, $`\Box`, $`\Diamond` suit la lecture séquentielle retenue pour les formes
 temporelles, où la durée d'attente n'est pas un pas de la relation (§{num "sec:g-semantique"}[]). Et la comparaison est

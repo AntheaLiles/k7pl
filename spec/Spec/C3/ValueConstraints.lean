@@ -172,6 +172,12 @@ La cible exprime ainsi la dualité des extrémités sans constructeur primitif d
 Le lemme compare les types. La simulation de l'échange exige aussi une traduction des termes.
 
 Honda introduit les types de session {cite "hondaTypesDyadicInteraction1993"}[].
+Honda, Vasconcelos et Kubo {cite "hondaLanguagePrimitives1998"}[] distinguent quatre réductions.
+`Link` ouvre une session sur un canal privé, `Com` transmet des données et `Label` choisit une branche.
+`Pass` transmet un canal de session à un autre processus. Cette opération définit la délégation dans leur calcul.
+Leur règle de communication met les deux partenaires en présence.
+Dans le profil asynchrone de K7PL, le dépôt et la consommation forment deux pas distincts.
+
 Caires et Pfenning en donnent une lecture intuitionniste {cite "cairesSessionTypesIntuitionistic2010"}[].
 Wadler développe le rapprochement avec la logique linéaire classique {cite "wadlerPropositionsSessions2012"}[].
 K7PL vise la préservation des types et de la dualité par élaboration dans l'implication linéaire.
@@ -206,27 +212,34 @@ aux règles de chaque extrémité, puis à vérifier la préservation des types 
 :::note
 _Hypothèses abandonnées._ Deux formulations antérieures n'ont plus d'objet. La première voulait que _C_, restreinte aux
 objets utilisés dans les protocoles, fût $`\ast`-autonome : formulation dont le quantificateur portait au surplus sur
-les charges utiles, que la dualité ne touche pas, K7PL n'ayant pas de délégation de session. La seconde, qui l'avait
+les charges utiles, que la dualité laisse inchangées dans le fragment sans délégation. La seconde, qui l'avait
 remplacée, munissait un squelette fini de duaux choisis. Il n'y a pas de squelette, seulement des flèches.
 :::
 
-Cette absence de délégation situe par ailleurs K7PL sur le clivage qui sépare les interprétations de la logique linéaire
-en types de session. Les présentations classique et intuitionniste ont engendré des courants distincts, dont la
-comparaison formelle est récente, et le trait qui les départage est le _principe de localité_ (imposé par les
-interprétations intuitionnistes, non par les classiques) {cite "VAN-DEN-HEUVEL"}[]. Aucun message de K7PL ne
-transportant d'extrémité de canal, la localité y est satisfaite par construction : le langage se range du côté
-intuitionniste, où la dualité n'a pas besoin de la forme classique la plus forte.
+Le choix entre exclusion de la délégation et transfert linéaire contrôlé reste ouvert.
+Le fragment étudié ici se limite aux échanges de données sans extrémité de session.
+La grammaire {num "eq:motifs-boite"}[] range $`\mathsf{Chan}\;S` parmi les valeurs.
+La prémisse de {sc}[Send] dans {num "eq:regles-couche2"}[] compare le motif du message au type de la boîte.
+Elle n'écarte pas explicitement une extrémité de session de la charge, y compris dans une paire.
+La première variante demande un critère d'admissibilité des charges préservé par réduction.
+La seconde doit décrire le transfert de l'usage, y compris pendant le transit du message,
+et établir que l'émetteur ne conserve aucun droit concurrent sur l'extrémité transférée.
 
-Reste un comportement que le chapitre 4 pratique et que ce chapitre ne type pas. Une session peut être abandonnée (le
-`Timeout` et le _circuit breaker_ du §{num "sec:c4-echelle-du-systeme"}[] le font), et la grammaire ci-dessus décrit des
-protocoles qui ne peuvent pas échouer. L'écart se comble sans quitter le cadre : la logique linéaire classique s'étend
-conservativement de deux modalités duales capturant une (co)monade additive, ce qui accueille non-déterminisme et
-abandon en garantissant globalement progrès et fidélité {cite "cairesLinearityControlEffects2017"}[]. Le résultat est
-cité pour la _forme_ de l'extension, non pour son cadre : K7PL travaille en logique linéaire _intuitionniste_, et le
-chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) dit pourquoi : c'est de là que vient la localité des noms partagés,
-qu'il revendique comme structurelle. Transporter l'extension au cadre intuitionniste est donc une obligation et non un
-acquis, et elle est consignée comme telle. K7PL ne conduit pas cette extension ; il la nomme, et son encodage dans
-$`\multimap` ne s'y oppose pas.
+La localité des noms partagés pose une question distincte.
+Dans le calcul intuitionniste de van den Heuvel et Pérez {cite "VAN-DEN-HEUVEL"}[],
+un processus ne peut pas installer une réception répliquée sur un canal reçu.
+Ce résultat laisse possibles certaines réceptions simples sur des canaux reçus.
+La preuve de localité visée pour K7PL doit donc préciser les usages que la traduction autorise.
+
+Le chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) prévoit l'abandon par `Timeout` ou par le _circuit breaker_.
+La grammaire des protocoles ci-dessus ne décrit pas cet échec.
+Caires et Pérez {cite "cairesLinearityControlEffects2017"}[] traitent le non-déterminisme et l'abandon
+dans une extension classique par deux modalités duales.
+Leur théorème 3.2 établit la préservation des types. Le théorème 3.3 donne un pas pour un processus
+bien typé dont le contexte linéaire est vide et qui expose une action au sens de leur prédicat `live`.
+Le progrès et la fidélité des protocoles restent les objectifs de la comparaison.
+K7PL retient la lecture intuitionniste pour viser la localité structurelle des noms partagés.
+Le transfert de ces modalités et de leurs garanties à cette lecture reste à établir.
 
 Une limite du régime asynchrone doit être connue avant d'être rencontrée. Le sous-typage de K7PL est _modal_ : il relie
 les trois fragments d'usage (chapitre 1) et ne porte pas sur les protocoles. S'il devait un jour s'y étendre, il
@@ -241,8 +254,10 @@ une boîte vide, non sur l'absence d'un correspondant prêt. Ce régime est celu
 anneaux verrou-libres (§{num "sec:c4-echelle-du-systeme"}[]), et le déclarer ici évite que le chapitre 3 raisonne en
 rendez-vous pendant que le chapitre 4 transporte par messages. L'écart entre les deux régimes n'est pas une nuance
 d'implémentation : c'est un écart sémantique, dont le franchissement demande un encodage explicite par protocoles
-d'appel-retour {cite "castellanTwoSidesSame2019"}[]. Le graphe des sessions ainsi obtenu doit être acyclique ; c'est
-cette même construction, réalisée matériellement, qu'un runtime L1 vérifie par comparaison d'un simple tag d'état à
+d'appel-retour {cite "castellanTwoSidesSame2019"}[].
+Le graphe des sessions doit être acyclique.
+Le contrôle d'une étiquette d'état en couche 1 porte sur la transition locale du protocole.
+L'absence de cycle d'attente dépend du lien entre le graphe statique et les attentes observées pendant
 l'exécution (chapitre 4).
 
 Un protocole se déclare en couche 1 comme un arbre de transitions, dont le compilateur dérive automatiquement la dualité
