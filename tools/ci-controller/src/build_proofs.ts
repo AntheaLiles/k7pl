@@ -170,6 +170,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Tarski.least",
   "K7PL.Proofs.Metatheory.Tarski.fixedJoin",
   "K7PL.Proofs.Metatheory.Tarski.complete",
+  "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
+  "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
 ] as const;
 
 /**

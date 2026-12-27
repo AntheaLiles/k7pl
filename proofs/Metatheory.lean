@@ -9,3 +9,5 @@ import Metatheory.CallGraph
 import Metatheory.FiniteModal
 import Metatheory.ActionFairness
 import Metatheory.Tarski
+import Metatheory.OperationalCorrespondence
+import Metatheory.SessionDuality

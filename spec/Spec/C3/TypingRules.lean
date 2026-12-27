@@ -61,14 +61,14 @@ caché y est l'abstraction que la paramétricité transforme en indiscernabilit�
 Le délai, la permanence et l'éventualité ont des antécédents logiques.
 Leur interprétation sur les valeurs et leur interaction avec les grades relèvent des règles de K7PL.
 
-Les règles _propres à K7PL_ sont moins nombreuses qu'annoncé, et pour une raison simple : les sessions n'y contribuent
-rien. Un protocole étant une syntaxe de surface sur l'implication linéaire, ses règles sont celles de cette implication,
-et la dualité tombe du retournement des arguments plutôt que d'un jeu propre. Restent donc deux groupes. L'introduction
-et l'élimination de la modalité graduée, où le contexte est multiplié par le grade à l'entrée et divisé à la sortie :
-c'est là que vit toute la discipline de ressource. Et les opérations à effet, dont la règle compose par le produit de la
-quantale, avec la réserve que le chapitre 3 a posée. Les opérations à portée prennent un calcul en argument et ne sont
-pas des effets algébriques ordinaires~; leur forme est fixée plus bas (§{num "sec:g-scoped"}[]), l'effet y devenant une
-fonction de l'effet de l'argument plutôt qu'une constante.
+Les sessions visent une élaboration dans l'implication linéaire.
+Le retournement des arguments doit correspondre au dual du protocole (§{num "sec:c3-les-contraintes-de-valeur"}[]).
+Deux groupes de règles propres à K7PL demandent ici un traitement explicite.
+La règle {sc}[Box] met le contexte à l'échelle du grade.
+La règle {sc}[Unbox] introduit une liaison de ce grade dans la continuation.
+Les opérations à effet composent les effets par le produit de la quantale.
+Les opérations à portée prennent un calcul en argument (§{num "sec:g-scoped"}[]).
+Leur effet dépend de celui du calcul reçu.
 
 Les règles de _sous-typage_, enfin, sont peu nombreuses et recèlent le seul piège de l'ensemble. Ce sont les coercions
 que la structure ordonnée du grade autorise, une par composante, plus leur composition. Le piège est que _la direction

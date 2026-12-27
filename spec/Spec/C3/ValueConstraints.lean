@@ -141,12 +141,10 @@ L'automate représenté est celui du protocole $`\mathsf{Send}(\mathsf{Int}, \ma
 :::
 ::::
 
-Chaque extrémité d'un canal de session est une ressource linéaire de $`\Delta` (chapitre 2,
-§{num "sec:c2-la-comonade-exponentielle-et"}[]), et le protocole qu'elle porte s'accompagne de son dual : à un
-$`\mathsf{Send}(T, P)` correspond nécessairement un $`\mathsf{Recv}(T, P^{\perp})` du côté opposé. Cette dualité n'est
-ni une hypothèse ni même une définition : elle est une _conséquence_, et c'est ce qui permet à ce chapitre de n'ajouter
-aucun constructeur de type. La figure {num "fig:session-dualite"}[] montre le même échange du point de vue des deux
-extrémités.
+Chaque extrémité de session est une ressource linéaire de $`\Delta`.
+À $`\mathsf{Send}(T,P)` doit correspondre $`\mathsf{Recv}(T,P^{\perp})` à l'autre extrémité.
+Le protocole change de polarité. La charge utile garde son type.
+La figure {num "fig:session-dualite"}[] donne les deux lectures de cet échange.
 
 ::::figure (label := "fig:session-dualite") (src := "session-protocol-as-dual-exchange") (alt := "Le même protocole vu comme un échange entre deux extrémités, en diagramme de séquence à deux lignes de vie. L'extrémité A, à gauche, porte Send de Int puis Recv de Bool puis End ; l'extrémité B, à droite, porte Recv de Int puis Send de Bool puis End. Deux flèches horizontales se succèdent de haut en bas : Send(Int) va de A vers B, puis Send(Bool) va de B vers A. Une note couvrant les deux lignes de vie indique End : les deux extrémités se terminent ensemble.") (width := "75")
 :::caption
@@ -158,18 +156,29 @@ Le protocole précédent vu depuis ses deux bouts, pour montrer que la dualité 
 :::
 ::::
 
-La grammaire ci-dessus ($`\mathsf{Send}`, $`\mathsf{Recv}`, $`\mathsf{select}`, $`\mathsf{offer}`, $`\mathsf{End}`) est
-une _syntaxe de surface_. L'élaboration la traduit en emboîtements d'implications linéaires, seule construction que le
-chapitre 2 ait eu à fournir (§{num "sec:c2-la-categorie-ambiante"}[]). La dualité tombe alors du retournement des
-arguments : $`\tau_1 \multimap \tau_2` est dual de $`\tau_2 \multimap \tau_1`, *le constructeur de fonction linéaire
-étant dual de lui-même*. Émettre et recevoir sont les deux lectures d'une même flèche, selon le côté où l'on se tient.
-Il n'y a pas d'involution à définir, pas de squelette à munir de duaux, pas de théorème d'adéquation à démontrer entre
-une involution syntaxique et une négation catégorique.
+K7PL vise une élaboration des protocoles de surface dans l'implication linéaire.
+Le mécanisme se lit chez Jacobs, §4 {cite "jacobsSelfDualDistillationSession2022"}[].
+Il définit le dual des sessions finies de GV en échangeant envoi et réception, sélection et offre.
+La fin est son propre dual. Le lemme employé pour typer `fork` établit
+
+$$`\llbracket S\rrbracket = A\multimap B
+\quad\Longleftrightarrow\quad
+\llbracket\operatorname{dual}(S)\rrbracket = B\multimap A.`
+
+Par exemple, une réception attend une unité et livre la continuation avec la charge utile.
+L'envoi dual accepte cette paire et rend l'unité.
+Les choix binaires utilisent une somme et les messages un produit.
+La cible exprime ainsi la dualité des extrémités sans constructeur primitif de dualité.
+Le lemme compare les types. La simulation de l'échange exige aussi une traduction des termes.
+
 Honda introduit les types de session {cite "hondaTypesDyadicInteraction1993"}[].
 Caires et Pfenning en donnent une lecture intuitionniste {cite "cairesSessionTypesIntuitionistic2010"}[].
 Wadler développe le rapprochement avec la logique linéaire classique {cite "wadlerPropositionsSessions2012"}[].
 K7PL vise la préservation des types et de la dualité par élaboration dans l'implication linéaire.
-Le théorème 5.6 de Caires et Pfenning concerne la réduction dans leur système.
+Chez Caires et Pfenning, le théorème 5.3 relie un pas du processus à la transformation de sa dérivation.
+La préservation du typage en découle au théorème 5.6.
+Le théorème 5.8 exige deux contextes vides, un canal offert de type unité et un processus actif.
+Cette activité requiert un préfixe non répliqué exposé à restriction et composition parallèle près.
 Le passage aux ressources graduées, aux gardes conjointes et aux délais demande une correspondance explicite.
 
 Chez Jacobs, le progrès global du théorème 2 dépend d'un invariant de configuration
@@ -183,17 +192,15 @@ d'aucune négation. Elle reste une catégorie monoïdale symétrique close, cadr
 linéaire multiplicative supporte $`!` et $`?`, la relation de De Morgan y étant remplacée par la force tensorielle
 {cite "bluteStorageTensorialStrength1996"}[].
 
-Le motif est celui que la condition de clôture du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) impose : toute
-extension doit se projeter sur les composantes existantes plutôt que d'en ajouter. Faire des cinq formes de protocole
-autant de constructeurs primitifs y contreviendrait : cinq primitives, une définition de dualité, une
-structure catégorique et un théorème là où $`\multimap`, présent depuis le
-§{num "sec:c2-la-categorie-ambiante"}[], suffit.
-
-La préservation des types par cet encodage est revendiquée sans démonstration, comme le consigne l'obligation qui suit.
+La condition de clôture du chapitre 1 motive l'emploi des constructions déjà disponibles.
+L'objectif est d'élaborer `Send`, `Recv`, `select`, `offer` et `End` sans ajouter cinq primitives.
+L'encodage doit expliciter les produits, les sommes et l'unité employés avec l'implication.
 
 :::note
-_Obligation ouverte._ La préservation des types par l'encodage des sessions en implications linéaires est établie dans
-la littérature pour la grammaire de GV, non pour celle de K7PL. Elle reste à démontrer pour cette dernière.
+_Obligation ouverte._ Le résultat binaire de Jacobs sert de référence pour le fragment fini.
+La grammaire {num "eq:grammaire-types"}[] admet aussi les familles étiquetées et trois modalités temporelles.
+Il reste à relier la représentation des étiquettes, les indices d'usage et la disponibilité des continuations
+aux règles de chaque extrémité, puis à vérifier la préservation des types et de la dualité.
 :::
 
 :::note
