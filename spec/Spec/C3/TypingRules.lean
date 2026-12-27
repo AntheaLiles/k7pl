@@ -57,9 +57,9 @@ Les règles des _connecteurs_ sont les plus nombreuses (une introduction et une 
 grammaires, soit une quarantaine) et les plus routinières. Six seulement demandent de l'attention. Les quatre de
 l'adjonction entre valeurs et calculs portent le régime d'évaluation et fixent où les effets s'accumulent. Celles du
 quantificateur existentiel comptent double, car c'est par elles que passe la preuve de non-interférence : le témoin
-caché y est l'abstraction que la paramétricité transforme en indiscernabilité. Et les trois modalités temporelles n'ont
-pas de forme héritée : leur combinaison avec la gradation est propre à ce langage, et leurs règles sont à concevoir
-plutôt qu'à transcrire.
+caché y est l'abstraction que la paramétricité transforme en indiscernabilité.
+Le délai, la permanence et l'éventualité ont des antécédents logiques.
+Leur interprétation sur les valeurs et leur interaction avec les grades relèvent des règles de K7PL.
 
 Les règles _propres à K7PL_ sont moins nombreuses qu'annoncé, et pour une raison simple : les sessions n'y contribuent
 rien. Un protocole étant une syntaxe de surface sur l'implication linéaire, ses règles sont celles de cette implication,
@@ -509,7 +509,7 @@ toujours vraie. Sur un système
 branchant, il faut en outre distinguer l'existence d'un successeur de la quantification universelle.
 Ces choix relèvent de la logique de propriétés. Le délai
 $`\bigcirc` représente un pas suivant dans les calendriers discrets bornés des couches 1 et 2 ; il ne
-définit pas un modèle de temps continu. L'interaction de ces modalités avec la gradation reste propre à ce langage.
+définit pas un modèle de temps continu. Les règles suivantes précisent les contraintes d'usage.
 
 La modalité $`\Box` dit qu'une valeur est disponible _à tout instant_. Son introduction exige donc que rien dans son
 contexte ne cesse de l'être, faute de quoi la valeur ne pourrait pas être reproduite plus tard. C'est le patron de la

@@ -41,7 +41,7 @@ système de transitions étiqueté de K7PL
 :::statement +titled
 Contrat de transition sur les configurations complètes
 
-L'espace des configurations est la somme disjointe de deux formes, sans identification implicite entre elles :
+Le système distingue deux formes de configurations source et réserve une troisième composante aux états administratifs.
 
 $$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
 

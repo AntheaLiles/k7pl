@@ -105,7 +105,7 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
         "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
-        "spec/Spec/C3/TypingRules.lean": "6eb07e203369876bceeda75fff005e0d0cb16a60",
+        "spec/Spec/C3/TypingRules.lean": "f166b8628d7a5aa09d8b2c380a9c3ee1fb928ba8",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():
