@@ -98,10 +98,10 @@ Le transport des deux garanties vers les jonctions et les canaux d'effet reste �
   produit l'état suivant qu'il repasse à $`X`.
   La correspondance avec le morphisme vers la coalgèbre terminale reste ouverte.
 
-* Un _canal de session_ est un canal du calcul, et son type est le protocole. La dualité, dérivée au
-  chapitre 3 du retournement des arguments de $`\multimap`, est ici celle des deux extrémités d'une
-  coupure : le processus qui offre $`S` et celui qui l'emploie sont les deux prémisses d'une même
-  règle.
+* Un _canal de session_ porte le protocole.
+  Une coupure relie le processus qui offre $`S` à celui qui l'emploie.
+  La traduction doit faire correspondre les deux lectures de la flèche du chapitre 3 aux prémisses de cette coupure.
+  L'accord des types doit persister après chaque échange.
 
 * Un _motif de jonction_ est la construction $`J \triangleright P`, et son atomicité est celle de la
   règle proposée. Le lemme {num "thm:sync_motifs_jonction"}[] donne une condition nécessaire

@@ -863,6 +863,13 @@
       "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
       "axioms": [],
       "role": "Peters and van Glabbeek (2015), Lemma 3.14: weak operational correspondence and the mixed preorder"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs (2022), section 4, p. 23:10: finite binary GV duality reverses the encoded arrow"
     }
   ]
 }
