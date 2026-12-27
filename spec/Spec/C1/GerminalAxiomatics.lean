@@ -750,7 +750,7 @@ Les jonctions suivent Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculu
 Le $`\mu`-calcul propositionnel de Kozen donne la logique des propriétés {cite "kozenPropositionalMuCalculus1983"}[].
 
 Le fragment sans points fixes du μ-calcul comprend la logique modale de Hennessy-Milner. Sur des systèmes
-image-finis, l'équivalence logique caractérise la bisimilarité forte pour les actions considérées par Hennessy et Milner
+image-finis, l'équivalence logique caractérise la bisimilarité forte pour les actions de Hennessy et Milner
 {cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
 monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
 μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
@@ -759,7 +759,7 @@ Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques,
 notamment chez Dam
 {cite "damProofSystemsPiCalculus2003"}[]. Ce précédent ne fixe pas le fragment retenu au chapitre 6.
 
-La notation μ demande de préciser l'objet sur lequel elle porte. Le $`\mu F` des algèbres initiales et le $`\nu G` des
+La lettre μ change de sens selon son domaine. Le $`\mu F` des algèbres initiales et le $`\nu G` des
 coalgèbres terminales sont des points fixes de foncteurs sur les types. Les $`\mu Z.\varphi` et
 $`\nu Z.\varphi` du μ-calcul sont des points fixes de formules interprétées sur les états d'un système de
 transition. Le μ du λμ-calcul de Parigot désigne un constructeur de contrôle lié aux continuations
@@ -786,12 +786,16 @@ motive l'encapsulation de l'état {cite "oliveiravaleLayeredObjectbasedGame2022"
 coalgèbre ne prouve pas qu'une implantation interdit l'accès direct à cet état. Cette isolation relève
 de la représentation des ressources et des opérations autorisées.
 
-La distinction importe pour les postulats du langage. P3 exige de rendre compte du coût, notamment
-celui de la recherche d'une jonction et de la manipulation des messages. L'absence de courses demande
-en outre une discipline de lecture et d'écriture. Pour P4, l'atomicité d'une réaction n'impose pas
-un choix unique entre plusieurs réactions possibles. Le rejeu exige de fixer ce choix ou de
-l'enregistrer avec l'identité des occurrences consommées. Ni la mobilité des noms ni la linéarité
-ne garantissent à elles seules le déterminisme distribué.
+L'encapsulation impose que les opérations autorisées soient les seules voies d'accès à l'état privé.
+La distribution doit préserver cette isolation lors des transferts et des reprises après défaillance.
+La maîtrise des coûts exige de borner la recherche des jonctions, les transferts et la mémoire des boîtes.
+La sûreté parallèle exige de séparer les accès incompatibles sans ramasse-miettes ni comptage de références.
+
+Le déterminisme distribué et la fidélité du rejeu ont des quantifications différentes.
+Le premier compare les exécutions admissibles à entrées fixées pour les observations du profil.
+Le second compare une exécution et sa reconstruction à partir du journal.
+Consigner un choix permet de le reproduire même si deux choix admissibles ont des effets différents.
+Une jonction atomique peut encore choisir entre deux couples d'occurrences.
 
 Spécialisation par couche. Le jugement germinal n'est jamais employé sous sa forme la plus générale : chaque couche de
 K7PL en est une instance, obtenue en restreignant la forme admissible de $`\Delta`, l'algèbre $`\mathcal{G}` où ses

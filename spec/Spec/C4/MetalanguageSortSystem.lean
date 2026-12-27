@@ -191,7 +191,8 @@ La quatrième clause est l'endroit où l'on sort du cadre emprunté, et cela se 
 _binaire_ ; ses auteurs signalent qu'ils héritent du $`\pi`-calcul l'encodage du join-calculus plutôt que d'en traiter
 les primitives. Or K7PL tient l'atomicité d'un motif de jonction pour primitive : c'est une transition de réseau de
 Petri consommant plusieurs places d'un seul tenant, et c'est P1 qui le veut. On ajoute donc la clause, _qui est une
-conjonction de la deuxième_, et l'on examine ci-dessous la clôture du jugement de sortes. Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
+conjonction de la deuxième_, et l'on examine ci-dessous la clôture du jugement de sortes.
+Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
 
 ::::lemma (label := "thm:cloture_sortage") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title

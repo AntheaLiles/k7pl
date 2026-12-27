@@ -21,7 +21,8 @@ tag := "c4-le-calcul-de-processus"
 
 {label "sec:c4-le-calcul-de-processus"}
 
-Les trois échelles décrites dans ce chapitre se rencontrent dans une même cible de traduction.
+L'équation fondamentale du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) fixe la cible du plongement.
+La traduction doit relier le calcul des fibrilles aux processus des acteurs et des systèmes distribués.
 Le calcul de processus proposé emprunte au $`\pi`-calcul la communication de noms et au calcul de
 jonction les motifs qui consomment plusieurs messages en un pas. La machine chimique abstraite
 {cite "berryChemicalAbstractMachine1992"}[] fournit une présentation par réactions.
@@ -64,7 +65,7 @@ cinquième est la _coupure_, seule forme de composition, qui lie deux processus 
 septième est le service répliqué ; la huitième le point fixe introduit au
 §{num "sec:c2-adjonctions-et-enrichissement"}[].
 
-Cette grammaire pose une cible. Pour en vérifier la couverture, il faut encore associer à chaque
+Cette grammaire pose une cible. Vérifier sa couverture demande d'associer à chaque
 constructeur source une clause de traduction et vérifier ses obligations de typage et de réduction.
 
 Deux réglages restent à préciser. Le premier concerne les _motifs de jonction_. Un motif de données
@@ -77,21 +78,25 @@ Même réunies, ces conditions portent sur un tuple fixé.
 Considérons deux occurrences de résultat de même charge et une seule occurrence d'échéance.
 Une clause qui consomme un résultat et une échéance peut former deux couples. Les deux réactions
 laissent des occurrences différentes dans la boîte et n'ont pas les mêmes prédécesseurs causaux.
-Il faut donc préciser la sélection entre couples, y compris les égalités de priorité. L'analyse
+La politique de sélection doit départager les couples admissibles, y compris à priorité égale.
+L'analyse
 statique des clauses, le coût de recherche en boîte et le retrait atomique sont trois obligations
 distinctes ({num "thm:sync_motifs_jonction"}[]).
 
-Le second porte sur le _point fixe_. La grammaire permet une récursion générale. Les travaux sur
-les sessions récursives et les catamorphismes {cite "lindleyTalkingBananasStructural2016"}[] motivent
-l'étude d'une discipline plus restrictive. Pour remplacer le point fixe général par une récursion structurelle, il faudrait exhiber
-la donnée inductive parcourue et la décroissance de chaque appel. Pour un service réactif,
-une réception gardant l'appel suivant pose une question de productivité différente.
+Le second réglage concerne le _point fixe_. Sa forme générale dans la grammaire cible engage deux contrôles.
+En couche 3, chaque terme admis termine. La traduction doit conserver cette garantie, y compris pour les pas internes.
+En couche 2, la corécursion peut produire une suite infinie de réponses.
+La productivité exige chaque observation attendue en temps fini sous les hypothèses d'entrée et d'ordonnancement.
+La réception garde la reprise. Elle ne garantit ni l'arrivée du message ni la fin du traitement entre deux reprises.
+La récursion structurelle sur les sessions {cite "lindleyTalkingBananasStructural2016"}[] éclaire ce contrôle.
+Le transport des deux garanties vers les jonctions et les canaux d'effet reste à établir.
 
 * Un _acteur_ est un point fixe gardé par une réception. Pour un état $`S` et une transition
   $`S \to (\text{Msg} \Rightarrow S \times \text{Out})` comme au
   §{num "sec:c2-algebres-coalgebres-et-points"}[], on propose le terme
   $`\mathbf{fix}\,X\langle s\rangle.\, a(m).\, \llbracket H \rrbracket(s,m)`, où le gestionnaire
-  produit l'état suivant qu'il repasse à $`X`. Pour relier cette récursion gardée à la coalgèbre, il reste à établir que son comportement réalise le morphisme attendu.
+  produit l'état suivant qu'il repasse à $`X`.
+  La correspondance avec le morphisme vers la coalgèbre terminale reste ouverte.
 
 * Un _canal de session_ est un canal du calcul, et son type est le protocole. La dualité, dérivée au
   chapitre 3 du retournement des arguments de $`\multimap`, est ici celle des deux extrémités d'une
@@ -119,12 +124,12 @@ une réception gardant l'appel suivant pose une question de productivité diffé
   unique, et l'énoncé de fidélité du chapitre 6 s'énonce sur cette moitié.
 
 * La _composition d'un système_ se représente par un emboîtement de coupures. L'arbre de syntaxe
-  est acyclique. Pour exclure une attente circulaire à l'exécution, il faut en plus relier les arêtes
+  est acyclique. Exclure une attente circulaire à l'exécution exige de relier les arêtes
   du graphe dynamique d'attente aux dépendances statiques, y compris après transmission de noms.
 
 La _localité_ du calcul de jonction concentre la réception sur les noms d'une même définition.
 Elle participe à un modèle consistant avec la distribution {cite "fournetReflexiveCHAMJoincalculus1996"}[].
-Pour K7PL, il faut montrer que les occurrences d'un motif peuvent être réunies et consommées par
+Pour K7PL, reste à montrer que les occurrences d'un motif peuvent être réunies et consommées par
 l'acteur qui en est responsable. L'isolation des arènes, les coûts du transport et la correction
 du protocole de retrait restent des obligations propres au système.
 
@@ -177,10 +182,10 @@ Le polymorphisme de la cible {cite "pierceBehavioralEquivalencePolymorphic2000"}
 représenter des types inductifs ne donne pas encore l'interprétation du semi-treillis utilisé
 par le point fixe déductif.
 
-Pour établir la préservation du typage, il faut traiter chaque règle source. Le plan de cette
+La préservation du typage se vérifie règle par règle. Le plan de cette
 induction distingue quatre groupes.
 
-Dans le premier groupe, celui des règles _structurelles_, il faut justifier l'affaiblissement pour
+Pour les règles _structurelles_, la traduction doit justifier l'affaiblissement pour
 les ressources que la source autorise à abandonner, et la contraction lorsqu'une liaison d'usage
 $`\omega` devient un service répliqué. L'échange demande de vérifier que la traduction peut oublier
 l'ordre du contexte.
@@ -190,8 +195,9 @@ Pour les _connecteurs_, le schéma envisagé associe l'abstraction à une récep
 à une sélection et le branchement à une offre. Pour chaque clause, il reste à construire la dérivation
 cible et à vérifier les hypothèses sur les noms et la répartition des ressources.
 
-Le troisième est celui des règles _propres à K7PL_, et c'est là que l'induction fait un travail. On propose de traduire un acteur par un point fixe gardé par une réception. Un motif de jonction
-envoie sur la construction homonyme, dont l'atomicité est celle de la règle. Le séquencement d'effets envoie sur le
+Le troisième groupe rassemble les règles _propres à K7PL_.
+Un acteur se traduit par un point fixe gardé par une réception.
+Une jonction se traduit par une réaction atomique. Le séquencement des effets se traduit par le
 préfixage, et c'est ici que la marque de non-commutativité du produit de la quantale trouve son image~: préfixer n'est
 pas commutatif non plus. Un effet devient une émission sur le canal distingué de sa sorte, et l'opération
 $`\mathbf{tick}` une émission sur celui du temps. Une capacité linéaire devient un canal linéaire, une capacité de
@@ -211,8 +217,8 @@ elle-même, vérifiable par une induction parallèle sur la même dérivation, e
 quatrième ne résiste pas aujourd'hui mais résisterait _demain_, et c'est le seul dont ce document sache qu'il ne pourra
 pas le lever. Si la discipline d'échange restreint envisagée au chapitre 3 (§{num "sec:c3-le-systeme-gradue"}[]) était
 adoptée, une zone de contexte porterait un ordre~; or la composition parallèle du métalangage est _commutative_, et un
-ordre ne survit pas à une image commutative. La préservation d'une propriété sensible à cet ordre demanderait donc une autre
-représentation ou une restriction du fragment. La correction de la traduction devrait être réexaminée
+ordre ne survit pas à une image commutative. La conservation de cet ordre demande une représentation adaptée
+ou une restriction du fragment. La correction de la traduction devrait être réexaminée
 sous cette hypothèse.
 
 Le choix d'une machine à sessions {cite "cairesLinearSessionAbstract2026"}[] demande de vérifier
@@ -227,13 +233,25 @@ fragment source et à une cible explicitement délimités.
 * La correspondance opérationnelle demande les deux sens. La simulation {num "thm:simulation"}[]
   ne vise que le passage de la source à la cible.
 * La réflexion de la divergence exige qu'une exécution infinie de la traduction implique la
-  possibilité de diverger à la source. Il faut notamment exclure les boucles administratives parasites.
+  possibilité de diverger à la source.
+  Cette condition exclut les boucles administratives qui feraient diverger un calcul terminant.
 * La sensibilité au succès exige la même possibilité d'atteindre un succès distingué des deux côtés.
-  Un retour local ne suffit pas à définir le succès d'un système avec des acteurs encore actifs.
+  Le succès global dépend aussi du contrat des acteurs encore actifs.
 
-Ces critères servent à comparer les calculs. Leur vérification reste ouverte et la pleine abstraction
-pour une équivalence donnée requiert encore une preuve propre. Les trois lectures qui suivent sont
-conditionnelles à la définition de la traduction sur le fragment considéré.
+Les cinq critères restent ouverts pour la traduction complète.
+La _pleine abstraction_ est un objectif distinct.
+Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
+bien typé qui les ferme donne le même ensemble d'observations pour chacun.
+Cette définition s'applique séparément aux contextes source et cible.
+L'objectif de préservation et de réflexion s'écrit
+
+$$`P\simeq_S Q\quad\Longleftrightarrow\quad\llbracket P\rrbracket\simeq_C\llbracket Q\rrbracket.`
+
+Le profil doit fixer les observations du succès, de la divergence et des effets, temps compris.
+Un contexte cible qui accède directement à un canal réservé pourrait distinguer deux traductions.
+La discipline de sortes doit justifier les restrictions imposées aux contextes.
+La correspondance modale du chapitre 1 demande encore de relier ces observations au langage de propriétés.
+Les trois lectures qui suivent supposent la traduction définie sur le fragment considéré.
 
 La première concerne l'_effacement_. Le chapitre 2 (§{num "sec:c2-adjonctions-et-enrichissement"}[]) signale que
 l'architecture de K7PL est un système de raffinement de types, soit un foncteur des dérivations vers les termes
@@ -253,16 +271,16 @@ coalgèbres.
 Une restriction doit toutefois y être ajoutée à la main, et c'est la seule des trois conséquences qui en demande une.
 Cet argument _remonte_ de la cible vers la source, quand les deux autres en descendent. Or la topologie de coupures ne
 porte pas les disciplines que la cible ne connaît pas : l'ordre d'une zone d'échange (chapitre 3,
-§{num "sec:c3-le-systeme-gradue"}[]) en est une. Le foncteur ainsi obtenu _admet donc des transitions que la source
-interdit_ : c'est une sur-approximation, dont la coalgèbre de l'orchestrateur est une sous-coalgèbre. Cela suffit à
-établir que le foncteur existe et quelle forme il a ; cela ne suffirait pas à en tirer une propriété de sûreté, une
-sur-approximation ne démontrant jamais une sûreté.
+§{num "sec:c3-le-systeme-gradue"}[]) en est une.
+Le modèle cible peut alors admettre des transitions interdites à la source.
+Pour transférer un invariant, la simulation doit couvrir tous les états accessibles de la source
+et envoyer chaque erreur source sur une erreur cible. La réciproque peut échouer.
+L'existence du foncteur et la relation entre les deux coalgèbres restent à justifier.
 
-La troisième concerne la _fidélité de l'interpréteur_ de référence (chapitre 6,
-§{num "sec:c6-strategies-de-verification-et"}[]). L'interpréteur est fidèle si ses transitions sont celles du
-métalangage. Comme celui-ci est interprété une fois pour toutes, correction et adéquation se raisonnent à son niveau et
-non sur chaque construction de K7PL. Cette remarque se laisse porter jusqu'à un énoncé, qui dit ce qu'un interpréteur de
-référence garantit et ce qu'il ne garantit pas.
+La troisième conséquence visée est la _fidélité de l'interpréteur_ de référence.
+Elle couvre les communications, le contrôle, les effets et le temps (§{num "sec:c6-strategies-de-verification-et"}[]).
+La simulation avant ci-dessous traite un sens du transport.
+La fidélité complète exige aussi d'exclure tout comportement observable sans correspondant dans la source.
 
 ::::theorem (label := "thm:simulation") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "translation")
 :::title
@@ -353,14 +371,15 @@ fidélité de l'interpréteur de référence
 :::
 
 :::statement +titled
-Une réduction, et son périmètre exact
+Étape intermédiaire de la fidélité sur les exécutions finies
 
 Supposons la traduction $`\llbracket \cdot \rrbracket` préservant le typage (théorème
 {num "thm:traduction_metalangage"}[]) et l'interprétation du métalangage adéquate vis-à-vis de son équivalence
 observationnelle, et _sous l'hypothèse Sim_ d'un théorème de simulation reliant la relation $`\to` du
 §{num "sec:g-semantique"}[] à la réduction du métalangage :
 $`\langle c \mid \mu \mid \tau \rangle \to \langle c' \mid \mu' \mid \tau' \rangle` entraîne
-$`\llbracket c \rrbracket \to^{+} \llbracket c' \rrbracket` modulo $`\equiv`, la trace s'étendant en conséquence. Supposons également que la relation entre configurations est
+$`\llbracket c \rrbracket \to^{+} \llbracket c' \rrbracket` modulo $`\equiv`, avec extension de la trace.
+Supposons aussi que la relation entre configurations est
 stable par la congruence cible et que les chemins simulés se composent sur ces configurations. Alors
 chaque exécution source finie couverte par Sim admet une exécution cible correspondante. Sur les
 observations de communication, de contrôle et d'effets pour lesquelles la relation de simulation
@@ -378,7 +397,7 @@ prouvée ici : l'énoncé est conditionnel, et l'engagement « fidélité de l'i
 l'est pas.
 
 Pour un chemin fini, on compose les chemins fournis par Sim, en exigeant que la relation entre
-configurations soit stable par la congruence cible. À l'extrémité, il faut relier l'observation source
+configurations soit stable par la congruence cible. À l'extrémité, reste à relier l'observation source
 à celle de la configuration traduite, puis appliquer l'adéquation pour cette observation. Le schéma
 d'effacement {num "thm:schema_effacement"}[] ne dispense pas de ces vérifications. En particulier,
 la présence d'un canal de temps ne prouve ni la conservation de l'ordre causal, ni l'absence de
@@ -395,8 +414,8 @@ garanties étant établies avant l'exécution et effacées à la Phase 10.
 _Obligation ouverte._ L'énoncé reste conditionnel à Sim, qui n'est pas établie : il ne vaut pas garantie acquise.
 Restent à définir les observations source et cible et la relation qui les relie, à préciser le sens de l'adéquation
 requise et à montrer comment la simulation la fournit. Une simulation avant ne donne qu'un sens de la correspondance :
-ni pleine abstraction ni équivalence comportementale dans les deux sens n'en découlent, et toute propriété de ce genre
-demanderait son propre énoncé. L'exclusion des grades et des raffinements est conservée.
+la pleine abstraction formulée plus haut reste ouverte. L'interpréteur observe les effets des programmes traduits.
+L'effacement des grades et des raffinements exige un argument de correction statique distinct.
 :::
 ::::
 La préservation du typage, la simulation et l'adéquation observationnelle restent des obligations distinctes.
@@ -422,9 +441,11 @@ Deux conséquences accompagnent ce choix, et la seconde est un coût. La premiè
 devient énonçable _dans_ le métalangage : dire qu'une durée ne dépend pas d'un secret revient à dire que les
 communications sur le canal du temps sont indiscernables, ce qui est une propriété du calcul et non une propriété à
 établir en dehors de lui. La seconde est que le métalangage grossit : une discipline pour les canaux distingués est
-requise, qui garantisse qu'aucun programme traduit n'y accède directement. Fournet et Gonthier ne considèrent que les processus bien sortés
+requise, qui garantisse qu'aucun programme traduit n'y accède directement.
+Fournet et Gonthier ne considèrent que les processus bien sortés
 {cite "fournetReflexiveCHAMJoincalculus1996"}[] afin de fixer l'arité associée à un nom. Cette condition
-ne règle pas l'accès aux canaux d'effet. Le tableau {num "tab:capacites"}[] distingue la création d'un canal réservé par le programme
+ne règle pas l'accès aux canaux d'effet. Le tableau {num "tab:capacites"}[] distingue
+la création d'un canal réservé par le programme
 de son emploi par la traduction. Il reste à montrer que chaque clause produit un terme bien sorté
 et que la réduction maintient ce confinement. Le chapitre 6 (§{num "sec:c6-strategies-de-verification-et"}[])
 en précise les conséquences pour l'oracle.

@@ -279,8 +279,9 @@ récursion d'un tel moteur n'est pas un cycle de communication mais le plus peti
 calculé par itération locale depuis le plus petit élément d'un semi-treillis (chapitre 2,
 §{num "sec:c2-adjonctions-et-enrichissement"}[]). Un ensemble de règles se compile en un terme de point fixe porté par
 un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique
-{cite "sahebolamriBringYourOwn2023"}[]. Cette lecture est une étude de cas, l'extension du langage
-par des règles Datalog restant hors périmètre. Le graphe de
+{cite "sahebolamriBringYourOwn2023"}[]. Le moteur déductif reste une cible de la sédimentation.
+Le cas III étudie la fermeture transitive en Datalog positif. Il laisse ouverte la forme de surface des règles.
+Le graphe de
 gabarits reste acyclique sans qu'aucune concession lui soit faite, et la clôture du chapitre 1 n'est pas mise à
 l'épreuve : le point fixe se projette sur $`\Delta` et $`\mathcal{G}` comme n'importe quel pli.
 
@@ -535,16 +536,20 @@ fini est le service répliqué $`n` fois sur un canal de la boîte ; la traducti
 grade $`\omega`. La reprise formelle de leurs énoncés sur cette définition unique reste à faire : c'est une réécriture,
 non une découverte.
 
-Une réalisation candidate utilise un anneau SPSC par couple (émetteur, boîte) et une file de jonction
-par acteur. Elle suppose un producteur par anneau et un seul consommateur. Pour chaque motif de
+Le profil natif privilégie un anneau SPSC par couple (émetteur, boîte) et une file de jonction par acteur.
+L'unicité du producteur et du consommateur par anneau vise à éviter la concurrence sur chaque curseur.
+L'objectif est un retrait sans verrou ni comparaison et échange sur les extrémités.
+La publication et l'acquisition doivent rendre les charges visibles avant leur consommation.
+La justification dépend du modèle mémoire matériel et du protocole de réemploi des cases.
+Pour chaque motif de
 jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[], un masque peut indiquer les anneaux non vides.
 Il ne vérifie ni les charges ni la disponibilité de plusieurs occurrences distinctes exigées dans un
 même anneau. L'ordre des identifiants d'émetteur offre une priorité entre anneaux pour une position.
 La sélection d'un tuple complet, le point de prise d'effet du retrait groupé et la visibilité
 des mises à jour des curseurs restent à justifier. Le nombre d'anneaux croît avec le nombre d'émetteurs.
-Cette borne mémoire est connue à la compilation : le graphe de câblage
-est donné en entier, et chaque anneau a une capacité qui est un grade ; une boîte créée à l'exécution par {sc}[New]
-porte le sien.
+Pour un câblage statique, le nombre d'anneaux et leurs capacités déterminent la place réservée aux messages.
+La borne totale doit aussi inclure les métadonnées et les boîtes vivantes créées par {sc}[New].
+Le coût de sélection doit distinguer l'inspection des anneaux, le filtrage des charges et le retrait groupé.
 
 L'énoncé est _local_ : il porte sur une jonction prise isolément. L'atomicité locale est esquissée ; la localité ne
 l'est pas, et les deux mots ne disent pas la même chose. La propriété dont l'architecture a besoin est distincte et ne
@@ -705,8 +710,8 @@ La terminaison, ensuite : sur un calcul randomisé, un type utile atteste une pr
 valeur, éventuellement strictement inférieure à $`1` {cite "antonelliCurryHowardMeet2022"}[]. La journalisation de P4
 rend le rejeu déterministe ; elle ne fournit aucun raisonnement sur la distribution.
 
-Ces deux notions sont déclarées hors périmètre, au même titre que l'extension Datalog envisagée au chapitre 4. Hors
-périmètre, et non hors d'atteinte : les cônes mesurables modélisent la logique linéaire intuitionniste, et la théorie de
+Ces deux notions restent hors du périmètre probabiliste étudié ici.
+Les cônes mesurables modélisent la logique linéaire intuitionniste. La théorie de
 l'intégration qui leur manquait (l'ingrédient qui interprète les primitives d'échantillonnage, pour l'appel par valeur
 comme pour l'appel par poussée de valeur) a été développée {cite "ehrhardIntegrationCones2025"}[]. K7PL ayant retenu le
 CBPV (§{num "sec:c1-axiomatique-germinale"}[]), c'est son propre régime d'évaluation qui rend cette extension

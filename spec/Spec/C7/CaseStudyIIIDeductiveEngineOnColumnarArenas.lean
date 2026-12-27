@@ -68,6 +68,9 @@ La borne sur les tours ne mesure ni les accès à l'index, ni la localité, ni l
 Une expérience sur des graphes synthétiques peut compter les accès sans établir la latence du moteur
 sur une arène réelle.
 
+La cible complète associe le calcul terminant de chaque strate, le service productif des requêtes
+et la gestion linéaire des colonnes. La validation doit relier l'ordre des strates au graphe de dépendances,
+la lecture des faits aux capacités et les mesures de coût aux profils matériels.
 La négation stratifiée relève de {num "thm:terminaison_strates"}[], encore à démontrer. La preuve
 ci-dessus concerne uniquement les ensembles de faits positifs, sans multiplicité ni annotation de
 provenance. Une représentation plus riche demanderait son propre ordre et son propre argument de

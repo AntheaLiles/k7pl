@@ -14,11 +14,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
-- PR #352, chapitres 1, 3, 4, 6 et 7. Le texte distingue usage et pureté, modalités et fins de chemin, sélection des messages et couverture des motifs, sortes de substitution et préordres d’usage. La fidélité de l’interpréteur est limitée à la correspondance avant conditionnelle sur chemins finis. L’étude III précise sa borne de convergence et la représentation des faits récents. Les références à Gorla et à Bancilhon et Ramakrishnan sont ajoutées.
-
-- Chapitres 3 et 4, PR #352. Les commentaires de `Slice`, `Par` et `Vmap` distinguent l’unicité de la capacité initiale, la séparation des cellules, la borne d’usage et le partage des captures. Les règles affichées et les états de preuve sont inchangés.
-
-- Chapitre 4, PR #352. La lecture des règles de fourche et jointure distingue l’état final et les écritures de chaque branche. La note de sûreté spatiale précise pourquoi le type d’une fonction ne suffit pas à prouver la détention d’une capacité.
+- PR #352. L'équation fondamentale relie sédimentation, plongement et logique des propriétés.
+- C2 distingue la clôture des conteneurs et la convergence des troncatures du composé mixte.
+- C3 rattache les modalités aux points fixes et conserve la terminaison de L3 et la productivité de L2.
+- C3 et C4 précisent les hypothèses de `Slice`, `Par` et `Vmap` sans modifier leurs règles ni leurs statuts.
+- C4 distingue la sélection des messages, la séparation des accès et le coût de la réalisation native.
+- La correspondance avant conditionnelle est une étape vers la fidélité. La pleine abstraction reste ouverte.
+- C6 précise la logique des propriétés, l'équité des transitions et les limites du rejeu.
+- C7 situe la requête positive dans le programme du moteur déductif et borne sa convergence.
 
 - Passe rédactionnelle de la spécification (PR #334, pré-audit du 1er novembre 2026, lots arbitrés par l'autrice) : un résumé de l'ouvrage en tête de la spécification (`Spec.lean`), sur les trois exigences fondatrices (performance bas niveau native et parallèle ; sûreté de la mémoire sans ramasse-miettes ni comptage de références ; résilience), la vérification formelle y étant un moyen et non une exigence.
 - Conclusion générale « APOGOMÈNES » (`Spec.Conclusion`), incluse après le chapitre 7, en écho aux « PROLÉGOMÈNES » du chapitre 1 (PR #334, lot A2).

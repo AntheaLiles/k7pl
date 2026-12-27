@@ -77,7 +77,7 @@ objectif. Il reste à relier ses constructions aux jonctions et aux canaux rése
 
 Pour le temps, une suite enregistrée doit respecter les dépendances causales. Deux émissions
 indépendantes peuvent apparaître dans les deux ordres. Si le test impose l'égalité de mots, il doit
-fixer une politique de rejeu commune. Sinon il lui faut comparer les observations définies sur les
+fixer une politique de rejeu commune. Sinon il doit comparer les observations définies sur les
 traces partielles et vérifier la correspondance des occurrences. La simulation avant, même établie,
 ne suffirait pas à exclure des exécutions supplémentaires de l'interpréteur.
 
@@ -107,7 +107,7 @@ On part de prédicats atomiques, de leurs négations et de variables d'ensembles
 La conjonction et la disjonction dénotent l'intersection et l'union.
 $`[a]\varphi` exige $`\varphi` après chaque transition de classe $`a`.
 $`\langle a\rangle\varphi` en exige au moins une qui mène à un état satisfaisant $`\varphi`.
-Les variables liées apparaissent positivement. Le corps définit alors une fonction monotone sur les parties des états.
+La positivité des variables liées assure la monotonie du corps sur les ensembles d'états.
 $`\mu Z.\varphi` et $`\nu Z.\varphi` en désignent respectivement le plus petit et le plus grand point fixe.
 
 Avec $`*` pour l'ensemble des pas, la sûreté $`\nu Z.(\neg erreur\land [*]Z)` exclut toute erreur accessible.
@@ -129,7 +129,7 @@ Pour une classe fixée, les conditions d'équité faible et forte s'écrivent re
 $$`WF(a)=(GF\,T_a\lor GF\,\neg E_a),\qquad SF(a)=(GF\,T_a\lor FG\,\neg E_a).`
 
 Ces schémas reprennent les formules 17 et 18 de Lamport {cite "lamportTemporalLogicActions1994"}[].
-En TLA, les actions considérées changent la projection d'état retenue. La correspondance doit préciser cette projection.
+En TLA, les pas retenus changent la projection d'état choisie. Le profil doit préciser celle-ci.
 Une action activée un pas sur deux et jamais choisie satisfait seulement la première condition.
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
