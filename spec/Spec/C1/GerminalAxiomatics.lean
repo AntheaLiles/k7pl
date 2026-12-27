@@ -857,11 +857,10 @@ l'amortissement interne d'un régime de mémoire, à la condition que la borne s
 restriction est conservative (qu'elle ajoute des contraintes d'usage sans altérer la sémantique dénotationnelle
 sous-jacente) repose sur l'existence de foncteurs d'inclusion fidèles
 $`F_{1 \to 2} : \text{Linéaire} \hookrightarrow \text{Affine}` et
-$`F_{2 \to 3} : \text{Affine} \hookrightarrow \text{Cartésien}`. La construction de ces foncteurs est différée au
-chapitre 2 (§{num "sec:c2-la-comonade-exponentielle-et"}[]), mais leur existence est déjà ce qui légitime, dans tout ce
-document, l'emploi du terme de _sédimentation_ plutôt que de simple juxtaposition. Cette légitimité a une réserve : le
-théorème de bonne définition de la sédimentation ({num "thm:sedimentation"}[]) vaut pour des conteneurs non gradués, et
-sa transposition à la gradation reste à faire.
+$`F_{2 \to 3} : \text{Affine} \hookrightarrow \text{Cartésien}`. Leur construction relève du chapitre 2.
+La fidélité distingue les morphismes. La conservation des garanties entre modes exige aussi des lois de transport.
+La sédimentation demande que ces transports et le plongement donnent des comportements équivalents sur leur domaine.
+Le cas des conteneurs ({num "thm:sedimentation"}[]) distingue clôture, convergence et extension graduée.
 
 Le _sens_ de cette sédimentation est un arbitrage et non une commodité d'exposition. Elle va du plus _contraint_ vers le
 plus _libre_, et l'autre lecture existe : on sait recouvrer la pureté à l'intérieur d'un langage impur, en la capturant

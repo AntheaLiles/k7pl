@@ -2715,15 +2715,12 @@
    "title": "Proof Systems for {{π}}-Calculus Logics",
    "type": "incollection"
   },
-  "damatoFormalisingInductiveCoinductive2024": {
-   "date": "2024-09-04",
-   "doi": "10.48550/arXiv.2409.02603",
-   "eprint": "2409.02603v5",
-   "eprinttype": "arXiv",
-   "howpublished": "préprint",
-   "journaltitle": "International Conference on Interactive Theorem Proving",
+  "damatoFormalisingInductiveCoinductive2025": {
+   "booktitle": "16th International Conference on Interactive Theorem Proving (ITP 2025)",
+   "date": "2025",
+   "doi": "10.4230/LIPIcs.ITP.2025.17",
    "langid": "english",
-   "pages": "17:1-17:20",
+   "pages": "17:1--17:20",
    "persons": {
     "author": [
      {
@@ -2743,10 +2740,10 @@
      }
     ]
    },
+   "series": "Leibniz International Proceedings in Informatics (LIPIcs)",
    "title": "Formalising Inductive and Coinductive Containers",
-   "type": "article",
-   "url": "https://arxiv.org/abs/2409.02603",
-   "urldate": "2026-08-02"
+   "type": "inproceedings",
+   "volume": "352"
   },
   "dannerDenotationalSemanticsFoundation2022": {
    "date": "2022",
@@ -3712,6 +3709,35 @@
    "type": "online",
    "url": "https://cons.io/reference/",
    "urldate": "2026-11-01"
+  },
+  "ghaniStreamProcessors2009": {
+   "date": "2009-09-15",
+   "doi": "10.2168/LMCS-5(3:9)2009",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "3",
+   "persons": {
+    "author": [
+     {
+      "first": "Neil",
+      "last": "Ghani",
+      "lineage": ""
+     },
+     {
+      "first": "Peter",
+      "last": "Hancock",
+      "lineage": ""
+     },
+     {
+      "first": "Dirk",
+      "last": "Pattinson",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Representations of Stream Processors Using Nested Fixed Points",
+   "type": "article",
+   "volume": "5"
   },
   "ghicaBoundedLinearTypes2014": {
    "booktitle": "European {{Symposium}} on {{Programming}}",

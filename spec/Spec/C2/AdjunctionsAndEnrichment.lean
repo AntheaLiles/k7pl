@@ -55,7 +55,7 @@ Ensuite les familles indexées que le chapitre 3 emploie ($`\mathsf{Vector}(n, T
 $`\mathsf{Incomplete}\;A\;B` dont la forme change à chaque remplissage) sont admises d'office, sans qu'aucune primitive
 ne soit ajoutée pour les accueillir. Enfin, et c'est ce dont le §{num "sec:c2-algebres-coalgebres-et-points"}[] a
 besoin, *les conteneurs préservent les plus petits et les plus grands points fixes*
-{cite "damatoFormalisingInductiveCoinductive2024"}[] : $`\mu F` et $`\nu G` restent l'un et l'autre dans la classe, et
+{cite "damatoFormalisingInductiveCoinductive2025"}[] : $`\mu F` et $`\nu G` restent l'un et l'autre dans la classe, et
 leur emboîtement aussi.
 
 Cela posé, un tableau de taille $`n` sur $`T` n'est pas un conteneur distinct des fonctions : c'est un élément de
