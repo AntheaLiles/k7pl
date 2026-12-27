@@ -5,8 +5,8 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # K7PL — Calculi foundations and demonstrations
 
-Reference date: 2026-12-25  
-Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.  
+Reference date: 2026-12-25
+Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.
 Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A, as analysed in the report. This roadmap preserves the report's statuses; it does not turn a resemblance into a demonstrated inheritance.
 
 See the [claim matrix](calculi-specification-evidence.md) for checked fragments. A compound action remains open when only part has been delivered. The [PR checklist](https://github.com/AntheaLiles/k7pl/pull/352) separates partial results from their parent actions.

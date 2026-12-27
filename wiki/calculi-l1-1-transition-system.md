@@ -5,15 +5,15 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # L1.1 — Labelled transition-system contract
 
-Baseline reviewed: `05576c925d0ac6dd2ff12ba81da72aaa18267df3`  
-Specification source: `spec/Spec/C4/OperationalSemantics.lean`  
+Intermediate L1.1 snapshot after the triad pass: `05576c925d0ac6dd2ff12ba81da72aaa18267df3`
+Specification source: `spec/Spec/C4/OperationalSemantics.lean`
 Normative insertion: `def:lts-k7pl`
 
 ## 1. Purpose and status
 
 L1.1 establishes the state-space and transition interface required before defining observations or a property logic. It does not claim that the current reduction rules have already been converted into a complete labelled transition system (LTS). The specification now contains a first contract definition; its rule-by-rule realisation remains open.
 
-An unlabelled reduction relation is enough to state progress and preservation, but not enough to distinguish internal computation, communication, effects, environmental actions and observer-visible behaviour. A later μ-calculus cannot be grounded until those distinctions are explicit.
+An unlabelled reduction relation is enough to state progress and preservation, but not enough to distinguish internal computation, communication, effects, environmental actions and observer-visible behaviour. C6 uses this distinction. Instantiating its formulas requires an explicit observation policy.
 
 ## 2. State space found in the current source
 
