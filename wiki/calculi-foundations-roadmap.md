@@ -156,7 +156,7 @@ Combinatory logic and fusion remain required. The conditional scope of pattern r
 
 ### CCS — direct neighbour
 - [x] Name CCS, Hennessy–Milner and Park in the equivalence apparatus; distinguish strong/weak bisimulation and the image-finiteness assumption.
-- [ ] **Required demonstration:** modal characterisation of an image-finite fragment and a τ-law example/congruence counterexample.
+- [x] **Required demonstration:** modal characterisation of an image-finite fragment and a τ-law example/congruence counterexample. See the [published results and limits](calculi-specification-evidence.md#published-results-and-lean-transcriptions) for the observation relations and closed choice fragment. The K7PL transfer stays open.
 
 ### CSP — useful contrast
 - [ ] Disambiguate process CSP and constraint satisfaction; compare rendezvous/alphabet with session channels, hiding/divergence with CCS/π restriction; distinguish CSP refinement from the three K7PL refinements.

@@ -897,6 +897,16 @@
         "propext"
       ],
       "role": "Hennessy and Milner (1985), Theorem 2.2: observational equivalence iff agreement on all finitary formulas under image-finiteness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentChoice.silent_prefix",
+      "axioms": [],
+      "role": "Milner (1989), p. 230: a silent prefix preserves weak equivalence in the closed prefix and choice fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentChoice.choice_separates",
+      "axioms": [],
+      "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
     }
   ]
 }

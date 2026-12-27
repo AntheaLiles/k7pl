@@ -28,6 +28,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | --- | --- | --- |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
+| [Milner, p. 230](https://doi.org/10.1016/0890-5401(89)90070-9), example before Prop. 1.1 | In the closed prefix and choice fragment, `P ≈ τ.P` but `a.0 + b.0` and `τ.a.0 + b.0` are distinguishable. The latter can silently discard the b option. No congruence claim for K7PL. | [SilentChoice.silent_prefix and SilentChoice.choice_separates](../proofs/Metatheory/SilentChoice.lean) |
 | [Tarski, Thm 1](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf), (1)–(4) and (5) | Greatest and least fixed points for a monotone endomap of a complete lattice. | [Tarski.greatest and Tarski.least](../proofs/Metatheory/Tarski.lean) |
 | Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
@@ -107,7 +108,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice)
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
