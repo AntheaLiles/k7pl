@@ -93,7 +93,7 @@ export const SBOM_ARTIFACT = "k7pl-lake.spdx.json";
 export const HASHED_SOURCES = [
   "lakefile.lean",
   "lean-toolchain",
-  "scripts/ci/lake_manifest_to_spdx.py",
+  "tools/ci-controller/src/lake_to_spdx.ts",
   "tools/Compliance/SbomAudit.lean",
   "tools/Compliance/SbomAuditMain.lean",
 ] as const;

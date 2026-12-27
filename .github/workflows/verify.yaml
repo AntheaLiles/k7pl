@@ -273,7 +273,23 @@ jobs:
         run: lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 
       - name: Replay default root targets through Lean and external checkers
-        run: lake check --paranoid
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          df -h .
+          free -h
+          /usr/bin/time -v lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake-replay.log"
+
+      - name: Retain kernel replay diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lake-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lake-replay.log
+          if-no-files-found: error
+          retention-days: 14
 
   proofs-workspace:
     name: Workspace proofs (Lean 4.36)
@@ -340,22 +356,27 @@ jobs:
         run: deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
 
       - name: Validate SPDX 2.3 with spdx-tools
-        run: bash scripts/ci/verify_validate_spdx.sh
+        run: |
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts validate \
+            "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
+            "$RUNNER_TEMP/k7pl-spdx-validation.json"
 
       - name: Measure repeated SPDX validation cost
         run: |
           set -euo pipefail
-          python3 scripts/ci/benchmark_spdx_validator.py \
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts benchmark \
             "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
-            --repetitions 5 \
-            --output "$RUNNER_TEMP/k7pl-spdx-validation-benchmark.json"
+            "$RUNNER_TEMP/k7pl-spdx-validation-benchmark.json" 5
 
       - name: Probe the SPDX validator against exploratory negative cases (non-blocking)
         continue-on-error: true
         run: |
-          python3 scripts/ci/evaluate_spdx_negative_corpus.py \
-            --input "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
-            --output "$RUNNER_TEMP/k7pl-spdx-negative-probes.json"
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts probe \
+            "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
+            "$RUNNER_TEMP/k7pl-spdx-negative-probes.json"
 
       - name: Upload independent SPDX validation evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

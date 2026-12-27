@@ -381,7 +381,7 @@ export async function runLakeToSpdx(
     return {
       exitCode: 2,
       stdout: "",
-      stderr: `lake_manifest_to_spdx.py: ${args.error}\n`,
+      stderr: `lake_to_spdx.ts: ${args.error}\n`,
     };
   }
   try {
@@ -420,7 +420,7 @@ export async function runLakeToSpdx(
     return {
       exitCode: 1,
       stdout: "",
-      stderr: `lake_manifest_to_spdx.py: ${message}\n`,
+      stderr: `lake_to_spdx.ts: ${message}\n`,
     };
   }
 }

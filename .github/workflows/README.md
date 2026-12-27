@@ -247,7 +247,7 @@ Un DOI Zenodo est irréversible : `zenodo.yaml` échoue donc par défaut et ne r
 
 Il n'y a plus de branche `zenodo-state` ni d'écriture dans le dépôt. L'origine du DOI `10.5281/zenodo.23040451` cité par le dépôt n'est pas établie par celui-ci : c'est une décision de l'autrice (voir `wiki/security.md`, maintainer decisions, D1).
 
-Le workflow `bump-lean.yaml` sépare la construction (`contents: read`, aucun secret : il exécute du code amont) de l'ouverture de la PR (environnement `bump-lean`, qui détient `BUMP_TOKEN` et n'exécute aucun code Lean ; il contrôle le manifeste avec `scripts/ci/check_manifest.py --check-tags --check-upstream`, dont l'en-tête de `bump-lean.yaml` liste ce qui est vérifié et ce qui ne l'est pas : une nouvelle dépendance transitive fait échouer ce contrôle jusqu'à ce qu'une personne l'ajoute à `ALLOWED_PACKAGES`). Une PR créée avec `GITHUB_TOKEN` ne déclenche pas les workflows de PR normaux ; `BUMP_TOKEN` reste donc requis.
+Le workflow `bump-lean.yaml` sépare la construction (`contents: read`, aucun secret : il exécute du code amont) de l'ouverture de la PR (environnement `bump-lean`, qui détient `BUMP_TOKEN` et n'exécute aucun code Lean ; il contrôle le manifeste avec `tools/ci-controller/src/workspaces.ts`, dont l'en-tête de `bump-lean.yaml` liste ce qui est vérifié et ce qui ne l'est pas : une nouvelle dépendance transitive fait échouer ce contrôle jusqu'à ce qu'une personne l'ajoute à `ALLOWED_PACKAGES`). Une PR créée avec `GITHUB_TOKEN` ne déclenche pas les workflows de PR normaux ; `BUMP_TOKEN` reste donc requis.
 
 ## Invariants
 

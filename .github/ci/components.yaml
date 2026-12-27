@@ -260,6 +260,10 @@ components:
       - path: src/K7pl/Frontend/LayeredText.lean
         surfaces:
           - k_examples
+      - path: src/K7pl/Runtime/NativeBoundary.lean
+        surfaces:
+          - k_examples
+          - tla_model_check
       - path: src/K7pl/Runtime/ExperimentalSubset.lean
         surfaces:
           - k_examples
@@ -281,8 +285,7 @@ components:
     allowed_claim_classes:
       - execution
     notes:
-      - "src/k/ contains only a Makefile in the repository; the K sources live in lexicon/, which the Verso K blocks display, only the Python checker is extracted from spec/ by Verso (extract-code), and the compiled definitions live under src/k/.build/, which is not tracked. A claim from this component is execution only: it never, by itself, establishes a property."
-      - "Future tree rename: this component becomes semantics/ (with lexicon/ and siblings); only its roots change."
+      - "src/k/ contains only a Makefile in the repository; the K sources live in lexicon/, which the Verso K blocks display, Verso extracts JSON example expectations (extract-code), and the compiled definitions live under src/k/.build/, which is not tracked. A claim from this component is execution only: it never, by itself, establishes a property."
 
   - id: lean-proofs
     name: Lean proof project (Klean output)

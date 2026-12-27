@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: CECILL-2.1
 
-import { compare, reports } from "../src/differential.ts";
+import { compare, computation, reports } from "../src/differential.ts";
 import { assert, assertEquals } from "./assert.ts";
 
 function rejects(action: () => unknown): void {
@@ -32,4 +32,21 @@ Deno.test("ordered observations retain messages and both source sites", () => {
   rejects(() => compare("order", rows, [...(rows ?? [])].reverse()));
   rejects(() => compare("message", rows, [["A", "e", "one"], ["B", "b", "two"]]));
   rejects(() => compare("site", rows, [["A", "é", "one"], ["B", "b", "one"]]));
+});
+
+Deno.test("the generated counter cannot be mistaken for an example result", () => {
+  const file = new URL("fixtures/accepted.json", import.meta.url);
+  const doc = JSON.parse(Deno.readTextFileSync(file));
+  const [k, counter] = doc.term.args;
+  const six = { node: "KToken", sort: { name: "Int" }, token: "6" };
+  k.args[0].items = [six];
+  doc.term.args = [counter, k];
+  assertEquals(computation(doc), six);
+  doc.term.args = [counter];
+  rejects(() => computation(doc));
+  doc.term.args = [counter, k, k];
+  rejects(() => computation(doc));
+  doc.term.args = [k];
+  k.args[0].items.push(six);
+  rejects(() => computation(doc));
 });

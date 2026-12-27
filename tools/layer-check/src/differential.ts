@@ -44,6 +44,30 @@ export async function observations(paths: string[]): Promise<Observation[]> {
   return lines.map((line) => JSON.parse(line));
 }
 
+interface Term {
+  node?: string;
+  label?: { name?: string };
+  args?: Term[];
+  items?: Term[];
+}
+
+/** Select the sole computation, excluding K's sibling generatedCounter cell. */
+export function computation(doc: { term?: Term }): Term {
+  const top = doc.term;
+  if (top?.node !== "KApply" || top.label?.name !== "<generatedTop>") {
+    throw new Error("expected K generated configuration");
+  }
+  const cells = top.args?.filter((t) => t.node === "KApply" && t.label?.name === "<k>");
+  if (cells?.length !== 1 || cells[0].args?.length !== 1) {
+    throw new Error("expected one computation cell");
+  }
+  const seq = cells[0].args[0];
+  if (seq.node !== "KSequence" || seq.items?.length !== 1) {
+    throw new Error("expected a single residual computation");
+  }
+  return seq.items[0];
+}
+
 export async function lexemes(root: string, krun: string, scratch: string): Promise<void> {
   const source = await Deno.readTextFile(`${root}/src/k/.build/generated/example-results.json`);
   const cases = new Map<string, string>(Object.entries(JSON.parse(source)));
@@ -69,10 +93,11 @@ export async function lexemes(root: string, krun: string, scratch: string): Prom
   for (const [i, [label, expected]] of [...cases].entries()) {
     const args = ["--definition", `${root}/src/k/.build/kompiled`, "--output", "json", paths[i]];
     const raw = await run(krun, args);
-    const tokens = tokensOf(JSON.parse(raw));
+    const term = computation(JSON.parse(raw));
+    const tokens = tokensOf(term);
     compare(label, lean[i].value, expected);
     if (expected === "stuck") {
-      if (!raw.includes('"k7Add"')) throw new Error(`${label}: no residual addition`);
+      compare(label, term.label?.name, "k7Add");
       compare(label, tokens.map((t) => t.token), ["true", "1"]);
     } else {
       const sort = expected === "false" || expected === "true" ? "Bool" : "Int";

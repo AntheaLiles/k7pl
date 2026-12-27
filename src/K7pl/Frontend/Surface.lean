@@ -154,7 +154,7 @@ def readSurfaceStructure (source : String) : Except ParseFailure StructuralProgr
   let parsed ← readTreeStructure source
   pure { expressions := parsed.nodes.map fromNode }
 
-/-!
+/--
 The structurally specified outer form of a C5 X-expression.
 
 The attribute group is retained as surface expressions: C5 gives its position

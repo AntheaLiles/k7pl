@@ -100,7 +100,20 @@ Deno.test("the native-boundary counterexample has one shared vector", () => {
   contains(read("models/D01NativeBoundary.tla"), ["Values == {0, 1}"]);
   const cfg = read("models/D01-NativeBoundary-Unconfined.cfg");
   contains(cfg, ["BoundaryEnforced = FALSE"]);
-  contains(read(v.kExample), ["nativeWrite(false, 1)"]);
+  assertEquals(read(v.kExample).trim(), "nativeWrite(false, 1)");
+  const model = read("src/K7pl/Runtime/NativeBoundary.lean");
+  contains(model, [
+    "theorem project_start",
+    "theorem project_step",
+    "theorem project_trace",
+    "theorem protected_integrity",
+    "execute initial (.nativeWrite false 1) = ⟨1, 0⟩",
+  ]);
+  const examples = "tests/examples/native-boundary/";
+  const call = read(examples + "conforming-call.k7");
+  assertEquals(call.trim(), "conformingCall(1)");
+  const confined = read(examples + "native-write-confined.k7");
+  assertEquals(confined.trim(), "nativeWrite(true, 1)");
   contains(read("proofs/archive/KLean/NativeBoundary.lean"), [
     "Steps .sharedUnconfined initial [.nativeWrite 1] ⟨1, 0⟩",
   ]);

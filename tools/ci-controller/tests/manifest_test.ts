@@ -988,3 +988,20 @@ Deno.test("check-manifest command usage handling", async () => {
   assertEquals(await runCheckManifestCommand(["--no-such-option"]), 2);
   assertEquals(await runCheckManifestCommand(["--root"]), 2);
 });
+
+Deno.test("manifest CLI checks pins before fetching upstream", async () => {
+  const manifest = readRealManifest();
+  const fake = new FakeUpstream(upstreamDocuments(manifest));
+  const root = ["--root", REPO_ROOT];
+  const options = { lsRemote: upstreamFrom(manifest), fetch: fake.fetch };
+  const run = runCheckManifestCommand;
+  assertEquals(await run(root, { lsRemote: noNetwork }), 0);
+  assertEquals(await run([...root, "--check-tags"], options), 0);
+  assertEquals(fake.calls.length, 0);
+  const flags = [...root, "--check-upstream"];
+  assertEquals(await run(flags, options), 0);
+  assertEquals(fake.calls.length, DIRECT.length);
+  const missing = new FakeUpstream(new Map());
+  assertEquals(await run(flags, { ...options, fetch: missing.fetch }), 1);
+  assertEquals(await run(flags, { ...options, lsRemote: () => [] }), 1);
+});

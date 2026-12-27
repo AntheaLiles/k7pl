@@ -13,12 +13,12 @@
 #   bash scripts/ci/verify_sbom_audit.sh
 set -euo pipefail
 
-python3 scripts/ci/lake_manifest_to_spdx.py \
+deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts \
   --created 2026-10-10T00:00:00Z \
   --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
 lake exe sbomAudit lake-manifest.json "$RUNNER_TEMP/k7pl-lake.spdx.json" \
   > "$RUNNER_TEMP/k7pl-sbom-audit.json"
-python3 scripts/ci/sbom_evidence.py \
+deno run --allow-read --allow-write --allow-run=lake --allow-env tools/ci-controller/src/sbom_evidence.ts \
   --report "$RUNNER_TEMP/k7pl-sbom-audit.json" \
   --manifest lake-manifest.json \
   --sbom "$RUNNER_TEMP/k7pl-lake.spdx.json" \

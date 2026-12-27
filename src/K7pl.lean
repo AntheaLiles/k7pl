@@ -15,6 +15,7 @@ import K7pl.Semantics
 import K7pl.Frontend.LayeredText
 import K7pl.Frontend.Surface
 import K7pl.Runtime.ExperimentalSubset
+import K7pl.Runtime.NativeBoundary
 
 /-!
 # k7pl
