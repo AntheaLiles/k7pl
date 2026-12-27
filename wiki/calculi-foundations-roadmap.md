@@ -13,7 +13,7 @@ The specification remains the authority for language claims.
 ## Reading the review
 
 The 28 December review starts from [4f88766d](https://github.com/AntheaLiles/k7pl/commit/4f88766d950c184d76f96d330be6613e4bdb430c).
-Each heading follows the corresponding section of the original report. Read the local evidence and the
+The line ranges below refer to `k7pl-ancrage-calculi-par-calcul.md` as supplied on 25 December. Read the local evidence and the
 remaining test together. A tick applies only to the complete wording of one item. A published proof
 transcribed in Lean establishes its source result. Transfer to K7PL requires the hypotheses in the
 [claim matrix](calculi-specification-evidence.md). An open question records where to look next.
@@ -43,12 +43,30 @@ Combinatory logic and fusion remain required. The conditional scope of pattern r
 ## Priority 1 — The three poles
 
 ### λ-calculus — constitutive
+
+_Review, lines 7–19._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) fixes the monomorphic comparison.
+[ValueSubstitution](../proofs/Grades/ValueSubstitution.lean) proves `rename_subst` for injections,
+exhibits a collision and handles β for a returning body under explicit usage laws.
+Extend the analysis across binders before claiming capture avoidance for the full syntax.
+For L3, record the evaluation strategy and check that each separating pair belongs to the terminating fragment.
+A divergent pair can distinguish the source theories without distinguishing L3 programs.
+
 - [x] Name the reference calculus for the pure fragment (simply typed, System F, or another justified choice). C1 limits the simply typed comparison to the monomorphic value/return/application fragment after erasure.
 - [ ] State β-reduction, capture-avoiding substitution and inherited properties (confluence, normalisation, safety); distinguish what must be reproved under grading and concurrency.
 - [x] Cite Church from a primary source.
 - [ ] **Required demonstration:** compare Lévy–Longo and Böhm tree equality with Lassen's eager normal-form bisimilarity; establish a definition and discriminating examples of observational equivalence for layer 3.
 
 ### π-calculus — constitutive
+
+_Review, lines 21–33._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gives partial clauses and a conditional forward sketch.
+[The five checks](calculi-specification-evidence.md#translation-criteria) still require witnesses for K7PL.
+[Peters and van Glabbeek](../proofs/Metatheory/OperationalCorrespondence.lean) characterize weak correspondence
+on unlabelled reductions. Instantiating their preorder, reflecting divergence and observing success remain open.
+Start with the same return and let terms on both sides. Specify the barb, the testing context and the fate
+of the private time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
+[Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
+[session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
+
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
 - [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
 - [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
@@ -57,6 +75,15 @@ Combinatory logic and fusion remain required. The conditional scope of pattern r
 - [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
 ### Modal μ-calculus — property logic under review
+
+_Review, lines 35–47._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
+separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.lean) establishes existence,
+[FiniteModal](../proofs/Metatheory/FiniteModal.lean) tests terminal conventions and
+[ActionFairness](../proofs/Metatheory/ActionFairness.lean) proves one implication for a fixed projection.
+Compare a branching request with a single path. Preserve the difference between possible and inevitable service.
+Check whether two labels with the same endpoints can change the fair paths. Wilke's automaton and game
+transcriptions, the alternation witness and the LTL and branching-time comparison remain independent work.
+
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
 - [ ] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
@@ -66,77 +93,180 @@ Combinatory logic and fusion remain required. The conditional scope of pattern r
 ## Functional and control calculi
 
 ### Simply typed λ-calculus and System F — direct neighbour
+
+_Review, lines 51–63._ [C2](../spec/Spec/C2/RefinementSystem.lean) uses parametricity in a proposed non-interference argument.
+The [C1 comparison](../spec/Spec/C1/GerminalAxiomatics.lean) stops before universal quantification.
+Separate the relational interpretation of a type variable from that of a usage grade.
+Name the observations available to a concurrent context before comparing the two security claims.
+
 - [ ] Situate layer 3 relative to simply typed λ-calculus and System F; state the role and limits of Reynolds parametricity.
 - [ ] **Required demonstration:** a graded-parametricity example and comparison with sequential/concurrent non-interference.
 
 ### Linear logic and linear λ-calculus — constitutive
+
+_Review, lines 65–77._ [C3](../spec/Spec/C3/GradedSystem.lean) cites Girard and limits the inference to graded usage.
+[The binary duality lemma](../proofs/Metatheory/SessionDuality.lean) covers types.
+Trace one term through send, choice and cut, then account for the unused branch and the continuation.
+The C5 lineage and the term-level proof remain outstanding.
+
 - [x] Cite Girard in Chapter 3.
 - [ ] Extend the historical anchor and caveats from Chapter 2 to the other poles; cite Girard in Chapter 5.
 - [ ] **Required demonstration:** a complete propositions-as-sessions example and translation of a term/session in the graded linear fragment.
 
 ### Graded λ-calculus, coeffects and modes — constitutive
+
+_Review, lines 79–91._ [The mode comparison](../spec/Spec/C3/GradedSystem.lean) and
+[context composition](../spec/Spec/C3/TypingRules.lean) supply the two sides of the comparison.
+Use one zero-time and one positive-time case. Record separately the grade operation, exchange,
+contraction and whether the region changes the permitted structural rules. Source the earlier constructions.
+
 - [ ] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
 - [ ] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
 
 ### Call-by-push-value (CBPV) — constitutive
+
+_Review, lines 93–105._ [The typing rules](../spec/Spec/C3/TypingRules.lean) display thunk introduction and forcing.
+Use the same suspended calculation with zero, one and repeated demands. Change only the captured resource.
+A rule that forms a suspension does not justify duplicating its environment.
+The [kernel dependency](calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available)
+concerns the source proof for repeated capture, not the literature comparison.
+
 - [x] Cite Levy (1999) and Moggi (1991) at the corresponding occurrences.
 - [ ] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
 - [ ] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
 
 ### Algebraic effects and handlers — constitutive
+
+_Review, lines 107–119._ [C3](../spec/Spec/C3/TypingRules.lean) describes transformer composition and scoped operations.
+Identify the carrier and equality before testing units and associativity. Separate the normalisation argument
+from termination of an implementation and test the order of the two temporal projections on one composition.
+
 - [x] Cite Plotkin–Power (2003) and Plotkin–Pretnar (2009).
 - [ ] Cite Plotkin alone; situate Eff, Koka, scoped effects and hefted algebras; document the factorisation condition.
 - [ ] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
 
 ### λμ and control calculi — useful contrast
+
+_Review, lines 121–133._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) distinguishes Parigot's control operator from modal fixed points.
+Compare continuation capture, delimitation and resumption multiplicity separately.
+Test the boundary between the last authorised resumption and the next attempted use.
+
 - [ ] Disambiguate μ; explicitly situate the exclusion of multiple continuations relative to λμ, λ̄μμ̃ and shift/reset.
 - [ ] **Required demonstration:** a handler whose resumption is indexed by a grade and allowed at most n times; show what the cited classical systems do not type in this form.
 
 ### Explicit substitutions, λσ — useful contrast
+
+_Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes syntax by scope and discusses duplication.
+The [renaming collision](../proofs/Grades/ValueSubstitution.lean) concerns values.
+Check capture, demand and normalisation separately. Test the report's proposed explanation against
+the actual reduction rules before crediting a scope index with preserving normalisation.
+
 - [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.
 - [ ] **Required demonstration:** a substitution/macro example where capture is impossible by index, accompanied by a relevant normalisation invariant.
 
 ### Resource λ-calculus and differential λ-calculus — direct neighbour
+
+_Review, lines 149–161._ [Budget operations](../proofs/Grades/Budget.lean) give a comparison point for resource arithmetic.
+Select a source differential rule and a typed example. Distinguish the sum of terms from the sum of their
+usage annotations before asking whether the derivative bounds cost.
+
 - [ ] Cite Boudol before Ehrhard–Regnier; compare resource multisets, graded contraction and sums of grades/terms.
 - [ ] **Required demonstration:** differentiate a simple program and relate the result to budget/cost and quantitative sensitivity.
 
 ### Pattern calculus — direct neighbour
+
+_Review, lines 163–175._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) separates data tests and joint consumption.
+[Competing tuples](../proofs/Metatheory/ProcessBoundaries.lean) show why a partition of clauses
+does not select an occurrence. Compare both with `@` capture in [C5](../spec/Spec/C5/UniversalSExpressions.lean).
+Specify substitution on success and the result of a failed match.
+
 - [ ] Distinguish join patterns, matching patterns and @ patterns; situate Jay and Jay–Kesner; define the matching predicate.
 - [ ] **Required demonstration:** a confluence/determinism case under the chosen pattern discipline and exhaustive coverage.
 
 ### κ-calculus — direct neighbour
+
+_Review, lines 177–189._ Start with [the train syntax](../spec/Spec/C5/UniversalSExpressions.lean).
+Write down the arities and intermediate types of one first-order train. Identify the first use of a
+function as data, then test whether the proposed compilation preserves the chosen equality.
+
 - [ ] Evaluate κ as a theory of the first-order fragment of concatenative trains; state precisely where K7PL differs.
 - [ ] **Required demonstration:** compilation and equality of a train fragment without higher-order abstraction.
 
 ### Combinatory logic — useful contrast
+
+_Review, lines 191–203._ The [C6 verification discussion](../spec/Spec/C6/VerificationAndTestStrategies.lean) is the comparison site.
+Identify the binder-free source fragment, target instructions and a preserved observation.
+A comparison with an abstract machine does not commit the Wasm route to using combinators.
+
 - [ ] Situate Schönfinkel, Curry and categorical combinators if compilation without binders is claimed; otherwise state the absence.
 - [ ] **Required demonstration:** typed compilation of a binder-free fragment to an abstract machine, to establish precisely the scope of the categorical-combinator precedent in the Wasm route.
 
 ### ς object calculus — out of scope
+
+_Review, lines 205–217._ Compare [graded rows](../spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean) and
+[lenses](../spec/Spec/C5/InPractice.lean) with method invocation and update.
+The documentary task is to delimit the analogy and identify the origin of the presence grade.
+No object-calculus implementation or direct proof is requested.
+
 - [ ] Explicitly state that K7PL does not implement Abadi–Cardelli's object calculus; contrast rows/lenses; disambiguate σ/Σ/ς.
 - [ ] No direct opportunity to demonstrate; document graded rows as a K7PL construction.
 
 ### Dependent Π-types and π-calculus — direct neighbour
+
+_Review, lines 219–231._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) distinguishes the two symbols and limits index dependency.
+Follow a concrete index from [typing](../spec/Spec/C3/TypingRules.lean) to the
+[solver boundary](../spec/Spec/C6/WhatTheSolverReturns.lean).
+Contrast an erased dependency with a term that would consume the indexed resource.
+
 - [ ] Disambiguate dependent Π and process π; situate pragmatic dependency outside λΠ/cube, with its limits and mechanisms (solver, refinement, emptied context).
 - [ ] **Required demonstration:** a dependent grade under an emptied context, with an explicit boundary showing that this is not general dependent typing.
 
 ### Destinations and ownership calculus — direct neighbour
+
+_Review, lines 233–245._ [C3](../spec/Spec/C3/GradedSystem.lean) describes `Dest`, `Incomplete` and the age restriction.
+[Pony capabilities](../spec/Spec/C4/ActorScale.lean) and
+[arena ownership](../proofs/Memory/CapabilityOwnership.lean) constrain sharing.
+Compare authority to write with the obligation to fill a destination exactly once.
+A single legal write cannot establish that every hole is eventually filled.
+
 - [ ] Compare Bagrel–Spiwack (ages, holes, Coq proof) with K7PL (grades, arenas, obligations); situate Pony capabilities.
 - [ ] **Required demonstration:** experimental/formal unification of destination and grade on a write-to-hole example.
 
 ### Datalog and deductive fixed-point calculus — direct neighbour
+
+_Review, lines 247–259._ [Case III](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) is descriptive.
+[CallGraph](../proofs/Metatheory/CallGraph.lean) proves positive reachability and a delta identity.
+[The executable comparison](calculi-specification-evidence.md#finite-call-graph-experiment) checks the finite fixtures.
+Add a negative dependency between strata and two derivations of the same fact.
+Report distinct facts, derivations and solver cost separately.
+
 - [ ] Anchor Case Study III in Datalog; situate monotone fix, semi-naïve evaluation, stratified negation (Apt–Blair–Walker) and semiring provenance.
 - [ ] **Required demonstration:** minimal deductive engine, naïve/semi-naïve comparison, stratified case and provenance count compared with solver budget.
 
 ### Refinement calculus — direct neighbour
+
+_Review, lines 261–273._ Compare the [refinement functor](../spec/Spec/C2/RefinementSystem.lean) with
+[configuration simulation](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and
+[profile observations](../spec/Spec/C6/VerificationAndTestStrategies.lean).
+For a fair-refinement test, give both paths and identify the step whose activation or execution is lost.
+
 - [ ] Name the three K7PL refinements and their relationship; assess Back/Morgan and fair refinement; distinguish the categorical refinement functor.
 - [ ] **Required demonstration:** translation/simulation preserving a fairness property, with a counterexample when a premise is absent.
 
 ### Chord diagrams and graphical calculus — direct neighbour
+
+_Review, lines 275–287._ Use a concrete cut in [the process calculus](../spec/Spec/C4/UnderlyingProcessCalculus.lean).
+Record the typed source and target of each wire and the law for each diagram transformation.
+A rendered figure alone does not establish coherence. Check the effect of exchanging two ordered resources.
+
 - [ ] State whether figures are illustrations or proofs; cite Kelly–Laplaza, Joyal–Street and Selinger if diagrammatic reasoning is claimed.
 - [ ] **Required demonstration:** graphical proof of a composition of join/session patterns and a coherence check.
 
 ### Quantum calculi — out of scope
+
+_Review, lines 289–301._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) states the classical resource interpretation.
+Both marks below concern scope. Neither asserts a theorem about quantum computation.
+
 - [x] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.
 - [x] Record the exclusion of a direct quantum demonstration.
 
