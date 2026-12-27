@@ -261,26 +261,23 @@ Un protocole de couche 1, dont le compilateur dérive la dualité client/serveur
 ```
 ::::
 
-Un raccourci est à écarter avant l'énoncé, car il commande la forme que celui-ci prend. Les sessions étant asynchrones
-(§{num "sec:c3-les-contraintes-de-valeur"}[]), un `Recv` ne bloque pas sur l'absence d'un `Send` correspondant mais sur
-une boîte aux lettres vide. La dualité garantit qu'un
-`Send` est typé de l'autre côté, elle ne garantit pas qu'il ait été émis, l'émetteur pouvant être
-lui-même bloqué sur un troisième canal. Un contre-exemple d'une ligne suffit à le montrer, et explique du même coup
-pourquoi l'acyclicité est nécessaire : trois participants deux à deux duaux, chacun attendant du suivant avant d'émettre
-vers le précédent, forment un cycle qui bloque {cite "horneSessionSubtypingMultiparty2020"}[]. La dualité établit la
-bonne formation des protocoles, jamais la progression, et c'est pourquoi elle assure la fidélité de session et la sûreté
-de communication mais non l'absence de blocage mutuel {cite "thiemannLabeldependentSessionTypes"}[]. L'hypothèse
-d'acyclicité fait ici tout le travail, et figure à ce titre dans l'énoncé plutôt que dans la preuve.
+Une extrémité duale peut porter le bon type d'envoi sans que l'émetteur ait encore produit le message.
+Trois participants de types deux à deux duaux attendent chacun le suivant avant d'émettre vers le précédent.
+Si les boîtes sont vides et qu'aucun autre pas n'est possible, ces attentes forment un cycle qui bloque.
+La définition 11 de Horne {cite "horneSessionSubtypingMultiparty2020"}[] exige la fin réussie ou un pas
+dans chaque état accessible. Son théorème 12 suppose la compatibilité multipartite et l'absence de course.
 
-Deux appuis techniques valent d'être nommés avant la preuve, puisqu'ils bornent ce qu'elle suppose. Le premier est que
-l'élimination des coupures y porte sur le seul fragment multiplicatif de la logique linéaire (celui qu'engendrent les
-types de session) et non sur la logique linéaire intuitionniste entière, dont la recherche de preuve certifiée est un
-problème à part entière {cite "ALLAIS-MCBRIDE"}[]. Son admissibilité n'a d'ailleurs pas à être supposée, puisqu'elle
-s'obtient indépendamment de la théorie des modes dans les cadres qui paramètrent produits et implications (ordonnés,
-linéaires, affines, cartésiens) par une telle théorie {cite "licataFibrationalFrameworkSubstructural2017"}[]. Le second
-est que la preuve procède par coinduction sur le dépliage plutôt que par induction sur la structure, un graphe se
-laissant mieux traiter comme structure coinductive dès le départ, les algorithmes de graphes n'étant pas
-structurellement récursifs dans leurs présentations usuelles {cite "kidneyFormalisingGraphAlgorithms2025"}[].
+La fidélité de session et la sûreté de communication demandent de préserver les types au fil des échanges
+{cite "thiemannLabeldependentSessionTypes"}[].
+L'exclusion d'un tel cycle ne suffit pas à caractériser tout état sans transition.
+Le transfert du critère de Horne exige de relier son alternative au cycle de vie des acteurs et aux entrées externes.
+
+L'élimination des coupures fournit une voie pour les communications du fragment multiplicatif.
+Les choix de protocole exigent aussi les cas additifs.
+La recherche de preuve en logique linéaire intuitionniste {cite "ALLAIS-MCBRIDE"}[] et l'admissibilité de la
+coupure paramétrée par les modes {cite "licataFibrationalFrameworkSubstructural2017"}[] ont des objets distincts.
+L'étude des dépliages de graphes {cite "kidneyFormalisingGraphAlgorithms2025"}[] motive l'examen des exécutions.
+Le lien entre le graphe statique et les transitions observées demeure à construire.
 
 ::::theorem (label := "thm:deadlock_acyclique") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "concurrency")
 :::title
@@ -298,22 +295,15 @@ jamais d'état de blocage mutuel.
 :::
 
 :::proofsketch
-Le jeton linéaire $`\mathrm{Lin}(\mathsf{SessionEndpoint})` force la progression : une session ne peut être abandonnée,
-elle doit atteindre `end` ou traiter un `Timeout`. Le graphe de dépendances est acyclique par vérification en Phase 2,
-un cycle produisant `ERR-ARC-001`. Par tri topologique de ce graphe (chapitre 2, théorème {num "thm:tri_topologique"}[])
-et élimination des coupures sur le fragment multiplicatif, il existe toujours une communication réductible : une
-progression possible plutôt qu'une attente circulaire. L'énoncé porte sur les états atteignables et se prouve donc par
-coinduction sur le dépliage, l'acyclicité du câblage étant l'invariant qui l'amorce : aucun état atteignable ne présente
-de cycle dans la relation « attend un message de ». L'étape de préservation se réduit à un énoncé unique, la simulation
-du graphe d'attente, que l'énoncé pose en prémisse (Sim) : sous cette simulation, tout cycle d'attente serait un cycle
-de câblage, et l'acyclicité vérifiée en Phase 1.5 conclut.
+Le jeton $`\mathrm{Lin}(\mathsf{SessionEndpoint})` impose un usage linéaire de l'extrémité.
+Cette contrainte laisse à établir que la communication ou le traitement d'un `Timeout` peut avancer.
 
-_Cette simulation n'est plus un emprunt._ Depuis que la couche 2 a ses règles (§{num "sec:g-regles"}[],
-§{num "sec:g-couche2"}[]), le graphe de câblage n'est plus un objet posé au-dehors : il est celui des dépendances entre
-boîtes aux lettres, que le jugement porte. Une attente est une instance de {sc}[Guard] sur une boîte, et la boîte y est
-une liaison du contexte ; l'arête d'attente est donc une arête de dépendance par construction du typage, et non par une
-hypothèse que l'exécution aurait à honorer. Ce qui était la prémisse manquante de cet énoncé est devenu une lecture de
-ses règles ; tant que cette lecture n'est pas conduite règle par règle, elle figure dans l'énoncé comme prémisse (Sim).
+Le tri topologique ({num "thm:tri_topologique"}[]) porte sur le graphe statique.
+Sous la prémisse (Sim), un cycle d'attente dynamique y induirait une marche fermée non vide.
+L'acyclicité exclut donc ce cas. L'absence de blocage mutuel reste l'objectif.
+Pour conclure, il manque la caractérisation des blocages visés par de tels cycles.
+Une garde conjonctive peut attendre plusieurs occurrences et une entrée externe peut manquer.
+Le typage de la boîte ne décrit pas à lui seul ces attentes.
 :::
 
 :::note
@@ -325,17 +315,11 @@ atteignables, avec un cas pour {sc}[Guard], l'émission et la consommation de me
 expiration du blocage mutuel proprement dit.
 :::
 ::::
-Deux graphes sont en jeu, et les confondre serait l'erreur à ne pas commettre. Le graphe de câblage du
-§{num "sec:c4-echelle-de-l-acteur"}[] est donné en entier à la compilation : fini, statique, il se traite inductivement,
-et le tri topologique de la Phase 2 en établit l'acyclicité une fois pour toutes. Le graphe d'attente à l'exécution se
-déplie au fil des activations et n'est jamais donné. L'acyclicité du premier n'implique donc pas mécaniquement celle du
-second, et c'est pourquoi l'énoncé porte sur les états atteignables et non sur le câblage.
-
-Sous (Sim), l'absence de blocage mutuel serait donc une propriété de compilation : le tri topologique de la Phase 1.5 la
-déciderait, et aucun mécanisme d'exécution (détection de cycle, temporisation globale) n'aurait à la surveiller. Tant
-que (Sim) n'est pas démontrée, la Phase 1.5 n'établit que l'acyclicité du graphe statique de dépendances, et l'absence
-de blocage mutuel reste une garantie conditionnelle. Si l'énoncé tombe, la garantie retombe sur le `Timeout`,
-c'est-à-dire sur une détection à l'exécution, ce qui la ferait sortir du système de types et rentrer dans le coût.
+La vérification du câblage statique vise une garantie de compilation sans détection dynamique de cycles.
+Le diagnostic `ERR-ARC-001` concerne ce câblage.
+Le graphe d'attente évolue avec les activations. Un contrôle des étiquettes locales ne remplace pas (Sim).
+Une temporisation ajoute une transition dont le déclenchement et le coût doivent être justifiés.
+Elle ne démontre pas à elle seule l'absence de blocage.
 
 Quand une contrainte de valeur échoue, K7PL distingue trois régimes plutôt qu'un seul. Un état illégal ne satisfait pas
 un invariant ; le système de types doit rejeter ce cas avant même la génération de code : l'accès hors bornes prouvé
