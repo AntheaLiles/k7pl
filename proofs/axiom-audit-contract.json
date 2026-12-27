@@ -824,6 +824,20 @@
         "propext"
       ],
       "role": "swapping terminal conventions degenerates the two temporal tests"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ActionFairness.eventuallyAlways_infinitelyOften",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Lamport (1994), §5.3 after (18): eventual permanence implies recurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ActionFairness.strong_implies_weak",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Lamport (1994), §5.3 (17)-(18): strong implies weak fairness of the same projected action"
     }
   ]
 }

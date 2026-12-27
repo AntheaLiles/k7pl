@@ -93,4 +93,54 @@ trace est respectée au niveau du binaire testé : c'est le critère opérationn
 la fidélité de l'oracle n'est pas démontrée, un écart n'est pas une preuve contre le compilateur, et son absence n'en
 est pas une pour lui.
 
+# Logique des propriétés
+%%%
+tag := "c6-logique-des-proprietes"
+%%%
+
+Le $`\mu`-calcul modal propositionnel de Kozen interprète les formules sur des ensembles d'états
+{cite "kozenPropositionalMuCalculus1983"}[].
+Le système de transitions {num "def:lts-k7pl"}[] fixe les pas. Chaque profil doit fixer les états initiaux,
+les observations et les hypothèses d'environnement.
+
+On part de prédicats atomiques, de leurs négations et de variables d'ensembles d'états.
+La conjonction et la disjonction dénotent l'intersection et l'union.
+$`[a]\varphi` exige $`\varphi` après chaque transition de classe $`a`.
+$`\langle a\rangle\varphi` en exige au moins une qui mène à un état satisfaisant $`\varphi`.
+Les variables liées apparaissent positivement. Le corps définit alors une fonction monotone sur les parties des états.
+$`\mu Z.\varphi` et $`\nu Z.\varphi` en désignent respectivement le plus petit et le plus grand point fixe.
+
+Avec $`*` pour l'ensemble des pas, la sûreté $`\nu Z.(\neg erreur\land [*]Z)` exclut toute erreur accessible.
+La formule $`\mu Z.(servi\lor\langle *\rangle Z)` exprime la possibilité d'un service.
+Pour exiger le service sur toute exécution maximale, on emploie
+$`\mu Z.(servi\lor(\langle *\rangle\top\land [*]Z))`.
+La condition d'existence exclut un blocage avant service. Cette formule inclut les chemins inéquitables.
+Sur un chemin infini à successeur unique, on retrouve la permanence et l'éventualité du chapitre 3.
+Le transport de la disponibilité des valeurs vers des prédicats d'état reste ouvert.
+
+Sur une exécution infinie, $`G` signifie toujours et $`F` signifie à un instant présent ou futur.
+Pour une demande identifiée $`i` sans annulation, $`G(demande_i\Rightarrow F\,service_i)` exprime la réponse.
+Une famine par privation persistante se décrit par $`FG(attente_i\land\neg service_i)\land GF\,possible_i`.
+L'activation récurrente distingue ce cas de l'attente perpétuelle d'une entrée externe absente.
+
+À la position $`n`, $`E_a` signifie qu'un pas de classe $`a` est possible et $`T_a` que le pas choisi en relève.
+Pour une classe fixée, les conditions d'équité faible et forte s'écrivent respectivement
+
+$$`WF(a)=(GF\,T_a\lor GF\,\neg E_a),\qquad SF(a)=(GF\,T_a\lor FG\,\neg E_a).`
+
+Ces schémas reprennent les formules 17 et 18 de Lamport {cite "lamportTemporalLogicActions1994"}[].
+En TLA, les actions considérées changent la projection d'état retenue. La correspondance doit préciser cette projection.
+Une action activée un pas sur deux et jamais choisie satisfait seulement la première condition.
+L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
+Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
+L'équité du planificateur et les engagements de l'environnement restent des hypothèses distinctes.
+
+Les théorèmes 1 et 3 de Wilke relient formule, automate d'arbres alternant et jeu de parité
+{cite "wilkeAlternatingTreeAutomata"}[].
+Le premier associe un automate équivalent à la formule. Le troisième caractérise son acceptation par une stratégie
+gagnante sur la structure de Kripke pointée et l'automate.
+Pour K7PL, le passage des transitions étiquetées à cette structure doit conserver les observations.
+L'alternance de points fixes, la portée des noms et les restrictions aux chemins équitables restent à justifier.
+Un verdict sur une instance finie porte sur cette instance et son profil.
+
 {bibliography}

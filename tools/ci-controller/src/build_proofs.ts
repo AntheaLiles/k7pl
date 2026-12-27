@@ -164,6 +164,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.FiniteModal.always_weak",
   "K7PL.Proofs.Metatheory.FiniteModal.eventually_strong",
   "K7PL.Proofs.Metatheory.FiniteModal.wrong_boundary",
+  "K7PL.Proofs.Metatheory.ActionFairness.eventuallyAlways_infinitelyOften",
+  "K7PL.Proofs.Metatheory.ActionFairness.strong_implies_weak",
 ] as const;
 
 /**

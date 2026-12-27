@@ -12,6 +12,11 @@ organised by theoretical domain, not by the language name:
 - `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation, and a candidate snapshot merge for separated writes, and its specialization to bounded C3 usages and a log of writes.
 - `Metatheory/`: generic multi-step closure, invariant preservation and finite interleavings of independent branches. The [single-frame trace proofs](../wiki/calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork) cover maximal frontiers, linear extensions and emission prefixes.
 
+[Action fairness](Metatheory/ActionFairness.lean) transcribes the implication after equations (17) and (18)
+in [Lamport, §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf).
+The definitions exclude stuttering relative to the same projection. Scheduler fairness remains open.
+Run `lake build Metatheory.ActionFairness` and `lake env leanchecker Metatheory.ActionFairness` here.
+
 The [specification comparison](../wiki/calculi-specification-evidence.md) records the value substitution, finite path, communication, sort and reachability results with their assumptions.
 
 The root modules `Grades.lean`, `Structural.lean`, `Memory.lean` and
