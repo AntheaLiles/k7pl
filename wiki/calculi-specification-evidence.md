@@ -26,6 +26,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 
 | Source and locator | Boundary for sedimentation | Lean 4 |
 | --- | --- | --- |
+| [Tarski, Thm 1](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf), (1)–(4) and (5) | Greatest and least fixed points for a monotone endomap of a complete lattice. | [Tarski.greatest and Tarski.least](../proofs/Metatheory/Tarski.lean) |
+| Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
 | Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
@@ -95,11 +97,11 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski)
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
 python3 -m unittest scripts.ci.test_specbib_fresh
 ```
 
-The expected result is 28 additional audited declarations, three passing experiment tests, the counts above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
+At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing experiment tests, the counts above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.

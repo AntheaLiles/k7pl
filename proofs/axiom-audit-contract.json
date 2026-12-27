@@ -838,6 +838,26 @@
         "propext"
       ],
       "role": "Lamport (1994), §5.3 (17)-(18): strong implies weak fairness of the same projected action"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.greatest",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (1)-(4): the join of postfixed points is the greatest fixed point"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.least",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (5): the meet of prefixed points is the least fixed point"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.fixedJoin",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, pp. 287-288: arbitrary joins in the fixed point order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.complete",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (6): nonemptiness and completeness in the inherited order"
     }
   ]
 }

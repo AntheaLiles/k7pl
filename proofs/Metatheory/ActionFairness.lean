@@ -52,3 +52,6 @@ theorem strong_implies_weak : strong f action trace → weak f action trace := b
   exact h.imp_right (eventuallyAlways_infinitelyOften _)
 
 end K7PL.Proofs.Metatheory.ActionFairness
+
+#print axioms K7PL.Proofs.Metatheory.ActionFairness.eventuallyAlways_infinitelyOften
+#print axioms K7PL.Proofs.Metatheory.ActionFairness.strong_implies_weak

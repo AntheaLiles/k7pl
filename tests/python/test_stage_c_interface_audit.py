@@ -101,8 +101,10 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # are unchanged. Retain the separate interface and inventory assertions.
     # PR #352: clarify terminal-state conventions and the binder-free usage lemma.
     # The substitution statement and all rule occurrences are unchanged.
+    # PR #352: C2 separates rule inclusion from functor faithfulness. Only the
+    # paragraph after the cartesian structure changed, not the Stage C interface.
     integrated_source_blobs = {
-        "spec/Spec/C2/ExponentialComonadAndFragments.lean": "b289f2ffe91025e19f692abeaae3502051365a0c",
+        "spec/Spec/C2/ExponentialComonadAndFragments.lean": "1eb9b8fe19f21ff6ea7cf8b0f3626d1de70fa041",
         "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         "spec/Spec/C3/TypingRules.lean": "04941fb26dc745e0897b4bbb96f6d12271905bde",

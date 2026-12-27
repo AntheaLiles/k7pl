@@ -108,6 +108,8 @@ La conjonction et la disjonction dénotent l'intersection et l'union.
 $`[a]\varphi` exige $`\varphi` après chaque transition de classe $`a`.
 $`\langle a\rangle\varphi` en exige au moins une qui mène à un état satisfaisant $`\varphi`.
 La positivité des variables liées assure la monotonie du corps sur les ensembles d'états.
+Ces ensembles forment un treillis complet pour l'inclusion.
+Le théorème 1 de Tarski donne les points fixes extrêmes {cite "tarskiLatticeFixpoint1955"}[].
 $`\mu Z.\varphi` et $`\nu Z.\varphi` en désignent respectivement le plus petit et le plus grand point fixe.
 
 Avec $`*` pour l'ensemble des pas, la sûreté $`\nu Z.(\neg erreur\land [*]Z)` exclut toute erreur accessible.
