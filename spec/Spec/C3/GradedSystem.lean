@@ -175,15 +175,15 @@ _déclarés_, par un délimiteur (choix dont le chapitre 5 dit le prix). Et ils 
 ils le constituent. La première différence est structurelle, les deux autres sont des arbitrages, et un lecteur venu
 d'un de ces langages a le droit de demander pourquoi ils ont été rendus dans ce sens.
 
-Un mode étant la donnée d'une algèbre de grades, d'un idéal de contraction et d'un booléen d'affaiblissement, une
-question se pose que ce document a rencontrée trois fois sans la reconnaître comme une seule : celle de l'_échange_, la
-quatrième règle structurelle, que rien ici ne restreint. Trois besoins indépendants la réclament. Lever l'acyclicité du
-graphe d'acteurs par le sous-typage multipartite demande un cadre non commutatif, ce que le chapitre 4
-(§{num "sec:c4-echelle-du-systeme"}[]) note comme une objection locale {cite "horneSessionSubtypingMultiparty2020"}[].
-Emprunter une session sans la consommer repose sur un typage linéaire _ordonné_
-{cite "saffrichBorrowingSessionTypes2025"}[]. Et rendre déductible, plutôt que déclarée, l'annotation de classe
-d'automate du chapitre 4 passe par une caractérisation qui demande la logique affine non commutative
-{cite "pradicImplicitAutomataLcalculi"}[]. Trois arcs de recherche distincts, un même prix.
+Un mode réunit une algèbre de grades, un idéal de contraction et un booléen d'affaiblissement.
+L'_échange_ reste libre. Trois constructions permettent d'en étudier les restrictions.
+
+Horne emploie une logique non commutative pour exprimer l'ordre des messages
+{cite "horneSessionSubtypingMultiparty2020"}[] (§{num "sec:c4-echelle-du-systeme"}[]).
+Dans BGV, Saffrich et ses coauteurs ordonnent les usages d'un canal emprunté
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La caractérisation des automates par la logique affine non commutative
+{cite "pradicImplicitAutomataLcalculi"}[] motive l'étude d'une annotation de classe déductible au chapitre 4.
 
 La voie évidente est le _contexte ordonné_, et son prix est chiffré : l'extension est conservative (rien de ce qui est
 énoncé ici ne serait perdu), mais elle coûte un troisième contexte et quatre implications au lieu d'une, dont deux
@@ -427,12 +427,12 @@ atteignent par la mesure. L'algorithme idéal y est celui où un seul fil détie
 les autres n'en lisant que les résultats {cite "thompsonDisruptorHighPerformance2011"}[]. Les deux voies convergent pour
 la même raison : c'est la contention en écriture qui coûte, non la lecture.
 
-Ce que ce paragraphe établit vaut de la mémoire, et de la mémoire seule. Le partage d'un _canal_ n'est traité nulle part
-dans ce document, alors que la question se pose dans les mêmes termes et qu'elle a reçu une réponse. Un système de types
-linéaire ordonné, muni d'une opération explicite de partage de la propriété d'un canal, dont le typage est décidable et
-la décidabilité mécanisée {cite "saffrichBorrowingSessionTypes2025"}[]. Reste à savoir si l'emprunt d'un canal
-relèverait du même geste (une image par le foncteur de l'adjonction) ou d'un ordre sur le contexte ; ce document ne
-tranche pas.
+L'argument précédent porte sur la mémoire. Pour un canal, le nombre d'usages autorisés et leur ordre
+posent deux questions distinctes. Dans BGV, l'opération `split` sépare un préfixe emprunté du suffixe
+de la session. La paire ordonnée impose de consommer le préfixe avant d'utiliser le suffixe
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La comparaison avec K7PL doit distinguer l'emprunt temporaire, le partage gradué et la réplication d'un service.
+Le choix entre une interprétation par le foncteur de l'adjonction et un ordre sur le contexte reste ouvert.
 
 Ce déplacement corrige une confusion que le §{num "sec:c2-la-comonade-exponentielle-et"}[], tant qu'il restait vague,
 autorisait : la multiplicité d'usage et l'aliasement sont deux propriétés distinctes, que les systèmes de modes séparent

@@ -319,27 +319,27 @@ aux bornes usuelles (polynomiale en la taille des données) que sous une exigenc
 restrictions, ou renoncerait à l'arithmétique : hors d'elles, ce n'est pas la prédictibilité que le langage perdrait,
 c'est la décidabilité.
 
-L'acyclicité est enfin _levable_, et le prix en est mieux connu qu'il n'y paraît. Il n'exige pas de type global : la
-compatibilité multipartite s'établit sans qu'aucun type ne chorégraphie les processus, et l'on peut même vérifier des
-protocoles pour lesquels aucun type global n'existe {cite "horneSessionSubtypingMultiparty2020"}[]. Ce qui remplace
-l'acyclicité est une condition supplémentaire, vérifiable statiquement : liberté de course, formulée comme un problème
-d'inférence de types, ou annotations de priorité sur les canaux dont le typage est décidable et la décidabilité
-mécanisée {cite "saffrichBorrowingSessionTypes2025"}[]. L'extension reste hors périmètre ici ; mais elle ne coûterait
-pas ce que ce document annonçait, et la localité de l'architecture n'y serait pas engagée.
+Deux résultats éclairent le coût de la restriction aux graphes acycliques.
+Horne établit l'absence de blocage pour les réseaux compatibles au sens multipartite et exempts de courses
+{cite "horneSessionSubtypingMultiparty2020"}[] (théorème 12).
+Il formule l'absence de courses comme un problème d'inférence de type.
+Son analyse se passe de type global. Une entrée peut encore attendre indéfiniment pendant que le réseau progresse.
 
-Reste à dire pourquoi ce document ne l'emprunte pas, et la raison n'est pas la prudence : elle suit de choix déjà
-arrêtés ailleurs. Depuis que la couche 2 se lit comme un calcul de processus (§{num "sec:c4-le-calcul-de-processus"}[]),
-l'acyclicité n'est plus une hypothèse mais une conséquence : un terme y est un arbre de coupures, et un arbre n'a pas de
-cycle. Admettre des interconnexions circulaires produirait des termes qui ne sont pas des arbres, donc hors de l'image
-de la traduction, donc hors de portée de l'énoncé de fidélité que le chapitre 6 en tire. Et la localité, qui est l'une
-des deux modifications définissant le calcul cible et ce qui le rend distribuable, cesserait d'être acquise par
-construction pour redevenir une discipline à maintenir. Le cadre qui lève l'acyclicité est en outre non commutatif, ce
-qui rouvrirait la question du produit ordonné que l'encodage des protocoles dans $`\multimap` (chapitre 3) a précisément
-permis d'éviter.
+Dans BGV, les priorités ordonnent les communications pour prévenir les blocages liés aux emprunts (§3.3).
+La décidabilité mécanisée en Agda porte sur le typage sans priorités (§4.4)
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La preuve de correction de cet algorithme laisse ouverte la vérification des contraintes de priorité.
 
-Les trois coûts recensés plus haut changent donc de statut. Ils ne sont pas des concessions que K7PL ferait faute de
-mieux, mais les conséquences d'une architecture dont l'acyclicité, la localité et la commutativité limitée sont trois
-faces. Les lever demanderait de défaire ces trois choix ensemble, et non d'ajouter une règle de composition.
+K7PL conserve l'exigence d'acyclicité du graphe des gabarits.
+L'arbre des coupures de la traduction (§{num "sec:c4-le-calcul-de-processus"}[]) est acyclique par construction.
+Pour exclure une attente circulaire à l'exécution, la simulation doit relier les attentes aux dépendances
+statiques ({num "thm:deadlock_acyclique"}[]), y compris après une jonction ou une reprise.
+
+Une extension aux topologies circulaires demanderait de préciser les réseaux admis et leur traduction.
+La fidélité visée au chapitre 6 devrait couvrir ces réseaux.
+Le chapitre 3 encode la séquence du protocole par $`\multimap`. Un ordre entre sessions demande un argument distinct.
+La localité des réceptions et les restrictions de l'échange au chapitre 3 ont chacune leurs propres obligations.
+Leur lien avec l'ordre des communications reste à établir pour les deux variantes de délégation.
 
 Deux propriétés de progrès expliquent pourquoi la vivacité intervient dans cette architecture. En couche 2, la
 productivité coinductive exige qu'un acteur ou un flux bien typé produise chaque observation en temps fini, sans exiger

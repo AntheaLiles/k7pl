@@ -106,7 +106,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
     # PR #352: describe the session encoding target and the existing Box/Unbox rules.
     integrated_source_blobs = {
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "1eb9b8fe19f21ff6ea7cf8b0f3626d1de70fa041",
-        "spec/Spec/C3/GradedSystem.lean": "fd3bd43fc557995ebf8624bc41f0cca149a50158",
+        # PR #352: clarify ordered borrowing and exchange. The mode and scaling laws are unchanged.
+        "spec/Spec/C3/GradedSystem.lean": "3563830de51511f120e8d23cdf0ab4c644eaa458",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
         "spec/Spec/C3/TypingRules.lean": "673c02e6bc825003d2c6fadc0744d13291e801d9",
