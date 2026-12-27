@@ -283,7 +283,7 @@ Both marks below concern scope. Neither asserts a theorem about quantum computat
 ### Session calculi — constitutive
 - [x] Cite Honda (1993), Caires–Pfenning (2010) and Wadler (2012).
 - [x] Situate the K7PL encoding on the intuitionistic side without claiming type preservation.
-- [ ] Cite Honda–Vasconcelos–Kubo.
+- [x] Cite Honda–Vasconcelos–Kubo.
 - [ ] Turn the simulation required for deadlock freedom into a provable obligation; retain the cyclic counterexample.
 - [ ] **Required demonstration:** a session fragment where deadlock freedom is inherited by correspondence, plus an example outside the fragment where it is not.
 
@@ -292,6 +292,11 @@ Both marks below concern scope. Neither asserts a theorem about quantum computat
 - [ ] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
 
 ### Multiparty sessions and choreographies — useful contrast
+
+The author deferred the delegation choice on 28 December 2026. Compare both variants.
+Exclusion requires a payload restriction, including nested values, and preservation under reduction.
+Controlled linear delegation requires ownership in transit, recovery and an extended name relation.
+The [scope of locality](../spec/Spec/C4/SystemScale.lean) remains open in both cases.
 - [ ] Distinguish choreography/orchestration, global types/global states and the three projections; state what projection guarantees and what dynamism/failures prevent; keep delegation explicitly out of scope if that is the choice.
 - [ ] **Required demonstration:** correct projection of a static K7PL protocol and a dynamic counterexample.
 

@@ -253,18 +253,19 @@ Le paramètre fantôme du type de l'acteur doit porter le certificat statique.
 Pour l'appliquer à une instance dynamique, il reste à relier chaque attente aux arêtes de son gabarit.
 Cette simulation conditionne la garantie visée sans nouveau contrôle de cycles à l'exécution.
 
-Un point de vocabulaire doit être fixé ici, car ce document a employé les deux et ce ne sont pas deux façons de dire la
-même chose. La composition _est_ la coupure, et la coupure est l'endroit où la logique linéaire classique et
-l'intuitionniste diffèrent : un canal à droite, ou plusieurs. La classique est strictement plus expressive ; mais la
-_localité des noms partagés_ est imposée par l'intuitionniste et non par la classique, celle-ci interdisant en outre les
-envois vides sur canaux reçus, et les deux contraintes découlent de la même exigence d'exactement un canal à droite
-{cite "heuvelComparingSessionType2024"}[]. Or ce chapitre revendique la localité comme une propriété _structurelle_ et
-non comme une discipline maintenue. Elle vient donc du typage _intuitionniste_, et c'est celui-ci que K7PL retient
-partout : au chapitre 3 pour les types de session, et ici pour le métalangage. Ce qui se paie en retour est
-l'expressivité que la classique aurait donnée, et ce prix est le même que celui de l'acyclicité : il est payé une fois,
-pour deux bénéfices.
+La composition des processus par coupure suit la lecture intuitionniste retenue au chapitre 3.
+Van den Heuvel et Pérez {cite "heuvelComparingSessionType2024"}[] comparent deux systèmes de types.
+Dans leur système intuitionniste, le jugement offre exactement un canal à droite.
+Il exclut la réception répliquée et l'envoi vide sur un canal reçu.
+Le système classique étudié admet des processus supplémentaires qui emploient ces opérations.
 
-Son coût est triple. Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
+K7PL vise une localité des noms partagés garantie par le typage.
+L'argument doit porter sur les règles de réception et la création de services dans la traduction.
+Sa portée reste ouverte tant que les variantes avec et sans délégation sont à l'étude.
+Une preuve pour les seules charges de données laisserait à traiter le cas d'une extrémité en transit.
+
+L'acyclicité impose une autre restriction. Son coût est triple.
+Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
 monoïdaux interprètent en formant une catégorie à rétroaction {cite "dilavoreMonoidalStreamsDataflow2022"}[]. Elle prive
 le langage d'une _trace_, donc de la voie canonique vers une partie compacte close : la construction Int, qui plonge
 toute catégorie tracée dans une catégorie tortile {cite "HASEGAWA-TRACED"}[]. Et elle exclut les topologies circulaires

@@ -4635,6 +4635,38 @@
    "type": "M.S. thesis",
    "url": "https://rshare.library.torontomu.ca/articles/thesis/A_Combinator_N-dimensional_Array_Library_in_Smalltalk/25412854/1"
   },
+  "hondaLanguagePrimitives1998": {
+   "booktitle": "Programming Languages and Systems (ESOP 1998)",
+   "date": "1998",
+   "doi": "10.1007/BFb0053567",
+   "langid": "english",
+   "pages": "122--138",
+   "persons": {
+    "author": [
+     {
+      "first": "Kohei",
+      "last": "Honda",
+      "lineage": ""
+     },
+     {
+      "first": "Vasco T.",
+      "last": "Vasconcelos",
+      "lineage": ""
+     },
+     {
+      "first": "Makoto",
+      "last": "Kubo",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Language Primitives and Type Discipline for Structured Communication-Based Programming",
+   "type": "inproceedings",
+   "url": "https://di.fc.ul.pt/~vv/papers/honda.vasconcelos.kubo_language-primitives.pdf",
+   "volume": "1381"
+  },
   "hondaTypesDyadicInteraction1993": {
    "booktitle": "CONCUR '93",
    "date": "1993",
