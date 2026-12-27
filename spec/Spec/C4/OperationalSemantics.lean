@@ -41,7 +41,7 @@ système de transitions étiqueté de K7PL
 :::statement +titled
 Contrat de transition sur les configurations complètes
 
-Le système distingue deux formes de configurations source et réserve une troisième composante aux états administratifs.
+Deux composantes décrivent les configurations source. La troisième est réservée aux états administratifs.
 
 $$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
 
@@ -49,7 +49,7 @@ Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangl
 une configuration concurrente est de la forme
 $`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
 actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres.
-$`\mathsf{Conf}_{\mathrm{admin}}` est réservé aux états administratifs de fourche/jointure ; ses champs et sa projection
+$`\mathsf{Conf}_{\mathrm{admin}}` désigne les états de fourche et de jointure. Ses champs et sa projection
 vers les configurations source restent à définir. La trace $`\tau` est un mot dans le fragment séquentiel et un ordre
 partiel étiqueté dans le fragment concurrent.
 
@@ -85,7 +85,7 @@ Le contrat d'effacement distingue les règles primitives des règles macro. Pour
 de l'étiquette doit retrouver le pas source correspondant. Les règles de $`\parallel` et $`\mathsf{vmap}` sont
 actuellement macro : leur décomposition introduira des états administratifs absents de la configuration source
 actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
-et par un chemin fini, non par une égalité à un pas. Les états intermédiaires devront être explicitement reconnus comme
+et par un chemin fini. Les états intermédiaires devront être explicitement reconnus comme
 administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
 Cette projection et cette relation faible restent à définir. Les champs de
 $`\mathsf{Conf}_{\mathrm{admin}}` et sa projection doivent être spécifiés avant que cette correspondance puisse être
@@ -94,8 +94,8 @@ instanciée. Aucune équivalence globale
 Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
 triplet et dépend du programme, de son état initial et du contrat d'environnement.
 
-Les termes que le théorème de progrès qualifie de terminaux définissent une terminalité locale du calcul séquentiel.
-Elle ne définit pas la terminaison du système concurrent. On distingue donc la quiescence
+La terminalité d'un terme dans le théorème de progrès concerne le calcul séquentiel.
+Elle ne décide pas de la terminaison du système concurrent. On distingue donc la quiescence
 $$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
 \neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`
 de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
@@ -112,13 +112,13 @@ d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
 $`\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $`\alpha_i=\mathsf{int}` à chaque
 étape. Une exécution infinie productive n'est donc pas, par définition, une divergence silencieuse.
 
-La fonction qui détermine ce qu'un observateur voit n'est pas incluse dans le triplet : elle dépend de l'observateur et
+La fonction d'observation dépend de l'observateur. Elle
 sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est interne par construction ; les autres
 étiquettes identifient la nature de l'action, sans présumer qu'elle est visible par tout observateur.
 :::
 ::::
 
-Ce contrat ne redéfinit pas les règles de réduction ci-dessous : il précise l'interface dans laquelle elles devront être
+Le contrat précise l'interface dans laquelle les règles de réduction devront être
 représentées. Les réductions pures, les éliminations de $`\mathsf{at}`, $`\mathsf{when}`, $`\mathsf{at}_n`, la
 découpe $`\mathsf{slice}`, le succès de $`\mathsf{try}` et les réductions structurelles relèvent de
 $`\mathsf{int}`. Les contextes d'évaluation préservent l'étiquette du pas qu'ils relèvent ; les étapes sous
@@ -134,7 +134,7 @@ la durée d'attente est comptée dans la traduction, non par cette relation.
 
 Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
 actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
-sont pas encore des pas élémentaires du système étiqueté ; il faudra les décomposer en configurations intermédiaires
+décrivent pas des pas élémentaires. Leur décomposition exige des configurations intermédiaires
 où les branches peuvent progresser indépendamment. Deuxièmement, la forme exacte des événements, les identifiants
 d'acteurs et de messages, le contrat de l'environnement et la fonction d'observation restent à préciser. En
 particulier, la quiescence ne doit pas être assimilée au blocage mutuel, et une exécution infinie ne doit pas être
@@ -362,7 +362,7 @@ Pour lire la trace avant sa réduction à un effet composé, considérons des br
 indépendantes. Si toutes sont silencieuses, y compris pour un vecteur vide, le parent conserve sa
 frontière causale. Sinon, celle-ci contient le dernier événement de chaque branche émettrice.
 Une branche silencieuse conserve localement la frontière d'entrée, mais ses éléments ont des
-successeurs dans toute branche émettrice. Il faut donc ne garder que les éléments maximaux de
+successeurs dans toute branche émettrice. On ne garde donc que les éléments maximaux de
 l'union. Une dépendance de message entre branches peut encore rendre un dernier événement non
 maximal. Le passage de cet ordre à l'effet unique de {num "eq:reductions-orientees"}[] reste à justifier.
 

@@ -494,19 +494,19 @@ ci-dessus s'étende à la recherche est une question ouverte, et elle n'est pas 
 tag := "g-regles-les-deux-autres-modalites-temporelles"
 %%%
 
-La logique temporelle possède un ancrage hérité, mais son interprétation comme modalité de type ne s'en déduit pas.
+Les règles de disponibilité des valeurs demandent une interprétation des modalités temporelles.
 Sur une exécution discrète infinie à successeur unique, la permanence d'une proposition $`p` s'exprime par
 $`\nu Z.(p \land \bigcirc Z)` et son éventualité par $`\mu Z.(p \lor \bigcirc Z)` dans le
 μ-calcul propositionnel {cite "kozenPropositionalMuCalculus1983"}[]. Les modalités de type $`\Box` et
 $`\Diamond` de K7PL portent ici sur la disponibilité des valeurs : leur rapprochement avec ces points fixes
-est une correspondance de forme, non un théorème de correspondance déjà établi. Sur un chemin fini, la convention au dernier état compte. Avec un
+est une correspondance de forme. Le lien sémantique reste à établir.
+Sur un chemin fini, la convention au dernier état compte. Avec un
 suivant fort, faux en absence de successeur, la formule de permanence échoue au dernier état même si
 $`p` y est vraie. En remontant tout chemin fini, cette
 convention rendrait la permanence toujours fausse. Avec un suivant faible, vrai en fin de chemin,
 la permanence demande exactement que chaque état vérifie $`p`. Pour l'éventualité, c'est l'inverse.
 Le suivant fort exige un témoin sur le chemin, tandis que le suivant faible rendrait la formule
-toujours vraie. Sur un système
-branchant, il faut en outre distinguer l'existence d'un successeur de la quantification universelle.
+toujours vraie. Sur un système branchant, l'existence d'un successeur se distingue de la quantification universelle.
 Ces choix relèvent de la logique de propriétés. Le délai
 $`\bigcirc` représente un pas suivant dans les calendriers discrets bornés des couches 1 et 2 ; il ne
 définit pas un modèle de temps continu. Les règles suivantes précisent les contraintes d'usage.
@@ -1245,7 +1245,7 @@ l'abaissement, laquelle est une propriété du compilateur et non du système de
 ici_, et le dit : la transcription en assistant de preuve devra la poser depuis le chapitre 4, ou l'admettre comme
 paramètre.
 
-La règle {sc}[Slice] décrit la découpe d'une capacité déjà détenue. Deux origines sont prévues pour une capacité
+La règle {sc}[Slice] découpe une capacité déjà détenue. Deux origines sont prévues pour une capacité
 $`\mathsf{Cap}\;\rho` sur un segment $`\rho`. L'élimination de l'arène devrait fournir la capacité initiale sur la
 région entière. Chaque découpe ultérieure remplace une capacité par deux capacités sur des segments disjoints.
 
@@ -1269,7 +1269,7 @@ une cellule du parent passe dans un seul enfant et les autres cellules gardent l
 
 Cet argument suppose une racine unique. Il reste à établir que l'élimination de l'arène ne peut en produire deux
 sur les mêmes cellules et que le contexte de la suite ne conserve aucun autre accès en écriture au parent.
-L'hypothèse H1 du théorème {num "thm:surete_spatiale"}[] reste donc ouverte. Il faut aussi relier la composition
+L'hypothèse H1 du théorème {num "thm:surete_spatiale"}[] reste donc ouverte. Reste à relier la composition
 $`\boxtimes_{\mathbf{1}}` de {sc}[Slice] à l'addition de {sc}[Par] pour transporter cette propriété aux branches.
 
 ## Le parallélisme de couche 3
@@ -1329,7 +1329,7 @@ inventé : la règle existait pour les valeurs, elle est étendue aux calculs.
 
 Pour une liaison d'écriture, l'addition enregistre deux usages unitaires par la somme $`1 + 1`. Leur exclusion
 demande une borne d'admissibilité de $`1` sur la somme et la justification qu'une écriture requiert bien une unité
-entière. Même avec cette borne, deux liaisons distinctes pourraient désigner la même cellule. Il faut donc relier
+entière. Même avec cette borne, deux liaisons distinctes pourraient désigner la même cellule. Reste à relier
 les noms de capacités aux segments effectivement attribués. Enfin, si un droit passe d'une branche à l'autre après
 une écriture, l'exclusivité à chaque instant peut subsister alors que les deux branches ont écrit la même cellule.
 Une jointure par union disjointe doit exclure aussi ce chevauchement des écritures passées.
@@ -1348,7 +1348,7 @@ La profondeur annoncée par {sc}[Vmap] et le partage de la fonction posent deux 
 que le contexte de la fonction porte un usage unitaire sur une liaison et que celui du vecteur soit nul. La
 conclusion de {sc}[Vmap] compte une unité sur cette liaison pour toute longueur. En donner une à chacune des
 $`n` invocations dépasserait la borne de $`1` dès que $`n \geq 2`. Ce calcul ne montre pas qu'une telle capture
-est typable. Les règles {sc}[Th] et {sc}[Fo] conservent le contexte dans leurs schémas. Il faut encore justifier
+est typable. Les règles {sc}[Th] et {sc}[Fo] conservent le contexte dans leurs schémas. Reste à justifier
 le partage de la fonction ou établir que son environnement ne contient aucun droit d'écriture à répliquer.
 
 ::::theorem (label := "thm:determinisme_parallele") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")

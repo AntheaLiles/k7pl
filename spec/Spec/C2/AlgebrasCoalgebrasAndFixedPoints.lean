@@ -588,11 +588,11 @@ ramenés ; le lemme n'est pas encore écrit à part.
 Les effets algébriques de la couche 2 sont un cas particulier de cette même construction. Pour une signature
 d'opérations $`\Sigma`, la syntaxe d'un calcul effectueux de type de retour $`A` est l'algèbre initiale $`\mu F` pour
 $`F(X) = A \oplus \Sigma(X)` : un arbre dont les feuilles sont des valeurs de type $`A` et les nœuds internes des
-opérations de $`\Sigma` à poursuivre. Un gestionnaire (_handler_) {cite "plotkinHandlersAlgebraicEffects2009"}[] pour $`\Sigma`, ciblant un type de résultat $`R`,
-n'est rien d'autre qu'une $`F`-algèbre sur $`R` : une interprétation du retour ($`A \to R`) et une interprétation de
-chaque opération ($`\Sigma(R) \to R`), assemblées par la propriété universelle du coproduit. Exécuter un calcul avec ce
-gestionnaire est alors exactement le catamorphisme induit par cette algèbre : Plotkin et Power en donnent la formulation qui fonde cette lecture
-{cite "plotkinAlgebraicOperations2003"}[].
+opérations de $`\Sigma` à poursuivre.
+Plotkin et Power relient opérations algébriques et effets génériques {cite "plotkinAlgebraicOperations2003"}[].
+Pour un résultat $`R`, le gestionnaire interprète les feuilles par $`A \to R` et les nœuds par $`\Sigma(R) \to R`.
+Ces deux applications définissent une $`F`-algèbre par la propriété universelle du coproduit.
+Le calcul se replie par le catamorphisme associé à cette algèbre {cite "plotkinHandlersAlgebraicEffects2009"}[].
 
 Cette lecture a un domaine : les gestionnaires de K7PL sont bornés par les délimiteurs du chapitre 5, donc par une
 portée, et une portée n'est pas une opération algébrique. Ils relèvent à ce titre des effets _à portée_, dont la

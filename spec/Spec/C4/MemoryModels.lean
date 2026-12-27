@@ -81,7 +81,7 @@ la loi unique d'introduction, dont le cas de l'élimination de l'arène n'est pa
 distinctes, et aucune ne remplace H1.
 
 Une seconde obligation concerne la forme de l'énoncé. Le type d'une fonction qui attend une capacité en argument
-n'établit pas que son contexte la détient. Dans la dérivation de l'identité (formule {num "eq:derivation-identite"}[]),
+ne garantit pas sa possession. Dans la dérivation de l'identité (formule {num "eq:derivation-identite"}[]),
 prendre $`V = \mathsf{Cap}\;\rho` donne une abstraction typée en contexte vide. C'est l'application à une valeur qui
 requiert l'argument. Cette identité restitue la capacité et n'effectue aucune mutation. Elle suffit à montrer la
 limite de l'inférence qui passe du type de la flèche à la possession de la capacité. De plus, {sc}[Par] compose
@@ -99,9 +99,10 @@ contraint {cite "PCPR18AdjointLogic"}[]. Le chapitre 5 (§{num "sec:c5-s-express
 unique d'imbrication des délimiteurs par l'inclusion des contextes ; ce qu'il ne montre pas est ce qui casse dans
 l'autre sens, et c'est ce théorème.
 
-La disjonction des écritures ne règle pas à elle seule les conflits entre une lecture et une écriture. Pour en
-déduire l'absence de course exigée par P4, il faut préciser quelles écritures une lecture peut observer pendant la
-fourche et justifier cette politique dans l'implantation. La sûreté mémoire de P3 demande en outre que les accès
+La disjonction des écritures ne règle pas à elle seule les conflits entre une lecture et une écriture.
+L'absence de course exigée par P4
+demande de préciser quelles écritures une lecture peut observer pendant la fourche.
+L'implantation doit respecter cette politique. La sûreté mémoire de P3 exige aussi que les accès
 portent sur des régions encore vivantes.
 
 ::::proposition (label := "thm:introduction_unique") (level := "langage") (role := "proposition") (state := "under-review") (evidence := "proofsketch") (scope := "memory-safety")
@@ -121,13 +122,13 @@ cycle ; (c) la construction d'une arène termine.
 
 :::proofsketch
 Les trois conséquences sont une seule loi lue sur trois objets. La consommation linéaire de l'objet découpé interdit
-de le découper une seconde fois. La décroissance stricte de l'indice interdit qu'une capacité redevienne l'ancêtre de la
+de le redécouper. La décroissance stricte de l'indice interdit qu'une capacité redevienne l'ancêtre de la
 région qui la porte, d'où l'absence de cycle ; elle est enfin la mesure qui fonde la terminaison des catamorphismes
 (chapitre 3, §{num "sec:c3-le-systeme-gradue"}[]). Pour la découpe, deux sous-intervalles fermés d'une même arène
 sont disjoints lorsque la dernière cellule de l'un précède strictement la première de l'autre. Si l'on part
 d'une capacité unique et que {sc}[Slice]
 (§{num "sec:g-regles"}[]) la remplace à chaque découpe par deux capacités sur des segments disjoints qui la
-recouvrent, aucune cellule ne relève de deux feuilles de cet arbre. Il faut encore montrer que l'arbre décrit
+recouvrent, aucune cellule ne relève de deux feuilles de cet arbre. Reste à montrer que l'arbre décrit
 toutes les capacités vivantes et que les indices de cellules décrivent fidèlement les emplacements accessibles.
 La linéarité de l'élimination de l'arène est nécessaire pour exclure deux racines sur les mêmes cellules.
 :::
