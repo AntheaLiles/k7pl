@@ -28,6 +28,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | --- | --- | --- |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
 | Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
+| [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
 | [Kurz et al.](https://doi.org/10.4230/LIPIcs.CALCO.2015.205), Cor. 4, Prop. 10, Ex. 11 and Thm 15 | Coalgebraic pairing and canonical truncations. Convergence alone permits holes. | Open |
@@ -56,6 +57,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 
 | Affected claim and search terms | Mechanism inspected | À surveiller dans la littérature |
 | --- | --- | --- |
+| C2 `thm:progression_polarisee` and C4 actor reactivation | Abel and Pientka treat typed observations. Ghani et al. separate finite input demand from infinite production. | An adequacy result from typed depths to finite execution between emissions, under the stated input and scheduling assumptions. |
 | C2 `req:sedimentation_graduee`, mixed μ/ν containers, graded truncations | The container, stream and approximation results above | A result combining mixed fixed points, finite observations and grade transport across modes. |
 | C1 conservative extension of effects | [Hyland, Plotkin and Power, §3 after Thm 3](https://doi.org/10.1016/j.tcs.2006.03.013) give a nonfaithful coprojection. Existence of a sum cannot justify conservativity. | Which hypotheses on each graded extension keep the original morphisms distinct under the chosen observations? |
 | C1 structural embeddings and C3 composition, adjunction, exchange | [Mixed linear and graded logic](https://doi.org/10.4230/LIPIcs.CSL.2025.32) decomposes a graded modality. [Gaboardi et al.](https://cs-people.bu.edu/gaboardi/publication/GaboardiEtAlIicfp16.pdf) study distributive laws. | Compare unit, associativity, exchange and naturality against the actual composition operators. Establish which embeddings preserve the observed behaviour. |

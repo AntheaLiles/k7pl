@@ -925,21 +925,16 @@ $`\pi_{\mathbb{U}}^{-1}(\{1\})`, images réciproques de singletons de $`\mathbb{
 ci-dessus ; les modalités de type du chapitre 3 sont, elles, des intervalles, que la table ne liste pas et dont ces
 trois fragments sont des cas particuliers.
 
-Deux lectures s'y ajoutent, qui ne se voient pas au premier passage et dont le reste du document se sert. La première
-est que la sédimentation ne fait pas qu'_ordonner_ des garanties : elle _accueille_ ce que la couche supérieure refuse.
-Ce qui n'entre par aucune des trois portes de terminaison ne disparaît pas du langage, il descend en couche 2 comme
-effet ou comme processus. C'est cette lecture de recours qui rend la stratification utile au programmeur, et non
-seulement au métathéoricien : la couche inférieure n'est pas un fragment dégradé, c'est le lieu où va ce qui ne se
-prouve pas plus haut.
+La sédimentation offre un recours au programmeur.
+Un calcul dont la terminaison reste hors de portée en couche 3 peut être reformulé en effet ou en processus
+de couche 2. Il doit alors satisfaire les obligations de productivité propres aux observations attendues.
+Une boucle silencieuse ne les satisfait pas par simple changement de couche.
 
-La seconde tient dans la quatrième colonne, et elle porte plus loin qu'une correspondance. Les algèbres initiales
-$`\mu F` sont en couche 3, les coalgèbres terminales $`\nu F` en couche 2 : _l'axe de sédimentation est l'axe de
-polarité_. La couche ne dit donc pas seulement quelles règles structurelles sont admises, elle dit si l'on est du côté
-inductif ou du côté coinductif, et par conséquent laquelle des deux garanties duales, terminaison ou productivité, est
-celle qu'on doit établir. Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) en fait le paramètre d'un
-théorème unique plutôt que d'en écrire deux, et le chapitre 4 (§{num "sec:c4-echelle-locale"}[]) en tire son vocabulaire
-d'exécution. Une limite s'y lit du même coup : la couche 1 n'est ni $`\mu` ni $`\nu`, et l'axe de polarité ne court donc
-que sur deux des trois couches.
+La polarité concerne deux couches.
+Les algèbres initiales $`\mu F` éclairent la terminaison en couche 3.
+Les coalgèbres terminales $`\nu F` éclairent la productivité en couche 2.
+Le schéma {num "thm:progression_polarisee"}[] vise une présentation commune des deux garanties.
+La couche 1 impose ses propres contraintes d'usage linéaire.
 
 Une voie reste ouverte du côté de la construction. Cette table présente la sédimentation comme une _lecture_ : trois
 fragments d'une même catégorie, reliés par des inclusions fidèles. Elle pourrait recevoir une _construction_ : la
