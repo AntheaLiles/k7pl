@@ -500,9 +500,8 @@ async function compare(tlc: string, veil: string, out: string) {
       });
     }
   }
-  const historicalCount = profiles.filter((p) =>
-    "historical" in p && p.historical
-  ).length;
+  const historicalCount =
+    profiles.filter((p) => "historical" in p && p.historical).length;
   const report = {
     ...meta,
     registered_count: profiles.length - historicalCount,
