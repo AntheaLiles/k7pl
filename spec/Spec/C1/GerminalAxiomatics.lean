@@ -697,11 +697,11 @@ strictement positive {cite "altenkirchIndexedContainers2009"}[].
 La sédimentation organise la convergence des théories dont procède K7PL.
 Son _équation fondamentale_ exprime deux engagements de conception.
 
-$$`\mathrm{K7PL}=\mathrm{Sed}_{3,2,1}(\lambda_{\mathrm{lin,grad}}^{\mathrm{CBPV}})
-\ \hookrightarrow\ \pi_{\mathrm{sessions}}+\mathrm{Join}`
+$$`\mathrm{K7PL}\overset{\mathrm{cible}}{=}\mathrm{Sed}_{3,2,1}(\lambda_{\mathrm{lin,grad}}^{\mathrm{CBPV}})
+\ \overset{\mathrm{cible}}{\hookrightarrow}\ \pi_{\mathrm{sessions}}+\mathrm{Join}`
 
 $$`\mathcal T_S(P),s\models_{\mu}\varphi
-\quad\Longleftrightarrow\quad
+\quad\overset{\mathrm{cible}}{\Longleftrightarrow}\quad
 \mathcal T_C(\llbracket P\rrbracket),t\models_{\mu}\varphi`
 
 La notation $`\mathrm{Sed}` désigne ici les trois restrictions du jugement germinal décrites ci-dessous.
@@ -715,7 +715,8 @@ La couche 2 affine accueille les effets et exige la productivité des processus 
 La couche 1 linéaire stricte impose l'usage des ressources physiques selon leurs capacités.
 La sédimentation demande de justifier le passage entre ces régimes et la conservation des garanties annoncées.
 
-La flèche précise l'inclusion visée par l'équation initiale.
+L'égalité vise la reconstruction de K7PL par sédimentation. La flèche précise l'inclusion visée.
+Les deux demandent une justification pour chaque couche.
 Le plongement doit respecter la composition et distinguer les comportements que distingue la source.
 Le signe $`+` associe au calcul de processus les motifs de jonction. Il ne désigne pas le choix entre processus.
 Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) examine les précédents et les conditions du plongement.
