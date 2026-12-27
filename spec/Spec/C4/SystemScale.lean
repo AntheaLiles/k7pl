@@ -279,8 +279,9 @@ récursion d'un tel moteur n'est pas un cycle de communication mais le plus peti
 calculé par itération locale depuis le plus petit élément d'un semi-treillis (chapitre 2,
 §{num "sec:c2-adjonctions-et-enrichissement"}[]). Un ensemble de règles se compile en un terme de point fixe porté par
 un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique
-{cite "sahebolamriBringYourOwn2023"}[]. Cette lecture est une étude de cas, l'extension du langage
-par des règles Datalog restant hors périmètre. Le graphe de
+{cite "sahebolamriBringYourOwn2023"}[]. Le moteur déductif reste une cible de la sédimentation.
+Le cas III étudie la fermeture transitive en Datalog positif. Il laisse ouverte la forme de surface des règles.
+Le graphe de
 gabarits reste acyclique sans qu'aucune concession lui soit faite, et la clôture du chapitre 1 n'est pas mise à
 l'épreuve : le point fixe se projette sur $`\Delta` et $`\mathcal{G}` comme n'importe quel pli.
 
@@ -709,8 +710,8 @@ La terminaison, ensuite : sur un calcul randomisé, un type utile atteste une pr
 valeur, éventuellement strictement inférieure à $`1` {cite "antonelliCurryHowardMeet2022"}[]. La journalisation de P4
 rend le rejeu déterministe ; elle ne fournit aucun raisonnement sur la distribution.
 
-Ces deux notions sont déclarées hors périmètre, au même titre que l'extension Datalog envisagée au chapitre 4. Hors
-périmètre, et non hors d'atteinte : les cônes mesurables modélisent la logique linéaire intuitionniste, et la théorie de
+Ces deux notions restent hors du périmètre probabiliste étudié ici.
+Les cônes mesurables modélisent la logique linéaire intuitionniste. La théorie de
 l'intégration qui leur manquait (l'ingrédient qui interprète les primitives d'échantillonnage, pour l'appel par valeur
 comme pour l'appel par poussée de valeur) a été développée {cite "ehrhardIntegrationCones2025"}[]. K7PL ayant retenu le
 CBPV (§{num "sec:c1-axiomatique-germinale"}[]), c'est son propre régime d'évaluation qui rend cette extension
