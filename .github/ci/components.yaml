@@ -375,6 +375,47 @@ components:
       - lake-manifest.json
       - lean-toolchain
       - models/veil/
+      - models/K7PLResourceAccounting.tla
+      - models/TLA01-AcyclicNominal.cfg
+      - models/TLA01-CircularWait.cfg
+      - models/TLA01-ExternalWait.cfg
+      - models/TLA01-SimulationGap.cfg
+      - models/TLA01-Timeout.cfg
+      - models/TLA01SessionNetwork.tla
+      - models/TLA09-BudgetOverdrawControl.cfg
+      - models/TLA09-GradeOveruseControl.cfg
+      - models/TLA09-ResourceBudget.cfg
+      - models/K7PLActorLifecycle.tla
+      - models/TLA04-ConsistentLifecycle.cfg
+      - models/TLA04-EarlyPublishControl.cfg
+      - models/K7PLCancellation.tla
+      - models/TLA05-CancelCommitRace.cfg
+      - models/TLA05-PostAckCommitControl.cfg
+      - models/K7PLForeignBoundary.tla
+      - models/TLA06-RevocationProtocol.cfg
+      - models/TLA06-CallerAliasControl.cfg
+      - models/TLA06-StaleAliasControl.cfg
+      - models/K7PLTemporalScheduling.tla
+      - models/TLA10-SeparateWaitAndCost.cfg
+      - models/TLA10-ChargeWaitControl.cfg
+      - models/K7PLNoiseSession.tla
+      - models/TLA14-NoiseHandshake.cfg
+      - models/TLA14-SkippedMessageControl.cfg
+      - models/K7PLJoinPatterns.tla
+      - models/TLA02-AtomicJoin.cfg
+      - models/TLA02-PartialConsume.cfg
+      - models/K7PLParallelExecution.tla
+      - models/TLA08-PartialOrderJoin.cfg
+      - models/TLA08-EarlyJoinControl.cfg
+      - models/K7PLTraceNoninterference.tla
+      - models/TLA11-PairedLowObservation.cfg
+      - models/TLA11-HighInfluenceControl.cfg
+      - models/K7PLDeductiveJob.tla
+      - models/TLA13-DeductiveSaturation.cfg
+      - models/TLA13-EarlyPublishControl.cfg
+      - models/K7PLSPSCQueue.tla
+      - models/TLA16-SPSCQueue.cfg
+      - models/TLA16-OverwriteUnreadControl.cfg
       - models/D01NativeBoundary.tla
       - models/D01-NativeBoundary.cfg
       - models/D01-NativeBoundary-Unconfined.cfg
@@ -430,9 +471,9 @@ components:
     allowed_claim_classes:
       - verification
     notes:
-      - "The Veil DSL pilot is a finite-state verification translation of D01, R9, TLA-03, TLA-07, TLA-12 and TLA-15; it emits verification evidence only, never proof claims."
+      - "The Veil DSL pilot is a finite-state verification translation of D01, R9, TLA-02–08 and TLA-10–16; it emits verification evidence only, never proof claims."
       - "The model suite reads the registered modules and configurations. Changing either reruns the TLC and Veil checks."
-      - "The pilot covers D01, R9, TLA-03, TLA-07, TLA-12 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The pilot covers D01, R9, TLA-02–08 and TLA-10–16. Remaining model families stay on TLC until their translations and differential evidence are complete."
       - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects

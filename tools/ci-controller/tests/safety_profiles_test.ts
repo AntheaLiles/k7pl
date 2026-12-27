@@ -36,7 +36,7 @@ Deno.test("historical and registered safety profiles agree", () => {
     rejects(() => safetyInputs(f, trust));
     rejects(() => safetyOutcomes(f, "No violation (explored 33 states)"));
   }
-  assertEquals(total, 11);
+  assertEquals(total, 40);
 });
 
 Deno.test("safety checks never silently discharge temporal obligations", () => {

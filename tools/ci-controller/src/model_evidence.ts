@@ -502,6 +502,12 @@ async function compare(tlc: string, veil: string, out: string) {
   }
   const historicalCount =
     profiles.filter((p) => "historical" in p && p.historical).length;
+  const registered = profiles.filter((p) =>
+    !("historical" in p && p.historical)
+  );
+  const ids = registered.map((p) => p.id + ".cfg");
+  equal(ids.sort(), registry.map((r) => r.config).sort(), "profile coverage");
+  equal(historicalCount, 4, "D01 and R9 coverage");
   const report = {
     ...meta,
     registered_count: profiles.length - historicalCount,

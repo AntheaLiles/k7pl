@@ -357,6 +357,7 @@ jobs:
 
       - name: Validate SPDX 2.3 with spdx-tools
         run: |
+          unset LD_LIBRARY_PATH
           deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
             tools/ci-controller/src/spdx_checks.ts validate \
             "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
@@ -365,6 +366,7 @@ jobs:
       - name: Measure repeated SPDX validation cost
         run: |
           set -euo pipefail
+          unset LD_LIBRARY_PATH
           deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
             tools/ci-controller/src/spdx_checks.ts benchmark \
             "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
@@ -373,6 +375,7 @@ jobs:
       - name: Probe the SPDX validator against exploratory negative cases (non-blocking)
         continue-on-error: true
         run: |
+          unset LD_LIBRARY_PATH
           deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
             tools/ci-controller/src/spdx_checks.ts probe \
             "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \

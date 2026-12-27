@@ -1005,3 +1005,28 @@ Deno.test("manifest CLI checks pins before fetching upstream", async () => {
   assertEquals(await run(flags, { ...options, fetch: missing.fetch }), 1);
   assertEquals(await run(flags, { ...options, lsRemote: () => [] }), 1);
 });
+
+Deno.test("upstream 503 retries, a missing pin fails immediately", async () => {
+  const url = "https://raw.githubusercontent.com/a/b/c/lake-manifest.json";
+  const original = globalThis.fetch;
+  try {
+    let calls = 0;
+    globalThis.fetch = () => {
+      calls++;
+      const status = calls === 1 ? 503 : 200;
+      return Promise.resolve(new Response("{}", { status }));
+    };
+    const expected = new TextEncoder().encode("{}");
+    assertEquals(await fetchUpstreamManifest(url), expected);
+    assertEquals(calls, 2);
+    globalThis.fetch = () => {
+      calls++;
+      return Promise.resolve(new Response("gone", { status: 404 }));
+    };
+    const error = await fetchUpstreamManifest(url).catch(String);
+    assert(String(error).includes("404"));
+    assertEquals(calls, 3);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

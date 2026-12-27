@@ -15,7 +15,9 @@ namespace K7pl.Runtime.NativeBoundary
 
 /-- The protected and service cells, in the order returned by boundaryResult. -/
 structure Cells where
+  /-- Integer stored in the protected cell. -/
   protectedValue : Int
+  /-- Integer stored in the service cell. -/
   serviceValue : Int
   deriving DecidableEq, Repr
 
@@ -44,8 +46,11 @@ inductive Event where
 
 /-- The two Boolean fields encode exactly the D01 value domain. -/
 structure State where
+  /-- D01 protected bit before the encoding into K integers. -/
   protectedValue : Bool
+  /-- D01 service bit before the encoding into K integers. -/
   serviceValue : Bool
+  /-- Latest observable event, erased by the cell projection. -/
   lastEvent : Event
   deriving DecidableEq, Repr
 

@@ -891,10 +891,21 @@ export async function fetchUpstreamManifest(url: string): Promise<Uint8Array> {
   if (match === null || match[1] !== RAW_HOST) {
     throw new Error(`refusing to fetch ${pythonRepr(url)}`);
   }
-  const response = await fetch(url, {
-    headers: { "User-Agent": "k7pl-check-manifest" },
-    signal: AbortSignal.timeout(60_000),
-  });
+  const signal = AbortSignal.timeout(60_000);
+  const request = () =>
+    fetch(url, {
+      headers: { "User-Agent": "k7pl-check-manifest" },
+      redirect: "error",
+      signal,
+    });
+  const transient = new Set([408, 429, 500, 502, 503, 504]);
+  let response = await request();
+  for (const delay of [1000, 3000]) {
+    if (!transient.has(response.status)) break;
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    response = await request();
+  }
   if (!response.ok) {
     throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
   }

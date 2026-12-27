@@ -328,7 +328,7 @@ jobs:
   model-differential:
     name: TLC/Veil differential evidence
     needs: [impact, r9-tlc, verify]
-    if: ${{ needs.impact.outputs.tla_model_check == 'true' }}
+    if: ${{ !cancelled() && needs.impact.result == 'success' && needs.r9-tlc.result == 'success' && needs.impact.outputs.tla_model_check == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
