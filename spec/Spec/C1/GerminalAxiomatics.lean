@@ -876,12 +876,17 @@ rend cette exigence tenable est le traitement _algébrique_ des effets. Un effet
 calcul pur, avec sa théorie équationnelle ; il n'est pas une propriété ambiante à défaire. La pureté n'a donc rien à
 recouvrer, puisqu'elle n'a rien perdu.
 
-Deux conséquences suivent de ce choix, et elles se lisent partout dans la suite. La première est que les trois foncteurs
-sont des _inclusions_ et non des rétractions : on monte vers le libre en oubliant une contrainte, on ne descend pas vers
-le pur en capturant quelque chose. La seconde est que la charge de la preuve change de camp. Dans la lecture inverse, la
-démonstration porterait sur la modalité : qu'elle capture bien _toute_ la pureté. Ici, la démonstration porte sur un
-point : ajouter une opération ne détruit rien de ce qui était acquis, ce que la théorie des effets algébriques établit,
-et ce que ce document n'a donc pas à refaire.
+Les inclusions visées portent sur les règles structurelles.
+Le passage du linéaire à l'affine admet l'affaiblissement, celui de l'affine au cartésien ajoute la contraction.
+L'ordre change pour les effets. La couche 3 ne porte ni les opérations de la couche 2 ni ses entrelacements.
+La flèche vers le calcul de processus concerne la traduction de chaque fragment.
+
+Une extension conservative doit préserver et refléter les égalités sur le fragment initial.
+Chez Hyland, Plotkin et Power, les injections canoniques dans une somme de théories de Lawvere
+peuvent identifier des morphismes distincts (§3, après le théorème 3) {cite "hylandCombiningEffects2006"}[].
+Si les équations d'une théorie identifient tous les termes de même sorte, la somme peut perdre les distinctions
+de l'autre théorie. Ce contre-exemple porte sur la somme, sans préjuger de la construction graduée.
+Pour chaque extension de K7PL, la fidélité des transports et leur compatibilité avec les effets restent à établir.
 
 ::::k7table (label := "tab:sedimentation") (align := "lZ{1.05}lZ{0.87}Z{1.08}")
 :::caption
