@@ -5,11 +5,22 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # K7PL — Calculi foundations and demonstrations
 
-Reference date: 2026-12-25
-Source: the review report “K7PL and the foundations of calculi, calculus by calculus”, supplied for this pull request.
-Scope: the K7PL formal specification, its seven chapters, conclusion and Annex A, as analysed in the report. This roadmap preserves the report's statuses; it does not turn a resemblance into a demonstrated inheritance.
+The 25 December 2026 review *K7PL et les fondations des calculi, calcul par calcul* defines the scope of
+[PR #352](https://github.com/AntheaLiles/k7pl/pull/352). This is the live inventory for all seven chapters,
+the conclusion and Annex A. The [execution plan](calculi-foundations-execution-plan.md) orders the work.
+The specification remains the authority for language claims.
 
-See the [claim matrix](calculi-specification-evidence.md) for checked fragments. A compound action remains open when only part has been delivered. The [PR checklist](https://github.com/AntheaLiles/k7pl/pull/352) separates partial results from their parent actions.
+## Reading the review
+
+The 28 December review starts from [4f88766d](https://github.com/AntheaLiles/k7pl/commit/4f88766d950c184d76f96d330be6613e4bdb430c).
+Each heading follows the corresponding section of the original report. Read the local evidence and the
+remaining test together. A tick applies only to the complete wording of one item. A published proof
+transcribed in Lean establishes its source result. Transfer to K7PL requires the hypotheses in the
+[claim matrix](calculi-specification-evidence.md). An open question records where to look next.
+
+The [recount](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) reads these boxes.
+The PR mirrors them. Work packages overlap and their actions are counted separately.
+Keep results and decisions with the affected statement, proof or model. The entries below point back to them.
 
 ## Treatment rules
 
@@ -230,6 +241,10 @@ Restricting the quantifier requires a decision. No downgrade approved.
 - [x] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.
 - [x] Do not present this PR as a completed implementation: it opens the programme of specification corrections and demonstrations.
 
-## Explicitly out of scope
+## Limits of the exclusions
 
-No direct demonstration for the ς object calculus, quantum calculi, combinatory logic (unless binder-free compilation is claimed), name fusion, or ρ-calculi (unless pattern rewriting becomes normative). Absences must be stated and justified, not artificially converted into K7PL features.
+The object and quantum entries require scope statements without direct demonstrations.
+The rewriting variant of ρ requires a demonstration only if pattern rewriting becomes normative.
+The report's combinatory logic and fusion sections both identify comparisons to perform.
+The typed abstract machine and substitution-closed equivalence demonstrations remain required even
+if neither calculus becomes part of K7PL. Absences must be stated and justified, not artificially converted into K7PL features.

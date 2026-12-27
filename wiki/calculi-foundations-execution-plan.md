@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 # K7PL — Calculi foundations execution plan
 
 Planning baseline: 2026-12-25
-Current status: L1.1 and independent checks in L1–L4, L6 and L7 are in progress. No full lot is closed.
+Current status: L1.1 and independent checks across L1–L7 are in progress. No full lot is closed.
 Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).
 Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).
 L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
@@ -69,7 +69,7 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 4. Establish the CBPV/F ⊣ U correspondence and its thunkability conditions.
 5. Verify algebraic-effect and handler signatures/laws, including scoped effects.
 6. Prove transformer-monoid laws and normal-form claims; give counterexamples outside assumptions.
-7. Bound λμ, shift/reset, explicit substitutions, differential λ, κ-calculus, combinatory logic and dependent Π to fragments actually used; otherwise record a reasoned exclusion.
+7. Bound λμ, shift/reset, explicit substitutions, differential λ, κ-calculus, combinatory logic and dependent Π to fragments actually used; record any exclusions without dropping the comparisons and demonstrations in the roadmap.
 
 **Acceptance:** coherent functional core; instantiated metatheory obligations; proofs/counterexamples for each adopted mechanism; explicit separation of inherited results and K7PL adaptations.
 
@@ -90,11 +90,11 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 1. Resolve the C4/C7 Datalog scope tension: language extension or descriptive case study.
 2. Define the relation domain, order, height, immediate-consequence operator and monotonicity hypotheses.
-3. Source and prove stratified negation only if retained.
+3. Source and verify stratified negation for the required comparison. Keep adoption in the language separate.
 4. Build a minimal reproducible naïve and semi-naïve engine with rule/data fixtures and per-round deltas.
 5. Measure rounds, locality/accesses, fact volume, coercion cost and memory on declared datasets.
-6. Treat provenance/semiring annotations only if in scope; otherwise explicitly exclude them.
-7. Tie destinations/property, refinements, chord diagrams, graded parametricity and differential λ to a concrete K7PL claim or remove nominal comparisons.
+6. Compare semiring provenance with the solver budget on the case-study fixture. Keep language adoption separate.
+7. Tie destinations and ownership, refinements, chord diagrams, graded parametricity and differential λ to concrete claims. Document a failed transfer alongside its required example.
 
 **Acceptance:** explicit scope decision, reproducible engine, termination proof under exact hypotheses, measured results and limits.
 
@@ -162,7 +162,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L2 — translation | Criteria audited | Conditional forward correspondence is an intermediate step toward full fidelity. [Five separate checks](calculi-specification-evidence.md#translation-criteria) remain open for the full translation. |
 | L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. The [session sources](calculi-specification-evidence.md#published-results-and-lean-transcriptions) identify distinct progress and preservation hypotheses. Full transfer remains open. |
 | L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
-| L5 — neighbouring semantics | Not started as a full comparison | The join example does not settle actor lineage, fairness or implementation costs. |
+| L5 — neighbouring semantics | Partial comparison | [Actors, CSP, OTP, Pony and ambients](../spec/Spec/C4/ActorScale.lean) and [CCS](../spec/Spec/C4/UnderlyingProcessCalculus.lean) distinguish the source mechanisms. K7PL congruence, failure, delivery, matching cost and timed profiles remain open. |
 | L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 
