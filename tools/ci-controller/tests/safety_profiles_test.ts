@@ -21,7 +21,7 @@ function rejects(action: () => unknown) {
   assert(failed);
 }
 
-Deno.test("seven bounded safety configurations agree with the checkout", () => {
+Deno.test("historical and registered safety profiles agree", () => {
   const root = new URL("../../../models/", import.meta.url);
   const read = (file: string) => {
     const path = file.endsWith(".lean") ? "veil/" + file : file;
@@ -36,7 +36,7 @@ Deno.test("seven bounded safety configurations agree with the checkout", () => {
     rejects(() => safetyInputs(f, trust));
     rejects(() => safetyOutcomes(f, "No violation (explored 33 states)"));
   }
-  assertEquals(total, 7);
+  assertEquals(total, 11);
 });
 
 Deno.test("safety checks never silently discharge temporal obligations", () => {

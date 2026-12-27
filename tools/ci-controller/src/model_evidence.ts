@@ -420,7 +420,12 @@ async function compare(tlc: string, veil: string, out: string) {
     const name = nameOf(file);
     equal(await digest(v(name)), await digest(file), name);
     if (/\.(cfg|tla)$/.test(file)) {
-      equal(await digest(t(name)), await digest(file), name);
+      const key = name.startsWith("D01")
+        ? "d01/" + name
+        : name.startsWith("R9")
+        ? "r9/" + name
+        : name;
+      equal(await digest(t(key)), await digest(file), name);
     }
   }
   const profiles = [];
@@ -465,12 +470,21 @@ async function compare(tlc: string, veil: string, out: string) {
     equal(model, meta.models[pilots.length + index], f.lean);
     for (const [i, cfg] of model.configs.entries()) {
       const { id, invariant } = cfg;
-      const rows = registry.filter((r) => r.config === id + ".cfg");
-      check(rows.length === 1 && rows[0].module === f.module, id);
-      const row = rows[0];
-      equal(row.kind, invariant ? "negative" : "positive", id);
-      if (row.kind === "negative") equal(row.expectedInvariant, invariant, id);
-      const file = t(row.label + ".log");
+      const kind = invariant ? "negative" : "positive";
+      const prefix = f.historical;
+      let file: string;
+      if (prefix) {
+        file = t(prefix + "/" + prefix + "-" + kind + "-tlc.log");
+      } else {
+        const rows = registry.filter((r) => r.config === id + ".cfg");
+        check(rows.length === 1 && rows[0].module === f.module, id);
+        const row = rows[0];
+        equal(row.kind, kind, id);
+        if (row.kind === "negative") {
+          equal(row.expectedInvariant, invariant, id);
+        }
+        file = t(row.label + ".log");
+      }
       const log = read(file);
       const result = tlcResult(log, invariant, false);
       const outcome = model.outcomes[i];
@@ -478,6 +492,7 @@ async function compare(tlc: string, veil: string, out: string) {
       profiles.push({
         id,
         tlc: result,
+        historical: !!prefix,
         tlc_actions: invariant ? witness(log, false, invariant) : [],
         log_sha256: await digest(file),
         veil: outcome,
@@ -485,8 +500,13 @@ async function compare(tlc: string, veil: string, out: string) {
       });
     }
   }
+  const historicalCount = profiles.filter((p) =>
+    "historical" in p && p.historical
+  ).length;
   const report = {
     ...meta,
+    registered_count: profiles.length - historicalCount,
+    historical_count: historicalCount,
     profiles,
     tlc_profiles_manifest_sha256: await digest(inventory),
     tlc_tool_sha256: read(t("tla2tools.jar.sha256")).trim(),

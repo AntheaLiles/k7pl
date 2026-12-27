@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CECILL-2.1
 
 interface Family {
+  historical?: string;
+  common?: string[];
   lean: string;
   module: string;
   constants: string[];
@@ -13,6 +15,33 @@ interface Family {
 }
 
 export const safetyFamilies: Family[] = [
+  {
+    historical: "d01",
+    lean: "D01NativeBoundary",
+    module: "D01NativeBoundary",
+    constants: [],
+    switches: ["BoundaryEnforced"],
+    fields: ["enforced"],
+    safety: ["ProtectedIntegrity"],
+    cases: [
+      ["D01-NativeBoundary", "1", ""],
+      ["D01-NativeBoundary-Unconfined", "0", "ProtectedIntegrity"],
+    ],
+  },
+  {
+    historical: "r9",
+    lean: "R9ActorCancellation",
+    module: "R9ActorCancellation",
+    constants: ["A = ActorA", "B = ActorB"],
+    switches: [],
+    fields: ["naiveClaim"],
+    common: ["BudgetInRange", "CancelAckSound", "CommitStateConsistent"],
+    safety: ["EffectAtMostOnce"],
+    cases: [
+      ["R9ActorCancellation", "0", ""],
+      ["R9-NaiveCancelClaim", "1", "NoCommitAfterCancelRequest"],
+    ],
+  },
   {
     lean: "TLA07MemoryCapabilities",
     module: "K7PLMemoryCapabilities",
@@ -94,7 +123,11 @@ export function safetyInputs(f: Family, read: (path: string) => string) {
     const constants = f.switches.map((key, j) =>
       key + " = " + (values[j] ? "TRUE" : "FALSE")
     );
-    const properties = ["TypeOK", ...(invariant ? [invariant] : f.safety)];
+    const properties = [
+      "TypeOK",
+      ...(f.common ?? []),
+      ...(invariant ? [invariant] : f.safety),
+    ];
     const lines = [
       "CONSTANTS",
       ...f.constants,
@@ -244,16 +277,71 @@ function pipeline(
   return { bits, tla };
 }
 
+function boundary(actions: string[], i: number, _: string, veil: boolean) {
+  check(actions.join() === (veil ? "NativeWrite1" : "NativeWrite"), "D01");
+  const bypass = i === 1;
+  return {
+    bits: {
+      protectedValue: bypass,
+      serviceValue: false,
+      nativeEvent: bypass,
+      eventDetail: bypass,
+    },
+    tla: {
+      protectedValue: String(i),
+      serviceValue: "0",
+      lastEvent: bypass ? '"NativeWriteBypass"' : '"Init"',
+    },
+  };
+}
+
+function cancellation(actions: string[], i: number) {
+  const race = ["Send", "Accept", "RequestCancellation", "Commit"];
+  check(actions.join() === race.join(), "R9 cancellation race");
+  const events = ["Send", "Accept", "CancelRequest", "EffectCommit"];
+  const trace = events.slice(0, i).map((e) => JSON.stringify(e)).join(", ");
+  const a = ["Ready", "Waiting", "Waiting", "CancelRequested", "Completed"];
+  const b = ["Idle", "Idle", "Handling", "Handling", "Done"];
+  const req = ["None", "Pending", "Accepted", "Accepted", "Committed"];
+  const left = [2, 1, 1, 0, 0][i];
+  const right = [2, 2, 1, 1, 0][i];
+  return {
+    bits: {
+      sent: i >= 1,
+      accepted: i >= 2,
+      requested: i >= 3,
+      acknowledged: false,
+      committed: i === 4,
+    },
+    tla: {
+      cancelRequested: i >= 3 ? "TRUE" : "FALSE",
+      budget: "(ActorA :> " + left + " @@ ActorB :> " + right + ")",
+      cancelAck: "FALSE",
+      trace: "<<" + trace + ">>",
+      requestState: JSON.stringify(req[i]),
+      effectCount: String(Number(i === 4)),
+      aState: JSON.stringify(a[i]),
+      bState: JSON.stringify(b[i]),
+    },
+  };
+}
+
 export function witness(log: string, veil: boolean, violation: string) {
   const pattern = veil
     ? /^ +State (\d+) \(via (\w+)\):/gm
     : /^State (\d+): <(\w+)/gm;
   const rows = [...log.matchAll(pattern)];
-  check(rows.length >= 3, "missing trace");
+  check(rows.length >= 2, "missing trace");
   check(rows[0][2] === (veil ? "init" : "Initial"), "missing Init");
   const actions = rows.slice(1).map((m) => m[2]);
   const dom = ["DOMWriteRequiresCapability", "NoApplyAfterRevocation"];
-  const project = dom.includes(violation) ? pipeline : memory;
+  const project = violation === "ProtectedIntegrity"
+    ? boundary
+    : violation === "NoCommitAfterCancelRequest"
+    ? cancellation
+    : dom.includes(violation)
+    ? pipeline
+    : memory;
   const cap = log.match(/validCapabilities = \{"Cap([AB])"\}/)?.[1];
   for (const [i, row] of rows.entries()) {
     check(Number(row[1]) === i + Number(!veil), "state index");

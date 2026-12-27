@@ -263,7 +263,6 @@ components:
       - path: src/K7pl/Runtime/NativeBoundary.lean
         surfaces:
           - k_examples
-          - tla_model_check
       - path: src/K7pl/Runtime/ExperimentalSubset.lean
         surfaces:
           - k_examples
@@ -376,6 +375,12 @@ components:
       - lake-manifest.json
       - lean-toolchain
       - models/veil/
+      - models/D01NativeBoundary.tla
+      - models/D01-NativeBoundary.cfg
+      - models/D01-NativeBoundary-Unconfined.cfg
+      - models/R9ActorCancellation.tla
+      - models/R9ActorCancellation.cfg
+      - models/R9-NaiveCancelClaim.cfg
       - tools/ci-controller/src/safety_profiles.ts
       - models/K7PLMemoryCapabilities.tla
       - models/K7PLReactivePipeline.tla
@@ -401,6 +406,9 @@ components:
     impact_surfaces:
       - tla_model_check
     read_inputs:
+      - path: src/K7pl/Runtime/NativeBoundary.lean
+        surfaces:
+          - tla_model_check
       - path: models/K7PLScheduler.tla
         surfaces:
           - tla_model_check
@@ -422,9 +430,9 @@ components:
     allowed_claim_classes:
       - verification
     notes:
-      - "The Veil DSL pilot is a finite-state verification translation of TLA-03, TLA-07, TLA-12 and TLA-15; it emits verification evidence only, never proof claims."
+      - "The Veil DSL pilot is a finite-state verification translation of D01, R9, TLA-03, TLA-07, TLA-12 and TLA-15; it emits verification evidence only, never proof claims."
       - "The model suite reads the registered modules and configurations. Changing either reruns the TLC and Veil checks."
-      - "The pilot covers TLA-03, TLA-07, TLA-12 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The pilot covers D01, R9, TLA-03, TLA-07, TLA-12 and TLA-15. Remaining model families stay on TLC until their translations and differential evidence are complete."
       - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects
