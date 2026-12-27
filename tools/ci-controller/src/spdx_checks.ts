@@ -181,20 +181,20 @@ async function wrapped(path: string, isolate = false) {
 
 async function probes(input: string) {
   const dir = await Deno.makeTempDir();
+  async function observe(name: string, probeHypothesis: string, raw: string) {
+    const path = dir + "/" + name + ".spdx.json";
+    await Deno.writeTextFile(path, raw);
+    const args = ["--infile", path, "--version", "SPDX-2.3"];
+    const externalValidator = await invoke("pyspdxtools", args);
+    return {
+      name,
+      probeHypothesis,
+      inputSha256: await sha256File(path),
+      externalValidator,
+      wrapper: await wrapped(path),
+    };
+  }
   try {
-    async function observe(name: string, probeHypothesis: string, raw: string) {
-      const path = dir + "/" + name + ".spdx.json";
-      await Deno.writeTextFile(path, raw);
-      const args = ["--infile", path, "--version", "SPDX-2.3"];
-      const externalValidator = await invoke("pyspdxtools", args);
-      return {
-        name,
-        probeHypothesis,
-        inputSha256: await sha256File(path),
-        externalValidator,
-        wrapper: await wrapped(path),
-      };
-    }
     const raw = await Deno.readTextFile(input);
     const positiveControl = await observe("positive-control", "Original", raw);
     const cases = [];
