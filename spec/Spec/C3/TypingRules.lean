@@ -1131,23 +1131,16 @@ tag := "g-nu"
 
 {label "sec:g-nu"}
 
-Le connecteur $`\nu\alpha.C` figurait à la grammaire des types sans qu'aucune règle de terme ne l'habite, et c'était le
-seul de dix-neuf dans ce cas. Ce qui suit l'habite, et la forme retenue n'est pas celle que l'on attendrait.
+Le noyau décrit le point fixe coinductif $`\nu\alpha.C` par une observation et un copatron.
+Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) caractérise le comportement abstrait
+par l'unicité de l'anamorphisme vers la coalgèbre terminale.
+La productivité de la couche 2 demande que chaque observation finie aboutisse en un nombre fini de pas.
+Le schéma {num "thm:progression_polarisee"}[] vise à contrôler cette propriété et la terminaison de la couche 3
+par des indices de taille de sortes distinctes.
 
-La forme catégorique (un anamorphisme depuis une coalgèbre, dont l'unicité donne la productivité) était disponible et le
-chapitre 2 la construit déjà. Elle n'est pourtant pas retenue au noyau, et pour une raison interne au document plutôt
-que d'ergonomie. Le théorème {num "thm:progression_polarisee"}[] énonce la progression pour un calcul « dont le type
-porte un indice de taille décroissant au sens de $`p(\ell)` », et sa preuve dit que l'argument « ne dépend pas de la
-polarité : c'est le même des deux côtés ». _Ce théorème présuppose donc déjà l'indice de taille du côté coinductif._
-Prouver la productivité par la terminalité donnerait à la couche 2 un argument différent de celui de la couche 3, et
-l'unification que le théorème revendique cesserait d'en être une. La forme dimensionnée n'ajoute rien : elle écrit ce
-que l'énoncé central suppose.
-
-Un type coinductif porte donc un indice de taille, noté $`\nu\alpha.C\,\langle i \rangle`, qui compte les observations
-restant disponibles. L'indice est un grade, pris dans la _sorte coinductive_ $`\mathbb{S}_\nu = \mathbb{N}_\infty` que
-le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) distingue de la sorte inductive. $`\omega` y est admis,
-et c'est lui qui type un flux non terminé : l'absorption $`\omega \ominus 1 = \omega` laisse une observation toujours
-disponible, là où une taille finie $`n` en borne le nombre à $`n`. Aucun type ne porte les deux sortes.
+Dans $`\nu\alpha.C\,\langle i \rangle`, le grade $`i` appartient à la sorte $`\mathbb{S}_\nu = \mathbb{N}_\infty`.
+Une taille finie $`n` indique la profondeur qu'un contexte peut demander au flux.
+La taille $`\omega` autorise toute demande de profondeur finie.
 
 ::::formula (label := "eq:regles-nu") (kind := "formule")
 ```
@@ -1163,7 +1156,7 @@ disponible, là où une taille finie $`n` en borne le nombre à $`n`. Aucun type
 ```
 
 :::caption
-Les deux règles du point fixe coinductif. L'observation consomme une unité de taille ; le copatron en produit une.
+Sur les tailles finies, l'observation consomme une unité de profondeur et le copatron en produit une.
 :::
 ::::
 
@@ -1172,30 +1165,28 @@ $`\nu\alpha.C\,\langle j \rangle <: \nu\alpha.C\,\langle i \rangle` dès que $`i
 d'observations s'emploie là où l'on en attend moins ; c'est cette clause qui comble l'écart entre la taille $`i` de la
 prémisse de {sc}[Cop] et la taille $`i+1` du copatron qu'on lui substitue.
 
-Un point de lecture avant tout le reste, car la question se pose immédiatement. Comment {sc}[Out] s'instancie-t-il sur
-un flux de taille $`\omega`, dont la prémisse demande $`\langle i+1 \rangle` ? Par $`\omega + 1 = \omega`, qui est l'une
-des quatre égalités du chapitre 2 : la prémisse est satisfaite avec $`i = \omega`, et la conclusion rend un type de
-taille $`\omega` encore. _Une observation sur un flux infini laisse un flux infini_, et la règle n'a pas eu à être
-modifiée pour le dire : c'est la sorte qui porte la différence. Sur une taille finie $`n`, la même règle épuise le flux
-en $`n` observations, ce qui est le comportement voulu d'un flux borné.
+Après $`n` observations sur un flux de taille $`n`, la règle {sc}[Out] ne donne aucun droit à la suivante.
+Le flux peut pourtant continuer puisque {sc}[Sub] permet d'oublier une partie de la profondeur offerte.
+À l'infini, $`\omega + 1 = \omega` permet d'instancier {sc}[Out] avec $`i = \omega`.
+Le type résiduel garde cet indice. Aucune décroissance stricte ne découle de cette égalité.
 
-Trois choses se lisent ensuite sur ces deux règles, et la troisième est celle qui compte.
+Dans chaque branche de {sc}[Cop], $`\mathsf{force}\;x` expose l'appel corécursif à la taille $`i`.
+Pour $`i` fini, la demande résiduelle est strictement plus petite que $`i+1`.
+Il reste à établir que la garde impose une observation avant la poursuite de l'appel.
+Le corollaire 41, point 2, d'Abel et Pientka {cite "abelWellfoundedRecursionCopatterns2016"}[] concerne leur calcul.
+Le transfert exige une justification de la garde pour chaque combinateur et une adéquation avec la réduction.
+Pour un acteur, la disponibilité des entrées et l'ordonnancement interviennent aussi.
 
-La première est que l'appel corécursif est _disponible_ dans chaque branche, sous la liaison $`x`, qui est un thunk du
-copatron (une valeur, que la branche emploie par $`\mathsf{force}\;x`), mais à une taille strictement inférieure. C'est
-la décroissance, et elle est un fait de typage : aucune inspection de la syntaxe du terme n'a lieu, aucun gardien n'est
-posé, et la garantie tient du jugement seul. Le critère est ainsi le dual exact de celui qui borne le pli de couche 3,
-comme le théorème {num "thm:progression_polarisee"}[] l'affirmait sans encore le pouvoir.
+Les branches du copatron partagent le contexte $`\Delta` comme dans la conjonction additive.
+Une observation sélectionne une seule branche.
 
-La deuxième est que le contexte n'est pas mis à l'échelle. Chaque branche du copatron reçoit le même $`\Delta`, pour la
-même raison que la conjonction additive : une seule observation est faite à la fois, et les autres branches ne sont pas
-exécutées. Le copatron est un connecteur additif, et il en suit le patron sans exception.
-
-La troisième est que l'anamorphisme n'est pas perdu, il est _dérivé_. Étant donné une coalgèbre $`v : U(V \multimap
-C[V/\alpha])`, le copatron $`\langle\!\langle j \mapsto (\mathsf{out}\,(\mathsf{force}\;v))\,.j \rangle\!\rangle`
-définit un terme de type $`U(V \multimap \forall i.\,\nu\alpha.C\,\langle i \rangle)`, quantifié sur toutes les tailles.
-La forme catégorique reste donc disponible aux démonstrations, sans être une primitive que la métathéorie devrait
-porter. C'est le régime que le chapitre 5 réserve aux glyphes, appliqué ici à un schéma de récursion.
+La dérivation visée pour une coalgèbre $`v : U(V \multimap C[V/\alpha])` conserve le type
+$`U(V \multimap \forall i.\,\nu\alpha.C\,\langle i \rangle)`.
+Le terme $`\mathsf{out}\,(\mathsf{force}\;v)` échoue car {sc}[Out] attend un point fixe et reçoit une fonction.
+L'équation {num "eq:anamorphisme"}[] indique comment poursuivre pour un corps fonctoriel.
+On applique la fonction à l'état initial, puis l'action du foncteur transporte la continuation sur les états obtenus.
+Il reste à typer ce passage par copatrons pour chaque profondeur finie, en respectant les usages linéaires,
+puis à justifier le passage à $`\omega`.
 
 ## Les trois qui ne suivent pas
 %%%

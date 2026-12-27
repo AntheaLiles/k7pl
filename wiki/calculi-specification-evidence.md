@@ -61,6 +61,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 
 | Affected claim and search terms | Mechanism inspected | À surveiller dans la littérature |
 | --- | --- | --- |
+| C2 `eq:anamorphisme` and C3 `eq:regles-nu` | [Program Fusion with Paramorphisms](https://www.fing.edu.uy/inco/proyectos/fusion/papers/parafusion.pdf), eq. (5), gives the functorial step. Forcing the coalgebra yields a function, not an argument for `Out`. | Apply it to the seed and map continuations. Track the linear use of the seed and the admissibility of the limit at ω. Watch the literature for a transfer to these graded CBPV copatterns. |
 | C2 `thm:progression_polarisee` and C4 actor reactivation | Abel and Pientka treat typed observations. Ghani et al. separate finite input demand from infinite production. | An adequacy result from typed depths to finite execution between emissions, under the stated input and scheduling assumptions. |
 | C2 `req:sedimentation_graduee`, mixed μ/ν containers, graded truncations | The container, stream and approximation results above | A result combining mixed fixed points, finite observations and grade transport across modes. |
 | C1 conservative extension of effects | [Hyland, Plotkin and Power, §3 after Thm 3](https://doi.org/10.1016/j.tcs.2006.03.013) give a nonfaithful coprojection. Existence of a sum cannot justify conservativity. | Which hypotheses on each graded extension keep the original morphisms distinct under the chosen observations? |

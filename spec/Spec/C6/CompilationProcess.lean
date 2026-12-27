@@ -57,6 +57,12 @@ leur itération jusqu'à stabilisation ; 1.5 et 2.5 sont intercalaires.
 :::
 ::::
 
+:::note
+La figure place l'acyclicité en 1.5, le typage en 2, `TermProof` en 4 et `ConstraintSolve` en 5.
+Le texte qui suit situe ces contrôles en 2, 3, 6 et 7.
+La correspondance des phases reste à fixer avant d'utiliser leur numéro pour identifier une obligation.
+:::
+
 Tout commence par construire l'arbre syntaxique du texte du chapitre 5 et par y désucrer les sigils en attributs
 (Phase 0) : un travail purement syntaxique, qui ne discute encore aucun des trois ordres.
 
@@ -120,15 +126,14 @@ $`\mathcal{E} = \emptyset` : la vérification de pureté qui, au chapitre 5 (§{
 un `HandlerResult` égaré en couche 3. Le narrowing déjà mobilisé en Phase 3 raffine au passage le type de chaque branche
 d'un `match`, de sorte que cette vérification ne recommence rien depuis le début.
 
-Sait-on désormais qu'un terme n'a pas d'effet caché : c'est alors (Phase 6), et alors seulement, que sa terminaison ou
-sa productivité (la dernière propriété structurelle à établir avant le recours à un solveur) devient une question qui a
-un sens. Ces deux propriétés ne font ici qu'une seule vérification, et c'est une conséquence directe du choix arrêté au
-chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]). La terminaison comme la productivité y reposent sur un
-indice de taille porté par le type, non sur une inspection de la syntaxe du terme. Vérifier qu'un pli de couche 3
-décroît et qu'un flux de couche 2 progresse, c'est vérifier le même jugement sous deux polarités. Cette phase porte donc
-désormais une seule procédure là où elle en portait deux : une inspection de mesure structurelle d'un côté, un contrôle
-de gardiennage de l'autre. Le nombre de phases du pipeline est inchangé : c'est le contenu de celle-ci qui se simplifie,
-non son rang. Pour les automates du chapitre 4 (§{num "sec:c4-echelle-locale"}[]), la complexité du motif est validée
+Après le contrôle de pureté, la phase 6 vise une procédure commune sur les indices de taille
+(§{num "sec:c2-algebres-coalgebres-et-points"}[]).
+La couche 3 exige la terminaison du pli par décroissance bien fondée.
+La couche 2 exige la production de chaque observation demandée en temps fini sous les hypothèses du flux.
+La garde doit encore être justifiée à travers les combinateurs.
+Le partage de la procédure laisse ouverte la forme de la preuve, commune ou distincte selon la polarité.
+
+Pour les automates du chapitre 4 (§{num "sec:c4-echelle-locale"}[]), la complexité du motif est validée
 contre son annotation, et la profondeur d'un PDA supervisé contre le grade qui la borne.
 
 Ce qui subsiste après cette preuve structurelle (Phase 7) : bornes numériques, débit, contraintes de rangée n'a rien de
