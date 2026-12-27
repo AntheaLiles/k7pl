@@ -18,6 +18,25 @@ The [audit](calculi-foundations-evidence-audit.md) starts at the parent of the b
 | λ to π. [Milner 1992](https://www.pure.ed.ac.uk/ws/files/15366259/Functions_as_processes.pdf), [Gorla 2010](https://doi.org/10.1016/j.ic.2010.05.002) | C4 and [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean). A reference interpreter must preserve relevant observations. | Documentary correction. Type preservation and one-way finite simulation have different conclusions. A target that can also diverge or produce a different observation can still match every source path. | The finite forward step remains conditional. Full interpreter fidelity and full abstraction are separate targets. Its finite-path statement requires composition modulo target congruence and preservation of the specified terminal observations. |
 | Positive Datalog. [Bancilhon and Ramakrishnan 1986](https://pages.cs.wisc.edu/~anhai/courses/784-sp16/amateurRecursion.pdf) | C4 and [C7](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean). Bound the space and convergence of one call-graph query. | [CallGraph](../proofs/Metatheory/CallGraph.lean) proves saturation, exact nonempty reachability and equality of one-step results with delta processing under the processed-facts invariant. | This is a descriptive case study. No new language construct, compiler support, stratified negation or provenance guarantee follows. |
 
+## Published results and Lean transcriptions
+
+The result numbers refer to the cited editions. “Open” means the source proof still needs transcription.
+The names in the last column are the only Lean transcriptions claimed by this table.
+Earlier K7PL examples, counterexamples and conditional lemmas have separate evidence above.
+
+| Source and locator | Boundary for sedimentation | Lean 4 |
+| --- | --- | --- |
+| [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
+| Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
+| [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
+| [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
+| [Kurz et al.](https://doi.org/10.4230/LIPIcs.CALCO.2015.205), Cor. 4, Prop. 10, Ex. 11 and Thm 15 | Coalgebraic pairing and canonical truncations. Convergence alone permits holes. | Open |
+| [Torczon et al.](https://cassiatorczon.github.io/Archivos/OOPSLA2024_CBPV.pdf), Thms 2.1, 3.1 and 4.3 | Separate effects, general coeffects and resource semantics. Match each assumption before combining. | Open |
+| [Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf), Thms 5.3, 5.6 and 5.8 | Subject reduction follows from the process step simulation. Progress requires closed contexts, a live process and result type 1. | Open |
+| [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12 | Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler. | Open |
+| [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10 | Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence. | Open |
+| [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thms 1 and 3 | Formula to alternating automaton, then acceptance to winning strategy on a pointed Kripke structure. | Open |
+
 ## Translation criteria
 
 | Gorla criterion | Status in K7PL | Missing evidence |
@@ -29,6 +48,22 @@ The [audit](calculi-foundations-evidence-audit.md) starts at the parent of the b
 | Success sensitivity | Open | Define and compare reachability of distinguished success. A local return and global success can differ. |
 
 These obligations are distinct from preserving typing and from both directions of full abstraction. The weak output congruence used in the join comparison cannot silently stand in for timed replay in C6.
+
+### Transfer questions under literature review
+
+The following scoped searches examined primary results on 2026-12-27. Each last column gives the condition
+for resuming the search. These links support comparisons, not a proof of transfer or a claim of absence.
+
+| Affected claim and search terms | Mechanism inspected | À surveiller dans la littérature |
+| --- | --- | --- |
+| C2 `req:sedimentation_graduee`, mixed μ/ν containers, graded truncations | The container, stream and approximation results above | A result combining mixed fixed points, finite observations and grade transport across modes. |
+| C1 structural embeddings and C3 composition, adjunction, exchange | [Mixed linear and graded logic](https://doi.org/10.4230/LIPIcs.CSL.2025.32) decomposes a graded modality. [Gaboardi et al.](https://cs-people.bu.edu/gaboardi/publication/GaboardiEtAlIicfp16.pdf) study distributive laws. | Compare unit, associativity, exchange and naturality against the actual composition operators. Establish which embeddings preserve the observed behaviour. |
+| C4 `thm:simulation` and `thm:fidelite_interprete`, full abstraction, restricted names | [Milner](https://www.pure.ed.ac.uk/ws/files/15366259/Functions_as_processes.pdf) separates evaluation regimes. [Fournet and Gonthier](https://doi.org/10.1145/237721.237805) compare asynchronous calculi. [Abstraction](https://doi.org/10.1145/143165.143235) requires an explicit preservation relation. | A fully abstract encoding for the combined observations including joins, guarded sessions, private effects and causal time. |
+| C4 actor encapsulation, reactive progress, isolation | [Agha and Varela](https://osl.cs.illinois.edu/media/papers/agha-2004-worldwide_computing_middleware.pdf) separate state and messaging. [Strong progress](https://www.cs.cmu.edu/~fp/papers/progress20.pdf) uses validity on circular proofs. | A transfer respecting mailboxes, failure, private arenas and environmental inputs. |
+| C4 `thm:determinisme_rejeu`, partial orders and SPSC | [Replay with partial-order dependencies](https://www.pnnl.gov/publications/scalable-replay-partial-order-dependencies-message-logging-fault-tolerance) and [SPSC queues](https://arxiv.org/abs/1012.1824) address different mechanisms. | Combine admissible tuple selection, atomic removal across rings, memory visibility and a bound on search. |
+| C3 `Slice`/`Par` and C4 `thm:surete_spatiale`, fractional permissions and splitting | [Bornat et al.](https://www.eis.mdx.ac.uk/staffpages/r_bornat/papers/fractional_permissions.pdf) separate concurrent reads from exclusive mutation. | Relate unique root issuance, permission composition and historical write supports. Existing snapshots are experiments. |
+| C6 modal transport, alternation and fairness | Wilke and Lamport above treat different models. | A transition-to-state interpretation that preserves the selected properties, action identity and fair paths despite silent steps. |
+| C7 `thm:terminaison_strates`, stratification and semi-naïve evaluation | [Apt, Blair and Walker](https://ir.cwi.nl/pub/10404/10404D.pdf) treat stratified programs. | Connect their model to layer 3 finite height, layer 2 requests and layer 1 disjoint column access. |
 
 ## Sort obligations
 

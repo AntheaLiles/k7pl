@@ -111,21 +111,42 @@ No lot is closed by a literature citation, a prose explanation, a sketch, or a b
 
 ## 3. Dependencies
 
-Independent textual audits, counterexamples and restricted proofs may run before these dependencies are discharged. The dependencies below govern transfer of results to K7PL. See the [claim matrix](calculi-specification-evidence.md).
+The work packages below refer to the plan. Language layers are named explicitly.
+The project uses sedimentation to test the compatibility of published theories across the three layers.
+Native parallel performance, memory safety without GC or reference counting, and durable isolated execution
+are the design objectives. Formal verification serves those objectives.
 
-- L1 precedes claims about observations, temporal logic, fairness and equivalence.
-- L2 depends on L1's transition and observation contracts.
-- L3 depends on L1 and L2.
-- L4 may specify the functional core in parallel, but preservation claims depend on L1/L2.
-- L5 depends on the state/action and observation distinctions from L1–L3.
-- L6 follows stabilization of the compared formalisms.
-- L7 is maintained continuously and closed after L1–L6.
+- First, develop the modal property logic on parameterized systems. Translate the published results on
+  fairness and automata. Binding them to K7PL requires an observation function and environment contract.
+- In parallel, L2 compares each Gorla criterion against the available translation clauses. Track typing,
+  contextual full abstraction and modal transport separately. Study published operational relations now.
+  L1.1 blocks the complete configuration correspondence, not the literature work.
+- L3 can transcribe the published session results and isolate their context and graph invariants now.
+  Guard, timeout, delegation and recovery require a separate transfer analysis. No dependency on H1
+  is presumed for abstract process results.
+- Continue foundational genealogy and explicit contrasts, in that order. L4–L7 remain open.
+  Give each imported law its hypotheses, including composition, units, associativity and exchange.
+- Restrict kernel-dependent deferral to the rows in §6. The cost is an unresolved source guarantee
+  for parallel writes and reads. Snapshot experiments cannot choose the native memory model.
+  Resume at the missing rule or interface, independently of other branches.
 
 ## 4. Common evidence protocol
 
-Every demonstration receives a stable identifier and records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
+Use the existing statement, declaration or profile as the unit of review. Each demonstration records: statement and hypotheses; primary source; exact K7PL artefact; toolchain/version/command; expected and observed result; counterexample and limits; commit and CI run; and the precise documentary consequence.
 
 A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refinement proof are different evidence classes. They must not be reported as interchangeable.
+
+Current phase. Reconstruct the proofs used from the literature in Lean 4 before attempting original
+K7PL proofs. At each declaration give the canonical reference key, exact result or equation, direction,
+domain and assumptions. Link back from the corresponding claim. Audit the axiom set and replay the kernel.
+A reconstruction verifies the source result under the recorded interpretation. To transfer it, match all
+hypotheses and the conclusion to the relevant layer. Report changed hypotheses explicitly.
+Keep earlier independent K7PL lemmas as local evidence. Never assign them a retrospective source.
+
+For a missing connection, search for the specific law and both constructions, including variant notation.
+Record the primary result examined, its boundary and the next literature trigger at the affected claim.
+If the search is inconclusive, mark it « à surveiller dans la littérature ». Do not assert nonexistence,
+invent a connecting theorem or impose a new restriction merely to make a source theorem applicable.
 
 ## 5. Current execution ledger
 
@@ -137,9 +158,9 @@ A Lean theorem, a bounded TLC/model-checking run, a runtime test, and a refineme
 | L1.1 — causal traces | Proved for one independent frame | [Lean results and counterexample](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork). Normalized frontier, exact recovery of causality and prefix updates for arbitrary finite branch lengths. |
 | L1.1 — source correspondence | Kernel-dependent proofs deferred to §6 | Continue work on global identity, message dependencies, nested frames, process completion, residual messages and environment closure. |
 | L1.1 — nested occurrences | Candidate proof | [Append-only history and message dependencies](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies). Relate identifiers, guard selection and effects to source steps. |
-| L1 — property logic | Finite paths checked | Weak and strong next give different terminal verdicts. Branching and execution classes remain open. |
-| L2 — translation | Criteria audited | Conditional forward correspondence is an intermediate step toward full fidelity. No Gorla criterion is proved for the full translation. |
-| L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. Full instance and session results remain open. |
+| L1 — property logic | Formulas specified and one published implication transcribed | [Lamport §5.3](../proofs/Metatheory/ActionFairness.lean) treats one action. Runtime projection, fair paths and automaton transfer remain open. |
+| L2 — translation | Criteria audited | Conditional forward correspondence is an intermediate step toward full fidelity. [Five separate checks](calculi-specification-evidence.md#translation-criteria) remain open for the full translation. |
+| L3 — join and psi | Counterexamples checked | Disjoint clauses can compete for occurrences. Equal substitution sorts do not imply identity of usage preorders. The [session sources](calculi-specification-evidence.md#published-results-and-lean-transcriptions) identify distinct progress and preservation hypotheses. Full transfer remains open. |
 | L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
 | L5 — neighbouring semantics | Not started as a full comparison | The join example does not settle actor lineage, fairness or implementation costs. |
 | L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
