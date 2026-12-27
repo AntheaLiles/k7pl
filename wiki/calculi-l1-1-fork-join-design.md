@@ -13,7 +13,7 @@ The [checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-d
 
 This note proposes a small-step refinement of the existing `parallel` and `vmap` macro rules. It is a candidate for analysis and bounded demonstration, not an accepted semantic change, a proof, or a claim that the current memory model is sound.
 
-The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a branch-local post-state; the commentary calls `mu_1` and `mu_2` the two writes with disjoint supports and says their union represents `mu` updated by both, suggesting write deltas. Candidate A therefore separates the two objects: each branch returns a local post-state `mu_i` and an explicit write delta `Delta_i`, with `mu_i = apply(mu_0, Delta_i)`. The join merges the deltas, not the full post-states. This is a candidate formalization, not an established source meaning.
+The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a branch-local post-state; the union needs disjoint write supports, as the revised C4 commentary explains. Candidate A therefore separates the two objects: each branch returns a local post-state `mu_i` and an explicit write delta `Delta_i`, with `mu_i = apply(mu_0, Delta_i)`. The join merges the deltas, not the full post-states. This is a candidate formalization, not an established source meaning.
 
 ## Candidate A — fork-time snapshot with branch-local write overlays
 
@@ -88,7 +88,7 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 
 ### Formal obligations
 
-- Prove that well-typed branch overlays have disjoint write domains under explicit H1/H2/H3 premises.
+- Connect H1/H2/H3 and the typing rules to the initial permissions and local step law required by `separation_of_fork`. In particular, account for allocation and any transfer of permissions.
 - Prove that the overlay merge preserves the macro rule's arena result and all untouched locations.
 - Prove that fork inheritance and join frontier union preserve the source partial-order trace.
 - Prove a finite-path refinement from the macro `parallel`/`vmap` rules to the administrative LTS.

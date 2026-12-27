@@ -110,6 +110,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Memory.Snapshot.merge_perm",
   "K7PL.Proofs.Memory.Snapshot.same_value_write",
   "K7PL.Proofs.Memory.Snapshot.snapshot_join_iff",
+  "K7PL.Proofs.Memory.Snapshot.write_origin",
+  "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
 ] as const;
 
 /**

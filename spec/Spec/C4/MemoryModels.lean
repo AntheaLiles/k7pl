@@ -76,6 +76,15 @@ _Obligation ouverte._ La conclusion reste conditionnelle à H1, que ce bloc supp
 la loi unique d'introduction, dont le cas de l'élimination de l'arène n'est pas écrit : tant qu'il ne l'est pas, H1 doit
 être établie indépendamment ou conservée comme hypothèse, sans justification circulaire. H2 et H3 restent des prémisses
 distinctes, et aucune ne remplace H1.
+
+Une seconde obligation concerne la forme de l'énoncé. Le type d'une fonction qui attend une capacité en argument
+n'établit pas que son contexte la détient. Dans la dérivation de l'identité (formule {num "eq:derivation-identite"}[]),
+prendre $`V = \mathsf{Cap}\;\rho` donne une abstraction typée en contexte vide. C'est l'application à une valeur qui
+requiert l'argument. Cette identité restitue la capacité et n'effectue aucune mutation. Elle suffit à montrer la
+limite de l'inférence qui passe du type de la flèche à la possession de la capacité. De plus, {sc}[Par] compose
+des calculs de type $`F_{\varepsilon}V`. Pour conclure sur leurs écritures, il reste à relier la capacité de segment
+de la grammaire à $`\mathsf{WriteCap}(r)`, à préciser quelle transition exige le droit d'écrire et à établir que
+deux branches ne peuvent obtenir ce droit sur la même cellule pendant la fourche.
 :::
 ::::
 Une hypothèse porte tout, et elle n'est pas gratuite : (H3). Les deux autres sont des lemmes sur la règle d'introduction

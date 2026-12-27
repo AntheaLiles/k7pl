@@ -398,6 +398,19 @@
         "propext"
       ],
       "role": "finite independent paths with a separated snapshot join"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.write_origin",
+      "axioms": [],
+      "role": "changed delta entries require permission at fork under nonexpanding grants"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive initial grants and local write discipline imply separated deltas"
     }
   ]
 }
