@@ -48,23 +48,25 @@ vars ==
       mergedMemory, emitted, emissionLog, traceEdges, frontier,
       joinFrontier, parentEventEmitted, parentFrontier>>
 
-
-
-AllBranches == {"Left", "Right"}
+\* Numeric sentinels keep TLC comparisons within one value domain.
 BranchOrder ==
     IF BranchCount = 0 THEN <<>>
     ELSE IF BranchCount = 1 THEN <<"Left">>
     ELSE <<"Left", "Right">>
 Branches == {BranchOrder[i] : i \in 1..Len(BranchOrder)}
 Locations == {"x", "y"}
-Values == {0, 1}
-NoWrite == "NoWrite"
-NoRead == "NoRead"
-InitialMemory == ["x" |-> 0, "y" |-> 0]
+Values == {0, 1, 2}
+NoWrite == 3
+NoRead == 4
+\* Distinct reads make swapping the two result slots observable.
+InitialMemory == [loc \in Locations |-> IF loc = "x" THEN 0 ELSE 2]
+
+BaseEvent == <<"Parent", 0>>
+ParentEvent == <<"Parent", 1>>
 
 EventOf(b, k) == <<b, k>>
-EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {"ParentEvent"}
-NodeIds == EventIds \cup {"F0"}
+EventIds == {EventOf(b, k) : b \in Branches, k \in 1..2} \cup {ParentEvent}
+NodeIds == EventIds \cup {BaseEvent}
 
 WriteLoc(b) ==
     IF b = "Left" THEN "x"
@@ -126,8 +128,8 @@ Fork ==
     /\ forkToken' = TRUE
     /\ parentSuspended' = TRUE
     /\ pc' = [b \in Branches |-> 1]
-    /\ frontier' = [b \in Branches |-> {"F0"}]
-    /\ parentFrontier' = {"F0"}
+    /\ frontier' = [b \in Branches |-> {BaseEvent}]
+    /\ parentFrontier' = {BaseEvent}
     /\ UNCHANGED
          <<overlay, sharedMemory, reads, branchDone, closureUsed,
            parentResumed, resultVector, mergedMemory, emitted, emissionLog,
@@ -149,7 +151,7 @@ Write(b) ==
          /\ emissionLog' = Append(emissionLog, EventOf(b, 1))
          /\ traceEdges' =
               traceEdges
-                \cup {<<"F0", EventOf(b, 1)>>}
+                \cup {<<BaseEvent, EventOf(b, 1)>>}
                 \cup (IF UnsafeTotalOrder
                      THEN {<<e, EventOf(b, 1)>> : e \in emitted}
                      ELSE {})
@@ -209,10 +211,10 @@ Join ==
     /\ parentSuspended' = FALSE
     /\ forkToken' = FALSE
     /\ joinFrontier' =
-         IF Branches = {} THEN {"F0"}
+         IF Branches = {} THEN {BaseEvent}
          ELSE UNION {frontier[b] : b \in Branches}
     /\ parentFrontier' =
-         IF Branches = {} THEN {"F0"}
+         IF Branches = {} THEN {BaseEvent}
          ELSE UNION {frontier[b] : b \in Branches}
     /\ UNCHANGED
          <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
@@ -222,13 +224,13 @@ Join ==
 ParentContinue ==
     /\ parentResumed
     /\ ~parentEventEmitted
-    /\ "ParentEvent" \notin emitted
-    /\ emitted' = emitted \cup {"ParentEvent"}
-    /\ emissionLog' = Append(emissionLog, "ParentEvent")
+    /\ ParentEvent \notin emitted
+    /\ emitted' = emitted \cup {ParentEvent}
+    /\ emissionLog' = Append(emissionLog, ParentEvent)
     /\ traceEdges' =
-         traceEdges \cup {<<e, "ParentEvent">> : e \in joinFrontier}
+         traceEdges \cup {<<e, ParentEvent>> : e \in joinFrontier}
     /\ parentEventEmitted' = TRUE
-    /\ parentFrontier' = {"ParentEvent"}
+    /\ parentFrontier' = {ParentEvent}
     /\ UNCHANGED
          <<pc, overlay, sharedMemory, reads, branchDone, closureUsed,
            forked, forkToken, parentSuspended, parentResumed, resultVector,
@@ -282,17 +284,18 @@ JoinRequiresAllBranches ==
     parentResumed => branchDone = Branches
 
 ForkTokenConsumedOnce ==
-    parentResumed => ~forkToken /\ ~parentSuspended
+    /\ (forkToken <=> (forked /\ ~parentResumed))
+    /\ (parentSuspended <=> forkToken)
+    parentResumed => forked
 
 ResultOrder ==
     parentResumed =>
-        resultVector =
-            [i \in 1..Len(BranchOrder) |-> reads[BranchOrder[i]]]
+        resultVector = [i \in DOMAIN BranchOrder |-> InitialMemory[ReadLoc(BranchOrder[i])]]
 
 CausalOrder ==
     \A b \in Branches:
         /\ (EventOf(b, 1) \in emitted =>
-              <<"F0", EventOf(b, 1)>> \in traceEdges)
+              <<BaseEvent, EventOf(b, 1)>> \in traceEdges)
         /\ (EventOf(b, 2) \in emitted =>
               /\ EventOf(b, 1) \in emitted
               /\ <<EventOf(b, 1), EventOf(b, 2)>> \in traceEdges)
@@ -305,7 +308,10 @@ NoCrossBranchOrder ==
                 /\ <<EventOf(b2, k2), EventOf(b1, k1)>> \notin traceEdges
 
 NoDuplicateEvent ==
-    Cardinality(SeqToSet(emissionLog)) = Len(emissionLog)
+    /\ emitted = {emissionLog[i] : i \in DOMAIN emissionLog}
+    /\ Cardinality(emitted) = Len(emissionLog)
+    /\ \A i, j \in DOMAIN emissionLog:
+          <<emissionLog[i], emissionLog[j]>> \in traceEdges => i < j
 
 NoLinearCaptureDuplication ==
     ~LinearCapture \/ Cardinality(closureUsed) <= 1
@@ -313,13 +319,13 @@ NoLinearCaptureDuplication ==
 ParentFrontierUnion ==
     parentResumed =>
         joinFrontier =
-            IF Branches = {} THEN {"F0"}
+            IF Branches = {} THEN {BaseEvent}
             ELSE UNION {frontier[b] : b \in Branches}
 
 ParentEventAfterJoin ==
     parentEventEmitted =>
         /\ parentResumed
-        /\ \A e \in joinFrontier: <<e, "ParentEvent">> \in traceEdges
+        /\ \A e \in joinFrontier: <<e, ParentEvent>> \in traceEdges
 
 NoParentResumeBeforeFork ==
     parentResumed => forked
