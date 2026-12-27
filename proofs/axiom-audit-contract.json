@@ -398,6 +398,222 @@
         "propext"
       ],
       "role": "finite independent paths with a separated snapshot join"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.write_origin",
+      "axioms": [],
+      "role": "changed delta entries require permission at fork under nonexpanding grants"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive initial grants and local write discipline imply separated deltas"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.Witness.handoff_overlap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive ownership along one hand-off path permits overlapping write histories"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.covers",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "recursive closed-range cuts cover exactly the initial cells"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.disjoint_leaves",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf ranges of a single cut tree are pairwise disjoint"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.unique_index",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a covered cell has only one leaf index"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_keys",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded summed C3 usage excludes two full grants per key"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.repeated_variable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "C3 value typing records repeated demand without enforcing the unit bound"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.support",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a local delta is absent exactly on cells missing from the write log"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.discipline",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "logged stores and grant release satisfy the local write discipline"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf-indexed bounded grants give exclusive access per cell"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.separated_join",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "partitioned fork derives the merge guard and preserves written and untouched cells"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.vmap_capture_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "projected Vmap usage can fit a bound that duplicated closure grants violate"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.alias_witness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded distinct keys alone can grant writes to the same abstract cell"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.strict_order",
+      "axioms": [
+        "propext"
+      ],
+      "role": "frame-local causality is irreflexive and transitive"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.normalize",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "maximal terminal contributions give the normalized fork frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.frontier_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the normalized frontier contains exactly the maximal live occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.covers_live",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the causal past of the frontier including itself is exactly the live carrier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.mixed_witness",
+      "axioms": [
+        "propext"
+      ],
+      "role": "a silent slot and an emitting slot can leave a dominated input in the raw union"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.block_extension",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "both branch block schedules linearly extend frame-local causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.two_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the intersection of the two block orders recovers strict causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.forced_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the live pairs ordered in every linear extension are exactly the causal pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.sibling_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "distinct sibling occurrences exchange order across the two schedules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_live",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "advancing one local counter inserts exactly its next occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_frontier",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "one emission retires only its predecessors from the frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.prefix_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "cuts around any emission in a linear extension differ by one counter increment"
     }
   ]
 }

@@ -127,4 +127,64 @@ theorem snapshot_join_iff (step : State → State → Prop)
 #print axioms K7PL.Proofs.Memory.Snapshot.same_value_write
 #print axioms K7PL.Proofs.Memory.Snapshot.snapshot_join_iff
 
+/-- A fixed fork can relinquish rights but cannot acquire new locations.
+Every new or changed entry requires permission in the pre-state. -/
+structure WriteDiscipline (step : State → State → Prop)
+    (delta : State → Delta Loc Val) (permit : State → Loc → Prop) : Prop where
+  restrict : ∀ {s t}, step s t → ∀ l, permit t l → permit s l
+  record : ∀ {s t}, step s t → ∀ l, delta t l = delta s l ∨ permit s l
+
+variable {step : State → State → Prop} {delta : State → Delta Loc Val}
+    {permit : State → Loc → Prop} {initial final : List State}
+
+/-- A recorded write remains attributable to the fork even after revocation. -/
+theorem write_origin (law : WriteDiscipline step delta permit)
+    {s t : State} (path : MultiStep step s t) (l : Loc) :
+    delta t l = delta s l ∨ permit s l := by
+  induction path with
+  | refl _ => exact .inl rfl
+  | step h _ ih =>
+    cases ih with
+    | inr right => exact .inr (law.restrict h l right)
+    | inl eq => rw [eq]; exact law.record h l
+
+private theorem slot_origin (paths : BranchPaths step initial final)
+    {t : State} (mem : t ∈ final) : ∃ s ∈ initial, MultiStep step s t := by
+  induction paths with
+  | nil => cases mem
+  | cons p _ ih =>
+    cases List.mem_cons.mp mem with
+    | inl eq => exact ⟨_, List.mem_cons_self, eq.symm ▸ p⟩
+    | inr h =>
+      obtain ⟨s, hs, path⟩ := ih h
+      exact ⟨s, List.mem_cons_of_mem _ hs, path⟩
+
+/-- Derive the join guard from initial rights and a local transition law.
+Permissions range over locations in the common snapshot, not syntactic names. -/
+theorem separation_of_fork (law : WriteDiscipline step delta permit)
+    (run : MultiStep (Interleave step) initial final)
+    (empty : ∀ s ∈ initial, ∀ l, delta s l = none)
+    (exclusive : initial.Pairwise (fun s t => ∀ l, permit s l → ¬ permit t l)) :
+    (final.map delta).Pairwise Separate := by
+  have paths := project_branches run
+  clear run
+  induction paths with
+  | nil => exact .nil
+  | cons p ps ih =>
+    obtain ⟨apart, rest⟩ := List.pairwise_cons.mp exclusive
+    rw [List.map_cons]
+    apply List.Pairwise.cons _ (ih (fun s hs => empty s (List.mem_cons_of_mem _ hs)) rest)
+    intro e he l
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp he
+    obtain ⟨s, hs, q⟩ := slot_origin ps ht
+    cases write_origin law p l with
+    | inl h => exact .inl (h.trans (empty _ List.mem_cons_self l))
+    | inr right =>
+      have noRight := apart s hs l right
+      exact .inr (((write_origin law q l).resolve_right noRight).trans
+        (empty s (List.mem_cons_of_mem _ hs) l))
+
+#print axioms K7PL.Proofs.Memory.Snapshot.write_origin
+#print axioms K7PL.Proofs.Memory.Snapshot.separation_of_fork
+
 end K7PL.Proofs.Memory.Snapshot

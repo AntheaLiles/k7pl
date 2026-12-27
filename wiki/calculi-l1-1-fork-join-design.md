@@ -13,7 +13,7 @@ The [checked fragment](calculi-l1-1-transition-system.md#57-candidate-forkjoin-d
 
 This note proposes a small-step refinement of the existing `parallel` and `vmap` macro rules. It is a candidate for analysis and bounded demonstration, not an accepted semantic change, a proof, or a claim that the current memory model is sound.
 
-The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a branch-local post-state; the commentary calls `mu_1` and `mu_2` the two writes with disjoint supports and says their union represents `mu` updated by both, suggesting write deltas. Candidate A therefore separates the two objects: each branch returns a local post-state `mu_i` and an explicit write delta `Delta_i`, with `mu_i = apply(mu_0, Delta_i)`. The join merges the deltas, not the full post-states. This is a candidate formalization, not an established source meaning.
+The proposal is deliberately conditional on the written macro semantics: each branch is evaluated from the same initial arena and an empty branch trace; the resulting branch updates are merged, and the branch traces are combined by partial-order parallel composition. C4 gives two different signals about the branch result `mu_i`: the reduction judgement places it in the arena-state slot, suggesting a branch-local post-state; the union needs disjoint write supports, as the revised C4 commentary explains. Candidate A therefore separates the two objects: each branch returns a local post-state `mu_i` and an explicit write delta `Delta_i`, with `mu_i = apply(mu_0, Delta_i)`. The join merges the deltas, not the full post-states. This is a candidate formalization, not an established source meaning.
 
 ## Candidate A — fork-time snapshot with branch-local write overlays
 
@@ -53,7 +53,7 @@ A join is enabled only if the branch write overlays satisfy the source memory-me
 
 where the write supports of all `Delta_i` are pairwise disjoint. Each `Delta_i` records the locations written and their resulting values, including same-value writes; it must not be reconstructed solely as a difference between `mu_0` and `mu_i`. If disjointness is not derivable from the typing rules, the join rule is not justified; it must not silently overwrite conflicting writes.
 
-The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. With no branches the parent retains the pre-fork frontier. Otherwise take the union of terminal frontiers as predecessors, retaining the inherited frontier for a silent branch. If a frontier must consist only of maximal events, remove dominated predecessors after union. The bounded profiles exercise the empty vector and emitting branches. The mixed silent/emitting case remains open.
+The resulting trace is the pre-fork trace extended by the parallel composition of the branch traces. Every branch inherits `F_0`; branch events remain unordered with respect to other branches unless an explicit causal edge (for example, a message dependency) relates them. With no branches the parent retains the pre-fork frontier. Otherwise take the union of terminal frontiers as predecessors, retaining the inherited frontier for a silent branch. If a frontier must consist only of maximal events, remove dominated predecessors after union. The bounded profiles exercise the empty vector and emitting branches. The [single-frame Lean proof](calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork) covers mixed silent and emitting chains for arbitrary finite lengths. This case is still absent from the bounded profiles.
 
 The join transition is administrative (`int`). It resumes the parent with the pair of branch results for `parallel`, or the vector of results in original index order for `vmap`.
 
@@ -64,7 +64,7 @@ The join transition is administrative (`int`). It resumes the parent with the pa
 3. **Memory isolation:** each branch reads `mu_0 ⊕ Delta_i`; no sibling overlay is visible before join.
 4. **Merge safety:** write domains are pairwise disjoint and the merge preserves all untouched locations from `mu_0`.
 5. **Event identity:** event occurrence identifiers are globally unique across all branches; payload equality does not imply occurrence identity.
-6. **Causal frontier:** all branches inherit the pre-fork frontier; the parent after join inherits the union of branch terminal frontiers.
+6. **Causal frontier:** all branches inherit the pre-fork frontier; the parent after join inherits the maximal elements of the terminal union, retaining the input frontier for zero branches.
 7. **Result order:** `vmap` stores results by input index, independent of branch completion order.
 8. **Failure policy:** the semantics must specify whether one branch failure cancels siblings, waits for them, or is impossible in the typed fragment. No policy is inferred here.
 
@@ -84,13 +84,15 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 - **Interpreter correspondence:** the target time channel linearises events; a proof must show that this sequence is a valid linear extension of the source partial order and does not add semantic causality.
 - **Environment and finality:** external message arrival, branch failure/cancellation, process completion and residual-mailbox policy remain unspecified.
 
+The [single-arena derivation](calculi-l1-1-transition-system.md#58-from-c3-usage-to-cell-level-separation) supplies the initial exclusion and local discipline for one explicit interpretation. Its counterexamples identify the assumptions that cannot be dropped.
+
 ## Required demonstrations
 
 ### Formal obligations
 
-- Prove that well-typed branch overlays have disjoint write domains under explicit H1/H2/H3 premises.
+- Connect H1/H2/H3 and the typing rules to the initial permissions and local step law required by `separation_of_fork`. In particular, account for allocation and any transfer of permissions.
 - Prove that the overlay merge preserves the macro rule's arena result and all untouched locations.
-- Prove that fork inheritance and join frontier union preserve the source partial-order trace.
+- Relate the checked single-frame frontier and linear extensions to source effects. Extend the proof to message dependencies and nested forks.
 - Prove a finite-path refinement from the macro `parallel`/`vmap` rules to the administrative LTS.
 - Prove the `vmap` result order and the legality of sharing its function closure.
 
