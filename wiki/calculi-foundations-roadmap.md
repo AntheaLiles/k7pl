@@ -273,14 +273,30 @@ Both marks below concern scope. Neither asserts a theorem about quantum computat
 ## Process calculi and neighbouring models
 
 ### Join-calculus — constitutive
+
+_Review, lines 305–317._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) cites Fournet and Gonthier and explains reflection.
+[Lean](../proofs/Metatheory/ProcessBoundaries.lean) separates clause coverage for a fixed pair from
+competition between occurrences. Count candidate pairs, record the selected pair and measure atomic removal
+with two results and one tick. Selection and cost remain open.
+
 - [ ] Cite Fournet–Gonthier; explain the cost of exhaustive coverage, matching cost and locality; distinguish join reflection from macro homoiconicity.
 - [ ] **Required demonstration:** exhaustive join example, determinism proof/check, matching-cost measurement and comparison with join receive.
 
 ### Psi-calculi — partial borrowing, instance unproved
+
+_Review, lines 319–331._ The [sort audit](calculi-specification-evidence.md#sort-obligations) checks pointwise guard sorts.
+A collision of roles refutes a shortcut to identifying preorders. It does not refute an instance.
+Test substitution under a binder, restriction and equivariance in the [target](../spec/Spec/C4/MetalanguageSortSystem.lean).
+
 - [x] List instance conditions as verified/in progress/open; do not present the instance as established before verification. See the [sort obligations](calculi-specification-evidence.md#sort-obligations).
 - [ ] **Required demonstration:** mechanised minimal instance and effective inheritance of bisimulation/congruence, or a counterexample to a missing condition.
 
 ### Session calculi — constitutive
+
+_Review, lines 333–345._ [C3](../spec/Spec/C3/ValueConstraints.lean) retains the wait cycle and assumes its simulation.
+[Jacobs](../proofs/Metatheory/SessionDuality.lean) covers finite binary duality. Session preservation remains open.
+Define wait edges independently for sends, joins and timeouts. Test a closed cycle and a wait for external input.
+
 - [x] Cite Honda (1993), Caires–Pfenning (2010) and Wadler (2012).
 - [x] Situate the K7PL encoding on the intuitionistic side without claiming type preservation.
 - [x] Cite Honda–Vasconcelos–Kubo.
@@ -288,60 +304,124 @@ Both marks below concern scope. Neither asserts a theorem about quantum computat
 - [ ] **Required demonstration:** a session fragment where deadlock freedom is inherited by correspondence, plus an example outside the fragment where it is not.
 
 ### Graded sessions — direct neighbour
+
+_Review, lines 347–359._ Separate [grades](../spec/Spec/C3/GradedSystem.lean) from the [message rules](../spec/Spec/C3/TypingRules.lean).
+Compare borrowing one endpoint, splitting uses and replicating a service on the same bounded protocol.
+Check where each system charges a second use and what context remains. Grade placement stays open.
+
 - [ ] Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.
 - [ ] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
 
 ### Multiparty sessions and choreographies — useful contrast
 
+_Review, lines 361–373._ [Annex A](../spec/Spec/AnnexA/ProtocolsSessionsAndDistributedTopology.lean) records a static topology check.
+[C4](../spec/Spec/C4/SystemScale.lean) discusses compatibility. Neither supplies a projection algorithm.
+Project each role, then change membership during recovery and identify which local expectation fails.
+
 The author deferred the delegation choice on 28 December 2026. Compare both variants.
 Exclusion requires a payload restriction, including nested values, and preservation under reduction.
 Controlled linear delegation requires ownership in transit, recovery and an extended name relation.
 The [scope of locality](../spec/Spec/C4/SystemScale.lean) remains open in both cases.
+
 - [ ] Distinguish choreography/orchestration, global types/global states and the three projections; state what projection guarantees and what dynamism/failures prevent; keep delegation explicitly out of scope if that is the choice.
 - [ ] **Required demonstration:** correct projection of a static K7PL protocol and a dynamic counterexample.
 
 ### CCS — direct neighbour
+
+_Review, lines 375–387._ [Hennessy and Milner](../proofs/Metatheory/HennessyMilner.lean) require finite branching per state and label.
+[Milner](../proofs/Metatheory/SilentChoice.lean) exhibits weak equivalence lost under choice on a closed fragment.
+Extending these results to mobile names and K7PL contexts requires a separate argument.
+
 - [x] Name CCS, Hennessy–Milner and Park in the equivalence apparatus; distinguish strong/weak bisimulation and the image-finiteness assumption.
 - [x] **Required demonstration:** modal characterisation of an image-finite fragment and a τ-law example/congruence counterexample. See the [published results and limits](calculi-specification-evidence.md#published-results-and-lean-transcriptions) for the observation relations and closed choice fragment. The K7PL transfer stays open.
 
 ### CSP — useful contrast
+
+_Review, lines 389–401._ [C4](../spec/Spec/C4/ActorScale.lean) contrasts rendezvous and mailboxes.
+Compare two processes with the same traces but different refusals. Hide an internal loop and test divergence.
+State which observations each refinement preserves before comparing the results.
+
 - [ ] Disambiguate process CSP and constraint satisfaction; compare rendezvous/alphabet with session channels, hiding/divergence with CCS/π restriction; distinguish CSP refinement from the three K7PL refinements.
 - [ ] **Required demonstration:** finite profile checked by refinement/model checking and an example involving traces/failures/divergence.
 
 ### Ambient calculi — useful contrast
+
+_Review, lines 403–415._ [Actors](../spec/Spec/C4/ActorScale.lean) contrast movement and opening with local isolation.
+Test whether crossing an [arena boundary](../spec/Spec/C4/MemoryModels.lean) changes location or access rights.
+Identify what a spatial formula observes that the current transition labels omit.
+
 - [ ] Distinguish ambient, ambient authority and arena; compare boundaries/co-capabilities with K7PL capabilities and sorts; state whether an analogue exists.
 - [ ] **Required demonstration:** isolation/boundary-crossing property on a K7PL model, or a counterexample.
 
 ### Fusion calculus — useful contrast
+
+_Review, lines 417–429._ The [session relation](../spec/Spec/C4/MetalanguageSortSystem.lean) indexes corresponding names.
+Test a substitution identifying two names with incompatible usage rights. Check whether the relation
+survives identification and whether the same observation survives in the fusion model.
+
 - [ ] Distinguish Parrow–Victor name fusion from generic fusion; state whether global identification is incompatible with locality/linearity.
 - [ ] **Required demonstration:** small example comparing a single binder/global fusion with K7PL channels, to evaluate concretely substitution-closed hyper-equivalence against the session logical relation indexed by name correspondence.
 
 ### ρ-calculi — four homonyms, out of scope
+
+_Review, lines 431–443._ Check the four uses separately against [local reduction](../spec/Spec/C4/LocalScale.lean).
+An expression that matches a value does not by itself install a rewriting calculus.
+The trigger below concerns only the rewriting interpretation.
+
 - [ ] Do not attribute a unified theory to ρ; disambiguate Niehren–Müller's π subcalculus, Cirstea–Kirchner rewriting, the ρ-cube and reflective ρ in the documents that cite them.
 - [ ] No normative demonstration; produce one only if pattern rewriting becomes normative.
 
 ### τ — action, not an autonomous calculus
+
+_Review, lines 445–457._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) identifies the observation problem for internal steps.
+Compare [operational steps](../spec/Spec/C4/OperationalSemantics.lean) before and after a deadline.
+Test whether hiding a tick changes enabled actions, next-step formulas or observable divergence.
+
 - [ ] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
 - [ ] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
 
 ### Bigraphs — useful contrast
+
+_Review, lines 459–471._ Start with one [system](../spec/Spec/C4/SystemScale.lean) reaction. Vary nesting while preserving links,
+then vary connectivity while preserving nesting. Exhibit the required relative pushout and the induced
+labels before claiming congruence. An architectural diagram alone cannot establish it.
+
 - [ ] Situate place graphs/link graphs, RPOs and derived congruence; distinguish an interpretive framework from an execution foundation.
 - [ ] **Required demonstration:** example where RPO derives a rewriting equivalence, with explicit limits (concrete/abstract, matching).
 
 ### Chemical Abstract Machine (CHAM) — direct neighbour
+
+_Review, lines 473–485._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) relates join definitions to the reflexive machine.
+Replay the competing occurrences above across a membrane. Compare eligible tuples, messages moved
+and the authority to consume them locally. Cost and confinement require distinct observations.
+
 - [ ] Make matching cost explicit as a resource and locality explicit as a K7PL property distinct from pure chemical semantics.
 - [ ] **Required demonstration:** interpret the same join in CHAM and a local K7PL model, with visible cost.
 
 ### Actor model — constitutive
+
+_Review, lines 487–499._ [C4](../spec/Spec/C4/ActorScale.lean) separates Agha and OTP. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
+defines fairness over step classes. Compare first matching receive with a conjunctive guard.
+Test starvation of one occurrence despite repeated clause selection, then track the journal across restart.
+
 - [ ] Separate Hewitt/Agha from industrial Erlang/OTP; state what is adopted from each; define or exclude links, monitors, strategies, supervision trees, restart intensity, selective receive and fault model.
 - [ ] Relate mailbox/replay to Agha's configurations and receptacles; define fairness over transitions.
 - [ ] **Required demonstration:** encode a K7PL actor in asynchronous π under uniqueness/freshness/persistence assumptions, translating clauses and stating fidelity obligations.
 
 ### Nominal calculus — direct neighbour, metatheory
+
+_Review, lines 501–513._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) cites results for binding actions.
+[Value substitution](../proofs/Grades/ValueSubstitution.lean) and [occurrence identity](../proofs/Metatheory/CausalHistory.lean)
+do not establish nominal abstraction. Rename a binder under restriction and check capture and single use together.
+
 - [ ] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
 - [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
 ### Petri nets — direct neighbour, semantic model
+
+_Review, lines 515–527._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) gives an analogy.
+[Occurrence histories](../proofs/Metatheory/CausalHistory.lean) provide cases to compare.
+Find executions with equal final markings and distinct dependencies. Compare the unfolding with both histories.
 
 Dropping the unfolding would lose the comparison of reachable markings and causal histories.
 Revisit with explicit occurrences, binding and freshness. No downgrade approved.
@@ -351,6 +431,10 @@ Revisit with explicit occurrences, binding and freshness. No downgrade approved.
 
 ### Timed and stochastic calculi — direct neighbour
 
+_Review, lines 529–541._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
+give temporal obligations. Test the deadline at its boundary and one tick later.
+Estimate the same workload with explicit rates separately. A measured rate cannot discharge a delay bound.
+
 Dropping PEPA would lose rate-based evaluation. A deadline check cannot replace it.
 Revisit when workload rates and a measurement profile are available. No downgrade approved.
 
@@ -358,6 +442,10 @@ Revisit when workload rates and a measurement profile are available. No downgrad
 - [ ] **Required demonstration:** timed automaton/TCTL for bounded delay and a separate PEPA model for performance estimation.
 
 ### Probabilistic process calculi — useful contrast
+
+_Review, lines 543–555._ [C4](../spec/Spec/C4/SystemScale.lean) discusses sampling and observation.
+Separate random draws from scheduler choices on a symmetric network. For each admitted scheduler,
+identify the measure of runs that never elect a leader. Finite samples cannot settle that quantifier.
 
 Dropping election would lose the almost-sure claim under every scheduler.
 Identify the scheduler class and progress assumptions of the primary source before applying it.
@@ -368,10 +456,16 @@ Restricting the quantifier requires a decision. No downgrade approved.
 
 ## Cross-cutting synthesis and deliverables
 
+_Synthesis, lines 557–565._ The [dependency order](calculi-foundations-execution-plan.md#3-dependencies)
+protects modal logic and encoding work while the kernel is incomplete. The sequencing tick records
+that order only. Check the [conclusion](../spec/Spec/Conclusion.lean) against the three adoption criteria
+and [Annex A](../spec/Spec/AnnexA.lean) against the actual scope of diagnostics.
+A diagnostic alone cannot establish the property it names.
+
 - [ ] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
 - [ ] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.
 - [ ] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
-- [ ] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
+- [x] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
 - [ ] For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link.
 - [x] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.
 - [x] Do not present this PR as a completed implementation: it opens the programme of specification corrections and demonstrations.
