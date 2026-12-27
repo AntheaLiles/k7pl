@@ -36,10 +36,41 @@ la politique de sélection des messages et le canal du temps de K7PL demandent l
 d'observation. Une émission interne sur le fil du temps ne devient pas automatiquement observable
 dans cette comparaison.
 
-Le calcul des systèmes communicants de Milner (CCS) reste à confronter à ce modèle.
-Cette section ne donne ni traduction de CCS ni correspondance entre ses synchronisations et les pas internes.
-Le pas $`\mathsf{int}` de {num "def:lts-k7pl"}[] ne fournit à lui seul aucune loi de bisimulation faible.
-La comparaison devra préciser les pas internes que l'observateur peut ignorer et le traitement de la divergence.
+Le calcul des systèmes communicants de Milner (CCS) {cite "milnerCalculusCommunicatingSystems1980"}[]
+permet de distinguer observation et congruence. Le raccord de ses synchronisations aux pas de K7PL reste ouvert.
+Park emploie la bisimulation pour comparer des expressions régulières par leurs dérivées
+{cite "parkConcurrencyAutomata1981"}[]. Le choix des observations détermine ce que la comparaison préserve.
+
+Une _bisimulation forte_ relie des états dont chaque pas trouve, de l'autre côté, un pas de même étiquette
+vers des états encore reliés. La condition vaut dans les deux sens.
+Pour chaque état et chaque étiquette, l'ensemble des successeurs doit être fini pour appliquer ici
+les théorèmes 2.1 et 2.2 de Hennessy et Milner {cite "hennessyAlgebraicLaws1985"}[].
+Le premier caractérise la plus grande solution de ces conditions par les approximations de profondeur finie.
+Le second identifie cette relation à l'accord sur les formules modales finitaires du chapitre 1.
+Si un successeur ne trouve aucun correspondant à une profondeur donnée, une conjonction finie de tests
+le distingue de tous les candidats. Une modalité existentielle reporte cette distinction sur le pas initial.
+
+Dans le fragment clos étudié par Milner {cite "milnerObservationalCongruence1989"}[], on note $`\tau` le pas
+silencieux et $`\tau^*` une suite finie, éventuellement vide, de tels pas.
+La _bisimulation faible_ permet de répondre à un pas visible $`a` par $`\tau^* a \tau^*` et à $`\tau` par $`\tau^*`.
+Elle exige à nouveau des états reliés à l'arrivée, dans les deux sens.
+Une divergence interne est une suite infinie de pas silencieux. Ces réponses finies ne la préservent pas en général.
+
+L'exemple de Milner, page 230, prend deux actions visibles distinctes $`a` et $`b`.
+Le processus $`0` est inactif, le point préfixe une action et $`+` désigne ici le choix.
+Les processus $`a.0` et $`\tau.a.0` sont faiblement bisimilaires.
+Dans $`\tau.a.0+b.0`, le pas silencieux supprime la possibilité de $`b`.
+Le processus $`a.0+b.0` ne peut pas lui répondre en perdant cette possibilité.
+La bisimilarité faible échoue donc à se conserver sous ce choix.
+
+Pour {num "def:lts-k7pl"}[], assimiler $`\mathsf{int}` à un silence exige de préciser ce que le profil observe.
+Le regroupement des pas peut produire une infinité de successeurs pour une même observation.
+Pour les noms mobiles, Parrow et ses coauteurs traitent les actions liantes et les conjonctions à support fini
+{cite "parrowModalNominal2015"}[].
+Un support fini est un ensemble fini de noms dont la fixation point par point laisse l'objet invariant
+sous les permutations de noms. La conjonction peut avoir une infinité de membres.
+Leurs théorèmes 6 et 9 relient bisimilarité et équivalence logique dans ce cadre.
+Le transfert exige de justifier les renommages qui préservent l'identité des occurrences et les gardes de jonction.
 
 Les calculs psi triés {cite "borgstromSortedSemanticFramework2016"}[] fournissent un cadre pour étudier
 les sortes. K7PL en reprend les compatibilités de noms ({num "tab:capacites"}[]). La fonction de

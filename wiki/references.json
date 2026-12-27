@@ -2174,6 +2174,31 @@
    "urldate": "2025-05-15",
    "volume": "11"
   },
+  "cardelliMobileAmbients2000": {
+   "date": "2000-06-06",
+   "doi": "10.1016/S0304-3975(99)00231-5",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "1",
+   "pages": "177--213",
+   "persons": {
+    "author": [
+     {
+      "first": "Luca",
+      "last": "Cardelli",
+      "lineage": ""
+     },
+     {
+      "first": "Andrew D.",
+      "last": "Gordon",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Mobile Ambients",
+   "type": "article",
+   "volume": "240"
+  },
   "carlstromWheelsDivisionZero2004": {
    "date": "2004",
    "doi": "10.1017/S0960129503004110",
@@ -6543,6 +6568,25 @@
    "urldate": "2025-05-07",
    "volume": "5"
   },
+  "milnerCalculusCommunicatingSystems1980": {
+   "date": "1980",
+   "doi": "10.1007/3-540-10235-3",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "A Calculus of Communicating Systems",
+   "type": "book",
+   "volume": "92"
+  },
   "milnerCalculusMobileProcessesI1992": {
    "date": "1992",
    "doi": "10.1016/0890-5401(92)90008-4",
@@ -6622,6 +6666,26 @@
    "title": "Functions as Processes",
    "type": "article",
    "volume": "2"
+  },
+  "milnerObservationalCongruence1989": {
+   "date": "1989",
+   "doi": "10.1016/0890-5401(89)90070-9",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "2",
+   "pages": "227--247",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Complete Axiomatisation for Observational Congruence of Finite-State Behaviors",
+   "type": "article",
+   "volume": "81"
   },
   "moggiNotionsComputationMonads1991": {
    "date": "1991",
@@ -7119,6 +7183,66 @@
    "title": "{{λμ}}-Calculus: An Algorithmic Interpretation of Classical Natural Deduction",
    "type": "inproceedings",
    "volume": "624"
+  },
+  "parkConcurrencyAutomata1981": {
+   "date": "1981-01",
+   "institution": "University of Warwick, Department of Computer Science",
+   "langid": "english",
+   "number": "35",
+   "persons": {
+    "author": [
+     {
+      "first": "David",
+      "last": "Park",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Theory of Computation Report",
+   "title": "Concurrency and Automata on Infinite Sequences",
+   "type": "report",
+   "url": "https://wrap.warwick.ac.uk/id/eprint/47224/1/WRAP_Park_cs-rr-035.pdf"
+  },
+  "parrowModalNominal2015": {
+   "booktitle": "26th International Conference on Concurrency Theory (CONCUR 2015)",
+   "date": "2015",
+   "doi": "10.4230/LIPIcs.CONCUR.2015.198",
+   "langid": "english",
+   "pages": "198--211",
+   "persons": {
+    "author": [
+     {
+      "first": "Joachim",
+      "last": "Parrow",
+      "lineage": ""
+     },
+     {
+      "first": "Johannes",
+      "last": "Borgström",
+      "lineage": ""
+     },
+     {
+      "first": "Lars-Henrik",
+      "last": "Eriksson",
+      "lineage": ""
+     },
+     {
+      "first": "Ramūnas",
+      "last": "Gutkovas",
+      "lineage": ""
+     },
+     {
+      "first": "Tjark",
+      "last": "Weber",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+   "series": "Leibniz International Proceedings in Informatics",
+   "title": "Modal Logics for Nominal Transition Systems",
+   "type": "inproceedings",
+   "volume": "42"
   },
   "pattersonNext700Compiler": {
    "date": "2019-07-26",
