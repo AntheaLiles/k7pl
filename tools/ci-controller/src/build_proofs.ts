@@ -113,6 +113,17 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Memory.Snapshot.write_origin",
   "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
   "K7PL.Proofs.Memory.Snapshot.Witness.handoff_overlap",
+  "K7PL.Proofs.Structural.Arena.covers",
+  "K7PL.Proofs.Structural.Arena.disjoint_leaves",
+  "K7PL.Proofs.Structural.Arena.unique_index",
+  "K7PL.Proofs.Memory.Partitioned.exclusive_keys",
+  "K7PL.Proofs.Memory.Partitioned.repeated_variable",
+  "K7PL.Proofs.Memory.Partitioned.support",
+  "K7PL.Proofs.Memory.Partitioned.discipline",
+  "K7PL.Proofs.Memory.Partitioned.exclusive_cells",
+  "K7PL.Proofs.Memory.Partitioned.separated_join",
+  "K7PL.Proofs.Memory.Partitioned.Examples.vmap_capture_gap",
+  "K7PL.Proofs.Memory.Partitioned.Examples.alias_witness",
 ] as const;
 
 /**

@@ -23,6 +23,8 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Added
 
+- PR #352 verifies separation and merge for a partitioned arena with bounded C3 usages. Lean witnesses cover duplicate demand, aliasing between distinct keys and replicated closure grants.
+
 - PR #352 adds Lean proofs for finite independent branch paths and disjoint snapshot joins. The TLA-08 companion now checks local reads and detects stuck prefixes before the parent continuation. The C4 typing and trace obligations remain open.
 
 - `lexicon/`, the home of every K file (owner decision of 2026-10-26): `lexicon/lexemes/` for the lemmas of the language, `lexicon/syntax/` for structure rules and syntactic sugar, `lexicon/models/` for the non-normative K7OS model. The `K` blocks of the specification display these files; `lake exe spec` refuses a K file that no block displays, and `lakefile.lean` makes `Spec` depend on `lexicon/` (`input_dir`).

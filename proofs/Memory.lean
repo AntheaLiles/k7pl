@@ -4,3 +4,5 @@ import Memory.CapabilityOwnership
 import Memory.EntityRef
 import Memory.SnapshotJoin
 import Memory.SnapshotWitness
+import Memory.PartitionedFork
+import Memory.PartitionedForkExamples

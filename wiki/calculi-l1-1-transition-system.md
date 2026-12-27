@@ -170,9 +170,30 @@ In the Lean fragment, `WriteDiscipline` allows revocation. A step may only shrin
 
 These are sufficient conditions for a fixed snapshot. They do not model permission transfer between siblings or fresh locations outside the fork's initial grants. The Lean [hand-off witness](../proofs/Memory/SnapshotWitness.lean) checks three steps on a single cell. The first owner writes and releases, the other branch acquires, then writes and releases. Every state of this path has at most one owner and every change is authorized. Both deltas nevertheless contain the cell. The unrestricted acquisition rule admits other schedules, so exclusivity is asserted only along the exhibited path. A positive control removes acquisition and applies the separation theorem.
 
-An unchanged delta cannot detect a second write of the same value to an already recorded cell. Source instrumentation must record the first write even when it stores the base value. The local law constrains recorded changes, so proving faithfulness to actual write actions remains essential.
+An unchanged delta cannot detect a second write of the same value to an already recorded cell. Source instrumentation must record the first write even when it stores the base value. The local law constrains recorded changes. Section 5.8 supplies a candidate log for this obligation.
 
 **Bounded evidence.** The [TLA-08 companion](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension) separately checks three finite positive cases and five negative controls. Its agreement with the Lean model has no mechanised proof.
+
+### 5.8 From C3 usage to cell-level separation
+
+**Question.** Which part of the disjoint-write premise follows from a finite sequence of cuts and the actual usage addition in C3? The following derivation is for one already issued arena. It does not derive unique root issuance.
+
+| Obligation | Evidence | Remaining premise |
+|---|---|---|
+| A cut replaces its parent without gaps or overlaps | [ArenaPartition](../proofs/Structural/ArenaPartition.lean) uses the implementation's closed natural-number ranges. Induction proves coverage, pairwise disjointness and uniqueness of the leaf index for any covered cell. | The resource embedding must give one root, retain no parent binding and map abstract cell indices faithfully to memory. |
+| Two branches cannot both own a full grant at a key | [PartitionedFork](../proofs/Memory/PartitionedFork.lean) folds the actual `EffectiveKernel.addContext` over the branch contexts. Nonnegative usages and a total of at most one exclude two unit uses. | Each leaf is one key. Only usage exactly one authorizes a write. Derive these premises from the full grade and environment rules. |
+| Granted writes remain attributable to their initial slot | `Step.store` checks the cell and prepends an entry. `Step.release` erases a full grant using `eraseContext` without changing the log. The newest entry wins and `support` characterizes absence by the entire history. | This is candidate instrumentation. Relate each actual source mutation and resource transition to these actions. |
+| A merge preserves writes and untouched cells | `separated_join` derives the separation guard for every finite interleaving from empty logs, then applies `fold_merged`. | This is a safety property of prefixes. An operational join still requires completion of every slot. |
+
+**Checks against overclaiming.**
+
+- `repeated_variable` uses the actual `ValueTyping.var` and `ValueTyping.pair` constructors. The pair of two occurrences of one variable is derivable with their summed context. The same two singleton contexts violate the bound. Recording demand and checking it against available rights are separate operations. The kernel's value grammar has no capability constructor, so the example does not type two live writers.
+- [The alias witness](../proofs/Memory/PartitionedForkExamples.lean) assigns different keys to the closed intervals [0,1] and [1,1]. Each key is used once, but both grant cell 1. No valid partition has these leaves. The positive run instead uses [0,0] and [1,1], writes in reverse slot order, restores the first cell's base value, and releases its grant before merging.
+- `vmap_capture_gap` checks the projection of the displayed `Vmap` conclusion for any length of at least two. A singleton function context plus a scaled zero input fits the bound. Replicating that singleton grant across all invocations does not. This says nothing about whether an actual thunk may capture the grant. That depends on the missing source derivation for sharing.
+
+**Reproduction.** In the pinned Lean 4.34.0 proof workspace run `lake build Memory.PartitionedForkExamples`. The maintained domain build includes both new roots. The complete CI audit checks every named result against `proofs/axiom-audit-contract.json`.
+
+**Source boundary.** The conclusions use the projection in [EffectiveKernel](../spec/Spec/C3/EffectiveKernel.lean), the [Slice and Par rules](../spec/Spec/C3/TypingRules.lean) and the [spatial safety obligations](../spec/Spec/C4/MemoryModels.lean). Neither `ContextComposition` nor the operator used by `Slice` has been identified with addition. No theorem here establishes physical non-aliasing, read/write independence, admissibility of a shared closure, or correctness of the global event trace.
 
 ## 6. Open obligations — L1.1 is not closed
 

@@ -84,6 +84,8 @@ The source macro step must be implementable by a finite LTS path. Conversely, ev
 - **Interpreter correspondence:** the target time channel linearises events; a proof must show that this sequence is a valid linear extension of the source partial order and does not add semantic causality.
 - **Environment and finality:** external message arrival, branch failure/cancellation, process completion and residual-mailbox policy remain unspecified.
 
+The [single-arena derivation](calculi-l1-1-transition-system.md#58-from-c3-usage-to-cell-level-separation) supplies the initial exclusion and local discipline for one explicit interpretation. Its counterexamples identify the assumptions that cannot be dropped.
+
 ## Required demonstrations
 
 ### Formal obligations

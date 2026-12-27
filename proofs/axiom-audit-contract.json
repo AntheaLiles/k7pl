@@ -419,6 +419,101 @@
         "propext"
       ],
       "role": "exclusive ownership along one hand-off path permits overlapping write histories"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.covers",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "recursive closed-range cuts cover exactly the initial cells"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.disjoint_leaves",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf ranges of a single cut tree are pairwise disjoint"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.unique_index",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a covered cell has only one leaf index"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_keys",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded summed C3 usage excludes two full grants per key"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.repeated_variable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "C3 value typing records repeated demand without enforcing the unit bound"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.support",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a local delta is absent exactly on cells missing from the write log"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.discipline",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "logged stores and grant release satisfy the local write discipline"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf-indexed bounded grants give exclusive access per cell"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.separated_join",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "partitioned fork derives the merge guard and preserves written and untouched cells"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.vmap_capture_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "projected Vmap usage can fit a bound that duplicated closure grants violate"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.alias_witness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded distinct keys alone can grant writes to the same abstract cell"
     }
   ]
 }

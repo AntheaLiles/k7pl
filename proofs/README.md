@@ -8,8 +8,8 @@ organised by theoretical domain, not by the language name:
 
 - `Grades/`: usage intervals, specification/implementation grade correspondence,
   the implementation's structural modes, and its `ℕ∞` budget contract.
-- `Structural/`: separation properties over the implementation's actual finite memory ranges.
-- `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation, and a candidate snapshot merge for separated writes.
+- `Structural/`: separation properties over the implementation's actual finite memory ranges, including exact coverage of a recursively partitioned arena.
+- `Memory/`: linear capability-ownership invariants and generation-based entity-reference invalidation, and a candidate snapshot merge for separated writes, and its specialization to bounded C3 usages and a log of writes.
 - `Metatheory/`: generic multi-step closure, invariant preservation and finite interleavings of independent branches.
 
 The root modules `Grades.lean`, `Structural.lean`, `Memory.lean` and

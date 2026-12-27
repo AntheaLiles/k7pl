@@ -62,13 +62,16 @@ Instance du lemme de capacité (chapitre 2, §{num "sec:c2-six-schemas-de-metath
 diagonale interdit de _dupliquer_ une capacité donnée ; elle n'interdit pas d'en _introduire deux_ pour la même région,
 et c'est (H1) qui l'exclut, (H2) ramenant la disjonction des régions à celle des intervalles. Sans (H1), une primitive
 `alloc_range` non linéaire en son arène produirait deux capacités distinctes pour la même région : le théorème tiendrait
-pour chacune et tomberait pour le couple. Celle-ci vit dans le fragment linéaire strict de _C_, lequel ne porte par
-construction aucun morphisme de duplication $`A \to A \otimes A`. C'est l'_addition_ des contextes qui porte la
-disjonction, et c'est ce que la règle {sc}[Par] donne : une capacité de grade $`1` présente dans $`\Delta_1 + \Delta_2`
-y est présente une seule fois, la somme des grades valant $`1` et non $`2`. Sa consommation par $`t_1` la retire donc
-structurellement de $`\Delta_2`, et le raisonnement vaut sur le multi-ensemble entier par associativité de l'addition.
-Sans elle dans son propre contexte de typage, $`t_2` ne peut construire aucun terme bien typé opérant sur $`r` :
-l'absence se lit sur la dérivation, sans analyse supplémentaire.
+pour chacune et tomberait pour le couple.
+
+Considérons le cas d'une seule arène découpée avant la fourche. Supposons qu'à chaque segment final corresponde
+une seule liaison, que la somme des usages de cette liaison dans les branches soit au plus $`1` et qu'écrire
+exige un usage entier de $`1`. Une même liaison ne peut alors autoriser deux branches à écrire, car leur somme
+serait au moins $`2`. La disjonction des segments exclut le cas de deux liaisons différentes sur une même cellule.
+Si les droits de chaque branche ne peuvent ensuite que décroître et si toute écriture exige le droit correspondant,
+une induction sur les pas de chaque branche ramène toute écriture à un droit détenu lors de la fourche. On obtient
+ainsi la disjonction des supports d'écriture. La règle {sc}[Par] donne la somme des contextes. Il reste à dériver
+la borne, la correspondance avec les segments et la discipline des pas à partir du système de types.
 :::
 
 :::note
@@ -87,22 +90,19 @@ de la grammaire à $`\mathsf{WriteCap}(r)`, à préciser quelle transition exige
 deux branches ne peuvent obtenir ce droit sur la même cellule pendant la fourche.
 :::
 ::::
-Une hypothèse porte tout, et elle n'est pas gratuite : (H3). Les deux autres sont des lemmes sur la règle d'introduction
-; la « région » s'y entend comme une discipline de portée, que le polymorphisme paramétrique ordinaire suffit à définir.
-C'est le sens unique d'imbrication des délimiteurs qui tient l'hypothèse ; ce théorème dit ce qui casse dans l'autre
-sens. La preuve suppose les deux contextes disjoints, ce que $`\Gamma_1 \otimes \Gamma_2` écrit mais ne garantit pas par
-lui-même dès que les fragments s'imbriquent. La couche 3 admet la contraction ; si une valeur cartésienne pouvait
-capturer une capacité linéaire, la duplication licite en couche 3 dupliquerait une ressource qui ne doit pas l'être, et
+L'hypothèse H3 concerne l'imbrication des fragments. Même sous H1 et H2, la preuve doit exclure qu'une capacité
+passe dans un contexte où sa duplication est licite. La couche 3 admet la contraction. Si une valeur cartésienne
+pouvait capturer une capacité linéaire, sa duplication en couche 3 dupliquerait la ressource et
 l'énoncé tomberait. La logique adjointe donne le contre-exemple sous forme courte et la parade avec : c'est la
 déclaration d'indépendance entre modes, sans laquelle la contraction du mode le plus permissif fuit vers le mode le plus
 contraint {cite "PCPR18AdjointLogic"}[]. Le chapitre 5 (§{num "sec:c5-s-expressions-universelles"}[]) justifie le sens
 unique d'imbrication des délimiteurs par l'inclusion des contextes ; ce qu'il ne montre pas est ce qui casse dans
 l'autre sens, et c'est ce théorème.
 
-S'il tient, l'absence de course à la donnée exigée par P4 et la sûreté mémoire exigée par P3 cessent d'être des
-propriétés à vérifier sur le langage : ce sont deux lectures de l'absence de diagonale dans _C_. S'il tombe (si la
-déclaration d'indépendance entre modes n'était pas tenable), un mécanisme d'exécution deviendrait requis pour interdire
-la mutation concurrente, c'est-à-dire ce que le postulat d'autonomie physique refuse.
+La disjonction des écritures ne règle pas à elle seule les conflits entre une lecture et une écriture. Pour en
+déduire l'absence de course exigée par P4, il faut préciser quelles écritures une lecture peut observer pendant la
+fourche et justifier cette politique dans l'implantation. La sûreté mémoire de P3 demande en outre que les accès
+portent sur des régions encore vivantes.
 
 ::::proposition (label := "thm:introduction_unique") (level := "langage") (role := "proposition") (state := "under-review") (evidence := "proofsketch") (scope := "memory-safety")
 :::title
@@ -121,20 +121,15 @@ cycle ; (c) la construction d'une arène termine.
 
 :::proofsketch
 Les trois conséquences sont une seule loi lue sur trois objets. La consommation linéaire de l'objet découpé interdit
-d'en tirer deux capacités ; la décroissance stricte de l'indice interdit qu'une capacité redevienne l'ancêtre de la
+de le découper une seconde fois. La décroissance stricte de l'indice interdit qu'une capacité redevienne l'ancêtre de la
 région qui la porte, d'où l'absence de cycle ; elle est enfin la mesure qui fonde la terminaison des catamorphismes
-(chapitre 3, §{num "sec:c3-le-systeme-gradue"}[]). Le lemme de portée (H2) se démontre : deux segments $`[a,b]` et
-$`[c,d]` d'une même arène sont disjoints exactement lorsque $`b < c` ou $`d < a`, formule de l'arithmétique linéaire que
-le solveur décharge ; des cellules d'indices distincts étant des régions distinctes, deux capacités de $`\mathsf{Range}`
-disjoints ne dénotent pas la même région. L'unicité (H1) se lit sur la règle {sc}[Slice] (§{num "sec:g-regles"}[]) : une
-capacité sur un segment ne naît que de l'élimination de l'arène, linéaire en l'arène, ou de la découpe d'une capacité
-détenue, qui la consomme ; par induction sur la dérivation, deux capacités sur un même segment en contexte clos
-exigeraient deux consommations de la même ressource linéaire, impossible sans diagonale. Une _région_ est un segment
-d'arène vu comme discipline de portée : le segment $`\rho` dénoté par un type $`\mathsf{Cap}\;\rho`, valide tant que la
-capacité n'est pas consommée, sans notion de durée de vie séparée. Le polymorphisme paramétrique ordinaire suffit à la
-définir, la portée étant celle de l'indice $`\rho`. L'élimination de l'arène, exception déclarée du jeu de règles, reste
-une hypothèse de module (`docs/suivi/hypotheses-de-module.md`) : (H1) vaut _sous l'hypothèse que l'allocation est
-linéaire en l'arène_, que le modèle mémoire de la section suivante établit pour son propre compte.
+(chapitre 3, §{num "sec:c3-le-systeme-gradue"}[]). Pour la découpe, deux sous-intervalles fermés d'une même arène
+sont disjoints lorsque la dernière cellule de l'un précède strictement la première de l'autre. Si l'on part
+d'une capacité unique et que {sc}[Slice]
+(§{num "sec:g-regles"}[]) la remplace à chaque découpe par deux capacités sur des segments disjoints qui la
+recouvrent, aucune cellule ne relève de deux feuilles de cet arbre. Il faut encore montrer que l'arbre décrit
+toutes les capacités vivantes et que les indices de cellules décrivent fidèlement les emplacements accessibles.
+La linéarité de l'élimination de l'arène est nécessaire pour exclure deux racines sur les mêmes cellules.
 :::
 
 :::note

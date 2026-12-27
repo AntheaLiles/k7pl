@@ -1237,10 +1237,9 @@ l'abaissement, laquelle est une propriété du compilateur et non du système de
 ici_, et le dit : la transcription en assistant de preuve devra la poser depuis le chapitre 4, ou l'admettre comme
 paramètre.
 
-La découpe d'une capacité d'écriture est en revanche une règle du noyau, et c'est elle qui porte l'unicité
-d'introduction. Une capacité $`\mathsf{Cap}\;\rho` sur un segment $`\rho` d'une arène ne s'obtient que de deux façons :
-de l'élimination de l'arène, l'exception déclarée ci-dessus, qui fournit la capacité sur la région entière, ou de la
-découpe d'une capacité déjà détenue.
+La règle {sc}[Slice] décrit la découpe d'une capacité déjà détenue. Deux origines sont prévues pour une capacité
+$`\mathsf{Cap}\;\rho` sur un segment $`\rho`. L'élimination de l'arène devrait fournir la capacité initiale sur la
+région entière. Chaque découpe ultérieure remplace une capacité par deux capacités sur des segments disjoints.
 
 ::::formula (label := "eq:regle-slice") (kind := "equation")
 ```
@@ -1255,11 +1254,15 @@ condition $`\rho = \rho_1 \uplus \rho_2` est de l'arithmétique d'intervalles, q
 :::
 ::::
 
-Les grades des liaisons $`x` et $`y` sont $`\mathbf{1}` : la capacité reçue est consommée, non copiée, et rien dans la
-règle ne laisse subsister $`v` après la découpe. Il en résulte que, dans un contexte clos, une capacité sur un segment
-est dérivable au plus une fois, ce qui est l'hypothèse (H1) du théorème {num "thm:surete_spatiale"}[] : l'unique source
-de capacité initiale est l'élimination de l'arène, linéaire en l'arène, et {sc}[Slice] ne fait que partager ce qu'elle a
-donné.
+Les grades de $`x` et $`y` valent $`\mathbf{1}`. Si l'on part d'une seule capacité sur un intervalle fermé et si
+chaque découpe remplace le parent par deux sous-intervalles non vides, disjoints et contigus qui le couvrent,
+chaque cellule appartient à une seule feuille après un nombre fini de découpes. En effet, à chaque découpe,
+une cellule du parent passe dans un seul enfant et les autres cellules gardent leur feuille.
+
+Cet argument suppose une racine unique. Il reste à établir que l'élimination de l'arène ne peut en produire deux
+sur les mêmes cellules et que le contexte de la suite ne conserve aucun autre accès en écriture au parent.
+L'hypothèse H1 du théorème {num "thm:surete_spatiale"}[] reste donc ouverte. Il faut aussi relier la composition
+$`\boxtimes_{\mathbf{1}}` de {sc}[Slice] à l'addition de {sc}[Par] pour transporter cette propriété aux branches.
 
 ## Le parallélisme de couche 3
 %%%
@@ -1316,6 +1319,13 @@ Trois remarques, et la troisième est le résultat.
 La première est que {sc}[Par] compose ses contextes par l'_addition_, exactement comme la règle de la paire. Rien n'est
 inventé : la règle existait pour les valeurs, elle est étendue aux calculs.
 
+Pour une liaison d'écriture, l'addition enregistre deux usages unitaires par la somme $`1 + 1`. Leur exclusion
+demande une borne d'admissibilité de $`1` sur la somme et la justification qu'une écriture requiert bien une unité
+entière. Même avec cette borne, deux liaisons distinctes pourraient désigner la même cellule. Il faut donc relier
+les noms de capacités aux segments effectivement attribués. Enfin, si un droit passe d'une branche à l'autre après
+une écriture, l'exclusivité à chaque instant peut subsister alors que les deux branches ont écrit la même cellule.
+Une jointure par union disjointe doit exclure aussi ce chevauchement des écritures passées.
+
 La deuxième est que {sc}[Par] _n'est pas_ la conjonction additive, et les confondre serait l'erreur. La conjonction
 additive partage son contexte parce qu'une seule branche s'exécutera ; {sc}[Par] l'additionne parce que les deux
 s'exécutent. C'est la différence entre le choix et la coexistence de ressources, et elle se lit sur la composition des
@@ -1325,6 +1335,13 @@ La troisième est que _la profondeur de $`\mathsf{vmap}` ne dépend pas de $`n`_
 type plutôt que promise par le compilateur : appliquer une fonction à un vecteur de longueur $`n` coûte $`n` fois son
 travail et une seule fois sa profondeur. Un programme qui l'écrit dit qu'il est vectorisable, et le vérificateur le
 tient.
+
+La profondeur annoncée par {sc}[Vmap] et le partage de la fonction posent deux questions distinctes. Supposons
+que le contexte de la fonction porte un usage unitaire sur une liaison et que celui du vecteur soit nul. La
+conclusion de {sc}[Vmap] compte une unité sur cette liaison pour toute longueur. En donner une à chacune des
+$`n` invocations dépasserait la borne de $`1` dès que $`n \geq 2`. Ce calcul ne montre pas qu'une telle capture
+est typable. Les règles {sc}[Th] et {sc}[Fo] conservent le contexte dans leurs schémas. Il faut encore justifier
+le partage de la fonction ou établir que son environnement ne contient aucun droit d'écriture à répliquer.
 
 ::::theorem (label := "thm:determinisme_parallele") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title

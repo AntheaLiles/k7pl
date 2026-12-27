@@ -14,6 +14,8 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- Chapitres 3 et 4, PR #352. Les commentaires de `Slice`, `Par` et `Vmap` distinguent l’unicité de la capacité initiale, la séparation des cellules, la borne d’usage et le partage des captures. Les règles affichées et les états de preuve sont inchangés.
+
 - Chapitre 4, PR #352. La lecture des règles de fourche et jointure distingue l’état final et les écritures de chaque branche. La note de sûreté spatiale précise pourquoi le type d’une fonction ne suffit pas à prouver la détention d’une capacité.
 
 - Passe rédactionnelle de la spécification (PR #334, pré-audit du 1er novembre 2026, lots arbitrés par l'autrice) : un résumé de l'ouvrage en tête de la spécification (`Spec.lean`), sur les trois exigences fondatrices (performance bas niveau native et parallèle ; sûreté de la mémoire sans ramasse-miettes ni comptage de références ; résilience), la vérification formelle y étant un moyen et non une exigence.
