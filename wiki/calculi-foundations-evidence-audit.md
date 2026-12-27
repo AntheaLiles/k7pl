@@ -83,6 +83,26 @@ The memory-safety dependency is also open. `thm:surete_spatiale` assumes H1 (uni
 
 **Consequence:** do not treat disjoint write regions or the absence of algebraic effects as a proof of read/write independence. The fork/join design must discharge H1/H2/H3 and the context-composition obligations, or explicitly preserve branch-local snapshots until an equivalence is proved.
 
+### 2.8 Reading the revised passages
+
+These are editorial choices for K7PL. The statements and their limits belong to the cited passages.
+The initial equation in §2.1 now combines a proposed embedding with a separate property transport target.
+[C1](../spec/Spec/C1/GerminalAxiomatics.lean) uses Church (1936) for effective definability.
+The 1932 postulates added on the branch concerned a different question and have been withdrawn from that argument.
+
+| Passage | Reason for the disposition of the initial anchoring proposal |
+| --- | --- |
+| [C1, functional and concurrent foundations](../spec/Spec/C1/GerminalAxiomatics.lean) | Keep the founders with the three roles. Place technical citations where the relevant construction is introduced, so a historical citation cannot stand in for its hypotheses. |
+| [C6, property logic](../spec/Spec/C6/VerificationAndTestStrategies.lean) | Name the propositional modal μ-calculus and state safety, liveness and starvation formulas. Selection of runtime observations remains open. |
+| C6, automata | Use Wilke's two steps to distinguish acceptance and parity winning. Transfer from the pointed model to K7PL is outstanding. |
+| [C3, temporal typing](../spec/Spec/C3/TypingRules.lean) | Connect permanence and eventuality to ν and μ on paths. A type describing availability still needs an interpretation as a state predicate. |
+| C3, delay | Keep next discrete in the bounded schedules of layers 1 and 2. This does not decide the interpretation of a future continuous clock. |
+| C1, linearity note | Keep the quantum boundary local. Control of copying supplies no quantum dynamics. |
+| [C2, operations and handlers](../spec/Spec/C2/AlgebrasCoalgebrasAndFixedPoints.lean) | Cite Plotkin and Power (2003) for generic effects, distinguishing the [earlier account](https://homepages.inf.ed.ac.uk/gdp/publications/sem_alg_ops.pdf) from the result used. Cite Plotkin and Pretnar (2009) separately for handlers. |
+| C1 and C3, CBPV | Cite Levy (1999) for the value/computation split. No result specific to the later book is being imported here. |
+| [C4, translation](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and C1 | Use Gorla where each criterion can be assessed. Keep Janin and Walukiewicz for expressive completeness. No separate Walukiewicz result is invoked for this comparison. |
+| C1, notation | Distinguish Π from π and disambiguate μ at its uses. The protocol binder still needs a representation and a guard. |
+
 ## 3. Lot-by-lot actual work
 
 ### L1 — Transition semantics and property logic
@@ -171,4 +191,4 @@ Every claim must identify its exact source passage, the primary publication resu
 
 ## 6. Follow-up against the specification
 
-The [claim matrix](calculi-specification-evidence.md) supersedes the baseline for the passages revised in C1, C3, C4, C6 and C7. Gorla (2010) and Bancilhon and Ramakrishnan (1986) are now cited and the generated bibliography follows the canonical JSON. The positive call-graph case has synthetic operation counts, without runtime claims for K7PL. The interpreter statement now specifies the direction of the conditional implication. Its proof remains under review.
+The [claim matrix](calculi-specification-evidence.md) supersedes the baseline for the passages revised in C1, C2, C3, C4, C6 and C7. Gorla (2010) and Bancilhon and Ramakrishnan (1986) are now cited and the generated bibliography follows the canonical JSON. The positive call-graph case has synthetic operation counts, without runtime claims for K7PL. C6 retains interpreter fidelity as a target. Its conditional forward argument does not establish that target.
