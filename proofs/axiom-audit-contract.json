@@ -870,6 +870,33 @@
         "propext"
       ],
       "role": "Jacobs (2022), section 4, p. 23:10: finite binary GV duality reverses the encoded arrow"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.greatest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Theorem 2.1: greatest solution of the matching equation under image-finiteness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.bounded",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Appendix A, Theorem 2.2: agreement at each finite modal depth"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.characterization",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Theorem 2.2: observational equivalence iff agreement on all finitary formulas under image-finiteness"
     }
   ]
 }

@@ -26,6 +26,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 
 | Source and locator | Boundary for sedimentation | Lean 4 |
 | --- | --- | --- |
+| [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
+| Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Tarski, Thm 1](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf), (1)–(4) and (5) | Greatest and least fixed points for a monotone endomap of a complete lattice. | [Tarski.greatest and Tarski.least](../proofs/Metatheory/Tarski.lean) |
 | Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
@@ -73,6 +75,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | C4 actor encapsulation, reactive progress, isolation | [Agha and Varela](https://osl.cs.illinois.edu/media/papers/agha-2004-worldwide_computing_middleware.pdf) separate state and messaging. [Strong progress](https://www.cs.cmu.edu/~fp/papers/progress20.pdf) uses validity on circular proofs. | A transfer respecting mailboxes, failure, private arenas and environmental inputs. |
 | C4 `thm:determinisme_rejeu`, partial orders and SPSC | [Replay with partial-order dependencies](https://www.pnnl.gov/publications/scalable-replay-partial-order-dependencies-message-logging-fault-tolerance) and [SPSC queues](https://arxiv.org/abs/1012.1824) address different mechanisms. | Combine admissible tuple selection, atomic removal across rings, memory visibility and a bound on search. |
 | C3 `Slice`/`Par` and C4 `thm:surete_spatiale`, fractional permissions and splitting | [Bornat et al.](https://www.eis.mdx.ac.uk/staffpages/r_bornat/papers/fractional_permissions.pdf) separate concurrent reads from exclusive mutation. | Relate unique root issuance, permission composition and historical write supports. Existing snapshots are experiments. |
+| C4 labels and C6 modal tests | Hennessy and Milner require finite images per observation. | Check this for each observation after projecting away fresh names and grouping internal steps. A finite set of rules does not bound the number of distinct successors. Watch for a nominal treatment compatible with occurrence identity. |
 | C6 modal transport, alternation and fairness | Wilke and Lamport above treat different models. | A transition-to-state interpretation that preserves the selected properties, action identity and fair paths despite silent steps. |
 | C7 `thm:terminaison_strates`, stratification and semi-naïve evaluation | [Apt, Blair and Walker](https://ir.cwi.nl/pub/10404/10404D.pdf) treat stratified programs. | Connect their model to layer 3 finite height, layer 2 requests and layer 1 disjoint column access. |
 
@@ -103,7 +106,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner)
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
