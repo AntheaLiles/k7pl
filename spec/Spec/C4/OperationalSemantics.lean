@@ -594,11 +594,13 @@ La quantité que cet énoncé fait décroître décide d'une question qu'on croi
 
 ::::theorem (label := "thm:progres") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "operational-semantics")
 :::title
-progrès
+progrès local d'un calcul clos
 :::
 
 :::statement +titled
-Un calcul bien typé qui n'est pas terminal avance, et le pool avec lui
+Un calcul clos bien typé et non terminal avance sous les hypothèses suivantes
+
+On suppose chaque opération à effet totale sur ses arguments bien typés et l'arène conforme à l'abaissement.
 
 Soit $`\vdash c : C \mid \varepsilon` dans le contexte vide. Alors $`c` est terminal : de la forme
 $`\mathsf{return}\;v`, $`\lambda x. c_0`, $`\Lambda\alpha. c_0`, $`\langle c_i\rangle_{i\in I}`, $`\langle\!\langle j
