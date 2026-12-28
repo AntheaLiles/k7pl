@@ -138,6 +138,73 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+## Expansion inputs and compiler phases
+
+The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
+expansion node. The [drawing](../spec/figures/sources/compilation-process.drawio) and the
+[C6 phase descriptions](../spec/Spec/C6/CompilationProcess.lean) separate parsing (0) from expansion (1).
+The drawing is not the Verso source. Refer to the operations by name pending reconciliation.
+Separate passes expose the intermediate tree. A fused implementation needs a way to inspect the same boundary.
+Checking a macro definition, authorising its execution and typing the generated program are distinct actions.
+
+[C3](../spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean) leaves confinement open.
+[C5](../spec/Spec/C5/WhatAMacroDeclares.lean) retains the external-effect-free target.
+[Mokhov et al., §6.3](https://www.microsoft.com/en-us/research/wp-content/uploads/2018/03/build-systems-a-la-carte.pdf)
+discuss untracked inputs. The [K7PL comparison](../tools/ci-controller/tests/expansion_inputs_test.ts)
+holds the source and compiler fixed. A closed macro can generate an emission but cannot read an external input.
+A second profile expands from a recorded value. Changing it from a to b leaves the source-only cache stale.
+Recording the input recovers the first tree, and including the value in the key matches a fresh expansion.
+No profile is selected. Prove confinement or input completeness, determinism and integrity independently.
+No test here establishes reproducible binaries or makes an effectful L2 computation terminate.
+
+## Expansion order and demand
+
+[C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
+prefixes them with all non-argument effects. The [finite comparison](../tools/ci-controller/tests/expansion_order_test.ts)
+checks 1,365 templates of length zero through five over two distinct body events and two argument slots.
+Each slot emits its own distinct event in a free monoid. The two words agree exactly when no body event
+follows a slot. Unit costs always agree. This criterion does not extend to commuting observations.
+An upper bound in a different order requires an actual inequality in that order.
+
+* Retain a body prefix and justify each swap, or restrict admitted templates. The target equation is unchanged.
+* Retain the segments at occurrence positions and expose their order per path. This needs a richer interface.
+* Two exclusive paths with one use each have maximum one but total syntax count two.
+  Two sequential uses have demand two. Scaling each occurrence by the full grade two charges four.
+* For zero, one and two demands, evaluation per use emits zero, one and two events respectively.
+  Eager evaluation emits one even on discard. Sharing emits none on discard and one on either positive demand.
+  These experiments assume an argument returning the same value and isolate effects of evaluating it.
+  Reusing a returned linear value is a separate typing obligation.
+
+No K7PL rule, evidence level or evaluation policy changes. Relate the tests to actual admission,
+noncommutative sequencing and partial consumption before using Expand for replay.
+
+## Scope transport and strong normalisation
+
+[C5](../spec/Spec/C5/SpecialisedNotations.lean) targets hygiene by construction.
+The [Lean transcription](../proofs/Metatheory/Metasubstitution.lean) separates formal parameters and variables.
+Under one binder the image of Fin.succ excludes zero. The open template retains x at index one.
+Another in-scope function can choose zero and capture x. Scope alone does not force the intended injection.
+
+[Independent finite checks](../tools/ci-controller/tests/scope_transport_test.ts) distinguish these contracts.
+
+| Question | Comparison | Consequence |
+| --- | --- | --- |
+| Can a template mention the caller? | Fix an assignment closed in object variables, or transport an open assignment along the substitution. | The former restricts expansion. The latter requires lifting past every parameter. |
+| Is the displayed equation automatic? | X has no parameters. Assign x and exchange x and y. Instantiating first gives y, keeping the image fixed gives x. | No binder is touched. Specify the action on the global context before claiming interchange. |
+| Does hygiene preserve linear use? | A permutation keeps two demands separate. A non-injective renaming can merge them. | Recheck contraction and effect order after transport. Watch for a graded second-order interchange law with partial budgets in the literature. |
+| How does a traversal finish? | Direct recursion descends to children. A stack or queue of pending renamings removes exactly one node from the sum of input subtree sizes per step. | Each pending job represents its unprocessed subtree at the current depth. Only its children become jobs. No copying, recursive macro calls or composition of substitutions. |
+
+Tests generate all trees of depth at most two with pairs, binders, a hole and two initial variables.
+They check both orders against direct traversal for all four index maps on those variables.
+The rank argument concerns those traversal rules on finite trees. It does not show strong normalisation of expansion.
+
+[Abadi et al.](https://doi.org/10.1017/S0956796800000186) make substitutions explicit.
+[Melliès](https://link.springer.com/chapter/10.1007/BFb0014062) refutes unrestricted transfer to λσ
+even from simply typed terms. The publisher abstract establishes the result, not a reconstruction of the sequence.
+[Kesner, Theorem 3.6](https://arxiv.org/pdf/0905.2539#page=8) proves preservation for λex on pure λ inputs.
+Neither reduction system is specified as K7PL's. A future explicit calculus must identify the rules and prove
+simulation, confluence and preservation separately. No decision between representations is implied.
+
 ## Graded resumptions and control
 
 [C1](../spec/Spec/C1/GerminalAxiomatics.lean) keeps the exclusion of multiple resumptions of one capture.
@@ -716,6 +783,9 @@ deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
+deno test tools/ci-controller/tests/expansion_inputs_test.ts
+deno test tools/ci-controller/tests/expansion_order_test.ts
+deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
 deno test tools/ci-controller/tests/linear_session_test.ts
 deno test tools/ci-controller/tests/cbpv_capture_test.ts

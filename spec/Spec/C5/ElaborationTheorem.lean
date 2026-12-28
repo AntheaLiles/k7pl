@@ -27,9 +27,9 @@ le même usage, et elles ont un seul et même statut. Plutôt que de le redire s
 l'invoque ensuite. Ce qui suit dans ce chapitre décrit des formes, non des mécanismes. Le mot _élaboration_ désigne ici
 la traduction Surface → Noyau ; la phase de résolution du pipeline (§{num "sec:c6-le-processus-de-compilation"}[], point
 de contrôle de la Phase 4) résout des variables d'unification, et n'est pas une élaboration au sens du théorème
-{num "thm:elaboration"}[]. L'expansion de macro est la Phase 1 du pipeline : elle opère sur l'arbre, donc après
-l'analyse syntaxique, qui est la Phase 0, et avant la configuration (Phase 2) ; la figure du chapitre 6 numérote ses
-onze étapes de 0 à 10 sans fraction.
+{num "thm:elaboration"}[]. L'expansion opère sur l'arbre après la lecture du texte et avant l'analyse de configuration.
+Le chapitre 6 la situe en phase 1. La figure {num "fig:comp-process"}[] réserve ce numéro à l'analyse syntaxique.
+Le contrat entre ces deux opérations doit rester explicite, même si une passe les réunit.
 
 ::::definition (label := "def:elaboration") (level := "langage") (state := "not-applicable") (evidence := "none") (scope := "syntax")
 :::title

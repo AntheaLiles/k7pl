@@ -111,8 +111,8 @@ _Obligation ouverte._ La règle est ici une discipline vérifiée cas par cas, s
 _synthétique_ ferait mieux : la phase y étant une proposition du contexte, la discrimination ne serait pas interdite
 mais _inexprimable_, et la conservativité dans les deux phases s'en déduirait au lieu d'être vérifiée
 {cite "THEOCHARIS"}[]. Opérer cette transformation ferait de la règle une conséquence de l'encodage plutôt qu'une
-condition de bord, comme le document l'a fait ailleurs pour l'hygiène : passer d'une discipline appliquée à une
-propriété du type. Le contenu de la règle ne changerait pas.
+condition de bord, comme le vise aussi l'hygiène des expansions {num "thm:hygiene"}[].
+Le contenu de la règle ne changerait pas.
 :::
 
 Une troisième famille de contraintes ne porte pas sur une valeur figée mais sur son évolution. Le typestate est un

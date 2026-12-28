@@ -206,12 +206,18 @@ The demonstration is sequential and external to K7PL. Capture typing and preserv
 ### Explicit substitutions, λσ — useful contrast
 
 _Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes syntax by scope and discusses duplication.
-The [renaming collision](../proofs/Grades/ValueSubstitution.lean) concerns values.
-Check capture, demand and normalisation separately. Test the report's proposed explanation against
-the actual reduction rules before crediting a scope index with preserving normalisation.
+[Lean instance and traversal checks](calculi-specification-evidence.md#scope-transport-and-strong-normalisation)
+separate capture from scope and structural traversal from strong normalisation of a rewrite system.
+The source request to explain avoidance by index stays open because that inference fails.
+The example uses a specific injection, with a decreasing measure for pending renamings only.
+[Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
+separate the body prefix, occurrence order and per-path usage.
+[Expansion inputs](calculi-specification-evidence.md#expansion-inputs-and-compiler-phases)
+compare confinement and recorded dependencies without changing the language policy.
+Full hygiene, the graded law, recursive expansion and surface binding are separate obligations.
 
 - [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.
-- [ ] **Required demonstration:** a substitution/macro example where capture is impossible by index, accompanied by a relevant normalisation invariant.
+- [x] **Required demonstration:** a substitution/macro example where capture is impossible by index, accompanied by a relevant normalisation invariant.
 
 ### Resource λ-calculus and differential λ-calculus — direct neighbour
 
