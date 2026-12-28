@@ -36,6 +36,35 @@ la politique de sélection des messages et le canal du temps de K7PL demandent l
 d'observation. Une émission interne sur le fil du temps ne devient pas automatiquement observable
 dans cette comparaison.
 
+Dans le $`\pi`-calcul de Milner, Parrow et Walker {cite "milnerCalculusMobileProcessesI1992"}[],
+la restriction $`(\nu a)P` lie le nom $`a` dans $`P`.
+L'entrée $`a(x).P` lie $`x` dans la continuation. Recevoir $`b` y substitue $`b` aux occurrences libres de $`x`,
+en renommant les lieurs qui le captureraient.
+La communication sur un canal privé peut donc modifier les noms connus du destinataire.
+
+Pour comparer les observations, prenons le fragment asynchrone sans somme de Fournet et Gonthier
+{cite "fournetReflexiveCHAMJoincalculus1996"}[].
+On note $`P\downarrow_a` la présence d'une émission disponible sur le nom libre $`a`.
+Elle peut apparaître sous des restrictions sur d'autres noms et en parallèle avec d'autres processus.
+On écrit $`P\Downarrow_a` si une suite finie de réductions, éventuellement vide,
+mène à un processus qui vérifie $`\downarrow_a`.
+
+Une bisimulation barbelée faible est une relation symétrique qui préserve ces observations faibles
+et répond à chaque réduction par zéro ou plusieurs réductions menant à des processus encore reliés.
+La comparaison contextuelle exige la bisimilarité barbelée faible après insertion dans chaque contexte admis.
+Un contexte est un terme à trou. Pour la cible typée de K7PL, préciser ses droits sur les canaux
+de résultat, de temps et d'effet reste une obligation de la pleine abstraction.
+
+Par exemple, dans ce fragment asynchrone, avec $`a` privé et distinct de $`z` et de $`b`,
+
+$$`(\nu a)(\overline a\langle b\rangle\mid a(x).\overline z\langle x\rangle)
+\longrightarrow (\nu a)\overline z\langle b\rangle.`
+
+L'émission sur $`a` est privée. L'émission sur $`z` devient disponible après la communication.
+Une observation faible sur $`z` ne distingue pas ces deux instants. Un test de disponibilité immédiate
+les distingue. Une modalité portant sur le pas suivant exige donc de justifier le traitement des pas internes.
+Ce calcul de référence ne donne pas une règle de réduction pour les jonctions de K7PL.
+
 Le calcul des systèmes communicants de Milner (CCS) {cite "milnerCalculusCommunicatingSystems1980"}[]
 permet de distinguer observation et congruence. Le raccord de ses synchronisations aux pas de K7PL reste ouvert.
 Park emploie la bisimulation pour comparer des expressions régulières par leurs dérivées
@@ -397,10 +426,14 @@ Clauses de traduction avec le canal de temps enfilé : chaque événement consom
 :::
 ::::
 
-Le canal étant linéaire, $`t''` n'existe qu'une fois que $`c_1` a émis son dernier événement ; le `let` ordonne donc les
-traces de $`c_1` et de $`c_2` sans que la composition parallèle, commutative, y intervienne. Pour $`\mathbf{tick}`, un
-pas du métalangage (la réception de l'émission sur $`t`) étend la trace de $`\langle \mathbf{1}, \delta_\ell \rangle` et
-rend $`t'`, ce qui est le cas $`\mathbf{tick}` de la simulation. Ces clauses sont celles du cas mononiveau : la version
+La restriction crée le nom $`t''` dès la composition.
+Le gestionnaire doit suivre le fil reçu pour accéder au maillon suivant.
+La clause de $`\mathbf{tick}` place en parallèle l'émission temporelle et celle du résultat.
+La réception du résultat peut donc précéder celle de l'événement dans une lecture asynchrone.
+L'ordre visé porte sur les réceptions du gestionnaire.
+Le cas $`\mathbf{tick}` de la simulation doit relier cette réception à l'extension de la trace
+par $`\langle \mathbf{1}, \delta_\ell \rangle`.
+Ces clauses sont celles du cas mononiveau : la version
 par niveau, et ce qu'elle exige du système de sortes (un genre de plus pour les maillons), est au
 §{num "sec:g-sortes-fil"}[] (formule {num "eq:traduction-fils"}[], proposition {num "thm:chaine_fils"}[]).
 
