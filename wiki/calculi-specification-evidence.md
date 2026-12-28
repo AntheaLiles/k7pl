@@ -137,6 +137,43 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+## Graded resumptions and control
+
+[C1](../spec/Spec/C1/GerminalAxiomatics.lean) keeps the exclusion of multiple resumptions of one capture.
+Parigot binds a continuation name. In [Curien and Herbelin](https://pauillac.inria.fr/~herbelin/publis/icfp-CuHer00-duality%2Berrata.pdf)
+the command ⟨μβ.c | μ̃x.d⟩ reduces to c with the context substituted for β or to d with the term substituted for x.
+If neither binder occurs and c and d differ, the two priorities select c and d respectively.
+Choosing the term first (value) or the context first (name) does not count uses.
+[Biernacka, Biernacki and Danvy, §4](https://arxiv.org/pdf/cs/0508048#page=11) capture the inner continuation.
+The outer continuation survives. The successor example extends their arithmetic with addition.
+None of these particular rules assigns a residual natural number to an alias of the capture.
+This is a statement about the cited presentations, not an impossibility of encoding a counter.
+
+The [sequential handler](../tools/ci-controller/tests/graded_resumption_test.ts) is an original comparison.
+Given a trusted capture classification and grade n, every alias shares q initially equal to n.
+A refused request runs no code. Each admitted request first debits one, even on failure or reentry.
+Thus after j admitted requests q = n − j, including requests still in progress. At zero no next call enters.
+This argument assumes one sequential counter, no copying of its state and no restart.
+The handler reports completion separately from rejection of an extra call. It closes the capture on exit.
+Tests range over n = 0 through 8 and zero through n + 2 attempts per grade and policy.
+
+| Choice | Observable difference | Cost or missing condition |
+| --- | --- | --- |
+| Upper vs exact | One call at grade two completes only under the upper bound. Both refuse a third call. | Exact use detects abandonment on exit. Detection cannot recover an abandoned linear resource. |
+| One vs repeated capture use | Two invocations of successor yield 3 and 4. Grade one rejects the second. | Reuse requires a duplicable environment. Two fresh linear captures need separate supplies. |
+| Shared vs fresh cell | Increments produce 1,2 vs 1,1. | The shared example deliberately bypasses the restriction. Prove persistence or separate ownership. |
+| Spend before entry vs refund on failure | A failed call can already have emitted a write. Reentry sees zero at grade one. | Retrying after a refund needs rollback or duplicate suppression. Spending alone may lose progress. |
+| Restart with a fresh capture | Attempts 7,7,8 carry the same payload. Append logs three writes, payload filtering one, stable keys two. | Losing the key table restores the duplicate. Atomic recording and key identity across crashes remain assumptions. |
+
+[De Vilhena and Pottier, §§1, 8](https://cambium.inria.fr/~fpottier/publis/de-vilhena-pottier-sleh.pdf)
+give the mutable-cell obstruction and discuss restricting the frame.
+[Tang et al.](https://doi.org/10.1145/3632896) constrain control flow by captured resources.
+[Birrell and Nelson](https://csis.pace.edu/~marchese/CS865/Papers/p39-birrell.pdf) use call identifiers for duplicates.
+The restart experiment does not transfer their protocol to K7PL.
+Track the joint rule for residual use, partial budget transport and durable trace equality in the literature.
+Prove preservation under substitution, parallel aliases and failure before any language extension.
+The experiment neither types a K7PL handler nor grants a second use through the block multiplier of Sc.
+
 ## Linear channels as functions
 
 [Jacobs, §4](https://julesjacobs.com/pdf/lambdabar.pdf#page=9) gives local abbreviations.
@@ -677,6 +714,7 @@ deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
+deno test tools/ci-controller/tests/graded_resumption_test.ts
 deno test tools/ci-controller/tests/linear_session_test.ts
 deno test tools/ci-controller/tests/cbpv_capture_test.ts
 deno test tools/ci-controller/tests/parametric_observations_test.ts
