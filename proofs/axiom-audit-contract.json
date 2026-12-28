@@ -1041,6 +1041,75 @@
       "role": "PLFA 22.08 Properties preserve, weak call by value via full beta"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.STLC.subst_identity",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Substitution, identity on terms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.open_lift",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Substitution, opening an extended map"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.subst_contract",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, substitution through contraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, simultaneous parallel substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.triangle",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, complete development triangle"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_diamond",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, diamond of parallel contraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_steps",
+      "axioms": [],
+      "role": "PLFA 22.08 Confluence, expansion into finite beta steps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.confluence",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Loader Theorem 1.18 on annotated preterms via PLFA 22.08 Confluence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.normal_unique",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Loader Corollary 1.19, uniqueness up to alpha"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

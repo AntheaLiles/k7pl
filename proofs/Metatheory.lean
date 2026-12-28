@@ -15,6 +15,7 @@ import Metatheory.FullAbstraction
 import Metatheory.Boudol
 import Metatheory.ProcessReduction
 import Metatheory.STLC
+import Metatheory.LambdaConfluence
 import Metatheory.SessionDuality
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice

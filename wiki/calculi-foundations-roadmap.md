@@ -48,7 +48,9 @@ _Review, lines 7–19._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) fixes the 
 [ValueSubstitution](../proofs/Grades/ValueSubstitution.lean) proves `rename_subst` for injections,
 exhibits a collision and handles β for a returning body under explicit usage laws.
 [STLC](../proofs/Metatheory/STLC.lean) covers binders for ordinary arrows, full β preservation
-and weak call-by-value safety. Loader's confluence and strong normalisation remain to transcribe.
+and weak call-by-value safety. [Confluence](../proofs/Metatheory/LambdaConfluence.lean)
+and uniqueness of normal forms hold for annotated preterms, without a typing premise.
+Strong normalisation still needs the typing hypothesis and its own proof.
 The [observation comparison](calculi-specification-evidence.md#lambda-observations-and-evaluation-order)
 includes a terminating pair and a binary result test for L3. Only the analytical comparison and
 the definition on that fragment are checked below. Adopting a language-wide observer, transporting
