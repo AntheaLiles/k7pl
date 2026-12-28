@@ -35,6 +35,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
 | Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
 | [Peters and van Glabbeek](https://doi.org/10.4204/EPTCS.190.4), Lemma 3.14 and [Isabelle theory](https://isa-afp.org/browser_info/current/AFP/Encodability_Process_Calculi/OperationalCorrespondence.html) | Both directions for weak operational correspondence with a target preorder that is a correspondence simulation. Unlabelled reduction only. | [OperationalCorrespondence.weak_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
+| [Peters and van Glabbeek, Lemma 4.3](https://arxiv.org/pdf/1508.06711#page=9) | A mixed witness respecting reachable success exists exactly under weak correspondence with the stated target preorder, success sensitivity and respect for success on that preorder. | [OperationalCorrespondence.success_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
+| [Same source, weak variant after Lemma 4.4](https://arxiv.org/pdf/1508.06711#page=11) | Adding divergence reflection on both the translation graph and the target preorder gives the combined mixed witness and conversely. No scheduler fairness is assumed. | [OperationalCorrespondence.success_divergence_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -273,6 +275,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 
 ```sh
 (cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)

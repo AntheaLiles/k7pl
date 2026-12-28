@@ -171,6 +171,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Tarski.fixedJoin",
   "K7PL.Proofs.Metatheory.Tarski.complete",
   "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
+  "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_iff",
+  "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_divergence_iff",
   "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
   "K7PL.Proofs.Metatheory.HennessyMilner.greatest",
   "K7PL.Proofs.Metatheory.HennessyMilner.bounded",

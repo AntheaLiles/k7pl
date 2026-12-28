@@ -865,6 +865,16 @@
       "role": "Peters and van Glabbeek (2015), Lemma 3.14: weak operational correspondence and the mixed preorder"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.3: weak operational correspondence with reachability of success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_divergence_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), weak variant following Lemma 4.4: success and divergence on the mixed relation"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

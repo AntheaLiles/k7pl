@@ -347,6 +347,20 @@ Ce résultat concerne les réductions sans étiquette. Il ne garantit ni le coû
 Pour K7PL, le choix de $`R_T` doit distinguer les observations requises par le profil.
 Une relation universelle accepterait même des résultats incompatibles dans les deux clauses.
 
+On dit qu'un terme _peut réussir_ lorsqu'une suite finie de réductions, éventuellement vide,
+atteint un état qui signale le succès. On parle de _divergence_ s'il admet une suite infinie de réductions.
+La possibilité de réussir peut coexister avec celle de diverger.
+
+Le lemme 4.3 de Peters et van Glabbeek {cite "petersAnalysingEncodability2015"}[] ajoute au lemme 3.14
+l'accord sur la possibilité de réussir. Cet accord doit valoir entre chaque source et sa traduction
+ainsi qu'entre les termes reliés par $`R_T`. Il vaut alors pour le préordre mixte construit à partir
+de ces paires. Réciproquement, l'accord sur ce préordre donne les deux conditions par restriction.
+
+La variante faible qui suit leur lemme 4.4 ajoute la réflexion de la divergence.
+Si le second terme d'une paire reliée diverge, le premier doit pouvoir diverger.
+Cette exigence porte alors aussi sur $`R_T`. Elle dépasse celle qui compare seulement un terme
+à sa traduction. Pour K7PL, le signal de succès et le traitement des pas administratifs restent à définir.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.
