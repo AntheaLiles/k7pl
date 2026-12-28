@@ -21,6 +21,7 @@ import Metatheory.ParametricSecurity
 import Metatheory.GradedSubstitution
 import Metatheory.FireTriangle
 import Metatheory.Handlers
+import Metatheory.Metasubstitution
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner
