@@ -39,3 +39,8 @@ simulation remains open (see `wiki/semantics.md`).
 ## K7PL TLA+ work programme
 
 The non-normative K7PL TLA+ programme, including its sixteen work packages, chapter coverage, formal architecture, toolchain plan and open semantic gates, is maintained directly under repository-root [`models/`](../models/README.md). It is part of this K7PL repository and therefore does not use a redundant `k7pl/` subdirectory.
+
+## Datalog
+
+[Integration across the three layers](datalog-layer-integration.md) studies terminating queries,
+productive updates and linear execution against a common example. Language adoption remains open.
