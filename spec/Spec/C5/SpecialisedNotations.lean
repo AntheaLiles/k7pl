@@ -78,16 +78,14 @@ un seul automate `K7PL.FSM`, sans conversion intermédiaire en chaîne de caract
 calcul de couche 2 destiné à y figurer doit d'abord être matérialisé par un `let` avant d'être injecté, sous peine de la
 même erreur `ERR-TOP-001` rencontrée au §{num "sec:c5-s-expressions-universelles"}[].
 
-La métaprogrammation exploite l'homoiconicité. Une macro transforme un AST en un autre AST en Phase 0, avant la
-vérification ; cette signature décrit l'entrée et la sortie de l'expansion, non les effets autorisés pendant son
-exécution. L'évaluation `comptime`, marquée par le sigil `#`, évalue une expression de couche 2 ou 3 pour produire une
+La métaprogrammation exploite l'homoiconicité. L'expansion transforme un AST en un autre avant le typage du programme.
+Cette signature décrit l'entrée et la sortie. Les effets de la transformation relèvent du contrat de la macro.
+L'évaluation `comptime`, marquée par le sigil `#`, évalue une expression de couche 2 ou 3 pour produire une
 constante dans la section binaire `.rodata`. Cette phase ne change pas les invariants de la couche de l'expression : un
 calcul de couche 3 reste pur ($`\mathcal{E}=\emptyset`), terminant selon les schémas admis et doté d'un coût de pile
 gradué statiquement. Une expression de couche 2 conserve son contrat de productivité et ses effets ; elle n'hérite pas
 de la terminaison ni de la pureté de couche 3. La façon dont une telle expression fournit une constante doit être
-définie par le contrat de `comptime`. Le régime d'effets général des macros et des opérations accessibles en Phase 0
-reste distinct et dépend du contrat du macro-système et du profil de réalisation : l'ordre des phases ne suffit pas à le
-déterminer.
+définie par le contrat de `comptime`. Les effets autorisés pendant l'expansion restent une question distincte.
 
 Terra illustre la génération de code bas niveau à la compilation à partir d'un langage de métaprogrammation de haut
 niveau. Racket fournit des mécanismes de séparation des phases et d'hygiène. Ces modèles éclairent des aspects distincts
@@ -125,8 +123,7 @@ de la Phase 1, et aucune exécution ne la modifie.
 
 :::proofsketch
 Par inspection de la grammaire, en quatre points. La seule construction qui produit un arbre est la _macro_, qui
-transforme un AST en AST. Elle s'exécute en Phase 0, avant la vérification et l'exécution du programme. Cette phase ne
-suffit pas à déterminer les effets accessibles à la macro. Ils dépendent du contrat du macro-système.
+transforme un AST en AST. L'expansion précède la vérification du programme et dépend du contrat du macro-système.
 L'index borne les occurrences permises. La conservation de leur liaison demande un argument supplémentaire.
 Aucune règle du jugement germinal ne construit un nom à partir d'une valeur : les noms sont des données de la
 dérivation, non de l'évaluation.
@@ -143,8 +140,8 @@ portée et la paramétricité de niveau méta à des règles formelles plutôt q
 :::
 ::::
 Ce théorème porte sur la staticité de la syntaxe ; il ne fixe pas, à lui seul, la politique d'effets du macro-système.
-Un confinement de la Phase 0 peut limiter les capacités des macros et contribuer à la sûreté, mais ce mécanisme reste
-une option de réalisation à spécifier, non une conséquence du théorème. La comparaison avec APL reste pertinente : la
+Un confinement de l'expansion peut limiter les capacités des macros et contribuer à la sûreté.
+La comparaison avec APL reste pertinente : la
 syntaxe d'une instruction après exécution peut différer de sa forme antérieure
 {cite "saalConsiderationsDesignCompiler1978"}[]. Pour K7PL, la staticité revendiquée doit découler de la relation
 formelle entre syntaxe, expansion et élaboration, non d'un mécanisme de confinement non spécifié.
@@ -307,10 +304,10 @@ Cet énoncé est une instance du schéma de commutation (chapitre 2, §{num "sec
 langage à trois strates produit des énoncés de cette forme parce que chacune doit traverser l'autre sans la déformer, et
 c'est le schéma qui porte cette raison une fois pour toutes.
 
-La Phase 0 sépare l'expansion de macro de l'exécution du programme, mais ne fixe pas à elle seule les effets disponibles
-pendant l'expansion. Un profil peut retenir un confinement où $`\mathcal{E} = \emptyset` ; dans ce cas, la preuve
-d'hygiène n'a pas à traiter d'effets d'expansion. Ce profil n'est toutefois pas imposé ici. La sûreté de la frontière et
-la propriété d'hygiène doivent être justifiées par des arguments distincts, quel que soit le régime d'effets retenu.
+L'expansion précède l'exécution du programme.
+Un profil confiné doit montrer que la macro respecte ses capacités, même avant le typage du programme.
+Un profil à lectures déclarées doit aussi garantir que ces lectures préservent les liaisons promises.
+Dans les deux cas, sûreté de la frontière et hygiène demandent des arguments distincts.
 
 Reste à dire de quoi la visibilité de l'anaphore est faite, faute de quoi `binds` resterait un mot. Une macro y déclare,
 dans son type, l'_extension_ de l'index de portée qu'elle opère : là où une

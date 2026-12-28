@@ -212,6 +212,8 @@ The source request to explain avoidance by index stays open because that inferen
 The example uses a specific injection, with a decreasing measure for pending renamings only.
 [Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
 separate the body prefix, occurrence order and per-path usage.
+[Expansion inputs](calculi-specification-evidence.md#expansion-inputs-and-compiler-phases)
+compare confinement and recorded dependencies without changing the language policy.
 Full hygiene, the graded law, recursive expansion and surface binding are separate obligations.
 
 - [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.

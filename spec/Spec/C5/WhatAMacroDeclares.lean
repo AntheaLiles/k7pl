@@ -21,9 +21,8 @@ tag := "c5-ce-qu-une-macro-declare"
 
 {label "sec:c5-ce-qu-une-macro-declare"}
 
-Une macro de bibliothèque expose une interface, dont la composition se dit. Faute de quoi la seule manière de savoir ce
-qu'une macro fait serait de l'expanser, et une bibliothèque tierce deviendrait inauditable. La reproductibilité que le
-bac à sable achète ne servirait alors à rien : on saurait l'expansion reproductible sans savoir ce qu'elle produit.
+Une macro de bibliothèque expose une interface pour que le site d'appel puisse contrôler ses exigences.
+Reproduire l'expansion ne dit pas quelles ressources le code produit emploiera.
 
 Une chose se déduit avant même d'être déclarée, et il vaut la peine de la retirer de l'interface plutôt que de l'y
 laisser par prudence : la _spécialisation_. Les liens entre une macro générale et ses variantes sont de deux espèces
@@ -57,10 +56,16 @@ portée _et par le type_, une macro a le type $`\mathsf{AST}\,\Gamma\,A_1 \to \c
 \mathsf{AST}\,(\Gamma, \overline{x})\,B`. L'extension de portée $`\overline{x}` y est la déclaration d'anaphore du
 paragraphe précédent ; elle appartient à cette composante et non à une autre.
 
-$`\mathcal{E}` : _ce qu'elle produit_, et c'est ici qu'un piège attend. _Il y a deux effets et non un._ L'effet de
-l'_expansion_ est vide : une macro ne peut ni lire un fichier, ni interroger le réseau, ni consulter l'horloge, et c'est
-ce qui rend l'expansion reproductible. L'effet du _code produit_ ne l'est pas. Confondre les deux reviendrait à
-confondre le lieu de la contrainte et le lieu du mécanisme. C'est le second qu'une interface déclare.
+$`\mathcal{E}` désigne ici l'effet du code produit. L'expansion a son propre contrat.
+Une macro peut produire un envoi sans rien envoyer durant la compilation.
+À l'inverse, une lecture pendant l'expansion peut sélectionner une constante dans un programme pur.
+
+La cible d'expansion sans effet extérieur exclut la lecture d'un fichier, du réseau ou de l'horloge par la macro.
+Une entrée fournie comme donnée explicite en amont exige d'en contrôler l'origine.
+L'autre profil étudié autorise des lectures déclarées. Il doit les enregistrer et les rejouer.
+À source égale, une entrée modifiée peut changer l'arbre. Une clé limitée au texte rend alors le cache incorrect.
+Mokhov et ses coauteurs étudient les dépendances omises {cite "mokhovBuildSystemsCarte2018"}[].
+Pour K7PL, la reproductibilité demande dans les deux cas de fixer les entrées pertinentes et de prouver le déterminisme.
 
 Le grade $`r_i` borne la demande d'une métavariable $`x_i`.
 Le compte $`n_i=\operatorname{occ}_i(m)` dénombre ses occurrences dans la syntaxe.
@@ -85,8 +90,9 @@ tag := "c5-ce-qu-une-macro-declare-la-regle-d-expansion-qui-n-est-pa"
 Typage d'une expansion de macro. On note $`\operatorname{Occ}(m)=(i_1,\ldots,i_k)` la suite des occurrences des
 métavariables dans l'ordre du corps. Le produit des effets d'arguments respecte cet ordre et est donc celui de la
 quantale, potentiellement non commutatif. $`\varepsilon_{\mathrm{body}}` est l'effet déclaré du code produit hors
-arguments ; l'effet de l'expansion elle-même, $`\varepsilon_{\mathrm{exp}} = \mathbf{1}`, est un lemme du bac à sable,
-non une déclaration.
+arguments.
+La cible $`\varepsilon_{\mathrm{exp}} = \mathbf{1}` demande un lemme sur le confinement et la projection observée.
+La formule ne porte pas les lectures d'un profil à entrées externes. Ce profil demande un jugement séparé.
 :::
 ::::
 ::::corollary (label := "thm:expansion_macro") (level := "langage") (role := "corollary") (state := "under-review") (evidence := "proofsketch") (scope := "syntax")

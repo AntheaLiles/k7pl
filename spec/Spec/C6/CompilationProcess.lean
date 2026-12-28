@@ -58,6 +58,10 @@ leur itération jusqu'à stabilisation ; 1.5 et 2.5 sont intercalaires.
 ::::
 
 :::note
+La figure place l'analyse syntaxique en 1 et ne représente pas séparément l'expansion.
+Le texte distingue l'analyse en 0 de l'expansion en 1.
+Une passe commune doit conserver l'arbre avant expansion si l'on veut contrôler cette frontière.
+Deux passes distinctes exposent cet intermédiaire et demandent de préserver sa portée lors du transfert.
 La figure place l'acyclicité en 1.5, le typage en 2, `TermProof` en 4 et `ConstraintSolve` en 5.
 Le texte qui suit situe ces contrôles en 2, 3, 6 et 7.
 La correspondance des phases reste à fixer avant d'utiliser leur numéro pour identifier une obligation.
@@ -66,12 +70,16 @@ La correspondance des phases reste à fixer avant d'utiliser leur numéro pour i
 Tout commence par construire l'arbre syntaxique du texte du chapitre 5 et par y désucrer les sigils en attributs
 (Phase 0) : un travail purement syntaxique, qui ne discute encore aucun des trois ordres.
 
-Les macros s'exécutent alors (Phase 1), sur cet arbre et avant toute vérification, dans le bac à sable du chapitre 3
-(§{num "sec:c3-structures-ouvertes-effets-et"}[]) : une macro n'y lit que les définitions que son site d'appel a en
-portée, n'écrit que dans l'arbre qu'elle construit et n'a aucun effet sur le monde extérieur. L'arbre ne change plus à
-l'issue de cette phase, et la syntaxe du programme est fixée (théorème {num "thm:expansion_macro"}[]). L'expansion n'est
-pas pour autant l'élaboration Surface → Noyau du théorème {num "thm:elaboration"}[], dont elle n'est qu'une
-instance, ni la résolution que la Phase 4 conduit plus loin.
+L'expansion des macros (phase 1 dans ce récit) opère sur cet arbre avant le typage du programme.
+Le confinement visé limite les lectures aux définitions en portée et les écritures à l'arbre construit.
+Le chapitre 3 (§{num "sec:c3-structures-ouvertes-effets-et"}[]) laisse le mécanisme de contrôle ouvert.
+Le profil à lectures déclarées doit en outre identifier les entrées, contrôler leur provenance et assurer leur rejeu.
+Une autorité demandée par la macro doit être contrôlée avant son emploi.
+
+La staticité de la syntaxe relève de {num "thm:staticite_syntaxe"}[].
+La dérivation de la règle d'expansion relève de {num "thm:expansion_macro"}[].
+Ces obligations restent distinctes de l'élaboration de la surface vers le noyau {num "thm:elaboration"}[]
+et de la résolution des variables d'unification en phase 4.
 
 Une passe de configuration (Phase 2) lui succède aussitôt. Elle collecte, à partir des définitions d'acteurs et des
 `strand` de workflow, les ressources externes que le programme engage (fichiers, URL, capacités réseau) et en produit un

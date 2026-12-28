@@ -138,6 +138,25 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+## Expansion inputs and compiler phases
+
+The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
+expansion node. The [drawing](../spec/figures/sources/compilation-process.drawio) and the
+[C6 phase descriptions](../spec/Spec/C6/CompilationProcess.lean) separate parsing (0) from expansion (1).
+The drawing is not the Verso source. Refer to the operations by name pending reconciliation.
+Separate passes expose the intermediate tree. A fused implementation needs a way to inspect the same boundary.
+Checking a macro definition, authorising its execution and typing the generated program are distinct actions.
+
+[C3](../spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean) leaves confinement open.
+[C5](../spec/Spec/C5/WhatAMacroDeclares.lean) retains the external-effect-free target.
+[Mokhov et al., §6.3](https://www.microsoft.com/en-us/research/wp-content/uploads/2018/03/build-systems-a-la-carte.pdf)
+discuss untracked inputs. The [K7PL comparison](../tools/ci-controller/tests/expansion_inputs_test.ts)
+holds the source and compiler fixed. A closed macro can generate an emission but cannot read an external input.
+A second profile expands from a recorded value. Changing it from a to b leaves the source-only cache stale.
+Recording the input recovers the first tree, and including the value in the key matches a fresh expansion.
+No profile is selected. Prove confinement or input completeness, determinism and integrity independently.
+No test here establishes reproducible binaries or makes an effectful L2 computation terminate.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
@@ -764,6 +783,7 @@ deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
+deno test tools/ci-controller/tests/expansion_inputs_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
