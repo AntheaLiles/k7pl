@@ -619,6 +619,68 @@
    "title": "On the Design and Implementation of Modular Explicits",
    "type": "inproceedings"
   },
+  "abadiExplicitSubstitutions1991": {
+   "date": "1991-10",
+   "doi": "10.1017/S0956796800000186",
+   "journaltitle": "Journal of Functional Programming",
+   "langid": "english",
+   "number": "4",
+   "pages": "375--416",
+   "persons": {
+    "author": [
+     {
+      "first": "M.",
+      "last": "Abadi",
+      "lineage": ""
+     },
+     {
+      "first": "L.",
+      "last": "Cardelli",
+      "lineage": ""
+     },
+     {
+      "first": "P.-L.",
+      "last": "Curien",
+      "lineage": ""
+     },
+     {
+      "first": "J.-J.",
+      "last": "Lévy",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Explicit Substitutions",
+   "type": "article",
+   "url": "https://www.cambridge.org/core/journals/journal-of-functional-programming/article/explicit-substitutions/C1B1AFAE8F34C953C1B2DF3C2D4C2125",
+   "volume": "1"
+  },
+  "abadiPrimitiveObjects1996": {
+   "date": "1996-03-15",
+   "doi": "10.1006/inco.1996.0024",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "2",
+   "pages": "78--102",
+   "persons": {
+    "author": [
+     {
+      "first": "Martín",
+      "last": "Abadi",
+      "lineage": ""
+     },
+     {
+      "first": "Luca",
+      "last": "Cardelli",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Theory of Primitive Objects: Untyped and First-Order Systems",
+   "type": "article",
+   "url": "https://lucacardelli.name/Papers/PrimObj1stOrder.pdf",
+   "volume": "125"
+  },
   "abelGradedModalDependent2023": {
    "date": "2023-08-30",
    "doi": "10.1145/3607862",
@@ -5666,6 +5728,27 @@
    "urldate": "2026-08-02",
    "volume": "1"
   },
+  "kesnerSafeComposition2009": {
+   "date": "2009-07-15",
+   "doi": "10.2168/LMCS-5(3:1)2009",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "3:1",
+   "pages": "1--29",
+   "persons": {
+    "author": [
+     {
+      "first": "Delia",
+      "last": "Kesner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Theory of Explicit Substitutions with Safe and Full Composition",
+   "type": "article",
+   "url": "https://lmcs.episciences.org/816",
+   "volume": "5"
+  },
   "kidneyFormalisingGraphAlgorithms2025": {
    "date": "2025-01-07",
    "doi": "10.1145/3704892",
@@ -6963,6 +7046,28 @@
    "url": "https://dl.acm.org/doi/10.1145/2775051.2676970",
    "urldate": "2026-08-02",
    "volume": "50"
+  },
+  "melliesTypedExplicitSubstitutions1995": {
+   "booktitle": "Typed Lambda Calculi and Applications",
+   "date": "1995",
+   "doi": "10.1007/BFb0014062",
+   "langid": "english",
+   "pages": "328--334",
+   "persons": {
+    "author": [
+     {
+      "first": "Paul-André",
+      "last": "Melliès",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Typed λ-Calculi with Explicit Substitutions May Not Terminate",
+   "type": "inproceedings",
+   "url": "https://link.springer.com/chapter/10.1007/BFb0014062",
+   "volume": "902"
   },
   "mevelFormalVerificationConcurrent2021": {
    "date": "2021-08-22",

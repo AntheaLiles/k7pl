@@ -1221,6 +1221,20 @@
       "role": "Piróg et al. 2018 counterexample after equation (1), once does not distribute through bind"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.Metasubstitution.weakened_body",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Fiore and Szamozvancev (2022), section 3.6, step 1, weakening an open template under one binder."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Metasubstitution.worked_example",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Fiore and Szamozvancev (2022), section 3.6, steps 1 to 5, the natural-number example only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"
