@@ -156,7 +156,9 @@ d'injectivité : deux structures distinctes peuvent avoir le même condensat. Le
 déduplication exacte doit confirmer l'égalité structurelle lorsque les condensats correspondent.
 
 La transition $`\text{out} : \nu G \to G(\nu G)` du chapitre 2 est réalisée ici par le commit et le calcul du condensat.
-Les objets canoniques devenus orphelins sont purgés lors de la rotation du journal plutôt que par un ramasse-miettes.
+K7PL vise la libération des objets canoniques orphelins lors de la rotation du journal.
+Pour établir qu'un objet est orphelin, la preuve doit exclure tout accès encore autorisé, y compris après reprise.
+La fin des lectures de l'acteur local laisse ouverte la question des messages en transit.
 Pour les structures continues de grande taille, une projection optionnelle sur le réseau de Leech accélère l'indexation
 vectorielle approchée, mais ne remplace pas une comparaison structurelle exacte.
 
