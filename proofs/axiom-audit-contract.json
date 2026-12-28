@@ -1235,6 +1235,16 @@
       "role": "Fiore and Szamozvancev (2022), section 3.6, steps 1 to 5, the natural-number example only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.LinearSubstitution.two_positions",
+      "axioms": [],
+      "role": "Dominici et al. (2012), Figure 2 and the two-occurrence example, singleton linear bags only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearSubstitution.self_composition",
+      "axioms": [],
+      "role": "Ehrhard and Regnier (2003), introductory differential example on x (x y), application fragment."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

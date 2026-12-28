@@ -109,7 +109,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C2/ExponentialComonadAndFragments.lean": "e4435f456a9a2b69a3c2113ce4206add8b5ebb71",
         # PR #352: clarify ordered borrowing and exchange. The mode and scaling laws are unchanged.
         # PR #352: Document graded context operations and their limits. Rules unchanged.
-        "spec/Spec/C3/GradedSystem.lean": "435b413c805e7679b645b96ca0234b3b08547267",
+        # PR #352: Resource and differential examples only. All rule and statement headers unchanged.
+        "spec/Spec/C3/GradedSystem.lean": "0cc233e7f73fd19fcbe77bcc6ce936fc4bdcb360",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
         # PR #352: review existential opacity and the graded diagonal. No rule or header changed.

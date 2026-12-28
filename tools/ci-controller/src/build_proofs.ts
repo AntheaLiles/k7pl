@@ -228,6 +228,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Handlers.once_not_algebraic",
   "K7PL.Proofs.Metatheory.Metasubstitution.weakened_body",
   "K7PL.Proofs.Metatheory.Metasubstitution.worked_example",
+  "K7PL.Proofs.Metatheory.LinearSubstitution.two_positions",
+  "K7PL.Proofs.Metatheory.LinearSubstitution.self_composition",
   "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",

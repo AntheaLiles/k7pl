@@ -1974,6 +1974,24 @@
    "url": "https://arxiv.org/abs/2304.09697",
    "volume": "20"
   },
+  "boudolMultiplicities1993": {
+   "date": "1993-09",
+   "institution": "INRIA",
+   "langid": "english",
+   "number": "2025",
+   "persons": {
+    "author": [
+     {
+      "first": "Gérard",
+      "last": "Boudol",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Lambda-Calculus with Multiplicities",
+   "type": "report",
+   "url": "https://www-sop.inria.fr/members/Gerard.Boudol/rr2025.html"
+  },
   "bourMerlinLanguageServer": {
    "date": "2018-07-30",
    "doi": "10.1145/3236798",
@@ -3463,6 +3481,37 @@
    "url": "https://dl.acm.org/doi/10.1145/3531130.3533365",
    "urldate": "2026-08-02"
   },
+  "dominiciStandardization2012": {
+   "booktitle": "Second International Workshop on Linearity",
+   "date": "2012",
+   "doi": "10.4204/EPTCS.101.1",
+   "langid": "english",
+   "pages": "1--11",
+   "persons": {
+    "author": [
+     {
+      "first": "Maurizio",
+      "last": "Dominici",
+      "lineage": ""
+     },
+     {
+      "first": "Simona",
+      "last": "Ronchi Della Rocca",
+      "lineage": ""
+     },
+     {
+      "first": "Paolo",
+      "last": "Tranquilli",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Electronic Proceedings in Theoretical Computer Science",
+   "title": "Standardization in Resource Lambda-Calculus",
+   "type": "inproceedings",
+   "url": "https://arxiv.org/abs/1211.4097",
+   "volume": "101"
+  },
   "doreDependentMultiplicitiesDependent2025": {
    "date": "2025",
    "doi": "10.1145/3747531",
@@ -3570,6 +3619,31 @@
    "title": "Eager Functions as Processes",
    "type": "misc",
    "url": "https://arxiv.org/pdf/2202.03187v1"
+  },
+  "ehrhardDifferentialLambda2003": {
+   "date": "2003",
+   "doi": "10.1016/S0304-3975(03)00392-X",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "pages": "1--41",
+   "persons": {
+    "author": [
+     {
+      "first": "Thomas",
+      "last": "Ehrhard",
+      "lineage": ""
+     },
+     {
+      "first": "Laurent",
+      "last": "Regnier",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Differential Lambda-Calculus",
+   "type": "article",
+   "url": "https://doi.org/10.1016/S0304-3975(03)00392-X",
+   "volume": "309"
   },
   "ehrhardIntegrationCones2025": {
    "date": "2025-01-03",
@@ -4619,6 +4693,28 @@
    "urldate": "2026-08-02",
    "volume": "337"
   },
+  "hasegawaDecomposing1995": {
+   "booktitle": "Category Theory and Computer Science",
+   "date": "1995",
+   "doi": "10.1007/3-540-60164-3_28",
+   "langid": "english",
+   "pages": "200--219",
+   "persons": {
+    "author": [
+     {
+      "first": "Masahito",
+      "last": "Hasegawa",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Decomposing Typed Lambda Calculus into a Couple of Categorical Programming Languages",
+   "type": "inproceedings",
+   "url": "https://www.kurims.kyoto-u.ac.jp/~hassei/papers/ctcs95.pdf",
+   "volume": "953"
+  },
   "hasegawaGirardTranslationLogical2000": {
    "date": "2000-01",
    "doi": "10.1017/S0956796899003615",
@@ -5409,6 +5505,59 @@
    "type": "inproceedings",
    "volume": "1119"
   },
+  "jayFirstClassPatterns2009": {
+   "date": "2009",
+   "doi": "10.1017/S0956796808007144",
+   "journaltitle": "Journal of Functional Programming",
+   "langid": "english",
+   "number": "2",
+   "pages": "191--225",
+   "persons": {
+    "author": [
+     {
+      "first": "Barry",
+      "last": "Jay",
+      "lineage": ""
+     },
+     {
+      "first": "Delia",
+      "last": "Kesner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "First-Class Patterns",
+   "type": "article",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/11805/1/2008007865.pdf",
+   "volume": "19"
+  },
+  "jayPurePattern2006": {
+   "booktitle": "Programming Languages and Systems",
+   "date": "2006",
+   "doi": "10.1007/11693024_8",
+   "langid": "english",
+   "pages": "100--114",
+   "persons": {
+    "author": [
+     {
+      "first": "Barry",
+      "last": "Jay",
+      "lineage": ""
+     },
+     {
+      "first": "Delia",
+      "last": "Kesner",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Computer Science",
+   "title": "Pure Pattern Calculus",
+   "type": "inproceedings",
+   "url": "https://link.springer.com/chapter/10.1007/11693024_8",
+   "volume": "3924"
+  },
   "jiaDerivativebasedParserGenerator2021": {
    "date": "2021-10-20",
    "doi": "10.1145/3485528",
@@ -6075,6 +6224,27 @@
    "url": "https://dl.acm.org/doi/10.1145/3485475",
    "urldate": "2025-05-07",
    "volume": "5"
+  },
+  "lambekFunctionalCompleteness1974": {
+   "date": "1974-03",
+   "doi": "10.1016/0003-4843(74)90003-5",
+   "journaltitle": "Annals of Mathematical Logic",
+   "langid": "english",
+   "number": "3-4",
+   "pages": "259--292",
+   "persons": {
+    "author": [
+     {
+      "first": "J.",
+      "last": "Lambek",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Functional Completeness of Cartesian Categories",
+   "type": "article",
+   "url": "https://doi.org/10.1016/0003-4843(74)90003-5",
+   "volume": "6"
   },
   "lamportTemporalLogicActions1994": {
    "date": "1994-05",

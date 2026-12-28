@@ -221,12 +221,13 @@ Full hygiene, the graded law, recursive expansion and surface binding are separa
 
 ### Resource λ-calculus and differential λ-calculus — direct neighbour
 
-_Review, lines 149–161._ [Budget operations](../proofs/Grades/Budget.lean) give a comparison point for resource arithmetic.
-Select a source differential rule and a typed example. Distinguish the sum of terms from the sum of their
-usage annotations before asking whether the derivative bounds cost.
+_Review, lines 149–161._ [Resource and differential rules](calculi-specification-evidence.md#resources-and-differentiation)
+separate multiset contents, usage, formal sums and the maximum over exclusive paths.
+The typed scalar example compares finite change and directional sensitivity against two arithmetic budgets.
+The examples leave the transfer to effectful K7PL programs open.
 
-- [ ] Cite Boudol before Ehrhard–Regnier; compare resource multisets, graded contraction and sums of grades/terms.
-- [ ] **Required demonstration:** differentiate a simple program and relate the result to budget/cost and quantitative sensitivity.
+- [x] Cite Boudol before Ehrhard–Regnier; compare resource multisets, graded contraction and sums of grades/terms.
+- [x] **Required demonstration:** differentiate a simple program and relate the result to budget/cost and quantitative sensitivity.
 
 ### Pattern calculus — direct neighbour
 
