@@ -42,6 +42,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Jay and Kesner, §§2–3, Example 3.2](https://opus.lib.uts.edu.au/bitstream/10453/11805/1/2008007865.pdf) | Test True against True, False and a free variable. Failure yields identity. Waiting gives no result. | [PatternBranch.true_case, false_case, waiting_match](../proofs/Metatheory/PatternBranch.lean) |
 | [Hasegawa, §3, pp. 8–9 of the author PDF](https://www.kurims.kyoto-u.ac.jp/~hassei/papers/ctcs95.pdf#page=8) | κ+ and κ−, then the four equations of Proposition 4. Functions and ordinary products only. | [ContextualCalculus](../proofs/Metatheory/ContextualCalculus.lean) |
 | [Curien, p. 10](https://curien.galene.org/papers/French-school-PLC.pdf#page=10) | First six transitions on products, with CDR first and CAR second. | [CartesianMachine](../proofs/Metatheory/CartesianMachine.lean) |
+| [Foster et al., p. 13](https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf#page=13) | Composition laws from Lemmas 4.3–4.4 for total lenses on existing sources. No creation or continuity. | [LensComposition.getPut and putGet](../proofs/Metatheory/LensComposition.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -251,6 +252,21 @@ On success compare the whole value and saved suffix with direct evaluation. A fl
 Pairing the identity with itself requires contraction. A shared pointer does not grant two linear uses.
 Keep environment passing and binder elimination under comparison. Neither route proves a Wasm lowering.
 The representation of products, stack bounds, effects and a usage-preserving translation remain à surveiller dans la littérature.
+
+## Fields and receivers
+
+[C5](../spec/Spec/C5/SpecialisedNotations.lean) reserves ς for the self binder of Abadi and Cardelli.
+Selecting a method substitutes the receiver. Updating a field does not implement that calculus.
+[C3](../spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean) keeps the graded-row design as a K7PL construction.
+[Morris and McKinna](https://jgbm.github.io/pubs/morris-popl2019-rows.pdf) parameterise concatenation by a row theory.
+[Leijen](https://www.microsoft.com/en-us/research/publication/extensible-records-with-scoped-labels/) retains repeated labels.
+[Tests](../tools/ci-controller/tests/graded_rows_test.ts) enumerate one label, absence and two values.
+Check neutral element and associativity on triples for both biases and disjoint union with propagating conflict.
+Biased union is total on this carrier. Its occupancy is Boolean disjunction, losing payload order and ownership.
+Partial numerical addition agrees off collisions. Keeping both values requires a separate lookup and disposal rule.
+A default can manufacture a field. An explicit option preserves absence on this example.
+The [counter](../spec/Spec/C5/InPractice.lean) needs an independent frame condition even for total lenses.
+A transfer preserving dependent fields, consumed values and allocation-free fusion remains à surveiller dans la littérature.
 
 ## Expansion order and demand
 
@@ -855,7 +871,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -869,6 +885,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.PatternBranch)
 (cd proofs && lake env leanchecker --fresh Metatheory.ContextualCalculus)
 (cd proofs && lake env leanchecker --fresh Metatheory.CartesianMachine)
+(cd proofs && lake env leanchecker --fresh Metatheory.LensComposition)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -888,6 +905,7 @@ deno test tools/ci-controller/tests/resource_differential_test.ts
 deno test tools/ci-controller/tests/pattern_selection_test.ts
 deno test tools/ci-controller/tests/contextual_trains_test.ts
 deno test tools/ci-controller/tests/cartesian_machine_test.ts
+deno test tools/ci-controller/tests/graded_rows_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

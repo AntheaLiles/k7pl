@@ -245,6 +245,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.CartesianMachine.push",
   "K7PL.Proofs.Metatheory.CartesianMachine.swap",
   "K7PL.Proofs.Metatheory.CartesianMachine.cons",
+  "K7PL.Proofs.Metatheory.LensComposition.getPut",
+  "K7PL.Proofs.Metatheory.LensComposition.putGet",
   "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",

@@ -259,13 +259,11 @@ The checked fragment has no binders. General elimination and Wasm compilation re
 
 ### ς object calculus — out of scope
 
-_Review, lines 205–217._ Compare [graded rows](../spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean) and
-[lenses](../spec/Spec/C5/InPractice.lean) with method invocation and update.
-The documentary task is to delimit the analogy and identify the origin of the presence grade.
-No object-calculus implementation or direct proof is requested.
+_Review, lines 205–217._ [Fields and receivers](calculi-specification-evidence.md#fields-and-receivers) separates method update from a lens.
+The presence construction is local to K7PL. Collision policy and linear frame preservation stay open.
 
-- [ ] Explicitly state that K7PL does not implement Abadi–Cardelli's object calculus; contrast rows/lenses; disambiguate σ/Σ/ς.
-- [ ] No direct opportunity to demonstrate; document graded rows as a K7PL construction.
+- [x] Explicitly state that K7PL does not implement Abadi–Cardelli's object calculus; contrast rows/lenses; disambiguate σ/Σ/ς.
+- [x] No direct opportunity to demonstrate; document graded rows as a K7PL construction.
 
 ### Dependent Π-types and π-calculus — direct neighbour
 

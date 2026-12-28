@@ -7649,6 +7649,31 @@
    "urldate": "2026-08-02",
    "volume": "12648"
   },
+  "morrisRows2019": {
+   "date": "2019-01",
+   "doi": "10.1145/3290325",
+   "journaltitle": "Proceedings of the ACM on Programming Languages",
+   "langid": "english",
+   "number": "POPL",
+   "persons": {
+    "author": [
+     {
+      "first": "J. Garrett",
+      "last": "Morris",
+      "lineage": ""
+     },
+     {
+      "first": "James",
+      "last": "McKinna",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Abstracting Extensible Data Types: Or, Rows by Any Other Name",
+   "type": "article",
+   "url": "https://jgbm.github.io/pubs/morris-popl2019-rows.pdf",
+   "volume": "3"
+  },
   "munch-maccagnoniResourcePolymorphism2018": {
    "date": "2018",
    "doi": "10.48550/ARXIV.1803.02796",

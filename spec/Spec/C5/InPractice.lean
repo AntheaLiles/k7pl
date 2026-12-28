@@ -105,6 +105,10 @@ corps, qui ne quitte jamais la couche 2, s'écrit entre parenthèses, le délimi
 jour de l'état par la lentille `set`, qui préserve le champ `bound` inchangé sans qu'aucun `HandlerResult` n'ait besoin
 de le répéter).
 
+Préserver `bound` est une obligation distincte des deux lois de lentille.
+Sur deux entiers, écrire $`v` dans `value` et ajouter à `bound` la différence entre nouvelle et ancienne valeur
+respecte ces lois mais change la borne. La mise à jour du compteur doit laisser les autres champs intacts.
+
 L'acteur lui-même n'est qu'une déclaration : aucune logique n'y figure directement, seulement ses champs et, pour chaque
 message, la transition pure qui lui répond ({num "lst:acteur"}[]).
 

@@ -173,7 +173,7 @@ l'autre part, et rien n'établit encore celle-là.
 Une lecture est une analogie qui organise sans engager. Il n'en reste que deux, et c'est le résultat d'un travail. Les
 autres analogies ont été soit esquissées (le
 namespace comme inclusion fonctorielle, l'orchestrateur comme coalgèbre, le grade de présence comme
-fragment affine) soit requalifiées en réserve.
+fragment affine sur les rangées disjointes) soit requalifiées en réserve.
 
 La _sédimentation triadique_ est une lecture : que les trois couches se « déposent » l'une sur l'autre est une image, et
 ce qui la soutient formellement est l'inclusion des fragments, qui est autre chose. Cette réserve a une mesure :

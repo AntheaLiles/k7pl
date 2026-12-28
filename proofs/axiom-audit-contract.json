@@ -1320,6 +1320,16 @@
       "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.getPut",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.putGet",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

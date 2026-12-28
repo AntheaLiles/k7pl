@@ -299,6 +299,9 @@ _Substitution et normalisation._ Le $`\sigma` de la substitution se distingue de
 Dans le calcul d'objets d'Abadi et Cardelli, $`\varsigma` lie le récepteur d'une méthode
 {cite "abadiPrimitiveObjects1996"}[].
 
+K7PL n'implémente pas ce calcul d'objets. L'invocation y substitue l'objet au récepteur lié.
+Le remplacement y change une méthode. Une lentille de K7PL lit et réécrit un champ sans lier de récepteur.
+
 Le calcul $`\lambda\sigma` représente les substitutions dans la syntaxe {cite "abadiExplicitSubstitutions1991"}[].
 Melliès y exhibe une réduction infinie d'un terme simplement typé {cite "melliesTypedExplicitSubstitutions1995"}[].
 La préservation de la normalisation forte exige que toutes les réductions terminent pour chaque terme source
