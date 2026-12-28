@@ -681,6 +681,32 @@
    "url": "https://lucacardelli.name/Papers/PrimObj1stOrder.pdf",
    "volume": "125"
   },
+  "abadiRefinement1991": {
+   "date": "1991-05",
+   "doi": "10.1016/0304-3975(91)90224-P",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "2",
+   "pages": "253--284",
+   "persons": {
+    "author": [
+     {
+      "first": "Martín",
+      "last": "Abadi",
+      "lineage": ""
+     },
+     {
+      "first": "Leslie",
+      "last": "Lamport",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The existence of refinement mappings",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/030439759190224P",
+   "volume": "82"
+  },
   "abelGradedModalDependent2023": {
    "date": "2023-08-30",
    "doi": "10.1145/3607862",
@@ -1182,6 +1208,35 @@
    "urldate": "2025-05-15",
    "volume": "7"
   },
+  "aptDeclarative1988": {
+   "booktitle": "Foundations of Deductive Databases and Logic Programming",
+   "date": "1988",
+   "langid": "english",
+   "pages": "89--148",
+   "persons": {
+    "author": [
+     {
+      "first": "Krzysztof R.",
+      "last": "Apt",
+      "lineage": ""
+     },
+     {
+      "first": "Howard A.",
+      "last": "Blair",
+      "lineage": ""
+     },
+     {
+      "first": "Adrian",
+      "last": "Walker",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Morgan Kaufmann",
+   "title": "Towards a Theory of Declarative Knowledge",
+   "type": "incollection",
+   "url": "https://ir.cwi.nl/pub/10404/10404D.pdf"
+  },
   "atkeyPolynomialTimeDependent2024": {
    "date": "2024-01-05",
    "doi": "10.1145/3632918",
@@ -1257,6 +1312,27 @@
    "url": "https://dl.acm.org/doi/10.1145/3571255",
    "urldate": "2025-05-07",
    "volume": "7"
+  },
+  "backCorrectRefinement1981": {
+   "date": "1981-08",
+   "doi": "10.1016/0022-0000(81)90005-2",
+   "journaltitle": "Journal of Computer and System Sciences",
+   "langid": "english",
+   "number": "1",
+   "pages": "49--68",
+   "persons": {
+    "author": [
+     {
+      "first": "R. J. R.",
+      "last": "Back",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "On correct refinement of programs",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/0022000081900052",
+   "volume": "23"
   },
   "bagrelDestinationCalculusLinear2025": {
    "date": "2025-04-09",
@@ -3405,6 +3481,30 @@
    "url": "https://arxiv.org/abs/2303.01616",
    "urldate": "2026-08-02"
   },
+  "delpeuchVicaryPlanar2022": {
+   "date": "2022-01-13",
+   "eprint": "1804.07832v6",
+   "eprinttype": "arXiv",
+   "howpublished": "arXiv",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Antonin",
+      "last": "Delpeuch",
+      "lineage": ""
+     },
+     {
+      "first": "Jamie",
+      "last": "Vicary",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Normalization for planar string diagrams and a quadratic equivalence algorithm",
+   "type": "misc",
+   "url": "https://arxiv.org/abs/1804.07832v6"
+  },
   "demuijnck-hughesWiringCircuitsEasy2023": {
    "date": "2023",
    "doi": "10.4230/LIPICS.ECOOP.2023.8",
@@ -4642,6 +4742,35 @@
    "title": "Maximal Sharing in the Lam",
    "type": "article"
   },
+  "greenProvenance2007": {
+   "booktitle": "PODS 2007",
+   "date": "2007-06",
+   "langid": "english",
+   "location": "Beijing, China",
+   "persons": {
+    "author": [
+     {
+      "first": "Todd J.",
+      "last": "Green",
+      "lineage": ""
+     },
+     {
+      "first": "Grigoris",
+      "last": "Karvounarakis",
+      "lineage": ""
+     },
+     {
+      "first": "Val",
+      "last": "Tannen",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM",
+   "title": "Provenance Semirings",
+   "type": "inproceedings",
+   "url": "https://www.cs.ucdavis.edu/~green/papers/pods07.pdf"
+  },
   "gregersenMechanizedLogicalRelations2021": {
    "date": "2021-01-04",
    "doi": "10.1145/3434291",
@@ -5783,6 +5912,32 @@
    "urldate": "2026-08-02",
    "volume": "12077"
   },
+  "joyalStreetGeometry1991": {
+   "date": "1991-07",
+   "doi": "10.1016/0001-8708(91)90003-P",
+   "journaltitle": "Advances in Mathematics",
+   "langid": "english",
+   "number": "1",
+   "pages": "55--112",
+   "persons": {
+    "author": [
+     {
+      "first": "André",
+      "last": "Joyal",
+      "lineage": ""
+     },
+     {
+      "first": "Ross",
+      "last": "Street",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The geometry of tensor calculus, I",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/000187089190003P",
+   "volume": "88"
+  },
   "kaminskiComplexityExpressivePower2022": {
    "date": "2021-12-22",
    "doi": "10.1145/3495009",
@@ -6028,6 +6183,31 @@
    "url": "https://linkinghub.elsevier.com/retrieve/pii/0022404971900132",
    "urldate": "2026-08-02",
    "volume": "1"
+  },
+  "kellyLaplaza1980": {
+   "date": "1980-12",
+   "doi": "10.1016/0022-4049(80)90101-2",
+   "journaltitle": "Journal of Pure and Applied Algebra",
+   "langid": "english",
+   "pages": "193--213",
+   "persons": {
+    "author": [
+     {
+      "first": "G. M.",
+      "last": "Kelly",
+      "lineage": ""
+     },
+     {
+      "first": "M. L.",
+      "last": "Laplaza",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Coherence for compact closed categories",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/0022404980901012",
+   "volume": "19"
   },
   "kesnerSafeComposition2009": {
    "date": "2009-07-15",
@@ -7648,6 +7828,24 @@
    "url": "https://link.springer.com/10.1007/978-3-030-72019-3_17",
    "urldate": "2026-08-02",
    "volume": "12648"
+  },
+  "morganSpecifications1994": {
+   "date": "1994",
+   "edition": "2",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Carroll",
+      "last": "Morgan",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Prentice Hall",
+   "title": "Programming from Specifications",
+   "type": "book",
+   "url": "https://www.cs.ox.ac.uk/publications/books/PfS/"
   },
   "morrisRows2019": {
    "date": "2019-01",
@@ -9278,6 +9476,54 @@
    "url": "https://link.springer.com/10.1007/978-3-031-74558-4_5",
    "urldate": "2026-08-02",
    "volume": "14843"
+  },
+  "selingerGraphical2011": {
+   "booktitle": "New Structures for Physics",
+   "date": "2011",
+   "doi": "10.1007/978-3-642-12821-9_4",
+   "langid": "english",
+   "pages": "289--355",
+   "persons": {
+    "author": [
+     {
+      "first": "Peter",
+      "last": "Selinger",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Springer",
+   "series": "Lecture Notes in Physics",
+   "title": "A Survey of Graphical Languages for Monoidal Categories",
+   "type": "incollection",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-642-12821-9_4",
+   "volume": "813"
+  },
+  "selingerValironQuantum2006": {
+   "date": "2006-06",
+   "doi": "10.1017/S0960129506005238",
+   "journaltitle": "Mathematical Structures in Computer Science",
+   "langid": "english",
+   "number": "3",
+   "pages": "527--552",
+   "persons": {
+    "author": [
+     {
+      "first": "Peter",
+      "last": "Selinger",
+      "lineage": ""
+     },
+     {
+      "first": "Benoît",
+      "last": "Valiron",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A lambda calculus for quantum computation with classical control",
+   "type": "article",
+   "url": "https://doi.org/10.1017/S0960129506005238",
+   "volume": "16"
   },
   "sergeyModularHigherOrder2017": {
    "date": "2017",
