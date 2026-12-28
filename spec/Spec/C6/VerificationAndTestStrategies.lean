@@ -198,9 +198,39 @@ du treillis des parties effectue au plus $`n` changements stricts avant stabilis
 Pour des points fixes imbriqués, la borne vaut pour un calcul intérieur à paramètres fixés.
 Le calcul extérieur peut relancer ce calcul. Cette borne ne couvre pas la génération du graphe.
 
-Pour K7PL, le passage des transitions étiquetées à cette structure doit conserver les observations.
-Le degré d'alternance requis par les profils, la quantification des noms, les propriétés spatiales
-et les restrictions aux chemins équitables restent à justifier.
-Un verdict sur une instance finie porte sur cette instance et son profil.
+Sur un graphe fini explicite, le calcul propositionnel est décidable si les prédicats atomiques
+et les classes de pas sont décidables. Les équations imbriquées se calculent de l'intérieur vers l'extérieur
+pour chaque valuation des variables libres. Un verdict porte sur cette instance et son profil.
+
+Dans le profil à deux fibrilles toujours prêtes, chaque pas de service change le compteur de sa fibrille.
+Les deux services restent activés. L'équité faible de chacun exige alors des services infiniment fréquents.
+Elle implique en particulier un premier service de chacune. Sans équité, après un service de la première,
+un bégaiement perpétuel laisse la seconde en attente. L'ensemble des états accessibles reste le même.
+Le passage des actions de ce modèle aux pas du chapitre 4 reste à établir.
+
+Deux portées demeurent à l'étude pour les propriétés de K7PL.
+Le calcul propositionnel complet permet d'exprimer directement la récurrence existentielle.
+Le fragment sans alternance demanderait, pour cette requête, un traitement externe ou une réduction
+justifiée sur la classe des profils. Le choix reste ouvert.
+
+La quantification sur les noms créés en cours d'exécution constitue une cible nominale distincte.
+Parrow et ses coauteurs distinguent le quantificateur universel du quantificateur de nom frais
+{cite "parrowModalNominal2015"}[].
+Un profil qui suit une occurrence donnée ne couvre pas toutes les créations ultérieures.
+La cible demande une action des permutations sur les états et les pas, la fraîcheur des noms liés
+et la substitution sans capture. Le renommage doit préserver les observations et les classes d'équité.
+
+Dam décrit la décidabilité de certaines assertions closes sur les agents à contrôle fini du
+$`\pi`-calcul {cite "damProofSystemsPiCalculus2003"}[].
+Cette réduction tient compte du renommage et des noms devenus inaccessibles.
+Son application à K7PL demanderait de borner les configurations pertinentes à renommage près
+et de préserver les observations, y compris les identités que conserve le journal.
+
+Une extension spatiale pour l'isolation fait l'objet d'une étude séparée.
+Décomposer une configuration en deux composants impose de préciser le partage des noms,
+des capacités et des messages en transit. La composition doit préserver la frontière annoncée.
+Caires et Lozes établissent l'indécidabilité de la vérification pour leur logique dynamique
+avec composition, son adjoint et la modalité de pas {cite "cairesEliminationQuantifiers2006"}[].
+L'intégration à K7PL reste conditionnée par un argument de composition et la décidabilité du fragment choisi.
 
 {bibliography}

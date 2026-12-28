@@ -2049,6 +2049,31 @@
    "urldate": "2026-08-02",
    "volume": "8410"
   },
+  "cairesEliminationQuantifiers2006": {
+   "date": "2006-08-07",
+   "doi": "10.1016/j.tcs.2006.01.020",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "2-3",
+   "pages": "293--314",
+   "persons": {
+    "author": [
+     {
+      "first": "Luís",
+      "last": "Caires",
+      "lineage": ""
+     },
+     {
+      "first": "Etienne",
+      "last": "Lozes",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Elimination of Quantifiers and Undecidability in Spatial Logics for Concurrency",
+   "type": "article",
+   "volume": "358"
+  },
   "cairesLinearSessionAbstract2026": {
    "date": "2026-05-29",
    "doi": "10.1145/3819583",

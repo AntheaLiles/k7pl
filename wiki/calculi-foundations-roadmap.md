@@ -80,15 +80,20 @@ _Review, lines 35–47._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec
 separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.lean) establishes existence,
 [FiniteModal](../proofs/Metatheory/FiniteModal.lean) tests terminal conventions and
 [ActionFairness](../proofs/Metatheory/ActionFairness.lean) proves one implication for a fixed projection.
+[Wilke, Example 1](../proofs/Metatheory/WilkePaths.lean) characterises the three path queries in Lean.
 The [finite profiles](calculi-specification-evidence.md#finite-modal-experiment) separate possible,
 inevitable and recurrent service. Erasing labels can change both fairness verdicts.
 Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
 relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
 compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
-one clock unit per step. Theorem 1, the Lean separation argument and the minimum fragment needed
-by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
+one clock unit per step. The [Lean compiler](../proofs/Metatheory/WilkeBasic.lean) covers Theorem 1
+without fixed points. Recursive translation, the Lean separation argument and the minimum fragment
+needed by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
+The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
+alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
+The selection item remains open. The bounded scheduler result does not certify the C4 projection.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.

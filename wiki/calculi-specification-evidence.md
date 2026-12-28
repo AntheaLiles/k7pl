@@ -45,10 +45,23 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12 | Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler. | Open |
 | [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10 | Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence. | Open |
 | [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
-| [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1 | Construct an equivalent alternating automaton for a modal formula. | Open |
+| [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), formulas 0, 1 and 2 | Absence of an infinite path, finite reachability and infinitely many visits on one path. Arbitrary binary relation. | [Wilke.Paths](../proofs/Metatheory/WilkePaths.lean) |
+| [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1, equations (38)–(42), free atoms only | Constants, positive and negative atoms, conjunction, disjunction, box and diamond. Decidable equality on atoms. No branching bound. | [Wilke.Basic.accepts_iff_sat and wins_iff_sat](../proofs/Metatheory/WilkeBasic.lean) |
+| Same theorem, bound case of (40), (43) and Lemmas 4–5 | Redirect bound variables to their binders, account for substitution and prove the least and greatest fixed-point cases. | Open |
 | [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
 
-The two directions compare run trees with strategy trees. Child indices keep occurrences distinct.
+Example 1 gives the statements. The Lean proof uses intersection of prefixed predicates and
+union of postfixed predicates. In the recurrent case, each visit resets a finite distance to
+the next visit, following the [progress argument for Büchi games, §IV](https://www.logic.rwth-aachen.de/pub/graedel/CGLP15.pdf)
+for existential choices. There is no uniform bound on that distance. The result concerns satisfaction,
+not the implementation of iteration or a lower bound on expressive power.
+
+For the fixed-point-free fragment the compiler indexes subformulas, redirecting repeated occurrences
+to the first matching entry. Section 2.2.3 permits additional children. The constructed run uses all
+true state/subformula pairs and constant priority zero. The proof extracts the required witnesses
+in the reverse direction. Zero priorities would not implement recursive least fixed points.
+
+The two directions of Theorem 3 compare run trees with strategy trees. Child indices keep occurrences distinct.
 The forward direction discards moves outside the game graph and retains every required response.
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
@@ -100,6 +113,23 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | Conjunctive input | Componentwise sort checks are preserved by sort equality. Simultaneous matching, repeated binders and capture avoidance remain open. |
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
+
+## Scope of the property logic
+
+[C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) keeps both alternation options under review.
+The finite procedure assumes decidable state tests and step classes. It makes no claim that a finite
+description of a program produces a finite graph.
+
+- [Parrow et al., §4](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198) distinguish fresh and universal names.
+  For the separate nominal target, compare a fresh location with a reused identifier after recovery.
+  Test equivariance of enabledness and service after renaming the whole configuration and its trace.
+  [Dam](https://www.csc.kth.se/~mfd/Papers/pspcl.pdf) restricts the positive decision result to finite control.
+  Prove the quotient adequate before applying it to dynamically created processes.
+- The separate isolation study must state which resources a decomposition may share.
+  Compare identical traces with different ownership of an in-flight capability.
+  [Caires and Lozes, preprint Theorems 5.4 and 6.1](https://www.it.uu.se/profundis/Year3/wp2/CairesLozesTCS.pdf)
+  give a negative result for a specific spatial language. Establish composition and decidability
+  for the proposed operators before integration.
 
 ## Finite modal experiment
 
@@ -221,7 +251,9 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
+(cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

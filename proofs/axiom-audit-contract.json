@@ -925,6 +925,46 @@
         "Quot.sound"
       ],
       "role": "Wilke (2001), Theorem 3, acceptance on a pointed Kripke structure iff Player 0 has a winning strategy"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Basic.accepts_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 1 restricted to fixed-point-free formulas, equations (38)-(42) with only free atoms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Basic.wins_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorems 1 and 3 composed for the fixed-point-free fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.termination_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Example 1, formula 0: absence of infinite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.eventually_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Example 1, formula 1: a finite path of possibly zero length reaches the predicate"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.recurring_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Wilke (2001), Example 1, formula 2: one infinite path with infinitely many visits"
     }
   ]
 }
