@@ -1195,6 +1195,62 @@
       "role": "Pédrot and Tabareau 2020 Theorem 1, boolean argument under explicit judgement and formation hypotheses"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, duality as a swap in the simultaneous encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of fork"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of send with two free inputs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.tellL_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of tellL"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.tellR_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of tellR"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.receive_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of receive"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.ask_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of ask"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.close_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of close"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"
