@@ -876,6 +876,8 @@ Le $`\mu` des configurations du chapitre 4 désigne quant à lui un état d'arè
 Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
 La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
 pas du langage un calcul général $`\lambda\Pi`.
+Dans le cube de Barendregt, $`\lambda P` permet aux types de dépendre de termes {cite "barendregtGeneralized1991"}[].
+La seule présence d'indices de taille ne situe pas K7PL à ce sommet du cube.
 
 :::note
 La linéarité exprime ici une discipline classique des ressources {cite "girardLinearLogic1987"}[].

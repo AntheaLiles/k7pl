@@ -505,29 +505,34 @@ virtuelle, un flux statique) sans toucher au corps de la fonction elle-même. Un
 par grade se teste donc en isolation aussi naturellement qu'un calcul pur, sans infrastructure ni double de test
 construit à la main.
 
-Une destination pousse cette logique un cran plus loin : c'est une `WriteCap` non plus sur une valeur existante, mais
-sur un emplacement qui n'existe pas encore. Le type $`\mathsf{Dest}\;T` est cette capacité d'écriture unique vers un
-trou ; $`\mathsf{Incomplete}\;A\;B` décrit une structure de type $`A` dont $`B` (un produit tensoriel de destinations)
-reste à remplir. Les primitives `hollow_alloc`, `fill`, `fillLeaf`, `fillComp` et `finalize` manipulent ce grade
-exactement comme une `WriteCap` ordinaire ; la finalisation, qui clôt la structure, n'est qu'un changement d'offset en
-$`O(1)`. Remplir une destination par une valeur qui contiendrait elle-même une destination non résolue créerait un cycle
-de dépendance. K7PL l'exclut par un paramètre d'âge $`k` sur les types linéaires, $`\mathrm{Lin}_k\,T`, garantissant
-qu'une destination ne se remplit que par une valeur dont les destinations propres portent un âge strictement inférieur.
-C'est, au niveau des types, une instance du même principe que la mesure strictement décroissante qui fonde la
-terminaison des catamorphismes (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[]) : construire une structure
-par destinations est un cas particulier de construction bien fondée, et les âges en sont la preuve.
+Une destination $`\mathsf{Dest}\;T` associe à un trou réservé le droit et l'obligation de le remplir une fois.
+Le type $`\mathsf{Incomplete}\;A\;B` décrit une structure de type $`A` dont $`B` rassemble les destinations restantes.
+Une `WriteCap` borne l'autorité d'écriture. Cette borne seule admet zéro écriture.
 
-Une contrainte doit être posée ici, et c'est une contrainte de _sûreté_ et non de discipline. Une destination est
-_proprement linéaire_ : elle ne peut pas être affine, et elle ne peut donc pas se relever le long de la chaîne
-$`\text{Lin} \subseteq \text{Aff} \subseteq \text{Unr}` posée ci-dessus. Le motif est direct : le mode affine admet
-l'affaiblissement, donc l'abandon ; une destination abandonnée est un trou jamais rempli ; et lire la structure
-finalisée reviendrait à lire de la mémoire non initialisée. La distinction entre une multiplicité proprement linéaire et
-un mode affine est celle que le calcul de destinations retient, et pour cette raison
-{cite "bagrelDestinationCalculusLinear2025"}[]. Le point s'écrit plutôt qu'il ne se suppose, la chaîne de sous-typage de
-ce chapitre _monte_ vers l'affine : sans exclusion explicite, la règle générale autoriserait ce que la sûreté interdit.
+Chez Bagrel et Spiwack, le mode associe une multiplicité linéaire ou illimitée à un âge de portée
+{cite "bagrelDestinationCalculusLinear2025"}[].
+Les âges finis distincts sont incomparables. Entrer dans une portée augmente les profondeurs déjà présentes.
+Pour remplir une feuille, la destination relève de la nouvelle portée et la valeur de la portée parente.
+Les auteurs ont formalisé en Coq la préservation et le progrès de leur calcul
+{cite "bagrelDestinationCoq2025"}[].
+
+K7PL vise une construction bien fondée (§{num "sec:c2-algebres-coalgebres-et-points"}[]).
+L'âge $`k` de $`\mathrm{Lin}_k\,T` sert ici de rang. Chaque dépendance doit viser un rang strictement inférieur.
+Une chaîne de rangs $`2,1,0` peut comporter un trou ouvert sans cycle.
+Une boucle sur un seul trou interdit déjà tout rang strictement décroissant.
+Relier le rang aux portées demande une traduction qui préserve les dépendances lors du remplissage.
+
+En couche 1, `hollow_alloc` ouvre les obligations que `fill`, `fillLeaf` et `fillComp` doivent transformer.
+Pour deux trous distincts, un remplissage du premier laisse une obligation sur le second.
+La couche 2 admet l'abandon d'une valeur affine. Étendre cette permission au trou perdrait cette obligation.
+K7PL maintient donc les destinations hors de la montée de $`\text{Lin}` vers $`\text{Aff}`.
 $`\mathsf{Dest}\;T` et $`\mathsf{Incomplete}\;A\;B` sont donc hors de la portée de {sc}[SubBox] sur la composante
 d'usage (§{num "sec:g-regles"}[], où la relation ≼ de cette règle est définie comme produit mixte), et `finalize` est la
 seule sortie de leur linéarité.
+
+Publier la valeur achevée en couche 3 demande de justifier chaque initialisation et la fin des écritures.
+La cible pour `finalize` reste un changement de décalage en $`O(1)`.
+Elle exige un témoin de complétude disponible sans parcourir la structure et une justification du coût après effacement.
 
 Un même exemple traverse les trois modalités et rend visible ce qu'elles coûtent et ce qu'elles garantissent. Une
 `String` est une valeur immuable, `Unr`, dont la validité UTF-8 est garantie une fois pour toutes : elle se copie

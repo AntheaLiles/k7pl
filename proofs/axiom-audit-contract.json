@@ -1330,6 +1330,58 @@
       "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.done",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.advance",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.no_uniform_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.same_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.distinct_scopes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.enter_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.insensitive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"
