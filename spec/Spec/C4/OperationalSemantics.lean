@@ -1188,10 +1188,10 @@ c[v/x] \rrbracket_z \;\equiv\; (\nu x)\bigl(\llbracket c \rrbracket_z \;\mid\; \
 :::proofsketch
 Instance du schéma de commutation (chapitre 2, théorème {num "thm:schema_commutation"}[]), la transformation étant la
 traduction. Par induction sur $`c`, en parallèle avec la dérivation que le théorème {num "thm:substitution"}[] fournit.
-Le cas de la variable emploie ses deux sous-cas : si $`c = x`, la coupure se réduit et rend $`\llbracket v \rrbracket` ;
-sinon $`x` n'est pas libre et la restriction s'élimine par la loi de portée. Les cas de composition emploient
-l'extrusion de portée, licite puisque le lemme de substitution garantit que $`x` n'apparaît que dans la prémisse où son
-grade est non nul.
+Le cas de la variable doit distinguer une réduction de coupure d'une loi de congruence structurelle.
+Si le corps ignore la variable, déplacer la restriction laisse encore à traiter l'émission privée.
+Si plusieurs prémisses utilisent la variable, l'induction doit répartir ses usages selon le grade.
+L'extrusion de portée exige dans chaque cas que le déplacement ne capture aucun nom.
 :::
 
 :::note
@@ -1203,8 +1203,20 @@ constructions à effet. Le schéma de commutation cité garde ses propres obliga
 pas.
 :::
 ::::
-Cette commutation est ce que le cas de l'application réclamait, et elle rend mécaniques les trois premiers des quatre
-groupes de l'induction.
+L'égalité par congruence structurelle reste la cible. Deux lectures de la traduction restent à l'étude.
+Pour les comparer, prenons $`\mathsf{let}\;x\leftarrow\mathsf{return}\;v\;\mathsf{in}\;\mathsf{return}\;x`.
+On projette ici sur le résultat en laissant à part le transfert du fil de temps.
+
+Dans la lecture directe, remplacer $`x` par la valeur reçue demande une substitution sans capture
+dans la traduction du corps. Le retour pur donne alors une émission du résultat sur $`z`.
+Dans la lecture par communication, un canal privé frais $`a` porte le résultat intermédiaire.
+Pour une valeur représentée par le nom $`b`, le processus
+$`(\nu a)(\overline a\langle b\rangle\mid a(y).\overline z\langle y\rangle)`
+doit communiquer avant de rendre disponible l'émission sur $`z`.
+
+L'accord après ce pas interne ne donne pas l'égalité structurelle des deux expressions initiales.
+L'obligation porte sur les lois de la cible et sur la traduction des variables.
+Le cas de l'application dépend de cette commutation.
 
 Le _premier groupe_, les cas de couche 3, se traite par la seconde voie que l'instruction avait désignée. Le fragment
 séquentiel déterministe de la cible étant le lambda-calcul en style à passage de continuations, et K7PL retenant l'appel

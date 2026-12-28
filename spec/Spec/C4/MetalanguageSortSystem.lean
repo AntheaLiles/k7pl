@@ -322,6 +322,11 @@ seul niveau pour {sc}[Tick] et pour l'opération ; $`\mathcal{L}` est supposé f
 :::
 ::::
 
+Le passage à une famille de fils conserve la question de liaison du résultat.
+Dans $`x(x').\llbracket c_2\rrbracket`, la réception lie $`x'`.
+La traduction doit encore relier cette liaison aux usages de la variable source $`x`
+({num "thm:commutation_traduction"}[]). La séparation des niveaux ne règle pas cette substitution.
+
 Pour un seul niveau, la formule ({num "eq:traduction-fils"}[]) redonne celles de ({num "eq:traduction-temps"}[]),
 l'événement de {sc}[Tick] étant le fil lui-même. Une opération dont la famille $`\kappa` n'est pas concentrée en un
 niveau n'a pas de clause : elle demande de choisir sur quels fils son événement s'écrit, et le texte ne le dit pas. Les

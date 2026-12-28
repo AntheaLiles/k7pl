@@ -62,8 +62,9 @@ _Review, lines 21–33._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gi
 [The five checks](calculi-specification-evidence.md#translation-criteria) still require witnesses for K7PL.
 [Peters and van Glabbeek](../proofs/Metatheory/OperationalCorrespondence.lean) characterize weak correspondence
 on unlabelled reductions. Instantiating their preorder, reflecting divergence and observing success remain open.
-Start with the same return and let terms on both sides. Specify the barb, the testing context and the fate
-of the private time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
+[The pure return test](calculi-specification-evidence.md#return-and-private-communication) compares
+direct substitution and a private receive. Immediate output distinguishes the initial processes.
+Strong commutation remains open for both readings. Specify typed tests and the fate of the time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
 [Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
 
@@ -93,13 +94,16 @@ checks the two-fibre graph against TLC with and without fairness. It does not es
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
 alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
-The selection item remains open. The bounded scheduler result does not certify the C4 projection.
+The selection item remains open. The demonstration below covers the service queries and the scheduler model.
+Its alternation witness is existential recurrence on general transition systems, with its path meaning
+proved in Lean and the separation result identified in the literature. Neither the necessity of alternation
+on reachable profiles nor the C4 projection follows from the model check.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
 - [x] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
 - [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
-- [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
+- [x] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 
 ## Functional and control calculi
 

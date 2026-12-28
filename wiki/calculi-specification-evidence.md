@@ -79,6 +79,26 @@ It supplies neither a solver nor an interpretation of K7PL labels and fairness.
 
 These obligations are distinct from preserving typing and from both directions of full abstraction. The weak output congruence used in the join comparison cannot silently stand in for timed replay in C6.
 
+### Return and private communication
+
+The [commutation target](../spec/Spec/C4/OperationalSemantics.lean) retains structural congruence.
+Both the [single thread](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and
+[family of threads](../spec/Spec/C4/MetalanguageSortSystem.lean) bind `x′` at input.
+Neither clause specifies how this binds the source occurrences of `x` in the continuation.
+The two readings remain under comparison. Each needs its own account of capture and graded use.
+
+The [experiment](../tools/ci-controller/tests/private_return_test.ts) projects
+`let x ← return b in return x` to its result. Direct substitution exposes output on `z` immediately.
+The private reading replaces the uses of `x` by a fresh input binder. One communication then
+substitutes `b` for that binder and exposes the same output. Omitting the first replacement
+leaves `x` in the payload. This control exposes an underspecified convention in the clauses.
+The test rejects capture and mismatched channels. Repeated entries in a flat payload exercise
+substitution after a single receive. They give no permission to duplicate a linear resource.
+
+A structural account must explain the difference in immediate observability and deal with an
+unused private output. The experiment omits the time thread, typed contexts and success.
+It settles neither commutation nor any of the five criteria.
+
 ### Transfer questions under literature review
 
 The following scoped searches examined primary results on 2026-12-27. Each last column gives the condition
@@ -257,10 +277,11 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/private_return_test.ts
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
 python3 -m unittest scripts.ci.test_specbib_fresh
 ```
 
-At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing tests per experiment, the observations above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
+At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect all tests to pass, the observations above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
