@@ -94,13 +94,16 @@ checks the two-fibre graph against TLC with and without fairness. It does not es
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
 alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
-The selection item remains open. The bounded scheduler result does not certify the C4 projection.
+The selection item remains open. The demonstration below covers the service queries and the scheduler model.
+Its alternation witness is existential recurrence on general transition systems, with its path meaning
+proved in Lean and the separation result identified in the literature. Neither the necessity of alternation
+on reachable profiles nor the C4 projection follows from the model check.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
 - [x] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
 - [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
-- [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
+- [x] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 
 ## Functional and control calculi
 
