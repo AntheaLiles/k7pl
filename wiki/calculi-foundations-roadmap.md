@@ -81,8 +81,9 @@ separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.
 [FiniteModal](../proofs/Metatheory/FiniteModal.lean) tests terminal conventions and
 [ActionFairness](../proofs/Metatheory/ActionFairness.lean) proves one implication for a fixed projection.
 Compare a branching request with a single path. Preserve the difference between possible and inevitable service.
-Check whether two labels with the same endpoints can change the fair paths. Wilke's automaton and game
-transcriptions, the alternation witness and the LTL and branching-time comparison remain independent work.
+Check whether two labels with the same endpoints can change the fair paths. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
+relates automaton acceptance to parity games. The formula translation in Theorem 1, the alternation
+witness and the LTL and branching-time comparison remain independent work.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.

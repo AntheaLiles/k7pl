@@ -907,6 +907,24 @@
       "name": "K7PL.Proofs.Metatheory.SilentChoice.choice_separates",
       "axioms": [],
       "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.step_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), equation (69), the nine transition conditions give the local game obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.accepts_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 3, acceptance on a pointed Kripke structure iff Player 0 has a winning strategy"
     }
   ]
 }
