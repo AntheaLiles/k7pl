@@ -404,13 +404,14 @@ La discipline de sortes doit justifier les restrictions imposées aux contextes.
 La correspondance modale du chapitre 1 demande encore de relier ces observations au langage de propriétés.
 Les trois lectures qui suivent supposent la traduction définie sur le fragment considéré.
 
-La première concerne l'_effacement_. Le chapitre 2 (§{num "sec:c2-adjonctions-et-enrichissement"}[]) signale que
-l'architecture de K7PL est un système de raffinement de types, soit un foncteur des dérivations vers les termes
-sous-jacents, sans exhiber ce foncteur. C'est $`\llbracket \cdot \rrbracket` : une dérivation de K7PL porte
-$`\mathcal{G}` et $`\mathcal{E}` ; son image ne porte ni les grades ni les effets latents des types, ses opérations à
-effet y devenant des communications sur des canaux distingués. L'effacement de la Phase 8 n'est donc pas une opération
-de compilation qui demanderait une justification séparée : c'est l'action de ce foncteur sur les objets, et la
-non-interférence du chapitre 1 est l'énoncé que le métalangage ne voit pas la dérivation.
+La première concerne l'_effacement_. Le chapitre 2 (§{num "sec:c2-le-systeme-de-raffinement"}[])
+propose de lire la traduction comme un foncteur de raffinement.
+L'énoncé {num "thm:traduction_metalangage"}[] vise le typage de chaque processus obtenu.
+Les lois d'identité et de composition de {num "thm:raffinement"}[] demandent des vérifications distinctes.
+Le corollaire {num "thm:raffinement_effacement"}[] demande de comparer l'action sur les objets
+à l'effacement de la Phase 8. L'action sur les dérivations doit encore expliquer les opérations
+qui deviennent des communications sur les canaux distingués.
+La non-interférence dépend des observations retenues ({num "thm:raffinement_non_interference"}[]).
 
 La deuxième concerne l'_échelle du système_. Le §{num "sec:c4-echelle-du-systeme"}[] pose que l'orchestrateur est une
 coalgèbre sans exhiber le foncteur qui l'engendre. Sous la traduction, un système est un terme (composition parallèle
