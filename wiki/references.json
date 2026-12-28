@@ -4089,6 +4089,39 @@
    "type": "article",
    "volume": "50"
   },
+  "girardProofsTypes1989": {
+   "date": "1989",
+   "isbn": "0 521 37181 3",
+   "langid": "english",
+   "note": "Reprinted with minor corrections in 1990 and for the Web in 2003. Appendices by Paul Taylor and Yves Lafont.",
+   "number": "7",
+   "persons": {
+    "author": [
+     {
+      "first": "Jean-Yves",
+      "last": "Girard",
+      "lineage": ""
+     }
+    ],
+    "translator": [
+     {
+      "first": "Paul",
+      "last": "Taylor",
+      "lineage": ""
+     },
+     {
+      "first": "Yves",
+      "last": "Lafont",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Cambridge University Press",
+   "series": "Cambridge Tracts in Theoretical Computer Science",
+   "title": "Proofs and Types",
+   "type": "book",
+   "url": "https://www.paultaylor.eu/stable/Proofs%2BTypes.html"
+  },
   "gordonPolymorphicIterableSequential2021": {
    "date": "2021-03-31",
    "doi": "10.1145/3450272",
