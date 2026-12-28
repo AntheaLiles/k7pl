@@ -378,6 +378,26 @@ L'objectif de préservation et de réflexion s'écrit
 
 $$`P\simeq_S Q\quad\Longleftrightarrow\quad\llbracket P\rrbracket\simeq_C\llbracket Q\rrbracket.`
 
+On fixe les deux relations avant de les comparer. Définir l'équivalence source par celle des images
+rendrait l'énoncé circulaire. Pour deux préordres fixés, le lemme 3.8 de Peters et van Glabbeek
+{cite "petersAnalysingEncodability2015"}[] caractérise la pleine abstraction par une relation transitive
+sur la réunion disjointe. Elle relie chaque terme à son image dans les deux sens.
+Ses restrictions à la source et à la cible doivent retrouver exactement les préordres choisis.
+
+Dans leur figure 2, chaque côté possède trois états. Les deux premiers sont équivalents entre eux
+et le troisième forme une classe à part. La traduction conserve les indices. Seule la cible
+a un pas, du deuxième état au troisième. La pleine abstraction tient pour ces partitions.
+La source ne peut pourtant reproduire le changement de classe.
+
+Leur lemme 4.6 considère deux équivalences et la variante intermédiaire de la définition 3.10.
+Pour chaque état atteint à la cible, la réponse source doit avoir une image reliée à cet état même.
+La variante faible permet encore des réductions à la cible avant la comparaison.
+Avec la variante intermédiaire, la pleine abstraction, la correspondance opérationnelle
+et la bisimulation des réductions par l'équivalence cible reviennent ensemble à exiger
+une relation transitive comme ci-dessus qui soit aussi une bisimulation des chemins finis.
+L'équivalence source est alors elle-même une bisimulation (lemme 4.7).
+Appliquer ce résultat exige de justifier ces hypothèses pour les observations de K7PL.
+
 Le profil doit fixer les observations du succès, de la divergence et des effets, temps compris.
 Un contexte cible qui accède directement à un canal réservé pourrait distinguer deux traductions.
 La discipline de sortes doit justifier les restrictions imposées aux contextes.

@@ -11,6 +11,7 @@ import Metatheory.ActionFairness
 import Metatheory.Tarski
 import Metatheory.OperationalCorrespondence
 import Metatheory.DivergenceWitness
+import Metatheory.FullAbstraction
 import Metatheory.SessionDuality
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
