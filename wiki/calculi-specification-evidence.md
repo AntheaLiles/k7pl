@@ -158,6 +158,23 @@ for successive uses of one resource. Neither two independent channels nor unrest
 implements that bound by itself. The reference translation assumes symmetric unfolding of replication.
 C4 still needs the target laws for its directed unfolding, time links and atomic joins.
 
+The [finite experiments](../tools/ci-controller/tests/encoding_controls_test.ts) reduce the example
+with one sender and one receiver. They check the three payloads in sequence, the first visible
+success and the common final state. A separate race leaves one of the two clients blocked.
+The names reserved for the handshake are fresh by construction in that experiment only.
+
+Each row below changes the translation on purpose. The tests use syntax with fixed private names,
+identity comparison and a success marker outside prefixes. They reproduce defects to look for when
+the K7PL clauses become executable. A mutant can violate more than one condition.
+
+| Criterion | Fault injected | Observation that rejects it |
+| --- | --- | --- |
+| Composition | Erase both 0 and 0 ∣ 0, distinguish them under the same prefix | Identical holes and free-name sets give different success observations. No fixed context can do this. |
+| Names | Always send on x | Swapping x and y before translation leaves x. Swapping afterwards gives y. |
+| Operational completeness | Keep only unguarded success | One source communication exposes success. Its image before the step is inert and cannot reach the image afterwards. |
+| Divergence reflection | Add a private replicated echo server with a token | From the image of 0 a communication restores the exact state. The same step can repeat indefinitely. |
+| Success sensitivity | Delete success | Immediate success has an inert image with no reachable success. |
+
 ### Return and private communication
 
 The [commutation target](../spec/Spec/C4/OperationalSemantics.lean) retains structural congruence.
@@ -404,6 +421,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/encoding_controls_test.ts
 deno test tools/ci-controller/tests/process_observations_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts
 deno test tools/ci-controller/tests/time_thread_test.ts

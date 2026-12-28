@@ -81,13 +81,18 @@ contexts and proof that its own relations are congruences.
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
 The comparison identifies missing transfers. Conditional and closure-sensitive End remain distinct.
 Actual closure on both sides remains a separate progress obligation.
+The witness below is [Boudol's translation](../proofs/Metatheory/Boudol.lean). The
+[experiments](../tools/ci-controller/tests/encoding_controls_test.ts) distinguish the intermediate
+handshake, competing clients and one defective translation per criterion. Each failure concerns
+that mutant alone. The paper establishes all five criteria for the reference translation.
+No counterexample to K7PL follows from a missing proof.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
 - [x] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
 - [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
 - [x] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
 - [x] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
-- [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
+- [x] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
 ### Modal μ-calculus — property logic under review
 
