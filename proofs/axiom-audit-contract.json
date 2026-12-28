@@ -1154,6 +1154,26 @@
       "role": "Loader Exercise 1.10, strong implies weak normalization"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_return",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, return relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_bind",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, bind relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_up",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, up relation using transitivity"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.noninterference_of_parametricity",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, Theorem 2 closing implication under its Lemma 1 instance"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

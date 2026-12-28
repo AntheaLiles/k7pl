@@ -56,8 +56,8 @@ permis d'éviter le produit ordonné qu'ils auraient exigé. Une règle primitiv
 Les règles des _connecteurs_ sont les plus nombreuses (une introduction et une élimination par constructeur des trois
 grammaires, soit une quarantaine) et les plus routinières. Six seulement demandent de l'attention. Les quatre de
 l'adjonction entre valeurs et calculs portent le régime d'évaluation et fixent où les effets s'accumulent. Celles du
-quantificateur existentiel comptent double, car c'est par elles que passe la preuve de non-interférence : le témoin
-caché y est l'abstraction que la paramétricité transforme en indiscernabilité.
+quantificateur existentiel cachent le type du témoin.
+La non-interférence demande en outre une relation préservée par les opérations accessibles au client.
 Le délai, la permanence et l'éventualité ont des antécédents logiques.
 Leur interprétation sur les valeurs et leur interaction avec les grades relèvent des règles de K7PL.
 
@@ -1099,8 +1099,31 @@ tag := "g-regles-les-connecteurs-restants-les-trois-qui-suivent"
 %%%
 
 Les points fixes se replient et se déplient sans que le grade intervienne, la récursion étant portée par le type et non
-par la ressource. Le quantificateur universel est le dual de l'existentiel déjà écrit, sa condition de bord portant sur
-la variable de type et non sur le contexte.
+par la ressource.
+
+Le quantificateur universel répond à l'existentiel par le choix du type.
+Le producteur d'un paquet choisit le témoin caché. Le client d'un terme universel choisit son instanciation.
+Dans le système F {cite "girardProofsTypes1989"}[], §11.1, l'abstraction de type lie
+une variable absente des types des variables libres. L'instanciation substitue un type à cette variable.
+Les règles {sc}[Gen] et {sc}[Inst] en reprennent le schéma pour un calcul, en conservant son effet.
+L'exemple qui suit instancie un type de valeur.
+La comparaison simplement typée de la couche 3 s'arrête avant ces règles.
+Le passage au polymorphisme demande de justifier la substitution dans les indices et la portée des effets.
+
+_Exemple gradué._ Prenons $`\Lambda\alpha.\lambda x.\mathsf{return}\,(x,x)`.
+Les deux occurrences de $`x:\alpha` demandent chacune une unité par {sc}[Var].
+{sc}[Pair] additionne les contextes. {sc}[Ret] puis {sc}[Lam] donnent une demande d'usage $`1+1`.
+{sc}[Gen] lie $`\alpha` dans le contexte vide. On suppose les autres composantes admissibles et l'effet neutre.
+Cette demande est compatible avec la borne cartésienne de la couche 3.
+Une liaison affine ou linéaire de borne supérieure un ne l'admet pas directement.
+
+Pour deux instanciations $`A,B`, donnons-nous une relation $`R\subseteq A\times B`.
+Si $`x\,R\,y`, les deux paires $`(x,x)` et $`(y,y)` sont reliées composante par composante.
+C'est le calcul relationnel de Reynolds {cite "reynoldsTypesAbstraction1983"}[], §§3 et 8,
+appliqué à l'exemple après effacement des usages.
+Cette implication vaut encore si on annonce à tort un usage unique.
+Le contrôle du grade est donc une obligation distincte.
+La preuve générale doit relier le produit tensoriel gradué à cette lecture des paires.
 
 ::::formula (label := "eq:connecteurs-mecaniques") (kind := "formule")
 ```
