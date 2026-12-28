@@ -6911,7 +6911,8 @@
    "issn": "1860-5974",
    "journaltitle": "Logical Methods in Computer Science",
    "langid": "english",
-   "pages": "770",
+   "number": "1:7",
+   "pages": "1--41",
    "persons": {
     "author": [
      {
@@ -6930,7 +6931,7 @@
    "type": "article",
    "url": "https://lmcs.episciences.org/770",
    "urldate": "2026-08-27",
-   "volume": "Volume 4, Issue 1"
+   "volume": "4"
   },
   "macqueenHistoryStandardML2020": {
    "date": "2020-06-14",
