@@ -1195,6 +1195,32 @@
       "role": "Pédrot and Tabareau 2020 Theorem 1, boolean argument under explicit judgement and formation hypotheses"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.Handlers.handle_unique",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Plotkin and Pretnar 2009 section 2, unique homomorphism for the exception model"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.choice_bind",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Piróg et al. 2018 equation (1), ordered finite choice distributes through bind"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.once_choice",
+      "axioms": [],
+      "role": "Piróg et al. 2018 section 1, first successful choice in the list model"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.once_not_algebraic",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Piróg et al. 2018 counterexample after equation (1), once does not distribute through bind"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

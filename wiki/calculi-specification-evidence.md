@@ -35,6 +35,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Loader, Exercise 1.10, Theorems 3.8 and 3.12 | Strong normalisation implies existence of a normal form by induction on accessibility. Theorem 3.8 has the same normalisation conclusion as the Girard fragment. The second proof (3.12) is not transcribed. | [STLC.normal_exists](../proofs/Metatheory/LambdaNormalization.lean) covers the forward implication of the exercise. |
 | [Algehed and Bernardy, §4, pp. 89:10–11](https://research.chalmers.se/publication/527412/file/527412_Fulltext.pdf#page=10) | For the identity representation, prove the return, bind and up clauses and the final implication of Theorem 2 conditional on the client instance of Lemma 1. Prop-valued relations. No proof of the abstraction theorem or DCC translation. | [ParametricSecurity.related_return, related_bind, related_up and noninterference_of_parametricity](../proofs/Metatheory/ParametricSecurity.lean) |
 | [Orchard, Liepelt and Eades, §3 and Lemmas 7.1–2](https://www.cs.kent.ac.uk/people/staff/dao7/publ/granule-icfp19.pdf) | GrMini, exact natural uses, fixed types and tags per name, binders chosen apart. Linear replacement requires a disjoint linear remainder. Graded replacement requires a graded context. | [GrMini.linear_substitution and graded_substitution](../proofs/Metatheory/GradedSubstitution.lean) |
+| [Plotkin and Pretnar, §2](https://www.research.ed.ac.uk/files/17909848/Plotkin_Pretnar_2009_Handlers_of_Algebraic_Effects.pdf) | The two clauses uniquely extend a return map into an exception model. Set-level sum, no recursion. | [Handlers.handle_unique](../proofs/Metatheory/Handlers.lean) |
+| [Piróg et al., §1, equation (1) and counterexample](https://maciejpirog.github.io/papers/scopes.pdf#page=2) | Ordered finite lists. Choice commutes with bind, first success need not. No transfer to costs. | [Handlers.choice_bind, once_choice, once_not_algebraic](../proofs/Metatheory/Handlers.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -88,6 +90,20 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Handling and delimitation
+
+[ETAPS](https://etaps.org/2001/PROGRAM/PLOTKIN.html) names Plotkin as invited speaker.
+[The paper](https://homepages.inf.ed.ac.uk/gdp/publications/Op_Sem_Comp_Lam.pdf) also credits Power.
+Neither replaces the handler homomorphism in [C2](../spec/Spec/C2/AlgebrasCoalgebrasAndFixedPoints.lean).
+Compare [Eff](https://doi.org/10.1016/j.jlamp.2014.02.001) for first-class handlers,
+[Koka](https://arxiv.org/pdf/1406.2061) for duplicate labels and
+[Links](https://www.dhil.net/research/papers/liberating_effects-tyde2016.pdf) for extensible rows.
+These choices concern values and effect interfaces. They do not specify journal order.
+[Scoped handlers](https://arxiv.org/pdf/2304.09697) separate two continuations and handle forwarding.
+[Hefty algebras](https://www.casperbp.dk/store/hefty-algebras.pdf) make elaboration modular.
+The former requires typing the relay and both continuations. The latter requires an interface and
+preservation under each elaboration. Their combination with a graded temporal bound remains open.
 
 ## Linear channels as functions
 
@@ -606,7 +622,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -616,6 +632,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
+(cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
 (cd proofs && lake env leanchecker --fresh Metatheory.SessionDuality)
 (cd proofs && lake env leanchecker --fresh Metatheory.SessionMacros)

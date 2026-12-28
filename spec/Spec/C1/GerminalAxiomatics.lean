@@ -262,30 +262,26 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
 
 : $`\mathcal{E}`
 
-  _les effets algébriques_ : Chaque opération observable est une algèbre initiale, chaque
-  gestionnaire (_handler_) un morphisme d'algèbres (chapitre 2,
-  §{num "sec:c2-algebres-coalgebres-et-points"}[]). Les effets de K7PL ne forment pas un simple
-  ensemble. L'ordre dans lequel ils surviennent porte de l'information, ce qu'un demi-treillis (la
-  structure des systèmes d'effets commutatifs) ne saurait retenir. $`\mathcal{E}` est donc muni
-  d'une _quantale d'effets_ {cite "gordonPolymorphicIterableSequential2021"}[]. Un monoïde ordonné
-  complet dont le produit, non commutatif, dénote le séquencement, et dont l'unité est l'absence
-  d'effet. Son ordre est celui du treillis de précision du chapitre 2
-  (§{num "sec:c2-adjonctions-et-enrichissement"}[]), de sorte que la structure exploite l'appareil
-  existant au lieu de s'y ajouter.
+  _Les effets._ Une opération donne un nœud du calcul.
+  Pour la syntaxe libre finie, l'algèbre initiale porte les arbres entiers.
+  Le gestionnaire fournit une interprétation, le traitement induit le morphisme
+  (§{num "sec:c2-algebres-coalgebres-et-points"}[]).
 
-  Les opérations que cette quantale ordonne ne sont pas des opérations algébriques ordinaires. Les
-  traits qui dépendent d'une portée délimitée ou d'une ressource allouée dynamiquement (ce que fait
-  constamment la couche 2, avec ses blocs et son `StreamContext`) sortent du cadre des effets
-  algébriques et relèvent des _effets à portée_, dont la théorie s'obtient par traduction dans des
-  théories algébriques paramétrées {cite "matacheScopedEffectsScoped2025"}[]. L'itération induite
-  s'applique donc à des blocs et non à des occurrences isolées. Cette sortie du cadre algébrique a
-  un prix : ce qui se perd est la _modularité_ elle-même, sur les programmes comme sur les preuves,
-  un raffinement d'implantation cessant d'être transparent. Le remède connu est la surcharge
-  syntaxique, donc un dispositif de résolution de nom : prix à examiner avant d'être payé, pour un
-  langage qui compte déjà dix espaces de noms {cite "vanderrestHeftyAlgebrasModular2025"}[]. Et la
-  portée doit être _réifiée_ : les théories algébriques paramétrées l'encodent comme une ressource
-  munie d'opérations d'ouverture et de fermeture {cite "lindleyScopedEffectsParameterized2024"}[],
-  la sédimentation ne faisant que dire où cette ressource vit.
+  K7PL veut distinguer deux journaux qui diffèrent par l'ordre des événements.
+  Une _quantale d'effets_ au sens de Gordon admet des jointures et des produits partiels
+  {cite "gordonPolymorphicIterableSequential2021"}[].
+  K7PL vise une structure complète pour les suprema employés dans l'itération infinie.
+  Cette exigence supplémentaire demande une construction sur les effets retenus.
+  L'absence d'effet donne l'unité du séquencement. Sa position dans l'ordre reste à justifier.
+
+  Une opération à portée sépare le calcul délimité de sa suite.
+  Les théories algébriques paramétrées représentent les portées par des ressources
+  {cite "lindleyScopedEffectsParameterized2024"}[], {cite "matacheScopedEffectsScoped2025"}[].
+  Une élaboration directe peut lier le client à l'implantation de l'opération.
+  Les _hefty algebras_ séparent la signature d'ordre supérieur des clauses de son élaboration
+  {cite "vanderrestHeftyAlgebrasModular2025"}[].
+  Leur transfert à la couche 2 exige de suivre la portée des captures et le coût de chaque clause.
+  La résolution des noms ne fournit pas cette interface.
 
   Les continuations _multiples_ sont exclues, et rien ne le disait jusqu'ici : le mot _continuation_
   ne paraît nulle part aux trois premiers chapitres. Le motif attendu (le coût de copier des
@@ -314,8 +310,7 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   gouverne ce passage est connue et caractérisée : la fonction de transition d'un automate valué
   s'étend aux mots si et seulement si la multiplication distribue sur les bornes supérieures
   _finies_, c'est-à-dire si la structure est un monoïde ordonné par treillis {cite "liFuzzyFiniteAutomata2005"}[].
-  La quantale a donc plus qu'il n'en faut pour ce que les règles en font, et savoir laquelle de ses
-  propriétés porte l'extension est ce qui permettra, le moment venu, de ne mécaniser que celle-là.
+  Le cas fini ne justifie donc pas le passage au supremum de toutes les puissances.
 
 : $`\varphi`
 
@@ -330,11 +325,11 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   Le multiplicateur demande d'être nommé pour ce qu'il est, car deux grandeurs se confondaient ici
   et ne sont pas la même. Le _grade d'usage_ $`u` d'une liaison dit combien de fois une ressource
   est employée ; la _multiplicité d'exécution_ $`n` d'un calcul dit combien de fois ce calcul est
-  lancé. La signature de $`\varphi` en découle : le grade $`r` ne détermine pas la multiplicité d'exécution, qui est fournie par le combinateur de contrôle de la règle en jeu (séquencement, parcours de vecteur, opération à portée), de sorte que $`\varphi` est une fonction _indexée_ par ce combinateur, $`\varphi_n : \mathcal{E} \to \mathcal{E}`, et non une fonction de $`\mathcal{R} \times \mathcal{E}` seule. La seconde entraîne la première (un bloc exécuté $`n` fois emploie $`n` fois chacune de
-  ses ressources) mais la réciproque est fausse, et c'est la seconde qui gouverne l'itération de
-  l'effet. La distinction paraît fine et elle décide de ce qu'un gestionnaire peut faire
-  (§{num "sec:g-regles"}[]) : ce qui borne une réexécution n'est pas la
-  discipline de ressource de la couche, mais le budget, qui la tarife. La composante de niveau agit
+  lancé. Le combinateur de contrôle détermine $`n`.
+  Une répétition effective multiplie les demandes de chaque exécution identique.
+  Un coût admissible ne donne aucun droit de recopier une capture linéaire.
+  Une nouvelle exécution peut recevoir une ressource fraîche, à charge de justifier son origine.
+  La composante de niveau agit
   d'une autre manière : elle n'itère pas l'effet, elle l'_étiquette_. Un calcul de niveau $`\ell`
   produit un effet observable au niveau $`\ell`, ce qui est le versant d'intégrité de la dualité du
   chapitre 2 (§{num "sec:c2-adjonctions-et-enrichissement"}[]) : la confidentialité contraignant ce
