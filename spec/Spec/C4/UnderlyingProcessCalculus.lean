@@ -370,6 +370,26 @@ Pour répondre au pas de $`s_1` vers $`s_2`, une simulation reliant $`s_1` à $`
 relier $`s_2` à $`t_1` ou à $`t_3`. Tous deux peuvent diverger. Aucune de ces deux paires
 ne reflète la divergence. Ce témoin concerne les critères de traduction, sans présumer du cas de K7PL.
 
+Les comparaisons du chapitre portent sur des objets différents.
+Le rejeu ({num "thm:determinisme_rejeu"}[]) compare deux états finaux pour un historique donné.
+L'identité de Nerode (§{num "sec:c4-echelle-locale"}[]) compare les réponses à toutes les extensions.
+Deux historiques qui se terminent par le même message peuvent laisser le même état final
+tout en ayant des comptes d'occurrences différents.
+
+Pour le calcul polymorphe de Pierce et Sangiorgi {cite "pierceBehavioralEquivalencePolymorphic2000"}[],
+on fixe un typage clos. Pour chaque extension close de ce typage et chaque observateur bien typé,
+on compose celui-ci en parallèle avec chacun des processus et on compare les compositions
+par bisimilarité barbelée. Le typage de l'observateur borne les tests sur les noms reçus.
+La relation de session de K7PL ({num "eq:relation-sessions-mondes"}[]) est indexée par le protocole,
+le niveau et la correspondance des noms. Relier cette relation aux tests exige de prouver
+sa stabilité par composition et de traiter le cas où un seul partenaire peut fermer.
+
+La bisimulation du système de transitions compare les choix qui subsistent après chaque pas.
+Considérons $`a.(b.0+c.0)` et $`a.b.0+a.c.0` dans le fragment avec somme.
+Leurs traces finies coïncident. Seul le premier peut encore offrir les deux actions après un même pas.
+La formule $`\langle a\rangle(\langle b\rangle\top\land\langle c\rangle\top)` les distingue.
+Transférer ce test à des processus de K7PL demande de réaliser les observations et les choix du profil.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.

@@ -496,6 +496,23 @@ $`\alpha` sur $`z`.
 :::
 ::::
 
+Pour un canal visible, les deux écritures de $`\mathbf{End}` demandent une comparaison.
+La première exige les deux fermetures. Dans {num "eq:relation-sessions-mondes"}[],
+l'implication compare les journaux si les deux côtés peuvent fermer.
+Si un seul peut fermer, son antécédent est faux.
+
+Gardons cette lecture conditionnelle et étudions séparément une lecture sensible à la fermeture.
+Cette dernière demande aussi que la possibilité de fermer de chaque côté entraîne celle de l'autre.
+Deux côtés bloqués satisfont encore cet accord. La cible forte de fermeture effective des deux côtés
+demande donc un argument de progrès. La même question se pose pour l'émission et la sélection.
+
+La comparabilité des préfixes ne donne pas une équivalence.
+Pour deux événements visibles distincts $`a` et $`b`, les mots $`a` et $`b` sont chacun comparables
+au mot vide d'une exécution encore en attente. Ils sont incomparables entre eux.
+Avec deux exécutions closes aux mots distincts et une troisième bloquée au mot vide,
+la clause conditionnelle de fin perd elle aussi la transitivité.
+Ces tests portent sur les prédicats. Leur réalisation par des sessions bien typées reste à établir.
+
 Pour les noms échangés, $`(y,y') \in \mathcal{R}^{\theta}_\ell\llbracket V \rrbracket` se lit sur la relation des
 valeurs (formule {num "eq:relation-logique"}[]) par la traduction : $`y` et $`y'` sont les images de deux valeurs
 apparentées ; pour une localisation ou un canal dont le niveau est $`\sqsubseteq \ell`, $`y' = \theta(y)` ; au-dessus de

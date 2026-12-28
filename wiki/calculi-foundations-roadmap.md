@@ -74,15 +74,17 @@ requires independent observational relations and does not imply operational corr
 [Milner, Parrow and Walker, II, (6)–(7)](../proofs/Metatheory/NameIdentification.lean)
 separate distinct subjects from identified subjects in the calculus with sum. The target still needs
 its own treatment of binding actions, weak observations and admissible contexts.
-Compare [replay](../spec/Spec/C4/SystemScale.lean),
-[Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
+[Five observations](calculi-specification-evidence.md#five-observations-in-c4) separate [replay](../spec/Spec/C4/SystemScale.lean),
+[Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/UnderlyingProcessCalculus.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
+The comparison identifies missing transfers. Conditional and closure-sensitive End remain distinct.
+Actual closure on both sides remains a separate progress obligation.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
 - [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
 - [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
 - [x] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
-- [ ] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
+- [x] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
 - [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
 ### Modal μ-calculus — property logic under review
