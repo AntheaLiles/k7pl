@@ -62,8 +62,9 @@ _Review, lines 21–33._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gi
 [The five checks](calculi-specification-evidence.md#translation-criteria) still require witnesses for K7PL.
 [Peters and van Glabbeek](../proofs/Metatheory/OperationalCorrespondence.lean) characterize weak correspondence
 on unlabelled reductions. Instantiating their preorder, reflecting divergence and observing success remain open.
-Start with the same return and let terms on both sides. Specify the barb, the testing context and the fate
-of the private time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
+[The pure return test](calculi-specification-evidence.md#return-and-private-communication) compares
+direct substitution and a private receive. Immediate output distinguishes the initial processes.
+Strong commutation remains open for both readings. Specify typed tests and the fate of the time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
 [Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
 

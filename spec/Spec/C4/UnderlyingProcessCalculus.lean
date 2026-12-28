@@ -426,6 +426,11 @@ Clauses de traduction avec le canal de temps enfilé : chaque événement consom
 :::
 ::::
 
+Dans la clause de $`\mathsf{let}`, $`x` désigne à la fois la variable source et le canal intermédiaire.
+Le préfixe lie $`x'`. La notation n'indique pas comment les occurrences de $`x` dans $`c_2`
+désignent la valeur reçue. Le lemme {num "thm:commutation_traduction"}[] distingue les deux lectures
+à comparer. Le nom du canal et le lieur de réception doivent éviter toute capture.
+
 La restriction crée le nom $`t''` dès la composition.
 Le gestionnaire doit suivre le fil reçu pour accéder au maillon suivant.
 La clause de $`\mathbf{tick}` place en parallèle l'émission temporelle et celle du résultat.
