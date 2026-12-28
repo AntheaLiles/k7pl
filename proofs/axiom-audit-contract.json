@@ -909,6 +909,16 @@
       "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.distinct",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (6): strong bisimilarity for distinct subjects with unused input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.identified",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (7): identifying subjects enables an unmatched communication"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.Wilke.step_iff",
       "axioms": [
         "propext",

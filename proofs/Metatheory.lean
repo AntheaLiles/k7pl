@@ -13,6 +13,7 @@ import Metatheory.OperationalCorrespondence
 import Metatheory.SessionDuality
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
+import Metatheory.NameIdentification
 import Metatheory.Wilke
 import Metatheory.WilkeBasic
 import Metatheory.WilkePaths

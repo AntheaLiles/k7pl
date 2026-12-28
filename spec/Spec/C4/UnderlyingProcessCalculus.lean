@@ -92,6 +92,27 @@ Dans $`\tau.a.0+b.0`, le pas silencieux supprime la possibilité de $`b`.
 Le processus $`a.0+b.0` ne peut pas lui répondre en perdant cette possibilité.
 La bisimilarité faible échoue donc à se conserver sous ce choix.
 
+Pour les noms mobiles, le tableau 2 de Milner, Parrow et Walker
+{cite "milnerCalculusMobileProcessesII1992"}[] définit les transitions entre agents.
+Les étiquettes distinguent le silence $`\tau`, l'émission libre $`\overline a b`,
+l'entrée $`a(x)` et l'émission liée $`\overline a(x)`.
+Dans les deux dernières, $`x` lie un nom dans l'agent obtenu.
+En parallèle, ce nom doit être frais pour l'autre composant.
+La communication d'un nom privé étend sa portée aux deux continuations.
+
+La définition 9 et le tableau 3 précisent la bisimulation forte pour ces étiquettes.
+On choisit le même nom lié, frais pour les deux agents comparés.
+Pour l'entrée, une même réponse doit convenir à toutes les valeurs reçues après substitution.
+Pour l'émission liée, on compare les deux continuations avec le nom frais commun.
+
+Les équations (6) et (7) montrent ce que change l'identification de deux noms.
+Notons $`A` l'émission de $`b` sur $`x` et $`B` une entrée sur $`y` dont le résultat est ignoré.
+Si $`x\ne y`, les processus $`A.0\mid B.0` et $`A.B.0+B.A.0` sont fortement bisimilaires.
+Si $`x=y`, le parallèle admet aussi une communication interne que la somme ne peut reproduire.
+L'équivalence forte de la définition 10 exige la bisimilarité après toute substitution de noms.
+Cet exemple distingue donc deux relations dans le calcul avec somme.
+Pour K7PL, le critère de renommage demande de préciser quelles identifications la traduction doit respecter.
+
 Pour {num "def:lts-k7pl"}[], assimiler $`\mathsf{int}` à un silence exige de préciser ce que le profil observe.
 Le regroupement des pas peut produire une infinité de successeurs pour une même observation.
 Pour les noms mobiles, Parrow et ses coauteurs traitent les actions liantes et les conjonctions à support fini
