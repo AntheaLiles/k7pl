@@ -172,15 +172,14 @@ fragment. Neither the zone extension nor effectful substitution follows. The reg
 
 ### Call-by-push-value (CBPV) — constitutive
 
-_Review, lines 93–105._ [The typing rules](../spec/Spec/C3/TypingRules.lean) display thunk introduction and forcing.
-Use the same suspended calculation with zero, one and repeated demands. Change only the captured resource.
-A rule that forms a suspension does not justify duplicating its environment.
-The [kernel dependency](calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available)
-concerns the source proof for repeated capture, not the literature comparison.
+_Review, lines 93–105._ [Matrix, isomorphisms and counterexamples](calculi-specification-evidence.md#suspension-demand-and-sharing).
+The matrix decides the usage condition for the three clients under fixed side conditions.
+[The Fire Triangle](../proofs/Metatheory/FireTriangle.lean) is a conditional reference theorem.
+The graded adjunction, K7PL consistency and the treatment of a shared cell remain open.
 
 - [x] Cite Levy (1999) and Moggi (1991) at the corresponding occurrences.
-- [ ] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
-- [ ] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
+- [x] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
+- [x] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
 
 ### Algebraic effects and handlers — constitutive
 

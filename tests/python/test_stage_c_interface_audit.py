@@ -114,7 +114,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
         # PR #352: review existential opacity and the graded diagonal. No rule or header changed.
         # PR #352: Document graded context operations and their limits. Rules unchanged.
-        "spec/Spec/C3/TypingRules.lean": "111c42a4a1b1d5640533b232f2325c4be3db58a0",
+        # PR #352: Separate usage scaling from latent effects and sharing. No rule changed.
+        "spec/Spec/C3/TypingRules.lean": "6a97efb1ac5cdffeea9341c3ff7de837fa335c17",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():

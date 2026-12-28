@@ -1190,6 +1190,11 @@
       "role": "Orchard et al. 2019 Lemma 7.2, GrMini with exact natural uses and graded replacement context"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.FireTriangle.inconsistent",
+      "axioms": [],
+      "role": "Pédrot and Tabareau 2020 Theorem 1, boolean argument under explicit judgement and formation hypotheses"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

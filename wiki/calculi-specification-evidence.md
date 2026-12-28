@@ -35,6 +35,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Loader, Exercise 1.10, Theorems 3.8 and 3.12 | Strong normalisation implies existence of a normal form by induction on accessibility. Theorem 3.8 has the same normalisation conclusion as the Girard fragment. The second proof (3.12) is not transcribed. | [STLC.normal_exists](../proofs/Metatheory/LambdaNormalization.lean) covers the forward implication of the exercise. |
 | [Algehed and Bernardy, §4, pp. 89:10–11](https://research.chalmers.se/publication/527412/file/527412_Fulltext.pdf#page=10) | For the identity representation, prove the return, bind and up clauses and the final implication of Theorem 2 conditional on the client instance of Lemma 1. Prop-valued relations. No proof of the abstraction theorem or DCC translation. | [ParametricSecurity.related_return, related_bind, related_up and noninterference_of_parametricity](../proofs/Metatheory/ParametricSecurity.lean) |
 | [Orchard, Liepelt and Eades, §3 and Lemmas 7.1–2](https://www.cs.kent.ac.uk/people/staff/dao7/publ/granule-icfp19.pdf) | GrMini, exact natural uses, fixed types and tags per name, binders chosen apart. Linear replacement requires a disjoint linear remainder. Graded replacement requires a graded context. | [GrMini.linear_substitution and graded_substitution](../proofs/Metatheory/GradedSubstitution.lean) |
+| [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
@@ -116,6 +117,45 @@ Neither a change of mode nor a permutation of hypotheses exchanges the actions o
 Memory ownership still requires separate capabilities. The proposed ordered zone is a contrast only.
 The factorisation through usage, temporal transport and addition still needs a proof on its partial domain.
 Watch for a substitution result combining both graded promotion and partial budget transport.
+
+## Suspension, demand and sharing
+
+[Levy, §5.2, (9)–(10)](https://pblevy.github.io/papers/ctcs02journal.pdf) gives the two isomorphisms
+`D_X(F A,B) ≅ O_(X×A) B ≅ C(X×A,U B)`. Here D denotes stacks, O computations and C values.
+Unit at A is `x ↦ thunk(return x)` and counit at B is the stack `let t ← [ ] in force t`.
+The target equations are `ε_(FA) ∘ Fη_A = id_(FA)` and `Uε_B ∘ η_(UB) = id_(UB)`.
+C4 reduces force after thunk and let after return. That does not supply reindexing,
+naturality, η or the two triangles for graded contexts. In particular X × A cannot silently
+grant contraction. [Torczon et al., §5, Theorem 5.7](https://cassiatorczon.github.io/Archivos/OOPSLA2024_CBPV.pdf)
+compare two semantics. Their grade on a returned result is not C3's effect index.
+The C3 Let rule consumes its bound result once. An unused result alone cannot erase an effectful Let.
+
+[Matrix and controls](../tools/ci-controller/tests/cbpv_capture_test.ts). Form `s = thunk(return x)`
+by Var, Ret and Th at demand 1 in every row. For the usage calculation take a client with parameter
+`z` instantiated by s. Compare `return ()`, `force z` and
+`let a ← force z in let b ← force z in return (a,b)`. Each returned name is used once.
+Apply the client's demand to the single captured entry by App, with neutral effects.
+This tests usage eligibility, keeping the other grade coordinates and well-formedness premises fixed.
+
+| Captured usage | No demand | One force | Two forces without sharing |
+| --- | --- | --- | --- |
+| Lin [1,1] | reject weakening | admit | reject contraction |
+| Aff [0,1] | admit | admit | reject contraction |
+| Unr [0,ω] | admit | admit | admit |
+
+[McDermott and Mycroft, Fig. 3](https://www.cl.cam.ac.uk/~dm606/extended-call-by-push-value.pdf)
+give a separate need binder. Replacing later demands by a return after the first evaluation
+leaves two accesses to the same result. A cache alone cannot license a second linear access.
+Watch for a transfer combining sharing, affine results and durable replay. L2 still needs a cell
+semantics, a resource invariant and productivity under its own scheduling assumptions.
+
+In [Pédrot and Tabareau, Definitions 5–7](https://doi.org/10.1145/3371126), compatibility
+quantifies over functions for thunkability and over computations for linearity.
+In the ordered writer experiment, t emits a and returns 1. The left side runs t once, the
+right side emits a once per force. Even at demand one, emitting b in the client before forcing
+changes ab to ba. This separates traces in the experiment only. A writer log does not produce
+the boolean discriminator required by Definition 3. Checking consistency still requires a proof
+for K7PL conversion, substitution and dependent elimination.
 
 ## Lambda observations and evaluation order
 
@@ -529,7 +569,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -539,6 +579,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
+(cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
 (cd proofs && lake env leanchecker --fresh Metatheory.ParametricSecurity)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
@@ -547,6 +588,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
+deno test tools/ci-controller/tests/cbpv_capture_test.ts
 deno test tools/ci-controller/tests/parametric_observations_test.ts
 deno test tools/ci-controller/tests/lambda_observations_test.ts
 deno test tools/ci-controller/tests/encoding_controls_test.ts

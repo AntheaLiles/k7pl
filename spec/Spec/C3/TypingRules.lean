@@ -301,23 +301,30 @@ $`\mathsf{Trellis}_{\text{fin}}`, dont la clause exige explicitement que $`I` so
 l'opérateur de point fixe cesserait de terminer. _La contrainte est ainsi portée par le jugement qui en a besoin, et non
 par la grammaire qui n'en a que faire_, ce qui est la règle que ce document s'applique partout ailleurs.
 
-La flèche $`V_r \multimap_\varepsilon C` porte _une_ annotation, et il vaut la peine de dire pourquoi une seule suffit,
-car ce n'est pas le cas général. Un calcul par poussée de valeur pur, dans la lignée du CBPV de Levy
-{cite "levyCallByPushValue1999"}[], ne demande aucune annotation sur la flèche. Le cadre monadique des notions de
-calcul de Moggi constitue un antécédent sémantique pour le traitement des effets
-{cite "moggiNotionsComputationMonads1991"}[] ; il ne doit pas être confondu avec la syntaxe du CBPV. Une
-extension qui doit traiter l'évaluation paresseuse en demande _deux_ (celle de l'argument et celle de la fonction),
-l'argument y étant un calcul suspendu dont l'effet reste à consigner
-{cite "mcdermottExtendedCallbypushvalueReasoning2019"}[]. Ici l'argument est une _valeur_, donc sans effet propre : il
-n'y a rien à annoter de son côté, et $`\varepsilon` ne dit que ce que le corps produira. C'est encore la séparation
-valeur/calcul qui paie, et l'économie se lit sur la forme même de la flèche.
+Dans $`V_r \multimap_\varepsilon C`, le grade $`r` mesure la demande et $`\varepsilon` décrit l'effet du corps.
+Moggi donne le cadre monadique {cite "moggiNotionsComputationMonads1991"}[].
+La séparation de Levy permet de passer une suspension comme valeur {cite "levyCallByPushValue1999"}[].
+Son effet latent reste inscrit dans le type de l'argument $`U_\delta B`.
+Un forçage dans le corps doit donc rendre compte de $`\delta`.
 
-Trois autres règles portent l'essentiel et méritent un mot. {sc}[Box] et {sc}[Unbox] sont le lieu de toute la discipline
-de ressource : entrer sous la modalité multiplie le contexte par le grade, en sortir le restitue à la liaison. {sc}[App]
-est celle où la loi distributive se manifeste. L'argument y voit son contexte multiplié par la demande que la fonction
-exprime : c'est $`\varphi` à l'œuvre sur un cas concret. Et {sc}[Open] porte sa condition de bord, $`\alpha`
-n'apparaissant ni dans les contextes, ni dans l'effet, ni dans le type de sortie : c'est elle qui rend le témoin
-inatteignable, et c'est sur elle que la preuve de non-interférence s'appuiera.
+McDermott et Mycroft ajoutent une liaison par nécessité {cite "mcdermottExtendedCallbypushvalueReasoning2019"}[].
+À la première demande, leur règle de séquencement remplace les demandes suivantes par le retour du résultat.
+La règle {sc}[Fo] décrit un forçage isolé.
+Pour partager un résultat linéaire, le compte des évaluations et celui des accès doivent rester distincts.
+
+Posons $`s = \mathsf{thunk}(\mathsf{return}\;x)`.
+Par {sc}[Var], {sc}[Ret] puis {sc}[Th], $`s` porte la demande un sur $`x`.
+La règle {sc}[Fo] conserve cette demande et restitue le calcul à effet neutre.
+La paire $`(s,s)` additionne deux demandes simultanées par {sc}[Pair].
+La contraction à grade un requise pour partager cette hypothèse échoue en mode linéaire ou affine.
+En revanche, $`\mathsf{box}_2\,s` demande deux usages dès la formation par {sc}[Box].
+La règle {sc}[Unbox] reporte le grade sur la liaison.
+Ces deux chemins imposent le même compte sans identifier leurs types.
+
+La règle {sc}[App] multiplie les usages de l'argument et transporte son contexte à travers l'effet de la fonction.
+Elle ne répète pas cet effet, même lorsque la demande vaut deux.
+La règle {sc}[Open] exclut le témoin des contextes, de l'effet et du type de sortie.
+La preuve de non-interférence devra encore traiter les observations du calcul.
 
 Un exemple complet tient en un arbre. L'application de l'identité à une variable, au grade $`1` :
 
