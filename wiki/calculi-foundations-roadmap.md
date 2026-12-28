@@ -80,6 +80,7 @@ _Review, lines 35–47._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec
 separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.lean) establishes existence,
 [FiniteModal](../proofs/Metatheory/FiniteModal.lean) tests terminal conventions and
 [ActionFairness](../proofs/Metatheory/ActionFairness.lean) proves one implication for a fixed projection.
+[Wilke, Example 1](../proofs/Metatheory/WilkePaths.lean) characterises the three path queries in Lean.
 The [finite profiles](calculi-specification-evidence.md#finite-modal-experiment) separate possible,
 inevitable and recurrent service. Erasing labels can change both fairness verdicts.
 Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)

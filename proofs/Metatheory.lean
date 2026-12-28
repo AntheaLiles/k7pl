@@ -15,3 +15,4 @@ import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
 import Metatheory.Wilke
 import Metatheory.WilkeBasic
+import Metatheory.WilkePaths

@@ -181,6 +181,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.accepts_iff",
   "K7PL.Proofs.Metatheory.Wilke.Basic.accepts_iff_sat",
   "K7PL.Proofs.Metatheory.Wilke.Basic.wins_iff_sat",
+  "K7PL.Proofs.Metatheory.Wilke.Paths.termination_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Paths.eventually_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Paths.recurring_iff",
 ] as const;
 
 /**

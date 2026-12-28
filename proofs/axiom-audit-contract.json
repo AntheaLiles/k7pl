@@ -943,6 +943,28 @@
         "Quot.sound"
       ],
       "role": "Wilke (2001), Theorems 1 and 3 composed for the fixed-point-free fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.termination_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Example 1, formula 0: absence of infinite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.eventually_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Example 1, formula 1: a finite path of possibly zero length reaches the predicate"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.recurring_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Wilke (2001), Example 1, formula 2: one infinite path with infinitely many visits"
     }
   ]
 }
