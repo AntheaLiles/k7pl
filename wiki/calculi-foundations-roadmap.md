@@ -86,7 +86,9 @@ Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/M
 relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
 compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
 one clock unit per step. Theorem 1, the Lean separation argument and the minimum fragment needed
-by K7PL remain open. The finite graph is an abstract profile without an actor correspondence.
+by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
+checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
+The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
