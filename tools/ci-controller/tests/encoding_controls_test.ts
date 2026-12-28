@@ -110,6 +110,7 @@ Deno.test("divergence: an added private server feeds itself forever", () => {
   const start = bad([]);
   const edges = steps(start);
   assertEquals(edges.length, 1);
+  assert(edges[0].target[0] === server); // include the callback in the identity check
   assertEquals(edges[0].target, start); // identical server and token, no fuel argument
 });
 

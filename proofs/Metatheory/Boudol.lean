@@ -102,7 +102,7 @@ theorem free_iff (p : Proc N) (a : N) : Free a (encode p) ↔ Free a p := by
   | hide p ih => exact ih (some a)
   | rep p ih => exact ih a
 
-private theorem rename_comp (p : Proc N) (f : N → M) (g : M → K) :
+theorem rename_comp (p : Proc N) (f : N → M) (g : M → K) :
     rename g (rename f p) = rename (g ∘ f) p := by
   induction p generalizing M K with
   | zero | success => rfl
@@ -172,6 +172,7 @@ theorem may_iff_of_operational (src tgt : Proc N → Proc N → Prop)
 end K7PL.Proofs.Metatheory.Boudol
 
 #print axioms K7PL.Proofs.Metatheory.Boudol.free_iff
+#print axioms K7PL.Proofs.Metatheory.Boudol.rename_comp
 #print axioms K7PL.Proofs.Metatheory.Boudol.encode_rename
 #print axioms K7PL.Proofs.Metatheory.Boudol.immediate_iff
 #print axioms K7PL.Proofs.Metatheory.Boudol.may_iff_of_operational

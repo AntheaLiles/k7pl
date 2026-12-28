@@ -75,6 +75,13 @@ Dans le cas de communication du lemme 3, trois échanges transmettent successive
 Après le deuxième, la continuation de l'émetteur peut déjà agir.
 Le récepteur attend encore la charge. Cet état intermédiaire compte pour les tests qui observent les pas.
 
+La transcription en Lean couvre les lemmes 2 et 3 de cette référence.
+La traduction préserve la congruence structurelle et chaque réduction source admet un trajet cible de trois pas.
+L'existence de ce trajet n'impose ni son unicité ni son exécution sans entrelacement.
+Un succès sans garde persiste par réduction (lemme 11). Un succès accessible à la source l'est donc à la cible.
+La réciproque du théorème 3 reste conditionnée à la transcription du théorème 1 sur les dérivés de la cible.
+Ces résultats portent sur le calcul sans somme. La traduction de K7PL doit encore traiter temps et jonctions.
+
 Le typage polymorphe borne les usages admis par le contexte.
 Dans la discipline de Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[],
 la coupure répartit le contexte linéaire et le service partagé ouvre des sessions distinctes.

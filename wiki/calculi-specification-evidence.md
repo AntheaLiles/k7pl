@@ -46,6 +46,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same source, Figure 2](https://arxiv.org/pdf/1508.06711#page=12) | Full abstraction holds for the fixed partitions. Only the target can change classes. Operational correspondence fails. | [FullAbstraction.FigureTwo.separates](../proofs/Metatheory/FullAbstraction.lean) |
 | [Van Glabbeek, §3 and Lemma 1](https://arxiv.org/pdf/1802.09182v2#page=3) | Boudol's translation on every constructor of the monadic sum-free calculus. Free names coincide and arbitrary name maps commute with translation, including non-injective maps. | [Boudol.free_iff and encode_rename](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
+| [Same source, §§3–4.3](https://arxiv.org/pdf/1802.09182v2#page=3) | Translation lands in asynchronous syntax. Lemma 2 preserves congruence, Lemma 3 matches one reduction by a path of length three. | [Boudol.encode_async, encode_congr, three_steps and operational_completeness](../proofs/Metatheory/ProcessReduction.lean) |
+| Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. Only Theorem 1 remains an assumption for the reverse direction. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -180,14 +182,20 @@ sum-free monadic translation. The target comparison is identity with bound names
 renaming. [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) uses it as a reference only.
 The translation in Lean embeds free names under each binder with `some` and reserves `none`
 for the innermost binder. Input and restriction therefore extend a substitution without capture.
+The reduction proof instantiates the common syntax twice. The target forbids congruence under
+output and requires a zero continuation to send. Swapping adjacent restrictions exchanges indices.
+Extrusion weakens the moved process by one binder. Symmetric unfolding is a congruence law,
+so unfolding alone cannot witness divergence. The path in Lemma 3 counts communications only.
+The intermediate terms keep both private names in scope until the last exchange. This is equivalent
+to removing the first unused restriction early by structural congruence.
 
 | Criterion | Published argument | Scope of local verification |
 | --- | --- | --- |
 | Compositionality | Fixed contexts in §3, including guarded continuations on input and output | Recursive clauses for zero, prefixes, parallel, restriction, replication and success. No general context theorem. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
-| Operational correspondence | Lemma 3 and Theorem 1 | Open in Lean. In the communication case the sender can proceed after two internal exchanges and the receiver after three. |
+| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. Arbitrary target derivatives still require Theorem 1. |
 | Divergence reflection | Theorem 2 uses inert reductions | Open in Lean. Finite samples cannot rule out infinite administrative behaviour. |
-| Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success and the conditional final argument only. |
+| Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
 
 Arity, multiplicity and timing are independent. In an asynchronous untyped term two inputs can
 compete for one message. A common payload type does not prevent that race. In the linear context
@@ -449,11 +457,12 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.STLC Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
 (cd proofs && lake env leanchecker --fresh Metatheory.Boudol)
+(cd proofs && lake env leanchecker --fresh Metatheory.ProcessReduction)
 (cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)

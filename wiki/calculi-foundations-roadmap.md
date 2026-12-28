@@ -88,6 +88,9 @@ The witness below is [Boudol's translation](../proofs/Metatheory/Boudol.lean). T
 [experiments](../tools/ci-controller/tests/encoding_controls_test.ts) distinguish the intermediate
 handshake, competing clients and one defective translation per criterion. Each failure concerns
 that mutant alone. The paper establishes all five criteria for the reference translation.
+[Lean](../proofs/Metatheory/ProcessReduction.lean) now matches each reference reduction in three
+communications and preserves reachable success. Operational soundness, the reverse success
+implication without hypotheses and divergence reflection still need transcription.
 No counterexample to K7PL follows from a missing proof.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
