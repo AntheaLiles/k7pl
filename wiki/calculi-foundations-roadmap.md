@@ -231,13 +231,13 @@ The examples leave the transfer to effectful K7PL programs open.
 
 ### Pattern calculus — direct neighbour
 
-_Review, lines 163–175._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) separates data tests and joint consumption.
-[Competing tuples](../proofs/Metatheory/ProcessBoundaries.lean) show why a partition of clauses
-does not select an occurrence. Compare both with `@` capture in [C5](../spec/Spec/C5/UniversalSExpressions.lean).
-Specify substitution on success and the result of a failed match.
+_Review, lines 163–175._ [Matching, capture and selection](calculi-specification-evidence.md#pattern-matching-and-occurrence-selection).
+C4 defines a predicate relative to a payload relation and instantiates it for two Boolean channels.
+The finite determinism case concerns clause selection for a fixed tuple. Full payload semantics, selection
+between tuples, refinement of atomic consumption and complete journal equality remain open.
 
-- [ ] Distinguish join patterns, matching patterns and @ patterns; situate Jay and Jay–Kesner; define the matching predicate.
-- [ ] **Required demonstration:** a confluence/determinism case under the chosen pattern discipline and exhaustive coverage.
+- [x] Distinguish join patterns, matching patterns and @ patterns; situate Jay and Jay–Kesner; define the matching predicate.
+- [x] **Required demonstration:** a confluence/determinism case under the chosen pattern discipline and exhaustive coverage.
 
 ### κ-calculus — direct neighbour
 

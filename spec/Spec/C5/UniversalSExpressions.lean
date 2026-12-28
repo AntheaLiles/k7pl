@@ -172,14 +172,28 @@ elle, une étiquette inconnue est une erreur, parce qu'une étiquette n'est jama
 
 Le reste de la grammaire commune tient en quelques règles. Les identifiants s'écrivent en anglais, en kebab-case, et les
 marques de contrat `?` et `!` se placent devant le nom (`?increment-bounded`). Quatre caractères sont des sigils, lus en
-tête d'un atome : `#`, `:`, `?` et `!` ; la Phase 0 en fait des attributs. `@` appartient aux motifs, et tout est motif
-(un type, une construction, une trace, un effet algébrique) : `@` placé devant une construction capture ce motif et en
-hérite toute la construction, précisée (ce qu'il capture reçoit un type raffiné de cette construction, comme ceux
-qu'écrit `{{ … }}`), de sorte qu'un motif filtre directement un flux de données ou le réseau. Les quatre annotations des
-R-expressions du chapitre 4 (`@linear`, `@polynomial`, `@stack`, `@backtrack`) en sont des propriétés, et PCRE ou PEG
-n'y sont pas des langages étrangers : K7PL les compile en automates, mis en production comme opérateurs atomiques par un
-orchestrateur ou un acteur (§{num "sec:c4-echelle-locale"}[]). Seul, `@` est un caractère ordinaire, et `nom@domaine`
-n'est pas un motif mais un texte, comme une adresse électronique. Une définition s'écrit avec le mot primitif `def` ;
+tête d'un atome. La phase de lecture transforme `#`, `:`, `?` et `!` en attributs.
+Le signe `@` appartient aux motifs.
+Un _motif de données_ filtre une charge et lie ses composantes en cas de succès.
+Une _jonction_ exige des occurrences de messages disponibles ensemble (§{num "sec:c4-echelle-du-systeme"}[]).
+Une _capture_ par `@` conserve la construction entière avec le type raffiné par le motif.
+La cible couvre les types, les constructions, les traces et les effets algébriques.
+Conserver le tout et l'une de ses parties impose de vérifier leurs usages communs.
+Par exemple, la capture d'un message et la liaison de sa charge ne donnent pas deux droits de la consommer.
+
+Jay et Kesner situent le filtrage par structure chez Jay en 2004 {cite "jayFirstClassPatterns2009"}[].
+Leur calcul pur permet de construire et d'évaluer des motifs {cite "jayPurePattern2006"}[].
+L'appariement donne une substitution, un échec ou une attente.
+Dans leur conditionnelle, l'échec du test sur le constructeur vrai rend le cas identité qui reçoit l'autre branche.
+Une variable encore indéterminée peut suspendre le test. La traiter comme un échec choisirait trop tôt.
+Leur théorème de confluence concerne leur réduction. Une boîte de messages exige aussi un choix d'occurrences.
+
+Les quatre annotations `@linear`, `@polynomial`, `@stack` et `@backtrack` qualifient les R-expressions.
+K7PL vise la compilation de PCRE et de PEG en automates. La preuve doit préciser leur domaine et préserver les captures.
+Le déploiement comme opérateur atomique relève de l'orchestrateur ou de l'acteur (§{num "sec:c4-echelle-locale"}[]).
+Seul, `@` est un caractère ordinaire. Le texte `nom@domaine` peut ainsi désigner une adresse électronique.
+
+Une définition s'écrit avec le mot primitif `def` ;
 `defmacro` se définit avec lui (`{def defmacro …}`) et fournit les enveloppes, et `defn`, qui définit une fonction, en
 est une, c'est-à-dire `def` dont des propriétés sont déjà remplies. Une enveloppe est une macro de couche 1, développée
 à la compilation et ouverte à tout programme sous l'hygiène de `ERR-MAC-001` ; une enveloppe peut en préciser une autre
