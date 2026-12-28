@@ -49,6 +49,8 @@ Son collecteur Orca associe le transfert sans copie au suivi des références en
 {cite "clebschOrca2017"}[].
 K7PL vise le transfert sans copie et la sûreté sans ramasse-miettes ni comptage de références.
 La récupération d'une arène exige notamment de justifier le sort des références en transit.
+Contrôler les alias à la manière de Pony ne garantit pas le remplissage d'une destination.
+Un message en transit peut encore porter l'obligation de remplir un trou avant publication.
 
 Une arène délimite des allocations. L'autorité ambiante concerne les droits disponibles sans transfert explicite.
 Les _ambients_ mobiles de Cardelli et Gordon {cite "cardelliMobileAmbients2000"}[] délimitent des processus.

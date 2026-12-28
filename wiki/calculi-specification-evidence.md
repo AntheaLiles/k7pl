@@ -44,6 +44,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Curien, p. 10](https://curien.galene.org/papers/French-school-PLC.pdf#page=10) | First six transitions on products, with CDR first and CAR second. | [CartesianMachine](../proofs/Metatheory/CartesianMachine.lean) |
 | [Foster et al., p. 13](https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf#page=13) | Composition laws from Lemmas 4.3–4.4 for total lenses on existing sources. No creation or continuity. | [LensComposition.getPut and putGet](../proofs/Metatheory/LensComposition.lean) |
 | [Kura et al., p. 5](https://arxiv.org/pdf/2601.14846#page=5) | Tick bound at termination and after a step. No finite global constant suffices. | [IndexedCost.done, advance and no_uniform_bound](../proofs/Metatheory/IndexedCost.lean) |
+| [Bagrel and Spiwack, Fig. 4](https://arxiv.org/pdf/2503.07489#page=10) | Four instances of age and multiplicity operations. No type safety transfer. | [DestinationModes](../proofs/Metatheory/DestinationModes.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -286,6 +287,28 @@ Compare 289 integer pairs against its tick bound. A source bound is not a solver
 [C6](../spec/Spec/C6/WhatTheSolverReturns.lean) separates reconstruction and retention of runtime lengths.
 No external solver is used. Erasure preserving runtime indices and joint substitution through effects
 remain à surveiller dans la littérature.
+
+## Destination obligations
+
+[C3](../spec/Spec/C3/GradedSystem.lean) keeps destinations strictly linear.
+[Bagrel and Spiwack](https://arxiv.org/pdf/2503.07489#page=11) use a flat order on finite scope ages.
+Their [Coq artifact, version 1.1.0](https://zenodo.org/records/14982363) covers preservation and progress
+for the core calculus (Theorems 6.1 and 6.2). No Coq rerun or Lean port of those theorems is claimed.
+[Bagrel's thesis](https://arxiv.org/abs/2601.08529) continues the scope approach.
+A finite age shift at scope entry does not compare the ranks of two nodes.
+[Pony](../spec/Spec/C4/ActorScale.lean) controls aliases.
+The [arena bound](../proofs/Memory/CapabilityOwnership.lean) assumes uniqueness and bounds live writers.
+Neither guarantees eventual initialisation or a constant-time finalisation witness.
+
+The original [two-hole experiment](../tools/ci-controller/tests/destination_fill_test.ts) compares physical state
+with an independent grade count per (generation, slot). Initial debt is one per slot. Filling consumes that unit.
+Publication requires zero residual debt and initialised cells. It ends the trace.
+Enumerate every word of length zero through four over two valid writes, stale generation, bad slot and publish.
+Only two of 781 traces publish successfully. An empty prefix is legal. No fairness assumption forces a later write.
+The test scans the cells. It provides no constant-time bound or simulation of an allocator.
+A rank chain can leave a hole open. Once-only local writes can still form a cycle.
+[C4](../spec/Spec/C4/MemoryModels.lean) compares atomic publication with replay of an old snapshot.
+A transfer preserving allocation identity, strict grades and the whole journal remains à surveiller dans la littérature.
 
 ## Expansion order and demand
 
@@ -890,7 +913,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -906,6 +929,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.CartesianMachine)
 (cd proofs && lake env leanchecker --fresh Metatheory.LensComposition)
 (cd proofs && lake env leanchecker --fresh Metatheory.IndexedCost)
+(cd proofs && lake env leanchecker --fresh Metatheory.DestinationModes)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -927,6 +951,7 @@ deno test tools/ci-controller/tests/contextual_trains_test.ts
 deno test tools/ci-controller/tests/cartesian_machine_test.ts
 deno test tools/ci-controller/tests/graded_rows_test.ts
 deno test tools/ci-controller/tests/indexed_grade_test.ts
+deno test tools/ci-controller/tests/destination_fill_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

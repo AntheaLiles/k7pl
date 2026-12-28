@@ -85,8 +85,8 @@ clôture énoncée ci-après réclame d'une extension.
   L'orthogonalité est une orthogonalité _au niveau du jugement_, non une indépendance absolue des
   deux axes, et elle se qualifie en trois couplages nommés, qui sont des interfaces contrôlées entre
   eux, chacune justifiée séparément. Les destinations indexent la modalité linéaire par un paramètre
-  d'âge $`k` ($`\mathrm{Lin}_k`) : l'indice est clos à la compilation et se lit comme la même mesure
-  décroissante que l'introduction unique. L'élimination d'un existentiel interdit la projection
+  d'âge $`k` ($`\mathrm{Lin}_k`). Ce rang clos à la compilation vise la décroissance des dépendances.
+  Le lien avec l'introduction unique reste à établir. L'élimination d'un existentiel interdit la projection
   implicite quand le témoin porte un grade effaçable : le typage de la valeur y dépend du grade du
   contexte, par la condition de bord de {sc}[Open]. Le point fixe déductif exige que son type soit un
   domaine ordonné à hauteur finie : la règle inspecte la structure du type de valeur pour autoriser

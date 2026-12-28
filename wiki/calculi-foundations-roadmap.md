@@ -275,14 +275,11 @@ The usage context is zeroed, not deleted. The general simultaneous substitution 
 
 ### Destinations and ownership calculus — direct neighbour
 
-_Review, lines 233–245._ [C3](../spec/Spec/C3/GradedSystem.lean) describes `Dest`, `Incomplete` and the age restriction.
-[Pony capabilities](../spec/Spec/C4/ActorScale.lean) and
-[arena ownership](../proofs/Memory/CapabilityOwnership.lean) constrain sharing.
-Compare authority to write with the obligation to fill a destination exactly once.
-A single legal write cannot establish that every hole is eventually filled.
+_Review, lines 233–245._ [Destination experiments](calculi-specification-evidence.md#destination-obligations) compare ages, ranks and per-slot use.
+A bounded publication check leaves freshness, eventual completion and durable replay open.
 
-- [ ] Compare Bagrel–Spiwack (ages, holes, Coq proof) with K7PL (grades, arenas, obligations); situate Pony capabilities.
-- [ ] **Required demonstration:** experimental/formal unification of destination and grade on a write-to-hole example.
+- [x] Compare Bagrel–Spiwack (ages, holes, Coq proof) with K7PL (grades, arenas, obligations); situate Pony capabilities.
+- [x] **Required demonstration:** experimental/formal unification of destination and grade on a write-to-hole example.
 
 ### Datalog and deductive fixed-point calculus — direct neighbour
 

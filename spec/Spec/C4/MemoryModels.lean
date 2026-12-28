@@ -140,6 +140,11 @@ séparément. Le cas de l'élimination de l'arène reste à écrire, et H1 en d�
 s'appuyer sur ce bloc tant qu'il manque.
 :::
 ::::
+Une écriture suivie d'une panne avant son inscription durable peut être rejouée sur le même emplacement.
+La reprise doit relier le contenu, l'identité de la génération d'arène et la décharge de l'obligation.
+Une publication atomique exige une preuve de cohérence. Un rejeu idempotent peut répéter une écriture physique.
+Retrouver la même valeur ne prouve alors ni l'unicité de l'écriture ni l'égalité du journal complet.
+
 La hiérarchie suivante décline l'objectif d'effacement des grades (§{num "sec:c3-le-systeme-gradue"}[]).
 K7PL vise la sûreté mémoire sans ramasse-miettes ni comptage de références, même local et non atomique.
 Pour chaque niveau, la preuve doit préciser qui peut réutiliser le stockage et à quel moment.

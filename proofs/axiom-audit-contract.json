@@ -1354,6 +1354,34 @@
       "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.same_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.distinct_scopes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.enter_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.insensitive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"
