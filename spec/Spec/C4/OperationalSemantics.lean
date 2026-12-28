@@ -965,10 +965,11 @@ temps qu'elles ont consommé. Employer $`\pi^{\dagger}` laisserait un observateu
 et ouvrirait dans la preuve le canal que la preuve ferme. La distinction posée au §{num "sec:g-regles"}[] n'était donc
 pas une précaution : c'est ici qu'elle sert, et elle y est indispensable.
 
-_La clause coalgébrique est déjà justifiée._ Pour $`\nu\alpha. C`, la relation est la bisimilarité, et le chapitre 1 en
-tire la conséquence dont on a besoin : la terminalité fait que deux états au même comportement observable sont
-indiscernables, l'environnement n'atteignant un acteur que par messages. La clause ne postule donc pas
-l'indiscernabilité, elle la reçoit de la définition même de l'acteur.
+La clause pour $`\nu\alpha. C` prend la bisimilarité au niveau $`\ell` comme relation.
+L'unicité du morphisme vers une coalgèbre terminale suppose le foncteur de comportement fixé.
+Pour les acteurs, il reste à relier le comportement ainsi obtenu aux transitions observées
+et à prouver que les contextes admis préservent cette relation.
+La restriction des interactions aux messages ne fixe ni l'observation du temps ni celle du blocage.
 
 # Le lemme fondamental, et ce qu'il coûte
 %%%

@@ -20,10 +20,11 @@ tag := "annexe-distinction-de-phase-et-metaprogrammation"
 number := false
 %%%
 
-Ces quatre codes protègent l'invariant énoncé au chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) : le comportement
-observable d'un programme ne dépend jamais de ce qui appartient à la phase de compilation. C'est cet invariant qui
-autorise la Phase 8 à purger les blocs de spécification sans changer le programme ; tout comportement contraire à cet
-invariant rendrait l'effacement incorrect, et non pas seulement imprudent.
+Ces quatre codes protègent la distinction de phase (§{num "sec:c1-axiomatique-germinale"}[]).
+Le comportement observable d'un programme doit être indépendant de ce qui relève de la compilation.
+La purge des blocs de spécification intervient en Phase 10, à l'édition de liens, sauf en mode
+`+introspect` (§{num "sec:c6-ce-que-le-solveur-retourne"}[]).
+Elle se distingue de l'effacement étudié au chapitre 2 ({num "thm:raffinement_effacement"}[]).
 
 ::::k7table (label := "tab:err-phase") (align := "lZ{1.00}")
 :::caption

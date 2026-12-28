@@ -370,6 +370,26 @@ Pour répondre au pas de $`s_1` vers $`s_2`, une simulation reliant $`s_1` à $`
 relier $`s_2` à $`t_1` ou à $`t_3`. Tous deux peuvent diverger. Aucune de ces deux paires
 ne reflète la divergence. Ce témoin concerne les critères de traduction, sans présumer du cas de K7PL.
 
+Les comparaisons du chapitre portent sur des objets différents.
+Le rejeu ({num "thm:determinisme_rejeu"}[]) compare deux états finaux pour un historique donné.
+L'identité de Nerode (§{num "sec:c4-echelle-locale"}[]) compare les réponses à toutes les extensions.
+Deux historiques qui se terminent par le même message peuvent laisser le même état final
+tout en ayant des comptes d'occurrences différents.
+
+Pour le calcul polymorphe de Pierce et Sangiorgi {cite "pierceBehavioralEquivalencePolymorphic2000"}[],
+on fixe un typage clos. Pour chaque extension close de ce typage et chaque observateur bien typé,
+on compose celui-ci en parallèle avec chacun des processus et on compare les compositions
+par bisimilarité barbelée. Le typage de l'observateur borne les tests sur les noms reçus.
+La relation de session de K7PL ({num "eq:relation-sessions-mondes"}[]) est indexée par le protocole,
+le niveau et la correspondance des noms. Relier cette relation aux tests exige de prouver
+sa stabilité par composition et de traiter le cas où un seul partenaire peut fermer.
+
+La bisimulation du système de transitions compare les choix qui subsistent après chaque pas.
+Considérons $`a.(b.0+c.0)` et $`a.b.0+a.c.0` dans le fragment avec somme.
+Leurs traces finies coïncident. Seul le premier peut encore offrir les deux actions après un même pas.
+La formule $`\langle a\rangle(\langle b\rangle\top\land\langle c\rangle\top)` les distingue.
+Transférer ce test à des processus de K7PL demande de réaliser les observations et les choix du profil.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.
@@ -404,13 +424,14 @@ La discipline de sortes doit justifier les restrictions imposées aux contextes.
 La correspondance modale du chapitre 1 demande encore de relier ces observations au langage de propriétés.
 Les trois lectures qui suivent supposent la traduction définie sur le fragment considéré.
 
-La première concerne l'_effacement_. Le chapitre 2 (§{num "sec:c2-adjonctions-et-enrichissement"}[]) signale que
-l'architecture de K7PL est un système de raffinement de types, soit un foncteur des dérivations vers les termes
-sous-jacents, sans exhiber ce foncteur. C'est $`\llbracket \cdot \rrbracket` : une dérivation de K7PL porte
-$`\mathcal{G}` et $`\mathcal{E}` ; son image ne porte ni les grades ni les effets latents des types, ses opérations à
-effet y devenant des communications sur des canaux distingués. L'effacement de la Phase 8 n'est donc pas une opération
-de compilation qui demanderait une justification séparée : c'est l'action de ce foncteur sur les objets, et la
-non-interférence du chapitre 1 est l'énoncé que le métalangage ne voit pas la dérivation.
+La première concerne l'_effacement_. Le chapitre 2 (§{num "sec:c2-le-systeme-de-raffinement"}[])
+propose de lire la traduction comme un foncteur de raffinement.
+L'énoncé {num "thm:traduction_metalangage"}[] vise le typage de chaque processus obtenu.
+Les lois d'identité et de composition de {num "thm:raffinement"}[] demandent des vérifications distinctes.
+Le corollaire {num "thm:raffinement_effacement"}[] demande de comparer l'action sur les objets
+à l'effacement de la Phase 8. L'action sur les dérivations doit encore expliquer les opérations
+qui deviennent des communications sur les canaux distingués.
+La non-interférence dépend des observations retenues ({num "thm:raffinement_non_interference"}[]).
 
 La deuxième concerne l'_échelle du système_. Le §{num "sec:c4-echelle-du-systeme"}[] pose que l'orchestrateur est une
 coalgèbre sans exhiber le foncteur qui l'engendre. Sous la traduction, un système est un terme (composition parallèle

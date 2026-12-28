@@ -59,24 +59,32 @@ A divergent pair can distinguish the source theories without distinguishing L3 p
 ### π-calculus — constitutive
 
 _Review, lines 21–33._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gives partial clauses and a conditional forward sketch.
+[The property review](calculi-specification-evidence.md#status-of-the-process-translation) separates the
+claims of C1, C2, C4 and C6. Its classification does not close any translation theorem.
 [The five checks](calculi-specification-evidence.md#translation-criteria) still require witnesses for K7PL.
 [Peters and van Glabbeek](../proofs/Metatheory/OperationalCorrespondence.lean) characterize weak correspondence
 on unlabelled reductions. Instantiating their preorder, reflecting divergence and observing success remain open.
 [The pure return test](calculi-specification-evidence.md#return-and-private-communication) compares
 direct substitution and a private receive. Immediate output distinguishes the initial processes.
-Strong commutation remains open for both readings. Specify typed tests and the fate of the time channel.
+Strong commutation remains open for both readings. [Time transfers](calculi-specification-evidence.md#transfers-and-observable-prefixes)
+compare a specialised cut with a relay on finite words. The journal and commitment contracts remain under review.
+[Divergence](../proofs/Metatheory/DivergenceWitness.lean) on literal translations can differ from
+divergence on a mixed witness. [Full abstraction](../proofs/Metatheory/FullAbstraction.lean)
+requires independent observational relations and does not imply operational correspondence.
 [Milner, Parrow and Walker, II, (6)–(7)](../proofs/Metatheory/NameIdentification.lean)
 separate distinct subjects from identified subjects in the calculus with sum. The target still needs
 its own treatment of binding actions, weak observations and admissible contexts.
-Compare [replay](../spec/Spec/C4/SystemScale.lean),
-[Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
+[Five observations](calculi-specification-evidence.md#five-observations-in-c4) separate [replay](../spec/Spec/C4/SystemScale.lean),
+[Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/UnderlyingProcessCalculus.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
+The comparison identifies missing transfers. Conditional and closure-sensitive End remain distinct.
+Actual closure on both sides remains a separate progress obligation.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
 - [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
 - [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
-- [ ] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
-- [ ] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
+- [x] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
+- [x] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
 - [ ] **Required demonstration:** construct a small witness encoding, constructor by constructor, and a counterexample for every unmet criterion; compare the typed, linear and asynchronous π fragments relevant to channel-sharing bounds.
 
 ### Modal μ-calculus — property logic under review

@@ -21,10 +21,8 @@ tag := "c2-le-systeme-de-raffinement"
 
 {label "sec:c2-le-systeme-de-raffinement"}
 
-Les quatre sections précédentes ont construit des objets qui, pris un à un, appartiennent au corpus de la sémantique de
-la logique linéaire. Prises ensemble, elles font autre chose, et c'est ce que cette section énonce : elles sont les
-constituants d'un unique foncteur, dont trois dispositifs que ce document obtenait séparément ne sont que trois
-lectures.
+Le projet est de réunir l'effacement, la non-interférence et la précision autour d'un même foncteur.
+Leurs prémisses diffèrent. On distingue la construction commune des lois propres à chaque lecture.
 
 Le cadre est celui des systèmes de raffinement de types {cite "melliesFunctorsAreType2015"}[]. On y part d'un foncteur
 $`p : \mathcal{D} \to \mathcal{T}`, où $`\mathcal{T}` est une catégorie de _termes sous-jacents_ et $`\mathcal{D}` une
@@ -40,12 +38,12 @@ indexée des effets, que le chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]
 dernière notion est elle-même inspirée de la vue fibrée et destinée à donner la sémantique d'un système à raffinements
 {cite "kuraCategoryTheoreticFrameworkDependent2026"}[] : c'est-à-dire de ce que le présent théorème énonce être K7PL.
 
-Ce que K7PL possède déjà est ce triplet. La catégorie des termes est celle du métalangage construit au chapitre 4
-(§{num "sec:c4-le-calcul-de-processus"}[]) ; celle des dérivations est faite des jugements de K7PL, avec leurs
-composantes $`\mathcal{G}` et $`\mathcal{E}` ; et le foncteur est la traduction $`\llbracket \cdot \rrbracket`, qui
-envoie une dérivation sur un processus sans emporter ni les grades ni les effets latents que portent les types (les
-opérations à effet, elles, y deviennent des communications sur des canaux distingués). C'est cet oubli (le foncteur
-oublie ce que la Phase 8 efface) qui fait de l'ensemble un système de raffinement et non une simple traduction.
+Pour K7PL, les types raffinés et les interfaces de processus doivent former les objets des deux catégories.
+Les dérivations et les processus jouent le rôle des flèches.
+La traduction du chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) doit envoyer chaque dérivation
+sur un processus entre les interfaces correspondantes.
+Les grades et les effets latents disparaissent des annotations de l'image visée.
+L'usage d'un canal et les communications sur les canaux distingués peuvent encore en dépendre.
 
 ::::theorem (label := "thm:raffinement") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "metatheory")
 :::title
@@ -57,16 +55,22 @@ Trois dispositifs, une seule structure
 
 Soit $`\mathcal{T}` la catégorie du métalangage, $`\mathcal{D}` celle des dérivations de K7PL, et $`\llbracket \cdot
 \rrbracket` la traduction du théorème {num "thm:traduction_metalangage"}[]. _Si_ $`\llbracket \cdot \rrbracket` est un
-foncteur préservant le typage (dette unique que ce théorème acquitte), alors $`(\mathcal{D}, \mathcal{T}, \llbracket
-\cdot \rrbracket)` est un système de raffinement de types. Les trois corollaires qui suivent en sont les trois lectures
-; chacun porte ses prémisses propres.
+foncteur préservant le typage, alors $`(\mathcal{D}, \mathcal{T}, \llbracket \cdot \rrbracket)`
+est un système de raffinement de types. Chaque corollaire ajoute ses propres prémisses.
 :::
 
 :::proofsketch
-Que $`\llbracket \cdot \rrbracket` soit un foncteur est le contenu du théorème {num "thm:traduction_metalangage"}[] : il
-envoie une composition de dérivations sur la coupure correspondante et l'identité sur l'identité. La fibre au-dessus
-d'un type $`S` du métalangage est faite des types de K7PL d'image $`S` ; deux tels types ne peuvent différer que par ce
-que le foncteur n'emporte pas, c'est-à-dire par leurs grades et par les effets latents qu'ils portent.
+Le théorème {num "thm:traduction_metalangage"}[] vise la dérivabilité du séquent cible.
+Pour obtenir le foncteur $`p`, on doit aussi vérifier, pour toutes dérivations composables,
+$`p(1_A)=1_{p(A)}` et $`p(g\circ f)=p(g)\circ p(f)`.
+La seconde loi demande de comparer la traduction de la composition à la coupure des traductions.
+La première demande de réaliser l'identité sur chaque interface, y compris les fils de temps.
+L'égalité des flèches doit être fixée et compatible avec la composition.
+Le cas du {sc}[Let] du chapitre 4 distingue précisément la congruence et la réduction d'une coupure.
+
+Au-dessus d'une interface $`S`, la fibre rassemble les types d'image $`S`.
+Il reste à caractériser les différences que la traduction y efface.
+Deux grades peuvent conduire à des interfaces différentes si l'un impose un service répliqué.
 :::
 
 :::note
@@ -132,11 +136,12 @@ dimension d'usage.
 :::
 
 :::proofsketch
-C'est précisément sur les dimensions que le foncteur n'emporte pas que le
-§{num "sec:c2-adjonctions-et-enrichissement"}[] définit $`\sqsubseteq`, et l'ordre annoncé y est donc l'ordre de la
-fibre plutôt qu'une structure ajoutée. Les morphismes verticaux sont les foncteurs d'inclusion du
-§{num "sec:c2-la-comonade-exponentielle-et"}[] : passer de $`\mathrm{Lin}\,T` à $`\mathrm{Unr}\,T` ne change pas le
-terme, seulement ce qu'on s'autorise à en faire, et l'inclusion se projette donc sur une identité.
+Pour lire la précision dans une fibre, on doit associer aux comparaisons de raffinements
+des morphismes dont l'image est l'identité et établir la réciproque.
+Un foncteur d'inclusion entre fragments (§{num "sec:c2-la-comonade-exponentielle-et"}[])
+ne donne pas à lui seul un tel morphisme entre deux objets.
+La comparaison de $`\mathrm{Lin}\,T` et $`\mathrm{Unr}\,T` demande en particulier de vérifier
+que leurs images ont la même interface.
 :::
 
 :::note
@@ -145,12 +150,11 @@ montrer qu'elle coïncide avec l'ordre de la fibre et à définir les morphismes
 $`\sqsubseteq` à tous les morphismes reste un engagement distinct (voir ci-dessous).
 :::
 ::::
-S'il tient, il dispense de poser ce que le §{num "sec:c2-adjonctions-et-enrichissement"}[] présentait comme un
-engagement structurel. Sur la part qui compare des objets d'une même fibre, l'ordre de précision cesse d'être un
-engagement. Il est ce qu'un système de raffinement possède par construction, et le sous-typage modal, présenté au
-chapitre 1 comme une conséquence de la stratification, en reçoit une seconde justification.
+Si le corollaire tient, l'ordre de précision sur les objets d'une fibre donnera une seconde
+justification du sous-typage modal. Une fibre quelconque est une catégorie.
+Identifier sa relation d'existence de flèches à l'ordre de précision reste à démontrer.
 
-Il ne dispense pas de tout poser pour autant. L'enrichissement de K7PL est plus fort que l'ordre des fibres : il étend
+L'enrichissement de K7PL est plus fort que l'ordre des fibres : il étend
 $`\sqsubseteq` à tous les morphismes de _C_ et exige que la composition et le tenseur soient monotones, ce qui est un
 énoncé sur la catégorie entière et non sur ses seules fibres. Cette part-là demeure un engagement. Et s'il tombe (si la
 traduction $`\llbracket \cdot \rrbracket` n'était pas un foncteur, ou emportait ce qu'elle est censée oublier), les

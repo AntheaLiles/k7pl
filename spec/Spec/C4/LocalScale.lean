@@ -117,16 +117,23 @@ en supposant partout que le foncteur est celui des mots. C'est vrai des R-expres
 d'une R-expression qui filtrerait des arbres de syntaxe, cas que la réserve du paragraphe suivant vise par un autre
 chemin.
 
-Deux acquis de cette même littérature portent sur des constructions que ce chapitre emploie sans les avoir situées. Le
-premier concerne la _minimalisation d'un automate gradué_, qui n'était pas définie ici. La réalisation de Nerode existe
-et est unique à isomorphisme près pour les langages de multiensembles ; or un multiensemble est un compte d'occurrences,
-c'est-à-dire exactement la composante d'usage du grade. Minimaliser un automate gradué, c'est donc construire la
-réalisation minimale de son comportement, ce qui donne ce que ce document n'avait pas : un critère d'_identité_ entre
-deux automates construits différemment {cite "yadavGeneralCategoricalFramework2022"}[]. La version générale s'obtient
-sous des hypothèses modestes, les effets de bord restant en paramètre, avec sa procédure de déterminisation
-{cite "heerdtTreeAutomataAlgebras2019"}[]. Le second prolonge l'argument d'unité posé en ouverture de ce chapitre :
-l'inférence d'un automate depuis des observations est le pendant, côté comportement, de ce que la synthèse dirigée par
-les grades fait côté type.
+L'identité visée pour les automates gradués passe par les comportements résiduels.
+Pour un langage flou de multiensembles $`f`, Yadav et Tiwari {cite "yadavGeneralCategoricalFramework2022"}[]
+(propositions 6 et 25) identifient $`u` et $`v` si, pour tout multiensemble $`w`,
+$`f(u\oplus w)=f(v\oplus w)`. Les réalisations minimales de cette réponse sont isomorphes
+à la réalisation de Nerode. Ici $`\oplus` additionne les multiplicités.
+
+La projection sur un compte d'usages oublie l'ordre.
+Les suites $`ab` et $`ba` donnent le même multiensemble mais un gestionnaire qui mémorise
+le dernier message les distingue. Pour K7PL, préciser les continuations admissibles
+et la réponse observée sur chaque composante du grade reste donc nécessaire.
+La minimalisation doit ensuite préserver cette réponse et les contraintes de ressources.
+
+Dans le cadre de van Heerdt et de ses coauteurs {cite "heerdtTreeAutomataAlgebras2019"}[]
+(théorème 5.9), l'existence de l'équivalence de Nerode intervient comme hypothèse.
+La catégorie doit admettre les coproduits et les coégalisateurs réflexifs.
+La monade doit préserver ces coégalisateurs. Instancier ce résultat demande de vérifier ces lois.
+L'inférence d'un automate à partir d'observations pose une autre question, celle de la synthèse.
 
 Deux des techniques réunies sous cette interface appellent une précision de ce que l'on échange, faute de quoi le
 chapitre vendrait des propriétés qu'il n'a pas. La première porte sur les grammaires d'expressions d'analyse, dont
