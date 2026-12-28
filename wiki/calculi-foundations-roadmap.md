@@ -267,13 +267,11 @@ The presence construction is local to K7PL. Collision policy and linear frame pr
 
 ### Dependent Π-types and π-calculus — direct neighbour
 
-_Review, lines 219–231._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) distinguishes the two symbols and limits index dependency.
-Follow a concrete index from [typing](../spec/Spec/C3/TypingRules.lean) to the
-[solver boundary](../spec/Spec/C6/WhatTheSolverReturns.lean).
-Contrast an erased dependency with a term that would consume the indexed resource.
+_Review, lines 219–231._ [Indexed traversal](calculi-specification-evidence.md#indexed-traversal) follows a size from C1 through C3 to C6.
+The usage context is zeroed, not deleted. The general simultaneous substitution theorem stays open.
 
-- [ ] Disambiguate dependent Π and process π; situate pragmatic dependency outside λΠ/cube, with its limits and mechanisms (solver, refinement, emptied context).
-- [ ] **Required demonstration:** a dependent grade under an emptied context, with an explicit boundary showing that this is not general dependent typing.
+- [x] Disambiguate dependent Π and process π; situate pragmatic dependency outside λΠ/cube, with its limits and mechanisms (solver, refinement, emptied context).
+- [x] **Required demonstration:** a dependent grade under an emptied context, with an explicit boundary showing that this is not general dependent typing.
 
 ### Destinations and ownership calculus — direct neighbour
 

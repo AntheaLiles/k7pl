@@ -37,6 +37,14 @@ du solveur) est en revanche un grade : déterministe, additif, décrémentable. 
 rien y ajouter, aux côtés du budget de spécialisation. _Le budget du solveur est un compte de ressource, jamais un
 délai._
 
+Les effets dépendants de Kura et ses coauteurs bornent le nombre de pas facturés pour passer de $`x` à $`n`
+par $`\max(0,n-x)` {cite "kuraCategoryTheoreticFrameworkDependent2026"}[].
+Pour le parcours de longueur $`n`, le raffinement $`0\leq n\leq B` entraîne $`w(n)\leq B` si $`w(n)=n`.
+Cette borne vise le programme. Le budget du solveur borne la recherche du certificat.
+L'effacement de l'indice suppose que le code trouve ailleurs la longueur nécessaire au parcours.
+Un indice requis pour contrôler la boucle doit rester disponible ou être reconstruit.
+Une réponse externe sans justification vérifiée laisse la contrainte ouverte.
+
 Ce que le solveur reçoit ainsi, les autres phases le recevaient déjà, et cela s'énonce une fois pour les quatre.
 
 > *Exigence de compilation bornée.* Tout travail de compilation est borné par un grade porté par

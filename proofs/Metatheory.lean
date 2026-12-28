@@ -27,6 +27,7 @@ import Metatheory.PatternBranch
 import Metatheory.ContextualCalculus
 import Metatheory.CartesianMachine
 import Metatheory.LensComposition
+import Metatheory.IndexedCost
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner

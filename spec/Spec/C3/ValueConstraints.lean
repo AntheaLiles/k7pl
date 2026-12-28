@@ -29,9 +29,23 @@ d'annotations supplémentaires, certaines existentielles se délégueraient au s
 gouverné par P3 : reste au narrowing ce dont le coût de vérification est prévisible sans recherche, part au solveur ce
 qui exige une exploration dont la durée ne se borne pas syntaxiquement.
 
-Les types dépendants pragmatiques de Xi et Pfenning montrent qu'une fraction utile de la dépendance (tailles, indices)
-se vérifie sans les coûts d'annotation de la dépendance générale. C'est cette fraction, et non le calcul des
-constructions, que ce chapitre adopte. Deux langages récents confirment que l'économie n'est pas propre à K7PL : Futhark
+Xi et Pfenning séparent variables d'indice et variables de programme {cite "xiPractical1999"}[].
+Pour K7PL, le contexte $`0\cdot\Delta` annule les usages tout en gardant les noms et leurs types
+{cite "atkeySyntaxSemanticsQuantitative2018"}[]. Les indices autorisés restent disponibles pour former les types.
+Une liaison au grade nul ne donne aucun droit de lire sa valeur à l'exécution.
+
+Prenons un parcours de $`\mathsf{Vec}\;n\;A` qui conserve la longueur et compte une unité de travail par élément.
+L'indice $`n` vient du type. La famille de grades de travail est $`w(i)=i`.
+Pour $`n=3`, l'application indexée substitue $`3` dans le type du résultat et dans le grade
+({num "eq:regle-app-indexee"}[]). La fonction reçoit le vecteur une fois, même pour $`n=0`.
+Calculer l'indice en consommant le vecteur sous $`0\cdot\Delta` contredirait cette discipline.
+
+La couche 3 permet un corps pur terminant. Une capture affine utilisée à chaque tour exige $`n\leq 1` en couche 2.
+En couche 1, une capture strictement linéaire exige alors $`n=1`.
+Transmettre puis rendre un jeton unique autorise aussi le cas vide, mais impose de chaîner les étapes.
+Cette comparaison porte sur la consommation par tour. La règle {sc}[Vmap] demande sa propre justification du partage.
+
+Deux langages récents confirment que l'économie n'est pas propre à K7PL : Futhark
 obtient la mise à jour en place d'un tableau immuable par une simple analyse d'unicité, Dex élimine les vérifications de
 bornes par des indices typés sans recourir à la dépendance complète.
 
