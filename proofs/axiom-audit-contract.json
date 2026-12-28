@@ -1174,6 +1174,22 @@
       "role": "Algehed and Bernardy 2019 section 4, Theorem 2 closing implication under its Lemma 1 instance"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.GrMini.linear_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Orchard et al. 2019 Lemma 7.1, GrMini with exact natural uses and fresh binders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GrMini.graded_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Orchard et al. 2019 Lemma 7.2, GrMini with exact natural uses and graded replacement context"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

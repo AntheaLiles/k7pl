@@ -163,13 +163,12 @@ The C5 lineage and the term-level proof remain outstanding.
 
 ### Graded λ-calculus, coeffects and modes — constitutive
 
-_Review, lines 79–91._ [The mode comparison](../spec/Spec/C3/GradedSystem.lean) and
-[context composition](../spec/Spec/C3/TypingRules.lean) supply the two sides of the comparison.
-Use one zero-time and one positive-time case. Record separately the grade operation, exchange,
-contraction and whether the region changes the permitted structural rules. Source the earlier constructions.
+_Review, lines 79–91._ [Comparison and executable cases](calculi-specification-evidence.md#graded-substitution-and-modes).
+[Linear and graded substitution](../proofs/Metatheory/GradedSubstitution.lean) cover the exact-count reference
+fragment. Neither the zone extension nor effectful substitution follows. The region here is lexical.
 
-- [ ] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
-- [ ] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
+- [x] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
+- [x] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
 
 ### Call-by-push-value (CBPV) — constitutive
 

@@ -34,6 +34,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same text, §§6.3.2–6.3.3](https://home.ttic.edu/~dreyer/course/papers/girard.pdf#page=52) | The abstraction lemma uses nested induction on accessibility instead of adding heights. The substitution proposition, theorem and corollary cover the arrow fragment. The predicate is defined on raw terms. Typing enters at the substitution proposition. | [STLC.abstraction, fundamental, reducible and strong_normalization](../proofs/Metatheory/LambdaNormalization.lean) |
 | Loader, Exercise 1.10, Theorems 3.8 and 3.12 | Strong normalisation implies existence of a normal form by induction on accessibility. Theorem 3.8 has the same normalisation conclusion as the Girard fragment. The second proof (3.12) is not transcribed. | [STLC.normal_exists](../proofs/Metatheory/LambdaNormalization.lean) covers the forward implication of the exercise. |
 | [Algehed and Bernardy, §4, pp. 89:10–11](https://research.chalmers.se/publication/527412/file/527412_Fulltext.pdf#page=10) | For the identity representation, prove the return, bind and up clauses and the final implication of Theorem 2 conditional on the client instance of Lemma 1. Prop-valued relations. No proof of the abstraction theorem or DCC translation. | [ParametricSecurity.related_return, related_bind, related_up and noninterference_of_parametricity](../proofs/Metatheory/ParametricSecurity.lean) |
+| [Orchard, Liepelt and Eades, §3 and Lemmas 7.1–2](https://www.cs.kent.ac.uk/people/staff/dao7/publ/granule-icfp19.pdf) | GrMini, exact natural uses, fixed types and tags per name, binders chosen apart. Linear replacement requires a disjoint linear remainder. Graded replacement requires a graded context. | [GrMini.linear_substitution and graded_substitution](../proofs/Metatheory/GradedSubstitution.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
@@ -85,6 +86,36 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Graded substitution and modes
+
+[Girard's translation as studied by Hasegawa](https://www.kurims.kyoto-u.ac.jp/~hassei/papers/girard.pdf)
+explains C2's arrow. Full completeness at translated simple types does not reflect contextual equivalence
+for K7PL processes. [Toninho and Yoshida](https://mrg.cs.ox.ac.uk/publications/interconnectability-of-session-based-logical-processes/main.pdf)
+compare session networks in C4. C5 must separately justify every contraction introduced by macro expansion.
+
+[Structural coeffects](https://tomasp.net/academic/papers/structural/) index requirements by variable.
+C3 follows Ghica and Smith for scalar application. GrMini locates scaling at promotion instead.
+In the Lean transcription, zero entries are implicit, graded variable introduction includes dereliction,
+and promotion excludes every linear assumption. Even an occurrence hidden under a zero multiplier
+can be captured, so freshness checks free syntax as well as counts. No renaming algorithm, approximation,
+patterns beyond a single box binder, or operational preservation is claimed.
+
+[Hanukaev and Eades](https://arxiv.org/pdf/2605.17112), Definitions 2.3, 2.5 and 2.10, Example 2.8,
+allow distinct carriers. The [fixed-carrier instance](../src/K7pl/StructuralModes.lean)
+and its [proofs](../proofs/Grades/StructuralModes.lean) compare permissions at the identity.
+Only bottom and top ideals are needed here. A general left ideal would need right absorption too.
+Weakening is constant for these instances. Rel remains a candidate. Exchange is independent.
+
+[Finite controls](../tools/ci-controller/tests/graded_contexts_test.ts) use one common graded name at type A.
+GrMini adds 1 to a promoted 2 × 3. C3 App agrees at zero time on compatible usage contexts.
+At cost 4 the usage stays 7 but a right budget of 5 falls to 1 before addition and 3 blocks passage.
+This component has no counterpart in the selected GrMini rules. In a lexical Unr region two unit demands
+can contract, in Lin or Aff they cannot. The same graded entry in GrMini has no lexical switch.
+Neither a change of mode nor a permutation of hypotheses exchanges the actions of a session.
+Memory ownership still requires separate capabilities. The proposed ordered zone is a contrast only.
+The factorisation through usage, temporal transport and addition still needs a proof on its partial domain.
+Watch for a substitution result combining both graded promotion and partial budget transport.
 
 ## Lambda observations and evaluation order
 
@@ -498,7 +529,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -507,6 +538,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
+(cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.ParametricSecurity)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
@@ -514,6 +546,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/parametric_observations_test.ts
 deno test tools/ci-controller/tests/lambda_observations_test.ts
 deno test tools/ci-controller/tests/encoding_controls_test.ts

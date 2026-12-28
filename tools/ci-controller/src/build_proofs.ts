@@ -219,6 +219,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.ParametricSecurity.related_bind",
   "K7PL.Proofs.Metatheory.ParametricSecurity.related_up",
   "K7PL.Proofs.Metatheory.ParametricSecurity.noninterference_of_parametricity",
+  "K7PL.Proofs.Metatheory.GrMini.linear_substitution",
+  "K7PL.Proofs.Metatheory.GrMini.graded_substitution",
   "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
   "K7PL.Proofs.Metatheory.HennessyMilner.greatest",
   "K7PL.Proofs.Metatheory.HennessyMilner.bounded",

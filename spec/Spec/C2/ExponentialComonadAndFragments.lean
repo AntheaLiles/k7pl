@@ -21,12 +21,15 @@ tag := "c2-la-comonade-exponentielle-et"
 
 {label "sec:c2-la-comonade-exponentielle-et"}
 
-L'exponentielle vient de Girard, qui distingue les fragments cartésien, affine et linéaire comme restrictions
-successives de la contraction et de l'affaiblissement, et isole $`!` comme l'opérateur les restituant à la demande. Sa
-traduction de l'implication intuitionniste en $`!A \multimap B` établit que rien ne se perd à descendre au fragment
-linéaire : résultat dont la complétude pleine a depuis été démontrée
-{cite "toninhoInterconnectabilitySessionBasedLogical2018"}[], et sur lequel repose la sédimentation triadique tout
-entière. La formalisation catégorique exacte s'est révélée plus délicate que l'énoncé logique : les premières
+L'exponentielle de Girard autorise affaiblissement et contraction {cite "girardLinearLogic1987"}[].
+La traduction de l'implication intuitionniste en $`!A \multimap B` localise ces permissions sur l'argument.
+Hasegawa établit la complétude pleine de la traduction du λ-calcul simplement typé vers le λ-calcul linéaire
+{cite "hasegawaGirardTranslationLogical2000"}[].
+Aux types traduits, chaque terme cible provient, à égalité du calcul près, d'un terme source.
+K7PL retient cette direction pour étudier le passage du fragment cartésien au fragment linéaire.
+Les grades, les effets et l'observation des sessions exigent leur propre argument de pleine abstraction.
+
+La formalisation catégorique exacte s'est révélée plus délicate que l'énoncé logique : les premières
 propositions, identifiant $`!` à un foncteur muni des isomorphismes $`!(A \& B) \cong \, !A \otimes \, !B` et
 $`! \top \cong I`, laissaient sous-déterminée la compatibilité entre la comultiplication et le comonoïde induit sur
 chaque $`!A` : compatibilité pourtant nécessaire à la cartésianité de la catégorie de co-Kleisli. La correction est due

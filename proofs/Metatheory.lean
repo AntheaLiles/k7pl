@@ -18,6 +18,7 @@ import Metatheory.STLC
 import Metatheory.LambdaConfluence
 import Metatheory.LambdaNormalization
 import Metatheory.ParametricSecurity
+import Metatheory.GradedSubstitution
 import Metatheory.SessionDuality
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice

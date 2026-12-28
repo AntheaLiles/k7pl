@@ -44,12 +44,13 @@ expansion, laquelle se révèle _dérivable_ plutôt que posée.
 tag := "c5-ce-qu-une-macro-declare-les-trois-composantes-au-niveau-m"
 %%%
 
-$`\Delta` : _ce que l'expansion exige de ses arguments_. C'est ici que se referme la question que le théorème
-{num "thm:hygiene"}[] laissait ouverte. Une macro qui place son argument en $`k` positions le duplique, et cette
-duplication n'est pas anodine : si l'argument dénote une ressource de grade linéaire, l'expansion l'emploierait $`k`
-fois. Une macro déclare donc, _par métavariable_, un grade $`r`, et ce grade n'est pas d'une nouvelle espèce. _C'est le
-scalaire par lequel l'expansion multiplie le contexte de l'appelant_, exactement le $`r \cdot \Delta` que le lemme de
-substitution gouverne.
+$`\Delta` : _ce que l'expansion exige de ses arguments_. L'hygiène {num "thm:hygiene"}[] ne règle pas les usages.
+Deux copies d'un arbre ne donnent aucun droit de contraction sur une capture linéaire.
+Chez Girard, l'exponentielle autorise cette règle {cite "girardLinearLogic1987"}[].
+K7PL demande à la macro de déclarer un grade $`r` par métavariable.
+La substitution graduée motive la mise à l'échelle $`r \cdot \Delta` {cite "orchardQuantitativeProgramReasoning2019"}[].
+Pour deux emplois conjoints, une capture de demande un passe à deux et sort du fragment linéaire.
+La preuve pour l'expansion reste à construire, notamment pour les emplois dans des branches exclusives.
 
 $`A` : _ce qu'elle est_. Le type déjà donné, précisé de ce que l'arbre porte : l'AST étant intrinsèquement indexé par la
 portée _et par le type_, une macro a le type $`\mathsf{AST}\,\Gamma\,A_1 \to \cdots \to \mathsf{AST}\,\Gamma\,A_n \to

@@ -138,15 +138,20 @@ communes à $`\Delta_1` et $`\Delta_2`, dont dépend la définition de $`\Delta_
 totalité de $`\psi`, et à montrer que le domaine de $`\psi` est sans restriction sur ce sous-ensemble d'effets.
 :::
 ::::
-Ce lemme n'est pas une commodité de calcul : il situe K7PL par rapport à la forme reçue. Des présentations indépendantes
-des systèmes gradués écrivent la règle d'application en multipliant le contexte de l'argument par le grade que la flèche
-exige, puis en le combinant à celui du terme fonction par l'_addition ponctuelle_ du semi-anneau
-{cite "hanukaevUnificationGradedSubstructural2026"}[], {cite "hughesProgramSynthesisGraded2024"}[]. K7PL écrit
-$`\Delta_1 \boxtimes_{\varepsilon_0} (r\cdot\Delta_2)`, et le lemme dit que les deux formes coïncident dès que l'effet
-ne coûte rien. Or aucune d'elles n'a d'effet qui traverse le coeffet : leur composante temporelle est identiquement
-nulle, et leur $`\boxtimes` _est_ leur $`+`. Elles n'ont donc pas fait un autre choix : elles travaillent dans le cas où
-les deux opérateurs se confondent, et n'avaient aucune raison d'en distinguer deux. K7PL généralise la forme reçue
-plutôt qu'il ne s'en écarte, et c'est l'effet traversant qui l'y oblige.
+Comparons l'application aux règles qui additionnent les demandes après mise à l'échelle de l'argument
+{cite "hanukaevUnificationGradedSubstructural2026"}[], {cite "hughesProgramSynthesisGraded2024"}[].
+Fixons une liaison graduée de même type dans les deux prémisses et autorisons la contraction.
+Pour une demande de un à gauche, de trois à droite et un scalaire de deux, l'usage vaut $`1+2\cdot3=7`.
+C'est aussi la somme obtenue dans Granule après promotion de la seconde demande.
+La comparaison porte sur les usages, sans attribuer de coordonnée temporelle à ces calculs.
+
+Dans $`\Delta_1 \boxtimes_{\varepsilon_0} (r\cdot\Delta_2)`, la mise à l'échelle laisse le budget de droite intact.
+Prenons un budget de cinq et des clés compatibles sur le domaine de $`\psi`.
+À travail et profondeur nuls partout, le budget reste cinq et la composition se ramène à l'addition.
+Avec deux niveaux de couples (travail, profondeur) $`(2,1)` et $`(2,2)`, nuls ailleurs, le coût vaut quatre.
+Il reste un avant l'addition des contextes, pour le même usage final de sept.
+Un budget de trois interdit le passage, même si la soustraction tronquée donne zéro.
+Ces calculs ne démontrent ni la factorisation générale de la composition ni la substitution avec effets.
 
 ::::formula (label := "eq:jeu-regles") (kind := "formule")
 ```
