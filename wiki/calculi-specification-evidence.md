@@ -138,6 +138,33 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+## Scope transport and strong normalisation
+
+[C5](../spec/Spec/C5/SpecialisedNotations.lean) targets hygiene by construction.
+The [Lean transcription](../proofs/Metatheory/Metasubstitution.lean) separates formal parameters and variables.
+Under one binder the image of Fin.succ excludes zero. The open template retains x at index one.
+Another in-scope function can choose zero and capture x. Scope alone does not force the intended injection.
+
+[Independent finite checks](../tools/ci-controller/tests/scope_transport_test.ts) distinguish these contracts.
+
+| Question | Comparison | Consequence |
+| --- | --- | --- |
+| Can a template mention the caller? | Fix an assignment closed in object variables, or transport an open assignment along the substitution. | The former restricts expansion. The latter requires lifting past every parameter. |
+| Is the displayed equation automatic? | X has no parameters. Assign x and exchange x and y. Instantiating first gives y, keeping the image fixed gives x. | No binder is touched. Specify the action on the global context before claiming interchange. |
+| Does hygiene preserve linear use? | A permutation keeps two demands separate. A non-injective renaming can merge them. | Recheck contraction and effect order after transport. Watch for a graded second-order interchange law with partial budgets in the literature. |
+| How does a traversal finish? | Direct recursion descends to children. A stack or queue of pending renamings removes exactly one node from the sum of input subtree sizes per step. | Each pending job represents its unprocessed subtree at the current depth. Only its children become jobs. No copying, recursive macro calls or composition of substitutions. |
+
+Tests generate all trees of depth at most two with pairs, binders, a hole and two initial variables.
+They check both orders against direct traversal for all four index maps on those variables.
+The rank argument concerns those traversal rules on finite trees. It does not show strong normalisation of expansion.
+
+[Abadi et al.](https://doi.org/10.1017/S0956796800000186) make substitutions explicit.
+[Melliès](https://link.springer.com/chapter/10.1007/BFb0014062) refutes unrestricted transfer to λσ
+even from simply typed terms. The publisher abstract establishes the result, not a reconstruction of the sequence.
+[Kesner, Theorem 3.6](https://arxiv.org/pdf/0905.2539#page=8) proves preservation for λex on pure λ inputs.
+Neither reduction system is specified as K7PL's. A future explicit calculus must identify the rules and prove
+simulation, confluence and preservation separately. No decision between representations is implied.
+
 ## Graded resumptions and control
 
 [C1](../spec/Spec/C1/GerminalAxiomatics.lean) keeps the exclusion of multiple resumptions of one capture.
@@ -716,6 +743,7 @@ deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
+deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
 deno test tools/ci-controller/tests/linear_session_test.ts
 deno test tools/ci-controller/tests/cbpv_capture_test.ts
