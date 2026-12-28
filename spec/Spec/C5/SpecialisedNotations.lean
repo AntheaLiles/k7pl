@@ -40,13 +40,42 @@ La même source signale que la difficulté technique n'est pas la sélection de 
 blocs imbriqués (remarque qui vise une syntaxe à expressions symboliques plus que toute autre, et qui est donc à porter
 au compte de ce chapitre plutôt qu'à celui d'un outillage futur).
 
-Les trains composent ces primitifs sans nommer leurs arguments, selon l'arité de leurs mots
-(§{num "sec:c5-s-expressions-universelles"}[]), en notation préfixe : un train $`(f\;g)` de deux mots monadiques dénote
-$`\lambda x.\, f(g(x))`, un train $`(g\;h)` dont $`g` est dyadique et $`h` monadique dénote
-$`\lambda x.\, x\; g\; (h\,x)`, l'argument du train donnant à $`g` son argument gauche, tandis que les modifieurs `´`
-(pli), `¨` (chacun), `↢` (liaison gauche) transforment une fonction en une autre. Le train est lui-même l'écriture
-concaténative de la couche 3 : à arité fixe, il s'exécute de droite à gauche sur la pile
-(§{num "sec:c5-s-expressions-universelles"}[]).
+Les trains composent les primitives sans nommer leurs arguments (§{num "sec:c5-s-expressions-universelles"}[]).
+Avec deux mots monadiques, `[f g]` dénote $`x\mapsto f(g(x))`.
+Avec un premier mot dyadique et un second monadique, `[g h]` dénote $`x\mapsto g(x,h(x))`.
+Le second assemblage emploie deux fois la même entrée. Son arité seule ne donne aucun droit de copie.
+À arité fixée, la pile évalue les opérandes de droite à gauche.
+
+_Le premier ordre._ Lambek étudie la complétude fonctionnelle des catégories cartésiennes
+{cite "lambekFunctionalCompleteness1974"}[].
+Hasegawa distingue le calcul contextuel κ et le calcul fonctionnel ζ {cite "hasegawaDecomposing1995"}[].
+Dans κ, abstraire un paramètre $`x:C` d'une flèche $`f:A\to B` donne une flèche $`C\times A\to B`.
+La projection $`C\times 1\to C` doit être inversible pour tout $`C` pour que le produit soit cartésien
+au sens de sa proposition 3. Le modèle des fonctions satisfait cette condition.
+On y pose $`\mathrm{lift}_A(c)(a)=(c,a)` et $`(\kappa x.f)(c,a)=f[c/x](a)`.
+Le paramètre fait partie des données d'entrée. Le calcul ζ traite la dimension fonctionnelle de la décomposition.
+
+_Compilation expérimentale._ Prenons les entiers sans débordement et un contexte $`X=\mathbb Z`.
+Dans `[sub neg]`, le mot `neg` agit de $`X` vers $`X` et `sub` de $`X\times X` vers $`X`.
+Le train dénote $`\mathrm{sub}\circ\langle\mathrm{id},\mathrm{neg}\rangle`.
+Sur une pile initiale $`S`, avec le sommet à droite, lire $`x` donne $`S,x`.
+Prendre l'opposé puis relire l'entrée donne $`S,-x,x`. La soustraction dépile la gauche en premier et rend $`S,2x`.
+Dans `[sub 1]`, la même convention donne $`S,1,x` puis $`S,x-1`. Inverser les opérandes conserve les types.
+Pour $`x=5`, le résultat devient $`-4` au lieu de $`4`.
+
+L'égalité testée conserve la valeur et le reste de la pile. Elle laisse ouverts le coût et la taille maximale de pile.
+Les deux lectures de $`x` utilisent la structure cartésienne de la couche 3.
+Le même schéma ne peut recopier une capture affine de couche 2 ni une ressource linéaire de couche 1.
+
+_Un mot comme donnée._ Les modifieurs `´`, `¨` et `↢` désignent le pli, l'application à chacun et la liaison gauche.
+Le pli d'une opération connue peut se spécialiser en code du premier ordre.
+Si l'opération est fournie à l'exécution, le pli reçoit une fonction comme donnée.
+Pour un ensemble fermé d'opérations, un choix par étiquette offre une autre compilation de premier ordre.
+Le chapitre 6 prévoit la spécialisation dans la limite de son budget, puis le passage aux étiquettes
+{cite "brandonBetterDefunctionalizationLambda2023"}[].
+Le premier chemin consomme du budget de spécialisation. Le second demande un ensemble complet de cas.
+Pour une fermeture, il doit aussi transporter les captures et leurs droits.
+Le calcul κ seul ne justifie ni cet abaissement ni la terminaison de l'ensemble de la couche 3.
 
 Le nombre d'opérations qu'une telle bibliothèque peut porter est la seule grandeur non bornée de tout le nommage de ce
 langage, et il se dit tout de suite qu'aucun seuil ne se cite. La littérature ne rend pas de nombre au-delà duquel le

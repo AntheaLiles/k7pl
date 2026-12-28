@@ -23,14 +23,27 @@ tag := "c5-mise-en-pratique"
 
 Écrire du K7PL, c'est choisir, à chaque expression, le fragment le moins permissif que la tâche autorise, et laisser les
 délimiteurs en porter la trace. Avant de composer les trois couches sur un exemple complet, un mot sur ce que la
-notation tacite du §{num "sec:c5-notations-specialisees"}[] donne à voir une fois débarrassée de ses noms. La moyenne
-d'un tableau s'écrit
-`[add fold div length]` : diviser chaque élément par la longueur, puis plier par addition ;
-l'éditeur l'affiche `[+´÷≠]`, chaque mot remplacé par son glyphe à sa place. Son écart-type s'écrit
-`[sqrt [add fold div length] square sub add fold div length]`, affiché `[√[+´÷≠]²-+´÷≠]` : la
-moyenne soustraite à chaque élément, l'écart élevé au carré, la même moyenne prise de ces carrés, puis passée à la
-racine. Aucun argument n'y est nommé ; le train se lit comme une composition de fonctions plutôt que comme une suite
-d'instructions, ce que le §{num "sec:c5-notations-specialisees"}[] annonçait.
+notation tacite du §{num "sec:c5-notations-specialisees"}[] donne à voir une fois débarrassée de ses noms. Le train
+`[add fold div length]` divise chaque élément par la longueur puis additionne les quotients.
+L'éditeur l'affiche `[+´÷≠]`.
+Sur un tableau non vide de rationnels, la distributivité donne aussi la somme divisée par la longueur.
+
+Pour six unités en binaire64, en arrondissant chaque opération au plus proche avec départage au pair,
+le pli séquentiel des six quotients donne $`1-2^{-53}`, affiché $`0{,}9999999999999999`.
+Additionner deux sommes de trois quotients donne un. Diviser la somme à la fin donne aussi un dans ce cas.
+Pour deux copies du plus grand nombre fini, la somme déborde alors que les deux moitiés se recomposent exactement.
+L'égalité sur les rationnels ne justifie donc pas la réassociation sur cette représentation.
+Fixer l'arbre de réduction contraint l'ordonnancement des additions, tout en laissant ses sous-arbres indépendants.
+Admettre plusieurs arbres demande de préciser l'observation numérique et de préserver le rejeu du journal.
+
+À longueur nulle, aucun quotient élémentaire ne s'évalue.
+Un pli avec neutre peut rendre zéro, alors que la somme divisée par la longueur rencontre un diviseur nul.
+Exiger une longueur positive reporte la preuve sur l'appel. Un résultat optionnel distingue le vide d'une moyenne nulle.
+La convention zéro les confond. Le choix reste ouvert, y compris pour l'écart-type.
+
+Le train `[sqrt [add fold div length] square sub add fold div length]`, affiché `[√[+´÷≠]²-+´÷≠]`,
+soustrait la moyenne à chaque élément, élève l'écart au carré et prend la racine de la moyenne des carrés.
+Les mêmes conditions de domaine et d'arrondi s'appliquent aux deux moyennes.
 
 Cette section construit maintenant un exemple unique (un compteur borné, répliqué en acteur) en remontant des trois
 couches jusqu'à leur composition, puis en examinant l'erreur la plus commune à leur frontière.

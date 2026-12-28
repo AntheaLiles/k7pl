@@ -200,7 +200,7 @@ est une, c'est-à-dire `def` dont des propriétés sont déjà remplies. Une env
 en lui ajoutant des propriétés (en K7PL rien ne s'étend, tout se précise), chaque étape raffinant le type des
 définitions qu'elle produit sans modifier celle qu'elle précise. Un train est une expression de couche 3 : il s'écrit
 entre crochets, en texte, ses mots séparés par des espaces, de gauche à droite et selon la logique des S-expressions :
-`[add fold div length]` est la moyenne d'un tableau. Il est l'écriture concaténative de la couche 3 : à arité fixe, il
+`[add fold div length]` vise la moyenne d'un tableau non vide. À arité fixe, le train
 s'exécute de droite à gauche sur la pile, où toute exécution de couche 3 a lieu. Chaque mot y porte une arité typée
 (monadique ou dyadique, jamais triadique ni n-aire, les opérateurs n-aires étant ceux de la couche 2, dont les
 délimiteurs bornent l'action), et c'est elle qui permet à l'élaboration de distinguer un train d'une application ; un
@@ -214,7 +214,8 @@ Les opérandes qui manquent viennent des arguments du train : un mot monadique s
 l'argument du train, et un mot dyadique suivi d'un seul opérande le prend pour argument droit, l'argument gauche du
 train, ou son seul argument, étant son argument gauche. Un modifieur d'un opérande suit cet opérande, un modifieur de
 deux se place entre eux, et les modifieurs se prennent avant l'assemblage du train : `[add fold div length]` se lit
-`[[add fold] div length]`, la somme de chaque élément divisé par la longueur, c'est-à-dire la moyenne. Une valeur peut
+`[[add fold] div length]`. On divise chaque élément par la longueur avant de sommer les quotients.
+Le §{num "sec:c5-mise-en-pratique"}[] compare les ordres d'évaluation et le cas vide. Une valeur peut
 terminer un train : `[sub 1]` est la fonction $`x - 1`, la valeur étant l'argument droit de `sub` et l'argument du train
 son argument gauche. Un crochet n'est une application que lorsque sa tête y reçoit tous ses arguments (`[add 1 2]`).
 L'écart-type s'écrit ainsi avec un seul groupe intérieur,

@@ -40,6 +40,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Fiore and Szamozvancev, §3.6, steps 1–5](https://arxiv.org/pdf/2201.03504#page=15) | Move the global variable under a binder and instantiate both templates. One example with natural numbers, no general hygiene theorem. | [Metasubstitution.weakened_body, worked_example](../proofs/Metatheory/Metasubstitution.lean) |
 | [Dominici et al., Fig. 2 and §2](https://arxiv.org/pdf/1211.4097) and [Ehrhard and Regnier, introduction and p. 9](https://doi.org/10.1016/S0304-3975(03)00392-X) | Singleton linear bags and the derivative of x (x y). Two distinct application rules. | [LinearSubstitution.two_positions, self_composition](../proofs/Metatheory/LinearSubstitution.lean) |
 | [Jay and Kesner, §§2–3, Example 3.2](https://opus.lib.uts.edu.au/bitstream/10453/11805/1/2008007865.pdf) | Test True against True, False and a free variable. Failure yields identity. Waiting gives no result. | [PatternBranch.true_case, false_case, waiting_match](../proofs/Metatheory/PatternBranch.lean) |
+| [Hasegawa, §3, pp. 8–9 of the author PDF](https://www.kurims.kyoto-u.ac.jp/~hassei/papers/ctcs95.pdf#page=8) | κ+ and κ−, then the four equations of Proposition 4. Functions and ordinary products only. | [ContextualCalculus](../proofs/Metatheory/ContextualCalculus.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -202,6 +203,41 @@ permutation but needs stable identifiers and a global comparison. Fairness is a 
 Two independent removals rejoin at the empty mailbox. Journals 01 and 10 do not rejoin under exact equality.
 No K7PL selection policy, global confluence, linear capture typing or atomic implementation follows.
 The general payload relation, undecided guards and refinement of removal remain open.
+
+## Contextual calculus and trains
+
+[Lambek](https://doi.org/10.1016/0003-4843(74)90003-5) was received in 1973 and published in March 1974.
+The κ and ζ decomposition is [Hasegawa's](https://www.kurims.kyoto-u.ac.jp/~hassei/papers/ctcs95.html).
+The [Lean instance](../proofs/Metatheory/ContextualCalculus.lean) uses ordinary function equality.
+The context extension is a product here. Proposition 3 requires the projection from C × 1 to C
+to be invertible for every C in the general calculus. No transfer of Proposition 5 to L3 follows.
+
+[Typed examples](../spec/Spec/C5/SpecialisedNotations.lean) and [executable comparison](../tools/ci-controller/tests/contextual_trains_test.ts)
+use a single integer input, unbounded integer arithmetic, and stacks of integers.
+[Bahr and Hutton, §2.2](https://people.cs.nott.ac.uk/pszgmh/ccc.pdf) formulate correctness over a saved stack.
+The C5 elaboration and right-first instruction order below are original experiments.
+
+| Construct | Target instructions in execution order | Stack contract |
+| --- | --- | --- |
+| Literal or input | Push literal or load input | S → S × ℤ |
+| Absolute value, negation | Compile operand then apply unary instruction | S × ℤ → S × ℤ for the instruction |
+| Subtraction | Compile right then left, pop left first | (S × ℤ) × ℤ → S × ℤ for the instruction |
+
+The intended invariant is run(compile(t), x, S) = S followed by eval(t,x).
+The binary step depends on preserving the already pushed right operand when compiling the left.
+Types alone accept a reversed subtraction. On input 5 it can turn 4 into −4.
+Assembly fills a missing left operand from the context. A bare dyad with no right operand is outside this fragment.
+Every nonempty word sequence of length at most five over three literals and three operations is tried.
+A separate recurrence over residual heights checks how many leave one result.
+The accepted trees must survive symbolic readback and evaluation on −4 through 4 above a two-element suffix.
+This is bounded evidence. The two evaluators share assembly. Neither validates the full parser or arbitrary stacks.
+
+For the [mean](../spec/Spec/C5/InPractice.lean), compare fixed addition, dispatch over a closed set of operations
+and the point where a general function would enter as data. C6 already specifies a specialisation budget.
+Dispatch requires a closed set and a representation of captured environments. The test only covers closed operators.
+Compare serial and split reductions, dividing last, overflow and the empty case.
+Preserve the complete journal target. A numerical tolerance would need its own observation contract.
+Watch for a transfer covering C5 modifiers, typed arities, stack bounds and reproducible parallel reduction.
 
 ## Expansion order and demand
 
@@ -806,7 +842,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -818,6 +854,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.LinearSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.PatternBranch)
+(cd proofs && lake env leanchecker --fresh Metatheory.ContextualCalculus)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -835,6 +872,7 @@ deno test tools/ci-controller/tests/scoped_transformers_test.ts
 deno test tools/ci-controller/tests/expansion_inputs_test.ts
 deno test tools/ci-controller/tests/resource_differential_test.ts
 deno test tools/ci-controller/tests/pattern_selection_test.ts
+deno test tools/ci-controller/tests/contextual_trains_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
