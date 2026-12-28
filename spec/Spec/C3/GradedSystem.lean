@@ -26,6 +26,36 @@ Dans la logique linéaire de Girard, l'exponentielle autorise affaiblissement et
 Ghica et Smith quantifient la demande dans un semi-anneau {cite "ghicaBoundedLinearTypes2014"}[].
 L'application multiplie les demandes de l'argument et la contraction additionne celles des copies.
 
+_Ressources et différentiation._ Dès 1993, Boudol associe aux arguments une multiplicité explicite
+{cite "boudolMultiplicities1993"}[].
+Ehrhard et Regnier introduisent en 2003 une dérivation qui produit des sommes formelles de termes
+{cite "ehrhardDifferentialLambda2003"}[].
+Dans la présentation de Dominici et ses coauteurs, un argument est un multiensemble de ressources
+{cite "dominiciStandardization2012"}[].
+Les multiensembles $`[2,5]` et $`[2,2]` ont le même cardinal et offrent des valeurs différentes.
+Remplacer une seule occurrence de $`x` dans $`y[x][x]` par $`u` donne $`y[u][x]+y[x][u]`.
+La somme garde les deux positions, même si les termes coïncident et que les coefficients sont naturels.
+Un grade de demande deux oublie ces positions. Une jointure de branches exclusives peut même valoir un.
+
+Dans l'exemple différentiel d'Ehrhard et Regnier, $`x,u:A\to A` et $`y:A` donnent deux contributions.
+La dérivée de $`x(x(y))` par rapport à $`x` dans la direction $`u` est
+$`u(x(y))+(D_1 x\cdot u(y))(x(y))`.
+Le second terme distingue la direction linéaire de l'argument ordinaire conservé au point de base.
+
+_Comparaison propre à K7PL._ Sur les réels, prenons $`x(z)=az` et $`u(z)=hz`.
+La valeur est $`a^2y` et la variation au premier ordre vaut $`2ahy`.
+La variation exacte ajoute $`h^2y`. Pour $`a=0` et $`h=y=1`, la première est nulle et la seconde vaut un.
+Si $`|a|` et $`|a+h|` sont majorés par $`R`, la variation absolue est majorée par $`2R|y||h|`.
+La borne résulte de la factorisation de la différence des carrés. Elle dépend du domaine.
+
+Comptons une unité par addition ou multiplication, sur un niveau, sans coût de lecture.
+Le calcul initial demande deux unités. Les deux contributions évaluées séparément puis additionnées en demandent cinq.
+Le produit $`2ahy` en demande trois. Un budget de trois sépare les deux réalisations de la même valeur.
+Cette égalité sur les réels demande un nouvel examen en arithmétique flottante.
+La couche 3 permet de comparer ces calculs purs. En couche 2, répéter un effet peut changer le journal.
+En couche 1, deux utilisations exigent des ressources distinctes ou un transfert explicite.
+Déduire une borne de sensibilité ou de coût du jugement gradué reste à établir.
+
 Un _coeffet_ décrit ce que le terme exige de son contexte.
 Brunel et ses coauteurs en donnent une lecture comonadique graduée {cite "brunelCoreQuantitativeCoeffect2014"}[].
 Petricek, Orchard et Mycroft distinguent deux portées {cite "petricekCoeffects2014"}[].

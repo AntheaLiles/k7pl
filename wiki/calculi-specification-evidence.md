@@ -38,6 +38,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Plotkin and Pretnar, §2](https://www.research.ed.ac.uk/files/17909848/Plotkin_Pretnar_2009_Handlers_of_Algebraic_Effects.pdf) | The two clauses uniquely extend a return map into an exception model. Set-level sum, no recursion. | [Handlers.handle_unique](../proofs/Metatheory/Handlers.lean) |
 | [Piróg et al., §1, equation (1) and counterexample](https://maciejpirog.github.io/papers/scopes.pdf#page=2) | Ordered finite lists. Choice commutes with bind, first success need not. No transfer to costs. | [Handlers.choice_bind, once_choice, once_not_algebraic](../proofs/Metatheory/Handlers.lean) |
 | [Fiore and Szamozvancev, §3.6, steps 1–5](https://arxiv.org/pdf/2201.03504#page=15) | Move the global variable under a binder and instantiate both templates. One example with natural numbers, no general hygiene theorem. | [Metasubstitution.weakened_body, worked_example](../proofs/Metatheory/Metasubstitution.lean) |
+| [Dominici et al., Fig. 2 and §2](https://arxiv.org/pdf/1211.4097) and [Ehrhard and Regnier, introduction and p. 9](https://doi.org/10.1016/S0304-3975(03)00392-X) | Singleton linear bags and the derivative of x (x y). Two distinct application rules. | [LinearSubstitution.two_positions, self_composition](../proofs/Metatheory/LinearSubstitution.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -156,6 +157,27 @@ A second profile expands from a recorded value. Changing it from a to b leaves t
 Recording the input recovers the first tree, and including the value in the key matches a fresh expansion.
 No profile is selected. Prove confinement or input completeness, determinism and integrity independently.
 No test here establishes reproducible binaries or makes an effectful L2 computation terminate.
+
+## Resources and differentiation
+
+[C3](../spec/Spec/C3/GradedSystem.lean) distinguishes Boudol's 1993 multiplicities from the 2003 derivative.
+[Boudol's own abstract](https://www-sop.inria.fr/members/Gerard.Boudol/rr2025.html) supports explicit multiplicity
+and substitution. The multiset rules used here are those of Dominici et al. The Lean lists enumerate summands,
+including repetitions. They do not implement a quotient, general differential reduction or graded typing.
+
+The [experiment](../tools/ci-controller/tests/resource_differential_test.ts) uses exact small integers.
+For x(z) = az, u(z) = hz and fixed y, the two terms denote h(ay) and a(hy).
+All 729 triples in {−4,…,4}³ check the quadratic remainder, two linearity tests and a finite change bound.
+The identity (a+h)²−a² = h(2a+h) gives the bound on a bounded interval without a limit argument.
+Doubling a from 2 to 4 doubles directional response at h = 1, y = 3 with identical demand.
+The derivative at zero misses a finite step. No global sensitivity constant follows on the unbounded line at y = 1.
+
+Under [single-level cost](../src/K7pl/GradeBudget.lean), assuming independent arithmetic operands,
+the source, direct derivative and factored product have (work, depth) of (2,2), (5,3) and (3,3).
+Reducing four products and one addition to three products presupposes exact commutative arithmetic.
+A budget of three rejects the direct computation and admits the factored one.
+No claim about machine latency, floating point, alias safety, parallel scheduling or durable effects follows.
+Watch for a compositional treatment combining differential application, ordered effects and partial budgets.
 
 ## Expansion order and demand
 
@@ -759,7 +781,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -769,6 +791,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
+(cd proofs && lake env leanchecker --fresh Metatheory.LinearSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -784,6 +807,7 @@ deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
 deno test tools/ci-controller/tests/expansion_inputs_test.ts
+deno test tools/ci-controller/tests/resource_differential_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
