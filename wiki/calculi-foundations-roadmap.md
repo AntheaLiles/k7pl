@@ -196,11 +196,12 @@ Unrestricted ω composition fails in the language model. The ordered quotient an
 ### λμ and control calculi — useful contrast
 
 _Review, lines 121–133._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) distinguishes Parigot's control operator from modal fixed points.
-Compare continuation capture, delimitation and resumption multiplicity separately.
-Test the boundary between the last authorised resumption and the next attempted use.
+[Graded handler and controls](calculi-specification-evidence.md#graded-resumptions-and-control)
+compare exact and upper limits, shared and fresh captures, and restart after a lost acknowledgement.
+The demonstration is sequential and external to K7PL. Capture typing and preservation remain open.
 
-- [ ] Disambiguate μ; explicitly situate the exclusion of multiple continuations relative to λμ, λ̄μμ̃ and shift/reset.
-- [ ] **Required demonstration:** a handler whose resumption is indexed by a grade and allowed at most n times; show what the cited classical systems do not type in this form.
+- [x] Disambiguate μ; explicitly situate the exclusion of multiple continuations relative to λμ, λ̄μμ̃ and shift/reset.
+- [x] **Required demonstration:** a handler whose resumption is indexed by a grade and allowed at most n times; show what the cited classical systems do not type in this form.
 
 ### Explicit substitutions, λσ — useful contrast
 

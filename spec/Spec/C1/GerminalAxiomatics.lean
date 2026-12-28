@@ -283,20 +283,42 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   Leur transfert à la couche 2 exige de suivre la portée des captures et le coût de chaque clause.
   La résolution des noms ne fournit pas cette interface.
 
-  Les continuations _multiples_ sont exclues, et rien ne le disait jusqu'ici : le mot _continuation_
-  ne paraît nulle part aux trois premiers chapitres. Le motif attendu (le coût de copier des
-  segments de pile) n'est pas le bon, et la littérature l'écarte explicitement. La raison est
-  qu'une continuation invoquée plus d'une fois brise des lois fondamentales du raisonnement : un
-  bloc de code peut alors être entré une fois et quitté deux fois, et la règle de cadre n'y survit
-  pas {cite "devilhenaSeparationLogicEffect2021"}[].
+  _Capturer et reprendre._ Le μ de Parigot lie un nom de continuation {cite "parigotLambdaMuCalculus1992"}[].
+  Dans le calcul $`\bar\lambda\mu\tilde\mu`, une commande confronte un terme à un contexte.
+  Les deux orientations de la paire critique entre $`\mu` et $`\tilde\mu` distinguent appel par nom et par valeur
+  {cite "curienDualityComputation2000"}[].
+  Cette priorité de réduction laisse ouverte la question du nombre de reprises.
 
-  La même contrainte se lit du côté de la propriété. Le corps d'un gestionnaire pouvant être appelé
-  plusieurs fois, il ne peut déplacer aucune valeur de son environnement, sans quoi un programme
-  emploierait deux fois la même valeur déplacée {cite "jakefecherAlgebraicEffectsOwnership2024"}[]. Cette
-  seconde formulation vient d'un billet de conception et non d'un travail évalué : elle vaut pour la
-  mise en forme du problème, non comme autorité. Les deux disent que la question des continuations
-  et celle de la mutation n'en font qu'une. Ce qui est perdu n'est pas de l'expressivité gratuite :
-  c'est le prix d'un raisonnement qui tient.
+  Avec _shift_ et _reset_, la capture s'arrête au délimiteur le plus proche {cite "danvyAbstractingControl1990"}[].
+  Reprendre le contexte capturé rétablit une délimitation {cite "biernackaOperationalFoundation2005"}[].
+  Dans $`\mathrm{reset}(1+\mathrm{shift}\ k.\,(k\,2+k\,3))`, les deux appels donnent trois et quatre.
+  Le contexte extérieur à _reset_ reçoit sept une seule fois.
+  Ces présentations classiques ne portent pas de compteur résiduel par capture.
+
+  K7PL exclut les reprises multiples d'une même continuation.
+  Deux exécutions du bloc de {sc}[Sc] peuvent en revanche créer deux captures distinctes.
+  Chaque exécution demande alors de justifier la provenance des ressources qu'elle consomme.
+  Partager une cellule initialement nulle entre deux reprises qui l'incrémentent donne un puis deux.
+  Recréer la cellule à chaque exécution donne deux fois un.
+
+  Le premier cas met en défaut la conservation sans condition d'une assertion exclusive sur la cellule
+  {cite "devilhenaSeparationLogicEffect2021"}[].
+  Une restriction aux assertions persistantes demanderait de délimiter le fragment où la copie est valide.
+  La linéarité du contrôle relie les usages de la continuation à ceux des ressources capturées
+  {cite "tangSoundlyHandlingLinearity2024"}[].
+  Le billet de conception {cite "jakefecherAlgebraicEffectsOwnership2024"}[] illustre le risque de double déplacement.
+
+  _Comparaison propre à K7PL._ Soit $`q` le nombre de reprises encore disponibles pour une capture.
+  Une demande à zéro échoue. Chaque reprise décrémente $`q` avant de rendre le contrôle au calcul.
+  Une borne autorise une sortie avec un reste positif. Un compte exact impose un reste nul.
+  Au grade deux, les deux lectures admettent les deux appels de l'exemple sur les entiers.
+  Seule la borne autorise de s'arrêter après le premier. Au grade un, le second échoue dans les deux lectures.
+
+  Ce gestionnaire expérimental dépasse la frontière retenue dès qu'il reprend deux fois la même capture.
+  En couche 1, abandonner la suite exige de rendre compte de toute ressource linéaire en suspens.
+  En couche 2, une capture affine tolère zéro ou une reprise. La productivité reste à établir séparément.
+  La couche 3 reste pure et terminante. Le typage de la capture et la préservation du compte restent à établir.
+  Le compteur local ne détermine ni le coût de la reprise ni la fidélité du journal après une panne.
 
   Reste à dire comment cette algèbre communique avec celle du contexte. La structure qui en décide
   est une _loi distributive graduée_ {cite "gaboardiCombiningEffectsCoeffects2016"}[],
