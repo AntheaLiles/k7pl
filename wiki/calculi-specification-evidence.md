@@ -105,6 +105,38 @@ These choices concern values and effect interfaces. They do not specify journal 
 The former requires typing the relay and both continuations. The latter requires an interface and
 preservation under each elaboration. Their combination with a graded temporal bound remains open.
 
+## Scoped transformers and their limits
+
+[C3](../spec/Spec/C3/TypingRules.lean) proposes a K7PL construction.
+[Gordon, §§3 and 5](https://arxiv.org/pdf/1808.02010) separates partial operations and iteration.
+[Kozen](https://www.cs.cornell.edu/~kozen/Papers/ka.pdf) supplies the regular language comparison.
+Neither establishes the equations for these K7PL annotations.
+The [executable comparison](../tools/ci-controller/tests/scoped_transformers_test.ts) checks finite cases.
+
+| Question | One contract | Other contract | Discriminating evidence |
+| --- | --- | --- | --- |
+| What does composition preserve? | Monotone maps compose and include the identity. | Monoid endomorphisms also preserve sequencing. | Squaring ab gives abab, splitting first gives aabb. Reversal preserves finite powers but reverses products. |
+| How to check a handler? | Parse a finite generator expression and compute a representative. | Recognise an arbitrary function extensionally. | The latter needs an effective presentation. No decision procedure for arbitrary code follows. |
+| Does erasure descend? | A sufficient condition excludes mixed word equations. | Check each generator, including inequalities. | Erasing a respects ab = ba but can break a = b or a ≤ b. An alphabet bound does not bound repetitions. |
+| What does ω preserve? | Exact nesting distinguishes even lengths from all lengths. | A common upper bound forgets parity. | The word a is in (a*)² but not (aa)*. An increasing power chain would make positive multiples cofinal, excluding this exact language. |
+| What counts as a cost? | Exact first-success cost needs branch information. | A bound needs an overhead argument. | Both [1,3] and [3,1] total 4. With overhead 2 the latter costs 5. Precharge at the call site or extend the interface to charge the handler. |
+| Which projection? | Conservative erasure retains time. | Observation restricts levels before aggregation. | Repeating ab twice with public (2,1) and secret (3,2) yields aa at cost 10 or 4 respectively. Only the former governs admission. |
+
+For a finite alphabet and finite exponents the pair algorithm starts at (1,∅).
+Composition multiplies exponents, unions masks and resets the mask at zero. An induction on the remaining
+generator list gives termination and agreement on free words. An independent time unit recovers the exponent.
+For positive exponents singleton words recover the mask. This last separation argument fails without probes.
+Tests compare all 781 expressions of length at most four over five generators with direct execution on five words,
+and all triples of thirteen representatives for associativity. These checks do not replace the argument.
+Watch for a normal form covering both ordered quotients and nested unbounded repetition with temporal profiles.
+
+[C4](../spec/Spec/C4/OperationalSemantics.lean) propagates the body's step before the return clause.
+A zero-demand tick would exceed the annotation if admitted. Skipping needs a result without the body.
+Requiring execution instead excludes that instance or charges an unavoidable step.
+At demand two a single execution can meet a bound but fail exact replay.
+No rule or status changes here. Check admission, trace transformation and the result type before transfer.
+The C3 composition target remains under review even though the unrestricted language instance fails.
+
 ## Linear channels as functions
 
 [Jacobs, §4](https://julesjacobs.com/pdf/lambdabar.pdf#page=9) gives local abbreviations.
@@ -644,6 +676,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
+deno test tools/ci-controller/tests/scoped_transformers_test.ts
 deno test tools/ci-controller/tests/linear_session_test.ts
 deno test tools/ci-controller/tests/cbpv_capture_test.ts
 deno test tools/ci-controller/tests/parametric_observations_test.ts

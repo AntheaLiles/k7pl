@@ -621,32 +621,15 @@ Le scalaire $`n` agit sur le contexte comme un scalaire d'usage : $`n \cdot \Del
 factorisée comme $`\mathrm{Scale}_{\mathrm{Usage}}(n, \Delta_2)`. La transformation $`\varphi_n` sur l'effet est une
 opération distincte. La règle ne requiert donc aucune multiplication préalable de la composante budgétaire par $`n`.
 
-Ce qui distingue cette règle de {sc}[Op] tient entièrement à $`f`. L'effet d'une opération à portée n'est pas une
-constante mais une _fonction de l'effet de son argument_ : un gestionnaire qui intercepte une exception retire cet
-effet, un gestionnaire qui rejoue son bloc le double, un gestionnaire qui l'ignore l'annule. Le grade d'effet devient
-donc fonctionnel, et c'est la même généralisation que celle qu'exigent les effets dépendants, à ceci près que l'indice y
-parcourt les valeurs quand il parcourt ici les effets eux-mêmes. On pourrait croire que la gradation indexée du chapitre
-1 (§{num "sec:c1-axiomatique-germinale"}[]) suffit à porter cette forme. Le §{num "sec:g-regles"}[] montre qu'il n'en
-est rien, l'une indexant sur les valeurs et l'autre sur les effets, et qu'une structure propre est requise : un monoïde
-de transformateurs agissant sur l'algèbre des effets.
+Dans {sc}[Op], la signature fixe l'effet. Dans {sc}[Sc], le transformateur reçoit l'annotation du bloc.
+La gradation indexée du chapitre 1 permet de faire dépendre cette annotation de valeurs.
+Elle ne détermine pas comment une opération à portée la transforme.
 
-Une distinction s'impose ici, et la mise en parallèle est ce qui la rend nécessaire. L'algèbre des effets porte deux
-fragments nommés : $`\mathcal{E}_{\text{alg}}`, celui des opérations algébriques ordinaires, qui se composent par le
-séquencement _et_ par la mise en parallèle ; et $`\mathcal{E}_{\text{scoped}}`, celui des opérations à portée, dont
-l'effet est une _fonction_ de l'effet de son argument et que le monoïde de transformateurs gouverne.
-
-Ce que la seconde composition révèle est que ces deux fragments ne se comportent pas pareillement sous elle. Deux effets
-algébriques se mettent en parallèle sans rien demander. Deux opérations à portée ne le peuvent qu'une fois leurs
-transformateurs appliqués, les fonctions ne se composant pas en parallèle comme des valeurs. _La clôture est donc faible
-sur ce fragment_ : les opérations à portée se projettent bien sur la composante d'effet du jugement, mais elles y
-entrent par une structure que les opérations ordinaires n'ont pas. Les unifier sous une même machinerie serait une
-uniformisation abusive ; les tenir pour deux mécanismes étrangers serait oublier qu'ils partagent leur place dans le
-jugement. Ils partagent la place et diffèrent par la structure, et c'est ce que la nomenclature doit dire.
-
-Le contexte du bloc y est multiplié par $`n`, et cette multiplication est ce qui fait sortir le bloc du fragment de sa
-couche : un bloc rejoué deux fois porte des grades que le fragment affine n'admet pas. Ce n'est pas une entorse mais un
-déplacement, et le paragraphe sur la sédimentation le justifie : ce qui borne une réexécution est le budget et non la
-discipline de ressource, le premier tarifant ce que la seconde interdirait sans le mesurer.
+Le fragment $`\mathcal E_{\mathrm{alg}}` porte le séquencement et la mise en parallèle des effets ordinaires.
+Pour $`\mathcal E_{\mathrm{scoped}}`, la règle applique chaque transformateur avant de composer les résultats.
+Appliquer un seul transformateur à la composition demanderait une loi supplémentaire.
+Un bloc rejoué deux fois exige deux usages pour chaque capture consommée une fois par exécution.
+Un budget suffisant laisse entière la question de la contraction.
 
 ## Le monoïde des transformateurs
 %%%
@@ -656,36 +639,21 @@ tag := "g-scoped-le-monoide-des-transformateurs"
 La règle quantifie sur $`\mathcal{M}`, qui se pose ici, situé par rapport à ce que la littérature appelle une opération
 à portée, avec laquelle il ne se confond pas.
 
-La littérature définit une opération à portée sur une monade $`T`, d'arité $`k`, comme une famille $`\sigma_A : (TA)^k
-\to TA` naturelle en $`A` {cite "matacheScopedEffectsScoped2025"}[]. Elle agit donc sur des _calculs_, et les travaux
-récents en donnent une théorie complète en traitant les portées comme des _ressources_ ouvertes et fermées par des
-opérations dédiées, dans le cadre des théories algébriques paramétrées. Ce n'est pas ce que $`\mathcal{M}` est. Un
-système de types n'annote pas des calculs, il annote leurs effets~; $`\mathcal{M}` est donc l'_ombre au niveau des
-annotations_ de ce que la littérature définit au niveau des calculs : ce qu'une opération à portée fait subir à
-l'annotation, non ce qu'elle fait au calcul.
+Une opération à portée agit sur un calcul délimité {cite "matacheScopedEffectsScoped2025"}[].
+Le monoïde proposé par K7PL agit sur des _annotations_.
+Pour une annotation $`A` et une opération $`H`, la cible exacte est $`A(Hc)=f(A(c))`.
+Sur l'image de $`A`, elle exige que deux calculs de même annotation gardent la même annotation après traitement.
+Il reste à construire un représentant admissible de cette action.
 
-Cette différence de niveau porte une condition, écrite ici plutôt que laissée implicite. La règle {sc}[Sc] donne à
-$`\mathsf{scoped}_f(v,c)` l'effet $`f(\varepsilon_c)`, c'est-à-dire une fonction de la seule annotation de son argument.
-Pour que cela soit correct, l'action de $`\sigma` sur les annotations _se factorise par l'annotation_ : deux calculs de
-même effet doivent donner, sous la même opération à portée, des effets égaux. Rien ne le garantit a priori, et ce
-document ne l'établit pas : c'est une réserve de portée réelle, que la lecture de l'annotation comme borne, plus bas,
-lève.
+L'itération finie $`\varphi_n` élève la composante séquentielle à la puissance $`n`.
+Elle multiplie le travail et la profondeur par $`n` à chaque niveau.
+La rétraction $`\pi_S` efface les opérations de $`S` et garde leur coût dans la borne.
+La notation $`\mathrm{End}_{\mathrm{mon}}` vise ici les applications monotones sous composition.
+Préserver aussi le produit séquentiel imposerait une autre loi.
+Doubler le mot $`ab` donne $`abab` et doubler chaque facteur donne $`aabb`.
 
-Ceci posé, deux familles suffisent à engendrer $`\mathcal{M}`, et chacune correspond à une forme de gestionnaire
-réalisable.
-
-La première est l'_itération_. Pour $`n \in \mathbb{N}_\infty`, $`\varphi_n` envoie $`\langle \varepsilon_0, k\rangle`
-sur $`\langle \varepsilon_0^{\,n},\, n\,k\rangle`. Elle n'est pas une famille nouvelle : c'est l'action que la loi
-distributive du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) exerce déjà sur l'effet, lue comme une application
-de $`\mathcal{E}` dans lui-même. Et elle est un morphisme de monoïdes, ce qui est le premier fait à retenir :
-$`\varphi_n \circ \varphi_m = \varphi_{nm}`, puisque $`(\varepsilon^m)^n = \varepsilon^{nm}` et $`n(mk) = (nm)k` ;
-$`\varphi_1` est l'identité, et $`\varphi_0` envoie tout sur l'unité.
-
-La seconde est la _rétraction_. Pour un ensemble $`S` d'opérations, $`\pi_S` efface de $`\varepsilon_0` les occurrences
-des opérations de $`S` et laisse les autres dans leur ordre, sans toucher au facteur temporel. Elle est idempotente et
-$`\pi_S \circ \pi_T = \pi_{S \cup T}`. Que le facteur temporel soit laissé intact demande un mot : intercepter une
-opération ne réduit pas la borne de coût, qui reste une sur-approximation. C'est un choix de _sûreté contre finesse_, et
-il va dans le sens où l'on veut se tromper.
+Les trois lois suivantes sont des cibles sur le domaine complet.
+Le passage à $`\omega` rencontre un contre-exemple dans {num "thm:loi_distributive_conditions"}[].
 
 ::::formula (label := "eq:monoide") (kind := "formule")
 ```
@@ -696,16 +664,15 @@ il va dans le sens où l'on veut se tromper.
 ```
 
 :::caption
-Le monoïde des transformateurs d'effets, ses deux familles de générateurs et ses trois lois
+Les deux familles de transformateurs et les trois lois visées
 :::
 ::::
 
-Les trois exigences que la vérification du §{num "sec:g-regles"}[] avait posées sont satisfaites, et se vérifient une à
-une plutôt qu'elles ne s'affirment. L'identité est $`\varphi_1`, qui est un générateur, et c'est le gestionnaire
-transparent. La composition est celle des gestionnaires imbriqués, et la clôture tient par construction d'un
-sous-monoïde engendré. L'action préserve l'ordre parce que chaque générateur le préserve (l'itération dans une quantale
-et la multiplication dans $`\mathbb{N}_\infty` sont monotones, l'effacement l'est aussi) et parce qu'une composée
-d'applications monotones l'est.
+Sur les mots finis, prenons l'ordre discret et sur les profils temporels l'ordre point par point.
+Les deux générateurs sont monotones pour cet ordre.
+L'identité est $`\varphi_1`, la composition est associative par évaluation sur chaque entrée.
+La clôture par composition résulte de la concaténation des listes de générateurs.
+Une action sur un quotient ordonné demande en plus la stabilité des relations et de l'ordre.
 
 ### La troisième loi, et la condition sous laquelle elle tient
 %%%
@@ -725,24 +692,18 @@ facteurs temporels coïncident, et les deux applications sont donc égales si et
 ```
 ::::
 
-c'est-à-dire si et seulement si $`\pi_S` est un morphisme de la quantale. Or l'effacement l'est dès lors qu'aucune
-relation de la présentation de $`\mathcal{E}_0` ne lie une opération effacée à une opération conservée : sur une
-présentation libre, $`\pi_S` est l'unique morphisme prolongeant $`\mathrm{op} \mapsto \mathbf{1}` pour $`\mathrm{op} \in
-S`, et il satisfait $`\pi_S(\alpha\beta) = \pi_S(\alpha)\,\pi_S(\beta)` par définition. Le cas $`n = \omega` demande en
-outre que $`\pi_S` préserve les bornes supérieures, ce qu'un morphisme de quantale fait.
-
-_Ce document tient donc la commutation pour acquise sur une présentation sans relation croisée, et la signale comme une
-condition et non comme un fait général._ Une extension de $`\mathcal{E}_0` qui introduirait une équation reliant une
-opération interceptable à une opération conservée romprait la commutation, donc les formes normales, donc la
-décidabilité de l'appartenance à $`\mathcal{M}`. C'est le point où ce monoïde est fragile.
+La multiplicativité et la préservation de l'unité donnent la commutation aux puissances finies.
+La réciproque échoue pour une application générale.
+Le renversement des mots préserve les puissances, mais renverse l'ordre des facteurs.
+Pour l'effacement, la question est celle du passage au quotient.
 
 ### La commutation, esquissée
 %%%
 tag := "g-scoped-le-monoide-des-transformateurs-la-commutation-demon"
 %%%
 
-L'énoncé se pose pour ce qu'il est, trois choses en dépendant : les formes normales, donc la décidabilité de
-l'appartenance, donc la vérifiabilité de la règle.
+La commutation déplace les effacements avant les répétitions.
+Elle intervient dans le calcul d'une forme normale.
 
 ::::lemma (label := "thm:commutation_monoide") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title
@@ -768,8 +729,12 @@ pour $`\mathrm{op} \in S` et $`\mathrm{op} \mapsto \mathrm{op}` sinon se prolong
 monoïdes, lequel satisfait $`\pi_S(\alpha\beta) = \pi_S(\alpha)\,\pi_S(\beta)` par construction. Ce morphisme descend au
 quotient par $`\mathrm{Rel}` si et seulement si il respecte chaque relation. Une relation dont toutes les lettres sont
 dans $`S` devient $`\mathbf{1} = \mathbf{1}` ; une relation dont aucune lettre n'y est se transporte inchangée ; une
-relation mixte est exclue par hypothèse. Il n'en reste aucune à vérifier. La monotonie vient de ce que $`\mathcal{E}_0`
-est un monoïde ordonné par treillis, dont le produit distribue sur les bornes supérieures _finies_.
+relation mixte est exclue par hypothèse.
+Pour la monotonie, chaque comparaison génératrice doit rester valide après effacement.
+La distributivité du produit ne le garantit pas.
+Par exemple, imposer $`a \sqsubseteq b` et effacer $`a` exige $`\mathbf 1 \sqsubseteq b`.
+La longueur est monotone pour le préordre engendré par le remplacement de $`a` par $`b`.
+Ce remplacement conserve même la longueur, donc la comparaison requise n'en découle pas.
 
 _La commutation à $`n` fini._ $`\pi_S(\varepsilon^n) = (\pi_S\varepsilon)^n` par récurrence immédiate depuis la
 multiplicativité, sans complétude. Sur le facteur temporel, $`\pi_S` agit comme l'identité et $`\varphi_n` par $`k
@@ -777,11 +742,9 @@ multiplicativité, sans complétude. Sur le facteur temporel, $`\pi_S` agit comm
 commute.
 
 _Le cas $`n = \omega`._ Il emploie $`\varepsilon^\omega = \bigvee_m \varepsilon^m` et exige que $`\pi_S` préserve les
-suprema. Cette préservation n'est pas gratuite : étendre $`\pi_S` par $`\pi_S(\bigvee_i \alpha_i) = \bigvee_i
-\pi_S(\alpha_i)` présuppose ce qu'il s'agit d'établir. Elle est donc posée comme hypothèse (ii) sur $`\mathcal{E}_0`, et
-non démontrée. Pour un ensemble fini d'étiquettes (le seul cas qu'un motif de boîte puisse écrire, que la règle
-{sc}[Guard] emploie), le besoin se réduit aux bornes supérieures finies, que le monoïde ordonné par treillis fournit :
-cette condition s'écrit sur la règle, elle n'est pas supposée.
+suprema. Le quotient doit transporter ces bornes et la projection induite doit les préserver.
+Un alphabet fini ne rend pas finie la famille des puissances.
+Un seul symbole engendre déjà des mots de toute longueur.
 :::
 
 :::note
@@ -790,28 +753,19 @@ monotonie et équation d'itération finie à la structure effective de monoïde 
 préservation des suprema et ne se déduit pas de la multiplicativité finie.
 :::
 ::::
-La réserve est dans l'hypothèse et non dans la preuve, ce qui est la bonne place. Une extension de $`\mathcal{E}_0` qui
-poserait une équation reliant une opération interceptable à une opération conservée romprait la commutation, donc les
-formes normales, donc la décidabilité. _La condition doit voyager avec l'algèbre des effets, non rester dans cette
-page._
+Une relation mixte peut survivre à l'effacement.
+Si $`ab=ba`, effacer $`a` donne $`b=b`.
+Si $`a=b`, le même effacement exige $`\mathbf 1=b`, ce qui échoue lorsque $`b` reste observable.
+L'absence de relation mixte fournit donc un critère suffisant pour les équations entre mots.
+Elle ne décide pas à elle seule la monotonie ni la décidabilité de l'égalité.
 
 ### Deux projections, et non une
 %%%
 tag := "g-scoped-le-monoide-des-transformateurs-deux-projections-et"
 %%%
 
-La rétraction $`\pi_S` laisse le facteur temporel intact. C'est le bon choix pour ce à quoi le monoïde sert : une borne
-de coût doit sur-approximer, et garder le temps d'une opération interceptée fait errer du côté sûr. Mais la même forme
-sert ailleurs à un tout autre usage, et là ce choix est faux.
-
-Projeter une trace au niveau $`\ell`, c'est en retirer ce qu'un observateur de ce niveau ne voit pas, et c'est
-l'opération dont la stratification du journal et la non-interférence ont besoin. Effacer les _opérations_ de niveau
-supérieur sans effacer leur _durée_ laisserait un observateur bas compter les pas qu'elles ont coûtés. La projection
-observationnelle doit donc retirer aussi le temps, quand la projection conservatrice doit le garder. Les deux sont des
-instances du schéma de restriction (chapitre~2, §{num "sec:c2-six-schemas-de-metatheorie"}[], théorème
-{num "thm:schema_restriction"}[]), et c'est lui qui dit pourquoi les confondre serait fatal : un schéma commun
-n'autorise pas à identifier deux critères, et c'est le critère qui fait toute la différence entre fermer le canal
-temporel et l'ouvrir.
+Les deux projections relèvent du schéma de restriction {num "thm:schema_restriction"}[].
+L'une borne ce qui peut être dépensé, l'autre définit ce que voit un observateur.
 
 ::::k7table (label := "tab:deux-projections") (align := "Z{0.91}Z{0.80}Z{0.84}Z{1.45}")
 :::caption
@@ -834,151 +788,122 @@ Les deux projections, de même forme sur les effets et de traitement opposé sur
 :::
 ::::
 
-Les deux coïncident exactement lorsqu'aucune opération effacée ne consomme de temps, et $`\pi^{\dagger}` majore
-$`\pi^{\flat}` partout ailleurs. Employer la première là où la seconde est requise ouvrirait le canal temporel dans la
-démonstration même qui prétend le fermer.
+Comparons les projections à ensemble effacé identique.
+Leurs profils coïncident lorsque les coordonnées masquées sont déjà nulles.
+La borne conservatrice domine point par point le profil visible.
 
 ### La seconde projection, définie
 %%%
 tag := "g-scoped-le-monoide-des-transformateurs-la-seconde-projectio"
 %%%
 
-Le facteur temporel étant une famille indexée par les niveaux (§{num "sec:g-grammaire-types"}[]), $`\pi^{\flat}_{\ell}`
-se définit sans rien ajouter : elle efface de $`\varphi` les opérations étiquetées au-dessus de $`\ell`, et annule les
-composantes de $`\kappa` d'indice supérieur à $`\ell`. Ce que voit l'observateur de niveau $`\ell` est donc, des deux
-côtés, ce qui lui est accessible : et rien de ce qui a été effacé ne subsiste par sa durée.
+La projection $`\pi^{\flat}_{\ell}` conserve les composantes dont le niveau $`k` vérifie $`k\sqsubseteq\ell`.
+Elle annule les autres, y compris les niveaux incomparables.
+Cette restriction et l'identité commutent avec la multiplication scalaire finie, coordonnée par coordonnée.
 
-La commutation esquissée plus haut vaut pour les deux projections, et pour la même raison. Sur $`\mathcal{E}_0`
-l'argument est celui du théorème ; sur le facteur temporel, $`\pi^{\dagger}` agit comme l'identité et $`\pi^{\flat}`
-comme une restriction, or l'une et l'autre commutent avec la multiplication scalaire de $`\varphi_n`, qui opère point
-par point. Les formes normales survivent donc au passage à la seconde projection, et avec elles la décidabilité.
-
-Une remarque sur l'exclusion de $`\varphi_\ell` du monoïde. Sous cette forme, l'étiquetage joint le niveau du calcul à
-celui de l'effet et ne peut donc que le _relever_ ; il ne saurait déclassifier par lui-même. L'exclusion décidée plus
-haut n'en est pas moins la bonne : l'admettre obligerait à démontrer, pour chaque transformateur, qu'il ne relève jamais
-que vers le haut, quand l'exclure rend la question sans objet. C'est un choix conservateur, et il est écrit comme tel
-plutôt que présenté comme une nécessité.
+Prenons le mot $`ab`, avec $`a` public et $`b` secret, et les profils respectifs $`(2,1)` et $`(3,2)`.
+Doublons le bloc et masquons $`b`. Dans les deux ordres, le mot visible est $`aa`.
+La projection conservatrice garde $`(4,2)` et $`(6,4)`, la projection publique garde $`(4,2)` et $`(0,0)`.
+Les coûts agrégés valent dix et quatre. Un budget de cinq ne couvre donc pas le bloc.
+Agréger avant de restreindre perd la répartition des coûts.
+Masquer des coordonnées n'établit pas l'indépendance des durées observées sur une machine.
 
 ### Formes normales, et ce qu'elles achètent
 %%%
 tag := "g-scoped-le-monoide-des-transformateurs-formes-normales-et-c"
 %%%
 
-Les trois lois suffisent à normaliser. Tout mot en les générateurs se réduit à $`\varphi_n \circ \pi_S`, où $`n` est le
-produit des exposants rencontrés et $`S` la réunion des ensembles effacés ; et $`\varphi_0` absorbe toute rétraction,
-puisque $`\varphi_0 \circ \pi_S = \varphi_0`. Un élément de $`\mathcal{M}` est donc soit $`\varphi_0`, soit un couple
-$`(n, S)` avec $`n \geq 1`, et l'égalité de deux transformateurs se décide sur ce couple.
+Sur les mots libres et les profils temporels indépendants, fixons un alphabet fini et des exposants naturels.
+La composition des couples $`(n,S)` et $`(m,T)` donne $`(nm,S\cup T)`.
+En effet, effacer des lettres commute avec la répétition du mot et laisse les temps intacts.
+L'exposant zéro absorbe tout effacement, son représentant est $`(0,\varnothing)`.
 
-C'est ce qui rend la règle {sc}[Sc] vérifiable. Un gestionnaire déclare son $`f` ; le système vérifie qu'il appartient à
-$`\mathcal{M}`, ce qui revient à le mettre en forme normale ; et cette vérification est décidable. Sans les formes
-normales, l'appartenance à un sous-monoïde de $`\mathrm{End}(\mathcal{E})` ne le serait pas, et la règle serait
-ininspectable.
+Un parcours de la liste des générateurs part de $`(1,\varnothing)` et applique cette composition à chaque étape.
+Après chaque préfixe, le couple représente son action. La longueur restante décroît strictement.
+Sur ce domaine, une coordonnée temporelle initialisée à un distingue les exposants.
+À exposant positif, le mot réduit à une lettre indique si elle est effacée.
+Ces tests séparent les couples canoniques et justifient la décision d'égalité sur ce modèle.
+
+Sans temps indépendant, effacer tout l'alphabet confond les exposants positifs sur les mots.
+Un quotient peut aussi identifier des lettres.
+Accepter une expression construite par les générateurs et reconnaître l'action d'un programme arbitraire
+sont deux problèmes distincts.
+Le second reste ouvert, ainsi que l'extension du premier à toute l'algèbre effective.
 
 ### Ce que le monoïde ne contient pas, et pourquoi
 %%%
 tag := "g-scoped-le-monoide-des-transformateurs-ce-que-le-monoide-ne"
 %%%
 
-Une troisième famille aurait pu y figurer et n'y figure pas. La loi distributive fait aussi agir le _niveau_ sur
-l'effet, en l'étiquetant : un calcul de niveau $`\ell` produit un effet observable au niveau $`\ell`. L'application
-$`\varphi_\ell` correspondante est un endomorphisme monotone de $`\mathcal{E}`, et rien dans la construction
-n'interdirait de l'admettre.
-
-Elle est exclue, et c'est une décision de sûreté plutôt que d'économie. Un gestionnaire qui pourrait ré-étiqueter le
-niveau d'un effet déclassifierait par une porte que la déclassification délimitée du chapitre 2
-(§{num "sec:c2-adjonctions-et-enrichissement"}[]) ne contrôle pas, puisqu'elle ne contrôle que l'échappatoire nommée.
-Admettre $`\varphi_\ell` dans $`\mathcal{M}` rouvrirait donc l'attaque de blanchiment que la déclassification ferme, et
-le ferait à l'endroit exact où la preuve de non-interférence est le plus fragile, celui du canal temporel. _Le monoïde
-n'itère et n'efface ; il n'étiquette pas._
+K7PL exclut le réétiquetage des niveaux de ce monoïde.
+Joindre un niveau à celui de l'effet ne peut que le relever.
+Autoriser au contraire un réétiquetage arbitraire permettrait de contourner la déclassification délimitée
+du §{num "sec:c2-adjonctions-et-enrichissement"}[].
+L'exclusion conserve une interface commune sans ajouter de preuve de relèvement à chaque gestionnaire.
 
 ## Ce que les couches en font
 %%%
 tag := "g-scoped-ce-que-les-couches-en-font"
 %%%
 
-Le monoïde est un, et les couches n'en reçoivent pas des versions différentes : elles en admettent des parties
-différentes, et ces parties sont des conséquences de leur spécialisation plutôt que des définitions à poser. Trois
-énoncés suffisent à le dire.
+En couche 3, la pureté exclut les opérations à portée effectueuses.
+L'absence d'opérations laisse l'effet neutre pour le retour.
+L'identité est la seule action sur ce singleton, sans interdire de délimiter un calcul pur par la syntaxe.
 
-Le premier est immédiat et il ferme une question plutôt qu'il n'en ouvre une. La couche 3 pose $`\mathcal{E} =
-\emptyset` ; or il n'existe qu'une application de l'ensemble vide dans lui-même, l'identité. _La couche 3 n'admet aucune
-opération à portée, et ce n'est pas une restriction qu'on lui impose mais une conséquence de n'avoir pas d'effets._ Rien
-n'est à écrire pour elle.
-
-Le deuxième porte sur les deux autres couches, et il déplace la question là où elle appartient. Un transformateur
-$`\varphi_n \circ \pi_S` est admissible sur un calcul de composante temporelle $`k`, dans un contexte de budget
-$`\beta`, si et seulement si $`\beta \ominus n\,k` est défini (c'est-à-dire si le budget couvre les $`n` exécutions). Ce
-n'est pas le fragment de la couche qui borne la réexécution, c'est son budget. La couche 1 porte une échéance stricte et
-borne donc $`n` plus serré que la couche 2, qui porte un budget sans échéance ; l'inclusion des transformateurs
-admissibles suit cet ordre.
-
-Le troisième est une mise en garde, et elle vaut d'être écrite parce que l'inverse se croit volontiers. Les fragments de
-ressource s'emboîtent en allant de la couche 1 vers la couche 3. Les transformateurs admissibles s'emboîtent dans un
-autre ordre, la couche 3 étant la plus pauvre. _Les deux stratifications ne s'alignent pas_, et l'image d'une
-sédimentation où tout se déposerait dans le même sens ne vaut que sur l'axe des ressources. Le chapitre 1 la donne
-d'ailleurs pour une lecture et non pour un théorème ; ce paragraphe en fixe la borne.
+En couches 1 et 2, la traversée de chaque budget demande
+$`\mathrm{Cost}_{\mathrm{Budget}}(n\kappa)\leq\beta` sur le domaine de l'action.
+La soustraction tronquée reste totale même en cas de refus.
+Il reste à vérifier les permissions sur les captures et, en couche 1, l'échéance.
+Deux exécutions de coût un tiennent dans un budget de deux.
+Elles ne peuvent pas consommer deux fois la même capacité linéaire.
+L'abandon d'une capture affine est permis, celui d'une obligation linéaire demande une décharge.
+Comparer deux couches exige donc de fixer simultanément les ressources, les coûts et les échéances.
 
 ## Ce que la construction ne lève pas
 %%%
 tag := "g-scoped-ce-que-la-construction-ne-leve-pas"
 %%%
 
-Une réserve accompagne cette règle, et le fait d'avoir construit $`\mathcal{M}` ne la lève pas. Encoder une opération à
-portée de cette façon revient à en faire une _élaboration_, et une élaboration écrite naïvement n'appartient à aucune
-interface d'effet : on ne peut alors en raffiner l'implémentation sans recompiler. La littérature ne s'arrête pas à ce
-constat, elle le _résout_ : les algèbres de surcharge syntaxique donnent des élaborations modulaires, composables une à
-une, des effets d'ordre supérieur vers les effets algébriques primitifs {cite "bachpoulsenHeftyAlgebrasModular2023"}[].
-La perte de modularité n'est donc pas une impossibilité de principe : c'est le prix d'un encodage particulier, et la
-distinction se dit nettement. _L'encodage est le choix ; la perte en est la conséquence nécessaire._ K7PL retient le
-monoïde de transformateurs, et cette structure entraîne la perte, elle ne coexiste pas avec elle. La raison s'en voit
-maintenant. Un gestionnaire est identifié à l'action qu'il exerce, c'est-à-dire à sa forme normale $`(n, S)`, et non à
-une signature qu'il satisfairait. Deux implémentations qui n'agissent pas identiquement sur l'effet ne sont pas
-interchangeables, quelle que soit leur ressemblance par ailleurs. La règle donne donc un typage correct et non une
-modularité, et K7PL ne revendique que le premier.
+Le transformateur décrit une action sur l'annotation, pas la valeur rendue au client.
+Deux gestionnaires d'exception de même coût peuvent renvoyer des booléens différents.
+Les identifier par leur seule forme normale perdrait cette distinction.
+
+Une élaboration directe expose le corps du gestionnaire à la spécialisation.
+Un changement d'implantation peut alors imposer de recompiler ses clients.
+Une signature d'ordre supérieur peut au contraire séparer les clauses d'élaboration
+{cite "bachpoulsenHeftyAlgebrasModular2023"}[].
+Cette voie demande de prouver que chaque implantation respecte le contrat de coût et les observations promises.
+La présence du monoïde ne décide pas entre ces deux organisations.
 
 ### Mesure ou borne, et la factorisation que l'écart décide
 %%%
 tag := "g-scoped-ce-que-la-construction-ne-leve-pas-mesure-ou-borne"
 %%%
 
-Une condition reste, que la construction de $`\mathcal{M}` suppose sans la nommer. L'action d'un transformateur sur
-l'_annotation_ d'un calcul doit se _factoriser_ par cette annotation : deux calculs de même effet doivent recevoir, sous
-la même opération à portée, le même effet. Rien ne l'impose a priori, et la littérature donne trois opérations
-canoniques (semi-déterminisme, état local, coupure) dont le comportement dépend du calcul et non seulement de son effet.
+La lecture exacte exige une action constante sur chaque classe de calculs de même annotation.
+Pour $`\mathsf{once}`, prenons deux succès de coûts un et trois, puis inversons leur ordre.
+L'annotation qui ne retient que la somme donne quatre dans les deux cas.
+Le premier succès coûte un dans un ordre et trois dans l'autre.
+Une annotation distinguant les branches permettrait de les séparer, au prix d'une information supplémentaire.
 
-La condition tient ou non selon ce qu'on lit dans une annotation, et cette lecture se fixe comme suit.
+K7PL vise une _borne_. L'obligation devient $`\mathrm{coût}(Hc)\leq f(A(c))` sur la projection de coût.
+Sans surcoût, quatre couvre les deux résultats de l'exemple.
+Avec deux unités de travail propres au gestionnaire, le second coûte cinq.
+Conserver quatre échoue. Ajouter deux à la borne couvre les deux cas, mais cette addition ne figure pas dans
+les deux générateurs, qui laissent tous deux nul un profil nul.
 
-* Lue comme une *mesure* (ce que le calcul coûte), _la factorisation échoue_. L'opération
-  $`\mathsf{once}`, qui retient la première branche d'un calcul non déterministe, en donne le
-  contre-exemple : deux calculs de même effet total peuvent avoir des premières branches de coûts
-  différents, et le résultat n'est alors pas fonction de l'annotation seule.
+Deux voies restent à comparer.
+Imputer la gestion au calcul d'entrée conserve le monoïde et exige une provision démontrée à chaque appel.
+Isoler le coût du gestionnaire rend la charge explicite et demande une nouvelle loi de composition.
+La projection conservatrice reste la cible commune.
+L'admission de {sc}[Sc] requiert encore une justification sur chaque calcul représenté par l'annotation.
 
-* Lue comme une *borne* (ce que le calcul ne dépassera pas), _elle tient_. L'action de
-  $`\varphi_n \circ \pi_S` sur la borne est correcte parce qu'elle sur-approxime : le coût réel de
-  $`\mathsf{scoped}_f(v, c)` reste sous ce que le monoïde calcule, quel que soit le calcul que
-  l'annotation recouvre.
-
-_Or ce document lit déjà l'annotation comme une borne_, et le §{num "sec:g-semantique"}[] le dit sans le nommer : la
-préservation fait décroître $`\tau\cdot\varepsilon`, ce qui n'a de sens que si $`\varepsilon` majore ce qui reste à
-produire. La factorisation est donc acquise, sous la lecture que le document pratique.
-
-La classe des opérations à portée que K7PL revendique se caractérise alors sans détour : _ce sont celles dont l'action
-sur la borne appartient à $`\mathcal{M}`_. L'appartenance se décide par mise en forme normale $`(n, S)`, et c'est ce qui
-rend la règle {sc}[Sc] inspectable. On ne caractérise donc pas cette classe par une propriété sémantique difficile à
-vérifier, mais par une appartenance à un monoïde à formes normales.
-
-Le prix doit être écrit. Un gestionnaire qui _réduit_ le coût n'en reçoit aucun crédit : sa borne reste celle du calcul
-non coupé. C'est imprécis, et c'est sûr. _C'est l'arbitrage déjà rendu pour $`\pi^{\dagger}`_, la projection
-conservatrice qui garde le facteur temporel d'une opération effacée (une borne de coût doit errer du côté sûr, et le
-document le décide ici pour la seconde fois, pour la même raison).
-
-# Les deux vérifications
+# Les trois vérifications
 %%%
 tag := "g-regles-les-deux-verifications"
 %%%
 
-Deux points restaient à examiner sur le jeu qui précède. Ils ne peuvent pas encore produire de résultat positif, car les
-opérations employées par les règles n'ont pas toutes le même statut.
+Les vérifications portent sur les signatures, les transformateurs et la loi distributive.
 
 ## La première : signatures du produit mixte et de l'action graduée
 %%%
@@ -1037,28 +962,21 @@ d'endomorphismes_ agissant sur l'algèbre des effets. L'identité y est le gesti
 des gestionnaires imbriqués, et l'action doit préserver l'ordre pour que le sous-typage des effets traverse une portée.
 C'est une structure supplémentaire, non une instance de celle du chapitre 1.
 
-Deux conséquences en découlent. La première est que les opérations à portée coûtent au langage une pièce de plus
-qu'annoncé. La seconde est que ce coût éclaire la réserve de modularité : un monoïde d'endomorphismes n'est pas une
-interface d'effet, et c'est précisément pourquoi on ne peut raffiner l'implémentation d'un gestionnaire sans recompiler
-{cite "bachpoulsenHeftyAlgebrasModular2023"}[]. La réserve n'était pas une prudence, elle était la conséquence de la
-structure.
+Connaître cette action ne détermine pas comment une implantation se raffine.
+Les interfaces d'ordre supérieur du §{num "sec:g-scoped"}[] répondent à une question distincte.
 
 ## La troisième : la loi distributive, écrite
 %%%
 tag := "g-regles-les-deux-verifications-la-troisieme-la-loi-distributive"
 %%%
 
-La loi distributive graduée du chapitre 1 était nommée et employée sans que ses conditions soient écrites ; {sc}[Let] et
-{sc}[App] la supposaient. Elle s'écrit $`\lambda_{r,\varepsilon} : !_r\,T_\varepsilon \Rightarrow
-T_{\varphi_n(\varepsilon)}\,!_{\psi(r,\varepsilon)}`, où $`\varphi_n(\varepsilon) = \varepsilon^n` pour la multiplicité
-d'exécution $`n` que fournit le combinateur de contrôle de la règle, et $`\psi` le transport de contexte du chapitre 1.
-Trois conditions de cohérence sont exigées d'une loi distributive graduée, et elles se vérifient.
-
-Le périmètre de cette loi se dit d'emblée. Elle est écrite pour les répétitions effectives : la multiplicité $`n` est
-celle que fournit le combinateur de contrôle de la règle, et $`\varphi_n` est la puissance dans le monoïde des effets.
-La loi distributive graduée générale entre les deux côtés de l'adjonction, celle que le chapitre 1 nomme
-(§{num "sec:c1-de-la-loi-distributive"}[]), n'est pas posée ici : elle reste nommée, et ce qui suit n'en établit que le
-cas des répétitions.
+La loi distributive graduée relie deux modalités {cite "gaboardiCombiningEffectsCoeffects2016"}[].
+Les actions sur les indices et leur relèvement aux contextes demandent des preuves séparées
+(§{num "sec:c1-de-la-loi-distributive"}[]).
+La règle {sc}[App] met à l'échelle les usages.
+La règle {sc}[Sc] introduit une multiplicité d'exécution.
+L'énoncé suivant conserve la cible forte pour cette dernière, y compris à l'infini.
+Le modèle des langages ci-dessous réfute la composition sans hypothèse supplémentaire.
 
 ::::thm (label := "thm:loi_distributive_conditions") (status := "theoreme")
 :::title
@@ -1075,25 +993,32 @@ les annotations.
 :::
 
 :::proofsketch
-(U) : $`\varepsilon^1 = \varepsilon` et $`\varepsilon^0 = \mathbf{1}` par définition de la puissance dans un monoïde.
-(C) : dans un monoïde, $`\varepsilon^{n m} = (\varepsilon^{m})^{n}` par récurrence sur $`n`. Pour $`\omega`,
-$`\varepsilon^\omega = \bigvee_k \varepsilon^k` ; la distributivité du produit sur les bornes supérieures donne
-$`(\varepsilon^\omega)^m = \bigvee_k \varepsilon^{k m}`, égal à $`\varepsilon^\omega` pour $`m \geq 1`, et à
-$`\mathbf{1}` pour $`m = 0`, ce qui est $`\varphi_0 \circ \varphi_\omega`. (N) : les deux membres ne diffèrent que par
-l'annotation, que $`\varphi_n` et $`\psi` transforment sans regarder le type.
+L'unité et la composition aux exposants naturels découlent des puissances dans un monoïde.
+Sur les profils temporels, elles découlent de la multiplication coordonnée par coordonnée.
+
+Pour la composante séquentielle, prenons les langages de mots, avec concaténation, inclusion et union.
+Posons $`L=\{a\}` et $`L^\omega=\bigcup_{k\geq 0} L^k`.
+Alors $`(L^\omega)^2=L^\omega`, car chaque facteur peut choisir sa propre longueur, y compris zéro.
+En revanche, $`(L^2)^\omega` ne contient que les longueurs paires.
+Le mot $`a` réfute donc la composition quand l'exposant extérieur vaut $`\omega` et l'intérieur deux.
+L'effacement peut préserver toutes les unions sans réparer cette égalité.
+
+Une lecture exacte conserve l'imbrication et doit comparer des expressions plus riches que les couples.
+Une lecture par majoration peut employer $`(L^2)^\omega\subseteq L^\omega` et perd la parité.
+Pour restaurer l'égalité, une piste consiste à exiger des puissances croissantes.
+Leurs multiples d'un entier strictement positif forment alors une sous-suite cofinale.
+Ce choix exclurait les mots exacts de l'exemple. Le domaine de validité reste à établir.
+
+La naturalité exige de définir les deux chemins sur chaque morphisme de types et de les comparer.
+Les égalités d'indices ne démontrent ni ce carré ni la compatibilité avec la comultiplication.
 :::
 ::::
 
-Une quatrième condition ne tient pas : la compatibilité de $`\lambda` avec la multiplication de la monade exigerait que
-$`\varphi_n` soit un _morphisme de monoïde_, $`\varphi_n(\varepsilon\delta) =
-\varphi_n(\varepsilon)\,\varphi_n(\delta)`. Or $`(\varepsilon\delta)^n \neq \varepsilon^n \delta^n` dès que
-$`\varepsilon` et $`\delta` ne commutent pas ; l'égalité vaut sur le facteur temporel, où $`k \mapsto n k` est additif,
-et sur toute partie commutative de $`\mathcal{E}_0`. Les règles du jeu n'emploient jamais cette condition : elles
-mettent à l'échelle un corps entier, jamais la moitié d'une séquence, et la seule propriété qu'elles invoquent est la
-loi de cohérence du théorème {num "thm:coherence_axiome"}[]. La loi est donc une loi distributive _affaiblie_ (sans
-compatibilité avec le produit), et le mot ne doit pas être entendu au sens strict. Ce qui en résulte : déplacer un bloc
-mis à l'échelle de part et d'autre d'une frontière de séquence change l'annotation d'effet, et aucune règle ne le fait ;
-toute extension qui le ferait devra écrire la condition sur une partie commutative.
+La distributivité stricte demanderait aussi de contrôler la multiplication de la monade.
+Le contre-exemple $`abab \ne aabb` empêche de distribuer librement la répétition sur la séquence.
+La commutation des facteurs est suffisante aux exposants finis.
+Sur une trace ordonnée, K7PL doit encore relier la répétition du bloc entier à
+{num "thm:coherence_axiome"}[] et justifier chaque déplacement à travers une séquence.
 
 # Les connecteurs restants
 %%%
@@ -1602,9 +1527,8 @@ Trois connecteurs sur six suivaient les patrons, trois n'y entraient pas. Une in
 comme ci-dessus » aurait manqué le partage de contexte de l'additif et l'indexation du vecteur, c'est-à-dire deux des
 endroits où le système fait un travail qu'un système ordinaire ne fait pas.
 
-Le monoïde des transformateurs est construit au §{num "sec:g-regles"}[] ; ce qui reste ouvert n'est plus son contenu
-mais une condition sur lui, la commutation de ses deux familles, qui tient sur une présentation sans relation croisée et
-se romprait sur une autre.
+Le §{num "sec:g-scoped"}[] sépare la normalisation finie, la descente au quotient et l'itération infinie.
+La commutation avec l'effacement laisse ouvertes la composition à l'infini et la sûreté de la borne.
 
 # Le lemme de substitution
 %%%
