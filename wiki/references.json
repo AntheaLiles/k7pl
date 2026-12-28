@@ -1247,6 +1247,32 @@
    "title": "An Amateur's Introduction to Recursive Query Processing Strategies",
    "type": "inproceedings"
   },
+  "bauerProgrammingEffects2015": {
+   "date": "2015-01",
+   "doi": "10.1016/j.jlamp.2014.02.001",
+   "journaltitle": "Journal of Logical and Algebraic Methods in Programming",
+   "langid": "english",
+   "number": "1",
+   "pages": "108--123",
+   "persons": {
+    "author": [
+     {
+      "first": "Andrej",
+      "last": "Bauer",
+      "lineage": ""
+     },
+     {
+      "first": "Matija",
+      "last": "Pretnar",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Programming with Algebraic Effects and Handlers",
+   "type": "article",
+   "url": "https://arxiv.org/abs/1203.1539",
+   "volume": "84"
+  },
   "beckerCompilerErrorMessages2019": {
    "booktitle": "Proceedings of the {{Working Group Reports}} on {{Innovation}} and {{Technology}} in {{Computer Science Education}}",
    "date": "2019-12-18",
@@ -1614,6 +1640,37 @@
    "urldate": "2026-08-02",
    "volume": "902"
   },
+  "biernackaOperationalFoundation2005": {
+   "date": "2005-11-08",
+   "doi": "10.2168/LMCS-1(2:5)2005",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "2:5",
+   "pages": "1--39",
+   "persons": {
+    "author": [
+     {
+      "first": "Małgorzata",
+      "last": "Biernacka",
+      "lineage": ""
+     },
+     {
+      "first": "Dariusz",
+      "last": "Biernacki",
+      "lineage": ""
+     },
+     {
+      "first": "Olivier",
+      "last": "Danvy",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "An Operational Foundation for Delimited Continuations in the CPS Hierarchy",
+   "type": "article",
+   "url": "https://lmcs.episciences.org/2269",
+   "volume": "1"
+  },
   "birdGeneralisedFoldsNested1999": {
    "date": "1999-09-30",
    "doi": "10.1007/s001650050047",
@@ -1818,6 +1875,42 @@
    "url": "https://lmcs.episciences.org/1631",
    "urldate": "2026-08-27",
    "volume": "Volume 12, Issue 1"
+  },
+  "bosmanCalculusScoped2024": {
+   "date": "2024-11-22",
+   "doi": "10.46298/LMCS-20(4:17)2024",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "4",
+   "pages": "17:1--17:50",
+   "persons": {
+    "author": [
+     {
+      "first": "Roger",
+      "last": "Bosman",
+      "lineage": ""
+     },
+     {
+      "first": "Birthe",
+      "last": "van den Berg",
+      "lineage": ""
+     },
+     {
+      "first": "Wenhao",
+      "last": "Tang",
+      "lineage": ""
+     },
+     {
+      "first": "Tom",
+      "last": "Schrijvers",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Calculus for Scoped Effects & Handlers",
+   "type": "article",
+   "url": "https://arxiv.org/abs/2304.09697",
+   "volume": "20"
   },
   "bourMerlinLanguageServer": {
    "date": "2018-07-30",
@@ -2864,6 +2957,29 @@
    "urldate": "2026-08-19",
    "volume": "Volume 16, Issue 1"
   },
+  "curienDualityComputation2000": {
+   "booktitle": "ICFP 2000",
+   "date": "2000",
+   "langid": "english",
+   "location": "Montréal, Canada",
+   "persons": {
+    "author": [
+     {
+      "first": "Pierre-Louis",
+      "last": "Curien",
+      "lineage": ""
+     },
+     {
+      "first": "Hugo",
+      "last": "Herbelin",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Duality of Computation",
+   "type": "inproceedings",
+   "url": "https://pauillac.inria.fr/~herbelin/publis/icfp-CuHer00-duality%2Berrata.pdf"
+  },
   "cutlerDenotationalRecurrenceExtraction2020": {
    "date": "2020-08-02",
    "doi": "10.1145/3408979",
@@ -2971,6 +3087,30 @@
    "url": "https://www.cambridge.org/core/product/identifier/S095679682200003X/type/journal_article",
    "urldate": "2025-05-19",
    "volume": "32"
+  },
+  "danvyAbstractingControl1990": {
+   "booktitle": "Proceedings of the 1990 ACM Conference on Lisp and Functional Programming",
+   "date": "1990-06",
+   "langid": "english",
+   "location": "Nice, France",
+   "pages": "151--160",
+   "persons": {
+    "author": [
+     {
+      "first": "Olivier",
+      "last": "Danvy",
+      "lineage": ""
+     },
+     {
+      "first": "Andrzej",
+      "last": "Filinski",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Abstracting Control",
+   "type": "inproceedings",
+   "url": "https://www.dcs.ed.ac.uk/home/aof/papers/README.html"
   },
   "dasParallelComplexityAnalysis": {
    "date": "2018-07-30",
@@ -4665,6 +4805,31 @@
    "urldate": "2026-08-27",
    "volume": "4"
   },
+  "hillerstromLiberatingEffects2016": {
+   "booktitle": "TyDe 2016",
+   "date": "2016-09-18",
+   "doi": "10.1145/2976022.2976033",
+   "langid": "english",
+   "location": "Nara, Japan",
+   "pages": "15--27",
+   "persons": {
+    "author": [
+     {
+      "first": "Daniel",
+      "last": "Hillerström",
+      "lineage": ""
+     },
+     {
+      "first": "Sam",
+      "last": "Lindley",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Liberating Effects with Rows and Handlers",
+   "type": "inproceedings",
+   "url": "https://www.dhil.net/research/papers/liberating_effects-tyde2016.pdf"
+  },
   "hillstonCompositionalApproachPerformance": {
    "date": "1996-06-13",
    "doi": "10.1017/CBO9780511569951",
@@ -5887,6 +6052,27 @@
    "type": "report",
    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2006/EECS-2006-1.html",
    "urldate": "2026-11-02"
+  },
+  "leijenKoka2014": {
+   "booktitle": "Mathematically Structured Functional Programming 2014",
+   "date": "2014",
+   "doi": "10.4204/EPTCS.153.8",
+   "langid": "english",
+   "pages": "100--126",
+   "persons": {
+    "author": [
+     {
+      "first": "Daan",
+      "last": "Leijen",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "EPTCS",
+   "title": "Koka: Programming with Row-polymorphic Effect Types",
+   "type": "inproceedings",
+   "url": "https://arxiv.org/abs/1406.2061",
+   "volume": "153"
   },
   "leinoFineGrainedCaching2015": {
    "booktitle": "Computer Aided Verification",
@@ -7676,6 +7862,41 @@
    "urldate": "2026-08-02",
    "volume": "47"
   },
+  "pirogSyntaxScopes2018": {
+   "booktitle": "33rd Annual ACM/IEEE Symposium on Logic in Computer Science",
+   "date": "2018-07",
+   "doi": "10.1145/3209108.3209166",
+   "langid": "english",
+   "location": "Oxford, United Kingdom",
+   "pages": "809--818",
+   "persons": {
+    "author": [
+     {
+      "first": "Maciej",
+      "last": "Piróg",
+      "lineage": ""
+     },
+     {
+      "first": "Tom",
+      "last": "Schrijvers",
+      "lineage": ""
+     },
+     {
+      "first": "Nicolas",
+      "last": "Wu",
+      "lineage": ""
+     },
+     {
+      "first": "Mauro",
+      "last": "Jaskelioff",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Syntax and Semantics for Operations with Scopes",
+   "type": "inproceedings",
+   "url": "https://maciejpirog.github.io/papers/scopes.pdf"
+  },
   "pittsNominalSetsNames2013": {
    "date": "2013-05-30",
    "doi": "10.1017/CBO9781139084673",
@@ -7698,6 +7919,24 @@
    "type": "book",
    "url": "https://www.cambridge.org/core/product/identifier/9781139084673/type/book",
    "urldate": "2026-08-19"
+  },
+  "plotkinAdequacyLecture2001": {
+   "date": "2001",
+   "langid": "english",
+   "organization": "ETAPS 2001, invited lecture",
+   "persons": {
+    "author": [
+     {
+      "first": "Gordon",
+      "last": "Plotkin",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Adequacy for Algebraic Effects",
+   "type": "online",
+   "url": "https://etaps.org/2001/PROGRAM/PLOTKIN.html",
+   "urldate": "2026-12-28"
   },
   "plotkinAlgebraicOperations2003": {
    "date": "2003",
@@ -8731,6 +8970,42 @@
    "url": "https://dl.acm.org/doi/10.1145/3386325",
    "urldate": "2025-05-05",
    "volume": "4"
+  },
+  "tangSoundlyHandlingLinearity2024": {
+   "date": "2024-01",
+   "doi": "10.1145/3632896",
+   "journaltitle": "Proceedings of the ACM on Programming Languages",
+   "langid": "english",
+   "number": "POPL",
+   "pages": "54:1--54:29",
+   "persons": {
+    "author": [
+     {
+      "first": "Wenhao",
+      "last": "Tang",
+      "lineage": ""
+     },
+     {
+      "first": "Daniel",
+      "last": "Hillerström",
+      "lineage": ""
+     },
+     {
+      "first": "Sam",
+      "last": "Lindley",
+      "lineage": ""
+     },
+     {
+      "first": "J. Garrett",
+      "last": "Morris",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Soundly Handling Linearity",
+   "type": "article",
+   "url": "https://www.research.ed.ac.uk/files/407801113/Soundly_Handling_TANG_DOA07112023_VOR_CC_BY.pdf",
+   "volume": "8"
   },
   "tarskiLatticeFixpoint1955": {
    "date": "1955",

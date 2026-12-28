@@ -540,21 +540,37 @@ pile de l'automate à pile (chapitre 4) et la taille de pile précalculée du
 P3 sa forme générale : toute fenêtre est un grade, tout grade est connu à la compilation. Les trois énoncés lui seront
 ramenés ; le lemme n'est pas encore écrit à part.
 
-Les effets algébriques de la couche 2 sont un cas particulier de cette même construction. Pour une signature
-d'opérations $`\Sigma`, la syntaxe d'un calcul effectueux de type de retour $`A` est l'algèbre initiale $`\mu F` pour
-$`F(X) = A \oplus \Sigma(X)` : un arbre dont les feuilles sont des valeurs de type $`A` et les nœuds internes des
-opérations de $`\Sigma` à poursuivre.
+Pour les arbres finis de la couche 2, posons $`F(X) = A \oplus \Sigma(X)`.
+Les feuilles portent un résultat de type $`A`, les nœuds une opération avec ses continuations.
+Dans sa conférence à ETAPS, Plotkin pose la question de l'adéquation pour une signature algébrique
+{cite "plotkinAdequacyLecture2001"}[].
 Plotkin et Power relient opérations algébriques et effets génériques {cite "plotkinAlgebraicOperations2003"}[].
-Pour un résultat $`R`, le gestionnaire interprète les feuilles par $`A \to R` et les nœuds par $`\Sigma(R) \to R`.
-Ces deux applications définissent une $`F`-algèbre par la propriété universelle du coproduit.
-Le calcul se replie par le catamorphisme associé à cette algèbre {cite "plotkinHandlersAlgebraicEffects2009"}[].
 
-Cette lecture a un domaine : les gestionnaires de K7PL sont bornés par les délimiteurs du chapitre 5, donc par une
-portée, et une portée n'est pas une opération algébrique. Ils relèvent à ce titre des effets _à portée_, dont la
-caractérisation passe par des théories algébriques paramétrées mêlant opérations à portée et opérations algébriques
-{cite "matacheScopedEffectsScoped2025"}[] : la correspondance entre monades et théories algébriques que cette notion
-suppose faisant elle-même l'objet d'un traitement général, par monades à arités et théorèmes de nerf
-{cite "bergerMonadsAritiesTheir2012"}[]. La lecture par $`F`-algèbre n'en est pas invalidée : elle est paramétrée.
+Sur la syntaxe libre, les clauses $`A \to R` et $`\Sigma(R) \to R` donnent une algèbre de cible.
+Le traitement est le morphisme unique depuis l'algèbre initiale.
+Chez Plotkin et Pretnar, la cible doit aussi satisfaire les équations de la théorie
+{cite "plotkinHandlersAlgebraicEffects2009"}[].
+Pour les exceptions de type $`E`, une clause de retour et une clause de levée déterminent
+$`h : A \oplus E \to R` par les deux injections.
+Ce cas ne traite ni récursion ni flux infini.
 
-C'est ce même schéma qui, au chapitre 6, permet l'_inlining_ statique des gestionnaires : un catamorphisme dont
-l'algèbre est connue à la compilation se spécialise sans reste, sans jamais recourir à une table de dispatch dynamique.
+Eff donne aux gestionnaires le statut de valeurs {cite "bauerProgrammingEffects2015"}[].
+Koka décrit les effets par des rangées polymorphes à étiquettes répétées {cite "leijenKoka2014"}[].
+Hillerström et Lindley associent rangées et gestionnaires dans $`\lambda_{\mathrm{eff}}^\rho`
+{cite "hillerstromLiberatingEffects2016"}[].
+Une rangée qui admet les mêmes opérations dans deux ordres ne suffit pas à reconstruire le journal de K7PL.
+
+Piróg et ses coauteurs séparent choix et délimitation {cite "pirogSyntaxScopes2018"}[].
+Sur les listes finies ordonnées, le choix concatène les résultats et commute avec le séquencement.
+L'opération $`\mathsf{once}` retient le premier succès.
+Partons du choix entre un et cinq et poursuivons chaque résultat par le choix entre lui et son successeur.
+Délimiter le choix initial laisse un et deux. Délimiter le calcul entier ne laisse que le premier résultat.
+
+Dans $`\lambda_{\mathrm{sc}}`, une clause distingue le corps et la suite extérieure.
+La transmission d'une opération inconnue demande une clause de relais {cite "bosmanCalculusScoped2024"}[].
+Les théories paramétrées donnent une autre représentation des portées {cite "matacheScopedEffectsScoped2025"}[].
+Le cadre des monades à arités {cite "bergerMonadsAritiesTheir2012"}[] demande de préciser la signature.
+Pour K7PL, le transformateur du §{num "sec:g-scoped"}[] agit sur l'annotation.
+Son action ne détermine pas les deux continuations.
+Le chapitre 6 vise la spécialisation statique sans répartition dynamique.
+Cette cible demande une preuve d'élimination des appels résiduels pour les gestionnaires admis.

@@ -222,9 +222,14 @@ Les réductions à effet : la trace s'étend du grade que l'opération déclare
 :::
 ::::
 
-L'opération à portée est la seule dont la réduction ait deux règles, et c'est la contrepartie exacte de ce que {sc}[Sc]
-annonce. Son effet étant une _fonction_ de celui de son argument, elle doit voir cet argument s'exécuter avant de
-conclure. Elle est donc un contexte d'évaluation, et non un pas.
+Le premier schéma de portée propage un pas du corps avec sa trace, le second traite son retour.
+Aucun des deux ne consulte le nombre de répétitions.
+Si {sc}[Sc] admet $`n=0` sur un corps réduit à $`\mathbf{tick}`, la borne annoncée vaut zéro.
+Le pas propagé dépense pourtant une unité au niveau courant.
+Ce témoin dépend de l'admission de cette instance par la signature.
+Il exige soit une règle qui saute le corps avec une valeur de sortie justifiée,
+soit une condition qui exclut cette instance et distingue le coût obligatoire du reste.
+Pour $`n=2`, exécuter le corps une fois peut respecter une borne sans réaliser le rejeu demandé.
 
 Ces blocs ne réduisaient pas tous les constructeurs de la grammaire des termes (§{num "sec:g-grammaire-termes"}[]). Ce
 qui suit écrit les schémas que le texte des chapitres 2 à 4 détermine déjà ; puis cinq autres, que le texte ne détermine
@@ -527,17 +532,19 @@ $`\tau'\cdot\varepsilon' = (\tau\cdot\varepsilon)\cdot\mathbf{1} = \tau\cdot\var
 de l'annotation vers la trace, non consommé. Le cas de $`\mathbf{tick}` en est l'instance où $`\varepsilon = \langle
 \mathbf{1}, \delta_\ell\rangle`.
 
-_Opérations à portée._ Le premier schéma est une congruence et relève du cas suivant. Le second termine sur
-$`\mathsf{return}` : l'hypothèse de {sc}[Sc] donne $`f(\varepsilon_c)` et le contractum est pur, d'effet $`\mathbf{1}` ;
-l'inégalité $`\tau \cdot \mathbf{1} \sqsubseteq \tau \cdot f(\varepsilon_c)` tient puisque $`\mathbf{1}` est le neutre
-et l'ordre compatible avec le produit. _C'est le seul endroit où l'inégalité est stricte_, et c'est correct : un
-gestionnaire qui intercepte un effet le retire, donc le potentiel provisionné n'est pas dépensé.
+_Opérations à portée._ À la fermeture, obtenir
+$`\tau \cdot \mathbf{1} \sqsubseteq \tau \cdot f(\varepsilon_c)`
+demande une comparaison entre l'unité et l'effet transformé.
+La neutralité seule ne garantit pas cette comparaison {cite "gordonPolymorphicIterableSequential2021"}[].
+Une borne temporelle positive admet zéro, mais un langage de traces peut exclure le mot vide.
 
-_Congruence._ Par hypothèse de récurrence sur le sous-calcul, plus la monotonie du produit de la quantale : si
-$`\varepsilon_1' \sqsubseteq \varepsilon_1` alors $`\varepsilon_1'\cdot\varepsilon_2 \sqsubseteq
-\varepsilon_1\cdot\varepsilon_2`, ce qui est la loi de quantale du §{num "sec:c1-axiomatique-germinale"}[]. Pour le
-contexte $`\mathsf{scoped}_f(v,E)`, $`f` est de plus monotone : elle l'est, tout élément de $`\mathcal{M}` étant de la
-forme normale $`\varphi_n \circ \pi_S` dont les deux facteurs le sont.
+_Congruence._ La monotonie du produit relève l'inégalité dans un contexte séquentiel sur son domaine.
+Sous une portée, un pas de trace $`d` doit en outre satisfaire
+$`d\cdot f(\varepsilon')\sqsubseteq f(\varepsilon)` si ce pas ressort inchangé.
+Appliquer une fonction monotone à $`d\cdot\varepsilon'\sqsubseteq\varepsilon`
+donne seulement $`f(d\cdot\varepsilon')\sqsubseteq f(\varepsilon)`.
+Le témoin à multiplicité nulle sépare ces obligations.
+Une interception qui transforme le pas doit également préciser la trace émise.
 
 _Schémas ajoutés_ ({num "eq:reductions-pures-suite"}[] et {num "eq:reductions-couche2"}[]). Le point fixe se déplie en
 une suite de `let` dont chaque liaison est de grade $`\mathbf{1}` et d'effet neutre : le contractum se dérive par
@@ -575,11 +582,10 @@ un lemme que ce document n'écrit pas. $`\mathsf{wait}\,(\mathsf{next}\;u)` : le
 et le contractum dans $`\Delta`, puisque l'attente a fait avancer l'horloge ; la préservation y est énoncée _au contexte
 avancé près_, ce que la lecture séquentielle ne trace pas. $`\mathsf{move}` : le sujet se type dans $`@_n\Delta` et le
 contractum dans $`@_m\Delta` ; les deux coïncident parce que le contexte d'une valeur sérialisable est de grades nuls,
-$`\mathsf{Ser}(V)` excluant les ressources, ce qui est un lemme à établir. $`\mathbf{declassify}` : la boîte rendue
-porte le niveau abaissé et son contexte se dérive avec des niveaux abaissés ; _c'est le seul cas où la préservation
-graduée est fausse en l'état, et elle doit l'être_ : une déclassification divulgue, et le théorème de divulgation
-délimitée ({num "thm:divulgation_delimitee"}[]) est ce qui la borne. La préservation de ce cas s'entend donc à
-l'abaissement près.
+$`\mathsf{Ser}(V)` excluant les ressources, ce qui est un lemme à établir.
+Pour $`\mathbf{declassify}`, la boîte rendue et son contexte portent des niveaux abaissés.
+La préservation s'entend à cet abaissement près.
+La preuve doit borner la divulgation selon {num "thm:divulgation_delimitee"}[].
 :::
 
 :::note
