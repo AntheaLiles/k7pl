@@ -101,6 +101,35 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
 
+## Finite modal experiment
+
+The [evaluator](../tools/modal/finite.ts) runs four fixed-point queries on one finite graph.
+No terminal loops are added. It recomputes the inner least fixed point for each outer approximation
+in [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf).
+Use `p` for an observation of service and `D` for existential predecessor.
+
+| Query | Formula | States where it holds |
+| --- | --- | --- |
+| Possible service | `μY.(p ∨ D Y)` | 0, 1 |
+| Inevitable on maximal paths | `μY.(p ∨ (D true ∧ [*]Y))` | 1 |
+| Invariant observation | `νX.(p ∧ [*]X)` | none |
+| Some infinite path sees service infinitely often | `νX.D(μY.((X ∧ p) ∨ D Y))` | 0, 1 |
+
+State 0 can stay, visit 1 or enter terminal 2. State 1 satisfies `p` and returns to 0.
+The cycle 0,1 witnesses recurring service. Staying in 0 avoids service forever.
+Moving to 2 also avoids service, this time on a finite maximal path.
+A separate terminal state satisfying `p` passes inevitability and fails recurrence.
+
+The [tests](../tools/ci-controller/tests/modal_profiles_test.ts) independently explore paths and return cycles
+from each start on all directed graphs over three states, including loops, with all Boolean valuations.
+Agreement over that domain checks the implementation. It does not establish an alternation lower bound.
+
+A second experiment repeats `0 → 1 → 0` using only `skip`. With identity projection, enabling `serve`
+only from 0 satisfies weak fairness and violates strong fairness. Adding `serve` from 1 to 0 makes
+both fail. Existentially forgetting labels now counts every `skip` as `serve` and both tests pass.
+A constant projection also makes both pass by disabling every counted step.
+These controls use periodic runs. They do not instantiate an actor scheduler or prove fair-path transport.
+
 ## Finite call-graph experiment
 
 The [Deno implementation](../tools/case-study-iii/reachability.ts) takes directed edges as a set. A fact (x,y) joins each base edge (y,z). The naïve loop scans all known facts. The delta loop scans only the previous additions. Both freeze the upper read index before writing. A single append-only pair table suffices, with a separate membership bitmap represented by one byte per pair. This refutes a need for two full physical copies in this algorithm. It does not establish a legal K7PL borrow, grade conversion or aliasing discipline.
@@ -120,10 +149,12 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 ```sh
 (cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
+deno run tools/modal/finite.ts
+deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
 python3 -m unittest scripts.ci.test_specbib_fresh
 ```
 
-At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing experiment tests, the counts above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
+At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing tests per experiment, the observations above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
