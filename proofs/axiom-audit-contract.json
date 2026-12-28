@@ -1260,6 +1260,36 @@
       "role": "Jay and Kesner (2009), sections 2 and 3.1, waiting on a free variable against True."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.substitute",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, kappa plus, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.contract",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, kappa minus, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.lift_identity",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, lift, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.independent",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, weakening, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.compose",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, contextual composition, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.compose_independent",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, closed outer arrow, function model only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

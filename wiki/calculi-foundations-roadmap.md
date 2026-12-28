@@ -241,12 +241,13 @@ between tuples, refinement of atomic consumption and complete journal equality r
 
 ### κ-calculus — direct neighbour
 
-_Review, lines 177–189._ Start with [the train syntax](../spec/Spec/C5/UniversalSExpressions.lean).
-Write down the arities and intermediate types of one first-order train. Identify the first use of a
-function as data, then test whether the proposed compilation preserves the chosen equality.
+_Review, lines 177–189._ [Contextual equations and train compilation](calculi-specification-evidence.md#contextual-calculus-and-trains).
+The comparison checks the one-input integer fragment by symbolic readback and finite execution.
+The equivalence of the complete L3 train language with κ is not established.
+Higher-order arguments, budgeted specialisation and floating-point reduction order remain separate questions.
 
-- [ ] Evaluate κ as a theory of the first-order fragment of concatenative trains; state precisely where K7PL differs.
-- [ ] **Required demonstration:** compilation and equality of a train fragment without higher-order abstraction.
+- [x] Evaluate κ as a theory of the first-order fragment of concatenative trains; state precisely where K7PL differs.
+- [x] **Required demonstration:** compilation and equality of a train fragment without higher-order abstraction.
 
 ### Combinatory logic — useful contrast
 
