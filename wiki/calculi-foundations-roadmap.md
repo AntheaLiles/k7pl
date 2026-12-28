@@ -50,7 +50,9 @@ exhibits a collision and handles β for a returning body under explicit usage la
 [STLC](../proofs/Metatheory/STLC.lean) covers binders for ordinary arrows, full β preservation
 and weak call-by-value safety. [Confluence](../proofs/Metatheory/LambdaConfluence.lean)
 and uniqueness of normal forms hold for annotated preterms, without a typing premise.
-Strong normalisation still needs the typing hypothesis and its own proof.
+[Strong normalisation](../proofs/Metatheory/LambdaNormalization.lean) assumes a typing derivation
+in the arrow fragment. The reducibility argument covers open terms and reductions under binders.
+The separate proof of Loader's Theorem 3.12 is still open.
 The [observation comparison](calculi-specification-evidence.md#lambda-observations-and-evaluation-order)
 includes a terminating pair and a binary result test for L3. Only the analytical comparison and
 the definition on that fragment are checked below. Adopting a language-wide observer, transporting

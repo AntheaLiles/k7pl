@@ -743,8 +743,27 @@ La réduction complète passe sous les abstractions et dans les deux positions d
 Pour les types simples à flèches, Loader {cite "loaderNotes1998"}[] distingue trois résultats.
 Deux suites finies issues du même terme peuvent se rejoindre à renommage près (théorème 1.18 et §2.1).
 Le typage se conserve par substitution puis par réduction (lemmes 2.7 et 2.9).
-Toute suite de réductions d'un terme bien typé est finie (théorème 3.12).
+Toute suite de réductions d'un terme bien typé est finie (théorèmes 3.8 et 3.12).
 La confluence seule laisse ouverte la possibilité d'une suite infinie.
+
+La transcription en Lean sépare les deux arguments sur le fragment à flèches.
+Pour la confluence, la réduction parallèle du chapitre _Confluence_ de {cite "wadlerPLFA2022"}[]
+peut contracter ensemble plusieurs rédex d'un même terme.
+Deux pas parallèles de même origine rejoignent le développement complet des rédex initiaux.
+Le raisonnement s'étend aux suites finies et donne l'unicité de la forme normale si elle existe.
+Ce parallélisme de preuve ne règle pas l'ordonnancement des branches de K7PL.
+
+Pour la normalisation forte, on suit Girard {cite "girardProofsTypes1989"}[], chapitre 6.
+Au type de base, un terme est réductible si toute suite de réductions est finie.
+À la flèche $`A\to B`, il doit envoyer tout argument réductible en $`A` sur un terme réductible en $`B`.
+La substitution de termes réductibles aux variables d'un terme bien typé donne un terme réductible.
+Les variables le sont elles-mêmes. La substitution identité donne donc la réductibilité du terme initial.
+Comme la réductibilité entraîne la normalisation forte à chaque type, ce terme admet une forme normale.
+La seconde preuve de Loader, au théorème 3.12, suit un autre argument.
+
+Le transfert à la couche 3 demande de justifier les produits, les grades et les constructions de calcul.
+Une suite infinie de pas effacés échapperait à la normalisation du terme traduit.
+Une preuve par traduction doit exclure cette possibilité en plus de simuler les pas visibles.
 
 L'évaluation faible par valeur évalue la fonction puis l'argument et ne descend pas sous une abstraction.
 Dans le fragment à flèches de {cite "wadlerPLFA2022"}[], chapitres _DeBruijn_ et _Properties_,

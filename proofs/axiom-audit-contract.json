@@ -1110,6 +1110,50 @@
       "role": "Loader Corollary 1.19, uniqueness up to alpha"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.STLC.reducibility_criteria",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Girard 1989 sections 6.2.1 and 6.2.3, CR1 to CR3 for arrows and atoms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.abstraction",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.2, reducibility of abstraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.fundamental",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3, reducible substitutions in typed terms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.reducible",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3, reducibility for the arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.strong_normalization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3 corollary, strong normalization for arrows"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.normal_exists",
+      "axioms": [],
+      "role": "Loader Exercise 1.10, strong implies weak normalization"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"
