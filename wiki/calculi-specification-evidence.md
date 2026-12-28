@@ -26,6 +26,9 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 
 | Source and locator | Boundary for sedimentation | Lean 4 |
 | --- | --- | --- |
+| [Loader, §§2.1–2.2](https://www.lfcs.inf.ed.ac.uk/reports/98/ECS-LFCS-98-381/ECS-LFCS-98-381.pdf#page=16) | Lemmas 2.3 and 2.7 at the last binder. The proof of 2.7 is set as Exercise 2.8. Lemma 2.9 covers full β, including under abstraction. | [STLC.weakening, substitution, preservation and subjectReduction](../proofs/Metatheory/STLC.lean) |
+| [PLFA 22.08, DeBruijn](https://plfa.github.io/22.08/DeBruijn/) and [Properties](https://plfa.github.io/22.08/Properties/) | Reconstruct rename and subst with extrinsic typing. Reconstruct progress and preserve for weak call by value on the arrow fragment. No general recursion or natural number operations. | [STLC.rename_typed, simultaneous, progress and eval_preservation](../proofs/Metatheory/STLC.lean) |
+| Same Loader source, Theorems 1.18 and 3.12 | Confluence of full β modulo α, extended to typed preterms in §2.1. Strong normalisation for the simply typed calculus. | Open for both transcriptions. Neither follows from progress and preservation. |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
@@ -43,6 +46,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same source, Figure 2](https://arxiv.org/pdf/1508.06711#page=12) | Full abstraction holds for the fixed partitions. Only the target can change classes. Operational correspondence fails. | [FullAbstraction.FigureTwo.separates](../proofs/Metatheory/FullAbstraction.lean) |
 | [Van Glabbeek, §3 and Lemma 1](https://arxiv.org/pdf/1802.09182v2#page=3) | Boudol's translation on every constructor of the monadic sum-free calculus. Free names coincide and arbitrary name maps commute with translation, including non-injective maps. | [Boudol.free_iff and encode_rename](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
+| [Same source, §§3–4.3](https://arxiv.org/pdf/1802.09182v2#page=3) | Translation lands in asynchronous syntax. Lemma 2 preserves congruence, Lemma 3 matches one reduction by a path of length three. | [Boudol.encode_async, encode_congr, three_steps and operational_completeness](../proofs/Metatheory/ProcessReduction.lean) |
+| Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. Only Theorem 1 remains an assumption for the reverse direction. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -75,6 +80,42 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Lambda observations and evaluation order
+
+[C1](../spec/Spec/C1/GerminalAxiomatics.lean) compares three source relations. The
+[experiments](../tools/ci-controller/tests/lambda_observations_test.ts) use indices, head reduction
+and weak left-to-right call by value. For the selected divergent terms, the deterministic evaluator
+returns to the same term. A search bound raises an error and never certifies divergence.
+
+* [Sangiorgi and Xu, Definition 2.1](https://lmcs.episciences.org/4785) compares trees at every
+  depth up to bound names. The experiment computes only finite trees of finite order.
+* [Lassen, LICS 2005](https://lics.siglog.org/2005/Lassen-EagerNormalFormBisi.html) introduces
+  eager normal-form bisimulation. The conference record supplies pages and venue and lists no DOI.
+  [Durier, Hirschkoff and Sangiorgi, Definition 3](https://arxiv.org/pdf/2202.03187v1#page=6)
+  supplies the clauses used here. The tests expose the first distinguishing clause or a pair
+  of loops. They do not decide bisimilarity. Theorem 43 uses an η extension and internal π.
+
+| Pair with I = λu.u and Ω = (λx.x x)(λx.x x) | Böhm | Lévy–Longo | Eager, without η |
+| --- | --- | --- | --- |
+| Ω and λx.Ω | Equal | Different orders | Loop versus value |
+| (λz.I) Ω and I | Equal | Equal | Loop versus value |
+| (λz.I) Ω and Ω | Different | Different | Both diverge |
+| λf.(λz.I)(f I) and λf.I | Equal | Equal | Open call versus value under the binder |
+
+Only the last pair is simply typed. A free function at the head of an open body is observable by
+the eager relation. Closing that example with the identity yields the same value on both sides.
+None of the four rows establishes the contextual theory of K7PL.
+
+The proposed L3 observer replaces mere convergence in Definition 2 with the resulting tag at a
+binary sum of units, holding type, budget and pure closing context fixed. This is a K7PL choice
+under study. Applying identity and tag exchange to the right injection separates them. C3 assigns
+one use to the scrutinee and one use to the payload in each branch. The effect is neutral.
+With identity branches the case expression agrees on both tags with direct return but takes one
+extra elimination. Step count is distinct from a resource grade. This experiment executes the
+two closed inputs only. The C3 derivations and general transfer through erasure remain to be checked
+in Lean, including products and sums. A scope index alone gives no normalisation argument for
+explicit substitutions or macro expansion.
 
 ## Five observations in C4
 
@@ -141,14 +182,20 @@ sum-free monadic translation. The target comparison is identity with bound names
 renaming. [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) uses it as a reference only.
 The translation in Lean embeds free names under each binder with `some` and reserves `none`
 for the innermost binder. Input and restriction therefore extend a substitution without capture.
+The reduction proof instantiates the common syntax twice. The target forbids congruence under
+output and requires a zero continuation to send. Swapping adjacent restrictions exchanges indices.
+Extrusion weakens the moved process by one binder. Symmetric unfolding is a congruence law,
+so unfolding alone cannot witness divergence. The path in Lemma 3 counts communications only.
+The intermediate terms keep both private names in scope until the last exchange. This is equivalent
+to removing the first unused restriction early by structural congruence.
 
 | Criterion | Published argument | Scope of local verification |
 | --- | --- | --- |
 | Compositionality | Fixed contexts in §3, including guarded continuations on input and output | Recursive clauses for zero, prefixes, parallel, restriction, replication and success. No general context theorem. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
-| Operational correspondence | Lemma 3 and Theorem 1 | Open in Lean. In the communication case the sender can proceed after two internal exchanges and the receiver after three. |
+| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. Arbitrary target derivatives still require Theorem 1. |
 | Divergence reflection | Theorem 2 uses inert reductions | Open in Lean. Finite samples cannot rule out infinite administrative behaviour. |
-| Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success and the conditional final argument only. |
+| Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
 
 Arity, multiplicity and timing are independent. In an asynchronous untyped term two inputs can
 compete for one message. A common payload type does not prevent that race. In the linear context
@@ -410,17 +457,20 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
 (cd proofs && lake env leanchecker --fresh Metatheory.Boudol)
+(cd proofs && lake env leanchecker --fresh Metatheory.ProcessReduction)
+(cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/lambda_observations_test.ts
 deno test tools/ci-controller/tests/encoding_controls_test.ts
 deno test tools/ci-controller/tests/process_observations_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts

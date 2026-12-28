@@ -734,6 +734,67 @@ l'application, le calcul simplement typé à produits fournit un point de compar
 L'étendre à la quantification de la grammaire {num "eq:grammaire-types"}[] demanderait un argument distinct.
 Ni la normalisation ni la confluence du langage entier ne découlent de cette comparaison.
 
+_Liaison et réduction._ Dans le calcul de référence, $`(\lambda x.M)\,N\to_\beta M[N/x]`.
+La substitution remplace les occurrences libres de $`x`. Elle s'arrête sous un lieur de $`x`.
+Sous $`\lambda y`, avec $`y\ne x` libre dans $`N`, on renomme d'abord le lieur en un nom frais.
+Ainsi $`(\lambda x.\lambda y.x)\,y` donne $`\lambda z.y`, où $`y` reste libre.
+La réduction complète passe sous les abstractions et dans les deux positions de l'application.
+
+Pour les types simples à flèches, Loader {cite "loaderNotes1998"}[] distingue trois résultats.
+Deux suites finies issues du même terme peuvent se rejoindre à renommage près (théorème 1.18 et §2.1).
+Le typage se conserve par substitution puis par réduction (lemmes 2.7 et 2.9).
+Toute suite de réductions d'un terme bien typé est finie (théorème 3.12).
+La confluence seule laisse ouverte la possibilité d'une suite infinie.
+
+L'évaluation faible par valeur évalue la fonction puis l'argument et ne descend pas sous une abstraction.
+Dans le fragment à flèches de {cite "wadlerPLFA2022"}[], chapitres _DeBruijn_ et _Properties_,
+un terme clos bien typé est une valeur ou peut avancer. Chaque pas conserve son type.
+Ce progrès et cette préservation excluent un blocage de typage.
+Dans K7PL, {sc}[App] reçoit déjà une valeur. Une liaison séquence le calcul qui la produit.
+La substitution doit multiplier les usages de l'argument par le grade du lieur.
+L'effacement seul ne reflète ni les pas administratifs ni le partage entre deux branches.
+La terminaison de la couche 3, la productivité de la couche 2 et le progrès du pool restent distincts.
+
+_Trois observations du terme pur._ Sangiorgi et Xu {cite "sangiorgiTrees2018"}[], définition 2.1,
+partent de la forme normale de tête $`\lambda \vec x.y\,M_1\ldots M_k`.
+Les arbres de Böhm et de Lévy–Longo gardent cette tête et reprennent chaque argument comme sous-arbre.
+On compare les arbres à renommage des lieurs près.
+Sans forme normale de tête, l'arbre de Böhm vaut $`\bot`.
+Celui de Lévy–Longo garde le nombre maximal d'abstractions de tête devant $`\bot`.
+Si ce nombre est sans borne, il vaut $`\top`.
+
+La bisimilarité de Lassen {cite "lassenEager2005"}[] observe les formes normales en appel par valeur.
+On retient ici la définition 3 de Durier, Hirschkoff et Sangiorgi {cite "durierEager2022"}[], sans règle $`\eta`.
+C'est la plus grande relation dont chaque paire satisfait l'un des cas suivants après évaluation faible.
+Les deux termes divergent, rendent la même variable, ou rendent des abstractions de corps reliés à lieur commun.
+Le dernier cas confronte $`E[x\,V]` et $`E'[x\,V']`, bloqués sur la même variable.
+Il demande que $`V` et $`V'` soient reliées et que $`E[z]` et $`E'[z]` le soient pour $`z` frais.
+
+Posons $`I=\lambda u.u`, $`D=\lambda x.x\,x` et $`\Omega=D\,D`.
+Böhm identifie $`\Omega` et $`\lambda x.\Omega`. Lévy–Longo conserve le lieur et Lassen voit une valeur.
+Les deux arbres identifient $`(\lambda z.I)\,\Omega` et $`I`.
+Lassen rapproche le premier de $`\Omega`, car l'argument diverge.
+Ces exemples non typés ne sont pas des programmes de couche 3.
+
+Même sans divergence, comparons $`\lambda f.(\lambda z.I)(f\,I)` et $`\lambda f.I`.
+Pour $`A=o\to o`, on prend $`I:A`, $`z:A` et $`f:A\to A`.
+Les deux arbres coïncident. À l'ouverture des corps, Lassen distingue l'appel bloqué sur $`f` de la valeur $`I`.
+Le corps ouvert ne décrit pas l'exécution d'un programme clos.
+
+_Observation proposée pour la couche 3._ La terminaison seule ne sépare aucun programme de cette couche.
+Pour le fragment pur à sommes binaires, posons $`B=\mathbf{1}\oplus\mathbf{1}`.
+Deux calculs clos de même type sont reliés si, dans tout contexte pur à un trou qui les clôt au type
+$`F_{\mathbf{1}}B` avec les mêmes budgets admis, ils ont le même ensemble d'étiquettes de résultat.
+On observe $`i` quand l'évaluation atteint $`\mathsf{return}\;(\mathsf{inj}_i\,())`.
+Cette observation propre à K7PL ne compare ni les coûts ni les journaux.
+
+Comparons l'identité $`\lambda x.\mathsf{return}\;x` à la permutation des deux étiquettes.
+La permutation analyse $`x` par {sc}[Case] et retourne dans la branche $`i` la valeur
+$`\mathsf{inj}_{1-i}\,y`, où $`y` est la charge reçue. Les deux fonctions utilisent leur argument une fois.
+Le contexte $`[\,]\;(\mathsf{inj}_1\,())` rend respectivement les étiquettes $`1` et $`0`.
+Le test mobilise {sc}[Inj], {sc}[Case], {sc}[Ret], {sc}[Lam] et {sc}[App] avec effet neutre.
+La compatibilité de cette observation avec l'effacement et la traduction concurrente reste à démontrer.
+
 Le passage aux processus est une traduction à justifier. Les règles du §{num "sec:g-regles"}[] décrivent
 l'usage des ressources, celles du §{num "sec:g-couche2"}[] ajoutent les opérations concurrentes de la source.
 Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) propose pour cible un calcul de processus à sessions,
