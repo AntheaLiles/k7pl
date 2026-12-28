@@ -210,6 +210,8 @@ _Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes
 separate capture from scope and structural traversal from strong normalisation of a rewrite system.
 The source request to explain avoidance by index stays open because that inference fails.
 The example uses a specific injection, with a decreasing measure for pending renamings only.
+[Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
+separate the body prefix, occurrence order and per-path usage.
 Full hygiene, the graded law, recursive expansion and surface binding are separate obligations.
 
 - [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.

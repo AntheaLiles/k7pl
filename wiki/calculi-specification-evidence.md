@@ -138,6 +138,27 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+## Expansion order and demand
+
+[C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
+prefixes them with all non-argument effects. The [finite comparison](../tools/ci-controller/tests/expansion_order_test.ts)
+checks 1,365 templates of length zero through five over two distinct body events and two argument slots.
+Each slot emits its own distinct event in a free monoid. The two words agree exactly when no body event
+follows a slot. Unit costs always agree. This criterion does not extend to commuting observations.
+An upper bound in a different order requires an actual inequality in that order.
+
+* Retain a body prefix and justify each swap, or restrict admitted templates. The target equation is unchanged.
+* Retain the segments at occurrence positions and expose their order per path. This needs a richer interface.
+* Two exclusive paths with one use each have maximum one but total syntax count two.
+  Two sequential uses have demand two. Scaling each occurrence by the full grade two charges four.
+* For zero, one and two demands, evaluation per use emits zero, one and two events respectively.
+  Eager evaluation emits one even on discard. Sharing emits none on discard and one on either positive demand.
+  These experiments assume an argument returning the same value and isolate effects of evaluating it.
+  Reusing a returned linear value is a separate typing obligation.
+
+No K7PL rule, evidence level or evaluation policy changes. Relate the tests to actual admission,
+noncommutative sequencing and partial consumption before using Expand for replay.
+
 ## Scope transport and strong normalisation
 
 [C5](../spec/Spec/C5/SpecialisedNotations.lean) targets hygiene by construction.
@@ -743,6 +764,7 @@ deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
+deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
 deno test tools/ci-controller/tests/linear_session_test.ts

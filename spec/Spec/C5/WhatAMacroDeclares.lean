@@ -62,10 +62,12 @@ l'_expansion_ est vide : une macro ne peut ni lire un fichier, ni interroger le 
 ce qui rend l'expansion reproductible. L'effet du _code produit_ ne l'est pas. Confondre les deux reviendrait à
 confondre le lieu de la contrainte et le lieu du mécanisme. C'est le second qu'une interface déclare.
 
-Pour chaque métavariable $`x_i`, soit $`n_i = \operatorname{occ}_i(m)` le nombre d'occurrences effectives dans le corps.
-Le grade $`r_i` reste une _borne d'usage_ et sert à mettre le contexte de l'argument à l'échelle ; $`n_i` est, lui, un
-_compte syntaxique entier_ qui détermine combien de copies de son effet apparaissent dans le code produit. Ces deux
-nombres ne doivent pas être confondus.
+Le grade $`r_i` borne la demande d'une métavariable $`x_i`.
+Le compte $`n_i=\operatorname{occ}_i(m)` dénombre ses occurrences dans la syntaxe.
+Sur un chemin séquentiel sans partage, chacune des occurrences exécutées contribue à l'effet du code produit.
+Deux occurrences placées dans deux branches exclusives peuvent ne demander qu'un usage par chemin.
+Une évaluation anticipée peut aussi produire un effet même sur un chemin sans occurrence.
+Le passage de la syntaxe au coût demande donc le contrat d'évaluation.
 
 # La règle d'expansion, qui n'est pas une règle
 %%%
@@ -103,27 +105,24 @@ traitées séparément comme dans l'architecture factorisée. C'est l'instance d
 :::
 
 :::proofsketch
-Une expansion est une suite de substitutions. Pour chaque occurrence du corps, le lemme de substitution fournit le
-contexte mis à l'échelle par le grade déclaré de la métavariable, après projection sur l'usage. Le regroupement des
-contextes selon chaque argument donne la composition des $`\operatorname{Scale}_{\mathrm{Usage}}(\pi_U(r_i),\Delta_i)`
-annoncée par la règle, parce que le grade déclaré borne les occurrences admises.
+Sur un chemin séquentiel, décomposer le corps en segments $`b_0,\ldots,b_k` séparés par des occurrences.
+Si chaque occurrence exécute son argument, l'effet attendu s'écrit
+$`b_0\cdot\varepsilon_{i_1}\cdot b_1\cdots\varepsilon_{i_k}\cdot b_k`.
+La formule affichée regroupe les segments en tête. Chaque déplacement demande une justification.
+Le regroupement est exact quand toute opération propre au corps précède les occurrences.
+Il l'est aussi si chaque effet déplacé commute avec ceux qu'il traverse.
 
-Sur les effets, si $`\operatorname{Occ}(m)=(i_1,\ldots,i_k)`, la substitution répétée produit
-$`\varepsilon_{i_1}\cdot\ldots\cdot\varepsilon_{i_k}`, précédé de $`\varepsilon_{\mathrm{body}}`. L'ordre syntaxique est
-conservé. Puisque la quantale est non commutative, il est en général incorrect de regrouper toutes les occurrences d'un
-même argument sous une puissance $`\varphi_{n_i}(\varepsilon_i)` : un tel regroupement demanderait une hypothèse
-supplémentaire de commutation ou une structure d'ordonnancement différente.
-
-Le grade $`r_i` n'a donc pas besoin d'être transformé en multiplicité d'effet. La mise à l'échelle du contexte relève de
-$`\operatorname{Scale}_{\mathrm{Usage}}` ; l'effet du code produit résulte de la composition des effets effectivement
-introduits aux positions d'occurrence.
+Pour les usages, additionner les demandes sur le chemin avant de les comparer au grade déclaré.
+Deux emplois unitaires demandent deux unités. Appliquer le grade deux à chaque occurrence en demanderait quatre.
+Le passage aux branches demande ensuite la jointure des demandes admissibles et le transport des budgets.
 :::
 
 :::note
-_Ce que ce théorème vaut._ Il montre que l'expansion se déduit du noyau sans nouvelle règle primitive : la condition de
-clôture est portée par la substitution sur les contextes, tandis que les effets du code produit résultent de leur
-composition dans l'ordre des occurrences. Une extension qui introduirait un mécanisme différent de duplication ou
-d'ordonnancement devrait cependant fournir sa propre loi de transport d'effet.
+_Limite de la factorisation._ Dans le monoïde libre, le corps émet $`a` puis $`b` autour d'un argument qui émet $`x`.
+Le journal est $`axb`. Le préfixe annoncé donne $`abx`. Les coûts unitaires coïncident et les journaux diffèrent.
+La lecture par préfixe conserve une interface compacte et demande une preuve de commutation ou d'ordre.
+Une interface qui conserve les positions accepte les émissions intercalées et doit exposer les segments par chemin.
+Remplacer les journaux par leur longueur perdrait l'observation visée.
 :::
 :::note
 _Obligation ouverte._ Reste à aligner la règle {sc}[Expand] formelle sur l'ordre des occurrences et sur l'énoncé exact
@@ -170,11 +169,10 @@ confiance à une déclaration dont on sait qu'elle a été contrôlée.
 tag := "c5-ce-qu-une-macro-declare-trois-choix-et-ce-qui-les-decide"
 %%%
 
-Le grade déclaré est une *borne* et non un compte exact, et cette fois la raison n'est pas seulement la cohérence avec
-les arbitrages antérieurs. Un corps de macro qui _branche_ (plaçant son argument dans une alternative et pas dans
-l'autre) n'a pas de compte exact : la borne est le maximum sur les branches, et c'est la seule quantité calculable
-statiquement. Or c'est déjà la règle du noyau, le grade d'un $`\mathsf{case}` étant le joint de ses branches. _Le niveau
-macro n'invente donc pas sa règle, il applique celle d'en dessous._
+Le grade déclaré est une _borne_. Un comptage global majore les deux chemins d'une alternative.
+Avec un emploi de chaque côté, il compte deux et peut exclure un programme affine.
+Un calcul par chemin donne un pour la jointure des deux demandes et doit justifier l'exclusivité.
+Le contrôle sur le corps et la règle du noyau restent à relier dans ce cas.
 
 La couche est *déclarée*, non inférée. L'inférer demanderait d'inspecter le corps, ce qui est possible mais contraire à
 l'objet : une interface se lit, elle ne se calcule pas. La déclaration est en revanche _vérifiée_ contre le corps, par
