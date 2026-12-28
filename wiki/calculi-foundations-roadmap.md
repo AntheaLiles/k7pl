@@ -85,8 +85,9 @@ inevitable and recurrent service. Erasing labels can change both fairness verdic
 Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
 relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
 compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
-one clock unit per step. Theorem 1, the Lean separation argument and the minimum fragment needed
-by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
+one clock unit per step. The [Lean compiler](../proofs/Metatheory/WilkeBasic.lean) covers Theorem 1
+without fixed points. Recursive translation, the Lean separation argument and the minimum fragment
+needed by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
