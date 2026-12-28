@@ -101,6 +101,109 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
 
+## Finite modal experiment
+
+[C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) contrasts a single linear path with existential
+and universal path quantification. [Emerson and Halpern](https://doi.org/10.1145/4904.4999) introduce CTL*.
+The comparison of EF and AF uses total structures. The experiment below instead allows terminal states
+and checks inevitability on maximal paths, including finite ones.
+
+[Carreiro et al., p. 15:15](https://staff.fnwi.uva.nl/y.venema/papers/2020/carr-powe2020.pdf#page=15)
+separate existence of a path with infinitely many visits from the alternation-free fragment in general.
+The formula below uses Wilke's presentation of that property. The separation proof has not been
+transcribed. Its applicability to the class of reachable K7PL profiles remains open.
+
+The [evaluator](../tools/modal/finite.ts) runs four fixed-point queries on one finite graph.
+No terminal loops are added. It recomputes the inner least fixed point for each outer approximation
+in [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf).
+Use `p` for an observation of service and `D` for existential predecessor.
+
+| Query | Formula | States where it holds |
+| --- | --- | --- |
+| Possible service | `μY.(p ∨ D Y)` | 0, 1 |
+| Inevitable on maximal paths | `μY.(p ∨ (D true ∧ [*]Y))` | 1 |
+| Invariant observation | `νX.(p ∧ [*]X)` | none |
+| Some infinite path sees service infinitely often | `νX.D(μY.((X ∧ p) ∨ D Y))` | 0, 1 |
+
+State 0 can stay, visit 1 or enter terminal 2. State 1 satisfies `p` and returns to 0.
+The cycle 0,1 witnesses recurring service. Staying in 0 avoids service forever.
+Moving to 2 also avoids service, this time on a finite maximal path.
+A separate terminal state satisfying `p` passes inevitability and fails recurrence.
+
+The [tests](../tools/ci-controller/tests/modal_profiles_test.ts) independently explore paths and return cycles
+from each start on all directed graphs over three states, including loops, with all Boolean valuations.
+Agreement over that domain checks the implementation. It does not establish an alternation lower bound.
+
+A second experiment repeats `0 → 1 → 0` using only `skip`. With identity projection, enabling `serve`
+only from 0 satisfies weak fairness and violates strong fairness. Adding `serve` from 1 to 0 makes
+both fail. Existentially forgetting labels now counts every `skip` as `serve` and both tests pass.
+A constant projection also makes both pass by disabling every counted step.
+These controls use periodic runs. They do not instantiate an actor scheduler or prove fair-path transport.
+
+## Scheduler profile and differential replay
+
+The [scheduler](../models/K7PLScheduler.tla) and [fair profile](../models/TLA03-FairScheduler.cfg)
+keep both fibres ready and disallow suspension, termination and stalls. Each run toggles just
+one program counter and adds the fibre to the persistent service set. Stuttering is allowed.
+Consequently the changed counter identifies the running fibre even after its first service.
+This observation is specific to these actions. In particular it does not repair label erasure in general.
+
+The [replay](../tools/modal/scheduler.ts) checks every state and edge in the pinned TLC dump.
+It rejects missing actions, unexpected labels or inconsistent service history. Each fibre has three
+reachable local states. With both fibres there are nine global states, eighteen run edges and nine
+stutters. A return to counter zero does not reset service history.
+
+For each fibre f, look for a path satisfying `G(f ∉ served)` under the selected fairness assumptions.
+In the original graph each RunStep is continuously enabled and changes the full state.
+Thus weak fairness here requires `GF RunStep(f)`. Compute enabledness before restricting the graph.
+Use the level construction in [Duret-Lutz, §5.4](https://www.lrde.epita.fr/~adl/dl/adl/duret.14.ijccbs.draft.pdf).
+Wait for A, then B, mark a completed round, then reset on the next step. With no requirements
+every level is accepting. The recurrent-visit formula above checks for a path with infinitely many
+completed rounds. First check existence on the whole graph to exclude vacuous success.
+Then search the subgraph avoiding service of each fibre. This restriction is valid for this search
+because it starts at the initial state and service is never withdrawn.
+
+| Assumptions | Fair path exists | Can avoid A forever | Can avoid B forever | TLC on EventuallyEachServed |
+| --- | --- | --- | --- | --- |
+| Both | yes | no | no | holds |
+| A only | yes | no | yes | not run |
+| B only | yes | yes | no | not run |
+| Neither | yes | yes | yes | counterexample |
+
+In modal notation on the product, write `u` for the fibre still unserved, `r` for the accepting level
+and `D` for existential predecessor. On the subgraph induced by `u` the counterexample query is
+`νZ.D(μY.((r ∧ Z) ∨ D Y))`, evaluated from the initially unserved state at level zero.
+The TLA+ property on the original behaviours is `F servedA ∧ F servedB`.
+
+For example, run A once and then stutter forever. B remains ready without service.
+Alternating A and B indefinitely meets both obligations. The negative control below changes only fairness
+in a temporary copy. The registered starvation control instead permits stalls and tests `NoStall`.
+The [unit tests](../tools/ci-controller/tests/modal_scheduler_test.ts) also remove one assumption at a time.
+This bounded comparison covers the scheduler model. A fibre step still needs a correspondence to C4,
+and service of a fibre does not imply service of a particular message.
+
+Run from the root with `TLC_JAR` set to the absolute path of the CI-pinned TLC 1.7.4 jar.
+
+```sh
+set -eu
+printf '%s  %s\n' 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88 "$TLC_JAR" | sha256sum -c -
+tmp=$(mktemp -d)
+cp models/K7PLScheduler.tla models/TLA03-FairScheduler.cfg "$tmp/"
+(
+  cd "$tmp"
+  sed 's/FairPerFibre = TRUE/FairPerFibre = FALSE/' TLA03-FairScheduler.cfg > NoWF.cfg
+  java -cp "$TLC_JAR" tlc2.TLC -workers 1 -config TLA03-FairScheduler.cfg -dump dot,actionlabels fair.dot K7PLScheduler
+  code=0
+  java -cp "$TLC_JAR" tlc2.TLC -workers 1 -config NoWF.cfg -dump dot,actionlabels relaxed.dot K7PLScheduler > relaxed.log || code=$?
+  test "$code" = 13
+  grep -F 'Temporal properties were violated' relaxed.log
+)
+for dump in fair relaxed; do
+  deno run --allow-read="$tmp" tools/modal/scheduler.ts "$tmp/$dump.dot"
+done
+deno test tools/ci-controller/tests/modal_scheduler_test.ts
+```
+
 ## Finite call-graph experiment
 
 The [Deno implementation](../tools/case-study-iii/reachability.ts) takes directed edges as a set. A fact (x,y) joins each base edge (y,z). The naïve loop scans all known facts. The delta loop scans only the previous additions. Both freeze the upper read index before writing. A single append-only pair table suffices, with a separate membership bitmap represented by one byte per pair. This refutes a need for two full physical copies in this algorithm. It does not establish a legal K7PL borrow, grade conversion or aliasing discipline.
@@ -120,10 +223,12 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 ```sh
 (cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
+deno run tools/modal/finite.ts
+deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
 python3 -m unittest scripts.ci.test_specbib_fresh
 ```
 
-At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing experiment tests, the counts above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.
+At `915c6d6` the five modules in the earlier command added 28 audited declarations. For the current declarations, compare the emitted axiom sets with the [exact contract](../proofs/axiom-audit-contract.json). Expect three passing tests per experiment, the observations above and no specification or generator drift. [Causal histories](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies) are a separate L1.1 candidate. The complete CI audit and its evidence links are recorded in the PR.

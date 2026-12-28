@@ -80,14 +80,19 @@ _Review, lines 35–47._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec
 separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.lean) establishes existence,
 [FiniteModal](../proofs/Metatheory/FiniteModal.lean) tests terminal conventions and
 [ActionFairness](../proofs/Metatheory/ActionFairness.lean) proves one implication for a fixed projection.
-Compare a branching request with a single path. Preserve the difference between possible and inevitable service.
-Check whether two labels with the same endpoints can change the fair paths. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
-relates automaton acceptance to parity games. The formula translation in Theorem 1, the alternation
-witness and the LTL and branching-time comparison remain independent work.
+The [finite profiles](calculi-specification-evidence.md#finite-modal-experiment) separate possible,
+inevitable and recurrent service. Erasing labels can change both fairness verdicts.
+Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
+relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
+compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
+one clock unit per step. Theorem 1, the Lean separation argument and the minimum fragment needed
+by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
+checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
+The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
-- [ ] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
+- [x] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
 - [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
 - [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 

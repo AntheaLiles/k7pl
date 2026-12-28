@@ -2221,6 +2221,41 @@
    "url": "https://doi.org/10.1017/S0960129503004110",
    "volume": "14"
   },
+  "carreiroPowerWeak2020": {
+   "date": "2020-01",
+   "doi": "10.1145/3372392",
+   "journaltitle": "ACM Transactions on Computational Logic",
+   "langid": "english",
+   "number": "2",
+   "pages": "15:1--15:47",
+   "persons": {
+    "author": [
+     {
+      "first": "Facundo",
+      "last": "Carreiro",
+      "lineage": ""
+     },
+     {
+      "first": "Alessandro",
+      "last": "Facchini",
+      "lineage": ""
+     },
+     {
+      "first": "Yde",
+      "last": "Venema",
+      "lineage": ""
+     },
+     {
+      "first": "Fabio",
+      "last": "Zanasi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Power of the Weak",
+   "type": "article",
+   "volume": "21"
+  },
   "castellanGeometryCausalityMultitoken2023": {
    "date": "2023-01-09",
    "doi": "10.1145/3571217",
@@ -3338,6 +3373,31 @@
    "url": "https://dl.acm.org/doi/10.1145/3815176",
    "urldate": "2026-08-02",
    "volume": "27"
+  },
+  "emersonSometimesNotNever1986": {
+   "date": "1986",
+   "doi": "10.1145/4904.4999",
+   "journaltitle": "Journal of the ACM",
+   "langid": "english",
+   "number": "1",
+   "pages": "151--178",
+   "persons": {
+    "author": [
+     {
+      "first": "E. Allen",
+      "last": "Emerson",
+      "lineage": ""
+     },
+     {
+      "first": "Joseph Y.",
+      "last": "Halpern",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "“Sometimes” and “Not Never” Revisited: On Branching Versus Linear Time Temporal Logic",
+   "type": "article",
+   "volume": "33"
   },
   "erikssonGradedModalType2025": {
    "date": "2025",
