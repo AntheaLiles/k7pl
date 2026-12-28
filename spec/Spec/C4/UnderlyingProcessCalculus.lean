@@ -92,6 +92,27 @@ Dans $`\tau.a.0+b.0`, le pas silencieux supprime la possibilité de $`b`.
 Le processus $`a.0+b.0` ne peut pas lui répondre en perdant cette possibilité.
 La bisimilarité faible échoue donc à se conserver sous ce choix.
 
+Pour les noms mobiles, le tableau 2 de Milner, Parrow et Walker
+{cite "milnerCalculusMobileProcessesII1992"}[] définit les transitions entre agents.
+Les étiquettes distinguent le silence $`\tau`, l'émission libre $`\overline a b`,
+l'entrée $`a(x)` et l'émission liée $`\overline a(x)`.
+Dans les deux dernières, $`x` lie un nom dans l'agent obtenu.
+En parallèle, ce nom doit être frais pour l'autre composant.
+La communication d'un nom privé étend sa portée aux deux continuations.
+
+La définition 9 et le tableau 3 précisent la bisimulation forte pour ces étiquettes.
+On choisit le même nom lié, frais pour les deux agents comparés.
+Pour l'entrée, une même réponse doit convenir à toutes les valeurs reçues après substitution.
+Pour l'émission liée, on compare les deux continuations avec le nom frais commun.
+
+Les équations (6) et (7) montrent ce que change l'identification de deux noms.
+Notons $`A` l'émission de $`b` sur $`x` et $`B` une entrée sur $`y` dont le résultat est ignoré.
+Si $`x\ne y`, les processus $`A.0\mid B.0` et $`A.B.0+B.A.0` sont fortement bisimilaires.
+Si $`x=y`, le parallèle admet aussi une communication interne que la somme ne peut reproduire.
+L'équivalence forte de la définition 10 exige la bisimilarité après toute substitution de noms.
+Cet exemple distingue donc deux relations dans le calcul avec somme.
+Pour K7PL, le critère de renommage demande de préciser quelles identifications la traduction doit respecter.
+
 Pour {num "def:lts-k7pl"}[], assimiler $`\mathsf{int}` à un silence exige de préciser ce que le profil observe.
 Le regroupement des pas peut produire une infinité de successeurs pour une même observation.
 Pour les noms mobiles, Parrow et ses coauteurs traitent les actions liantes et les conjonctions à support fini
@@ -326,6 +347,29 @@ Ce résultat concerne les réductions sans étiquette. Il ne garantit ni le coû
 Pour K7PL, le choix de $`R_T` doit distinguer les observations requises par le profil.
 Une relation universelle accepterait même des résultats incompatibles dans les deux clauses.
 
+On dit qu'un terme _peut réussir_ lorsqu'une suite finie de réductions, éventuellement vide,
+atteint un état qui signale le succès. On parle de _divergence_ s'il admet une suite infinie de réductions.
+La possibilité de réussir peut coexister avec celle de diverger.
+
+Le lemme 4.3 de Peters et van Glabbeek {cite "petersAnalysingEncodability2015"}[] ajoute au lemme 3.14
+l'accord sur la possibilité de réussir. Cet accord doit valoir entre chaque source et sa traduction
+ainsi qu'entre les termes reliés par $`R_T`. Il vaut alors pour le préordre mixte construit à partir
+de ces paires. Réciproquement, l'accord sur ce préordre donne les deux conditions par restriction.
+
+La variante faible qui suit leur lemme 4.4 ajoute la réflexion de la divergence.
+Si le second terme d'une paire reliée diverge, le premier doit pouvoir diverger.
+Cette exigence porte alors aussi sur $`R_T`. Elle dépasse celle qui compare seulement un terme
+à sa traduction. Pour K7PL, le signal de succès et le traitement des pas administratifs restent à définir.
+
+Leur figure 1 montre la différence. À la source, $`s_1` peut boucler ou atteindre $`s_2`, terminal.
+La traduction envoie $`s_i` sur $`t_i`. À la cible, $`t_1` mène à $`t_3` qui boucle, et $`t_2` est terminal.
+Le préordre cible ajoute à l'identité la paire $`(t_2,t_3)`.
+
+La correspondance faible tient et la traduction reflète la divergence.
+Pour répondre au pas de $`s_1` vers $`s_2`, une simulation reliant $`s_1` à $`t_1` doit pourtant
+relier $`s_2` à $`t_1` ou à $`t_3`. Tous deux peuvent diverger. Aucune de ces deux paires
+ne reflète la divergence. Ce témoin concerne les critères de traduction, sans présumer du cas de K7PL.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.
@@ -333,6 +377,26 @@ Cette définition s'applique séparément aux contextes source et cible.
 L'objectif de préservation et de réflexion s'écrit
 
 $$`P\simeq_S Q\quad\Longleftrightarrow\quad\llbracket P\rrbracket\simeq_C\llbracket Q\rrbracket.`
+
+On fixe les deux relations avant de les comparer. Définir l'équivalence source par celle des images
+rendrait l'énoncé circulaire. Pour deux préordres fixés, le lemme 3.8 de Peters et van Glabbeek
+{cite "petersAnalysingEncodability2015"}[] caractérise la pleine abstraction par une relation transitive
+sur la réunion disjointe. Elle relie chaque terme à son image dans les deux sens.
+Ses restrictions à la source et à la cible doivent retrouver exactement les préordres choisis.
+
+Dans leur figure 2, chaque côté possède trois états. Les deux premiers sont équivalents entre eux
+et le troisième forme une classe à part. La traduction conserve les indices. Seule la cible
+a un pas, du deuxième état au troisième. La pleine abstraction tient pour ces partitions.
+La source ne peut pourtant reproduire le changement de classe.
+
+Leur lemme 4.6 considère deux équivalences et la variante intermédiaire de la définition 3.10.
+Pour chaque état atteint à la cible, la réponse source doit avoir une image reliée à cet état même.
+La variante faible permet encore des réductions à la cible avant la comparaison.
+Avec la variante intermédiaire, la pleine abstraction, la correspondance opérationnelle
+et la bisimulation des réductions par l'équivalence cible reviennent ensemble à exiger
+une relation transitive comme ci-dessus qui soit aussi une bisimulation des chemins finis.
+L'équivalence source est alors elle-même une bisimulation (lemme 4.7).
+Appliquer ce résultat exige de justifier ces hypothèses pour les observations de K7PL.
 
 Le profil doit fixer les observations du succès, de la divergence et des effets, temps compris.
 Un contexte cible qui accède directement à un canal réservé pourrait distinguer deux traductions.
@@ -445,10 +509,15 @@ par niveau, et ce qu'elle exige du système de sortes (un genre de plus pour les
 Un calcul qui n'émet rien doit rendre le canal de temps tel qu'il l'a reçu, et les trois clauses ci-dessus ne le disent
 pas : sans clause pour $`\mathsf{return}\;v`, un `let` dont la première branche est pure laisserait $`t''` sans lien
 avec le journal. Cette clause est
-$`\llbracket \mathsf{return}\;v \rrbracket_{z,t,t'} = \overline{z}\langle \llbracket v \rrbracket \rangle \mid [t \leftrightarrow t']`,
-où $`[t \leftrightarrow t']` est le transfert de la logique linéaire, l'identité de la cible, que la grammaire du
-métalangage ne listait pas ; il disparaît par sa propre réduction, et les éliminations pures traduisent leur sujet puis
-passent $`t` et $`t'` à leur corps inchangés. Le domaine de la simulation est celui de la relation : $`\to` a des
+$`\llbracket \mathsf{return}\;v \rrbracket_{z,t,t'} =
+\overline{z}\langle \llbracket v \rrbracket \rangle \mid [t \leftrightarrow t']`.
+Le lien $`[t \leftrightarrow t']` exprime l'identité de la logique linéaire.
+La grammaire {num "eq:metalangage"}[] ne le liste pas.
+La réduction de ce lien reste à définir pour les sortes du temps.
+La coupure spécialisée et le relais typé sont comparés au §{num "sec:g-sortes-fil"}[].
+Les éliminations pures traduisent leur sujet puis passent $`t` et $`t'` à leur corps inchangés.
+
+Le domaine de la simulation est celui de la relation : $`\to` a des
 schémas pour les formes des blocs ({num "eq:reductions-pures"}[]), ({num "eq:reductions-pures-suite"}[]),
 ({num "eq:reductions-effets"}[]) et ({num "eq:reductions-couche2"}[]), auxquels s'ajoutent ceux de la formule
 ({num "eq:reductions-orientees"}[]) et ({num "eq:reductions-modalites"}[]), proposés ; tous les constructeurs de la

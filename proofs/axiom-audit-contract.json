@@ -865,6 +865,46 @@
       "role": "Peters and van Glabbeek (2015), Lemma 3.14: weak operational correspondence and the mixed preorder"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.3: weak operational correspondence with reachability of success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_divergence_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), weak variant following Lemma 4.4: success and divergence on the mixed relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.graph",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: weak correspondence and reflection on literal translations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.no_reflecting_simulation",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: a required mixed pair violates divergence reflection"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.full_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 3.8: full abstraction for fixed preorders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.combined_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.6: transitive bisimulation with fixed restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.source_bisim",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.7: transfer of bisimulation under full abstraction and operational correspondence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.FigureTwo.separates",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 2: full abstraction without operational correspondence"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"
@@ -907,6 +947,16 @@
       "name": "K7PL.Proofs.Metatheory.SilentChoice.choice_separates",
       "axioms": [],
       "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.distinct",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (6): strong bisimilarity for distinct subjects with unused input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.identified",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (7): identifying subjects enables an unmatched communication"
     },
     {
       "name": "K7PL.Proofs.Metatheory.Wilke.step_iff",

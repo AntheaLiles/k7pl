@@ -64,7 +64,11 @@ _Review, lines 21–33._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gi
 on unlabelled reductions. Instantiating their preorder, reflecting divergence and observing success remain open.
 [The pure return test](calculi-specification-evidence.md#return-and-private-communication) compares
 direct substitution and a private receive. Immediate output distinguishes the initial processes.
-Strong commutation remains open for both readings. Specify typed tests and the fate of the time channel. Compare [replay](../spec/Spec/C4/SystemScale.lean),
+Strong commutation remains open for both readings. Specify typed tests and the fate of the time channel.
+[Milner, Parrow and Walker, II, (6)–(7)](../proofs/Metatheory/NameIdentification.lean)
+separate distinct subjects from identified subjects in the calculus with sum. The target still needs
+its own treatment of binding actions, weak observations and admissible contexts.
+Compare [replay](../spec/Spec/C4/SystemScale.lean),
 [Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/OperationalSemantics.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
 

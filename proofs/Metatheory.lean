@@ -10,9 +10,12 @@ import Metatheory.FiniteModal
 import Metatheory.ActionFairness
 import Metatheory.Tarski
 import Metatheory.OperationalCorrespondence
+import Metatheory.DivergenceWitness
+import Metatheory.FullAbstraction
 import Metatheory.SessionDuality
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
+import Metatheory.NameIdentification
 import Metatheory.Wilke
 import Metatheory.WilkeBasic
 import Metatheory.WilkePaths

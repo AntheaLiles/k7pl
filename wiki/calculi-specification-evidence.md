@@ -28,12 +28,19 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | --- | --- | --- |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
+| [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
 | [Milner, p. 230](https://doi.org/10.1016/0890-5401(89)90070-9), example before Prop. 1.1 | In the closed prefix and choice fragment, `P ≈ τ.P` but `a.0 + b.0` and `τ.a.0 + b.0` are distinguishable. The latter can silently discard the b option. No congruence claim for K7PL. | [SilentChoice.silent_prefix and SilentChoice.choice_separates](../proofs/Metatheory/SilentChoice.lean) |
 | [Tarski, Thm 1](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf), (1)–(4) and (5) | Greatest and least fixed points for a monotone endomap of a complete lattice. | [Tarski.greatest and Tarski.least](../proofs/Metatheory/Tarski.lean) |
 | Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
 | [Lamport §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), immediately after (18) | Eventual permanence implies recurrence on infinite behaviours. | [ActionFairness.eventuallyAlways_infinitelyOften](../proofs/Metatheory/ActionFairness.lean) |
 | Same source, (17), (18) and their consequence | The same action and projection are used in both formulas. This does not select a scheduler. | [ActionFairness.strong_implies_weak](../proofs/Metatheory/ActionFairness.lean) |
 | [Peters and van Glabbeek](https://doi.org/10.4204/EPTCS.190.4), Lemma 3.14 and [Isabelle theory](https://isa-afp.org/browser_info/current/AFP/Encodability_Process_Calculi/OperationalCorrespondence.html) | Both directions for weak operational correspondence with a target preorder that is a correspondence simulation. Unlabelled reduction only. | [OperationalCorrespondence.weak_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
+| [Peters and van Glabbeek, Lemma 4.3](https://arxiv.org/pdf/1508.06711#page=9) | A mixed witness respecting reachable success exists exactly under weak correspondence with the stated target preorder, success sensitivity and respect for success on that preorder. | [OperationalCorrespondence.success_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
+| [Same source, weak variant after Lemma 4.4](https://arxiv.org/pdf/1508.06711#page=11) | Adding divergence reflection on both the translation graph and the target preorder gives the combined mixed witness and conversely. No scheduler fairness is assumed. | [OperationalCorrespondence.success_divergence_iff](../proofs/Metatheory/OperationalCorrespondence.lean) |
+| [Peters and van Glabbeek, Figure 1 and §4.2](https://arxiv.org/pdf/1508.06711#page=10) | The encoding reflects divergence and satisfies weak correspondence. A response to the exit from s1 forces the terminal s2 to be paired with t1 or t3, both divergent. This rules out reflection on the whole mixed simulation. | [DivergenceWitness.graph and no_reflecting_simulation](../proofs/Metatheory/DivergenceWitness.lean) |
+| [Peters and van Glabbeek, Lemma 3.8](https://arxiv.org/pdf/1508.06711#page=6) | Full abstraction for fixed preorders iff a transitive relation contains both directions of the translation graph and restricts exactly to those preorders. | [FullAbstraction.full_iff](../proofs/Metatheory/FullAbstraction.lean) |
+| [Same source, Lemmas 4.6 and 4.7](https://arxiv.org/pdf/1508.06711#page=11) | With equivalences, the middle variant of Def. 3.10 and target bisimulation, the combined criterion characterises a transitive bisimulation. Its restriction yields source bisimulation. No extra path from the target derivative is allowed here. | [FullAbstraction.combined_iff and source_bisim](../proofs/Metatheory/FullAbstraction.lean) |
+| [Same source, Figure 2](https://arxiv.org/pdf/1508.06711#page=12) | Full abstraction holds for the fixed partitions. Only the target can change classes. Operational correspondence fails. | [FullAbstraction.FigureTwo.separates](../proofs/Metatheory/FullAbstraction.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -72,7 +79,7 @@ It supplies neither a solver nor an interpretation of K7PL labels and fairness.
 | Gorla criterion | Status in K7PL | Missing evidence |
 | --- | --- | --- |
 | Compositionality | Partial clauses for return, let, tick and operation | Provide a target context per constructor and free-name set, including all binders and administrative forms. |
-| Name invariance | Open. The value renaming lemma concerns only source syntax. | Define the name policy. Check equality up to renaming for injective substitutions and target equivalence for noninjective ones. Account for the private time channel. |
+| Name invariance | Open. The value renaming lemma concerns only source syntax. Equations (6) and (7) above distinguish renaming from identification in a reference calculus with sum. They do not refute invariance for K7PL. | Define the name policy. Check equality up to renaming for injective substitutions and target equivalence for noninjective ones. Account for the private time channel. |
 | Operational correspondence | C4 sketches the forward direction. Lemma 3.14 above characterizes the weak variant. | Exhibit the target preorder, prove its simulation clauses and relate complete configurations. For each intermediate target derivative, obtain a further path to a related state. Neither direction is verified for K7PL. |
 | Divergence reflection | Open | Exclude spurious infinite administrative execution or exhibit a counterexample. |
 | Success sensitivity | Open | Define and compare reachability of distinguished success. A local return and global success can differ. |
@@ -98,6 +105,48 @@ substitution after a single receive. They give no permission to duplicate a line
 A structural account must explain the difference in immediate observability and deal with an
 unused private output. The experiment omits the time thread, typed contexts and success.
 It settles neither commutation nor any of the five criteria.
+
+### Transfers and observable prefixes
+
+[C4 time threads](../spec/Spec/C4/MetalanguageSortSystem.lean) require an ordered complete journal per level.
+The result-first and journal-first observations matter separately for recovery. Compare delivery synchronised
+with completion against a distinct durable commit after delivery. In the latter case replay must account for
+a crash between the two. Receipt alone does not establish durable storage.
+
+[Wadler, Fig. 2, AxCut](https://www.research.ed.ac.uk/files/18383989/Wadler_2012_Propositions_as_Sessions.pdf)
+eliminates a cut with a link by substitution. [Caires and Pfenning, Prop. 4.2](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=8)
+construct a synchronous mediator by induction on a protocol. The following two readings are K7PL experiments.
+Neither imports a preservation theorem. Ordinary substitution still requires equal sorts.
+
+The [time-thread test](../tools/ci-controller/tests/time_thread_test.ts) explores right-nested sequences
+of one to three unit computations, each a return or a tick at one of two levels. Each private result
+activates the next computation. All interleavings of enabled reductions are explored without stuttering.
+A receiving handler learns the next port from the current event. The oracle uses source positions to
+detect loss, duplication or reordering even when two ticks carry the same payload. Observers see only
+the final result `z` and the level of each receipt. Hidden moves are excluded from the observed trace.
+
+- A specialised cut fuses a forwarding edge and the next edge at a private port of the same level.
+  Unlike ordinary substitution, it may connect a time root to a link. Check confinement under every context.
+- A relay consumes an actual event and offers it unchanged upstream. A candidate mediator needs
+  one input right on the private link and one output right on the upstream port, both at that level.
+  Its input is outside the translated program's receive rule. Type preservation, lifetime of idle relays,
+  latency and progress remain open. No new typing rule is adopted.
+
+For every tested sequence both readings have the same observed prefixes and final traces. At every
+prefix the recorded positions form a prefix of each source word. At all terminal states with listeners,
+all events have arrived. Free trailing transfers can remain. These endpoints are not a termination test.
+
+| Control | Expected trace or failure |
+| --- | --- |
+| One tick at level 0 | Both `z0` and `0z`. The prefix `z` refutes completeness on result delivery. |
+| Level 0 followed by level 1 | Both `01z` and `10z`. Separate level words lose the cross-level order. |
+| Two idle transfers | A cut can compose them. The relay waits for data. The internal steps differ. |
+| Listener disabled | `z` is terminal with an outstanding event. |
+| Return then tick, only equal-sort cuts permitted | The root cannot consume the event behind the private link. |
+
+This compares receive histories on a finite projection. It excludes general operations, failures,
+persistence, elapsed time and typed contexts. À surveiller dans la littérature, a sorted forwarding
+result covering distinct root and link sorts with observable journal prefixes.
 
 ### Transfer questions under literature review
 
@@ -271,13 +320,18 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
+(cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
+(cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
+(cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts
+deno test tools/ci-controller/tests/time_thread_test.ts
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
