@@ -905,6 +905,35 @@
       "role": "Peters and van Glabbeek (2015), Figure 2: full abstraction without operational correspondence"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Lemma 1: Boudol preserves free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_rename",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek (2018), Lemma 1 and consequence: Boudol commutes with name substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.immediate_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Lemma 10: unguarded success before reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.may_iff_of_operational",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Theorem 3: conditional on Lemmas 3 and 11 and Theorem 1"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

@@ -41,6 +41,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Peters and van Glabbeek, Lemma 3.8](https://arxiv.org/pdf/1508.06711#page=6) | Full abstraction for fixed preorders iff a transitive relation contains both directions of the translation graph and restricts exactly to those preorders. | [FullAbstraction.full_iff](../proofs/Metatheory/FullAbstraction.lean) |
 | [Same source, Lemmas 4.6 and 4.7](https://arxiv.org/pdf/1508.06711#page=11) | With equivalences, the middle variant of Def. 3.10 and target bisimulation, the combined criterion characterises a transitive bisimulation. Its restriction yields source bisimulation. No extra path from the target derivative is allowed here. | [FullAbstraction.combined_iff and source_bisim](../proofs/Metatheory/FullAbstraction.lean) |
 | [Same source, Figure 2](https://arxiv.org/pdf/1508.06711#page=12) | Full abstraction holds for the fixed partitions. Only the target can change classes. Operational correspondence fails. | [FullAbstraction.FigureTwo.separates](../proofs/Metatheory/FullAbstraction.lean) |
+| [Van Glabbeek, §3 and Lemma 1](https://arxiv.org/pdf/1802.09182v2#page=3) | Boudol's translation on every constructor of the monadic sum-free calculus. Free names coincide and arbitrary name maps commute with translation, including non-injective maps. | [Boudol.free_iff and encode_rename](../proofs/Metatheory/Boudol.lean) |
+| [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -131,6 +133,47 @@ reading does not rule out other translations.
 | Success sensitivity | Open | Define and compare reachability of distinguished success. A local return and global success can differ. |
 
 These obligations are distinct from preserving typing and from both directions of full abstraction. The weak output congruence used in the join comparison cannot silently stand in for timed replay in C6.
+
+### Reference translation into asynchronous π
+
+[Van Glabbeek, §§3–4](https://arxiv.org/pdf/1802.09182v2) proves all five criteria for Boudol's
+sum-free monadic translation. The target comparison is identity with bound names identified up to
+renaming. [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) uses it as a reference only.
+The translation in Lean embeds free names under each binder with `some` and reserves `none`
+for the innermost binder. Input and restriction therefore extend a substitution without capture.
+
+| Criterion | Published argument | Scope of local verification |
+| --- | --- | --- |
+| Compositionality | Fixed contexts in §3, including guarded continuations on input and output | Recursive clauses for zero, prefixes, parallel, restriction, replication and success. No general context theorem. |
+| Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
+| Operational correspondence | Lemma 3 and Theorem 1 | Open in Lean. In the communication case the sender can proceed after two internal exchanges and the receiver after three. |
+| Divergence reflection | Theorem 2 uses inert reductions | Open in Lean. Finite samples cannot rule out infinite administrative behaviour. |
+| Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success and the conditional final argument only. |
+
+Arity, multiplicity and timing are independent. In an asynchronous untyped term two inputs can
+compete for one message. A common payload type does not prevent that race. In the linear context
+of [Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=7) cut partitions
+resources, while a shared service offers separate sessions. A K7PL finite grade requires evidence
+for successive uses of one resource. Neither two independent channels nor unrestricted replication
+implements that bound by itself. The reference translation assumes symmetric unfolding of replication.
+C4 still needs the target laws for its directed unfolding, time links and atomic joins.
+
+The [finite experiments](../tools/ci-controller/tests/encoding_controls_test.ts) reduce the example
+with one sender and one receiver. They check the three payloads in sequence, the first visible
+success and the common final state. A separate race leaves one of the two clients blocked.
+The names reserved for the handshake are fresh by construction in that experiment only.
+
+Each row below changes the translation on purpose. The tests use syntax with fixed private names,
+identity comparison and a success marker outside prefixes. They reproduce defects to look for when
+the K7PL clauses become executable. A mutant can violate more than one condition.
+
+| Criterion | Fault injected | Observation that rejects it |
+| --- | --- | --- |
+| Composition | Erase both 0 and 0 ∣ 0, distinguish them under the same prefix | Identical holes and free-name sets give different success observations. No fixed context can do this. |
+| Names | Always send on x | Swapping x and y before translation leaves x. Swapping afterwards gives y. |
+| Operational completeness | Keep only unguarded success | One source communication exposes success. Its image before the step is inert and cannot reach the image afterwards. |
+| Divergence reflection | Add a private replicated echo server with a token | From the image of 0 a communication restores the exact state. The same step can repeat indefinitely. |
+| Success sensitivity | Delete success | Immediate success has an inert image with no reachable success. |
 
 ### Return and private communication
 
@@ -367,16 +410,18 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
+(cd proofs && lake env leanchecker --fresh Metatheory.Boudol)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/encoding_controls_test.ts
 deno test tools/ci-controller/tests/process_observations_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts
 deno test tools/ci-controller/tests/time_thread_test.ts

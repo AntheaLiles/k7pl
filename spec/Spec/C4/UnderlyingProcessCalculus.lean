@@ -42,6 +42,46 @@ L'entrée $`a(x).P` lie $`x` dans la continuation. Recevoir $`b` y substitue $`b
 en renommant les lieurs qui le captureraient.
 La communication sur un canal privé peut donc modifier les noms connus du destinataire.
 
+Une congruence est une équivalence que préserve chaque contexte admis.
+Fixons pour comparaison le fragment monadique sans somme de van Glabbeek
+{cite "vanGlabbeekValidity2018"}[] (§3). Les noms appartiennent à un ensemble dénombrable infini.
+Les termes sont construits par inaction, entrée, sortie, parallèle, restriction et réplication.
+Les contextes à un trou proviennent de ces constructeurs en remplaçant un sous-terme par le trou.
+Le choix des noms liés détermine quelles occurrences sont capturées lors de l'insertion.
+
+La congruence structurelle est la plus petite congruence engendrée par les lois suivantes.
+Le parallèle est associatif et commutatif, de neutre $`0`.
+Les restrictions commutent entre elles et $`(\nu a)0\equiv 0`.
+On renomme les lieurs avec des noms frais.
+Pour $`a` absent des noms libres de $`P`, on a
+$`(\nu a)(P\mid Q)\equiv P\mid(\nu a)Q`.
+Enfin $`!P\equiv P\mid !P` dans ce calcul de référence.
+Le dépliage orienté envisagé pour K7PL demande une justification distincte.
+
+La réduction synchronise $`\overline a b.P` et $`a(x).Q` en $`P\mid Q[b/x]` sans capture.
+Elle est close par parallèle, restriction et congruence structurelle.
+Le fragment asynchrone borne les sorties à $`\overline a b.0`.
+Une sortie seule ne réserve donc aucun droit exclusif sur son canal.
+
+La traduction de Boudol rapportée au même paragraphe conserve l'inaction, le parallèle,
+la restriction et la réplication. Elle introduit deux noms auxiliaires frais et distincts
+$`u,v` pour les préfixes. En notant $`B` cette traduction et en omettant les continuations nulles,
+
+$$`B(\overline x y.P)=(\nu u)(\overline x u\mid u(v).(\overline v y\mid B(P)))`
+
+$$`B(x(z).Q)=x(u).(\nu v)(\overline u v\mid v(z).B(Q)).`
+
+Dans le cas de communication du lemme 3, trois échanges transmettent successivement $`u`, $`v` et $`y`.
+Après le deuxième, la continuation de l'émetteur peut déjà agir.
+Le récepteur attend encore la charge. Cet état intermédiaire compte pour les tests qui observent les pas.
+
+Le typage polymorphe borne les usages admis par le contexte.
+Dans la discipline de Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[],
+la coupure répartit le contexte linéaire et le service partagé ouvre des sessions distinctes.
+Deux clients d'un service ne reçoivent pas chacun le même droit linéaire.
+Pour K7PL, deux usages successifs d'une ressource de couche 1 exigent de transmettre sa continuation.
+Ni l'arité du canal ni l'asynchronie n'établissent cette discipline.
+
 Pour comparer les observations, prenons le fragment asynchrone sans somme de Fournet et Gonthier
 {cite "fournetReflexiveCHAMJoincalculus1996"}[].
 On note $`P\downarrow_a` la présence d'une émission disponible sur le nom libre $`a`.
