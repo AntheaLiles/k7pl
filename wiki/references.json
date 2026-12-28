@@ -8757,6 +8757,25 @@
    "urldate": "2026-08-27",
    "version": "2"
   },
+  "vanGlabbeekValidity2018": {
+   "date": "2018-04-26",
+   "eprint": "1802.09182v2",
+   "eprinttype": "arxiv",
+   "howpublished": "arXiv, version 2",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Rob J.",
+      "last": "van Glabbeek",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "On the Validity of Encodings of the Synchronous in the Asynchronous π-calculus",
+   "type": "misc",
+   "url": "https://arxiv.org/pdf/1802.09182v2"
+  },
   "vanderrestHeftyAlgebrasModular2025": {
    "date": "2025",
    "doi": "10.1017/S0956796825100142",

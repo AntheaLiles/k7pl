@@ -72,8 +72,10 @@ compare a specialised cut with a relay on finite words. The journal and commitme
 divergence on a mixed witness. [Full abstraction](../proofs/Metatheory/FullAbstraction.lean)
 requires independent observational relations and does not imply operational correspondence.
 [Milner, Parrow and Walker, II, (6)–(7)](../proofs/Metatheory/NameIdentification.lean)
-separate distinct subjects from identified subjects in the calculus with sum. The target still needs
-its own treatment of binding actions, weak observations and admissible contexts.
+separate distinct subjects from identified subjects in the calculus with sum. The [reference calculus](calculi-specification-evidence.md#reference-translation-into-asynchronous-π)
+fixes its names, scope, monadic communication, structural laws and observers in C4. The definition
+item covers the reference notions. K7PL still needs binding actions, a choice of admissible typed
+contexts and proof that its own relations are congruences.
 [Five observations](calculi-specification-evidence.md#five-observations-in-c4) separate [replay](../spec/Spec/C4/SystemScale.lean),
 [Nerode observations](../spec/Spec/C4/LocalScale.lean), [polymorphic tests](../spec/Spec/C4/UnderlyingProcessCalculus.lean),
 [session worlds](../spec/Spec/C4/MetalanguageSortSystem.lean) and bisimilarity on their own domains.
@@ -81,7 +83,7 @@ The comparison identifies missing transfers. Conditional and closure-sensitive E
 Actual closure on both sides remains a separate progress obligation.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
-- [ ] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
+- [x] Define names, restriction, communication, observation, barbs, contexts, congruence, LTS and weak bisimulation.
 - [x] State Gorla's criteria and assess compositionality, name invariance, operational correspondence, divergence reflection and success sensitivity separately. Assessment only. All five criteria remain to be established for the K7PL translation.
 - [x] Classify each property of the K7PL→π translation as proved, conditional, partial or open; do not call a construction an “encoding” if it fails the criteria.
 - [x] Reconcile the five notions of equality/equivalence used in the text: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation and bisimilarity.
