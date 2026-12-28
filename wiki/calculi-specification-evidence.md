@@ -45,7 +45,14 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12 | Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler. | Open |
 | [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10 | Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence. | Open |
 | [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
-| [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thms 1 and 3 | Formula to alternating automaton, then acceptance to winning strategy on a pointed Kripke structure. | Open |
+| [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1 | Construct an equivalent alternating automaton for a modal formula. | Open |
+| [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
+
+The two directions compare run trees with strategy trees. Child indices keep occurrences distinct.
+The forward direction discards moves outside the game graph and retains every required response.
+At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
+must be even. The proof assumes neither a positional strategy nor a total transition relation.
+It supplies neither a solver nor an interpretation of K7PL labels and fairness.
 
 ## Translation criteria
 
@@ -111,7 +118,8 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.Wilke)
+(cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
