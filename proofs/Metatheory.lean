@@ -23,6 +23,7 @@ import Metatheory.FireTriangle
 import Metatheory.Handlers
 import Metatheory.Metasubstitution
 import Metatheory.LinearSubstitution
+import Metatheory.PatternBranch
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner

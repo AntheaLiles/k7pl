@@ -456,7 +456,7 @@ l'analyse de couverture, ni la définition sémantique du motif, ni la preuve de
 
 ::::listing (label := "lst:motif-jonction")
 :::caption
-Un motif de jonction, dont la couverture des combinaisons de messages se vérifie statiquement
+Deux clauses alternatives dont la couverture reste à vérifier sur le domaine déclaré
 :::
 
 ```
@@ -471,6 +471,39 @@ simultanément le résultat et l'échéance, il faudrait une seule clause conjon
 sur les identifiants si les deux messages doivent concerner la même demande. La couverture d'un
 domaine de charges et l'unicité d'un choix dans une boîte sont des questions distinctes. Elles
 dépendent du prédicat d'appariement et de la politique de sélection.
+
+_Appariement d'une clause._ Pour chaque position $`s` de la clause, fixons un canal $`a_s` et un motif typé $`p_s`.
+Soit $`F(p,v)` la relation des substitutions admises par le filtrage de la valeur $`v` contre $`p`.
+Un choix est une injection des positions vers les identités présentes dans la boîte.
+Il respecte les canaux et les types si chaque occurrence choisie vient de $`a_s` et porte une charge $`v_s`
+du type attendu à cette position.
+Sous ces conditions, la clause accepte le choix avec la substitution $`\sigma` si et seulement si
+$`\sigma=\biguplus_s\sigma_s` pour des $`\sigma_s\in F(p_s,v_s)` et si sa garde vaut vrai sous $`\sigma`.
+Cette formulation suppose des lieurs disjoints et une garde pure totale.
+Comparer deux clés par une garde conserve cette restriction. Répéter un lieur exigerait une règle d'égalité.
+La définition est paramétrée par le filtrage. Elle ne décide pas la sélection entre les choix admis.
+
+_Prédicat d'appariement sur un fragment fermé._ La comparaison suivante est propre à K7PL.
+Une occurrence a une identité unique dans la boîte $`B`, un canal, une clé de demande et une charge typée.
+Prenons $`r=(i,R,k,b)` et $`t=(j,T,l,d)` sur les canaux résultat et échéance, avec deux charges booléennes.
+La clause $`c` attend le résultat $`b=c` et porte une garde pure totale $`g_c`.
+Pour ces formes, définissons le prédicat
+$`M_c(B,r,t)\iff r\in B\land t\in B\land i\ne j\land k=l\land b=c\land g_c(k,b,d)`.
+Toute autre forme échoue. Le succès lie le message entier à $`r`, la clé à $`k` et le retard à $`d`.
+Ces trois variables sont distinctes. Le corps reçoit cette substitution après sélection du couple.
+L'échec laisse la boîte intacte. Une absence de couple aujourd'hui peut cesser après une arrivée.
+
+Avec les deux clauses booléennes et leurs gardes toujours vraies, chaque couple de même clé a une unique clause.
+Supprimer le cas faux laisse un trou. Ajouter un cas vrai sans retard recouvre une partie du cas vrai.
+À clé égale, deux résultats vrais et une échéance donnent deux couples, même avec la partition initiale.
+Le premier couple rencontré dépend du parcours. Le minimum des paires $`(i,j)` requiert un ordre total stable.
+Cette seconde voie doit justifier le coût de sélection et la stabilité des identités après reprise.
+Aucune des deux ne garantit l'absence de famine.
+
+La réaction visée retire ensemble les deux identités choisies. Deux retraits disjoints laissent le même résidu
+dans les deux ordres, à contenu initial fixé et sans réinsertion.
+Si chacun inscrit sa clé, les journaux $`01` et $`10` restent distincts.
+Le déterminisme du journal complet exige donc davantage que le déterminisme du filtrage.
 
 Une réalisation qui utilise une file en mémoire partagée doit respecter le modèle mémoire choisi. Les tailles des lignes
 de cache et les mesures prises pour limiter le faux partage dépendent de la cible ; séparer les curseurs de production
@@ -517,7 +550,7 @@ preuve de raffinement.
 :::
 
 :::note
-_Obligation ouverte._ Formaliser le prédicat d'appariement (types, motifs, charges et gardes), la sélection des messages
+_Obligation ouverte._ Étendre le prédicat aux types, motifs, charges et gardes du langage, puis formaliser la sélection
 et la transition qui les consomme ensemble sans double consommation. La propriété sémantique ne démontre ni l'atomicité
 d'une réalisation ni son absence de verrou.
 :::

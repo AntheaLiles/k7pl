@@ -39,6 +39,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Piróg et al., §1, equation (1) and counterexample](https://maciejpirog.github.io/papers/scopes.pdf#page=2) | Ordered finite lists. Choice commutes with bind, first success need not. No transfer to costs. | [Handlers.choice_bind, once_choice, once_not_algebraic](../proofs/Metatheory/Handlers.lean) |
 | [Fiore and Szamozvancev, §3.6, steps 1–5](https://arxiv.org/pdf/2201.03504#page=15) | Move the global variable under a binder and instantiate both templates. One example with natural numbers, no general hygiene theorem. | [Metasubstitution.weakened_body, worked_example](../proofs/Metatheory/Metasubstitution.lean) |
 | [Dominici et al., Fig. 2 and §2](https://arxiv.org/pdf/1211.4097) and [Ehrhard and Regnier, introduction and p. 9](https://doi.org/10.1016/S0304-3975(03)00392-X) | Singleton linear bags and the derivative of x (x y). Two distinct application rules. | [LinearSubstitution.two_positions, self_composition](../proofs/Metatheory/LinearSubstitution.lean) |
+| [Jay and Kesner, §§2–3, Example 3.2](https://opus.lib.uts.edu.au/bitstream/10453/11805/1/2008007865.pdf) | Test True against True, False and a free variable. Failure yields identity. Waiting gives no result. | [PatternBranch.true_case, false_case, waiting_match](../proofs/Metatheory/PatternBranch.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -178,6 +179,29 @@ Reducing four products and one addition to three products presupposes exact comm
 A budget of three rejects the direct computation and admits the factored one.
 No claim about machine latency, floating point, alias safety, parallel scheduling or durable effects follows.
 Watch for a compositional treatment combining differential application, ordered effects and partial budgets.
+
+## Pattern matching and occurrence selection
+
+[C5](../spec/Spec/C5/UniversalSExpressions.lean) separates filtering, whole-value capture and synchronisation.
+Jay and Kesner's 2009 account of Jay (2004) is the source for that earlier attribution.
+Their [2006 paper](https://link.springer.com/chapter/10.1007/11693024_8) allows computed patterns.
+The Lean example transcribes the conditional and a waiting case. Their Theorem 3.1 concerns pure pattern reduction.
+[Ma and Maranget](https://lmcs.episciences.org/770/pdf) add payload patterns to joins.
+Neither result chooses a K7PL mailbox occurrence or gives a right to use a captured value twice.
+
+[C4](../spec/Spec/C4/SystemScale.lean) gives a relation parameterised by payload matching and a closed instance.
+The [executable comparison](../tools/ci-controller/tests/pattern_selection_test.ts) checks two request keys,
+two payload bits and both result clauses. Of sixteen ordered input pairs, eight share a key.
+Each of those eight has one substitution. The others have none. Removing a clause or adding a narrower
+overlapping guard breaks coverage or uniqueness respectively. The whole-result binding shares its occurrence.
+The test assumes a fixed immutable snapshot, unique identifiers and pure guards.
+
+[Competing tuples](../proofs/Metatheory/ProcessBoundaries.lean) survive exhaustive coverage.
+Picking the first tuple changes with traversal order. A lexicographic minimum is invariant under the tested
+permutation but needs stable identifiers and a global comparison. Fairness is a separate property.
+Two independent removals rejoin at the empty mailbox. Journals 01 and 10 do not rejoin under exact equality.
+No K7PL selection policy, global confluence, linear capture typing or atomic implementation follows.
+The general payload relation, undecided guards and refinement of removal remain open.
 
 ## Expansion order and demand
 
@@ -781,7 +805,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -792,6 +816,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.LinearSubstitution)
+(cd proofs && lake env leanchecker --fresh Metatheory.PatternBranch)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -808,6 +833,7 @@ deno test tools/ci-controller/tests/graded_contexts_test.ts
 deno test tools/ci-controller/tests/scoped_transformers_test.ts
 deno test tools/ci-controller/tests/expansion_inputs_test.ts
 deno test tools/ci-controller/tests/resource_differential_test.ts
+deno test tools/ci-controller/tests/pattern_selection_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
