@@ -140,10 +140,11 @@ séparément. Le cas de l'élimination de l'arène reste à écrire, et H1 en d�
 s'appuyer sur ce bloc tant qu'il manque.
 :::
 ::::
-Ce que les arènes viennent de faire pour l'acteur, la mémoire physique le fait sur sept niveaux, et c'est ici que cela
-se dit, puisque la section précédente vient d'en poser le cas principal. Cette hiérarchie instancie l'exigence
-d'effacement que le chapitre 3 (§{num "sec:c3-le-systeme-gradue"}[]) pose pour les grades ; aucun de ses niveaux ne
-s'appuie sur un ramasse-miettes ou un comptage de références atomique.
+La hiérarchie suivante décline l'objectif d'effacement des grades (§{num "sec:c3-le-systeme-gradue"}[]).
+K7PL vise la sûreté mémoire sans ramasse-miettes ni comptage de références, même local et non atomique.
+Pour chaque niveau, la preuve doit préciser qui peut réutiliser le stockage et à quel moment.
+En particulier, l'immuabilité du graphe canonique interdit sa mutation sans établir la fin de ses lectures.
+Une rotation du journal doit préserver les objets encore accessibles depuis un message ou un état de reprise.
 
 ::::k7table (label := "tab:memoire") (align := "lZ{0.69}Z{1.31}ll")
 :::caption

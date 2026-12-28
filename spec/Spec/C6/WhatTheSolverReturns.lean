@@ -343,15 +343,21 @@ fonctionnel distinct connu à la compilation, et chaque copie décrémente le m�
 instances de types. Au-delà du budget, ses arguments fonctionnels sont défonctionnalisés en étiquettes, et la fonction
 choisit par un `case` sur cet ensemble clos, fixé à la compilation.
 
-Deux mécanismes de cette phase ont un compte rendu attesté. Les opérations d'effet et leurs gestionnaires compilent par
-le style à _passage de capacités_ combiné au passage de continuations itéré, l'idiome que ce document possède déjà : une
-capacité de couche 1 étant un canal linéaire. La technique est générale : elle engendre du code dans tout langage à
-fonctions de première classe, sans hypothèse sur la cible, avec des accélérations mesurées sur les langages existants à
-gestionnaires ou à opérateurs de contrôle {cite "xieGeneralizedEvidencePassing2021"}[]. Le comptage de références, que
-la couche 1 emploie là où le partage est gradué, n'est pas davantage un expédient d'implantation à côté de la théorie.
-La relation entre la correction du typage linéaire et celle d'une interprétation par comptage de références est établie
-au niveau d'abstraction exact dont un abaissement a besoin : assez bas pour exprimer le partage et la copie, assez haut
-pour ne rien dire de la disposition mémoire {cite "reinkingPerceusGarbageFree2021"}[].
+K7PL vise la compilation des gestionnaires par passage de capacités et passage de continuations itéré.
+La cible de portabilité couvre les langages à fonctions de première classe.
+Xie et Leijen passent par le contrôle délimité, le passage de témoins et une traduction monadique
+{cite "xieGeneralizedEvidencePassing2021"}[].
+Leurs mesures comparent des implantations précises. Le transfert à K7PL demande de relier les témoins aux capacités,
+de préserver les usages linéaires et l'ordre des effets, puis de mesurer les coûts sur chaque cible.
+
+Perceus formalise le comptage de références dans un calcul de ressources linéaire
+{cite "reinkingPerceusGarbageFree2021"}[].
+La linéarité du calcul de référence est donc compatible avec un mécanisme que K7PL exclut.
+La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de références.
+Un grade borne des usages. Il ne recense pas les pointeurs encore vivants.
+L'abaissement doit justifier la fin de chaque emprunt et le transfert des droits avant toute réutilisation.
+Un message en transit ou un état restaurable peut maintenir un accès après la dernière lecture locale.
+La preuve doit donc couvrir aussi la défaillance du destinataire et la reprise.
 
 Une difficulté propre à ce document doit être ajoutée ici, et elle vient de son choix de fondation plutôt que de sa mise
 en œuvre. La théorie quantitative des types marque le jugement d'un indicateur binaire (effacé ou présent) de sorte que
