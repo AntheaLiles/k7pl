@@ -171,6 +171,24 @@ Les choix binaires utilisent une somme et les messages un produit.
 La cible exprime ainsi la dualité des extrémités sans constructeur primitif de dualité.
 Le lemme compare les types. La simulation de l'échange exige aussi une traduction des termes.
 
+Considérons le protocole de GV $`S = {!}\mathbf{1}.(\mathbf{End}\oplus {!}\mathbf{1}.\mathbf{End})`.
+Le signe d'envoi de GV se distingue ici de l'exponentielle de Girard {cite "girardLinearLogic1987"}[].
+L'émetteur envoie l'unité, choisit la gauche et ferme, ou choisit la droite et envoie encore une unité avant de fermer.
+Le destinataire consomme la première unité dans les deux cas et la seconde dans la seule branche droite.
+
+Appliquons les définitions de Jacobs {cite "jacobsSelfDualDistillationSession2022"}[].
+Pour envoyer $`v` sur $`c`, le terme $`\mathsf{fork}(\lambda d.\,c\,(d,v))` remet au pair la continuation duale.
+Pour choisir à gauche sur $`k`, il devient $`\mathsf{fork}(\lambda e.\,k\,(\mathsf{inL}\;e))`.
+À droite, l'injection change et la continuation impose le second envoi.
+Réception, offre et fermeture appliquent chacune une barrière à l'unité.
+Le type du résultat distingue la paire, la somme et l'unité.
+
+Dans la lecture graduée de cet exemple, chaque extrémité a une demande de un.
+Deux envois successifs à droite consomment des extrémités distinctes obtenues par continuation.
+Additionner les demandes des deux branches compterait deux fois un choix exclusif.
+La règle {sc}[Send] de {num "eq:regles-couche2"}[] concerne une boîte aux lettres.
+Passer du terme de GV au jugement effectif sur les canaux exige des règles pour ces continuations.
+
 Honda introduit les types de session {cite "hondaTypesDyadicInteraction1993"}[].
 Honda, Vasconcelos et Kubo {cite "hondaLanguagePrimitives1998"}[] distinguent quatre réductions.
 `Link` ouvre une session sur un canal privé, `Com` transmet des données et `Label` choisit une branche.

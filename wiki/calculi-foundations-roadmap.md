@@ -152,14 +152,15 @@ abstraction theorem, an interpretation of effects and a proof relating causal or
 
 ### Linear logic and linear λ-calculus — constitutive
 
-_Review, lines 65–77._ [C3](../spec/Spec/C3/GradedSystem.lean) cites Girard and limits the inference to graded usage.
-[The binary duality lemma](../proofs/Metatheory/SessionDuality.lean) covers types.
-Trace one term through send, choice and cut, then account for the unused branch and the continuation.
-The C5 lineage and the term-level proof remain outstanding.
+_Review, lines 65–77._ [C2](../spec/Spec/C2/ExponentialComonadAndFragments.lean) separates full completeness
+from process observations. [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) tracks contraction in expansion.
+[Grade-one example](calculi-specification-evidence.md#linear-channels-as-functions) with both branches,
+a synchronous cut and local typing proofs in the reference calculus. The effective K7PL translation,
+preservation and the treatment of delegation remain open.
 
 - [x] Cite Girard in Chapter 3.
-- [ ] Extend the historical anchor and caveats from Chapter 2 to the other poles; cite Girard in Chapter 5.
-- [ ] **Required demonstration:** a complete propositions-as-sessions example and translation of a term/session in the graded linear fragment.
+- [x] Extend the historical anchor and caveats from Chapter 2 to the other poles; cite Girard in Chapter 5.
+- [x] **Required demonstration:** a complete propositions-as-sessions example and translation of a term/session in the graded linear fragment.
 
 ### Graded λ-calculus, coeffects and modes — constitutive
 

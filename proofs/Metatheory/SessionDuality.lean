@@ -47,16 +47,17 @@ def views : Session → Ty × Ty
 
 def encode (s : Session) : Ty := (views s).1
 
+theorem views_dual (s : Session) : views (dual s) = (views s).swap := by
+  induction s <;> simp only [dual, views, *, Prod.swap]
+
 /-- §4, p. 23:10. Reversing the arrow is equivalent to translating the dual protocol. -/
 theorem encode_dual_iff (s : Session) (a b : Ty) :
     encode s = .arrow a b ↔ encode (dual s) = .arrow b a := by
-  have swap : ∀ t, views (dual t) = (views t).swap := by
-    intro t
-    induction t <;> simp only [dual, views, *, Prod.swap]
   unfold encode
-  rw [swap]
+  rw [views_dual]
   cases s <;> simp only [views, Prod.swap, Ty.arrow.injEq, and_comm]
 
 end K7PL.Proofs.Metatheory.SessionDuality
 
+#print axioms K7PL.Proofs.Metatheory.SessionDuality.views_dual
 #print axioms K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff

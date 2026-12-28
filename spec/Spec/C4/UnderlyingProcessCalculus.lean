@@ -89,6 +89,22 @@ Deux clients d'un service ne reçoivent pas chacun le même droit linéaire.
 Pour K7PL, deux usages successifs d'une ressource de couche 1 exigent de transmettre sa continuation.
 Ni l'arité du canal ni l'asynchronie n'établissent cette discipline.
 
+La coupure de Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[] fournit un témoin synchrone.
+Prenons $`A = 1 \otimes (1 \oplus (1 \otimes 1))`.
+Ici, le tenseur transmet un canal frais de type unité, là où l'exemple de GV transmet une valeur unité.
+Pour abréger, $`E(P) = (\nu y)\overline{x}\langle y\rangle.(0 \mid P)` choisit à chaque emploi un nom frais.
+Le fournisseur offre $`x:A` par $`E(x.\mathsf{inl}\mathbin{;}0)` ou par $`E(x.\mathsf{inr}\mathbin{;}E(0))`.
+Le client $`x(u).x.\mathsf{case}(0,x(v).0)` utilise $`x:A` et offre $`z:1`.
+
+À droite du jugement, l'unité type le processus inactif, la somme choisit une branche et le tenseur sépare les offres.
+À gauche, l'unité autorise la fin du canal reçu et chaque branche consomme la suite du protocole.
+La coupure restreint $`x` et compose les deux processus en parallèle.
+La première synchronisation extrude le nom frais, la seconde choisit la branche.
+Seule la droite exige une troisième synchronisation.
+Dans les deux cas, il reste des processus inactifs sous restrictions.
+Ces pas concernent le calcul publié, où la fin ne requiert aucun échange.
+La simulation asynchrone et l'observation des deux fermetures restent à établir pour K7PL.
+
 Pour comparer les observations, prenons le fragment asynchrone sans somme de Fournet et Gonthier
 {cite "fournetReflexiveCHAMJoincalculus1996"}[].
 On note $`P\downarrow_a` la présence d'une émission disponible sur le nom libre $`a`.

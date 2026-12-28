@@ -63,6 +63,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf), Thms 5.3, 5.6 and 5.8 | Subject reduction follows from the process step simulation. Progress requires closed contexts, a live process and result type 1. | Open |
 | [Caires and Pérez, Thms 3.2 and 3.3](https://ir.cwi.nl/pub/25748/25748.pdf) | Preservation and progress have different premises. Progress needs an empty linear context and an exposed action. Compare abort with timeout and controlled transfer only after specifying the mailbox steps. | Open |
 | [Jacobs, §4, pp. 23:8–23:10](https://julesjacobs.com/pdf/lambdabar.pdf), unnumbered fork lemma | Finite binary GV protocols. Reversing the arrow corresponds exactly to translating the dual. No process step or temporal modality is covered. | [SessionDuality.encode_dual_iff](../proofs/Metatheory/SessionDuality.lean) |
+| [Jacobs, §3 Fig. 1 and §4, pp. 23:9–10](https://julesjacobs.com/pdf/lambdabar.pdf#page=9) | Linear target typing of the channel abbreviations. The helper views_dual factors out the existing proof. No configuration semantics. | [SessionDuality.Macros](../proofs/Metatheory/SessionMacros.lean), fork_typed, send_typed, tellL_typed, tellR_typed, receive_typed, ask_typed, close_typed. |
 | [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12 | Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler. | Open |
 | [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10 | Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence. | Open |
 | [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
@@ -87,6 +88,42 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Linear channels as functions
+
+[Jacobs, §4](https://julesjacobs.com/pdf/lambdabar.pdf#page=9) gives local abbreviations.
+[C3](../spec/Spec/C3/ValueConstraints.lean) instantiates them at `!1.(End ⊕ !1.End)`.
+This worked example is a K7PL comparison. Write `E = 1 ⊸ 1` and `R = 1 ⊸ (E × 1)`.
+The receiver after the first message has type `O = 1 ⊸ (E + R)`.
+The sender has type `(O × 1) ⊸ 1` before the first send and `(E + R) ⊸ 1` afterwards.
+
+- Sender on c, left path: `close(tellL(send(c,())))`.
+- Sender on c, right path: `close(send(tellR(send(c,())),()))`.
+- Receiver on p: `let (k,()) = receive(p) in match ask(k) with inL(e) ⇒ close(e) | inR(r) ⇒ let (e,()) = receive(r) in close(e)`.
+- Connect the sender abstraction to the receiver by `p = forkGV(sender)`.
+  The fork rule reverses its input barrier. Send consumes c and passes the peer's fresh continuation
+  alongside the payload. Selection uses another messenger with exactly one injection.
+  Receive, ask and close each apply their endpoint to unit. No branch copies the original endpoint.
+
+[Lean](../proofs/Metatheory/SessionMacros.lean) uses named contexts with exchange and disjoint concatenation.
+Send is open on its two inputs. The choice terms are closed. The simultaneous encoding swaps under duality.
+The typing proofs are local. The [executable instance](../tools/ci-controller/tests/linear_session_test.ts)
+uses paired single-use functions, with separate runs for both labels. The right branch requires one more
+barrier pair. Both runs close both ends, consume every port and reject reuse of the first sender.
+
+[Caires and Pfenning, Figs. 1–2](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=5)
+give the separate synchronous derivation in [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean).
+For `1 ⊗ (1 ⊕ (1 ⊗ 1))` apply 1R twice then tensor right for the inner send,
+or 1R alone for the short branch. Choose by sum right, then tensor right with a fresh unit channel.
+The client starts from 1R for z, adds terminal channels by 1L and eliminates the inner tensor
+on the long path. Sum left and outer tensor left leave just x. Cut removes x.
+The bound output synchronises with the input, then the label selects exactly one branch.
+On the right the last bound output meets one more input. No live prefix remains.
+A terminal channel in this derivation is distinct from a GV unit payload and from a K7PL close event.
+
+This covers a worked example at grade one, not a derivation in the effective kernel.
+No local proof implies simulation, session preservation, locality with delegation, fairness or
+equality of journals. K7PL must also connect the two closure contracts and the two asynchronous steps.
 
 ## Graded substitution and modes
 
@@ -569,7 +606,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -580,6 +617,8 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
 (cd proofs && lake env leanchecker --fresh Metatheory.GradedSubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
+(cd proofs && lake env leanchecker --fresh Metatheory.SessionDuality)
+(cd proofs && lake env leanchecker --fresh Metatheory.SessionMacros)
 (cd proofs && lake env leanchecker --fresh Metatheory.ParametricSecurity)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
@@ -588,6 +627,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/graded_contexts_test.ts
+deno test tools/ci-controller/tests/linear_session_test.ts
 deno test tools/ci-controller/tests/cbpv_capture_test.ts
 deno test tools/ci-controller/tests/parametric_observations_test.ts
 deno test tools/ci-controller/tests/lambda_observations_test.ts
