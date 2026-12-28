@@ -1285,6 +1285,30 @@
    "urldate": "2025-05-19",
    "volume": "9"
   },
+  "bagrelDestinationCoq2025": {
+   "date": "2025-04-01",
+   "doi": "10.5281/zenodo.14982363",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Thomas",
+      "last": "Bagrel",
+      "lineage": ""
+     },
+     {
+      "first": "Arnaud",
+      "last": "Spiwack",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Zenodo",
+   "title": "Destination calculus: Progress and Preservation proofs using Coq proof assistant",
+   "type": "misc",
+   "url": "https://zenodo.org/records/14982363",
+   "version": "1.1.0"
+  },
   "bancilhonRamakrishnan1986": {
    "booktitle": "Proceedings of the 1986 ACM SIGMOD International Conference on Management of Data",
    "date": "1986",
@@ -1308,6 +1332,27 @@
    "publisher": "ACM",
    "title": "An Amateur's Introduction to Recursive Query Processing Strategies",
    "type": "inproceedings"
+  },
+  "barendregtGeneralized1991": {
+   "date": "1991-04",
+   "doi": "10.1017/S0956796800020025",
+   "journaltitle": "Journal of Functional Programming",
+   "langid": "english",
+   "number": "2",
+   "pages": "125--154",
+   "persons": {
+    "author": [
+     {
+      "first": "Henk",
+      "last": "Barendregt",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Introduction to generalized type systems",
+   "type": "article",
+   "url": "https://doi.org/10.1017/S0956796800020025",
+   "volume": "1"
   },
   "bauerProgrammingEffects2015": {
    "date": "2015-01",
@@ -3037,6 +3082,37 @@
    "urldate": "2026-08-19",
    "volume": "Volume 16, Issue 1"
   },
+  "cousineauCategoricalAbstractMachine1987": {
+   "date": "1987-04",
+   "doi": "10.1016/0167-6423(87)90020-7",
+   "journaltitle": "Science of Computer Programming",
+   "langid": "english",
+   "number": "2",
+   "pages": "173--202",
+   "persons": {
+    "author": [
+     {
+      "first": "G.",
+      "last": "Cousineau",
+      "lineage": ""
+     },
+     {
+      "first": "P.-L.",
+      "last": "Curien",
+      "lineage": ""
+     },
+     {
+      "first": "M.",
+      "last": "Mauny",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The categorical abstract machine",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/0167642387900207",
+   "volume": "8"
+  },
   "curienDualityComputation2000": {
    "booktitle": "ICFP 2000",
    "date": "2000",
@@ -3059,6 +3135,44 @@
    "title": "The Duality of Computation",
    "type": "inproceedings",
    "url": "https://pauillac.inria.fr/~herbelin/publis/icfp-CuHer00-duality%2Berrata.pdf"
+  },
+  "curienSemanticsSyntax2022": {
+   "date": "2022-04",
+   "howpublished": "Author manuscript, IRIF",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Pierre-Louis",
+      "last": "Curien",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Semantics and syntax, between computer science and mathematics",
+   "type": "misc",
+   "url": "https://curien.galene.org/papers/French-school-PLC.pdf"
+  },
+  "curryGrundlagen1930": {
+   "date": "1930-07",
+   "doi": "10.2307/2370619",
+   "journaltitle": "American Journal of Mathematics",
+   "langid": "german",
+   "number": "3",
+   "pages": "509--536",
+   "persons": {
+    "author": [
+     {
+      "first": "H. B.",
+      "last": "Curry",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Grundlagen der Kombinatorischen Logik",
+   "type": "article",
+   "url": "https://www.jstor.org/stable/2370619",
+   "volume": "52"
   },
   "cutlerDenotationalRecurrenceExtraction2020": {
    "date": "2020-08-02",
@@ -4032,6 +4146,44 @@
    },
    "title": "Parsing Expression Grammars: A Recognition-Based Syntactic Foundation",
    "type": "article"
+  },
+  "fosterLensCombinators2007": {
+   "date": "2007",
+   "journaltitle": "ACM Transactions on Programming Languages and Systems",
+   "langid": "english",
+   "note": "Author version, publication details left as placeholders in the PDF",
+   "persons": {
+    "author": [
+     {
+      "first": "J. Nathan",
+      "last": "Foster",
+      "lineage": ""
+     },
+     {
+      "first": "Michael B.",
+      "last": "Greenwald",
+      "lineage": ""
+     },
+     {
+      "first": "Jonathan T.",
+      "last": "Moore",
+      "lineage": ""
+     },
+     {
+      "first": "Benjamin C.",
+      "last": "Pierce",
+      "lineage": ""
+     },
+     {
+      "first": "Alan",
+      "last": "Schmitt",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Combinators for Bi-Directional Tree Transformations: A Linguistic Approach to the View Update Problem",
+   "type": "article",
+   "url": "https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf"
   },
   "fournetReflexiveCHAMJoincalculus1996": {
    "date": "1996",
@@ -6326,6 +6478,23 @@
    "type": "inproceedings",
    "url": "https://arxiv.org/abs/1406.2061",
    "volume": "153"
+  },
+  "leijenScopedLabels2005": {
+   "booktitle": "Proceedings of the 2005 Symposium on Trends in Functional Programming",
+   "date": "2005-09",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Daan",
+      "last": "Leijen",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Extensible records with scoped labels",
+   "type": "inproceedings",
+   "url": "https://www.microsoft.com/en-us/research/publication/extensible-records-with-scoped-labels/"
   },
   "leinoFineGrainedCaching2015": {
    "booktitle": "Computer Aided Verification",
@@ -8937,6 +9106,26 @@
    "urldate": "2025-05-15",
    "volume": "15"
   },
+  "schoenfinkelBausteine1924": {
+   "date": "1924-09",
+   "doi": "10.1007/BF01448013",
+   "journaltitle": "Mathematische Annalen",
+   "langid": "german",
+   "pages": "305--316",
+   "persons": {
+    "author": [
+     {
+      "first": "M.",
+      "last": "Schönfinkel",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Über die Bausteine der mathematischen Logik",
+   "type": "article",
+   "url": "https://link.springer.com/article/10.1007/BF01448013",
+   "volume": "92"
+  },
   "schrijversCOCHISStableCoherent2019": {
    "date": "2019",
    "doi": "10.1017/S0956796818000242",
@@ -9785,6 +9974,30 @@
    "type": "article",
    "url": "https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf",
    "volume": "8"
+  },
+  "xiPractical1999": {
+   "booktitle": "Conference Record of the 26th Symposium on Principles of Programming Languages (POPL'99)",
+   "date": "1999-01",
+   "langid": "english",
+   "pages": "214--227",
+   "persons": {
+    "author": [
+     {
+      "first": "Hongwei",
+      "last": "Xi",
+      "lineage": ""
+     },
+     {
+      "first": "Frank",
+      "last": "Pfenning",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM Press",
+   "title": "Dependent Types in Practical Programming",
+   "type": "inproceedings",
+   "url": "https://www.cs.cmu.edu/~fp/papers/popl99.pdf"
   },
   "xieConaturalNumbersForm2025": {
    "booktitle": "Proceedings of the 10th {{ACM SIGPLAN International Workshop}} on {{Type-Driven Development}}",
