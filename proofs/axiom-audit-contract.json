@@ -1290,6 +1290,46 @@
       "role": "Hasegawa (1995), section 3, Proposition 4, closed outer arrow, function model only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.skip",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.cdr",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.car",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.push",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.swap",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.cons",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.getPut",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.putGet",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

@@ -175,6 +175,8 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L4 — κ-calculus | [Context and stack experiment](calculi-specification-evidence.md#contextual-calculus-and-trains) | Function model and integer fragment. General parsing, stack bounds, modifiers and reproducible parallel arithmetic remain open. |
 | L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
 | L5 — neighbouring semantics | Partial comparison | [Actors, CSP, OTP, Pony and ambients](../spec/Spec/C4/ActorScale.lean) and [CCS](../spec/Spec/C4/UnderlyingProcessCalculus.lean) distinguish the source mechanisms. K7PL congruence, failure, delivery, matching cost and timed profiles remain open. |
+| L6 — combinators | [CAM on products](calculi-specification-evidence.md#categorical-machine) | Six typed steps and a bounded compiler. No general elimination or Wasm transfer. |
+| L6 — object contrast | [Rows, receivers and lenses](calculi-specification-evidence.md#fields-and-receivers) | Documented exclusion. Composition on total lenses does not prove a frame law or fusion. |
 | L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 

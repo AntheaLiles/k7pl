@@ -69,6 +69,23 @@ interpréteur de référence servant d'oracle à un testeur) a été construit e
 exactement cet usage {cite "wattWasmRefisabelleVerifiedMonadic2023"}[]. L'hypothèse de confiance énoncée ci-dessus n'est
 donc pas une limite de principe : elle a un prix, et ce prix a été payé au moins une fois.
 
+La logique combinatoire de Schönfinkel et Curry étudie l'élimination des variables liées
+{cite "schoenfinkelBausteine1924"}[] {cite "curryGrundlagen1930"}[].
+La machine abstraite catégorique interprète des combinateurs sur un environnement et une pile
+{cite "cousineauCategoricalAbstractMachine1987"}[].
+Sur les produits, Curien associe la première projection à `CDR` et la seconde à `CAR`
+{cite "curienSemanticsSyntax2022"}[].
+
+Prenons l'échange sans lieur sur un couple d'entiers de la couche 3.
+Le code `PUSH CAR SWAP CDR CONS` sauve le couple, extrait la seconde composante et retrouve le couple initial.
+Il en extrait la première puis assemble les deux résultats dans l'ordre inverse du couple reçu.
+Permuter les projections conserve le type et rend le couple initial. Le test doit donc comparer les valeurs.
+
+Former deux copies de l'entrée par `PUSH SKIP SWAP SKIP CONS` suppose la contraction.
+Le partage de l'environnement impose de contrôler les captures affines en couche 2 et linéaires en couche 1.
+K7PL ne prescrit ni cette machine ni une élimination générale des lieurs pour WebAssembly.
+Une traduction doit encore représenter les produits, préserver la pile et respecter les usages et les effets.
+
 La troisième voie guide le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]). Son contrôle
 distingue la préservation du typage {num "thm:traduction_metalangage"}[], la simulation des
 configurations {num "thm:simulation"}[] et l'adéquation de la machine pour les observations retenues.

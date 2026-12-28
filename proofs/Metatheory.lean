@@ -25,6 +25,8 @@ import Metatheory.Metasubstitution
 import Metatheory.LinearSubstitution
 import Metatheory.PatternBranch
 import Metatheory.ContextualCalculus
+import Metatheory.CartesianMachine
+import Metatheory.LensComposition
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner
