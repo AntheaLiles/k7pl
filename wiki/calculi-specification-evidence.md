@@ -33,6 +33,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Girard, Proofs and Types](https://www.paultaylor.eu/stable/Proofs%2BTypes.html), §§6.1–6.2 | Reducibility at atoms and arrows. CR1 implies strong normalisation, CR2 transports reducibility along a reduction and CR3 recovers it for a neutral term from all immediate reducts. | [STLC.reducibility_criteria](../proofs/Metatheory/LambdaNormalization.lean) |
 | [Same text, §§6.3.2–6.3.3](https://home.ttic.edu/~dreyer/course/papers/girard.pdf#page=52) | The abstraction lemma uses nested induction on accessibility instead of adding heights. The substitution proposition, theorem and corollary cover the arrow fragment. The predicate is defined on raw terms. Typing enters at the substitution proposition. | [STLC.abstraction, fundamental, reducible and strong_normalization](../proofs/Metatheory/LambdaNormalization.lean) |
 | Loader, Exercise 1.10, Theorems 3.8 and 3.12 | Strong normalisation implies existence of a normal form by induction on accessibility. Theorem 3.8 has the same normalisation conclusion as the Girard fragment. The second proof (3.12) is not transcribed. | [STLC.normal_exists](../proofs/Metatheory/LambdaNormalization.lean) covers the forward implication of the exercise. |
+| [Algehed and Bernardy, §4, pp. 89:10–11](https://research.chalmers.se/publication/527412/file/527412_Fulltext.pdf#page=10) | For the identity representation, prove the return, bind and up clauses and the final implication of Theorem 2 conditional on the client instance of Lemma 1. Prop-valued relations. No proof of the abstraction theorem or DCC translation. | [ParametricSecurity.related_return, related_bind, related_up and noninterference_of_parametricity](../proofs/Metatheory/ParametricSecurity.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
@@ -120,6 +121,42 @@ extra elimination. Step count is distinct from a resource grade. This experiment
 two closed inputs only. The C3 derivations and general transfer through erasure remain to be checked
 in Lean, including products and sums. A scope index alone gives no normalisation argument for
 explicit substitutions or macro expansion.
+
+## Polymorphism, grades and observations
+
+[Girard, §11.1](https://www.paultaylor.eu/stable/Proofs%2BTypes.html) quantifies over types.
+[C3](../spec/Spec/C3/TypingRules.lean) quantifies over a computation body, carries its effect
+and uses a type variable fresh for the context. The simple arrow proofs do not cover Gen or Inst.
+[Reynolds, §§3 and 8](https://www.cs.cmu.edu/~crary/819-f09/Reynolds83.pdf) supplies the
+relational interpretation. His §8 discusses limits of the set interpretation of polymorphism.
+No set model of impredicative System F or graded abstraction theorem is assumed here.
+
+The [tests](../tools/ci-controller/tests/parametric_observations_test.ts) separate three claims.
+
+* For the diagonal, related inputs yield pointwise related pairs. All 16 relations between two
+  two-element sets are exercised. Substituting a constant component fails on some related inputs.
+  The two occurrences still demand two units. Neither the relation nor a resource budget entails
+  the other. The full grade product and admissibility remain to check.
+* When both copies remain hidden, releasing one component can reveal the original bit.
+  Comparing the copies gives a constant only on the diagonal. This example does not license a
+  Boolean comparison at arbitrary type or a declassification rule. On two Boolean inputs precisely
+  the two constant truth tables meet the hidden-input, public-output premise.
+* A round-robin policy need not read secrets to expose a delay. A single silent step changes
+  the public word from ab to ba with a second branch. Both branches keep their separate results.
+  No K7PL typing derivation or actual timing channel is inferred from this schedule.
+
+[Zdancewic and Myers, §§2.3–2.4](https://www.cs.cornell.edu/andru/papers/csfw03.pdf#page=4)
+compare pairs of low-equivalent initial memories, one location at a time, allowing repeated
+values and prefixes. The prefix comparison is not transitive. The experiment adapts their
+observation to two distinct resources. [C2](../spec/Spec/C2/RefinementSystem.lean) keeps equality
+of the ordered public journal as a separate goal. For independent writes, both linearisations have
+the same causal order and final flags. Their first durable prefixes restore different flags.
+Adding one edge removes one schedule. The proof must justify any such edge in the source semantics,
+relate the allowed orders to recorded commitments and prove replay at each prefix and at completion.
+The same-input conjecture does not by itself quantify over changes to secrets.
+
+Metadata follow [Reynolds's publication list, item 15](https://www.cs.cmu.edu/~jcr/shortvita.pdf)
+and [Myers's CSFW record](https://www.cs.cornell.edu/andru/pubs.html). Neither entry supplies a DOI.
 
 ## Five observations in C4
 
@@ -461,7 +498,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -470,12 +507,14 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
+(cd proofs && lake env leanchecker --fresh Metatheory.ParametricSecurity)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/parametric_observations_test.ts
 deno test tools/ci-controller/tests/lambda_observations_test.ts
 deno test tools/ci-controller/tests/encoding_controls_test.ts
 deno test tools/ci-controller/tests/process_observations_test.ts

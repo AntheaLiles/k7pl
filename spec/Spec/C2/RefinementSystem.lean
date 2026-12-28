@@ -190,18 +190,30 @@ L'effacement de la Phase 10 en est le cas où $`\mathcal{L}` n'a que deux points
 davantage : un seul mécanisme, deux emplois. Ce document ne conduit pas la preuve de cette famille d'énoncés ; il en
 fixe la forme, qui est la moitié du travail et celle qui décide de l'autre.
 
-Il désigne en revanche la voie, car trois sont disponibles et leur coût diffère. La _paramétricité_ est celle qui
-réemploie le plus de ce qui précède. Elle produit des théorèmes utiles sur les programmes à partir de leurs seuls types,
-sans rien devoir à leur contenu. Une preuve de non-interférence en a été tirée pour une variante du calcul de dépendance
-auquel le chapitre 1 (§{num "sec:c1-postulats"}[]) rattache la confidentialité, par une construction modulaire
-s'appuyant sur l'encodage de l'abstraction de données au moyen de types _existentiels_
-{cite "algehedSimpleNoninterferenceParametricity2019"}[].
+Chez Reynolds {cite "reynoldsTypesAbstraction1983"}[], §3, le théorème d'abstraction relie
+les résultats d'une même expression évaluée dans deux environnements reliés.
+Chaque variable de type reçoit une relation entre deux interprétations.
+Une paire se compare composante par composante et deux fonctions doivent envoyer des arguments reliés
+sur des résultats reliés. Au §8, la paramétricité exige l'uniformité pour toute relation admissible.
+Le contrôle de la demande d'usage reste distinct ({num "eq:connecteurs-mecaniques"}[]).
 
-K7PL possède ces existentielles et en fait déjà le moyen de cacher un témoin (chapitre 3,
-§{num "sec:c3-structures-ouvertes-effets-et"}[]). Il ne manque que le lien : la paramétricité transforme l'abstraction
-en indiscernabilité, et l'indiscernabilité _est_ la non-interférence. Un énoncé obtenu de cette façon serait le
-quatrième de même espèce dans ce document, après la terminaison, la productivité et la monotonie : tous portés par les
-types, aucun par une inspection du terme.
+Algehed et Bernardy {cite "algehedSimpleNoninterferenceParametricity2019"}[], §4, choisissent
+pour un observateur $`o` et un niveau $`k` la relation suivante sur la représentation concrète.
+
+$$`S_o(k,R)(x,y) \iff (k\leq o \Rightarrow R(x,y)).`
+
+La relation vaut pour toute paire lorsque $`k\not\leq o`, y compris si les niveaux sont incomparables.
+Au niveau $`o`, la réflexivité donne accès à $`R`.
+Le retour préserve cette relation. Pour la liaison, on utilise deux fois la même hypothèse de visibilité,
+sur la valeur puis sur le résultat de la continuation. La montée de niveau utilise la transitivité.
+La transcription en Lean vérifie ces trois cas et la dernière implication du théorème 2.
+Elle suppose que le client préserve la relation, instance du lemme 1 de l'article.
+Le théorème 8 sur le calcul de dépendance demande aussi une traduction justifiée.
+
+Dans K7PL, masquer le type d'un témoin existentiel laisse accessibles les opérations du paquet.
+Une opération qui révèle le témoin sous forme de booléen public peut distinguer deux représentations.
+La preuve doit donc contrôler ces opérations et justifier le passage des dérivations de même image
+à deux environnements reliés pour un même client.
 
 ::::theorem (label := "thm:non_interference") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "security")
 :::title
@@ -217,13 +229,12 @@ En particulier, aucune valeur graduée en $`\ell' \not\leq \ell` n'influence ce 
 :::
 
 :::proofsketch
-La voie est celle de la paramétricité, et l'argument tient en trois pas. Le premier consiste à lire la modalité
-$`!_\ell` comme une abstraction de données : une valeur graduée en $`\ell` est une valeur dont la représentation est
-cachée à qui n'atteint pas $`\ell`, ce qui s'encode par un type existentiel. Le deuxième pas est la paramétricité
-elle-même, qui associe à chaque type une relation et garantit que tout terme bien typé préserve cette relation, sans que
-le contenu du terme intervienne. Le troisième est le choix de la relation : on prend, à chaque niveau $`\ell`,
-l'identité sur ce qui est gradué en deçà de $`\ell` et la relation totale au-delà. Un terme bien typé préservant cette
-relation ne peut alors faire dépendre sa partie basse de sa partie haute, ce qui est l'énoncé.
+La première étape consiste à interpréter la protection de niveau $`k` par un paquet existentiel.
+Au niveau d'observation $`o`, sa représentation porte la relation $`S_o(k,R)`.
+La deuxième étape demande un lemme fondamental pour chaque règle de typage du fragment.
+La troisième doit montrer que cette relation implique l'indiscernabilité retenue par l'observateur.
+Pour un booléen public, la relation de résultat peut être l'égalité.
+Pour une fonction, le test porte sur les applications à des arguments reliés.
 :::
 
 :::note
@@ -235,15 +246,17 @@ traiter ; l'exclusion des programmes à échappatoire, posée par le texte, n'es
 le fragment séquentiel : l'énoncé ne s'étend pas à l'exécution concurrente.
 :::
 ::::
-Cet énoncé porte sur le fragment séquentiel, et il ne s'étend pas de lui-même, pour la raison qui suit. _La
-non-interférence séquentielle ne survit pas à la concurrence._ Deux calculs qui ne se distinguent par aucune valeur
-peuvent se distinguer par le _moment_ où ils rendent la main : un secret qui gouverne la durée d'une branche gouverne
-l'ordre dans lequel l'ordonnanceur sert les autres, et cet ordre est observable. L'ordonnanceur entre donc dans le
-modèle d'attaquant, ce qu'un énoncé sur les seules valeurs ne peut pas voir.
+L'égalité des valeurs finales ne détermine pas les observations concurrentes.
+Un calcul dont la durée dépend du secret peut modifier l'ordre des événements publics,
+même si l'ordonnanceur ignore la valeur secrète.
 
-La notion qui lui succède sous concurrence est le _déterminisme observationnel_ : pour un niveau donné, deux
-entrelacements d'un même ensemble de calculs bien typés ont la même projection à ce niveau. Elle est strictement plus
-forte, et elle n'est pas un corollaire de la précédente.
+Zdancewic et Myers {cite "zdancewicObservationalDeterminism2003"}[], §§2.3 et 2.4,
+comparent toutes les exécutions issues de deux mémoires initialement indiscernables au niveau observé.
+Ils projettent chaque trace sur chaque emplacement public séparément.
+La comparaison admet les répétitions d'un même état et les préfixes.
+Cette dernière tolérance peut rompre la transitivité.
+La conjecture ci-dessous fixe un même multi-ensemble et fait varier l'entrelacement.
+Pour conclure à la confidentialité, le passage à deux entrées secrètes distinctes reste à établir.
 
 ::::conjecture (label := "thm:determinisme_observationnel") (level := "langage") (role := "conjecture") (state := "proposed") (evidence := "proofsketch") (scope := "operational-semantics")
 :::title
@@ -260,43 +273,47 @@ trace.
 :::
 
 :::proofsketch
-Non conduite. La voie est la bisimulation : montrer que la relation « même projection au niveau $`\ell` » est préservée
-par chaque pas de réduction, pour chacune des cinq règles globales du §{num "sec:g-regles"}[]. Les quatre premières s'y
-prêtent, leur effet sur la trace étant local. {sc}[Guard] est le cas qui résiste, puisqu'il choisit une branche en
-fonction d'un message dont le niveau peut excéder $`\ell`.
+La voie envisagée est une bisimulation qui préserve les observations de niveau $`\ell`.
+Pour chaque règle globale du §{num "sec:g-regles"}[], un pas doit trouver une réponse compatible.
+L'effet local sur une trace ne règle pas l'ordre de deux émissions indépendantes.
+Pour {sc}[Guard], la branche choisie peut en outre dépendre d'un message invisible à l'observateur.
 :::
 
 :::note
 _Obligation ouverte._ L'état de conjecture est maintenu. Restent à définir ce que la politique d'ordonnancement peut
 observer, la projection de trace $`\pi_\ell` et l'équivalence entre exécutions, puis à traiter explicitement le cas
-{sc}[Guard]. Que les quatre premières règles s'y prêtent ne dit rien du cinquième cas.
+{sc}[Guard]. La compatibilité des autres règles avec les deux contrats reste à vérifier.
 :::
 ::::
-L'hypothèse $`\mathcal{D}_{\mathcal{S}}` est nommée plutôt que supposée, et c'est délibéré. Le déterminisme
-observationnel sous ordonnanceur quelconque est un problème ouvert, et le promettre sans hypothèse serait promettre ce
-qu'on ne sait pas tenir. Ce document énonce donc la propriété _sous une politique déclarée_, exactement comme il
-conditionne le rejeu binaire à un environnement reproductible : deux hypothèses de même nature, portées par l'exécution
-et non par le langage, et nommées toutes deux.
+_Deux contrats à comparer._ La cible forte de K7PL conserve l'égalité du journal public complet et ordonné.
+L'autre lecture compare les projections par ressource. Elle peut ignorer l'ordre entre ressources distinctes.
+Le déterminisme d'un rejeu qui reçoit déjà le journal ne démontre pas l'égalité de deux journaux produits.
 
-Ce que cela coûte est inscrit : la divulgation délimitée et la non-interférence, qui étaient deux théorèmes du fragment
-séquentiel, ne couvrent plus la couche 2 ni la couche 1. Ce que cela gagne est qu'aucune des deux ne prétend les
-couvrir.
+Soient deux événements publics indépendants $`a,b` sur deux ressources distinctes.
+Si la politique admet les deux ordres, $`ab` et $`ba` ont les mêmes projections par ressource.
+Ils réalisent le même ordre causal sans arête entre eux et donnent deux journaux distincts.
+Une politique qui ignore les secrets laisse cette alternative ouverte.
+Même à tour de rôle, un pas silencieux supplémentaire avant $`a` peut laisser passer $`b` en premier.
+Si ce délai dépend du secret, chaque branche garde son résultat et l'ordre public peut révéler le secret.
+C'est un test de l'hypothèse sur les traces, sans dérivation de typage d'une configuration de K7PL.
 
-Deux autres voies étaient disponibles (relations logiques mécanisées, normalisation) et rien n'oblige à celle-ci sinon
-l'économie. La paramétricité tire ses théorèmes des seuls types, ce qui est la position que ce document tient pour la
-terminaison, la productivité et la monotonie. Elle emploie en outre des existentielles que K7PL possède, et elle a été
-conduite sur une variante du calcul de dépendance auquel le chapitre 1 rattache la confidentialité
-{cite "algehedSimpleNoninterferenceParametricity2019"}[].
+La première obligation est de caractériser les ordres publics que la politique autorise.
+La deuxième est de relier chaque exécution à son ordre causal, puis cet ordre au journal effectivement inscrit.
+La troisième est de vérifier le rejeu de chaque préfixe durable et du journal complet.
+Le rapprochement de deux événements indépendants ne justifie pas de les permuter dans le journal.
+La divulgation délimitée et la non-interférence séquentielle gardent leurs propres obligations.
+Les relations logiques et la normalisation restent à comparer comme voies de preuve.
 
 L'esquisse ne conduit pas la preuve, et trois points y résisteraient. Le choix de la relation doit être vérifié
 compatible avec le produit du grade (§{num "sec:c2-adjonctions-et-enrichissement"}[]) : une relation par facteur ne
 donne pas automatiquement une relation sur le produit. Les effets, qui ont désormais une image dans le métalangage
 (chapitre 4, §{num "sec:c4-le-calcul-de-processus"}[]), demandent que la relation s'étende aux communications sur les
-canaux distingués, faute de quoi l'énoncé ne couvrirait pas les fuites par le temps. Et la déclassification en est une
-exception délibérée, dont le théorème {num "thm:divulgation_delimitee"}[] donne la mesure : l'énoncé ci-dessus vaut des
-programmes sans échappatoire, celui-là des programmes qui en ont. S'il tient, la non-interférence de K7PL devient une
-famille indexée par le treillis, dont l'effacement de la Phase 8 est l'instance à deux points. S'il tombe, chaque niveau
-de confidentialité demande son propre argument, et la gradation ne fait plus l'économie qu'elle promet.
+canaux distingués, faute de quoi l'énoncé ne couvrirait pas les fuites par le temps.
+La déclassification demande une relation tenant compte des échappatoires
+({num "thm:divulgation_delimitee"}[]).
+L'énoncé séquentiel reste à confronter à l'exclusion de ces programmes annoncée dans sa note.
+Une preuve uniforme sur le treillis devrait retrouver l'effacement de la Phase 8 comme instance à deux points.
+Sans ce raccord, chaque niveau demande son propre argument.
 
 Une conséquence de méthode se lit sur cette structure, et elle vaut pour la suite du document. Les raffinements de
 valeur du chapitre 3 (§{num "sec:c3-les-contraintes-de-valeur"}[]) (un entier dont on sait qu'il est positif, un tableau

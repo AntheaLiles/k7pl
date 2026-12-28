@@ -140,11 +140,15 @@ on reachable profiles nor the C4 projection follows from the model check.
 
 _Review, lines 51–63._ [C2](../spec/Spec/C2/RefinementSystem.lean) uses parametricity in a proposed non-interference argument.
 The [C1 comparison](../spec/Spec/C1/GerminalAxiomatics.lean) stops before universal quantification.
-Separate the relational interpretation of a type variable from that of a usage grade.
-Name the observations available to a concurrent context before comparing the two security claims.
+[C3](../spec/Spec/C3/TypingRules.lean) relates Gen and Inst to System F.
+The [graded diagonal and security comparison](calculi-specification-evidence.md#polymorphism-grades-and-observations)
+distinguishes related results, resource demand and ordered traces. The checked demonstration is
+an analytical example with finite controls. [Lean](../proofs/Metatheory/ParametricSecurity.lean)
+covers the reference security module and a conditional implication. K7PL still needs a graded
+abstraction theorem, an interpretation of effects and a proof relating causal order to replay.
 
-- [ ] Situate layer 3 relative to simply typed λ-calculus and System F; state the role and limits of Reynolds parametricity.
-- [ ] **Required demonstration:** a graded-parametricity example and comparison with sequential/concurrent non-interference.
+- [x] Situate layer 3 relative to simply typed λ-calculus and System F; state the role and limits of Reynolds parametricity.
+- [x] **Required demonstration:** a graded-parametricity example and comparison with sequential/concurrent non-interference.
 
 ### Linear logic and linear λ-calculus — constitutive
 

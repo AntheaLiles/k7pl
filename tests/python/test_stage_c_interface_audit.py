@@ -110,7 +110,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         "spec/Spec/C3/GradedSystem.lean": "3563830de51511f120e8d23cdf0ab4c644eaa458",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
-        "spec/Spec/C3/TypingRules.lean": "673c02e6bc825003d2c6fadc0744d13291e801d9",
+        # PR #352: review existential opacity and the graded diagonal. No rule or header changed.
+        "spec/Spec/C3/TypingRules.lean": "7a841f2ff4ba831d737aa91436190eb17beeacda",
         "spec/Spec/C3/EffectiveKernel.lean": "127039c7b93fee5696f2c0b1c81805ba29726bb0",
     }
     for path, expected_blob in integrated_source_blobs.items():

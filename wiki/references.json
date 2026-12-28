@@ -8037,6 +8037,32 @@
    "urldate": "2025-04-18",
    "volume": "13"
   },
+  "reynoldsTypesAbstraction1983": {
+   "booktitle": "Information Processing 83",
+   "date": "1983",
+   "langid": "english",
+   "pages": "513--523",
+   "persons": {
+    "author": [
+     {
+      "first": "John C.",
+      "last": "Reynolds",
+      "lineage": ""
+     }
+    ],
+    "editor": [
+     {
+      "first": "R. E. A.",
+      "last": "Mason",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Elsevier Science Publishers B. V. (North-Holland)",
+   "title": "Types, Abstraction and Parametric Polymorphism",
+   "type": "inproceedings",
+   "url": "https://www.cs.cmu.edu/~crary/819-f09/Reynolds83.pdf"
+  },
   "saalConsiderationsDesignCompiler1978": {
    "date": "1978-06",
    "doi": "10.1145/586032.586034",
@@ -9306,6 +9332,29 @@
    "type": "inproceedings",
    "url": "https://ieeexplore.ieee.org/document/8823658/",
    "urldate": "2026-08-27"
+  },
+  "zdancewicObservationalDeterminism2003": {
+   "booktitle": "16th IEEE Computer Security Foundations Workshop (CSFW)",
+   "date": "2003-06",
+   "langid": "english",
+   "pages": "29--43",
+   "persons": {
+    "author": [
+     {
+      "first": "Steve",
+      "last": "Zdancewic",
+      "lineage": ""
+     },
+     {
+      "first": "Andrew C.",
+      "last": "Myers",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Observational Determinism for Concurrent Program Security",
+   "type": "inproceedings",
+   "url": "https://www.cs.cornell.edu/andru/papers/csfw03.pdf"
   },
   "zhaoEvaluatingDatalogSemirings2024": {
    "date": "2024-05-10",
