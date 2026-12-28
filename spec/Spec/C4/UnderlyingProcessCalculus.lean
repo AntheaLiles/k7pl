@@ -361,6 +361,15 @@ Si le second terme d'une paire reliée diverge, le premier doit pouvoir diverger
 Cette exigence porte alors aussi sur $`R_T`. Elle dépasse celle qui compare seulement un terme
 à sa traduction. Pour K7PL, le signal de succès et le traitement des pas administratifs restent à définir.
 
+Leur figure 1 montre la différence. À la source, $`s_1` peut boucler ou atteindre $`s_2`, terminal.
+La traduction envoie $`s_i` sur $`t_i`. À la cible, $`t_1` mène à $`t_3` qui boucle, et $`t_2` est terminal.
+Le préordre cible ajoute à l'identité la paire $`(t_2,t_3)`.
+
+La correspondance faible tient et la traduction reflète la divergence.
+Pour répondre au pas de $`s_1` vers $`s_2`, une simulation reliant $`s_1` à $`t_1` doit pourtant
+relier $`s_2` à $`t_1` ou à $`t_3`. Tous deux peuvent diverger. Aucune de ces deux paires
+ne reflète la divergence. Ce témoin concerne les critères de traduction, sans présumer du cas de K7PL.
+
 La _pleine abstraction_ est un objectif distinct.
 Pour un profil donné, deux termes du même type sont contextuellement équivalents lorsque tout contexte
 bien typé qui les ferme donne le même ensemble d'observations pour chacun.

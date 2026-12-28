@@ -875,6 +875,16 @@
       "role": "Peters and van Glabbeek (2015), weak variant following Lemma 4.4: success and divergence on the mixed relation"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.graph",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: weak correspondence and reflection on literal translations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.no_reflecting_simulation",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: a required mixed pair violates divergence reflection"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"
