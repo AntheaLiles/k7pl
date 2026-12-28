@@ -516,12 +516,10 @@ tandis que les transformations d'effet sont traitées séparément. La loi gén�
 fondamental acquis ; elle constitue l'interface de compatibilité à vérifier pour les constructions qui ré-invoquent
 effectivement un calcul.
 
-Ce partage n'est pas propre au coût : c'est celui qui organise le jugement tout entier, énoncé ici une fois pour toutes.
-La littérature distingue une lecture _comonadique_ des ressources (ce que le terme exige de son contexte pour
-s'exécuter, qu'on nomme un coeffet) et une lecture _monadique_ (ce que son exécution produit dans le monde, qu'on nomme
-un effet {cite "ghicaBoundedLinearTypes2014"}[]. Ces deux lectures ne sont pas juxtaposées : elles sont les deux côtés
-d'une même adjonction, que le régime d'évaluation retenu ci-après rend explicite, et sur lesquels les modalités graduées
-du chapitre 2 se posent respectivement {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Un _coeffet_ décrit les exigences du terme envers son contexte {cite "petricekCoeffects2014"}[].
+Un _effet_ décrit ce que l'exécution peut produire {cite "moggiNotionsComputationMonads1991"}[].
+Une comonade graduée peut modéliser les premières et une monade graduée les seconds.
+Les identifier aux structures induites par la même adjonction demande deux constructions et leurs lois.
 
 Il en résulte une organisation à trois strates, qui remplace la lecture par composantes indépendantes. La _forme_ est
 l'adjonction entre valeurs et calculs. La _structure_ est faite de deux modalités graduées, l'une sur le contexte et
@@ -558,19 +556,30 @@ Une borne de coût n'a de valeur qu'à stratégie d'évaluation donnée. Le rég
 cadre dans lequel la sémantique des coûts effectueux se formule uniformément {cite "EFFCOST"}[] et où la strictesse
 s'exprime comme un attribut de type de nature coeffectuelle {cite "sainatiTypingStrictness2026"}[].
 
-Ce régime rend possible l'organisation ci-dessus plutôt que seulement souhaitable. Il sépare les valeurs des calculs et
-rend explicites la monade et la comonade ambiantes : graduer la suspension par les effets latents donne la modalité de
-$`\mathcal{E}`, graduer le retour par les coeffets latents celle de $`\mathcal{G}`. Un seul geste pour les deux côtés,
-dont la correction conjointe est établie et mécanisée {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Chez Levy, $`F \dashv U` relie valeurs et piles dans un modèle indexé par le contexte
+{cite "levyAdjunctionModels2005"}[].
+En contexte $`X`, une pile de $`F A` vers $`B` correspond à un calcul de type $`B` en contexte $`X \times A`.
+Ce calcul correspond à son tour à une valeur de type $`U B` dans ce dernier contexte.
+L'unité envoie $`x` sur $`\mathsf{thunk}(\mathsf{return}\;x)`.
+La counité reçoit une suspension par le retour puis la force.
+La sédimentation de cette adjonction requiert naturalité et identités triangulaires sur les contextes admis.
 
-Sa vertu propre à l'architecture en trois couches va plus loin. Les deux couches polarisées ont des stratégies optimales
-_opposées_ : l'appel par nom rend la récursion plus efficace, un récurseur pouvant terminer tôt ; l'appel par valeur
-rend la corécursion plus efficace, un processus corécursif pouvant s'arrêter tôt. L'écart est asymptotique et non
-constant {cite "downenClassicalCorecursionMechanics2023"}[]. La couche 3, récursive, favoriserait donc l'appel par nom,
-et la couche 2, corécursive, l'appel par valeur. L'appel par poussée de valeur subsumant les deux, une architecture
-stratifiée peut n'en sacrifier aucune.
+Torczon et ses coauteurs graduent le retour par la demande sur le résultat
+{cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Dans les règles du §{num "sec:g-regles"}[], l'indice de $`F_\varepsilon` est un effet.
+La règle {sc}[Ret] porte l'effet neutre et {sc}[Let] lie le résultat à usage un.
+La règle {sc}[Th] conserve le contexte et place l'effet latent sur $`U_\varepsilon`.
+La règle {sc}[Fo] réactive cet effet, tandis que {sc}[Box] met les usages à l'échelle.
+Transférer la correction conjointe publiée exige donc de relier deux disciplines de retour distinctes.
 
-Cette subsomption oblige en retour à dire _sous quelle stratégie_ les énoncés d'usage valent. La propriété du pointeur
+Downen et Ariola comparent des combinateurs de récursion et de corécursion primitives
+{cite "downenClassicalCorecursionMechanics2023"}[].
+L'appel par nom peut avantager la première, l'appel par valeur la seconde.
+Ces écarts motivent une comparaison de coûts à stratégie fixée.
+La couche 3 vise la terminaison et la couche 2 la productivité des flux.
+
+Les énoncés d'usage dépendent eux aussi de la stratégie.
+La propriété du pointeur
 unique, tirée de la correction de ressource, est jugée raisonnable pour l'appel par nom et _moins raisonnable_ pour
 l'appel par nécessité {cite "chirimarReferenceCountingComputational1996"}[]. L'analyse de cardinalité qui en est le
 pendant moderne est prouvée correcte au regard d'une sémantique par nécessité {cite "sergeyModularHigherOrder2017"}[].
@@ -582,46 +591,43 @@ Deux conséquences suivent. La suspension coinductive de la couche 2 devient un 
 borne de coût se lit relativement à la polarité sous laquelle l'expression est compilée : la même expression n'a pas la
 même borne dans les deux régimes.
 
-Ce choix a une troisième vertu, et c'est la plus forte des trois. Elle est restée implicite dans tout ce qui précède
-alors qu'elle est l'argument de fondation le mieux établi dont ce document dispose.
+Prenons $`\mathsf{thunk}(\mathsf{return}\;x)`, avec une seule capture.
+Pour zéro, une et deux demandes sans partage, les usages de $`x` valent respectivement zéro, un et deux.
+Le fragment linéaire admet seulement un, l'affine admet zéro et un, le cartésien admet les trois.
+Ce filtre porte sur l'usage cumulé et laisse à vérifier le typage du client.
+Former la suspension conserve la capture, même si le client ne la force jamais.
+La réduction de $`\mathsf{force}(\mathsf{thunk}\;c)` à $`c` ne décrit aucune mise en mémoire du résultat.
+En couche 2, justifier le partage impose de suivre la cellule, ses accès et les effets de la première demande.
 
-Trois propriétés sont incompatibles deux à deux dès qu'on les veut ensemble : des effets observables, l'élimination
-dépendante, et un lemme de substitution. Une théorie des types qui possède les trois est _inconsistante_, et le résultat
-est démontré {cite "pedrotFireTriangleHow2020"}[]. Il est possible d'en avoir deux, jamais trois. Or K7PL a les trois
-ingrédients apparents : une trace d'effets, des types qui dépendent de valeurs, et un lemme de substitution esquissé au
-§{num "sec:g-regles"}[]. Rien dans ce document ne dit pourquoi il n'est pas visé.
+Pédrot et Tabareau démontrent l'incompatibilité conjointe de trois hypothèses
+{cite "pedrotFireTriangleHow2020"}[].
+La substitution porte sur tout terme et l'élimination dépendante sur les booléens.
+L'effet observable exige un contexte qui convertit les deux constantes en vrai et un autre terme booléen en faux.
+La seule inscription d'un événement au journal ne fournit pas ce contexte.
 
-Il y échappe, et il y échappe structurellement plutôt que par une clause ajoutée. Son lemme de substitution ne substitue
-que des _valeurs_ : sa seconde hypothèse est un jugement de valeur et jamais un jugement de calcul. C'est la
-_thunkabilité_ que la démonstration désigne comme la sortie du triangle, et K7PL n'a pas eu à l'ajouter, puisqu'elle
-_est_ la séparation des valeurs et des calculs qu'il tient de son régime d'évaluation.
+La _thunkabilité_ d'un calcul $`t` exige pour toute fonction admissible $`f` l'égalité de conversion
+$`\mathsf{let}\;x \leftarrow t\;\mathsf{in}\;f(\mathsf{thunk}(\mathsf{return}\;x)) \equiv f(\mathsf{thunk}\;t)`.
+Fixer $`f` et quantifier sur les calculs donne leur notion de linéarité de la fonction.
+Un grade un compte les usages sans établir cette égalité.
+La substitution de valeurs de K7PL restreint la première hypothèse du théorème.
+La cohérence reste à démontrer en contrôlant indices, motifs dépendants et conversions sous suspension.
 
-Une seconde économie, plus concrète, suit du même choix. La voie des _effets comme capacités_ (où un gestionnaire est
-une capacité passée plutôt qu'une portée dynamique) obtient la sûreté d'effet au prix d'une restriction majeure. La
-restriction sépare les fonctions des valeurs et traite toutes les fonctions comme de _seconde classe_
-{cite "brachthauserEffectsCapabilitiesEffect2020"}[]. C'est ce que l'appel par poussée de valeur donne, et sans le
-demander : un calcul n'y est pas une valeur, une suspension en est une. Cette voie s'emprunte donc sans en payer le prix
-de la restriction, non celui de l'allocation ou de l'indirection que les suspensions réintroduisent si l'_inlining_ ne
-les élimine pas systématiquement, avec l'abaissement qui l'accompagne : style à passage de capacités et continuations
-itérées, avec un sous-ensemble à _coût nul_ caractérisé par un système de types plus restrictif et une preuve qu'aucune
-abstraction de gestionnaire ne subsiste dans le code produit {cite "schusterCompilingEffectHandlers2020"}[]. Conception
-et abaissement des effets ne sont pas deux questions, et le chapitre 6 (§{num "sec:c6-le-processus-de-compilation"}[])
-hérite ici du travail du chapitre 1.
+Dans Effekt, les fonctions de seconde classe limitent l'échappement des capacités
+{cite "brachthauserEffectsCapabilitiesEffect2020"}[].
+Une suspension est une valeur et peut contenir une capacité.
+La sûreté d'effet visée impose de contrôler la portée de cette capture jusqu'au dernier forçage.
+Le passage explicite de capacités et l'élimination des abstractions de gestionnaires sur un fragment restreint
+{cite "schusterCompilingEffectHandlers2020"}[] donnent deux points de comparaison pour l'abaissement
+du §{num "sec:c6-le-processus-de-compilation"}[].
+L'absence de surcoût reste à établir pour chaque fragment retenu.
 
-Le choix de l'appel par poussée de valeur n'est donc pas une discipline d'effets commode : c'est le seul cadre connu où
-les trois propriétés coexistent sans inconsistance. Un lecteur qui demanderait pourquoi le manuscrit ne construit pas
-plus directement sur une théorie des types à effets ordinaire trouve ici la réponse, et elle est de nature et non de
-goût.
-
-Reste à dire _quelle_ forme de ce cadre est retenue : il en existe deux, et le prix les sépare. La forme simple, sans
-extension de Kleisli pour les fonctions dépendantes, ne suffit pas à encoder l'appel par valeur dépendant ni
-l'élimination _forte_ des connecteurs positifs~; elle suffit pour l'élimination _faible_
-{cite "vakarFrameworkDependentTypes2015"}[]. Or la règle de filtrage de ce document porte le même type de conclusion
-dans toutes ses branches, et ce type ne mentionne pas l'indice examiné : K7PL n'a donc que l'élimination faible, et se
-tient du côté qui ne paie pas. Le jour (et seulement le jour) où un motif devra dépendre du sujet examiné, la variante
-enrichie deviendra nécessaire, et son prix est connu : perte de l'unicité du typage, donc besoin de règles de
-coercition. La frontière est ainsi localisée avant d'être franchie, ce qui est tout ce qu'on peut demander à un document
-qui ne la franchit pas.
+Vákár distingue deux extensions dépendantes de CBPV {cite "vakarFrameworkDependentTypes2015"}[].
+La forme simple couvre l'élimination faible des connecteurs positifs.
+C'est le cas du filtrage à résultat commun indépendant du sujet examiné.
+L'élimination forte en appel par nom et la traduction dépendante en appel par valeur motivent une extension
+de Kleisli dépendante dans la seconde forme.
+Selon les effets, l'exécution peut alors préciser le type du calcul et compromettre l'unicité du typage.
+Un transfert à K7PL exige de comparer les conversions et le sous-typage dans les deux régimes.
 
 Un dernier trait traverse le jugement tout entier et gagne à être énoncé une fois plutôt que redécouvert à chaque
 chapitre. K7PL distingue deux _phases_ : celle de la compilation, où vivent les preuves, les indices, les paramètres

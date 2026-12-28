@@ -163,25 +163,23 @@ The C5 lineage and the term-level proof remain outstanding.
 
 ### Graded λ-calculus, coeffects and modes — constitutive
 
-_Review, lines 79–91._ [The mode comparison](../spec/Spec/C3/GradedSystem.lean) and
-[context composition](../spec/Spec/C3/TypingRules.lean) supply the two sides of the comparison.
-Use one zero-time and one positive-time case. Record separately the grade operation, exchange,
-contraction and whether the region changes the permitted structural rules. Source the earlier constructions.
+_Review, lines 79–91._ [Comparison and executable cases](calculi-specification-evidence.md#graded-substitution-and-modes).
+[Linear and graded substitution](../proofs/Metatheory/GradedSubstitution.lean) cover the exact-count reference
+fragment. Neither the zone extension nor effectful substitution follows. The region here is lexical.
 
-- [ ] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
-- [ ] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
+- [x] Restore the genealogy of coeffects and graded linear logic before Granule; retain the caveat concerning factorisation of contextual composition.
+- [x] **Required demonstration:** a case where contextual composition, time cost and region-as-mode differ from Granule, and a case where the operators coincide.
 
 ### Call-by-push-value (CBPV) — constitutive
 
-_Review, lines 93–105._ [The typing rules](../spec/Spec/C3/TypingRules.lean) display thunk introduction and forcing.
-Use the same suspended calculation with zero, one and repeated demands. Change only the captured resource.
-A rule that forms a suspension does not justify duplicating its environment.
-The [kernel dependency](calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available)
-concerns the source proof for repeated capture, not the literature comparison.
+_Review, lines 93–105._ [Matrix, isomorphisms and counterexamples](calculi-specification-evidence.md#suspension-demand-and-sharing).
+The matrix decides the usage condition for the three clients under fixed side conditions.
+[The Fire Triangle](../proofs/Metatheory/FireTriangle.lean) is a conditional reference theorem.
+The graded adjunction, K7PL consistency and the treatment of a shared cell remain open.
 
 - [x] Cite Levy (1999) and Moggi (1991) at the corresponding occurrences.
-- [ ] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
-- [ ] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
+- [x] Situate F ⊣ U, thunkability and the relationship between suspension and grades.
+- [x] **Required demonstration:** a matrix of examples showing which suspensions are legal for which grades.
 
 ### Algebraic effects and handlers — constitutive
 

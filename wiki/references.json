@@ -6012,6 +6012,26 @@
    "urldate": "2025-05-15",
    "volume": "6"
   },
+  "levyAdjunctionModels2005": {
+   "date": "2005",
+   "journaltitle": "Theory and Applications of Categories",
+   "langid": "english",
+   "number": "5",
+   "pages": "75--110",
+   "persons": {
+    "author": [
+     {
+      "first": "Paul Blain",
+      "last": "Levy",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Adjunction Models for Call-by-Push-Value with Stacks",
+   "type": "article",
+   "url": "https://www.tac.mta.ca/tac/volumes/14/5/14-05abs.html",
+   "volume": "14"
+  },
   "levyCallByPushValue1999": {
    "booktitle": "Typed Lambda Calculi and Applications",
    "date": "1999",
@@ -7596,6 +7616,37 @@
    "url": "https://dl.acm.org/doi/10.1145/3622814",
    "urldate": "2025-05-07",
    "volume": "7"
+  },
+  "petricekCoeffects2014": {
+   "booktitle": "Proceedings of the 19th ACM SIGPLAN International Conference on Functional Programming",
+   "date": "2014-09",
+   "doi": "10.1145/2628136.2628160",
+   "langid": "english",
+   "location": "Gothenburg, Sweden",
+   "pages": "123--135",
+   "persons": {
+    "author": [
+     {
+      "first": "Tomas",
+      "last": "Petricek",
+      "lineage": ""
+     },
+     {
+      "first": "Dominic A.",
+      "last": "Orchard",
+      "lineage": ""
+     },
+     {
+      "first": "Alan",
+      "last": "Mycroft",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM",
+   "title": "Coeffects: A Calculus of Context-Dependent Computation",
+   "type": "inproceedings",
+   "url": "https://www.doc.ic.ac.uk/~dorchard/publ/coeffects-icfp14.pdf"
   },
   "pierceBehavioralEquivalencePolymorphic2000": {
    "date": "2000-05",

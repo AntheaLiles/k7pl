@@ -21,11 +21,24 @@ tag := "c3-le-systeme-gradue"
 
 {label "sec:c3-le-systeme-gradue"}
 
-Traiter la modalité comme un _grade_ plutôt que comme trois cases disjointes vient de Granule, qui généralise linéarité
-et affinité à un système modal gradué par un semi-anneau quelconque {cite "orchardQuantitativeProgramReasoning2019"}[].
-La discipline de ressource qui sous-tend cette approche s'inscrit dans le cadre de la logique linéaire de Girard
-{cite "girardLinearLogic1987"}[] ; cette référence n'établit pas à elle seule une filiation directe entre Girard et
-chacun des systèmes gradués cités dans ce chapitre.
+Dans la logique linéaire de Girard, l'exponentielle autorise affaiblissement et contraction
+{cite "girardLinearLogic1987"}[].
+Ghica et Smith quantifient la demande dans un semi-anneau {cite "ghicaBoundedLinearTypes2014"}[].
+L'application multiplie les demandes de l'argument et la contraction additionne celles des copies.
+
+Un _coeffet_ décrit ce que le terme exige de son contexte.
+Brunel et ses coauteurs en donnent une lecture comonadique graduée {cite "brunelCoreQuantitativeCoeffect2014"}[].
+Petricek, Orchard et Mycroft distinguent deux portées {cite "petricekCoeffects2014"}[].
+Un coeffet global qualifie le contexte entier, un coeffet structurel distingue les demandes par variable.
+La projection d'usage de K7PL relève de la seconde lecture.
+
+Dans le noyau de Granule, les domaines linéaires des prémisses sont disjoints.
+Pour une même variable graduée de même type, les demandes s'ajoutent.
+La promotion multiplie un contexte entièrement gradué {cite "orchardQuantitativeProgramReasoning2019"}[].
+Cette dernière condition distingue les deux lemmes de substitution.
+Une variable linéaire reçoit un terme dont les ressources linéaires restent séparées de celles du corps.
+Une variable graduée reçoit un terme en contexte gradué, mis à l'échelle par sa demande.
+
 K7PL adopte cette gradation en fixant le semi-anneau : $`\mathcal{R}` est celui du
 §{num "sec:c2-la-comonade-exponentielle-et"}[], et la restriction porte non sur le porteur mais sur le _langage de
 contraintes_ soumis au solveur. La prévisibilité du temps de compilation vient de cette restriction, non d'un nombre de
@@ -112,13 +125,15 @@ et $`U_{\mathrm{Aff}}` et $`U_{\mathrm{Rel}}` sont incomparables. Ces inclusions
 annotations d'usage. Elles ne sont ni la relation de sous-typage $`\preccurlyeq`, ni l'ordre de précision
 $`\sqsubseteq`.
 
-Pour raisonner sur les permissions structurelles, la définition de Hanukaev et Eades doit être utilisée explicitement
-{cite "hanukaevUnificationGradedSubstructural2026"}[] : un mode est un triplet (Rₘ, Cont(m), Weak(m)), où Rₘ est une
-algèbre de grades, Cont(m) un idéal de grades contractables et Weak(m) le prédicat d'affaiblissement.
+Chez Hanukaev et Eades, un mode réunit une algèbre de grades, un idéal bilatère de grades contractables
+et un booléen d'affaiblissement {cite "hanukaevUnificationGradedSubstructural2026"}[].
+La contraction exige que les deux grades appartiennent à l'idéal.
+Un morphisme préserve zéro, unité, addition, multiplication et ordre.
+Il envoie l'idéal source dans l'idéal cible et préserve l'autorisation d'affaiblir.
 
 Le périmètre normatif actuel retient les trois modes structurels de référence :
 $`M_{\mathrm{Lin}} = (\mathcal{R}, \{0\}, \mathrm{false})` , $`M_{\mathrm{Aff}} = (\mathcal{R}, \{0\}, \mathrm{true})` ,
-$`M_{\mathrm{Unr}} = (\mathcal{R}, \mathcal{R}, \mathrm{true})` . Le quadruplet
+$`M_{\mathrm{Unr}} = (\mathcal{R}, \mathcal{R}, \mathrm{true})` . Le triplet
 $`M_{\mathrm{Rel}} = (\mathcal{R}, \mathcal{R}, \mathrm{false})` reste une possibilité théorique documentée séparément,
 mais n'est pas un mode normatif de la grammaire courante. Cela n'efface pas
 $`U_{\mathrm{Rel}} = [1..\omega]`, qui demeure un intervalle d'usage syntaxique et ne doit pas être confondu avec un
@@ -141,10 +156,12 @@ Chaque identité conserve le porteur et son ordre. Le passage $`\mathrm{Lin} \to
 :::
 
 :::note
-_Obligation ouverte._ Restent à énoncer les conditions de morphisme de modes avec leur sens (inclusion des grades
-contractables, implication d'affaiblissement), à vérifier que $`\{0\}` et $`\mathcal{R}` sont des idéaux de l'algèbre de
-grades, puis à contrôler chaque flèche contre ces conditions. La proposition reste conditionnelle aux triplets candidats
-; elle ne s'identifie ni aux inclusions d'intervalles d'usage ni au sous-typage.
+Le modèle Lean à porteur fixé représente l'affaiblissement par un prédicat constant dans ces trois cas.
+Il vérifie l'inclusion des idéaux et l'implication entre permissions, grade par grade.
+Les idéaux nul et total sont bilatères, y compris pour un produit non commutatif.
+L'identité préserve les opérations et l'ordre dès que les deux modes partagent la même algèbre ordonnée.
+_Obligation ouverte._ Relier ce modèle à l'algèbre effective et transporter les dérivations et leur dénotation.
+La conservation des permissions ne démontre ni ce transport ni un sous-typage.
 :::
 ::::
 La structure des intervalles d'usage ne doit donc pas être traitée comme une algèbre de modes. Les règles structurelles
@@ -169,14 +186,17 @@ Haskell, Idris et Granule, selon deux lignées distinctes : celle où l'annotati
 de fonctions, et celle où elle passe par une modalité graduée {cite "liepeltSameCoeffectDifferent2026"}[]. Ce document
 appartient à la seconde.
 
-Trois différences le séparent de ces voisins, et aucune n'est un mérite en soi. Ses modes ne sont pas trois axes d'une
-même dimension mais trois _couches_ d'un même calcul, chacune avec son algèbre de grades. Ils ne sont pas inférés mais
-_déclarés_, par un délimiteur (choix dont le chapitre 5 dit le prix). Et ils ne s'ajoutent pas à un langage existant :
-ils le constituent. La première différence est structurelle, les deux autres sont des arbitrages, et un lecteur venu
-d'un de ces langages a le droit de demander pourquoi ils ont été rendus dans ce sens.
+Dans K7PL, le délimiteur déclare le fragment ambiant.
+Les trois modes partagent $`\mathcal R` et diffèrent par les permissions structurelles.
+Le passage de Lin à Aff ouvre l'affaiblissement, celui de Aff à Unr la contraction à grade non nul.
+Deux occurrences de grade un donnent une demande de deux, irrecevable dans les deux premiers fragments.
+Un changement de région lexicale ne duplique pas une capacité d'écriture sur une région mémoire.
 
-Un mode réunit une algèbre de grades, un idéal de contraction et un booléen d'affaiblissement.
-L'_échange_ reste libre. Trois constructions permettent d'en étudier les restrictions.
+L'_échange_ reste libre dans les trois triplets.
+Permuter deux hypothèses distinctes ne change donc pas leur usage.
+Dans la zone ordonnée étudiée ci-dessous, inverser deux envois successifs, d'un entier puis d'un booléen,
+conserverait ces comptes et romprait le protocole.
+L'ordre des actions exige une donnée supplémentaire, distincte du mode de contraction.
 
 Horne emploie une logique non commutative pour exprimer l'ordre des messages
 {cite "horneSessionSubtypingMultiparty2020"}[] (§{num "sec:c4-echelle-du-systeme"}[]).
