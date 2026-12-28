@@ -251,12 +251,11 @@ Higher-order arguments, budgeted specialisation and floating-point reduction ord
 
 ### Combinatory logic — useful contrast
 
-_Review, lines 191–203._ The [C6 verification discussion](../spec/Spec/C6/VerificationAndTestStrategies.lean) is the comparison site.
-Identify the binder-free source fragment, target instructions and a preserved observation.
-A comparison with an abstract machine does not commit the Wasm route to using combinators.
+_Review, lines 191–203._ [Categorical machine](calculi-specification-evidence.md#categorical-machine) compares product terms and code.
+The checked fragment has no binders. General elimination and Wasm compilation remain open.
 
-- [ ] Situate Schönfinkel, Curry and categorical combinators if compilation without binders is claimed; otherwise state the absence.
-- [ ] **Required demonstration:** typed compilation of a binder-free fragment to an abstract machine, to establish precisely the scope of the categorical-combinator precedent in the Wasm route.
+- [x] Situate Schönfinkel, Curry and categorical combinators if compilation without binders is claimed; otherwise state the absence.
+- [x] **Required demonstration:** typed compilation of a binder-free fragment to an abstract machine, to establish precisely the scope of the categorical-combinator precedent in the Wasm route.
 
 ### ς object calculus — out of scope
 
