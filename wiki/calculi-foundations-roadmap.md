@@ -47,14 +47,17 @@ Combinatory logic and fusion remain required. The conditional scope of pattern r
 _Review, lines 7–19._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) fixes the monomorphic comparison.
 [ValueSubstitution](../proofs/Grades/ValueSubstitution.lean) proves `rename_subst` for injections,
 exhibits a collision and handles β for a returning body under explicit usage laws.
-Extend the analysis across binders before claiming capture avoidance for the full syntax.
-For L3, record the evaluation strategy and check that each separating pair belongs to the terminating fragment.
-A divergent pair can distinguish the source theories without distinguishing L3 programs.
+[STLC](../proofs/Metatheory/STLC.lean) covers binders for ordinary arrows, full β preservation
+and weak call-by-value safety. Loader's confluence and strong normalisation remain to transcribe.
+The [observation comparison](calculi-specification-evidence.md#lambda-observations-and-evaluation-order)
+includes a terminating pair and a binary result test for L3. Only the analytical comparison and
+the definition on that fragment are checked below. Adopting a language-wide observer, transporting
+it to π and proving graded substitution and termination for L3 remain open.
 
 - [x] Name the reference calculus for the pure fragment (simply typed, System F, or another justified choice). C1 limits the simply typed comparison to the monomorphic value/return/application fragment after erasure.
-- [ ] State β-reduction, capture-avoiding substitution and inherited properties (confluence, normalisation, safety); distinguish what must be reproved under grading and concurrency.
+- [x] State β-reduction, capture-avoiding substitution and inherited properties (confluence, normalisation, safety); distinguish what must be reproved under grading and concurrency.
 - [x] Cite Church from a primary source.
-- [ ] **Required demonstration:** compare Lévy–Longo and Böhm tree equality with Lassen's eager normal-form bisimilarity; establish a definition and discriminating examples of observational equivalence for layer 3.
+- [x] **Required demonstration:** compare Lévy–Longo and Böhm tree equality with Lassen's eager normal-form bisimilarity; establish a definition and discriminating examples of observational equivalence for layer 3.
 
 ### π-calculus — constitutive
 

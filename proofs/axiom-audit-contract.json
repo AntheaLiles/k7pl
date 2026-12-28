@@ -934,6 +934,46 @@
       "role": "van Glabbeek (2018), Theorem 3: conditional on Lemmas 3 and 11 and Theorem 1"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.STLC.rename_typed",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn rename, extrinsic typing"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.weakening",
+      "axioms": [],
+      "role": "Loader Lemma 2.3, one new last variable"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.simultaneous",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn subst, arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.substitution",
+      "axioms": [],
+      "role": "Loader Lemma 2.7, substitution at the last variable"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.preservation",
+      "axioms": [],
+      "role": "Loader Lemma 2.9, one compatible beta step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.subjectReduction",
+      "axioms": [],
+      "role": "Loader Lemma 2.9, finite full beta reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.progress",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn progress, closed arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.eval_preservation",
+      "axioms": [],
+      "role": "PLFA 22.08 Properties preserve, weak call by value via full beta"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
       "axioms": [
         "propext"

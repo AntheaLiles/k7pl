@@ -26,6 +26,9 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 
 | Source and locator | Boundary for sedimentation | Lean 4 |
 | --- | --- | --- |
+| [Loader, §§2.1–2.2](https://www.lfcs.inf.ed.ac.uk/reports/98/ECS-LFCS-98-381/ECS-LFCS-98-381.pdf#page=16) | Lemmas 2.3 and 2.7 at the last binder. The proof of 2.7 is set as Exercise 2.8. Lemma 2.9 covers full β, including under abstraction. | [STLC.weakening, substitution, preservation and subjectReduction](../proofs/Metatheory/STLC.lean) |
+| [PLFA 22.08, DeBruijn](https://plfa.github.io/22.08/DeBruijn/) and [Properties](https://plfa.github.io/22.08/Properties/) | Reconstruct rename and subst with extrinsic typing. Reconstruct progress and preserve for weak call by value on the arrow fragment. No general recursion or natural number operations. | [STLC.rename_typed, simultaneous, progress and eval_preservation](../proofs/Metatheory/STLC.lean) |
+| Same Loader source, Theorems 1.18 and 3.12 | Confluence of full β modulo α, extended to typed preterms in §2.1. Strong normalisation for the simply typed calculus. | Open for both transcriptions. Neither follows from progress and preservation. |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
@@ -75,6 +78,42 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Lambda observations and evaluation order
+
+[C1](../spec/Spec/C1/GerminalAxiomatics.lean) compares three source relations. The
+[experiments](../tools/ci-controller/tests/lambda_observations_test.ts) use indices, head reduction
+and weak left-to-right call by value. For the selected divergent terms, the deterministic evaluator
+returns to the same term. A search bound raises an error and never certifies divergence.
+
+* [Sangiorgi and Xu, Definition 2.1](https://lmcs.episciences.org/4785) compares trees at every
+  depth up to bound names. The experiment computes only finite trees of finite order.
+* [Lassen, LICS 2005](https://lics.siglog.org/2005/Lassen-EagerNormalFormBisi.html) introduces
+  eager normal-form bisimulation. The conference record supplies pages and venue and lists no DOI.
+  [Durier, Hirschkoff and Sangiorgi, Definition 3](https://arxiv.org/pdf/2202.03187v1#page=6)
+  supplies the clauses used here. The tests expose the first distinguishing clause or a pair
+  of loops. They do not decide bisimilarity. Theorem 43 uses an η extension and internal π.
+
+| Pair with I = λu.u and Ω = (λx.x x)(λx.x x) | Böhm | Lévy–Longo | Eager, without η |
+| --- | --- | --- | --- |
+| Ω and λx.Ω | Equal | Different orders | Loop versus value |
+| (λz.I) Ω and I | Equal | Equal | Loop versus value |
+| (λz.I) Ω and Ω | Different | Different | Both diverge |
+| λf.(λz.I)(f I) and λf.I | Equal | Equal | Open call versus value under the binder |
+
+Only the last pair is simply typed. A free function at the head of an open body is observable by
+the eager relation. Closing that example with the identity yields the same value on both sides.
+None of the four rows establishes the contextual theory of K7PL.
+
+The proposed L3 observer replaces mere convergence in Definition 2 with the resulting tag at a
+binary sum of units, holding type, budget and pure closing context fixed. This is a K7PL choice
+under study. Applying identity and tag exchange to the right injection separates them. C3 assigns
+one use to the scrutinee and one use to the payload in each branch. The effect is neutral.
+With identity branches the case expression agrees on both tags with direct return but takes one
+extra elimination. Step count is distinct from a resource grade. This experiment executes the
+two closed inputs only. The C3 derivations and general transfer through erasure remain to be checked
+in Lean, including products and sums. A scope index alone gives no normalisation argument for
+explicit substitutions or macro expansion.
 
 ## Five observations in C4
 
@@ -410,17 +449,19 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.STLC Metatheory.SessionDuality Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
 (cd proofs && lake env leanchecker --fresh Metatheory.Boudol)
+(cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
+deno test tools/ci-controller/tests/lambda_observations_test.ts
 deno test tools/ci-controller/tests/encoding_controls_test.ts
 deno test tools/ci-controller/tests/process_observations_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts

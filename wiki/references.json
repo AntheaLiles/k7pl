@@ -3340,6 +3340,35 @@
    "type": "inproceedings",
    "url": "https://dl.acm.org/doi/10.1145/2784731.2784762"
   },
+  "durierEager2022": {
+   "date": "2022-02-07",
+   "eprint": "2202.03187v1",
+   "eprinttype": "arxiv",
+   "howpublished": "arXiv, version 1",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Adrien",
+      "last": "Durier",
+      "lineage": ""
+     },
+     {
+      "first": "Daniel",
+      "last": "Hirschkoff",
+      "lineage": ""
+     },
+     {
+      "first": "Davide",
+      "last": "Sangiorgi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Eager Functions as Processes",
+   "type": "misc",
+   "url": "https://arxiv.org/pdf/2202.03187v1"
+  },
   "ehrhardIntegrationCones2025": {
    "date": "2025-01-03",
    "doi": "10.46298/lmcs-21(1:1)2025",
@@ -5787,6 +5816,26 @@
    "url": "https://lamport.azurewebsites.net/pubs/lamport-actions.pdf",
    "volume": "16"
   },
+  "lassenEager2005": {
+   "booktitle": "Proceedings of the Twentieth Annual IEEE Symposium on Logic in Computer Science (LICS 2005)",
+   "date": "2005-06",
+   "langid": "english",
+   "location": "Chicago, USA",
+   "pages": "345--354",
+   "persons": {
+    "author": [
+     {
+      "first": "Soren B.",
+      "last": "Lassen",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "IEEE Computer Society Press",
+   "title": "Eager Normal Form Bisimulation",
+   "type": "inproceedings",
+   "url": "https://lics.siglog.org/2005/Lassen-EagerNormalFormBisi.html"
+  },
   "leeProblemThreads2006": {
    "date": "2006-01-10",
    "institution": "EECS Department, University of California, Berkeley",
@@ -6177,6 +6226,24 @@
    "url": "https://dl.acm.org/doi/10.1145/3704843",
    "urldate": "2025-05-19",
    "volume": "9"
+  },
+  "loaderNotes1998": {
+   "date": "1998-02",
+   "institution": "University of Edinburgh",
+   "langid": "english",
+   "number": "ECS-LFCS-98-381",
+   "persons": {
+    "author": [
+     {
+      "first": "Ralph",
+      "last": "Loader",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Notes on Simply Typed Lambda Calculus",
+   "type": "report",
+   "url": "https://www.lfcs.inf.ed.ac.uk/reports/98/ECS-LFCS-98-381/ECS-LFCS-98-381.pdf"
   },
   "lochbaumBQNChoose": {
    "langid": "english",
@@ -8158,6 +8225,32 @@
    "urldate": "2025-05-05",
    "volume": "4"
   },
+  "sangiorgiTrees2018": {
+   "date": "2018-08-27",
+   "doi": "10.23638/LMCS-14(3:11)2018",
+   "eid": "11",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "3",
+   "persons": {
+    "author": [
+     {
+      "first": "Davide",
+      "last": "Sangiorgi",
+      "lineage": ""
+     },
+     {
+      "first": "Xian",
+      "last": "Xu",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Trees from Functions as Processes",
+   "type": "article",
+   "url": "https://lmcs.episciences.org/4785",
+   "volume": "14"
+  },
   "sannierDependentCoeffectsLocal2026": {
    "date": "2026-01-08",
    "doi": "10.1145/3776670",
@@ -8873,6 +8966,33 @@
    "type": "article",
    "url": "https://arxiv.org/abs/2401.17199",
    "urldate": "2026-08-02"
+  },
+  "wadlerPLFA2022": {
+   "date": "2022",
+   "edition": "22.08",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Philip",
+      "last": "Wadler",
+      "lineage": ""
+     },
+     {
+      "first": "Wen",
+      "last": "Kokke",
+      "lineage": ""
+     },
+     {
+      "first": "Jeremy G.",
+      "last": "Siek",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Programming Language Foundations in Agda",
+   "type": "book",
+   "url": "https://plfa.github.io/22.08/"
   },
   "wadlerPropositionsSessions2012": {
    "booktitle": "Proceedings of the 17th ACM SIGPLAN International Conference on Functional Programming",
