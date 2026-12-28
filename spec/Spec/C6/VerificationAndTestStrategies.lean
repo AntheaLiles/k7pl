@@ -124,7 +124,35 @@ La condition d'existence exclut un blocage avant service. Cette formule inclut l
 Sur un chemin infini à successeur unique, on retrouve la permanence et l'éventualité du chapitre 3.
 Le transport de la disponibilité des valeurs vers des prédicats d'état reste ouvert.
 
-Sur une exécution infinie, $`G` signifie toujours et $`F` signifie à un instant présent ou futur.
+Sur un chemin infini discret, la logique temporelle linéaire (LTL) lit $`X` au pas suivant,
+$`G` à tous les instants et $`F` à un instant présent ou futur.
+Le délai du chapitre 3 se compare à $`X` quand le profil identifie un pas à une unité de délai.
+Un pas interne sans avance de l'horloge peut rompre cette correspondance.
+
+Sur une structure où chaque état a au moins un successeur, CTL distingue $`EF\,p` et $`AF\,p`.
+La première formule demande un chemin qui atteint $`p`, la seconde l'exige sur chaque chemin.
+Dans CTL, chaque opérateur temporel s'accompagne d'un quantificateur de chemin.
+Dans $`\mathrm{CTL}^{*}`, un même quantificateur peut porter sur une formule linéaire
+{cite "emersonSometimesNotNever1986"}[].
+Ainsi $`E(GF\,p)` demande un chemin qui visite $`p` infiniment souvent.
+
+Avec $`D=\langle *\rangle`, l'exemple 1 de Wilke {cite "wilkeAlternatingTreeAutomata"}[] donne
+
+$$`\nu Z.\,D\bigl(\mu Y.((Z\land p)\lor D Y)\bigr).`
+
+Le point fixe intérieur cherche une visite de $`p` à partir de laquelle la recherche peut reprendre.
+Le premier pas obligatoire empêche de compter indéfiniment une seule visite terminale.
+Le corps du plus petit point fixe dépend de $`Z`, lié par le plus grand point fixe extérieur.
+Carreiro et ses coauteurs {cite "carreiroPowerWeak2020"}[] (p. 15:15) situent cette propriété
+hors du fragment sans alternance sur les systèmes de transitions en général.
+Un profil restreint peut admettre une formule plus simple.
+
+Prenons trois états. Depuis l'attente, on peut attendre encore, obtenir le service ou rester bloqué sans service.
+Après service, on revient à l'attente. Seul l'état de service satisfait $`p`.
+Le cycle passant par le service témoigne de la récurrence possible.
+La boucle d'attente et le chemin fini bloqué réfutent chacun l'inévitabilité.
+Ce modèle abstrait du service laisse ouverte la correspondance avec les pas d'un acteur.
+
 Pour une demande identifiée $`i` sans annulation, $`G(demande_i\Rightarrow F\,service_i)` exprime la réponse.
 Une famine par privation persistante se décrit par $`FG(attente_i\land\neg service_i)\land GF\,possible_i`.
 L'activation récurrente distingue ce cas de l'attente perpétuelle d'une entrée externe absente.
@@ -146,7 +174,12 @@ Si deux étiquettes relient les mêmes états et qu'une seule appartient à la c
 Chaque profil doit justifier que le couple détermine l'appartenance ou expliciter la mémorisation de l'action.
 Il reste à vérifier que cette représentation préserve l'activation et la réalisation sur les chemins du profil.
 
-Une action activée un pas sur deux et jamais choisie satisfait seulement la première condition.
+Considérons deux états qui alternent. Dans chaque sens, deux transitions portent les étiquettes
+`serve` et `skip`. La projection est l'identité et la classe observée contient les seuls pas `serve`.
+Le chemin qui choisit toujours `skip` ne satisfait aucune des deux conditions.
+Si un couple d'états compte dès qu'une transition `serve` les relie, ce même chemin satisfait les deux tests.
+En retirant le pas `serve` dans un sens, le chemin étiqueté satisfait seulement l'équité faible.
+
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
 L'équité du planificateur et les engagements de l'environnement restent des hypothèses distinctes.
@@ -155,8 +188,19 @@ Les théorèmes 1 et 3 de Wilke relient formule, automate d'arbres alternant et 
 {cite "wilkeAlternatingTreeAutomata"}[].
 Le premier associe un automate équivalent à la formule. Le troisième caractérise son acceptation par une stratégie
 gagnante sur la structure de Kripke pointée et l'automate.
+Le jeu associe un état du modèle à un état de l'automate. Le joueur 0 choisit pour la disjonction
+et la possibilité, le joueur 1 pour la conjonction et la nécessité.
+Le joueur sans coup légal perd. Sur une partie infinie, le joueur 0 gagne si la plus grande priorité
+qui revient infiniment souvent est paire. Cette convention est celle de Wilke.
+
+Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
+du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.
+Pour des points fixes imbriqués, la borne vaut pour un calcul intérieur à paramètres fixés.
+Le calcul extérieur peut relancer ce calcul. Cette borne ne couvre pas la génération du graphe.
+
 Pour K7PL, le passage des transitions étiquetées à cette structure doit conserver les observations.
-L'alternance de points fixes, la portée des noms et les restrictions aux chemins équitables restent à justifier.
+Le degré d'alternance requis par les profils, la quantification des noms, les propriétés spatiales
+et les restrictions aux chemins équitables restent à justifier.
 Un verdict sur une instance finie porte sur cette instance et son profil.
 
 {bibliography}

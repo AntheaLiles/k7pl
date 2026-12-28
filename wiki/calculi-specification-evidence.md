@@ -103,6 +103,16 @@ for resuming the search. These links support comparisons, not a proof of transfe
 
 ## Finite modal experiment
 
+[C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) contrasts a single linear path with existential
+and universal path quantification. [Emerson and Halpern](https://doi.org/10.1145/4904.4999) introduce CTL*.
+The comparison of EF and AF uses total structures. The experiment below instead allows terminal states
+and checks inevitability on maximal paths, including finite ones.
+
+[Carreiro et al., p. 15:15](https://staff.fnwi.uva.nl/y.venema/papers/2020/carr-powe2020.pdf#page=15)
+separate existence of a path with infinitely many visits from the alternation-free fragment in general.
+The formula below uses Wilke's presentation of that property. The separation proof has not been
+transcribed. Its applicability to the class of reachable K7PL profiles remains open.
+
 The [evaluator](../tools/modal/finite.ts) runs four fixed-point queries on one finite graph.
 No terminal loops are added. It recomputes the inner least fixed point for each outer approximation
 in [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf).

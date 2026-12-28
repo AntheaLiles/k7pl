@@ -83,12 +83,14 @@ separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.
 The [finite profiles](calculi-specification-evidence.md#finite-modal-experiment) separate possible,
 inevitable and recurrent service. Erasing labels can change both fairness verdicts.
 Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
-relates automaton acceptance to parity games. The formula translation in Theorem 1, the alternation
-witness and the LTL and branching-time comparison remain independent work.
+relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
+compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
+one clock unit per step. Theorem 1, the Lean separation argument and the minimum fragment needed
+by K7PL remain open. The finite graph is an abstract profile without an actor correspondence.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
-- [ ] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
+- [x] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
 - [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
 - [ ] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 
