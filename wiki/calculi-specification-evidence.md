@@ -74,13 +74,46 @@ At a leaf Player 0 must have no obligation to move. On infinite branches the gre
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
 
+## Status of the process translation
+
+This review covers the two commitments in [C1](../spec/Spec/C1/GerminalAxiomatics.lean)
+and the [C4 process translation](../spec/Spec/C4/UnderlyingProcessCalculus.lean).
+A partial construction has clauses or a scoped experiment. A conditional statement records its
+premises even when its proof is pending. An open property still needs a witness or proof.
+The proved results above are about their stated models. None establishes a K7PL encoding.
+These assessments leave the specification's evidence fields unchanged.
+
+| Property and affected artefact | Assessment | What would establish it |
+| --- | --- | --- |
+| Compositional embedding of the three layers, C1 | Partial | Give a context for each source form and show that the embedding preserves composition and separates distinguishable behaviours for each layer. |
+| Translation domain, C4 `eq:metalangage`, `eq:traduction-temps`, `eq:traduction-fils` | Partial | Derive the link, parallel emissions and payload arities in the grammar or specify their extension. Supply the operation implementation, binding convention, remaining constructors and administrative states. |
+| [Substitution](../spec/Spec/C4/OperationalSemantics.lean), `thm:commutation_traduction` | Open | Prove structural congruence with capture avoidance and graded use for each reading. [One private reduction](#return-and-private-communication) leaves the initial observation question intact. |
+| Typing, `thm:traduction_metalangage` | Open | Derive every target sequent including reserved channels. Justify sequential reuse at finite grades and replication for unrestricted clients. |
+| [Sort closure and confinement](../spec/Spec/C4/MetalanguageSortSystem.lean), `thm:cloture_sortage`, `thm:confinement_sortes` | Open | Match substitution and binding conditions, distinguish the program and the handler, then prove reduction preserves access restrictions including joins and transfers. |
+| Linear use and journal order, `thm:chaine_fils` | Open | Prove the per-level prefix invariant and full journal equality. Relate cross-level causality and durable commit to those observations. [Finite checks](#transfers-and-observable-prefixes) distinguish result delivery from receipt. |
+| [Refinement and erasure](../spec/Spec/C2/RefinementSystem.lean), `thm:raffinement` and its corollaries | Conditional | Fix categories, identity and cut equations. Show agreement with phase 8 erasure, precision in each fibre and non-interference for the chosen observations. Check [link-time removal](../spec/Spec/C6/WhatTheSolverReturns.lean) separately. |
+| L1 capacity discipline and parallel safety | Open | Relate linear endpoints to actual ranges, transfer of ownership and disjoint writes. A channel type alone cannot establish physical separation. |
+| L2 actor productivity, isolation, atomic joins and replay | Partial construction, guarantees open | Relate the guarded body to the actor transition and prove productive handling under explicit input and fairness hypotheses. Relate each selected tuple to a single removal and each replay to causal identities, including recovery. |
+| L3 termination and deductive iteration, [`thm:image_fix`](../spec/Spec/C4/OperationalSemantics.lean) | Open | Type the finite lattice and its iteration, prove value agreement and exclude divergent administrative steps. Do not impose global termination on L2. |
+| Session preservation, [session relation](../spec/Spec/C4/MetalanguageSortSystem.lean) | Partial clauses, preservation open | Match residual protocols, time, cancellation and ownership in both delegation variants. Establish locality and graph simulation separately before transferring deadlock freedom. |
+| Forward simulation, `thm:simulation` | Open | Relate configurations including arena and trace. Each source step requires a *nonempty* target path modulo structural congruence. A zero-step weak match cannot discharge this goal. |
+| Reverse simulation and bisimulation | Open | Match every relevant target derivative. Exhibit both directions on the same relation for bisimulation. Allowing extra target reductions in weak correspondence changes the obligation. |
+| Interpreter fidelity, `thm:fidelite_interprete` | Conditional finite forward claim, full goal open | Prove the hypotheses including terminal observation agreement and interpreter adequacy. Exclude extra target observations for full fidelity. |
+| Contextual equivalence and full abstraction | Open | Fix independently justified closing contexts and observations on both sides. Prove preservation and reflection separately. [Figure 2](../proofs/Metatheory/FullAbstraction.lean) separates this goal from path matching. |
+| Modal preservation and reflection, [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) | Open | Interpret the common action classes, fair paths, clocks and fresh names. A hidden step can change a next-step test. |
+| System representation and invariant transfer | Conditional | Construct the proposed behaviour functor and its interpretation. Cover reachable source states and map each source error to a target error before relying on a target invariant. |
+
+The five criteria below assess the same partial translation. Success, divergence, reductions,
+typed equivalence and modal truth have separate witnesses. A failed control on a candidate
+reading does not rule out other translations.
+
 ## Translation criteria
 
 | Gorla criterion | Status in K7PL | Missing evidence |
 | --- | --- | --- |
-| Compositionality | Partial clauses for return, let, tick and operation | Provide a target context per constructor and free-name set, including all binders and administrative forms. |
+| Compositionality | Open. Partial clauses for return, let, tick and operation | Provide a target context per constructor and free-name set, including all binders and administrative forms. |
 | Name invariance | Open. The value renaming lemma concerns only source syntax. Equations (6) and (7) above distinguish renaming from identification in a reference calculus with sum. They do not refute invariance for K7PL. | Define the name policy. Check equality up to renaming for injective substitutions and target equivalence for noninjective ones. Account for the private time channel. |
-| Operational correspondence | C4 sketches the forward direction. Lemma 3.14 above characterizes the weak variant. | Exhibit the target preorder, prove its simulation clauses and relate complete configurations. For each intermediate target derivative, obtain a further path to a related state. Neither direction is verified for K7PL. |
+| Operational correspondence | Open. C4 sketches the forward direction. Lemma 3.14 above characterizes the weak variant. | Exhibit the target preorder, prove its simulation clauses and relate complete configurations. For each intermediate target derivative, obtain a further path to a related state. Neither direction is verified for K7PL. |
 | Divergence reflection | Open | Exclude spurious infinite administrative execution or exhibit a counterexample. |
 | Success sensitivity | Open | Define and compare reachability of distinguished success. A local return and global success can differ. |
 
@@ -150,7 +183,7 @@ result covering distinct root and link sorts with observable journal prefixes.
 
 ### Transfer questions under literature review
 
-The following scoped searches examined primary results on 2026-12-27. Each last column gives the condition
+The following scoped searches examined primary results on 2026-12-27 and 2026-12-28. Each last column gives the condition
 for resuming the search. These links support comparisons, not a proof of transfer or a claim of absence.
 
 | Affected claim and search terms | Mechanism inspected | À surveiller dans la littérature |
