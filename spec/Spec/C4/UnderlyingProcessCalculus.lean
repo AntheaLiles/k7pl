@@ -489,10 +489,15 @@ par niveau, et ce qu'elle exige du système de sortes (un genre de plus pour les
 Un calcul qui n'émet rien doit rendre le canal de temps tel qu'il l'a reçu, et les trois clauses ci-dessus ne le disent
 pas : sans clause pour $`\mathsf{return}\;v`, un `let` dont la première branche est pure laisserait $`t''` sans lien
 avec le journal. Cette clause est
-$`\llbracket \mathsf{return}\;v \rrbracket_{z,t,t'} = \overline{z}\langle \llbracket v \rrbracket \rangle \mid [t \leftrightarrow t']`,
-où $`[t \leftrightarrow t']` est le transfert de la logique linéaire, l'identité de la cible, que la grammaire du
-métalangage ne listait pas ; il disparaît par sa propre réduction, et les éliminations pures traduisent leur sujet puis
-passent $`t` et $`t'` à leur corps inchangés. Le domaine de la simulation est celui de la relation : $`\to` a des
+$`\llbracket \mathsf{return}\;v \rrbracket_{z,t,t'} =
+\overline{z}\langle \llbracket v \rrbracket \rangle \mid [t \leftrightarrow t']`.
+Le lien $`[t \leftrightarrow t']` exprime l'identité de la logique linéaire.
+La grammaire {num "eq:metalangage"}[] ne le liste pas.
+La réduction de ce lien reste à définir pour les sortes du temps.
+La coupure spécialisée et le relais typé sont comparés au §{num "sec:g-sortes-fil"}[].
+Les éliminations pures traduisent leur sujet puis passent $`t` et $`t'` à leur corps inchangés.
+
+Le domaine de la simulation est celui de la relation : $`\to` a des
 schémas pour les formes des blocs ({num "eq:reductions-pures"}[]), ({num "eq:reductions-pures-suite"}[]),
 ({num "eq:reductions-effets"}[]) et ({num "eq:reductions-couche2"}[]), auxquels s'ajoutent ceux de la formule
 ({num "eq:reductions-orientees"}[]) et ({num "eq:reductions-modalites"}[]), proposés ; tous les constructeurs de la

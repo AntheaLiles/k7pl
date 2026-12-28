@@ -327,8 +327,10 @@ Dans $`x(x').\llbracket c_2\rrbracket`, la réception lie $`x'`.
 La traduction doit encore relier cette liaison aux usages de la variable source $`x`
 ({num "thm:commutation_traduction"}[]). La séparation des niveaux ne règle pas cette substitution.
 
-Pour un seul niveau, la formule ({num "eq:traduction-fils"}[]) redonne celles de ({num "eq:traduction-temps"}[]),
-l'événement de {sc}[Tick] étant le fil lui-même. Une opération dont la famille $`\kappa` n'est pas concentrée en un
+À un seul niveau, le fil identifie le niveau du {sc}[Tick].
+La comparaison avec {num "eq:traduction-temps"}[] demande de décoder la charge unité sur ce fil
+comme l'étiquette de son niveau. Les deux écritures diffèrent sur la charge transmise.
+Une opération dont la famille $`\kappa` n'est pas concentrée en un
 niveau n'a pas de clause : elle demande de choisir sur quels fils son événement s'écrit, et le texte ne le dit pas. Les
 sortes sont celles du tableau {num "tab:capacites"}[] : $`t_k` est de sorte $`\langle \mathsf{temps}, k\rangle` ou
 $`\langle \mathsf{maillon}, k\rangle`, $`t'_k` et $`t''_k` de sorte $`\langle \mathsf{maillon}, k\rangle`. Les
@@ -339,8 +341,24 @@ Ce que le gestionnaire reçoit se lit alors sur les sortes. Le gestionnaire du n
 $`J_k(P)` le mot des événements qu'il reçoit au long d'une exécution de $`P`, et $`J(P) = (J_k(P))_{k \in \mathcal{L}}`
 le _journal_. La projection observationnelle du §{num "sec:g-regles"}[], définie plus haut comme la suppression des
 événements dont le nom est de niveau $`\not\sqsubseteq \ell`, est ici la restriction du journal aux niveaux $`k
-\sqsubseteq \ell` : $`\pi^{\flat}_{\ell}(J) = (J_k)_{k \sqsubseteq \ell}`. Le mot de chaque fil est bien défini parce
-que la chaîne est linéaire, ce que l'énoncé suivant précise.
+\sqsubseteq \ell` : $`\pi^{\flat}_{\ell}(J) = (J_k)_{k \sqsubseteq \ell}`. Le mot dépend de l'exécution considérée.
+
+La clause de transfert de {num "eq:bon-sortage"}[] accepte un canal ambiant $`t` et un maillon
+$`u` de même niveau. Leurs sortes diffèrent. La substitution de $`t` à $`u` sort donc des hypothèses
+de {num "thm:cloture_sortage"}[]. L'égalité des sortes reste exigée pour la substitution ordinaire.
+
+Deux mécanismes restent à comparer. Dans CP, la règle AxCut de Wadler
+{cite "wadlerPropositionsSessions2012"}[] élimine le lien sous une coupure par substitution.
+Pour K7PL, une règle spécialisée pourrait raccorder l'émission sur le maillon privé au canal ambiant.
+Elle devrait préserver le niveau, la linéarité et le confinement sans autoriser la transmission
+du nom ambiant comme charge. Un lien libre exige encore un contexte qui ferme la coupure.
+
+Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[] construisent, à la proposition 4.2,
+un médiateur synchrone qui suit le protocole dans les deux sens.
+La seconde piste de K7PL est un relais typé explicite qui reçoit l'événement et son maillon
+puis les réémet vers le gestionnaire. Ce relais demande un jugement propre.
+La capacité de réception du programme traduit n'autorise pas la réception d'un maillon.
+Restent à vérifier le progrès, les pas internes, leur coût et l'absence de divergence supplémentaire.
 
 ::::thm (label := "thm:chaine_fils") (status := "proposition")
 :::title
@@ -370,18 +388,32 @@ restreignable, produit une fois et consommé une fois. Les éliminations pures t
 et ne touche aucun fil, puis passent $`\vec t` et $`\vec t'` à leur corps ; quand plusieurs corps existent, un seul
 s'exécute, et l'usage est linéaire dans chacun.
 
-L'ordre se lit sur le {sc}[Let] : $`\vec t''` n'est connu du gestionnaire qu'une fois que $`c_1` l'a émis, donc après
-tout événement de $`c_1`, et $`c_2` n'émet que sur ce maillon. La chaîne reproduit ainsi l'ordre de séquencement, que la
-composition parallèle du métalangage, commutative, ne donnait pas. _Cette proposition est établie sur le fragment
-qu'elle nomme et seulement sur lui_ : la traduction n'a pas de clause pour l'application, pour l'opération à portée ni
-pour la couche 2, et l'énoncé y reste à étendre. Pour $`\mathsf{spawn}` il ne s'étend pas tel quel : une fibrille
-engendrée ouvre une chaîne de plus, et d'où vient son canal ambiant est une question que le texte ne tranche pas.
+Dans le cas du {sc}[Let], le gestionnaire d'un niveau suit le maillon reçu au niveau considéré.
+Quand le premier calcul n'y émet rien, la continuité dépend du transfert.
+L'induction doit montrer qu'aucun autre chemin ne donne accès au maillon suivant.
+La linéarité des occurrences dans la traduction ne garantit pas la réception de chaque événement.
+:::
+
+:::note
+_Obligation ouverte._ L'égalité du journal complet reste la cible sur le fragment de l'énoncé.
+Sur chaque préfixe, on compare les réceptions de chaque niveau à un préfixe des événements
+source de ce niveau. À la fin, on demande l'égalité de chacun des mots.
+Le pas qui livre le résultat et celui qui achève le journal peuvent différer.
+
+Considérons un {sc}[Tick] isolé. Dans la lecture asynchrone, le résultat peut arriver alors
+que le journal est encore vide. Avec deux {sc}[Tick] successifs de niveaux distincts,
+le second gestionnaire peut recevoir avant le premier. La famille des mots ne détermine
+donc pas à elle seule l'ordre causal entre niveaux.
+
+Deux contrats restent à comparer. Exiger l'égalité dès la remise du résultat demande
+de synchroniser cette remise avec le journal. Séparer remise et validation demande de préciser
+les écritures en attente et la reprise après une panne entre ces deux instants.
+La réception par le gestionnaire ne prouve pas la persistance de l'écriture.
 :::
 ::::
 
-Trois conséquences se lisent sur cet énoncé, et aucune n'est démontrée au-delà de ce fragment. La première est que la
-restriction aux maillons ne laisse pas un programme cacher ses événements : un maillon créé qui ne serait ni transmis
-sur un fil ni cible d'un transfert serait un événement émis hors de toute chaîne, et l'énoncé l'exclut sur le fragment.
+La première conséquence visée est que le programme ne peut cacher ses événements par restriction.
+Elle dépend du raccord des transferts et du progrès des gestionnaires.
 La deuxième est que la projection observationnelle est _définissable dans la cible_ : c'est une restriction du journal,
 non une opération sur la trace source. La troisième est que le niveau d'un fil vient de l'effet et non du grade, comme
 celui des autres sortes : l'oubli des grades n'a pas à en tenir compte.
@@ -536,7 +568,7 @@ conception retenue ici a de nombreuses sortes. C'est une charge, non un obstacle
    respectent l'équivariance sur les noms que le cadre exige ; la vérification n'est pas faite, et
    la clôture par substitution (théorème {num "thm:cloture_sortage"}[]) ne la remplace pas.
 
-6. _L'énoncé du fil de temps ne couvre que le fragment qu'il nomme._ L'application, l'opération à
+6. _La preuve sur le fragment à fils reste ouverte._ L'application, l'opération à
    portée et la couche 2 n'ont pas de clause de traduction du fil. Pour $`\mathsf{spawn}`, la question
    est de fond : le canal ambiant d'une fibrille engendrée ne peut venir ni du programme, qui n'en crée
    pas, ni de la mère, qui n'en transmet pas ; il vient du gestionnaire, par un protocole que le texte

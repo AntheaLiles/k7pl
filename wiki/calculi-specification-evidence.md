@@ -103,6 +103,48 @@ A structural account must explain the difference in immediate observability and 
 unused private output. The experiment omits the time thread, typed contexts and success.
 It settles neither commutation nor any of the five criteria.
 
+### Transfers and observable prefixes
+
+[C4 time threads](../spec/Spec/C4/MetalanguageSortSystem.lean) require an ordered complete journal per level.
+The result-first and journal-first observations matter separately for recovery. Compare delivery synchronised
+with completion against a distinct durable commit after delivery. In the latter case replay must account for
+a crash between the two. Receipt alone does not establish durable storage.
+
+[Wadler, Fig. 2, AxCut](https://www.research.ed.ac.uk/files/18383989/Wadler_2012_Propositions_as_Sessions.pdf)
+eliminates a cut with a link by substitution. [Caires and Pfenning, Prop. 4.2](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=8)
+construct a synchronous mediator by induction on a protocol. The following two readings are K7PL experiments.
+Neither imports a preservation theorem. Ordinary substitution still requires equal sorts.
+
+The [time-thread test](../tools/ci-controller/tests/time_thread_test.ts) explores right-nested sequences
+of one to three unit computations, each a return or a tick at one of two levels. Each private result
+activates the next computation. All interleavings of enabled reductions are explored without stuttering.
+A receiving handler learns the next port from the current event. The oracle uses source positions to
+detect loss, duplication or reordering even when two ticks carry the same payload. Observers see only
+the final result `z` and the level of each receipt. Hidden moves are excluded from the observed trace.
+
+- A specialised cut fuses a forwarding edge and the next edge at a private port of the same level.
+  Unlike ordinary substitution, it may connect a time root to a link. Check confinement under every context.
+- A relay consumes an actual event and offers it unchanged upstream. A candidate mediator needs
+  one input right on the private link and one output right on the upstream port, both at that level.
+  Its input is outside the translated program's receive rule. Type preservation, lifetime of idle relays,
+  latency and progress remain open. No new typing rule is adopted.
+
+For every tested sequence both readings have the same observed prefixes and final traces. At every
+prefix the recorded positions form a prefix of each source word. At all terminal states with listeners,
+all events have arrived. Free trailing transfers can remain. These endpoints are not a termination test.
+
+| Control | Expected trace or failure |
+| --- | --- |
+| One tick at level 0 | Both `z0` and `0z`. The prefix `z` refutes completeness on result delivery. |
+| Level 0 followed by level 1 | Both `01z` and `10z`. Separate level words lose the cross-level order. |
+| Two idle transfers | A cut can compose them. The relay waits for data. The internal steps differ. |
+| Listener disabled | `z` is terminal with an outstanding event. |
+| Return then tick, only equal-sort cuts permitted | The root cannot consume the event behind the private link. |
+
+This compares receive histories on a finite projection. It excludes general operations, failures,
+persistence, elapsed time and typed contexts. À surveiller dans la littérature, a sorted forwarding
+result covering distinct root and link sorts with observable journal prefixes.
+
 ### Transfer questions under literature review
 
 The following scoped searches examined primary results on 2026-12-27. Each last column gives the condition
@@ -285,6 +327,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts
 deno test tools/ci-controller/tests/private_return_test.ts
+deno test tools/ci-controller/tests/time_thread_test.ts
 deno run tools/case-study-iii/reachability.ts
 deno test tools/ci-controller/tests/case_study_iii_test.ts
 python3 scripts/check_spec.py
