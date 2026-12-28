@@ -101,6 +101,23 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
 
+## Scope of the property logic
+
+[C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) keeps both alternation options under review.
+The finite procedure assumes decidable state tests and step classes. It makes no claim that a finite
+description of a program produces a finite graph.
+
+- [Parrow et al., §4](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198) distinguish fresh and universal names.
+  For the separate nominal target, compare a fresh location with a reused identifier after recovery.
+  Test equivariance of enabledness and service after renaming the whole configuration and its trace.
+  [Dam](https://www.csc.kth.se/~mfd/Papers/pspcl.pdf) restricts the positive decision result to finite control.
+  Prove the quotient adequate before applying it to dynamically created processes.
+- The separate isolation study must state which resources a decomposition may share.
+  Compare identical traces with different ownership of an in-flight capability.
+  [Caires and Lozes, preprint Theorems 5.4 and 6.1](https://www.it.uu.se/profundis/Year3/wp2/CairesLozesTCS.pdf)
+  give a negative result for a specific spatial language. Establish composition and decidability
+  for the proposed operators before integration.
+
 ## Finite modal experiment
 
 [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) contrasts a single linear path with existential

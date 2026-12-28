@@ -89,6 +89,9 @@ one clock unit per step. Theorem 1, the Lean separation argument and the minimum
 by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
+The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
+alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
+The selection item remains open. The bounded scheduler result does not certify the C4 projection.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
