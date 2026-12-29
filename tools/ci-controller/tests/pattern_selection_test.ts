@@ -254,3 +254,105 @@ Deno.test("C4: a plain join, a keyed join and two selective receives differ", ()
   );
   assertEquals(candidates(rest, partition).length, 1);
 });
+
+type Site = "A" | "B";
+type Vessel = { at: Site; msg: Msg };
+
+// Original ground CHAM instance: two molecules of the required shapes
+// in the same solution. The flat rule has no permit or scan metric.
+function chemicalPairs(solution: Msg[]) {
+  const pairs: string[] = [];
+  for (const a of solution) {
+    for (const b of solution) {
+      if (
+        a.tag === "result" && b.tag === "tick" && a.request === b.request &&
+        a.id !== b.id
+      ) {
+        pairs.push([a.id, b.id].join("/"));
+      }
+    }
+  }
+  return pairs.sort();
+}
+
+// No implicit crossing. Only a permitted receiver can consume its own
+// molecules, and movement transfers one occurrence rather than copying it.
+function relocate(input: Vessel[], to: Site, ids: number[], permit: boolean) {
+  if (
+    !permit || new Set(ids).size !== ids.length ||
+    ids.some((id) => !input.some((x) => x.msg.id === id && x.at !== to))
+  ) return;
+  return input.map((x) => ids.includes(x.msg.id) ? { at: to, msg: x.msg } : x);
+}
+function localJoin(input: Vessel[], sites: Site[]) {
+  let probes = 0;
+  const pairs: string[] = [];
+  for (const site of sites) {
+    const box = input.filter((x) => x.at === site).map((x) => x.msg);
+    for (const clause of partition) {
+      for (const r of box) {
+        for (const t of box) {
+          probes++;
+          const hit = join(clause, r, t);
+          if (hit) pairs.push(hit.ids.join("/"));
+        }
+      }
+    }
+  }
+  return { pairs: pairs.sort(), probes };
+}
+
+Deno.test("membrane and transfer rights change the enabled join and its search work", () => {
+  const split: Vessel[] = [{ at: "A", msg: result(2, 0) }, {
+    at: "A",
+    msg: result(1, 0),
+  }, { at: "B", msg: tick(3, 0) }];
+  const both = chemicalPairs(split.map((x) => x.msg));
+  assertEquals(both, ["1/3", "2/3"]);
+  assertEquals(localJoin(split, ["A", "B"]), { pairs: [], probes: 10 });
+  assertEquals(relocate(split, "A", [3], false), undefined);
+  assertEquals(relocate(split, "A", [3, 3], true), undefined);
+  const moved = relocate(split, "A", [3], true)!;
+  assertEquals(relocate(moved, "A", [3], true), undefined);
+  assertEquals(localJoin(moved, ["A", "B"]), { pairs: both, probes: 18 });
+  assertEquals(localJoin(moved, ["B"]), { pairs: [], probes: 0 });
+  const one = relocate(split, "B", [1], true)!;
+  assertEquals(localJoin(one, ["A", "B"]), { pairs: ["1/3"], probes: 10 });
+  const two = relocate(split, "B", [1, 2], true)!;
+  assertEquals(localJoin(two, ["A", "B"]), { pairs: both, probes: 18 });
+  for (const v of [moved, one, two]) {
+    assertEquals(
+      v.map((x) => x.msg),
+      split.map((x) => x.msg),
+    );
+  }
+});
+
+Deno.test("two solution chemistry agrees with local joins for fixed authority", () => {
+  for (let keys = 0; keys < 8; keys++) {
+    for (let layout = 0; layout < 8; layout++) {
+      for (let payloads = 0; payloads < 4; payloads++) {
+        const bag = [
+          result(2, keys & 1, !!(payloads & 1)),
+          result(1, (keys >> 1) & 1, !!(payloads & 2)),
+          tick(3, (keys >> 2) & 1),
+        ];
+        const placed: Vessel[] = bag.map((msg, i) => ({
+          msg,
+          at: layout & (1 << i) ? "A" : "B",
+        }));
+        const left = placed.filter((x) => x.at === "A").map((x) => x.msg);
+        const right = placed.filter((x) => x.at === "B").map((x) => x.msg);
+        const scoped = [...chemicalPairs(left), ...chemicalPairs(right)].sort();
+        const enabled = localJoin(placed, ["A", "B"]);
+        assertEquals(enabled.pairs, scoped);
+        assertEquals(
+          enabled.probes,
+          2 * (left.length ** 2 + right.length ** 2),
+        );
+        assertEquals(localJoin(placed, ["A"]).pairs, chemicalPairs(left));
+        for (const pair of scoped) assert(chemicalPairs(bag).includes(pair));
+      }
+    }
+  }
+});

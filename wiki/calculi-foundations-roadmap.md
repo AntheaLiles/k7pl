@@ -438,12 +438,12 @@ gives the label for a restricted join. A second receiver separates the first pai
 
 ### Chemical Abstract Machine (CHAM) — direct neighbour
 
-_Review, lines 473–485._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) relates join definitions to the reflexive machine.
-Replay the competing occurrences above across a membrane. Compare eligible tuples, messages moved
-and the authority to consume them locally. Cost and confinement require distinct observations.
+_Review, lines 473–485._ [Membranes and local consumption](calculi-specification-evidence.md#membranes-and-local-consumption)
+compare the same keyed join under a flat rule, two sealed solutions and explicit transfers.
+The profile counts moves and predicate calls separately. No placement strategy or implementation is selected.
 
-- [ ] Make matching cost explicit as a resource and locality explicit as a K7PL property distinct from pure chemical semantics.
-- [ ] **Required demonstration:** interpret the same join in CHAM and a local K7PL model, with visible cost.
+- [x] Make matching cost explicit as a resource and locality explicit as a K7PL property distinct from pure chemical semantics.
+- [x] **Required demonstration:** interpret the same join in CHAM and a local K7PL model, with visible cost.
 
 ### Actor model — constitutive
 

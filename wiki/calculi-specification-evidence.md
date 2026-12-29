@@ -620,6 +620,33 @@ the system and separates the pair. Even with one rule, r and 2r have equal first
 No transport to arbitrary bigraph matching, fresh names, journal equality or K7PL congruence follows.
 A support-sensitive transfer to local joins with durable identities remains à surveiller dans la littérature.
 
+## Membranes and local consumption
+
+[Berry and Boudol, pp. 224–225](https://courses.grainger.illinois.edu/cs522/sp2016/TheChemicalAbstractMachine.pdf#page=8)
+introduce nested solutions and the reversible airlock. [Fournet and Gonthier, §§2–3](https://www.cs.rpi.edu/courses/spring03/dci/joincalculus.pdf)
+locate reactions at the definition. The following movement and permit variants are original comparisons,
+not consequences of either calculus. No permission is inferred from exposure through an airlock.
+
+The [probe](../tools/ci-controller/tests/pattern_selection_test.ts) independently enumerates pairs of molecules
+R(i,k,b) and T(j,k,d) with distinct identities and equal key. Both truth values have one accepting clause.
+A reaction consumes both occurrences. In two sealed solutions the eligible pairs are the union of each
+solution's matches. The local matcher scans every ordered pair once per clause at each permitted receiver.
+One move counts one occurrence whose site changes. The counts omit transport latency, validation and commit.
+
+| Layout from A holding results 2 and 1, B holding deadline 3 | Moves | Receivers | Pairs | Predicate calls |
+| --- | ---: | --- | --- | ---: |
+| Single flat chemical solution for comparison | — | No permit test | 2/3 and 1/3 | No scan specified |
+| Sealed | 0 | A and B | None | 10 |
+| Deadline to A | 1 | A and B | Both | 18 |
+| Result 1 to B | 1 | A and B | 1/3 | 10 |
+| Both results to B | 2 | A and B | Both | 18 |
+| Deadline to A | 1 | B only | None | 0 |
+
+All 256 combinations of binary keys, placements and result payloads at fixed deadline payload agree
+between the per-solution chemistry and the two local scans. The probe also denies an unauthorised move,
+a duplicate transfer and a repeated transfer to the same site. No interleaving, recovery or delegated
+endpoint is modelled. A transfer of atomic local consumption across failure remains à surveiller dans la littérature.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from

@@ -586,6 +586,19 @@ Valider les deux présences depuis le début visite quatre positions dans le pre
 Reconstruire le résidu en visite trois dans les deux cas. Ces comptes concernent un instantané immuable.
 Ils ne mesurent ni la latence native ni le coût d'un retrait atomique concurrent.
 
+_Frontière de réaction._ Reprenons ces trois messages et les deux clauses dans une machine chimique
+{cite "berryChemicalAbstractMachine1992"}[]. La solution plate admet les couples $`(2,3)` et $`(1,3)`.
+Plaçons les résultats dans une boîte et l'échéance dans une autre, sous deux membranes sans règle de passage.
+Aucun couple local ne subsiste. Parcourir les deux boîtes séparément coûte dix appels au prédicat.
+Ce compte suppose un récepteur autorisé dans chaque boîte et mesure notre parcours des deux clauses.
+
+Déplacer l'échéance vers les résultats rétablit les deux couples pour dix-huit appels.
+Déplacer le seul résultat 1 vers l'échéance donne le couple $`(1,3)` pour dix appels.
+Déplacer les deux résultats y rétablit les deux couples pour dix-huit appels, au prix de deux transferts.
+Ces variantes supposent un déplacement autorisé qui conserve chaque identité sans la copier.
+Même réunies, les trois occurrences restent inutilisables si seul le récepteur de la boîte vide peut agir.
+La représentation chimique ne décide ni de cette autorité ni du coût du transfert.
+
 _Séparer les réceptions._ Prenons deux résultats de clés 0 puis 1 et une échéance de clé 1.
 Une jonction sur les seuls noms offre deux couples. La garde d'égalité des clés conserve uniquement le second.
 Deux réceptions sélectives successives, au sens de `receive` {cite "erlangExpressions"}[], changent la transition.
