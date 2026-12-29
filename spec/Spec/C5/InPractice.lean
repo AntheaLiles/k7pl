@@ -158,15 +158,13 @@ deux, à partir de 8 bits, qui contient toutes les valeurs que le solveur sait b
 solveur n'en borne aucune (`ERR-SMT-003`) : le développeur précise alors son intention dans le code. Ces trois
 déclarations respectent la forme descendante `{ ... ( ... [ ... ] ... ) ... }` du
 §{num "sec:c5-s-expressions-universelles"}[] : la clause `:on` relie un message de l'acteur au calcul pur, que le
-gestionnaire implicite appelle : chaque frontière franchie porte le délimiteur du fragment vers lequel elle mène, et pas
-une de plus.
+gestionnaire implicite appelle. Les appels imbriqués dans ce calcul conservent leurs crochets.
 
-L'erreur la plus commune consiste à faire remonter, dans l'autre sens, une construction qui suppose un effet à
-l'intérieur d'un bloc `[ ]` ({num "lst:erreur-remontee"}[]) :
+L'exemple {num "lst:erreur-remontee"}[] cumule une imbrication interdite et une incompatibilité de couche.
 
 ::::listing (label := "lst:erreur-remontee")
 :::caption
-L'erreur la plus commune : une construction à effet remontée dans un bloc pur, rejetée par ERR-TOP-001
+La forme entre parenthèses dans un bloc de couche 3 déclenche ERR-TOP-001
 :::
 
 ```
@@ -176,12 +174,11 @@ L'erreur la plus commune : une construction à effet remontée dans un bloc pur,
 ```
 ::::
 
-La parenthèse n'est pas ici en cause comme simple notation : dans ce même bloc, un emploi de `choose` ou un appel à
-`view` s'écrit entre crochets sans rien enfreindre, et la parenthèse ne s'y trouve que parce que `HandlerResult` est une
-construction de couche 2. Ce qui est rejeté, c'est que `HandlerResult` suppose un état d'acteur et un effet de couche 2
-($`\mathcal{E}` et $`\Delta_{\text{aff}}`) dont le jugement de couche 3 ne dispose pas ($`\Delta = \Delta_{\omega}`,
-chapitre 1, §{num "sec:c1-axiomatique-germinale"}[]). Aucun délimiteur ne pourrait rendre cet appel légitime,
-puisqu'aucune transition vers la couche 2 n'est permise depuis la couche 3. Ce n'est pas une erreur de notation que le
-bon crochet aurait évitée, c'est une impossibilité structurelle que la notation ne fait que rendre visible.
+La lecture échoue dès l'ouverture de la forme de couche 2 dans le bloc de couche 3.
+Écrire les deux appels entre crochets supprimerait cette faute d'imbrication.
+L'appel à `HandlerResult` resterait incompatible avec la couche 3.
+Il suppose un état d'acteur et un effet de couche 2 ($`\mathcal{E}` et $`\Delta_{\text{aff}}`).
+Le jugement cartésien ne dispose que de $`\Delta_{\omega}` (§{num "sec:c1-axiomatique-germinale"}[]).
+Un appel pur à `view`, lui, se lit entre crochets dans ce bloc.
 
 {bibliography}

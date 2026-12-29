@@ -645,11 +645,11 @@ _Obligation ouverte._ Exigence d'implémentation, distincte de l'énoncé logiqu
 la mesure ou par la dérivation du vérificateur à partir des règles.
 :::
 ::::
-Cet énoncé est ce qui donne son statut à `ERR-TOP-001` (chapitre~5, §{num "sec:c5-s-expressions-universelles"}[]) : le
-refus d'une imbrication de délimiteurs n'est pas une règle de plus, c'est le nom d'un échec de dérivation. Le chapitre 5
-l'affirme déjà (la contrainte « découle directement des spécialisations du jugement germinal »), et c'est ici que
-l'affirmation devient vérifiable. C'est aussi ce qui la rend transportable dans un assistant de preuve, où une condition
-de bord vérifiée à côté du système ne se mécanise pas avec lui.
+Le raccord de `ERR-TOP-001` à cet énoncé reste à établir (§{num "sec:c5-s-expressions-universelles"}[]).
+La lecture refuse une forme de couche 2 dans un bloc de couche 3 avant de connaître le type de la fonction.
+Ce refus vaut aussi pour un appel pur écrit entre parenthèses dans un bloc de couche 3.
+Pour rattacher ce code à un échec de dérivation, la table doit identifier la prémisse qui relie forme et couche.
+La seule absence d'effet ne rend pas cette imbrication admissible.
 
 Ces trois lois valent des instances plates énumérées ci-dessus ; elles ne se propagent pas gratuitement à leurs
 compositions. La commutativité de la fusion d'un `GSet` de `LWWRegister` ne se déduit pas de celle du $`\sqcup` de
