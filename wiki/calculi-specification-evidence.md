@@ -505,6 +505,17 @@ allows all continuations. A new implementation divergence before that boundary f
 These original actor profiles have no termination event, fairness or deadlines. The tests execute a local
 comparison, without invoking FDR. They do not model general K7PL mailbox selection or establish adequacy.
 
+## Catalyst substitution
+
+[Laneve and Victor, §2.2, Table 1 and the catalyst example](https://user.it.uu.se/~victor/tr/solos-final.pdf#page=6)
+pair tuples `xx` and `yz`. The two scopes bind x and y. With z free and distinct, the least equivalence
+containing x=y and x=z identifies all three. The substitution takes x and y to z and fixes every other name.
+[Lean, FusionCatalyst.catalyst](../proofs/Metatheory/FusionCatalyst.lean) checks agreement in both directions,
+the exact domain, avoidance of the bound names and the residual equality on any list of free occurrences.
+If x is fresh for the residual, replacing y alone has the same effect there. An occurrence of x would separate
+the two substitutions. This transcribes the name calculation only. Reduction modulo scope extrusion, capture
+avoidance under binders, session ownership and behavioural equivalence remain separate obligations.
+
 ## Spatial boundaries
 
 Cardelli and Gordon, *Anytime, Anywhere*, §3.2 give satisfaction for void, location and composition.
@@ -1139,7 +1150,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FusionCatalyst Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1163,6 +1174,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.BinaryCut)
 (cd proofs && lake env leanchecker --fresh Metatheory.RoleProjection)
 (cd proofs && lake env leanchecker --fresh Metatheory.InitialRefusals)
+(cd proofs && lake env leanchecker --fresh Metatheory.FusionCatalyst)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
