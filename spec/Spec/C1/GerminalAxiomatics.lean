@@ -882,6 +882,12 @@ La seule présence d'indices de taille ne situe pas K7PL à ce sommet du cube.
 :::note
 La linéarité exprime ici une discipline classique des ressources {cite "girardLinearLogic1987"}[].
 L'interdiction de copier une capacité ne confère au langage aucune sémantique quantique.
+
+Selinger et Valiron {cite "selingerValironQuantum2006"}[] associent un contrôle classique à des données quantiques.
+Leur typage affine encadre les usages de qubits dont la sémantique décrit les transformations unitaires et la mesure.
+En couche 1, une capacité linéaire exige un usage. En couche 2, une capacité affine peut rester inutilisée.
+Le refus de la contraction dans les deux cas motive l'analogie avec le non-clonage.
+Il ne définit ni état quantique, ni porte, ni mesure. Le calcul ZX reste hors du périmètre de cette comparaison.
 :::
 
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.

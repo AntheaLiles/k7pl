@@ -310,7 +310,8 @@ Only the scalar calculation is transcribed in Lean. Process coherence and comple
 
 ### Quantum calculi — out of scope
 
-_Review, lines 289–301._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) states the classical resource interpretation.
+_Review, lines 289–301._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) contrasts strict and affine uses with
+[quantum data under classical control](calculi-specification-evidence.md#classical-resource-discipline).
 Both marks below concern scope. Neither asserts a theorem about quantum computation.
 
 - [x] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.

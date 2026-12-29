@@ -372,6 +372,14 @@ This is an original comparison. It does not derive a semantics of the join, esta
 A transfer requires a typed interpretation of the boxes, preservation of independent composition and an observation
 map accounting for the two orders. Causal equivalence alone cannot establish the complete log target.
 
+## Classical resource discipline
+
+[Selinger and Valiron](https://doi.org/10.1017/S0960129506005238) give quantum data an operational semantics
+alongside an affine discipline. Their [author manuscript](https://mathstat.dal.ca/~selinger/papers/qlambda-mscs-2up.pdf)
+distinguishes unitary evolution and measurement. [C1](../spec/Spec/C1/GerminalAxiomatics.lean) uses this contrast
+to separate the classical resource rules of L1 and L2 from claims about quantum states. The two scope checks
+carry no direct quantum demonstration and confer no quantum interpretation on the planar example in C4.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but

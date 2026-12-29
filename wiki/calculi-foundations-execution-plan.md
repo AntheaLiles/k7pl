@@ -181,6 +181,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L6 — destinations | [Scope ages and slot obligations](calculi-specification-evidence.md#destination-obligations) | Two-hole experiment. Keep H1, completion, rank preservation, replay and constant-time publication open. |
 | L6 — fair refinement | [Service projection](calculi-specification-evidence.md#fair-refinement) | Weak fairness on a reference machine. Activation and occurrence transfer for K7PL remain open. |
 | L6 — planar composition | [Ordered join and cut](calculi-specification-evidence.md#ordered-join-and-cut) | Typed equation for one wiring. No process coherence or replay transfer. |
+| L6 — quantum contrast | [Classical resource discipline](calculi-specification-evidence.md#classical-resource-discipline) | Existing exclusion documented. No quantum demonstration. |
 | L6 — case study III | [Stratification and path counts](calculi-specification-evidence.md#strata-and-provenance) | Finite signed graph theorem and bounded comparison. Grade conversion, recovery and hardware costs remain open. |
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 
