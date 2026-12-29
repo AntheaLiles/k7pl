@@ -1,0 +1,25 @@
+% SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=1pt,minimum width=8mm,minimum height=6mm,fill=white},
+  every node/.style={font=\small}
+]
+\foreach \offset/\fy/\gy in {0/0/-1.1,4/-.55/-.55,8/-1.1/0}{
+  \begin{scope}[xshift=\offset cm]
+    \node[box] (f) at (-.85,\fy) {$f$};
+    \node[box] (g) at (.85,\gy) {$g$};
+    \node[box,minimum width=25mm] (j) at (0,-2.5) {$J$};
+    \node[box] (c) at (0,-3.95) {$C$};
+    \draw[->] (-.85,1) node[above] {$R_0$} -- (f);
+    \draw[->] (.85,1) node[above] {$T_0$} -- (g);
+    \draw[->] (f) -- node[left] {$R$} (f |- j.north);
+    \draw[->] (g) -- node[right] {$T$} (g |- j.north);
+    \draw[->] (j) -- node[right] {$x:A$} (c);
+    \draw[->] (c) -- (0,-4.95) node[below] {$z:1$};
+  \end{scope}
+}
+\foreach \x in {2,6} \node at (\x,-1.9) {\Large $=$};
+\end{tikzpicture}
+\end{document}

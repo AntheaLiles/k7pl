@@ -84,6 +84,12 @@
    "source": "zoned-context-occurrence-order.tex",
    "asset_stem": "zoned-context-occurrence-order",
    "canonical_verso": "spec/Spec/C3/GradedSystem.lean#fig:contexte-a-zones"
+  },
+  {
+   "id": "join-cut",
+   "source": "join-cut.tex",
+   "asset_stem": "join-cut",
+   "canonical_verso": "spec/Spec/C4/UnderlyingProcessCalculus.lean#fig:jonction-session"
   }
  ]
 }
