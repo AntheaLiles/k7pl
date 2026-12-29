@@ -45,6 +45,39 @@ acquisition-libération et sa portée d'une machine ; les trois critères de ter
 l'implication linéaire. C'est sur eux que portent les définitions normatives des chapitres, et c'est à eux que les
 objets construits ensuite se raccordent.
 
+_Rôle des calculs._ Le chapitre 1 propose de reconstruire les trois couches par restriction du calcul λ.
+L'appel par poussée de valeur sépare les valeurs des calculs. Les modes et les grades règlent les usages.
+Les coeffets expriment les exigences envers le contexte. Les effets décrivent les opérations du calcul.
+Le calcul π fournit les communications de noms de la cible. Les motifs de jonction précisent les retraits simultanés.
+L'inclusion visée demande de justifier la traduction sur chaque fragment.
+Le μ-calcul modal donne un langage de propriétés pour comparer les états avant et après traduction.
+Le passage des observations d'un système à l'autre reste à démontrer.
+
+La métathéorie nominale traite la liaison et la fraîcheur.
+Une chorégraphie peut décrire un programme global ou prescrire les échanges par un type global.
+La machine chimique donne un format de règles de réaction. Les réseaux de Petri modélisent le tir et la causalité.
+Les calculs probabilistes permettent de comparer des distributions d'observations.
+Une équivalence fondée sur ces distributions demande de préciser les ordonnanceurs et les observations.
+L'accord sur la probabilité d'élire un gagnant ne garantit pas l'accord sur les messages résiduels.
+
+_Critères d'adoption._ K7PL examine chaque emprunt selon trois critères propres au projet.
+Ils complètent les cinq critères d'encodage de Gorla {cite "gorlaEncodability2010"}[] discutés au chapitre 4.
+
+* L'équivalence retenue doit être une congruence pour les contextes admis.
+  Remplacer un composant par un équivalent doit préserver les observations dans chacun de ces contextes.
+  Un contexte de reprise peut distinguer deux historiques qui donnent le même marquage final.
+
+* Le coût distribué demande de compter les communications, les synchronisations, la mémoire et les écritures durables.
+  Pour une jonction, déplacer un message vers le récepteur et filtrer les couples ont des coûts distincts.
+  Une comparaison locale des prédicats laisse ouverts le coût du transport et celui du retrait atomique.
+
+* La traduction doit respecter les droits de chaque couche.
+  L'abandon permis pour une ressource affine ne justifie pas la perte d'une ressource linéaire stricte.
+  Dupliquer une notification pour atteindre les deux participants laisse à traiter le droit porté par l'avis restant.
+
+Ces critères s'appliquent à un fragment et à une observation précisés.
+Leur examen peut motiver une comparaison sans autoriser le transfert d'un résultat.
+
 L'extension déductive, les modalités temporelles, l'axe de confidentialité et la déclassification
 ont reçu des formulations dont les obligations figurent dans les chapitres correspondants.
 Le jeu de règles du chapitre 3 (§{num "sec:g-regles"}[]) vise tous les constructeurs du noyau.

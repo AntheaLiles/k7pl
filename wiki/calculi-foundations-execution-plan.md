@@ -200,6 +200,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L6 — planar composition | [Ordered join and cut](calculi-specification-evidence.md#ordered-join-and-cut) | Typed equation for one wiring. No process coherence or replay transfer. |
 | L6 — quantum contrast | [Classical resource discipline](calculi-specification-evidence.md#classical-resource-discipline) | Existing exclusion documented. No quantum demonstration. |
 | L6 — case study III | [Stratification and path counts](calculi-specification-evidence.md#strata-and-provenance) | Finite signed graph theorem and bounded comparison. Grade conversion, recovery and hardware costs remain open. |
+| L7 — adoption | [Criteria and roles](../spec/Spec/Conclusion.lean) | Congruence, distributed cost and resource use. Distinct from the five encoding criteria. No new adoption. |
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 
 Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.

@@ -496,12 +496,13 @@ The requirement under every scheduler stays open. No downgrade or adoption is im
 
 _Synthesis, lines 557–565._ The [dependency order](calculi-foundations-execution-plan.md#3-dependencies)
 protects modal logic and encoding work while the kernel is incomplete. The sequencing tick records
-that order only. Check the [conclusion](../spec/Spec/Conclusion.lean) against the three adoption criteria
-and [Annex A](../spec/Spec/AnnexA.lean) against the actual scope of diagnostics.
+that order only. The [conclusion](../spec/Spec/Conclusion.lean) applies three project criteria to replay contexts,
+transport costs and linear residues. Their statement does not establish a transfer.
+[Annex A](../spec/Spec/AnnexA.lean) gives an illustrative diagnostic catalogue.
 A diagnostic alone cannot establish the property it names.
 
-- [ ] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
-- [ ] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.
+- [x] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
+- [x] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.
 - [ ] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
 - [x] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
 - [ ] For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link.
