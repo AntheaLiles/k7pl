@@ -1412,6 +1412,16 @@
       "role": "Borgstrom et al. (2016), Theorem 2.11(1), exact-sort substitution in the name-only binary fragment."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.BinaryCut.preservation",
+      "axioms": [],
+      "role": "Caires and Pfenning (2010), Theorems 5.6 and 5.8, one closed cut over unit and sums only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.BinaryCut.progress",
+      "axioms": [],
+      "role": "Caires and Pfenning (2010), Theorems 5.6 and 5.8, one closed cut over unit and sums only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

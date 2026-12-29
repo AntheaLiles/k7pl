@@ -49,6 +49,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Lamport, Fig. 5, pp. 17–18](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf#page=17) | WF2 argument on a fixed behaviour. Tail premise assumed. No transfer to labels or K7PL. | [FairRefinement.wf2](../proofs/Metatheory/FairRefinement.lean) |
 | [Delpeuch and Vicary, p. 10:4](https://arxiv.org/pdf/1804.07832#page=4) | Eckmann–Hilton calculation for scalars with common unit and exchange. No typed process or coherence theorem. | [StringDiagrams.scalar_exchange](../proofs/Metatheory/StringDiagrams.lean) |
 | [Borgström et al., Thm. 2.11(1)](https://arxiv.org/pdf/1510.01044#page=11) | Single variable pattern, free names replaced at equal sorts, binders by indices. No transition or congruence claim. | [SortedNames.substitution](../proofs/Metatheory/SortedNames.lean) |
+| [Caires and Pfenning, Thms. 5.6 and 5.8](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=12) | One synchronous cut with unit and binary sums. Principal cases only. | [BinaryCut.preservation and progress](../proofs/Metatheory/BinaryCut.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -417,6 +418,25 @@ and the reaction disappears. This is a counterexample to the unchecked matching 
 The tests also exhibit capture and exercise a simultaneous swap within each of eight sorts.
 Full equivariance, the match support law on compound patterns, reachability of mismatches in translated processes
 and the [remaining instance conditions](#sort-obligations) are open.
+
+## Binary cut and FIFO
+
+[BinaryCut](../proofs/Metatheory/BinaryCut.lean) specializes the principal choice cases of
+[Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=12) to finite sums and unit.
+The closed cut has no free context and offers unit. The live predicate excludes the sole inactive pair.
+[Jacobs](../proofs/Metatheory/SessionDuality.lean) concerns a different encoding.
+
+The [bounded comparison](../tools/ci-controller/tests/binary_cut_test.ts) checks all 13 tree/path pairs through
+height two, counting 53 reachable states across initial pairs at capacity one and 61 at capacity two.
+The abstract provider prepends the queue to the remaining choices. Each deposit stutters, each read implements
+a principal step and each abstract step has a nonempty lift of length at most two. The check also validates
+terminal correspondence and a decreasing measure of twice the pending length plus the queue length.
+Thus the tested closed FIFO systems have no nonterminal dead end. At capacity zero without rendezvous lifting fails.
+
+The three-party receive cycle has dual endpoints but no enabled first output. An external dependency and an enabled
+timeout differ. A single-slot channel can create opposite waits in distinct phases without deadlocking.
+The [C3 obligation](../spec/Spec/C3/ValueConstraints.lean) therefore compares phase-sensitive dependencies with
+a separate capacity invariant. Neither is adopted. No theorem transfers to arbitrary K7PL mailboxes, closure or replay.
 
 ## Expansion order and demand
 
@@ -1022,7 +1042,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1043,6 +1063,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.FairRefinement)
 (cd proofs && lake env leanchecker --fresh Metatheory.StringDiagrams)
 (cd proofs && lake env leanchecker --fresh Metatheory.SortedNames)
+(cd proofs && lake env leanchecker --fresh Metatheory.BinaryCut)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1069,6 +1090,7 @@ deno test tools/ci-controller/tests/strata_test.ts
 deno test tools/ci-controller/tests/fair_refinement_test.ts
 deno test tools/ci-controller/tests/string_diagrams_test.ts
 deno test tools/ci-controller/tests/sorted_match_test.ts
+deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

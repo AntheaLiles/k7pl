@@ -340,15 +340,15 @@ No failure of the strict instance follows. Its congruence and the extended join 
 
 ### Session calculi — constitutive
 
-_Review, lines 333–345._ [C3](../spec/Spec/C3/ValueConstraints.lean) retains the wait cycle and assumes its simulation.
-[Jacobs](../proofs/Metatheory/SessionDuality.lean) covers finite binary duality. Session preservation remains open.
-Define wait edges independently for sends, joins and timeouts. Test a closed cycle and a wait for external input.
+_Review, lines 333–345._ [C3](../spec/Spec/C3/ValueConstraints.lean) separates induction on wait edges from cycle extraction.
+[Binary cut and FIFO](calculi-specification-evidence.md#binary-cut-and-fifo) covers single-cut progress and
+a bounded two-way correspondence. The general graph invariant, closure and session preservation stay open.
 
 - [x] Cite Honda (1993), Caires–Pfenning (2010) and Wadler (2012).
 - [x] Situate the K7PL encoding on the intuitionistic side without claiming type preservation.
 - [x] Cite Honda–Vasconcelos–Kubo.
-- [ ] Turn the simulation required for deadlock freedom into a provable obligation; retain the cyclic counterexample.
-- [ ] **Required demonstration:** a session fragment where deadlock freedom is inherited by correspondence, plus an example outside the fragment where it is not.
+- [x] Turn the simulation required for deadlock freedom into a provable obligation; retain the cyclic counterexample.
+- [x] **Required demonstration:** a session fragment where deadlock freedom is inherited by correspondence, plus an example outside the fragment where it is not.
 
 ### Graded sessions — direct neighbour
 
