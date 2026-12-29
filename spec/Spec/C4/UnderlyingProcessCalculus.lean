@@ -34,6 +34,13 @@ Sa conservation après délégation d'une extrémité reste à étudier, tout co
 L'homoiconicité du chapitre 5 permet aux macros de transformer la syntaxe avant le typage.
 Introduire une réaction ne demande pas de réécrire cet arbre à l'exécution.
 
+Outre la réécriture (§{num "sec:c4-echelle-locale"}[]), $`\rho` désigne deux calculs de processus.
+Chez Niehren et Müller {cite "niehrenConstraintsFree1995"}[], le système trivial de contraintes donne un fragment
+strict du calcul π polyadique asynchrone. L'abstraction de procédure y correspond à une entrée répliquée.
+L'entrée à usage unique y manque. Ce rapprochement éclaire les services, mais laisse à justifier les canaux linéaires.
+Chez Meredith et Radestock {cite "meredithReflective2005"}[], la citation d'un processus forme un nom de communication.
+Installer une réaction sur un nom frais ou transformer une syntaxe avant typage ne construit pas un tel nom.
+
 La comparaison de Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculus1996"}[] (théorème 2)
 porte sur le calcul de jonction et le $`\pi`-calcul asynchrone sans somme. Leurs traductions sont comparées
 pour des congruences barbelées faibles où l'on observe les émissions sur des noms libres. Les sessions,

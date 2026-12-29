@@ -25,6 +25,14 @@ tag := "c4-echelle-locale"
 reconnaisse un motif ou calcule un pli. Cette section décrit les deux automates de couche 3 (l'un pour le filtrage,
 l'autre pour le calcul), puis les deux régimes d'exécution, fibrilles et fibres, qui les portent.
 
+Le filtrage local reconnaît une valeur et lie les variables du motif.
+Dans le $`\rho`-calcul de Cirstea et Kirchner {cite "cirsteaRewritingCalculus2001"}[], la règle forme une abstraction.
+Son application cherche les substitutions qui satisfont le motif modulo une théorie donnée.
+Le $`\rho`-cube de Cirstea, Kirchner et Liquori {cite "cirsteaRhoCube2001"}[] type ces abstractions.
+Il prolonge le cube des types du calcul lambda. Ses systèmes ne classent pas les coûts du filtrage.
+Reconnaître un motif en couche 3 ne confère donc pas à une règle de réécriture le statut de valeur.
+Si les règles devenaient des valeurs, leur application devrait préserver les usages et la terminaison de cette couche.
+
 Les R-expressions unifient sous une seule interface, `(match ...)`, le filtrage structurel, PCRE, PEG et les grammaires
 ; leur compilation ne masque jamais la complexité qu'un motif engage, elle l'expose. Chaque constructeur porte une
 annotation : `@linear` pour un automate fini déterministe (linéaire en la longueur du texte, constant par octet ou par
