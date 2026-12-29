@@ -1422,6 +1422,16 @@
       "role": "Caires and Pfenning (2010), Theorems 5.6 and 5.8, one closed cut over unit and sums only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.RoleProjection.conflicting_branches",
+      "axioms": [],
+      "role": "Honda, Yoshida and Carbone (2008), Definition 4.1 and the coherence examples following Theorem 4.3."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.RoleProjection.equal_branches",
+      "axioms": [],
+      "role": "Honda, Yoshida and Carbone (2008), Definition 4.1 and the coherence examples following Theorem 4.3."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

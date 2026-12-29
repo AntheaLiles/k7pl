@@ -42,3 +42,6 @@ Codes de rejet liés aux protocoles et à la topologie distribuée
   * Seuil de centralité dépassé (God Object).
 :::
 ::::
+
+Le diagnostic `ERR-ARC-001` compare les dépendances statiques. Il ne valide pas les attentes après une reprise.
+Le §{num "sec:c4-echelle-du-systeme"}[] compare ce contrôle à la projection des rôles et au remplacement du journal.

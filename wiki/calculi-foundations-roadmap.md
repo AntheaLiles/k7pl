@@ -361,17 +361,15 @@ The choice of grade placement and adoption remains open. The checked box compare
 
 ### Multiparty sessions and choreographies — useful contrast
 
-_Review, lines 361–373._ [Annex A](../spec/Spec/AnnexA/ProtocolsSessionsAndDistributedTopology.lean) records a static topology check.
-[C4](../spec/Spec/C4/SystemScale.lean) discusses compatibility. Neither supplies a projection algorithm.
-Project each role, then change membership during recovery and identify which local expectation fails.
+_Review, lines 361–373._ [C4](../spec/Spec/C4/SystemScale.lean) extends the C3 protocol with an outcome notice for comparison.
+[Role projection and recovery](calculi-specification-evidence.md#role-projection-and-recovery) includes the static
+and dynamic cases. [Annex A](../spec/Spec/AnnexA/ProtocolsSessionsAndDistributedTopology.lean) keeps topology separate.
 
-The author deferred the delegation choice on 28 December 2026. Compare both variants.
-Exclusion requires a payload restriction, including nested values, and preservation under reduction.
-Controlled linear delegation requires ownership in transit, recovery and an extended name relation.
-The [scope of locality](../spec/Spec/C4/SystemScale.lean) remains open in both cases.
+The author deferred delegation. Exclusion needs recursive payload checking and preservation.
+Controlled transfer needs unique ownership through transit, cancellation and recovery. Locality remains open for both.
 
-- [ ] Distinguish choreography/orchestration, global types/global states and the three projections; state what projection guarantees and what dynamism/failures prevent; keep delegation explicitly out of scope if that is the choice.
-- [ ] **Required demonstration:** correct projection of a static K7PL protocol and a dynamic counterexample.
+- [x] Distinguish choreography/orchestration, global types/global states and the three projections; state what projection guarantees and what dynamism/failures prevent; keep delegation explicitly out of scope if that is the choice.
+- [x] **Required demonstration:** correct projection of a static K7PL protocol and a dynamic counterexample.
 
 ### CCS — direct neighbour
 

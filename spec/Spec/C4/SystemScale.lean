@@ -336,6 +336,49 @@ Le chapitre 3 encode la séquence du protocole par $`\multimap`. Un ordre entre 
 La localité des réceptions et les restrictions de l'échange au chapitre 3 ont chacune leurs propres obligations.
 Leur lien avec l'ordre des communications reste à établir pour les deux variantes de délégation.
 
+_Du protocole global aux rôles._ Une chorégraphie décrit les échanges du point de vue de leurs participants.
+Une orchestration confie à un coordinateur la conduite des interactions.
+Le type global prescrit les échanges admis. L'état global décrit les processus, leurs boîtes et leurs données.
+La récursion d'un protocole décrit sa suite. Le point fixe modal porte sur un ensemble d'états.
+
+La projection d'un type global donne le type local d'un rôle.
+La projection d'un programme chorégraphique produit le code des participants.
+La projection observationnelle retient les événements visibles d'une exécution.
+Ces opérations se distinguent aussi de l'extraction d'une composante d'un produit.
+Chez Cruz-Filipe et Montesi {cite "cruzFilipeCore2018"}[], le théorème 3 relie les pas d'une chorégraphie projetable
+à ceux du réseau produit. Projeter des types ne construit pas cette correspondance.
+
+Prenons la définition 4.1 de Honda, Yoshida et Carbone {cite "hondaMultiparty2008"}[] sur un type global linéaire.
+L'émetteur choisit ou envoie. Le destinataire offre les branches ou reçoit.
+Pour un rôle extérieur au choix, les projections de toutes les branches doivent coïncider.
+Cette condition permet de déterminer sa suite sans lui annoncer la branche choisie.
+Le théorème 5.12 demande en outre un programme simple et bien lié pour le progrès.
+
+_Exemple de comparaison._ Ajoutons un journal au protocole {num "lst:protocole-oauth"}[] du chapitre 3.
+Le client transmet les justificatifs au serveur. Le serveur annonce au client le succès ou le refus.
+En cas de succès, il lui envoie le jeton. Dans les deux branches, il envoie ensuite un avis au journal.
+Chaque transmission utilise un canal distinct, avec le même canal d'avis dans les deux branches.
+
+Le client retrouve son envoi puis son offre, avec une réception du jeton limitée au succès.
+Le serveur reçoit puis choisit, envoie éventuellement le jeton et termine par l'avis.
+Le journal reçoit un unique avis de même type dans les deux cas.
+Supprimer l'avis de refus oppose une réception à une fin. La projection du journal devient indéfinie.
+Ces projections ne certifient ni le graphe des gabarits ni la persistance du journal.
+Même après l'envoi du jeton, l'avis peut être lu avant que le client reçoive le jeton.
+
+_Reprise._ Après le dépôt de l'avis, remplaçons le journal par une instance dont la boîte est vide.
+L'ancienne instance conserve le message. La nouvelle attend un avis que le serveur a déjà envoyé.
+Achever la lecture avant le remplacement demande que l'ancienne instance puisse encore avancer.
+Transférer le message et l'état de réception exige de conserver leur accord et d'écarter une seconde livraison.
+Barwell et ses coauteurs {cite "barwellCrashStop2025"}[] traitent les arrêts définitifs avec des branches de panne.
+Remplacer une instance en cours de session et rétablir son journal pose une obligation supplémentaire.
+
+L'avis de cet exemple ne contient aucune extrémité.
+Exclure la délégation demande de vérifier aussi les composantes d'une charge imbriquée.
+Sous transfert contrôlé, le droit passe de l'émetteur au message puis au destinataire.
+Restaurer séparément l'état antérieur de l'émetteur après acceptation réintroduirait un second droit.
+La localité et le traitement de l'annulation restent à justifier dans chaque variante.
+
 Deux propriétés de progrès expliquent pourquoi la vivacité intervient dans cette architecture. En couche 2, la
 productivité coinductive exige qu'un acteur ou un flux bien typé produise chaque observation en temps fini, sans exiger
 la terminaison du flux entier ({num "thm:progression_polarisee"}[] et {num "thm:productivite_couche_2"}[]). Cette
