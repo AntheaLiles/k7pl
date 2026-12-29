@@ -2967,6 +2967,63 @@
    "type": "article",
    "volume": "58"
   },
+  "cirsteaRewritingCalculus2001": {
+   "date": "2001-05",
+   "doi": "10.1093/jigpal/9.3.339",
+   "journaltitle": "Logic Journal of the IGPL",
+   "langid": "english",
+   "number": "3",
+   "pages": "339--375",
+   "persons": {
+    "author": [
+     {
+      "first": "Horatiu",
+      "last": "Cirstea",
+      "lineage": ""
+     },
+     {
+      "first": "Claude",
+      "last": "Kirchner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Rewriting Calculus, Part I",
+   "type": "article",
+   "url": "https://academic.oup.com/jigpal/article-abstract/9/3/339/741343",
+   "volume": "9"
+  },
+  "cirsteaRhoCube2001": {
+   "booktitle": "Foundations of Software Science and Computation Structures",
+   "date": "2001",
+   "doi": "10.1007/3-540-45315-6_11",
+   "langid": "english",
+   "pages": "168--183",
+   "persons": {
+    "author": [
+     {
+      "first": "Horatiu",
+      "last": "Cirstea",
+      "lineage": ""
+     },
+     {
+      "first": "Claude",
+      "last": "Kirchner",
+      "lineage": ""
+     },
+     {
+      "first": "Luigi",
+      "last": "Liquori",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Lecture Notes in Computer Science",
+   "title": "The Rho Cube",
+   "type": "inproceedings",
+   "url": "https://link.springer.com/chapter/10.1007/3-540-45315-6_11",
+   "volume": "2030"
+  },
   "clebschDenyCapabilities2015": {
    "booktitle": "AGERE! 2015",
    "date": "2015",
@@ -7830,6 +7887,32 @@
    "url": "https://link.springer.com/chapter/10.1007/BFb0014062",
    "volume": "902"
   },
+  "meredithReflective2005": {
+   "date": "2005-12-22",
+   "doi": "10.1016/j.entcs.2005.05.016",
+   "journaltitle": "Electronic Notes in Theoretical Computer Science",
+   "langid": "english",
+   "number": "5",
+   "pages": "49--67",
+   "persons": {
+    "author": [
+     {
+      "first": "L. G.",
+      "last": "Meredith",
+      "lineage": ""
+     },
+     {
+      "first": "Matthias",
+      "last": "Radestock",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Reflective Higher-order Calculus",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/S1571066105051893",
+   "volume": "141"
+  },
   "mevelFormalVerificationConcurrent2021": {
    "date": "2021-08-22",
    "doi": "10.1145/3473571",
@@ -8134,6 +8217,31 @@
    "type": "unpublished",
    "url": "https://arxiv.org/abs/1803.02796",
    "urldate": "2026-08-02"
+  },
+  "niehrenConstraintsFree1995": {
+   "booktitle": "Asian Computing Science Conference",
+   "date": "1995",
+   "langid": "english",
+   "pages": "171--186",
+   "persons": {
+    "author": [
+     {
+      "first": "Joachim",
+      "last": "Niehren",
+      "lineage": ""
+     },
+     {
+      "first": "Martin",
+      "last": "Müller",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Lecture Notes in Computer Science",
+   "title": "Constraints for Free in Concurrent Computation",
+   "type": "inproceedings",
+   "url": "https://www.ps.uni-saarland.de/Publications/documents/NiehrenMueller_Free.pdf",
+   "volume": "1023"
   },
   "niuCostawareLogicalFramework2022": {
    "date": "2021-07-09",
