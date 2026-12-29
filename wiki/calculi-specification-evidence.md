@@ -732,6 +732,28 @@ not a complexity bound for general reachability or a distributed implementation.
 [CausalHistory](../proofs/Metatheory/CausalHistory.lean) records explicit parents but does not infer conflict.
 No transfer to dynamic addresses, scheduling, recovery or the full K7PL transition system is proved.
 
+## Deadline and rate
+
+[Time and TCTL](../spec/Spec/C6/VerificationAndTestStrategies.lean) uses Nicollin and Sifakis's
+TeCCS/TiCCS naming convention for Moller and Tofts and Wang Yi. The bare acronym is ambiguous.
+Compare which actions can prevent delay separately from the time domain. Alur, Courcoubetis and Dill
+(1993), §3, supply the bounded modalities. [PEPA](../spec/Spec/C4/SystemScale.lean) uses Hillston's
+sequential prefix. The two profiles below are original. Neither changes the K7PL type modalities.
+
+[Service probe](../tools/ci-controller/tests/timed_service_test.ts) checks one request, two phases,
+one reset clock, no external blocking and time-divergent paths. The accepting location is persistent.
+All residence times in each closed interval are possible independently. Adding the intervals is exact
+for this chain and requires no sampling of real time. At 4 the universal non-strict test passes for
+[1,2] followed by [1,2]. The strict test fails. For [1,2] followed by [1,3], a finish at 5 refutes
+the universal deadline. The existential deadline still holds. An unbounded wait also defeats it
+under universal quantification. This is a specialised check, not a general TCTL verifier.
+
+For PEPA, stop the cyclic model at the first service. Compare the analytic survival probability
+with forward integration of the transient equations at rates 0.5, 1 and 2. At rate 1 the mean
+is 2 and the probability of missing 4 is about 0.0916. The numerical tolerance tests agreement
+only. A deployment needs measured rates, a fit check, queueing assumptions and an independent
+argument for hard bounds, including scheduling and logging. No runtime guarantee is inferred.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1425,6 +1447,7 @@ deno test tools/ci-controller/tests/reaction_contexts_test.ts
 deno test tools/ci-controller/tests/actor_encoding_test.ts
 deno test tools/ci-controller/tests/nominal_scope_test.ts
 deno test tools/ci-controller/tests/join_unfolding_test.ts
+deno test tools/ci-controller/tests/timed_service_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts

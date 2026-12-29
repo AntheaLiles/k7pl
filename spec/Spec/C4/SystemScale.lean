@@ -504,6 +504,21 @@ Deux clauses alternatives dont la couverture reste à vérifier sur le domaine d
 ```
 ::::
 
+_Estimer le temps du service._ Pour la demande du chapitre 6, comparons deux activités successives en PEPA
+{cite "hillstonCompositionalApproachPerformance"}[]. Le composant reprend la préparation après chaque service.
+
+$$`P=(preparer,r).Q,\qquad Q=(servir,r).P.`
+
+Depuis $`P`, on observe le premier service achevé. Les deux durées sont indépendantes et exponentielles de taux $`r`.
+Au temps $`d`, la préparation est encore en cours avec probabilité $`e^{-rd}`.
+La probabilité d'avoir quitté la préparation sans finir le service vaut
+$`\int_0^d r e^{-rt}e^{-r(d-t)}\,dt=rd e^{-rd}`.
+La somme donne le risque de dépasser $`d`. La durée moyenne vaut $`2/r`.
+Avec un taux hypothétique de un par unité de temps, la moyenne vaut deux.
+La probabilité de dépasser quatre vaut encore $`5e^{-4}`, soit environ 9,16 pour cent.
+Ce calcul sert à comparer des performances. Une garantie d'échéance exige des bornes sur les durées.
+La calibration par des mesures, les files d'attente et la concurrence pour le matériel restent à étudier.
+
 Ces deux clauses proposent des alternatives. Chacune lie son propre identifiant. Pour exiger
 simultanément le résultat et l'échéance, il faudrait une seule clause conjonctive, avec une condition
 sur les identifiants si les deux messages doivent concerner la même demande. La couverture d'un

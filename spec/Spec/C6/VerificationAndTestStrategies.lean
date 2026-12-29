@@ -146,6 +146,33 @@ $`G` à tous les instants et $`F` à un instant présent ou futur.
 Le délai du chapitre 3 se compare à $`X` quand le profil identifie un pas à une unité de délai.
 Un pas interne sans avance de l'horloge peut rompre cette correspondance.
 
+_Durée et urgence._ Le sigle TCCS peut désigner deux extensions de CCS.
+Nous suivons les notations de Nicollin et Sifakis {cite "nicollinOverview1992"}[].
+Dans le calcul temporel TeCCS de Moller et Tofts {cite "mollerTemporal1989"}[], un préfixe peut imposer
+l'immédiateté d'une action visible. Dans le calcul temporisé TiCCS de Wang Yi {cite "wangCalculus1991"}[],
+le progrès maximal empêche le temps d'avancer quand une action interne est possible.
+Distinguer ces disciplines d'urgence laisse entière la question du choix entre temps discret et temps dense.
+
+En couches 1 et 2, $`\bigcirc` vise le pas suivant du calendrier discret.
+Une durée physique déterminée demande un lien entre ce pas et l'horloge.
+La permanence $`\Box` exige le maintien de la disponibilité. L'éventualité $`\Diamond` n'impose aucune échéance.
+Aucune de ces modalités ne donne de taux. La terminaison en couche 3 ne fixe pas de durée matérielle.
+
+_Échéance du service._ En temps dense, aucun instant suivant ne se distingue.
+La logique temporelle arborescente temporisée (TCTL) borne la durée jusqu'à une observation
+{cite "alurModelChecking1993"}[]. Considérons un automate qui prépare puis sert une demande.
+L'horloge $`x` part de zéro et revient à zéro à la fin de la préparation.
+Dans chaque phase, l'invariant est $`x\leq 2` et la garde de sortie $`x\geq 1`.
+La sortie du service atteint l'état $`fini`, où le temps peut s'écouler sans borne.
+Chaque sortie dépend seulement de sa garde. On retient les exécutions dont le temps tend vers l'infini.
+
+Les durées possibles jusqu'à la fin forment l'intervalle $`[2,4]` par addition des deux intervalles.
+À la demande, $`A F_{\leq 4}\,fini` vaut sur ce profil. La borne stricte échoue pour deux durées de deux.
+Porter la seconde borne supérieure à trois autorise une fin à cinq.
+Alors $`E F_{\leq 4}\,fini` reste vraie et $`A F_{\leq 4}\,fini` devient fausse.
+Supprimer l'invariant de service laisse même attendre indéfiniment malgré la garde.
+Le raccord aux pas des acteurs, à leur ordonnancement et au coût du journal reste à établir.
+
 Sur une structure où chaque état a au moins un successeur, CTL distingue $`EF\,p` et $`AF\,p`.
 La première formule demande un chemin qui atteint $`p`, la seconde l'exige sur chaque chemin.
 Dans CTL, chaque opérateur temporel s'accompagne d'un quantificateur de chemin.
