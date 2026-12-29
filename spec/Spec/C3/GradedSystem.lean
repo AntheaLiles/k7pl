@@ -484,6 +484,35 @@ de la session. La paire ordonnée impose de consommer le préfixe avant d'utilis
 La comparaison avec K7PL doit distinguer l'emprunt temporaire, le partage gradué et la réplication d'un service.
 Le choix entre une interprétation par le foncteur de l'adjonction et un ordre sur le contexte reste ouvert.
 
+_Où compter un usage de session ?_ Chez Marshall et Orchard {cite "marshallReplicate2022"}[],
+la modalité de `forkNonLinear` porte sur le canal et exige `SingleAction`.
+Pour envoyer une valeur puis finir, deux usages exacts se répartissent en un usage par client.
+Après le premier envoi et la fin correspondante, un droit reste disponible.
+Ajouter la réception d'une réponse avant la fin sort du domaine de cette primitive.
+
+La réplication borne plutôt les activations d'un serveur qui commence par recevoir ou offrir un choix.
+Avec `forkReplicate` et une borne de deux, chaque client reçoit une extrémité distincte utilisable au plus une fois.
+Un seul client peut donc participer. Avec `forkReplicateExactly`, deux clients doivent participer.
+Dans les deux cas, le droit de la seconde extrémité ne permet pas de réutiliser la première.
+Le premier usage engagé doit encore respecter la suite de son protocole.
+
+Pour une requête suivie d'une réponse, emprunter le préfixe d'envoi laisse la réception au propriétaire.
+Il ne peut la commencer avant la fin de l'emprunt. Aucune seconde session n'est créée.
+Zalakain et Dardha {cite "zalakainLeftovers2021"}[] transmettent le contexte résiduel d'une dérivation à la suivante.
+Ce mode de vérification laisse à préciser la ressource soustraite.
+Deux envois épuisent deux unités de compte mais ne respectent pas l'alternance sur une même session.
+
+Dans la comparaison propre à K7PL, deux clients effectuent chacun un envoi suivi d'une réception.
+Les six entrelacements respectent les deux ordres locaux.
+Un unique protocole qui répète deux fois la séquence n'en admet que deux, les passages successifs des clients.
+Avec deux continuations indépendantes, les six respectent les types locaux.
+Ce test porte sur l'ordre des actions. Il ne prouve ni disponibilité du serveur ni absence de famine.
+
+Garder le grade sur la liaison au canal demande une condition de partage préservant l'état du protocole.
+Graduer la liaison au serveur demande de borner les activations et d'isoler leurs continuations.
+Conserver uniquement l'emprunt ordonné interdit les usages simultanés d'une même extrémité.
+Aucune de ces lectures ne fixe à elle seule le coût mémoire, le délai ou le comportement après reprise.
+
 Ce déplacement corrige une confusion que le §{num "sec:c2-la-comonade-exponentielle-et"}[], tant qu'il restait vague,
 autorisait : la multiplicité d'usage et l'aliasement sont deux propriétés distinctes, que les systèmes de modes séparent
 en axes distincts précisément parce qu'aucun ne recouvre l'autre {cite "lorenzenOxidizingOCamlModal2024"}[]. Il répond

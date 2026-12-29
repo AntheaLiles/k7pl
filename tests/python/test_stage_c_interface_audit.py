@@ -111,7 +111,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         # PR #352: Document graded context operations and their limits. Rules unchanged.
         # PR #352: Resource and differential examples only. All rule and statement headers unchanged.
         # PR #352: Distinguish scope age, rank and fill obligations. No change to rule blocks.
-        "spec/Spec/C3/GradedSystem.lean": "26dee999c9471e4d95af9878ddf67a67045e48ca",
+        # PR #352: compare channel uses and server activations. No rule or interface changed.
+        "spec/Spec/C3/GradedSystem.lean": "6cbdc4ba04496c1fe234f3a853f85b322507fd3c",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
         # PR #352: review existential opacity and the graded diagonal. No rule or header changed.
