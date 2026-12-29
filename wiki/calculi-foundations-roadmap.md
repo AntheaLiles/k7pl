@@ -301,16 +301,17 @@ The service example and two failures concern a finite model. Full abstraction an
 
 ### Chord diagrams and graphical calculus — direct neighbour
 
-_Review, lines 275–287._ Use a concrete cut in [the process calculus](../spec/Spec/C4/UnderlyingProcessCalculus.lean).
-Record the typed source and target of each wire and the law for each diagram transformation.
-A rendered figure alone does not establish coherence. Check the effect of exchanging two ordered resources.
+_Review, lines 275–287._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) gives a typed planar calculation for a fixed pair and branch.
+[Ordered join and cut](calculi-specification-evidence.md#ordered-join-and-cut) checks its boundary and dependencies.
+Only the scalar calculation is transcribed in Lean. Process coherence and complete journal equality remain open.
 
-- [ ] State whether figures are illustrations or proofs; cite Kelly–Laplaza, Joyal–Street and Selinger if diagrammatic reasoning is claimed.
-- [ ] **Required demonstration:** graphical proof of a composition of join/session patterns and a coherence check.
+- [x] State whether figures are illustrations or proofs; cite Kelly–Laplaza, Joyal–Street and Selinger if diagrammatic reasoning is claimed.
+- [x] **Required demonstration:** graphical proof of a composition of join/session patterns and a coherence check.
 
 ### Quantum calculi — out of scope
 
-_Review, lines 289–301._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) states the classical resource interpretation.
+_Review, lines 289–301._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) contrasts strict and affine uses with
+[quantum data under classical control](calculi-specification-evidence.md#classical-resource-discipline).
 Both marks below concern scope. Neither asserts a theorem about quantum computation.
 
 - [x] State that K7PL linearity is classical and makes no quantum claim; distinguish the no-cloning analogy from quantum semantics.

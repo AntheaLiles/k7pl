@@ -31,6 +31,7 @@ import Metatheory.IndexedCost
 import Metatheory.DestinationModes
 import Metatheory.Stratification
 import Metatheory.FairRefinement
+import Metatheory.StringDiagrams
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner

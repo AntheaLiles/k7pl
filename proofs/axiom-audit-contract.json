@@ -1400,6 +1400,11 @@
       "role": "Lamport (1994), Figure 5 and p. 18, unbarred WF2 argument on one trace with settling supplied."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.StringDiagrams.scalar_exchange",
+      "axioms": [],
+      "role": "Delpeuch and Vicary (2022), p. 10:4, equations (1.1) to (1.10), unit scalars only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

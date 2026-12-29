@@ -105,6 +105,51 @@ Dans les deux cas, il reste des processus inactifs sous restrictions.
 Ces pas concernent le calcul publié, où la fin ne requiert aucun échange.
 La simulation asynchrone et l'observation des deux fermetures restent à établir pour K7PL.
 
+_Composition graphique d'une jonction et d'une session._ Les figures illustrent le texte par défaut.
+La figure {num "fig:jonction-session"}[] porte un calcul équationnel dans un fragment monoïdal strict.
+Son interprétation comme exécution de K7PL reste ouverte.
+
+Fixons deux occurrences distinctes de même clé, un résultat et une échéance, qui satisfont la garde d'une clause.
+Le modèle de comparaison fixe aussi la branche du fournisseur précédent.
+Deux préparations indépendantes $`f:R_0\to R` et $`g:T_0\to T` livrent les occurrences dans cet ordre de ports.
+La boîte $`J:R\otimes T\to A` consomme la paire et offre la session $`x:A`.
+Le client $`C:A\to 1` utilise cette offre et fournit $`z:1`.
+Ici, $`1` désigne le type de fin du protocole. Les identités du diagramme se notent $`\mathrm{id}`.
+
+::::figure (label := "fig:jonction-session") (src := "join-cut") (alt := "Trois placements de deux préparations")
+:::caption
+Deux préparations indépendantes suivies de la même jonction et de la même coupure
+:::
+
+:::desc
+De haut en bas, les fils de résultat et d'échéance entrent dans la jonction puis un fil de session rejoint le client.
+À gauche, la préparation du résultat précède celle de l'échéance. Au centre, les boîtes sont au même niveau.
+À droite, l'échéance vient en premier. Les fils gardent leur place.
+:::
+::::
+
+Dans chaque colonne, le bord va de $`R_0\otimes T_0` à $`1`.
+La bifonctorialité du tenseur donne, après élimination des identités,
+
+$$`(\mathrm{id}_R\otimes g)\circ(f\otimes\mathrm{id}_{T_0})
+ = f\otimes g = (f\otimes\mathrm{id}_T)\circ(\mathrm{id}_{R_0}\otimes g).`
+
+La postcomposition par $`C\circ J` conserve ces égalités.
+On passe d'une colonne à l'autre en faisant glisser les boîtes sans croisement, à bord fixe.
+Chaque fil reste orienté vers le bas pendant le déplacement.
+C'est le cas progressif de Joyal et Street {cite "joyalStreetGeometry1991"}[]
+que précise Selinger {cite "selingerGraphical2011"}[] au théorème 3.1 et à la réserve 3.2.
+Delpeuch et Vicary {cite "delpeuchVicaryPlanar2022"}[] illustrent la même loi sur les scalaires.
+Leur calcul concerne les flèches de l'unité vers elle-même.
+Les dualités du cadre compact fermé de Kelly et Laplaza {cite "kellyLaplaza1980"}[] exigeraient des données en plus.
+La linéarité seule ne fournit ni ces dualités ni une permutation des fils.
+
+Permuter les entrées présente $`T\otimes R` à une jonction qui attend $`R\otimes T`.
+Même avec deux charges booléennes, effacer les canaux perd le rôle des occurrences.
+Si chaque préparation écrit son nom, les journaux $`fg` et $`gf` diffèrent.
+L'équation graphique conserve les dépendances de cet exemple.
+Son transport au journal complet exige encore une preuve sur l'ordre des écritures et le rejeu.
+
 Pour comparer les observations, prenons le fragment asynchrone sans somme de Fournet et Gonthier
 {cite "fournetReflexiveCHAMJoincalculus1996"}[].
 On note $`P\downarrow_a` la présence d'une émission disponible sur le nom libre $`a`.
