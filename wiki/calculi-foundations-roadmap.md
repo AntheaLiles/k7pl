@@ -419,11 +419,12 @@ The exclusion check covers the current local matcher. No normative rewriting dem
 
 ### τ — action, not an autonomous calculus
 
-_Review, lines 445–457._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) identifies the observation problem for internal steps.
-Compare [operational steps](../spec/Spec/C4/OperationalSemantics.lean) before and after a deadline.
-Test whether hiding a tick changes enabled actions, next-step formulas or observable divergence.
+_Review, lines 445–457._ [Rooted laws](calculi-specification-evidence.md#silent-steps-and-deadlines)
+hold on the closed prefix fragment. [Two projections](../spec/Spec/C4/OperationalSemantics.lean) separate
+a silent elaboration from a tick that enables a timeout. The second item stays open for the language LTS.
+It needs a justification for each hidden class, including journal, contexts and divergence.
 
-- [ ] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
+- [x] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
 - [ ] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
 
 ### Bigraphs — useful contrast

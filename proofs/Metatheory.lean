@@ -41,6 +41,7 @@ import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
+import Metatheory.SilentLaws
 import Metatheory.NameIdentification
 import Metatheory.Wilke
 import Metatheory.WilkeBasic

@@ -56,6 +56,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
 | [Milner, Parrow and Walker, II, Tables 2–3, equations (6) and (7)](https://www.pure.ed.ac.uk/ws/files/16426068/A_Calculus_of_Mobile_Processes_II.pdf#page=11) | With unused input and free output, parallel and the sum of both orders are strongly bisimilar for distinct subjects. Identifying them enables a silent step only in parallel. No general nominal bisimulation or translation is assumed. | [NameIdentification.distinct and NameIdentification.identified](../proofs/Metatheory/NameIdentification.lean) |
+| [Mendler and Lüttgen, pp. 6 and 8, Table 1](https://swt-bamberg.de/luettgen/publications/pdf/IandC2010a.pdf#page=8) | T1, T2 and T3 satisfy the rooted condition, even for a silent prefix, on closed terms with two visible letters. No recursion, variable substitution, K7PL congruence or fusion law. | [SilentLaws.T1, T2 and T3](../proofs/Metatheory/SilentLaws.lean) |
 | [Milner, p. 230](https://doi.org/10.1016/0890-5401(89)90070-9), example before Prop. 1.1 | In the closed prefix and choice fragment, `P ≈ τ.P` but `a.0 + b.0` and `τ.a.0 + b.0` are distinguishable. The latter can silently discard the b option. No congruence claim for K7PL. | [SilentChoice.silent_prefix and SilentChoice.choice_separates](../proofs/Metatheory/SilentChoice.lean) |
 | [Tarski, Thm 1](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf), (1)–(4) and (5) | Greatest and least fixed points for a monotone endomap of a complete lattice. | [Tarski.greatest and Tarski.least](../proofs/Metatheory/Tarski.lean) |
 | Same theorem, interval argument and (6) | Fixed points form a nonempty complete lattice in the inherited order. No convergence bound. | [Tarski.fixedJoin and Tarski.complete](../proofs/Metatheory/Tarski.lean) |
@@ -545,6 +546,34 @@ the same path refutes the auxiliary denial of a recipient write. This witnesses 
 without fairness or eventual write. No extra registered profile or change to the expected negative controls.
 The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
 à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
+
+## Silent steps and deadlines
+
+[Root condition and Table 1](https://swt-bamberg.de/luettgen/publications/pdf/IandC2010a.pdf#page=6)
+give the distinction between an empty reply under weak bisimulation and a nonempty reply at the root.
+[SilentLaws](../proofs/Metatheory/SilentLaws.lean) checks T1–T3 using the existing
+[closed terms](../proofs/Metatheory/SilentChoice.lean). The authors' µ-expressions are process terms.
+These proofs do not cover recursion or the [fusion axioms](https://user.it.uu.se/~victor/tr/taufusion.shtml).
+
+The [finite experiment](../tools/ci-controller/tests/silent_steps_test.ts) retains edges and projects their labels.
+It deletes unmatched pairs from the universal relation to a fixed point in both directions. The root test then
+requires a real central edge, with silent paths on both sides. For each of two hiding policies it checks T1 on
+four labels and five continuations, T2 on five continuations and T3 on four labels and 25 continuation pairs.
+The continuations are stop, result, timeout, elaboration then result, and a choice between result and timeout.
+All instances pass with the designated silent action. Substituting a visible tick for silence breaks each law
+on a fixed witness. Adding a competing timeout also distinguishes a leading silent commitment from its erasure.
+
+| After request | Immediate result | Weak outcome hiding only elaboration | Weak outcome hiding both |
+| --- | --- | --- | --- |
+| No intermediate step | yes | result | result |
+| Pure internal step then result | no | result | result |
+| Tick then timeout | no | visible tick before timeout | timeout |
+
+The threshold of one tick is an original diagnostic on the [C4 labels](../spec/Spec/C4/OperationalSemantics.lean),
+without a physical clock. The control loop forgets the growing journal. The [modal evaluator](../tools/modal/finite.ts)
+finds an infinite silent path only under the coarser projection. Ordinary weak bisimulation then relates the loop
+to inaction while the root test separates them. Neither the finite check nor the closed-term transcription licenses
+erasure in K7PL. A contextual transfer covering deadlines, replay and silent divergence remains à surveiller dans la littérature.
 
 ## Four uses of rho
 
@@ -1191,7 +1220,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FusionCatalyst Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FusionCatalyst Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.SilentLaws Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1216,6 +1245,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.RoleProjection)
 (cd proofs && lake env leanchecker --fresh Metatheory.InitialRefusals)
 (cd proofs && lake env leanchecker --fresh Metatheory.FusionCatalyst)
+(cd proofs && lake env leanchecker --fresh Metatheory.SilentLaws)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1246,6 +1276,7 @@ deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
+deno test tools/ci-controller/tests/silent_steps_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts

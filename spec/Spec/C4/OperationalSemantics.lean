@@ -132,6 +132,20 @@ déclassification conserve sa propre étiquette même si la règle actuelle n'aj
 $`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte précise que
 la durée d'attente est comptée dans la traduction, non par cette relation.
 
+Le silence $`\tau` du calcul de processus désigne une action. Dans une configuration source, $`\tau` désigne la trace.
+Comparons deux projections. L'une masque les pas $`\mathsf{int}`. L'autre masque aussi l'effet de $`\mathbf{tick}`.
+Toutes deux conservent les transitions et la mise à jour de la trace.
+
+Prenons un profil d'essai où une requête admet un résultat avant le premier $`\mathbf{tick}`, une échéance après.
+Un pas interne d'élaboration sans effet décale la disponibilité du résultat d'un pas.
+L'observation faible après la requête retrouve ce résultat. Le test du pas suivant distingue les deux états.
+Un $`\mathbf{tick}` masqué laisse au contraire l'échéance accessible. Supprimer ce pas rétablit le résultat.
+Ce seuil porte sur le journal et ne mesure aucune durée physique.
+
+Une suite infinie de $`\mathbf{tick}` reste productive pour le premier observateur.
+Le second ne voit que des silences. Cette divergence après projection ne satisfait pas $`\mathsf{SilentDiv}`
+sur la suite source. Le masquage ne dispense donc pas de vérifier les préfixes du journal et le journal complet.
+
 Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
 actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
 décrivent pas des pas élémentaires. Leur décomposition exige des configurations intermédiaires
