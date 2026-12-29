@@ -42,6 +42,7 @@ import Metatheory.SessionMacros
 import Metatheory.HennessyMilner
 import Metatheory.SilentChoice
 import Metatheory.SilentLaws
+import Metatheory.LocalNames
 import Metatheory.NameIdentification
 import Metatheory.Wilke
 import Metatheory.WilkeBasic

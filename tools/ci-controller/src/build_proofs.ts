@@ -281,6 +281,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.SilentLaws.T1",
   "K7PL.Proofs.Metatheory.SilentLaws.T2",
   "K7PL.Proofs.Metatheory.SilentLaws.T3",
+  "K7PL.Proofs.Metatheory.LocalNames.close_open",
+  "K7PL.Proofs.Metatheory.LocalNames.open_close",
   "K7PL.Proofs.Metatheory.NameIdentification.distinct",
   "K7PL.Proofs.Metatheory.NameIdentification.identified",
   "K7PL.Proofs.Metatheory.Wilke.step_iff",
