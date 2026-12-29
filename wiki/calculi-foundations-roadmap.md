@@ -466,15 +466,12 @@ checks the two inverses under arbitrary nesting. Branch usage and typed correspo
 
 ### Petri nets — direct neighbour, semantic model
 
-_Review, lines 515–527._ [C1](../spec/Spec/C1/GerminalAxiomatics.lean) gives an analogy.
-[Occurrence histories](../proofs/Metatheory/CausalHistory.lean) provide cases to compare.
-Find executions with equal final markings and distinct dependencies. Compare the unfolding with both histories.
+_Review, lines 515–527._ [Two choices for one deadline](calculi-specification-evidence.md#unfolding-a-join)
+compares all reachable markings and projected steps for two through six results.
+The final marking merges distinct histories. The fixed slots do not implement fresh names.
 
-Dropping the unfolding would lose the comparison of reachable markings and causal histories.
-Revisit with explicit occurrences, binding and freshness. No downgrade approved.
-
-- [ ] Bound the analogy: marking/tensor versus multiset mailbox; join/atomic firing; partial-order trace versus pomsets/event structures; state that basic Petri nets lack binders/fresh names.
-- [ ] **Required demonstration:** unfold a K7PL example into an event structure and compare reachability/complexity.
+- [x] Bound the analogy: marking/tensor versus multiset mailbox; join/atomic firing; partial-order trace versus pomsets/event structures; state that basic Petri nets lack binders/fresh names.
+- [x] **Required demonstration:** unfold a K7PL example into an event structure and compare reachability/complexity.
 
 ### Timed and stochastic calculi — direct neighbour
 

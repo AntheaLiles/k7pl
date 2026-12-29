@@ -188,6 +188,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L5 — chemical machine | [Same keyed reaction](calculi-specification-evidence.md#membranes-and-local-consumption) | Moving one deadline or two results restores the same pairs. Permission and cost are independent. |
 | L5 — actors | [Guarded input and replay](calculi-specification-evidence.md#actor-reception-and-replay) | Two unary clauses. Serial reception alone guarantees neither selection order nor recovery. |
 | L5 — nominal binding | [Freshness and use](calculi-specification-evidence.md#freshness-and-use) | Two inverses for nested lambda syntax. The joint proof for linear usage and typed scope is open. |
+| L5 — Petri nets | [Cuts and histories](calculi-specification-evidence.md#unfolding-a-join) | Fixed one-shot deposits. Equal terminal marking, different join parents. No name creation. |
 | L5 — neighbouring semantics | Partial comparison | [Actors, CSP, OTP, Pony and ambients](../spec/Spec/C4/ActorScale.lean) and [CCS](../spec/Spec/C4/UnderlyingProcessCalculus.lean) distinguish the source mechanisms. K7PL congruence, failure, delivery, matching cost and timed profiles remain open. |
 | L6 — combinators | [CAM on products](calculi-specification-evidence.md#categorical-machine) | Six typed steps and a bounded compiler. No general elimination or Wasm transfer. |
 | L6 — object contrast | [Rows, receivers and lenses](calculi-specification-evidence.md#fields-and-receivers) | Documented exclusion. Composition on total lenses does not prove a frame law or fusion. |

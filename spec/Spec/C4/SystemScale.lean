@@ -599,6 +599,35 @@ Ces variantes supposent un déplacement autorisé qui conserve chaque identité 
 Même réunies, les trois occurrences restent inutilisables si seul le récepteur de la boîte vide peut agir.
 La représentation chimique ne décide ni de cette autorité ni du coût du transfert.
 
+_Déplier la jonction._ Reprenons les deux résultats et l'échéance, à clé et charge fixées.
+Le profil de comparaison autorise les trois dépôts dans tout ordre. Chacun consomme son propre jeton de départ.
+Une place par identité reçoit au plus un jeton. L'échéance peut participer à une seule jonction.
+La jonction $`J_i` consomme le résultat $`i` et l'échéance, puis dépose un accusé sur une place commune.
+Pour comparer les fins, ajoutons une collecte qui consomme l'accusé et le résultat restant et produit un jeton final.
+Cette collecte appartient à l'exemple. Elle ne prescrit aucune politique d'abandon des résultats.
+
+Dans le dépliage, les deux productions possibles de l'accusé ont chacune leur propre condition.
+Les deux jonctions sont en conflit car elles demandent le même jeton d'échéance.
+Chaque collecte hérite du conflit de sa jonction. Le dépôt de l'autre résultat est indépendant de cette jonction.
+Une structure d'événements conserve l'ordre causal et le conflit entre les possibilités
+{cite "nielsenPetriNets1981"}[]. Une configuration finie réunit des événements sans conflit avec tout leur passé.
+Son ordre partiel étiqueté, à isomorphisme près, donne un _pomset_. Il décrit une histoire parmi ces possibilités.
+La coupe garde les conditions encore disponibles. Leur projection sur les places restitue un marquage
+{cite "esparzaImprovement1996"}[].
+
+Le profil donne treize marquages et quatorze configurations. Les deux fins ont le même jeton final.
+Le passé de $`J_1` contient le premier résultat et celui de $`J_2` le second.
+Ces histoires se distinguent tant que les étiquettes conservent les identités des résultats.
+Les oublier rend les deux ordres finaux isomorphes. Le marquage final seul ne détermine donc pas le journal.
+
+Pour $`n` résultats, la collecte attend les $`n-1` autres résultats.
+Avant la jonction, les dépôts indépendants donnent $`2^{n+1}` configurations.
+Après la jonction et avant la collecte, chaque gagnant laisse $`2^{n-1}` sous-ensembles de dépôts restants.
+La collecte ajoute $`n` configurations pour un seul marquage supplémentaire.
+Le dépliage décrit ces possibilités avec $`3n+1` événements. Les entrées des collectes occupent un espace quadratique.
+L'énumération des configurations reste exponentielle. Le contrôle exhaustif du profil va de deux à six résultats.
+Dans ce réseau ordinaire, les places sont fixées à l'avance. Aucun lieur ne crée de nom frais.
+
 _Séparer les réceptions._ Prenons deux résultats de clés 0 puis 1 et une échéance de clé 1.
 Une jonction sur les seuls noms offre deux couples. La garde d'égalité des clés conserve uniquement le second.
 Deux réceptions sélectives successives, au sens de `receive` {cite "erlangExpressions"}[], changent la transition.

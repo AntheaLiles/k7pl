@@ -708,6 +708,30 @@ typed syntax under nested binders and preserve the usage of each free and bound 
 The witness includes neither sort-changing transfers nor extrusion. Keep the demonstration open.
 Track the graded, many-sorted correspondence as *à surveiller dans la littérature* beyond the cited results.
 
+## Unfolding a join
+
+[Resource reading](../spec/Spec/C1/GerminalAxiomatics.lean) and [sort rule](../spec/Spec/C4/MetalanguageSortSystem.lean)
+separate a tensor, a joint firing and the typing checks. Nielsen, Plotkin and Winskel (1981) relate
+occurrence nets and event structures. Esparza, Römer and Vogler (1996), §2.4, give the projection
+from a cut to a marking. The following finite instance is original. It uses no prefix algorithm.
+
+[System profile](../spec/Spec/C4/SystemScale.lean) and [executable comparison](../tools/ci-controller/tests/join_unfolding_test.ts)
+use one source token per deposit. Each result can match the same single deadline.
+A collector specific to each possible winner requires the common acknowledgement and every other result.
+Only the matching collector can fire because the winning result cannot be deposited again.
+The unfolding has one event per deposit, one per possible join and one per compatible collection.
+Joins conflict over the deadline. The conflict extends to their causal successors.
+Configurations grow by enabled events. The test compares all projected cuts and labelled edges
+to independent forward firing, checks one-safety after each firing and retains both final pasts.
+
+For two results expect 13 markings, 14 configurations and 7 events.
+For n from 2 to 6 the common nonfinal count is 2^(n+1) + n·2^(n−1).
+Add one final marking versus n final configurations. The 3n+1 events require quadratic collector incidence.
+Enumerating configurations retains exponential output cost. This is a count for this family,
+not a complexity bound for general reachability or a distributed implementation.
+[CausalHistory](../proofs/Metatheory/CausalHistory.lean) records explicit parents but does not infer conflict.
+No transfer to dynamic addresses, scheduling, recovery or the full K7PL transition system is proved.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1400,6 +1424,7 @@ deno test tools/ci-controller/tests/silent_steps_test.ts
 deno test tools/ci-controller/tests/reaction_contexts_test.ts
 deno test tools/ci-controller/tests/actor_encoding_test.ts
 deno test tools/ci-controller/tests/nominal_scope_test.ts
+deno test tools/ci-controller/tests/join_unfolding_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
