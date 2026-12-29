@@ -546,6 +546,20 @@ without fairness or eventual write. No extra registered profile or change to the
 The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
 à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
 
+## Four uses of rho
+
+| Source | Mechanism | K7PL comparison |
+| --- | --- | --- |
+| [Niehren and Müller, p. 2](https://www.ps.uni-saarland.de/Publications/documents/NiehrenMueller_Free.pdf#page=2) | The trivial constraint instance embeds syntactically into asynchronous polyadic π using replicated inputs. | [Services](../spec/Spec/C4/UnderlyingProcessCalculus.lean) suggest a comparison. The fragment lacks a primitive single-use input. This says nothing about possible encodings. |
+| [Cirstea and Kirchner, Part I](https://doi.org/10.1093/jigpal/9.3.339) | A rule forms an abstraction. Application matches modulo a theory. | The [local matcher](../spec/Spec/C4/LocalScale.lean) selects bindings. Recognising a pattern does not turn its branch into a first-class rewrite rule. |
+| [Cirstea, Kirchner and Liquori](https://doi.org/10.1007/3-540-45315-6_11) | The typed family extends the lambda cube for those abstractions. | This is a direct lineage from rewriting. An automaton cost annotation supplies neither this typing nor layer termination. |
+| [Meredith and Radestock](https://doi.org/10.1016/j.entcs.2005.05.016) | Quoting a process constructs a name. | Installing reactions on fresh names and transforming syntax at compile time are different operations. Neither establishes process quotation. |
+
+The second roadmap check records a conditional exclusion. Reopen it if K7PL gives pattern rules a normative
+application semantics as rewrite abstractions. Compare syntactic matching with matching modulo a theory,
+including failure and multiplicity, then justify usage preservation and L3 termination. No theorem, test or
+new language primitive follows from the four names. The transfer to graded CBPV remains à surveiller dans la littérature.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from

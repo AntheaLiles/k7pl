@@ -410,12 +410,12 @@ Neither the session relation nor its preservation is inferred from this diagnost
 
 ### ρ-calculi — four homonyms, out of scope
 
-_Review, lines 431–443._ Check the four uses separately against [local reduction](../spec/Spec/C4/LocalScale.lean).
-An expression that matches a value does not by itself install a rewriting calculus.
-The trigger below concerns only the rewriting interpretation.
+_Review, lines 431–443._ [Four uses of rho](calculi-specification-evidence.md#four-uses-of-rho) separates the two process calculi
+from pattern abstraction and its typed extension. Only the trivial constraint instance gives the stated π fragment.
+The exclusion check covers the current local matcher. No normative rewriting demonstration is claimed.
 
-- [ ] Do not attribute a unified theory to ρ; disambiguate Niehren–Müller's π subcalculus, Cirstea–Kirchner rewriting, the ρ-cube and reflective ρ in the documents that cite them.
-- [ ] No normative demonstration; produce one only if pattern rewriting becomes normative.
+- [x] Do not attribute a unified theory to ρ; disambiguate Niehren–Müller's π subcalculus, Cirstea–Kirchner rewriting, the ρ-cube and reflective ρ in the documents that cite them.
+- [x] No normative demonstration; produce one only if pattern rewriting becomes normative.
 
 ### τ — action, not an autonomous calculus
 
