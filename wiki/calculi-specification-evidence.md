@@ -677,6 +677,29 @@ The observer reconstructs replies for comparison only. No external send is repla
 Atomic logging, duplication after a crash, equivalence of complete journals, general simulation,
 full abstraction and preservation of fairness remain open.
 
+## Freshness and use
+
+[Expansion](../spec/Spec/C5/SpecialisedNotations.lean) distinguishes finding a representative from
+producing an equivariant result. Pitts (2013) supplies the nominal setting. Urban, Berghofer and
+Kaliszyk's *Nominal 2* provides infrastructure for induction modulo alpha-equivalence. Pitts (2023),
+example 2.11, treats locally nameless lambda terms. His opening and closing operations motivate
+the comparison. Its sequential resource check is an original profile, not a result of these sources.
+
+[Probe](../tools/ci-controller/tests/nominal_scope_test.ts) compares a named binder with one index and
+free atoms. It substitutes a free occurrence under that binder, tries two fresh representatives
+and checks independence after closing. A transposition can move the selected representative
+while preserving the closed result up to renaming. Blind replacement can capture. Counting the
+support alone cannot distinguish zero, one and two bound uses.
+[Scope transport](../tools/ci-controller/tests/scope_transport_test.ts) separately exercises nested indices.
+
+[Wood and Atkey](https://bentnib.org/linear-metatheory.html) transport resource annotations
+through traversals using semiring matrices. This gives a route for the usage part of the problem.
+[Graded substitution](../proofs/Metatheory/GradedSubstitution.lean) assumes names chosen apart.
+Neither step identifies the nominal quotient with scoped K7PL syntax. The missing proof must relate opening, closing and substitution to the
+typed syntax under nested binders and preserve the usage of each free and bound resource per branch.
+The witness includes neither sort-changing transfers nor extrusion. Keep the demonstration open.
+Track the graded, many-sorted correspondence as *à surveiller dans la littérature* beyond the cited results.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1367,6 +1390,7 @@ deno test tools/ci-controller/tests/process_refinement_test.ts
 deno test tools/ci-controller/tests/silent_steps_test.ts
 deno test tools/ci-controller/tests/reaction_contexts_test.ts
 deno test tools/ci-controller/tests/actor_encoding_test.ts
+deno test tools/ci-controller/tests/nominal_scope_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts

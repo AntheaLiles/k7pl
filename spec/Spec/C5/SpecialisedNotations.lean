@@ -320,12 +320,33 @@ L'hygiène graduée exige de confronter la demande cumulée au grade déclaré e
 La conservation de l'α-équivalence de surface demande en outre une algèbre de liaison et un désucrage compositionnel
 {cite "pombrioHygienicResugaringCompositional"}[].
 
-Une inquiétude s'écarte en revanche, et elle porterait sur la fondation plutôt que sur la surface. Manipuler des noms
-frais (ce que fait toute construction qui choisit un nom) pourrait sembler exiger une forme d'axiome du choix. Il n'en
-est rien : dans les ensembles nominaux, tout élément a un support fini et l'ensemble des noms est infini, de sorte qu'un
-nom frais existe toujours, et c'est le quantificateur de fraîcheur qui dispense du choix
-{cite "pittsNominalSetsNames2013"}[]. Le coût de la fraîcheur est donc nul du côté de la fondation, et entier du côté de
-la mécanisation : ce que le chapitre 6 discute.
+_Fraîcheur et usage._ Dans le cadre nominal de Pitts {cite "pittsNominalSetsNames2013"}[],
+les permutations à support fini agissent sur les noms et sur les termes.
+Un support fini d'un terme est un ensemble fini de noms dont la fixation point par point laisse le terme inchangé.
+Un nom est frais pour le terme s'il est hors de son plus petit support. Le réservoir de noms est infini.
+Une opération équivariante commute avec ces permutations, sur tous ses arguments.
+
+L'existence d'un nom frais ne fournit pas un sélecteur équivariant de noms.
+Sur l'ensemble vide, une permutation qui échange le nom retenu et un autre fixe l'entrée et change la réponse.
+Une construction peut en revanche produire une classe d'abstraction indépendante du représentant frais.
+L'abstraction $`[a]t` identifie la liaison de $`a` dans $`t` à celle de $`b` dans le terme obtenu
+en échangeant $`a` et $`b`, pour $`b` frais pour $`t`.
+Nominal Isabelle fournit des types de données modulo ce renommage et des principes d'induction
+{cite "urbanNominal2013"}[]. Leur emploi demande de justifier que les opérations respectent cette identification.
+
+La représentation localement sans noms de Pitts {cite "pittsLocallyNameless2023"}[] garde les noms libres.
+Elle représente une occurrence liée par un indice. L'indice zéro désigne ici le lieur le plus proche.
+Ouvrir remplace l'indice visé par un nom. Fermer lie les occurrences de ce nom.
+Le passage sous un lieur change la profondeur à laquelle ces opérations interviennent.
+Les indices de portée de l'expansion doivent aussi décrire les dépendances des trous.
+
+_Exemple de couche 1._ Considérons un corps qui consomme le nom lié $`a` puis le nom libre $`x`.
+Substituer $`a` à $`x` demande de renommer d'abord le lieur en un nom frais $`b`.
+Le corps consomme alors $`b` puis le nom libre $`a`. Par indices, seule la seconde position change.
+Sans renommage, les deux positions visent le lieur. La ressource libre disparaît et la demande liée double.
+Un nom frais peut aussi être omis ou utilisé deux fois sans capture.
+Sur ce fragment séquentiel, la couche 1 exige une consommation unique de la ressource liée.
+Le transport des usages à travers les portées et les branches reste à démontrer pour l'expansion complète.
 
 La cible forte couvre les bibliothèques tierces.
 Une interface qui impose le transport des indices doit interdire de le contourner lors de la construction d'un arbre.

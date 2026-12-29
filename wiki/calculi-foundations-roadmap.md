@@ -457,11 +457,10 @@ Multi-message joins, open contexts and durable delivery remain obligations.
 
 ### Nominal calculus — direct neighbour, metatheory
 
-_Review, lines 501–513._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) cites results for binding actions.
-[Value substitution](../proofs/Grades/ValueSubstitution.lean) and [occurrence identity](../proofs/Metatheory/CausalHistory.lean)
-do not establish nominal abstraction. Rename a binder under restriction and check capture and single use together.
+_Review, lines 501–513._ [Freshness and use](calculi-specification-evidence.md#freshness-and-use) compares nominal abstraction and
+indices under one binder, including capture and usage failures. The general correspondence proof remains open.
 
-- [ ] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
+- [x] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
 - [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
 ### Petri nets — direct neighbour, semantic model
