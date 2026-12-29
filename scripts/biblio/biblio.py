@@ -263,7 +263,16 @@ def gen_lean(refs: str, out: str) -> None:
         d = f"some {lean_str(doi)}" if doi else "none"
         u = f"some {lean_str(url)}" if url else "none"
         lines.append(f"  ({lean_str(k)}, [{ps}], {d}, {u})")
-    body = ",\n".join(lines)
+    # A single 381-entry literal reaches the Lean 4.34 elaborator's recursion limit.
+    # Preserve sorted order and the public array while bounding each literal.
+    block = 128
+    chunks = [",\n".join(lines[i:i + block]) for i in range(0, len(lines), block)]
+    parts, names = [], []
+    for i, chunk in enumerate(chunks, 1):
+        name = f"SpecBib.part{i}"
+        parts.append(f"private def {name} : Array SpecBib.Entry := #[\n{chunk}\n]\n\n")
+        names.append(name)
+    body = ", ".join(names)
     text = f"""-- SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 --
 -- SPDX-License-Identifier: CC0-1.0
@@ -273,10 +282,8 @@ def gen_lean(refs: str, out: str) -> None:
 /-- A bibliographic entry: key, formatted text (flag: italic), DOI, URL. -/
 abbrev SpecBib.Entry := String × List (Bool × String) × Option String × Option String
 
-/-- The works cited by the specification. -/
-def SpecBib.entries : Array SpecBib.Entry := #[
-{body}
-]
+{"".join(parts)}/-- The works cited by the specification. -/
+def SpecBib.entries : Array SpecBib.Entry := #[{body}].flatten
 """
     Path(out).write_text(text, encoding="utf-8")
     print(f"{len(data)} notices écrites dans {out}")
