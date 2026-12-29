@@ -50,6 +50,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Delpeuch and Vicary, p. 10:4](https://arxiv.org/pdf/1804.07832#page=4) | Eckmann–Hilton calculation for scalars with common unit and exchange. No typed process or coherence theorem. | [StringDiagrams.scalar_exchange](../proofs/Metatheory/StringDiagrams.lean) |
 | [Borgström et al., Thm. 2.11(1)](https://arxiv.org/pdf/1510.01044#page=11) | Single variable pattern, free names replaced at equal sorts, binders by indices. No transition or congruence claim. | [SortedNames.substitution](../proofs/Metatheory/SortedNames.lean) |
 | [Caires and Pfenning, Thms. 5.6 and 5.8](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=12) | One synchronous cut with unit and binary sums. Principal cases only. | [BinaryCut.preservation and progress](../proofs/Metatheory/BinaryCut.lean) |
+| [Honda, Yoshida and Carbone, Def. 4.1 and p. 278](https://www.doc.ic.ac.uk/~yoshida/multiparty/multiparty.pdf#page=6) | Binary choice with agreeing or conflicting projections for two uninvolved roles. No general coherence theorem. | [RoleProjection.conflicting_branches and equal_branches](../proofs/Metatheory/RoleProjection.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -457,6 +458,27 @@ The last two rows count client slots, not completed interactions. The two-client
 shuffles. A common cursor over two consecutive request/reply rounds allows only 0011 and 1100. Separate cursors
 allow all six. This counts protocol orders only. Priority, cancellation, capacity and recovery obligations remain.
 A natural-number debit on its own cannot represent a protocol continuation. No grade placement has been adopted.
+
+## Role projection and recovery
+
+[Honda, Yoshida and Carbone](https://www.doc.ic.ac.uk/~yoshida/multiparty/multiparty.pdf#page=6) require
+identical views for an uninvolved role in Definition 4.1. The [Lean projection](../proofs/Metatheory/RoleProjection.lean)
+takes linear inputs as a precondition. It reproduces both published examples, then checks the three local types of
+the extended [C3 example](../spec/Spec/C3/ValueConstraints.lean) and rejects a missing denial notice at the journal.
+Only the example is extended. The language and the original protocol remain unchanged.
+[Endpoint projection, Thm. 3](https://arxiv.org/pdf/1510.03271v3#page=14) relates programs under projectability.
+
+[Finite exploration](../tools/ci-controller/tests/role_projection_test.ts) uses the displayed locals as scripts,
+one reliable slot per channel and a fixed verdict per run. It explores both verdicts and every enabled interleaving.
+In each case the only final state has all scripts complete and all slots empty. There are no loops.
+At each pending notice, restart with an empty slot strands the journal. A single move completes. A duplicate leaves
+an orphan. The drain alternative assumes that the departing reader can finish. No durable protocol is verified.
+
+[Crash-stop sessions](https://arxiv.org/pdf/2311.11851) add explicit failure handling.
+[Parallel monitors, rule ADAPT](https://arxiv.org/pdf/1606.05938#page=10) address changing participation.
+The joint transfer to a recovered mailbox, durable log and ownership of in-flight endpoints is
+_à surveiller dans la littérature_. The nested payload and single-owner checks compare two unresolved variants.
+A restored sender snapshot can conflict with an accepted transfer. Neither option establishes locality.
 
 ## Expansion order and demand
 
@@ -1062,7 +1084,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1084,6 +1106,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.StringDiagrams)
 (cd proofs && lake env leanchecker --fresh Metatheory.SortedNames)
 (cd proofs && lake env leanchecker --fresh Metatheory.BinaryCut)
+(cd proofs && lake env leanchecker --fresh Metatheory.RoleProjection)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1112,6 +1135,7 @@ deno test tools/ci-controller/tests/string_diagrams_test.ts
 deno test tools/ci-controller/tests/sorted_match_test.ts
 deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
+deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
