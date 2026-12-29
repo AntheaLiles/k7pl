@@ -1430,6 +1430,42 @@
    "url": "https://doi.org/10.1017/S0956796800020025",
    "volume": "1"
   },
+  "barwellCrashStop2025": {
+   "date": "2025-04-18",
+   "doi": "10.46298/lmcs-21(2:5)2025",
+   "journaltitle": "Logical Methods in Computer Science",
+   "langid": "english",
+   "number": "2",
+   "pages": "5:1--5:71",
+   "persons": {
+    "author": [
+     {
+      "first": "Adam D.",
+      "last": "Barwell",
+      "lineage": ""
+     },
+     {
+      "first": "Ping",
+      "last": "Hou",
+      "lineage": ""
+     },
+     {
+      "first": "Nobuko",
+      "last": "Yoshida",
+      "lineage": ""
+     },
+     {
+      "first": "Fangyi",
+      "last": "Zhou",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Crash-Stop Failures in Asynchronous Multiparty Session Types",
+   "type": "article",
+   "url": "https://doi.org/10.46298/lmcs-21(2:5)2025",
+   "volume": "21"
+  },
   "bauerProgrammingEffects2015": {
    "date": "2015-01",
    "doi": "10.1016/j.jlamp.2014.02.001",
@@ -3188,6 +3224,31 @@
    "type": "article",
    "url": "https://www.sciencedirect.com/science/article/pii/0167642387900207",
    "volume": "8"
+  },
+  "cruzFilipeCore2018": {
+   "date": "2018-10-09",
+   "doi": "10.48550/arXiv.1510.03271",
+   "eprint": "1510.03271v3",
+   "eprinttype": "arXiv",
+   "howpublished": "arXiv",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Luís",
+      "last": "Cruz-Filipe",
+      "lineage": ""
+     },
+     {
+      "first": "Fabrizio",
+      "last": "Montesi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Core Model for Choreographic Programming",
+   "type": "misc",
+   "url": "https://arxiv.org/abs/1510.03271v3"
   },
   "curienDualityComputation2000": {
    "booktitle": "ICFP 2000",
@@ -5418,6 +5479,36 @@
    "url": "https://di.fc.ul.pt/~vv/papers/honda.vasconcelos.kubo_language-primitives.pdf",
    "volume": "1381"
   },
+  "hondaMultiparty2008": {
+   "booktitle": "35th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages",
+   "date": "2008",
+   "doi": "10.1145/1328897.1328472",
+   "langid": "english",
+   "pages": "273--284",
+   "persons": {
+    "author": [
+     {
+      "first": "Kohei",
+      "last": "Honda",
+      "lineage": ""
+     },
+     {
+      "first": "Nobuko",
+      "last": "Yoshida",
+      "lineage": ""
+     },
+     {
+      "first": "Marco",
+      "last": "Carbone",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "ACM",
+   "title": "Multiparty Asynchronous Session Types",
+   "type": "inproceedings",
+   "url": "https://doi.org/10.1145/1328897.1328472"
+  },
   "hondaTypesDyadicInteraction1993": {
    "booktitle": "CONCUR '93",
    "date": "1993",
@@ -7370,6 +7461,31 @@
    "type": "article",
    "url": "https://arxiv.org/abs/2309.04324",
    "urldate": "2026-08-02"
+  },
+  "marshallReplicate2022": {
+   "date": "2022",
+   "doi": "10.4204/EPTCS.356.1",
+   "journaltitle": "Electronic Proceedings in Theoretical Computer Science",
+   "langid": "english",
+   "pages": "1--11",
+   "persons": {
+    "author": [
+     {
+      "first": "Danielle",
+      "last": "Marshall",
+      "lineage": ""
+     },
+     {
+      "first": "Dominic",
+      "last": "Orchard",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Replicate, Reuse, Repeat: Capturing Non-Linear Communication via Session Types and Graded Modal Types",
+   "type": "article",
+   "url": "https://doi.org/10.4204/EPTCS.356.1",
+   "volume": "356"
   },
   "matacheScopedEffectsScoped2025": {
    "date": "2025-05-05",
@@ -10418,6 +10534,31 @@
    "type": "inproceedings",
    "url": "https://ieeexplore.ieee.org/document/8823658/",
    "urldate": "2026-08-27"
+  },
+  "zalakainLeftovers2021": {
+   "booktitle": "Formal Techniques for Distributed Objects, Components, and Systems",
+   "date": "2021",
+   "doi": "10.1007/978-3-030-78089-0_9",
+   "langid": "english",
+   "location": "Valletta, Malta",
+   "pages": "157--174",
+   "persons": {
+    "author": [
+     {
+      "first": "Uma",
+      "last": "Zalakain",
+      "lineage": ""
+     },
+     {
+      "first": "Ornela",
+      "last": "Dardha",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "π with Leftovers: a Mechanisation in Agda",
+   "type": "inproceedings",
+   "url": "https://doi.org/10.1007/978-3-030-78089-0_9"
   },
   "zdancewicObservationalDeterminism2003": {
    "booktitle": "16th IEEE Computer Security Foundations Workshop (CSFW)",

@@ -33,6 +33,7 @@ import Metatheory.Stratification
 import Metatheory.FairRefinement
 import Metatheory.StringDiagrams
 import Metatheory.SortedNames
+import Metatheory.BinaryCut
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner

@@ -326,6 +326,38 @@ coupure paramétrée par les modes {cite "licataFibrationalFrameworkSubstructura
 L'étude des dépliages de graphes {cite "kidneyFormalisingGraphAlgorithms2025"}[] motive l'examen des exécutions.
 Le lien entre le graphe statique et les transitions observées demeure à construire.
 
+_Un fragment de comparaison._ Gardons une seule coupure, des choix binaires finis et la fin sans échange.
+Le fournisseur choisit un chemin dans $`A ::= 1 \mid A\oplus A`. Le client offre les deux suites à chaque choix.
+Leur composition offre un résultat de type unité en contexte vide.
+Les règles de choix de Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[] réduisent la coupure
+à celle de la branche choisie. Le type résiduel est le sous-arbre correspondant.
+Dans ce fragment, hors du couple inactif, les préfixes exposés sont toujours complémentaires.
+La préservation et le progrès des théorèmes 5.6 et 5.8 se spécialisent à ces deux réductions.
+
+Pour comparer ce témoin aux boîtes, séparons dépôt et lecture dans une file fiable en ordre d'arrivée.
+La relation remet les étiquettes en file devant les choix encore à émettre et garde l'offre résiduelle du client.
+Le dépôt conserve cette vue. La lecture effectue un pas synchrone.
+En sens inverse, une étiquette déjà présente permet la lecture immédiate.
+Si la file est vide, une place disponible permet le dépôt puis la lecture.
+Le contrôle couvre les arbres de hauteur au plus deux et les capacités un et deux.
+À capacité nulle sans rendez-vous, le premier dépôt échoue. Le témoin synchrone peut pourtant avancer.
+Le passage aux règles de boîte du langage, à la fermeture observable et aux délais reste ouvert.
+
+_Obligations de simulation._ Construire le graphe statique à partir des producteurs déclarés de chaque garde.
+Dans un état atteint, relever indépendamment les occurrences manquantes après filtrage de la boîte.
+Pour une jonction, distinguer les besoins simultanés des alternatives entre producteurs.
+Une entrée externe suspend une réaction sans désigner nécessairement un acteur du réseau.
+Une expiration activée ouvre un pas. Une échéance future exige encore une hypothèse sur l'horloge.
+L'invariant doit couvrir les attentes initiales puis se conserver après chaque dépôt, retrait, sélection et expiration.
+Pour conclure, relier tout blocage mutuel visé à une marche fermée non vide parmi ces attentes.
+
+Une émission bloquée par manque de place attend un retrait. Cette attente inverse sort de la prémisse sur les messages.
+Pour deux choix successifs et une seule place, le client attend d'abord le fournisseur.
+Après le premier dépôt, le fournisseur attend le client. Leurs attentes ne sont jamais simultanées dans cet exemple.
+Réunir les deux arêtes dans un graphe fixe rejette ce cas qui progresse.
+Un graphe par phase demanderait de prouver la cohérence des changements de phase.
+Un graphe fixe limité aux réceptions demanderait une preuve séparée de disponibilité des places.
+
 ::::theorem (label := "thm:deadlock_acyclique") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "concurrency")
 :::title
 absence de deadlock par acyclicité du graphe de sessions
@@ -354,12 +386,9 @@ Le typage de la boîte ne décrit pas à lui seul ces attentes.
 :::
 
 :::note
-_Obligation ouverte._ La simulation du graphe d'attente, prémisse (Sim) de l'énoncé, est reportée sur le typage, sans
-être encore démontrée ; jusque-là, l'énoncé ne vaut que sous elle. Restent à définir indépendamment la relation de
-dépendance statique et la relation d'attente dynamique, puis à prouver l'invariant qui les relie sur tous les états
-atteignables, avec un cas pour {sc}[Guard], l'émission et la consommation de message, les types résiduels de boîte et
-`Timeout`. Restent aussi à séparer explicitement les états terminaux et la progression par
-expiration du blocage mutuel proprement dit.
+_Obligation ouverte._ La prémisse (Sim) reste à établir pour les règles effectives de {sc}[Guard] et de {sc}[Send],
+les retraits, les types résiduels de boîte et `Timeout`.
+La correspondance sur les choix finis ne couvre ni le cycle à trois participants ni les attentes de place en général.
 :::
 ::::
 La vérification du câblage statique vise une garantie de compilation sans détection dynamique de cycles.
