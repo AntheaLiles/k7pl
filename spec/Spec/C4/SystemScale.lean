@@ -500,6 +500,29 @@ dans les deux ordres, à contenu initial fixé et sans réinsertion.
 Si chacun inscrit sa clé, les journaux $`01` et $`10` restent distincts.
 Le déterminisme du journal complet exige donc davantage que le déterminisme du filtrage.
 
+_Coût de la couverture._ Ma et Maranget {cite "maAlgebraicPatternMatching2008"}[] admettent des filtrages partiels.
+Pour le fragment de comparaison de K7PL, les deux clés et les deux charges booléennes donnent huit tuples à clé égale.
+Tester les deux clauses sur chacun demande seize évaluations de clause et décide ici la partition.
+Une clause qui attend seulement un succès laisse les échecs en attente.
+Exiger la couverture sur ce domaine oblige à traiter aussi l'échec ou à justifier un domaine plus étroit.
+Consommer l'échec par défaut change le résidu. La décision pour des gardes générales reste à établir.
+
+_Coût de la recherche._ Fixons les clauses dans l'ordre vrai puis faux.
+Pour chacune, parcourons la boîte par résultat potentiel puis par échéance potentielle, sans index.
+Chaque appel au prédicat compte, même sur deux positions identiques ou des canaux incompatibles.
+Sur $`n` messages, la recherche complète fait $`2n^2` appels. Le premier succès peut arrêter le parcours.
+Prenons dans l'ordre deux résultats vrais d'identités 2 et 1 puis une échéance d'identité 3, tous de même clé.
+Le premier succès prend $`(2,3)` au troisième appel. Le minimum prend $`(1,3)` après dix-huit appels et une comparaison.
+Valider les deux présences depuis le début visite quatre positions dans le premier cas et cinq dans le second.
+Reconstruire le résidu en visite trois dans les deux cas. Ces comptes concernent un instantané immuable.
+Ils ne mesurent ni la latence native ni le coût d'un retrait atomique concurrent.
+
+_Séparer les réceptions._ Prenons deux résultats de clés 0 puis 1 et une échéance de clé 1.
+Une jonction sur les seuls noms offre deux couples. La garde d'égalité des clés conserve uniquement le second.
+Deux réceptions sélectives successives, au sens de `receive` {cite "erlangExpressions"}[], changent la transition.
+La première prend le premier résultat. La seconde attend une échéance de clé 0.
+Sans nouvelle arrivée, elle reste bloquée alors que la paire de clé 1 est disponible.
+
 Une réalisation qui utilise une file en mémoire partagée doit respecter le modèle mémoire choisi. Les tailles des lignes
 de cache et les mesures prises pour limiter le faux partage dépendent de la cible ; séparer les curseurs de production
 et de consommation peut être utile, mais ce choix d'implantation n'est pas imposé par l'équation source. Les barrières

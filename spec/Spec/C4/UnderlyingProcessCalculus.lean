@@ -26,8 +26,13 @@ La traduction doit relier le calcul des fibrilles aux processus des acteurs et d
 Le calcul de processus proposé emprunte au $`\pi`-calcul la communication de noms et au calcul de
 jonction les motifs qui consomment plusieurs messages en un pas. La machine chimique abstraite
 {cite "berryChemicalAbstractMachine1992"}[] fournit une présentation par réactions.
-Sa réflexion permet d'introduire des définitions de réactions dans la machine en cours d'exécution.
-Cette opération se distingue de la transformation de la syntaxe par les macros.
+Dans la machine réflexive de Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculus1996"}[],
+une définition peut installer des réactions sur des noms frais pendant l'exécution.
+Les émissions vers ces noms peuvent rejoindre le site de la définition qui les reçoit.
+Cette localité du récepteur ne borne ni le transport ni le coût du filtrage.
+Sa conservation après délégation d'une extrémité reste à étudier, tout comme le cas sans délégation.
+L'homoiconicité du chapitre 5 permet aux macros de transformer la syntaxe avant le typage.
+Introduire une réaction ne demande pas de réécrire cet arbre à l'exécution.
 
 La comparaison de Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculus1996"}[] (théorème 2)
 porte sur le calcul de jonction et le $`\pi`-calcul asynchrone sans somme. Leurs traductions sont comparées

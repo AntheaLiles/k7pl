@@ -380,6 +380,29 @@ distinguishes unitary evolution and measurement. [C1](../spec/Spec/C1/GerminalAx
 to separate the classical resource rules of L1 and L2 from claims about quantum states. The two scope checks
 carry no direct quantum demonstration and confer no quantum interpretation on the planar example in C4.
 
+## Join search and receive
+
+[Fournet and Gonthier, §§2–3](https://www.cs.rpi.edu/courses/spring03/dci/joincalculus.pdf) give reaction sites
+and joint consumption. [Ma and Maranget, p. 5](https://lmcs.episciences.org/770/pdf#page=5) admit partial matches.
+[C4](../spec/Spec/C4/SystemScale.lean) distinguishes static coverage on a declared tuple domain from availability.
+Requiring a fallback can change which messages remain. A restricted domain needs a separate reachability argument.
+
+The [snapshot experiment](../tools/ci-controller/tests/pattern_selection_test.ts) extends the Boolean partition check.
+For all queues up to length four over two tags, keys and bits, compare both searches with enumeration.
+The 4,681 queues assign identities by position before reversing traversal. The minimum survives this reversal.
+Neither approach orders concurrent insertions. For two equal-key successes 2 and 1 followed by tick 3:
+
+| Policy | Pair | Predicate calls | Pair comparisons | Validation visits | Filter visits | Residual ID |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| First by clause, then positions | (2,3) | 3 | 0 | 4 | 3 | 1 |
+| Minimum by stable pair ID | (1,3) | 18 | 1 | 5 | 3 | 2 |
+
+On misses of lengths 1, 2, 4, 8 and 16 both scan every ordered position pair twice. This measures the specified
+loops, not a lower bound. Validation and filtering implement one abstract update without interleaving.
+With keys 0, 1, 1 a plain two-name reaction admits both pairs, the keyed join only the second.
+Two [selective receives](https://www.erlang.org/doc/system/expressions.html#receive) can instead hold the first
+result indefinitely. This models queue selection without timeout or rollback. No runtime or delegation policy follows.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
