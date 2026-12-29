@@ -546,6 +546,33 @@ without fairness or eventual write. No extra registered profile or change to the
 The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
 à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
 
+## Name fusion
+
+[Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
+binding. The [catalyst substitution](#catalyst-substitution) records the propagation through a residual.
+[Victor](https://user.it.uu.se/~victor/tr/symhyper.shtml) distinguishes strong and weak hyperequivalence.
+The following examples are K7PL comparisons. They test one necessary strong condition and the name index
+of the [session relation](../spec/Spec/C4/MetalanguageSortSystem.lean), without implementing a bisimulation solver.
+
+[The finite probe](../tools/ci-controller/tests/name_fusion_test.ts) compares inaction with
+`(u)([a=b]u z | [a=b]output(u,z))`. Both offers use the same guard. The subject u stays private and
+fresh outside the substitution domain and range. Equal payloads induce the identity substitution in
+[Laneve and Victor, §2.2](https://user.it.uu.se/~victor/tr/solos-final.pdf#page=6).
+Of 27 endomaps of a,b,z, nine enable a private step, including the map taking a to b alone.
+None of the six permutations do. Inaction cannot match that step. This single witness refutes strong
+closure for this pair. It says nothing about a weak match or equivalence of K7PL terms.
+
+Starting from three corresponding pairs, the test independently enumerates the maps on each side.
+It counts distinct pairs and both images, then compares this result with equality of the two induced
+partitions. Exactly 153 of 729 pairs induce bijections on images. A one-sided collapse fails.
+A common collapse can retain the reaction test yet confuse link and ambient time at one level,
+or accumulate two unit demands against one linear permission. One demand in the same class removes
+only that arithmetic objection. These examples do not assert that a K7PL program can create the aliases.
+
+Keeping fresh pairs excludes collisions. Admitting quotient worlds would require a replacement for
+monotone world extension and a proof about scope, sort, exclusive use, continuations and journal equality.
+A transfer preserving all five under the K7PL observation policy remains à surveiller dans la littérature.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
@@ -1205,6 +1232,7 @@ deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
+deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

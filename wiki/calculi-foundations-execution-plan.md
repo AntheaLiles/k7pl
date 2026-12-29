@@ -181,6 +181,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L4 — functional core | Restricted proof | C3 value substitution and a return-only β case under explicit laws. |
 | L5 — process observations | [Refusals and hiding](calculi-specification-evidence.md#traces-refusals-and-divergence) | Finite checks and a published refusal table. No transfer to actor scheduling. |
 | L5 — spatial boundaries | [Ownership transfer](calculi-specification-evidence.md#spatial-boundaries) | TLC checks enabled writes on fixed regions. Admission, mobility and dynamic partitions remain separate. |
+| L5 — name fusion | [Substitution and worlds](calculi-specification-evidence.md#name-fusion) | Lean checks the catalyst substitution. A strong step separates a guarded pair. Preservation of session worlds remains open. |
 | L5 — neighbouring semantics | Partial comparison | [Actors, CSP, OTP, Pony and ambients](../spec/Spec/C4/ActorScale.lean) and [CCS](../spec/Spec/C4/UnderlyingProcessCalculus.lean) distinguish the source mechanisms. K7PL congruence, failure, delivery, matching cost and timed profiles remain open. |
 | L6 — combinators | [CAM on products](calculi-specification-evidence.md#categorical-machine) | Six typed steps and a bounded compiler. No general elimination or Wasm transfer. |
 | L6 — object contrast | [Rows, receivers and lenses](calculi-specification-evidence.md#fields-and-receivers) | Documented exclusion. Composition on total lenses does not prove a frame law or fusion. |
