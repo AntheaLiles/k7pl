@@ -321,22 +321,22 @@ Both marks below concern scope. Neither asserts a theorem about quantum computat
 
 ### Join-calculus — constitutive
 
-_Review, lines 305–317._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) cites Fournet and Gonthier and explains reflection.
-[Lean](../proofs/Metatheory/ProcessBoundaries.lean) separates clause coverage for a fixed pair from
-competition between occurrences. Count candidate pairs, record the selected pair and measure atomic removal
-with two results and one tick. Selection and cost remain open.
+_Review, lines 305–317._ [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) separates reaction sites from macro expansion.
+[Matching costs](calculi-specification-evidence.md#join-search-and-receive) compare plain, keyed and sequential
+reception. The finite check measures probes and visits on a snapshot. Distributed locality with and without delegation,
+selection policy, concurrent removal and native cost remain open.
 
-- [ ] Cite Fournet–Gonthier; explain the cost of exhaustive coverage, matching cost and locality; distinguish join reflection from macro homoiconicity.
-- [ ] **Required demonstration:** exhaustive join example, determinism proof/check, matching-cost measurement and comparison with join receive.
+- [x] Cite Fournet–Gonthier; explain the cost of exhaustive coverage, matching cost and locality; distinguish join reflection from macro homoiconicity.
+- [x] **Required demonstration:** exhaustive join example, determinism proof/check, matching-cost measurement and comparison with join receive.
 
 ### Psi-calculi — partial borrowing, instance unproved
 
-_Review, lines 319–331._ The [sort audit](calculi-specification-evidence.md#sort-obligations) checks pointwise guard sorts.
-A collision of roles refutes a shortcut to identifying preorders. It does not refute an instance.
-Test substitution under a binder, restriction and equivariance in the [target](../spec/Spec/C4/MetalanguageSortSystem.lean).
+_Review, lines 319–331._ [C4](../spec/Spec/C4/MetalanguageSortSystem.lean) and [the binary check](calculi-specification-evidence.md#sorted-substitution)
+refute matching solely by prefix permissions. The demonstration uses the counterexample alternative.
+No failure of the strict instance follows. Its congruence and the extended join and link cases remain open.
 
 - [x] List instance conditions as verified/in progress/open; do not present the instance as established before verification. See the [sort obligations](calculi-specification-evidence.md#sort-obligations).
-- [ ] **Required demonstration:** mechanised minimal instance and effective inheritance of bisimulation/congruence, or a counterexample to a missing condition.
+- [x] **Required demonstration:** mechanised minimal instance and effective inheritance of bisimulation/congruence, or a counterexample to a missing condition.
 
 ### Session calculi — constitutive
 
