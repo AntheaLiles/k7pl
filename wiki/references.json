@@ -1123,6 +1123,37 @@
    "urldate": "2025-05-19",
    "volume": "25"
   },
+  "alurModelChecking1993": {
+   "date": "1993-05",
+   "doi": "10.1006/inco.1993.1024",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "1",
+   "pages": "2--34",
+   "persons": {
+    "author": [
+     {
+      "first": "Rajeev",
+      "last": "Alur",
+      "lineage": ""
+     },
+     {
+      "first": "Costas",
+      "last": "Courcoubetis",
+      "lineage": ""
+     },
+     {
+      "first": "David",
+      "last": "Dill",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Model-Checking in Dense Real-Time",
+   "type": "article",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0890540183710242",
+   "volume": "104"
+  },
   "antonelliCurryHowardMeet2022": {
    "booktitle": "Proc. 37th Annu. {{ACM}}/{{IEEE}} Symp. {{Logic}} in Computer Science ({{LICS}} '22)",
    "date": "2022-08-02",
@@ -8231,6 +8262,29 @@
    "urldate": "2026-11-02",
    "volume": "2"
   },
+  "mollerTemporal1989": {
+   "date": "1989-12",
+   "institution": "University of Edinburgh, Laboratory for Foundations of Computer Science",
+   "langid": "english",
+   "number": "ECS-LFCS-89-104",
+   "persons": {
+    "author": [
+     {
+      "first": "Faron",
+      "last": "Moller",
+      "lineage": ""
+     },
+     {
+      "first": "Chris",
+      "last": "Tofts",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Temporal Calculus of Communicating Systems",
+   "type": "report",
+   "url": "https://www.lfcs.inf.ed.ac.uk/reports/89/ECS-LFCS-89-104/"
+  },
   "moonGradedModalDependent2021": {
    "date": "2021",
    "doi": "10.1007/978-3-030-72019-3_17",
@@ -8336,6 +8390,30 @@
    "type": "unpublished",
    "url": "https://arxiv.org/abs/1803.02796",
    "urldate": "2026-08-02"
+  },
+  "nicollinOverview1992": {
+   "booktitle": "Computer Aided Verification (CAV 1991)",
+   "date": "1992",
+   "doi": "10.1007/3-540-55179-4_36",
+   "langid": "english",
+   "pages": "376--398",
+   "persons": {
+    "author": [
+     {
+      "first": "Xavier",
+      "last": "Nicollin",
+      "lineage": ""
+     },
+     {
+      "first": "Joseph",
+      "last": "Sifakis",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "An Overview and Synthesis on Timed Process Algebras",
+   "type": "inproceedings",
+   "url": "https://www-verimag.imag.fr/~sifakis/overviewtimedprocalg-cav91.pdf"
   },
   "niehrenConstraintsFree1995": {
    "booktitle": "Asian Computing Science Conference",
@@ -10794,6 +10872,23 @@
    },
    "title": "Automated Amortised Analysis of Skew Heaps and Leftist Heaps",
    "type": "article"
+  },
+  "wangCalculus1991": {
+   "date": "1991",
+   "institution": "Chalmers University of Technology",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Yi",
+      "last": "Wang",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Calculus of Real Time Systems",
+   "type": "phdthesis",
+   "url": "https://user.it.uu.se/~wangyi/pdf-files/Wang-Thesis.pdf"
   },
   "wangCompCertELFVerifiedSeparate2020": {
    "date": "2020-11-13",
