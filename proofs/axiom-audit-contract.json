@@ -1391,6 +1391,15 @@
       "role": "Apt, Blair and Walker (1988), Lemma 1, finite signed graph criterion only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.FairRefinement.wf2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lamport (1994), Figure 5 and p. 18, unbarred WF2 argument on one trace with settling supplied."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

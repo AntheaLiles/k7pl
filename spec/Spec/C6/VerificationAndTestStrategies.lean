@@ -197,6 +197,24 @@ Le chemin qui choisit toujours `skip` ne satisfait aucune des deux conditions.
 Si un couple d'états compte dès qu'une transition `serve` les relie, ce même chemin satisfait les deux tests.
 En retirant le pas `serve` dans un sens, le chemin étiqueté satisfait seulement l'équité faible.
 
+_Raffinement équitable._ Une application de raffinement au sens d'Abadi et Lamport
+{cite "abadiRefinement1991"}[] conserve l'observation externe et envoie les états initiaux sur des états initiaux.
+Chaque pas concret donne un pas abstrait ou laisse l'état abstrait inchangé.
+Les comportements admis doivent aussi satisfaire la condition supplémentaire du modèle, ici l'équité du service.
+
+Prenons un compteur de services modulo trois, initialement nul. Un service l'incrémente.
+La réalisation ajoute une phase binaire initialement nulle. Un pas interne inverse cette phase.
+La projection oublie la phase. Les services changent le compteur, les pas internes le laissent inchangé.
+Si le service reste toujours possible des deux côtés, son équité faible impose une infinité de services concrets.
+Chacun change le compteur projeté. Le chemin abstrait satisfait donc la même condition.
+
+Si seule la phase zéro autorise le service, alterner les phases sans servir satisfait l'équité faible concrète.
+Le compteur projeté reste nul malgré l'activation permanente du service abstrait.
+L'équité forte concrète écarte ce chemin mais demande davantage à l'ordonnanceur.
+Si le service concret ne change que la phase, même le servir à chaque pas ne fait plus avancer le compteur.
+La règle WF2 de Lamport sépare le transfert de l'activation et celui des occurrences
+{cite "lamportTemporalLogicActions1994"}[]. Leur vérification sur les exécutions de K7PL reste ouverte.
+
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
 L'équité du planificateur et les engagements de l'environnement restent des hypothèses distinctes.

@@ -46,6 +46,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Kura et al., p. 5](https://arxiv.org/pdf/2601.14846#page=5) | Tick bound at termination and after a step. No finite global constant suffices. | [IndexedCost.done, advance and no_uniform_bound](../proofs/Metatheory/IndexedCost.lean) |
 | [Bagrel and Spiwack, Fig. 4](https://arxiv.org/pdf/2503.07489#page=10) | Four instances of age and multiplicity operations. No type safety transfer. | [DestinationModes](../proofs/Metatheory/DestinationModes.lean) |
 | [Apt, Blair and Walker, Lemma 1, pp. 97–98](https://ir.cwi.nl/pub/10404/10404D.pdf#page=9) | Natural levels exist exactly when no negative edge has a return path. Finite dependency graph. | [Stratification.criterion](../proofs/Metatheory/Stratification.lean) |
+| [Lamport, Fig. 5, pp. 17–18](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf#page=17) | WF2 argument on a fixed behaviour. Tail premise assumed. No transfer to labels or K7PL. | [FairRefinement.wf2](../proofs/Metatheory/FairRefinement.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -335,6 +336,26 @@ On a self-loop the count increases through all eight tested depths.
 [Green et al., §5](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf) address infinite sums.
 No annotation is assigned to negation. A cost transfer covering negative updates, cyclic provenance
 and physical column access remains à surveiller dans la littérature.
+
+## Fair refinement
+
+[C2](../spec/Spec/C2/RefinementSystem.lean) distinguishes the refinement functor,
+[translation erasure](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and implementation refinement.
+Back and Morgan motivate stepwise development. It needs composable intermediate contracts.
+An end-to-end comparison needs its own observation map and still has to cover all implementations allowed by the target.
+[Abadi and Lamport, R1–R4](https://lamport.azurewebsites.net/pubs/abadi-existence.pdf) separate state obligations
+from supplementary properties. Forward simulation from source to target is a different direction.
+
+The [C6 example](../spec/Spec/C6/VerificationAndTestStrategies.lean) maps six states to three by dropping phase.
+The abstract actions increment modulo three or stutter. Initial states project to zero.
+[Tests](../tools/ci-controller/tests/fair_refinement_test.ts) check all edges and 18 rooted closed walks
+of lengths one through four for the always-ready machine. Repeating three services projects to 0,1,2,0 forever.
+In the gated machine, repeating two internal turns projects to a constant path. Service is only intermittently enabled.
+Strong fairness excludes this witness. It cannot repair a hidden service whose occurrences all project to stutters.
+The hidden case distinguishes labels on identical state pairs. The Lean rule uses state actions.
+Transferring that case requires retaining the action or proving that membership depends only on the pair.
+The Lean implication assumes the eventual settling premise on the fixed trace. No scheduler is verified.
+A compositional transfer preserving fairness through joins, cancellation and recovery remains à surveiller dans la littérature.
 
 ## Expansion order and demand
 
@@ -939,7 +960,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -957,6 +978,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.IndexedCost)
 (cd proofs && lake env leanchecker --fresh Metatheory.DestinationModes)
 (cd proofs && lake env leanchecker --fresh Metatheory.Stratification)
+(cd proofs && lake env leanchecker --fresh Metatheory.FairRefinement)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -980,6 +1002,7 @@ deno test tools/ci-controller/tests/graded_rows_test.ts
 deno test tools/ci-controller/tests/indexed_grade_test.ts
 deno test tools/ci-controller/tests/destination_fill_test.ts
 deno test tools/ci-controller/tests/strata_test.ts
+deno test tools/ci-controller/tests/fair_refinement_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

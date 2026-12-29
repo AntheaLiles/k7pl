@@ -293,13 +293,11 @@ The [integration study](https://github.com/AntheaLiles/k7pl/pull/353) owns the l
 
 ### Refinement calculus — direct neighbour
 
-_Review, lines 261–273._ Compare the [refinement functor](../spec/Spec/C2/RefinementSystem.lean) with
-[configuration simulation](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and
-[profile observations](../spec/Spec/C6/VerificationAndTestStrategies.lean).
-For a fair-refinement test, give both paths and identify the step whose activation or execution is lost.
+_Review, lines 261–273._ [Fair refinement](calculi-specification-evidence.md#fair-refinement) separates the three obligations.
+The service example and two failures concern a finite model. Full abstraction and K7PL fairness stay open.
 
-- [ ] Name the three K7PL refinements and their relationship; assess Back/Morgan and fair refinement; distinguish the categorical refinement functor.
-- [ ] **Required demonstration:** translation/simulation preserving a fairness property, with a counterexample when a premise is absent.
+- [x] Name the three K7PL refinements and their relationship; assess Back/Morgan and fair refinement; distinguish the categorical refinement functor.
+- [x] **Required demonstration:** translation/simulation preserving a fairness property, with a counterexample when a premise is absent.
 
 ### Chord diagrams and graphical calculus — direct neighbour
 

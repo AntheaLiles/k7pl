@@ -255,6 +255,7 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.DestinationModes.enter_scope",
   "K7PL.Proofs.Metatheory.DestinationModes.insensitive",
   "K7PL.Proofs.Metatheory.Stratification.criterion",
+  "K7PL.Proofs.Metatheory.FairRefinement.wf2",
   "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",
