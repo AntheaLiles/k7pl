@@ -179,8 +179,7 @@ tag := "refs-liste-des-glosses"
 
 : délimiteur
 
-  Paire de signes qui marque, au site d'un appel, le fragment dans lequel l'expression appelée se
-  vérifie.
+  Paire de signes qui délimite une forme et indique sa couche en position de calcul.
 
 : destructeur
 

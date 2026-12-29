@@ -77,21 +77,17 @@ La grammaire des couches, en K
 ```
 ::::
 
-Un délimiteur, cependant, ne s'écrit qu'au point précis où le fragment change, jamais à chaque expression, jamais
-seulement à l'ouverture d'une définition entière. Tant qu'un appel demeure dans le fragment ambiant, l'écriture
-ordinaire (des parenthèses) suffit. Une fonction pure, en particulier, étant compatible par construction avec n'importe
-quel fragment ambiant puisqu'elle ne requiert que $`\Delta_{\omega}`, un appel vers elle ne réclame aucun marquage tant
-qu'il reste par ailleurs dans le fragment de son appelant. Le délimiteur du fragment appelé n'apparaît qu'au site d'un
-appel qui franchit effectivement la frontière vers un fragment strictement plus contraint que l'ambiant : une couche 2
-qui invoque une fonction dont la vérification exige le fragment cartésien strict, par exemple. La frontière est ainsi
-aussi visible dans le texte qu'elle l'est dans le graphe de dépendances que le principe de Flat-Wiring entend exposer.
+En position de calcul, chaque expression composée porte le délimiteur de sa couche, même si le fragment ne change pas.
+La couche 3 admet les atomes et les formes entre crochets. Un appel pur imbriqué conserve ses crochets.
+Ainsi, `[f [g x]]` respecte la grammaire et `[f (g x)]` déclenche `ERR-TOP-001`, même si `g` est pure.
+Le lecteur rejette cette imbrication avant la résolution des noms.
 
-Cette granularité décide de ce que sanctionne `ERR-TOP-001`. Ce n'est pas la présence syntaxique d'une parenthèse
-ordinaire à l'intérieur d'un bloc `[ ]` : une telle parenthèse peut légitimement y figurer, du moment qu'elle n'exprime
-qu'une opération déjà compatible avec le fragment cartésien. C'est l'inverse : une expression dont la vérification exige
-une composante que le jugement ambiant ne porte pas, un `HandlerResult` par exemple, qui suppose $`\mathcal{E}` et
-$`\Delta_{\text{aff}}`, l'un et l'autre absents du jugement de couche 3. Le §{num "sec:c5-mise-en-pratique"}[] en donne
-un exemple complet.
+En couche 3, seuls des caractères échappés dans un texte peuvent représenter des parenthèses.
+Dans un motif d'expression régulière, ces caractères appartiennent aux données. Ils n'ouvrent aucune couche.
+L'échappement du texte source et l'interprétation du motif relèvent de deux lectures distinctes.
+Dans un texte brut, les séquences `%28` et `%29` représentent ces deux caractères après décodage.
+Les règles lexicales actuelles acceptent aussi des parenthèses non échappées dans une chaîne.
+Le contrôle de cette restriction sur les chaînes de couche 3 reste à intégrer aux lecteurs.
 
 Des neuf manières de placer une paire de délimiteurs dans une autre, cette grammaire en admet six. Les trois autres s'y
 ajoutent comme les productions qui lui manquent ({num "lst:inclusions-refusees"}[]) : tout texte bien parenthésé se lit
@@ -127,24 +123,12 @@ rôle : les types se posent en couche 1 seulement, la couche 2 orchestre et prod
 types servent entre autres à construire la pile, où opère la couche 3, et le tas, où opère la couche 2 ; en définir dans
 l'une ou l'autre serait incohérent. Une définition s'ouvre donc en couche 1, où se pose son type, et ses paramètres et
 son corps s'écrivent dans le délimiteur de leur couche ; une déclaration qui porte un type s'écrit de même entre
-accolades (§{num "sec:c5-mise-en-pratique"}[]). Il n'existe donc pas de parenthèse ordinaire, neutre vis-à-vis des
-couches : `( )` est toujours le délimiteur de la couche 2, et toute expression composée porte le délimiteur de son
-fragment. Le délimiteur ne _change_, en revanche, qu'au point précis où le fragment change. Tant qu'un appel demeure
-dans le fragment ambiant, il reprend le délimiteur du bloc qui l'entoure : `[ ]` dans un bloc de couche 3, `( )` dans un
-bloc de couche 2. Une fonction pure, en particulier, étant compatible par construction avec n'importe quel fragment
-ambiant puisqu'elle ne requiert que $`\Delta_{\omega}`, peut être appelée depuis chacune des trois couches ; dans un
-bloc de couche 3, son appel s'écrit entre crochets comme le reste du bloc. Un délimiteur autre que celui du bloc
-n'apparaît qu'au site d'un appel qui franchit effectivement la frontière vers un fragment strictement plus contraint que
-l'ambiant : une couche 2 qui invoque une fonction dont la vérification exige le fragment cartésien strict, par exemple.
-La frontière est ainsi aussi visible dans le texte qu'elle l'est dans le graphe de dépendances que le principe de
-Flat-Wiring entend exposer.
+accolades (§{num "sec:c5-mise-en-pratique"}[]).
 
-Cette granularité décide de ce que sanctionne `ERR-TOP-001`. Une parenthèse à l'intérieur d'un bloc `[ ]` n'y est jamais
-légitime : elle annonce la couche 2 dans un bloc qui n'en dispose pas, et une opération déjà compatible avec le fragment
-cartésien s'y écrit entre crochets. Ce que le code nomme est une expression dont la vérification exige une composante
-que le jugement ambiant ne porte pas, un `HandlerResult` par exemple, qui suppose $`\mathcal{E}` et
-$`\Delta_{\text{aff}}`, l'un et l'autre absents du jugement de couche 3. Le §{num "sec:c5-mise-en-pratique"}[] en donne
-un exemple complet.
+Une fonction pure peut être appelée depuis les trois couches puisqu'elle ne requiert que $`\Delta_{\omega}`.
+Le délimiteur change au franchissement de la frontière, par exemple pour un calcul cartésien appelé depuis la couche 2.
+La frontière reste visible dans le texte comme dans le graphe de dépendances que le principe de Flat-Wiring expose.
+Le §{num "sec:c5-mise-en-pratique"}[] distingue le refus de lecture du cas où un appel exige un effet absent.
 
 Le contrôle des délimiteurs rend la règle de portée explicite, mais il ne suffit pas à établir la propriété H3 de sûreté
 mémoire. H3 exige qu'aucune valeur cartésienne, fermeture duplicable, tuple, substitution ou conversion ne puisse
