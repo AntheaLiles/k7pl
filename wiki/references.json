@@ -6889,6 +6889,32 @@
    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2006/EECS-2006-1.html",
    "urldate": "2026-11-02"
   },
+  "leiferReactiveCongruences2000": {
+   "booktitle": "CONCUR 2000 – Concurrency Theory",
+   "date": "2000",
+   "doi": "10.1007/3-540-44618-4_19",
+   "langid": "english",
+   "pages": "243--258",
+   "persons": {
+    "author": [
+     {
+      "first": "James J.",
+      "last": "Leifer",
+      "lineage": ""
+     },
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Lecture Notes in Computer Science",
+   "title": "Deriving Bisimulation Congruences for Reactive Systems",
+   "type": "inproceedings",
+   "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/17894421/Leifer_and_Milner_2000_Deriving_Bisimulation_Congruences.pdf",
+   "volume": "1877"
+  },
   "leijenKoka2014": {
    "booktitle": "Mathematically Structured Functional Programming 2014",
    "date": "2014",
@@ -7964,6 +7990,45 @@
    "url": "https://dl.acm.org/doi/10.1145/3473571",
    "urldate": "2025-05-07",
    "volume": "5"
+  },
+  "milnerBigraphicalStructure2009": {
+   "booktitle": "The Space and Motion of Communicating Agents",
+   "date": "2009",
+   "doi": "10.1017/CBO9780511626661.006",
+   "langid": "english",
+   "pages": "46--58",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Cambridge University Press",
+   "title": "Bigraphical Structure",
+   "type": "inbook",
+   "url": "https://www.cambridge.org/core/books/abs/space-and-motion-of-communicating-agents/bigraphical-structure/BFF2A9E26310749C2D235E16FCE50DC8"
+  },
+  "milnerBigraphicalSystems2001": {
+   "date": "2001-09",
+   "doi": "10.48456/tr-523",
+   "institution": "University of Cambridge, Computer Laboratory",
+   "langid": "english",
+   "number": "UCAM-CL-TR-523",
+   "persons": {
+    "author": [
+     {
+      "first": "Robin",
+      "last": "Milner",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Bigraphical Reactive Systems: Basic Theory",
+   "type": "report",
+   "url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-523.pdf"
   },
   "milnerCalculusCommunicatingSystems1980": {
    "date": "1980",
