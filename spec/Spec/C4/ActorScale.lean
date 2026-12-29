@@ -84,7 +84,18 @@ Un message en transit peut encore porter l'obligation de remplir un trou avant p
 Une arène délimite des allocations. L'autorité ambiante concerne les droits disponibles sans transfert explicite.
 Les _ambients_ mobiles de Cardelli et Gordon {cite "cardelliMobileAmbients2000"}[] délimitent des processus.
 Les capacités `in` et `out` règlent le franchissement d'une frontière, `open` sa dissolution.
-La comparaison avec les capacités de K7PL reste ouverte.
+Chez Levi et Sangiorgi {cite "leviControllingInterference2000"}[], l'entrée engage aussi la frontière d'accueil.
+Dans ce calcul, à la demande d'entrée répond une _co-capacité_ offerte par le lieu visé.
+Le profil de transfert de K7PL change le titulaire du droit sans tester le consentement du destinataire.
+La sorte d'un canal contraint son usage. Elle ne tient pas lieu d'accord à chaque franchissement.
+Exiger cet accord permettrait un refus et demanderait une condition de progrès en l'absence de réponse.
+
+Une trace d'actions peut oublier le lieu.
+Les configurations inertes `n[m[0]]` et `m[0] | n[0]` ont la même trace vide en isolation.
+La formule spatiale `n[m[0]]` distingue la première par l'imbrication des deux lieux
+{cite "cardelliAnytimeAnywhere2000"}[].
+L'étude d'une logique spatiale pour l'isolation garde ouvertes la composition et la décidabilité.
+
 Ce modèle d'acteur ne donne aucune règle pour déplacer ou ouvrir une frontière contenant des processus.
 Le transfert d'une référence d'arène ne décrit aucune de ces deux opérations.
 

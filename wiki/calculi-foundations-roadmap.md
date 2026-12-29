@@ -391,12 +391,12 @@ action, a synchronising pair and a hidden retry loop. No runtime or scheduler re
 
 ### Ambient calculi — useful contrast
 
-_Review, lines 403–415._ [Actors](../spec/Spec/C4/ActorScale.lean) contrast movement and opening with local isolation.
-Test whether crossing an [arena boundary](../spec/Spec/C4/MemoryModels.lean) changes location or access rights.
-Identify what a spatial formula observes that the current transition labels omit.
+_Review, lines 403–415._ [Spatial boundaries](calculi-specification-evidence.md#spatial-boundaries) separate nesting, consent and access.
+[Actors](../spec/Spec/C4/ActorScale.lean) contrast movement with the [finite transfer](../spec/Spec/C4/MemoryModels.lean).
+TLC detects a retained right and an out-of-range write. Dynamic partitioning remains open.
 
-- [ ] Distinguish ambient, ambient authority and arena; compare boundaries/co-capabilities with K7PL capabilities and sorts; state whether an analogue exists.
-- [ ] **Required demonstration:** isolation/boundary-crossing property on a K7PL model, or a counterexample.
+- [x] Distinguish ambient, ambient authority and arena; compare boundaries/co-capabilities with K7PL capabilities and sorts; state whether an analogue exists.
+- [x] **Required demonstration:** isolation/boundary-crossing property on a K7PL model, or a counterexample.
 
 ### Fusion calculus — useful contrast
 

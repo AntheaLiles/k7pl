@@ -505,6 +505,36 @@ allows all continuations. A new implementation divergence before that boundary f
 These original actor profiles have no termination event, fairness or deadlines. The tests execute a local
 comparison, without invoking FDR. They do not model general K7PL mailbox selection or establish adequacy.
 
+## Spatial boundaries
+
+Cardelli and Gordon, *Anytime, Anywhere*, §3.2 give satisfaction for void, location and composition.
+Two inert siblings and two nested locations have no reductions in isolation, yet only the latter
+satisfy the specified nesting. The empty trace projection here drops spatial observations.
+Levi and Sangiorgi's admission mechanism is cross-checked against the entry rule reproduced by
+[Merro and Hennessy](https://profs.sci.univr.it/~merro/files/sap.pdf).
+With a ready entrant and no matching co-capability, ordinary entry can proceed and safe entry cannot.
+With both offers the two can proceed. A corresponding bilateral handoff would add a refusal case
+and need a progress contract. The [actor contrast](../spec/Spec/C4/ActorScale.lean) leaves that choice open.
+
+The [K7PL model](../models/K7PLMemoryCapabilities.tla) crosses an ownership boundary only.
+The [lifetime profile](../models/TLA07-CapabilityLifetime.cfg) fixes the two cell sets.
+At `e8207548`, the six checks accepted two separate guard mutations on copies, retaining the initial
+owner (1,737 distinct states) and admitting either cell (25,353). The stale-access counter misses both.
+The registered seventh check inspects enabled writes even when recording a repeated triple is idempotent.
+
+```sh
+deno test --allow-read tools/ci-controller/tests/capability_transfer_test.ts
+deno run --allow-read --allow-write --allow-run=java tools/modal/capability_transfer.ts /path/to/tla2tools.jar
+```
+
+The [probe](../tools/modal/capability_transfer.ts) checks the repository jar digest.
+TLC exhausts 1,737 distinct states on the unchanged transitions. Allocation and grant expose the widened
+range. Adding transfer exposes the initial owner's residual right in the other mutant. On an unmutated copy,
+the same path refutes the auxiliary denial of a recipient write. This witnesses availability in one state,
+without fairness or eventual write. No extra registered profile or change to the expected negative controls.
+The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
+à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
