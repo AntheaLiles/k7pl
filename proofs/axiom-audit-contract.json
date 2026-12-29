@@ -1544,6 +1544,21 @@
       "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T1",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T1, rooted matching in the closed prefix and choice fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T2",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T2, rooted matching in the closed prefix and choice fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T3",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T3, rooted matching in the closed prefix and choice fragment."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.NameIdentification.distinct",
       "axioms": [],
       "role": "Milner, Parrow and Walker (1992), II, equation (6): strong bisimilarity for distinct subjects with unused input"
