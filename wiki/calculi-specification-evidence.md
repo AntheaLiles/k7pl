@@ -589,6 +589,64 @@ application semantics as rewrite abstractions. Compare syntactic matching with m
 including failure and multiplicity, then justify usage preservation and L3 termination. No theorem, test or
 new language primitive follows from the four names. The transfer to graded CBPV remains à surveiller dans la littérature.
 
+## Places, links and reaction labels
+
+[Milner, chapter 5](https://doi.org/10.1017/CBO9780511626661.006) separates nesting and connectivity.
+[Technical report 523, §§4–5](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-523.pdf#page=37)
+distinguishes concrete supports and their quotient. Its Theorem 56 uses a restricted category and epi redexes.
+[Leifer and Milner, Fig. 2 and Definitions 1–2, 5–7](https://www.pure.ed.ac.uk/ws/portalfiles/portal/17894421/Leifer_and_Milner_2000_Deriving_Bisimulation_Congruences.pdf#page=6)
+supply the relative pushout, the idem pushout, the transition rule and the bisimulation test.
+
+The [C4 experiment](../tools/ci-controller/tests/reaction_contexts_test.ts) is an original interpretation.
+Represent each leaf by its identity, role, parent A or B and one public port k or l. Each parent is a
+distinct region. Moving a deadline from A to B or relinking k to l changes the local redex independently.
+Project to bags of the eight role/parent/link combinations. This forgets support and order, not multiplicity.
+Two results can meet the same deadline through different concrete matches giving the same abstract remainder.
+
+The RPO below is in the projected category only. Objects are 0 and 1. Agents 0→1 and contexts 1→1 are bags.
+Composition adds bags. The only other arrow is the identity on 0. All additive contexts are reactive.
+Write r,t for the offers at A,k, s,u at B,k and v for a result at A,l. The rule takes r+t to the empty bag.
+
+For agent a=r+s and redex L=r+t fix F=t+2v and D=s+2v, so a+F=L+D. A factorisation (f,d,h) requires
+a+f=L+d, f+h=F and d+h=D. Every tail h is a subbag of both legs. Exhaustion gives 0, v and 2v.
+The candidate (t,s,2v) has exactly one mediator k to each competitor (f,d,h). The equations
+t+k=f, s+k=d and h+k=2v force k to be 2v, v and 0 respectively. Choosing the full bound instead fails.
+Taking the inner square with legs t and s gives an identity tail. Its IPO label is t, its target s.
+
+The test derives each label from the disjoint sum bound, checks the inner IPO and closes successors
+before greatest bisimulation. Under r+t alone, r and r+s match, as do their derivatives 0 and s.
+Adding each of 16 subbags of r+s+t+u as context preserves the comparison. Adding the rule s+u changes
+the system and separates the pair. Even with one rule, r and 2r have equal first labels but different derivatives.
+No transport to arbitrary bigraph matching, fresh names, journal equality or K7PL congruence follows.
+A support-sensitive transfer to local joins with durable identities remains à surveiller dans la littérature.
+
+## Membranes and local consumption
+
+[Berry and Boudol, pp. 224–225](https://courses.grainger.illinois.edu/cs522/sp2016/TheChemicalAbstractMachine.pdf#page=8)
+introduce nested solutions and the reversible airlock. [Fournet and Gonthier, §§2–3](https://www.cs.rpi.edu/courses/spring03/dci/joincalculus.pdf)
+locate reactions at the definition. The following movement and permit variants are original comparisons,
+not consequences of either calculus. No permission is inferred from exposure through an airlock.
+
+The [probe](../tools/ci-controller/tests/pattern_selection_test.ts) independently enumerates pairs of molecules
+R(i,k,b) and T(j,k,d) with distinct identities and equal key. Both truth values have one accepting clause.
+A reaction consumes both occurrences. In two sealed solutions the eligible pairs are the union of each
+solution's matches. The local matcher scans every ordered pair once per clause at each permitted receiver.
+One move counts one occurrence whose site changes. The counts omit transport latency, validation and commit.
+
+| Layout from A holding results 2 and 1, B holding deadline 3 | Moves | Receivers | Pairs | Predicate calls |
+| --- | ---: | --- | --- | ---: |
+| Single flat chemical solution for comparison | — | No permit test | 2/3 and 1/3 | No scan specified |
+| Sealed | 0 | A and B | None | 10 |
+| Deadline to A | 1 | A and B | Both | 18 |
+| Result 1 to B | 1 | A and B | 1/3 | 10 |
+| Both results to B | 2 | A and B | Both | 18 |
+| Deadline to A | 1 | B only | None | 0 |
+
+All 256 combinations of binary keys, placements and result payloads at fixed deadline payload agree
+between the per-solution chemistry and the two local scans. The probe also denies an unauthorised move,
+a duplicate transfer and a repeated transfer to the same site. No interleaving, recovery or delegated
+endpoint is modelled. A transfer of atomic local consumption across failure remains à surveiller dans la littérature.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1277,6 +1335,7 @@ deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
 deno test tools/ci-controller/tests/silent_steps_test.ts
+deno test tools/ci-controller/tests/reaction_contexts_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts

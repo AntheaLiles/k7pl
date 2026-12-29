@@ -543,6 +543,32 @@ dans les deux ordres, à contenu initial fixé et sans réinsertion.
 Si chacun inscrit sa clé, les journaux $`01` et $`10` restent distincts.
 Le déterminisme du journal complet exige donc davantage que le déterminisme du filtrage.
 
+_Lieu et connexion._ Un bigraphe décrit les mêmes nœuds par un graphe de lieux et un graphe de liens
+{cite "milnerBigraphicalStructure2009"}[]. Le premier donne l'imbrication, le second relie les ports.
+Plaçons un résultat et une échéance dans une même boîte, leurs ports reliés au même nom public.
+Pour comparer ces structures à la jonction de K7PL, exigeons ce lieu et ce lien dans la règle de réaction.
+Déplacer l'échéance seule conserve le lien. Changer son lien seul conserve le lieu.
+Chaque changement empêche la réaction immédiate.
+
+Leifer et Milner {cite "leiferReactiveCongruences2000"}[] dérivent les étiquettes des contextes de réaction.
+Une _somme amalgamée relative_ (RPO) factorise un carré commutatif donné.
+Vers toute autre factorisation de ce carré passe un unique médiateur qui respecte les deux côtés et la borne.
+Quand le dernier facteur est l'identité, le carré est dit _idem_ (IPO).
+Le contexte qui complète l'agent dans ce carré sert d'étiquette à la transition.
+Le théorème 1 exige les RPO de tous les carrés de réaction pour conclure à la congruence de la bisimilarité.
+
+À lieux et liens fixes, les contextes de comparaison ajoutent des occurrences par somme de multiensembles.
+Notons $`r,t` les deux offres de la première boîte et $`s,u` celles de la seconde.
+La seule règle active consomme $`r+t`. À $`r` comme à $`r+s`, il manque $`t`.
+Sous cette étiquette, le premier donne le multiensemble vide et le second donne $`s`.
+Ces résidus demandent tous deux $`r+t` et se retrouvent inchangés. Les deux états initiaux sont donc bisimilaires.
+Si une seconde règle consomme $`s+u`, seul $`r+s` peut réagir à l'apport de $`u`.
+
+La comparaison oublie les identités des occurrences et l'ordre du journal.
+Deux choix de même clé peuvent ainsi donner le même résidu abstrait et consommer des identités différentes.
+Milner {cite "milnerBigraphicalSystems2001"}[] distingue la construction concrète et le passage au quotient.
+Le contrôle sur ces multiensembles ne justifie ni ce passage pour K7PL ni une congruence pour toutes ses boîtes.
+
 _Coût de la couverture._ Ma et Maranget {cite "maAlgebraicPatternMatching2008"}[] admettent des filtrages partiels.
 Pour le fragment de comparaison de K7PL, les deux clés et les deux charges booléennes donnent huit tuples à clé égale.
 Tester les deux clauses sur chacun demande seize évaluations de clause et décide ici la partition.
@@ -559,6 +585,19 @@ Le premier succès prend $`(2,3)` au troisième appel. Le minimum prend $`(1,3)`
 Valider les deux présences depuis le début visite quatre positions dans le premier cas et cinq dans le second.
 Reconstruire le résidu en visite trois dans les deux cas. Ces comptes concernent un instantané immuable.
 Ils ne mesurent ni la latence native ni le coût d'un retrait atomique concurrent.
+
+_Frontière de réaction._ Reprenons ces trois messages et les deux clauses dans une machine chimique
+{cite "berryChemicalAbstractMachine1992"}[]. La solution plate admet les couples $`(2,3)` et $`(1,3)`.
+Plaçons les résultats dans une boîte et l'échéance dans une autre, sous deux membranes sans règle de passage.
+Aucun couple local ne subsiste. Parcourir les deux boîtes séparément coûte dix appels au prédicat.
+Ce compte suppose un récepteur autorisé dans chaque boîte et mesure notre parcours des deux clauses.
+
+Déplacer l'échéance vers les résultats rétablit les deux couples pour dix-huit appels.
+Déplacer le seul résultat 1 vers l'échéance donne le couple $`(1,3)` pour dix appels.
+Déplacer les deux résultats y rétablit les deux couples pour dix-huit appels, au prix de deux transferts.
+Ces variantes supposent un déplacement autorisé qui conserve chaque identité sans la copier.
+Même réunies, les trois occurrences restent inutilisables si seul le récepteur de la boîte vide peut agir.
+La représentation chimique ne décide ni de cette autorité ni du coût du transfert.
 
 _Séparer les réceptions._ Prenons deux résultats de clés 0 puis 1 et une échéance de clé 1.
 Une jonction sur les seuls noms offre deux couples. La garde d'égalité des clés conserve uniquement le second.

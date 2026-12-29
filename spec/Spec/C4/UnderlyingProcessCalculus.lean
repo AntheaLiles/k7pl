@@ -30,7 +30,13 @@ Dans la machine réflexive de Fournet et Gonthier {cite "fournetReflexiveCHAMJoi
 une définition peut installer des réactions sur des noms frais pendant l'exécution.
 Les émissions vers ces noms peuvent rejoindre le site de la définition qui les reçoit.
 Cette localité du récepteur ne borne ni le transport ni le coût du filtrage.
-Sa conservation après délégation d'une extrémité reste à étudier, tout comme le cas sans délégation.
+
+Chez Berry et Boudol {cite "berryChemicalAbstractMachine1992"}[], une membrane fait d'une solution une molécule.
+Une réaction peut se produire à l'intérieur. Elle ne dispose pas pour autant des molécules de l'extérieur.
+Le sas expose une molécule et conserve le reste de la solution sous membrane.
+Le passage vers un autre site et le droit d'y consommer un message demandent des règles explicites.
+Pour K7PL, le coût de la recherche et la localité du retrait constituent deux obligations distinctes.
+La conservation de la localité après délégation d'une extrémité reste à étudier, tout comme le cas sans délégation.
 L'homoiconicité du chapitre 5 permet aux macros de transformer la syntaxe avant le typage.
 Introduire une réaction ne demande pas de réécrire cet arbre à l'exécution.
 
