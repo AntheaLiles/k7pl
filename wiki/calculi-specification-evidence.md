@@ -754,6 +754,49 @@ is 2 and the probability of missing 4 is about 0.0916. The numerical tolerance t
 only. A deployment needs measured rates, a fit check, queueing assumptions and an independent
 argument for hard bounds, including scheduling and logging. No runtime guarantee is inferred.
 
+## Transition groups and election
+
+[System scale](../spec/Spec/C4/SystemScale.lean) keeps probabilistic liveness separate from pathwise safety.
+Read the [authors' report](https://www.lix.polytechnique.fr/Labo/Catuscia.Palamidessi/papers/Prob_asy_pi/report.pdf)
+alongside [the long version](https://arxiv.org/abs/cs/0109002). Sections 2–4, Table 2, Example 2,
+Table 3, Proposition 3 and the election theorem supply the scheduler, rules, protocol and claimed tail bound.
+A scheduler chooses an enabled group after observing a finite prefix. It cannot refuse all steps,
+predict a draw or choose the outcome inside a group. No fairness assumption is added.
+A geometric limit would exclude infinite draws if the bound held. A stalled announcement is a separate issue.
+
+[Finite probe](../tools/ci-controller/tests/election_groups_test.ts) abstracts parallel outputs as pending
+tokens, folds recursion and boolean tests, and observes output readiness. It keeps both blind draws,
+distinguishes commitment from taking an offer and restores the offer on retry. One notice goes to
+the first channel taken. The extra notice is an original alternative. For 0 < ε < 1 only the positive
+supports matter. The mixed group keeps both the second take and retry. The extra retry group
+comes from passing the local alternatives through PAR without COM, then filtering the private
+input by RES and normalising as in Example 2. This reading needs independent validation for Table 3.
+
+| Groups at an available second offer | Notice channels | Winner almost surely for all policies | Both ready almost surely for all policies |
+|---|---|---|---|
+| Mixed and isolated retry | First | No | No |
+| Mixed and isolated retry | Both | No | No |
+| Mixed only | First | Yes | No |
+| Mixed only | Both | Yes | Yes, one notice left |
+
+The permissive model has a scheduler that returns to the start in three steps for either blind outcome.
+After two such cycles a third draw is certain, whereas the reported bound at n = 3 is strictly below one.
+Under the mixed-only profile a winner can precede its peer's first draw. The latter can miss the notice.
+All four graphs exclude two winners. This does not establish a correspondence with all process terms.
+
+[Parker, Lecture 13](https://www.prismmodelchecker.org/lectures/pmc/13-mdp%20reachability.pdf),
+slides 6–7, gives the minimum-zero computation and uniqueness of the reachability equations.
+Explore every reachable state. Totalise deadlocks by a self-loop. Grow the target set by states
+where every group has some positive successor already in the set. Outside the fixed point
+a scheduler can stay outside forever. If every reachable state belongs, the constant one vector
+solves the unique minimum equations. Otherwise a finite positive path reaches a zero state.
+Both goals persist, so this path has not visited the goal. The check is qualitative, without simulation.
+
+Keep the general claim open. Validate group derivability, decision visibility and agreement against
+the full semantics. Search for a formal reconciliation of Example 2 and the election proof,
+and a linear notification protocol without leftover messages (*à surveiller dans la littérature*).
+No scheduler, delivery discipline or change to the safety core is selected.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1448,6 +1491,7 @@ deno test tools/ci-controller/tests/actor_encoding_test.ts
 deno test tools/ci-controller/tests/nominal_scope_test.ts
 deno test tools/ci-controller/tests/join_unfolding_test.ts
 deno test tools/ci-controller/tests/timed_service_test.ts
+deno test tools/ci-controller/tests/election_groups_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
