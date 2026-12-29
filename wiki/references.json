@@ -5387,6 +5387,30 @@
    "type": "article",
    "volume": "32"
   },
+  "herescuProbabilistic2001": {
+   "date": "2001-09-03",
+   "doi": "10.48550/arXiv.cs/0109002",
+   "institution": "arXiv",
+   "langid": "english",
+   "number": "cs/0109002v1",
+   "persons": {
+    "author": [
+     {
+      "first": "Oltea Mihaela",
+      "last": "Herescu",
+      "lineage": ""
+     },
+     {
+      "first": "Catuscia",
+      "last": "Palamidessi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Probabilistic Asynchronous π-Calculus",
+   "type": "report",
+   "url": "https://arxiv.org/abs/cs/0109002v1"
+  },
   "herlihyModularSubstructuralConstraints2026": {
    "booktitle": "Proceedings of the 25th {{ACM SIGPLAN International Conference}} on {{Generative Programming}}: {{Concepts}} and {{Experiences}}",
    "date": "2026-06-23",
@@ -8870,6 +8894,24 @@
    "title": "Concurrency and Automata on Infinite Sequences",
    "type": "report",
    "url": "https://wrap.warwick.ac.uk/id/eprint/47224/1/WRAP_Park_cs-rr-035.pdf"
+  },
+  "parkerReachability2011": {
+   "date": "2011",
+   "institution": "University of Oxford, Department of Computer Science",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Dave",
+      "last": "Parker",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Probabilistic Model Checking, Lecture 13: Reachability in MDPs",
+   "type": "report",
+   "url": "https://www.prismmodelchecker.org/lectures/pmc/13-mdp%20reachability.pdf",
+   "urldate": "2026-12-29"
   },
   "parrowFusion1998": {
    "booktitle": "LICS 1998",

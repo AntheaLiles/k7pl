@@ -887,6 +887,39 @@ valeur, éventuellement strictement inférieure à $`1` {cite "antonelliCurryHow
 rend le rejeu déterministe ; elle ne fournit aucun raisonnement sur la distribution.
 
 Ces deux notions restent hors du périmètre probabiliste étudié ici.
+
+_Élection et choix de l'ordonnanceur._ Les propriétés de sûreté de K7PL restent exigées pour chaque exécution.
+Un événement de probabilité nulle peut encore contenir une exécution. L'élection fournit un contraste de vivacité.
+Chez Herescu et Palamidessi {cite "herescuProbabilistic2001"}[], l'ordonnanceur choisit un groupe de transitions
+d'après le passé de l'exécution. Le tirage interne choisit une transition selon la distribution du groupe.
+L'ordonnanceur connaît les résultats passés. Il ne dispose pas du résultat du prochain tirage.
+
+Dans le réseau symétrique à deux processus du rapport, chaque canal privé porte une offre.
+Chaque processus tire à parts égales le premier canal avant d'en connaître la disponibilité.
+Après une première prise, le groupe mixte permet la seconde avec probabilité $`1-\varepsilon`.
+Le repli restitue la première offre et recommence, avec $`0<\varepsilon<1`.
+Avec deux prises, le gagnant annonce son identité et notifie l'autre processus sur le premier canal choisi.
+
+_Lecture à vérifier._ La proposition 3 du rapport borne la probabilité d'au moins $`n` tirages initiaux
+par $`((1+\varepsilon)/2)^{n-2}` pour $`n\geq 2`, sous tout ordonnanceur.
+Cette borne tend vers zéro. Son application demande de justifier les groupes admis à la seconde prise.
+Dans l'exemple 2 du rapport, la composition parallèle puis la restriction peuvent laisser le seul repli.
+La normalisation lui attribue alors la probabilité un, même en présence d'une offre pour le groupe mixte.
+
+Dans notre modèle fini, autoriser ce groupe isolé permet un cycle depuis l'état initial.
+L'ordonnanceur active un processus, le laisse tirer puis prendre la première offre et impose le repli isolé.
+Chaque branche revient au départ. Répéter cette politique empêche toute élection avec probabilité un.
+Cette lecture des règles et son raccord au protocole complet restent à confronter au résultat publié.
+
+_Contrats en comparaison._ Imposons le groupe mixte à la seconde prise quand l'autre offre est disponible.
+Le contrôle qualitatif de l'accessibilité minimale {cite "parkerReachability2011"}[] donne alors un gagnant
+presque sûrement dans le modèle fini. L'accord demande aussi que les deux annonces deviennent disponibles.
+Si le gagnant prend les deux offres avant le tirage de son pair, celui-ci peut choisir le canal sans avis.
+Notifier sur les deux canaux rend les deux annonces accessibles presque sûrement, mais laisse un avis sans lecteur.
+La variante exige donc de justifier la consommation ou la restitution du résidu.
+La cible sous tout ordonnanceur reste ouverte. Ni la priorité de communication ni la double notification
+ne font partie des règles de K7PL. Le rejeu d'un tirage enregistré ne donne aucune de ces garanties.
+
 Les cônes mesurables modélisent la logique linéaire intuitionniste. La théorie de
 l'intégration qui leur manquait (l'ingrédient qui interprète les primitives d'échantillonnage, pour l'appel par valeur
 comme pour l'appel par poussée de valeur) a été développée {cite "ehrhardIntegrationCones2025"}[]. K7PL ayant retenu le

@@ -484,15 +484,12 @@ PEPA remains a comparison model. Rates are illustrative and uncalibrated. No dea
 
 ### Probabilistic process calculi — useful contrast
 
-_Review, lines 543–555._ [C4](../spec/Spec/C4/SystemScale.lean) discusses sampling and observation.
-Separate random draws from scheduler choices on a symmetric network. For each admitted scheduler,
-identify the measure of runs that never elect a leader. Finite samples cannot settle that quantifier.
+_Review, lines 543–555._ [Transition groups and election](calculi-specification-evidence.md#transition-groups-and-election)
+tests the joint effect of group availability and notification on two symmetric participants.
+A solo retry policy prevents election in the permissive profile. The other profile restricts scheduling.
+The requirement under every scheduler stays open. No downgrade or adoption is implied.
 
-Dropping election would lose the almost-sure claim under every scheduler.
-Identify the scheduler class and progress assumptions of the primary source before applying it.
-Restricting the quantifier requires a decision. No downgrade approved.
-
-- [ ] Keep probability outside the safety core; distinguish internal probabilistic choice from nondeterministic scheduling.
+- [x] Keep probability outside the safety core; distinguish internal probabilistic choice from nondeterministic scheduling.
 - [ ] **Required demonstration:** almost-sure election under every scheduler, clearly separated from deterministic guarantees.
 
 ## Cross-cutting synthesis and deliverables
