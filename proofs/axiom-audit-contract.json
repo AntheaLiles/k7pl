@@ -1559,6 +1559,20 @@
       "role": "Mendler and Lüttgen (2010), Table 1, T3, rooted matching in the closed prefix and choice fragment."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.LocalNames.close_open",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Pitts (2023), Example 2.11, Corollary 2.5: closing after opening with a fresh atom."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LocalNames.open_close",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Pitts (2023), Example 2.11, Corollary 2.8: opening after closing at a scoped index."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.NameIdentification.distinct",
       "axioms": [],
       "role": "Milner, Parrow and Walker (1992), II, equation (6): strong bisimilarity for distinct subjects with unused input"

@@ -340,6 +340,15 @@ Ouvrir remplace l'indice visé par un nom. Fermer lie les occurrences de ce nom.
 Le passage sous un lieur change la profondeur à laquelle ces opérations interviennent.
 Les indices de portée de l'expansion doivent aussi décrire les dépendances des trous.
 
+_Les deux inverses._ Sur les termes λ de l'exemple 2.11 de Pitts {cite "pittsLocallyNameless2023"}[],
+les corollaires 2.5 et 2.8 distinguent deux hypothèses. La transcription en Lean traite les lieurs imbriqués.
+Ouvrir à l'indice $`i` avec un nom frais puis refermer à cet indice restitue le terme.
+Sans fraîcheur, refermer lie aussi les occurrences déjà libres de ce nom.
+Dans l'autre sens, supposons que chaque indice libre à la racine soit strictement inférieur à $`i`.
+Sous chaque lieur, la borne augmente de un. Fermer puis rouvrir restitue alors le terme.
+Sans cette borne, une occurrence préexistante de l'indice $`i` peut devenir libre sous le nom introduit.
+Ces égalités valent aussi pour un corps qui duplique son argument. La linéarité exige un contrôle supplémentaire.
+
 _Exemple de couche 1._ Considérons un corps qui consomme le nom lié $`a` puis le nom libre $`x`.
 Substituer $`a` à $`x` demande de renommer d'abord le lieur en un nom frais $`b`.
 Le corps consomme alors $`b` puis le nom libre $`a`. Par indices, seule la seconde position change.

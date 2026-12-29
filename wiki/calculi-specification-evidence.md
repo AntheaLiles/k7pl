@@ -685,6 +685,14 @@ Kaliszyk's *Nominal 2* provides infrastructure for induction modulo alpha-equiva
 example 2.11, treats locally nameless lambda terms. His opening and closing operations motivate
 the comparison. Its sequential resource check is an original profile, not a result of these sources.
 
+[LocalNames](../proofs/Metatheory/LocalNames.lean) specialises Pitts (2023), Example 2.11 and
+Corollaries 2.5 and 2.8, to the four constructors of equation (9). The structural predicates
+follow Propositions 4.2 and 4.3. The Lean proofs are direct inductions over arbitrary terms.
+For `close_open`, the atom must be fresh. A free occurrence of that atom alone breaks the equality.
+For `open_close`, each index must be below the local depth bound. The index at the bound alone
+breaks the equality. Both equalities can hold for two uses of the same bound index.
+Neither asserts that the syntax is a typed expansion or that the resource is consumed once.
+
 [Probe](../tools/ci-controller/tests/nominal_scope_test.ts) compares a named binder with one index and
 free atoms. It substitutes a free occurrence under that binder, tries two fresh representatives
 and checks independence after closing. A transposition can move the selected representative
@@ -1357,6 +1365,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.InitialRefusals)
 (cd proofs && lake env leanchecker --fresh Metatheory.FusionCatalyst)
 (cd proofs && lake env leanchecker --fresh Metatheory.SilentLaws)
+(cd proofs && lake env leanchecker --fresh Metatheory.LocalNames)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)

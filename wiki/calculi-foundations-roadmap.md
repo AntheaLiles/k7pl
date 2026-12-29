@@ -458,7 +458,8 @@ Multi-message joins, open contexts and durable delivery remain obligations.
 ### Nominal calculus — direct neighbour, metatheory
 
 _Review, lines 501–513._ [Freshness and use](calculi-specification-evidence.md#freshness-and-use) compares nominal abstraction and
-indices under one binder, including capture and usage failures. The general correspondence proof remains open.
+indices under one binder, including capture and usage failures. [Pitts in Lean](../proofs/Metatheory/LocalNames.lean)
+checks the two inverses under arbitrary nesting. Branch usage and typed correspondence remain open.
 
 - [x] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
 - [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
