@@ -2560,6 +2560,29 @@
    "urldate": "2025-05-15",
    "volume": "11"
   },
+  "cardelliAnytimeAnywhere2000": {
+   "booktitle": "POPL 2000",
+   "date": "2000-01",
+   "doi": "10.1145/325694.325742",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Luca",
+      "last": "Cardelli",
+      "lineage": ""
+     },
+     {
+      "first": "Andrew D.",
+      "last": "Gordon",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Anytime, Anywhere: Modal Logics for Mobile Ambients",
+   "type": "inproceedings",
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/1998/05/AnytimeAnywhere.pdf"
+  },
   "cardelliMobileAmbients2000": {
    "date": "2000-06-06",
    "doi": "10.1016/S0304-3975(99)00231-5",
@@ -6744,6 +6767,32 @@
    "url": "https://lamport.azurewebsites.net/pubs/lamport-actions.pdf",
    "volume": "16"
   },
+  "laneveSolos2003": {
+   "date": "2003-10-16",
+   "doi": "10.1017/S0960129503004055",
+   "journaltitle": "Mathematical Structures in Computer Science",
+   "langid": "english",
+   "number": "5",
+   "pages": "657--683",
+   "persons": {
+    "author": [
+     {
+      "first": "Cosimo",
+      "last": "Laneve",
+      "lineage": ""
+     },
+     {
+      "first": "Björn",
+      "last": "Victor",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Solos in concert",
+   "type": "article",
+   "url": "https://user.it.uu.se/~victor/tr/solos-final.pdf",
+   "volume": "13"
+  },
   "lassenEager2005": {
    "booktitle": "Proceedings of the Twentieth Annual IEEE Symposium on Logic in Computer Science (LICS 2005)",
    "date": "2005-06",
@@ -6944,6 +6993,28 @@
    "url": "https://www.cambridge.org/core/product/identifier/S0956796800001933/type/journal_article",
    "urldate": "2025-05-15",
    "volume": "6"
+  },
+  "leviControllingInterference2000": {
+   "booktitle": "POPL 2000",
+   "date": "2000",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Francesca",
+      "last": "Levi",
+      "lineage": ""
+     },
+     {
+      "first": "Davide",
+      "last": "Sangiorgi",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Controlling Interference in Ambients",
+   "type": "inproceedings",
+   "url": "https://arpi.unipi.it/handle/11568/166789"
   },
   "levyAdjunctionModels2005": {
    "date": "2005",
@@ -8463,6 +8534,30 @@
    "title": "Concurrency and Automata on Infinite Sequences",
    "type": "report",
    "url": "https://wrap.warwick.ac.uk/id/eprint/47224/1/WRAP_Park_cs-rr-035.pdf"
+  },
+  "parrowFusion1998": {
+   "booktitle": "LICS 1998",
+   "date": "1998",
+   "doi": "10.1109/LICS.1998.705654",
+   "langid": "english",
+   "pages": "176--185",
+   "persons": {
+    "author": [
+     {
+      "first": "Joachim",
+      "last": "Parrow",
+      "lineage": ""
+     },
+     {
+      "first": "Björn",
+      "last": "Victor",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "The Fusion Calculus: Expressiveness and Symmetry in Mobile Processes",
+   "type": "inproceedings",
+   "url": "https://user.it.uu.se/~victor/tr/fusion.shtml"
   },
   "parrowModalNominal2015": {
    "booktitle": "26th International Conference on Concurrency Theory (CONCUR 2015)",
@@ -10218,6 +10313,23 @@
    "url": "https://dl.acm.org/doi/10.1145/3341688",
    "urldate": "2025-06-05",
    "volume": "3"
+  },
+  "victorHyperequivalence1998": {
+   "date": "1998-12",
+   "langid": "english",
+   "number": "DoCS 98/96",
+   "persons": {
+    "author": [
+     {
+      "first": "Björn",
+      "last": "Victor",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Symbolic Characterizations and Algorithms for Hyperequivalence",
+   "type": "report",
+   "url": "https://user.it.uu.se/~victor/tr/symhyper.shtml"
   },
   "vollmerMixedLinearGraded2024": {
    "date": "2024-01-30",
