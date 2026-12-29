@@ -9054,6 +9054,27 @@
    "type": "inproceedings",
    "url": "https://maciejpirog.github.io/papers/scopes.pdf"
   },
+  "pittsLocallyNameless2023": {
+   "date": "2023-01",
+   "doi": "10.1145/3571210",
+   "journaltitle": "Proceedings of the ACM on Programming Languages",
+   "langid": "english",
+   "number": "POPL",
+   "pages": "17:1--17:27",
+   "persons": {
+    "author": [
+     {
+      "first": "Andrew M.",
+      "last": "Pitts",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Locally Nameless Sets",
+   "type": "article",
+   "url": "https://www.cl.cam.ac.uk/~amp12/papers/locns/locns-popl-updated.pdf",
+   "volume": "7"
+  },
   "pittsNominalSetsNames2013": {
    "date": "2013-05-30",
    "doi": "10.1017/CBO9781139084673",
@@ -10440,6 +10461,34 @@
    "url": "https://dl.acm.org/doi/10.1145/3689750",
    "urldate": "2025-05-08",
    "volume": "8"
+  },
+  "urbanNominal2013": {
+   "date": "2013-02-21",
+   "journaltitle": "Archive of Formal Proofs",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "Christian",
+      "last": "Urban",
+      "lineage": ""
+     },
+     {
+      "first": "Stefan",
+      "last": "Berghofer",
+      "lineage": ""
+     },
+     {
+      "first": "Cezary",
+      "last": "Kaliszyk",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Nominal 2",
+   "type": "article",
+   "url": "https://isa-afp.org/entries/Nominal2.html",
+   "urldate": "2026-12-29"
   },
   "urbatAutomataLearningAlgebraic2020": {
    "booktitle": "Proceedings of the 35th {{Annual ACM}}/{{IEEE Symposium}} on {{Logic}} in {{Computer Science}}",
