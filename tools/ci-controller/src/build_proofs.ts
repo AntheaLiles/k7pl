@@ -262,6 +262,7 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.BinaryCut.progress",
   "K7PL.Proofs.Metatheory.RoleProjection.conflicting_branches",
   "K7PL.Proofs.Metatheory.RoleProjection.equal_branches",
+  "K7PL.Proofs.Metatheory.InitialRefusals.figure_two",
   "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
   "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",

@@ -382,12 +382,12 @@ Extending these results to mobile names and K7PL contexts requires a separate ar
 
 ### CSP — useful contrast
 
-_Review, lines 389–401._ [C4](../spec/Spec/C4/ActorScale.lean) contrasts rendezvous and mailboxes.
-Compare two processes with the same traces but different refusals. Hide an internal loop and test divergence.
-State which observations each refinement preserves before comparing the results.
+_Review, lines 389–401._ [Actor observations](../spec/Spec/C4/ActorScale.lean) separate traces, stable failures and divergence.
+[The finite comparison](calculi-specification-evidence.md#traces-refusals-and-divergence) includes a restricted CCS
+action, a synchronising pair and a hidden retry loop. No runtime or scheduler refinement follows.
 
-- [ ] Disambiguate process CSP and constraint satisfaction; compare rendezvous/alphabet with session channels, hiding/divergence with CCS/π restriction; distinguish CSP refinement from the three K7PL refinements.
-- [ ] **Required demonstration:** finite profile checked by refinement/model checking and an example involving traces/failures/divergence.
+- [x] Disambiguate process CSP and constraint satisfaction; compare rendezvous/alphabet with session channels, hiding/divergence with CCS/π restriction; distinguish CSP refinement from the three K7PL refinements.
+- [x] **Required demonstration:** finite profile checked by refinement/model checking and an example involving traces/failures/divergence.
 
 ### Ambient calculi — useful contrast
 

@@ -33,6 +33,35 @@ Le sigle désigne ici un calcul de processus, à distinguer des problèmes de sa
 En K7PL, le dépôt en boîte et le retrait peuvent survenir à des instants distincts.
 Le rendez-vous ne justifie donc ni la dualité des sessions ni le transport par anneaux sans verrou.
 
+Dans le parallélisme alphabétisé de CSP, l'alphabet indique les événements auxquels participe chaque processus.
+Une occurrence partagée exige l'accord des participants concernés {cite "fdrManual2010"}[].
+Un type de session prescrit aussi les continuations d'une extrémité. Un alphabet seul ne les détermine pas.
+
+_Refus après une trace._ Une trace énumère les événements visibles d'une exécution finie.
+Un état stable ne permet aucun pas interne. Il refuse un ensemble si aucun événement de cet ensemble n'est possible.
+Un échec stable associe une trace à un ensemble refusé dans un état stable accessible après cette trace.
+Le refus peut donc exister même si une autre exécution accepte l'événement.
+
+Reprenons les exemples 3 et 4 de Brookes, Hoare et Roscoe {cite "brookesTheory1984"}[].
+Sur l'alphabet $`\{a,b\}`, le choix externe offre les deux événements puis s'arrête.
+Le choix interne sélectionne en silence une seule offre avant l'échange.
+Les deux admettent la trace vide et les deux traces à un événement.
+Seul le second peut refuser $`\{b\}` initialement, en retenant $`a`.
+Dans un profil de boîte, réserver une branche avant l'arrivée du message peut donc changer les refus.
+Ici, `STOP` bloque. La fin réussie signalée par `SKIP` reste en dehors du profil.
+
+Le raffinement de CSP compare les observations de la réalisation à celles de la spécification par inclusion
+{cite "fdrManual2010"}[]. Ajouter des refus peut invalider un raffinement admis sur les traces.
+Le modèle avec divergences enregistre aussi les traces après lesquelles une infinité de pas internes devient possible.
+Après une divergence admise, il ne contraint plus la suite. Cette convention affecte le sens du contrôle.
+Une réduction infinie du calcul fonctionnel ne détermine pas à elle seule une divergence interne du profil.
+
+Supposons qu'un acteur puisse répéter $`h` ou rejoindre en silence une offre de $`a`.
+Masquer $`h` transforme la boucle en divergence. L'offre stable reste accessible.
+Face à l'offre directe de $`a`, les traces et les échecs stables coïncident, les divergences diffèrent.
+Cette comparaison éclaire le troisième raffinement du §{num "sec:c2-le-systeme-de-raffinement"}[].
+Elle ne fournit ni foncteur des dérivations typées ni preuve que la traduction peut oublier les grades.
+
 Erlang sélectionne avec `receive` le premier message de la file qui satisfait une clause
 {cite "erlangExpressions"}[]. Une jonction de K7PL peut demander plusieurs occurrences à la fois.
 Un lien Erlang est bidirectionnel. Un moniteur notifie la fin d'un processus à un observateur

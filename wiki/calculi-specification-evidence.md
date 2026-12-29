@@ -51,6 +51,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Borgström et al., Thm. 2.11(1)](https://arxiv.org/pdf/1510.01044#page=11) | Single variable pattern, free names replaced at equal sorts, binders by indices. No transition or congruence claim. | [SortedNames.substitution](../proofs/Metatheory/SortedNames.lean) |
 | [Caires and Pfenning, Thms. 5.6 and 5.8](https://www.cs.cmu.edu/~fp/papers/concur10.pdf#page=12) | One synchronous cut with unit and binary sums. Principal cases only. | [BinaryCut.preservation and progress](../proofs/Metatheory/BinaryCut.lean) |
 | [Honda, Yoshida and Carbone, Def. 4.1 and p. 278](https://www.doc.ic.ac.uk/~yoshida/multiparty/multiparty.pdf#page=6) | Binary choice with agreeing or conflicting projections for two uninvolved roles. No general coherence theorem. | [RoleProjection.conflicting_branches and equal_branches](../proofs/Metatheory/RoleProjection.lean) |
+| [Brookes, Hoare and Roscoe, Fig. 2](https://www.cs.ox.ac.uk/people/bill.roscoe/publications/4.pdf#page=8) | All ten rows of initial events and refusals on two letters, without divergence. | [InitialRefusals.figure_two](../proofs/Metatheory/InitialRefusals.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -479,6 +480,30 @@ an orphan. The drain alternative assumes that the departing reader can finish. N
 The joint transfer to a recovered mailbox, durable log and ownership of in-flight endpoints is
 _à surveiller dans la littérature_. The nested payload and single-owner checks compare two unresolved variants.
 A restored sender snapshot can conflict with an accepted transfer. Neither option establishes locality.
+
+## Traces, refusals and divergence
+
+[Brookes, Hoare and Roscoe, Examples 2–4](https://www.cs.ox.ac.uk/people/bill.roscoe/publications/4.pdf#page=8)
+give the one-event offers and unions used in [InitialRefusals](../proofs/Metatheory/InitialRefusals.lean).
+The ten computed rows concern initial refusals only. [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean)
+separates CCS restriction, scope extrusion and CSP hiding. The earlier CCS results retain their original scope.
+
+The [finite checker](../tools/ci-controller/tests/process_refinement_test.ts) uses the models in
+[the FDR2 manual, chapter 1](https://www.cs.ox.ac.uk/projects/concurrency-tools/download/fdr2manual).
+It explores pairs of silent closures to exhaustion. Each implementation trace must occur in the specification.
+For each stable implementation state, check its largest refusal against some stable specification state.
+Downward closure covers the smaller refusals. In FD a reachable internal cycle on the specification side
+allows all continuations. A new implementation divergence before that boundary fails the check.
+
+| Specification | Implementation | Traces | Stable failures | Failures/divergences |
+| --- | --- | --- | --- | --- |
+| Offer either message | Commit silently to one arm | pass | fail, can refuse b | fail |
+| Commit silently to one arm | Offer either message | pass | pass | pass |
+| Direct a | Hidden retry loop with stable exit to a | pass | pass | fail at empty trace |
+| Hidden retry loop with stable exit to a | Direct a | pass | pass | pass by saturation |
+
+These original actor profiles have no termination event, fairness or deadlines. The tests execute a local
+comparison, without invoking FDR. They do not model general K7PL mailbox selection or establish adequacy.
 
 ## Expansion order and demand
 
@@ -1084,7 +1109,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1107,6 +1132,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.SortedNames)
 (cd proofs && lake env leanchecker --fresh Metatheory.BinaryCut)
 (cd proofs && lake env leanchecker --fresh Metatheory.RoleProjection)
+(cd proofs && lake env leanchecker --fresh Metatheory.InitialRefusals)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1136,6 +1162,7 @@ deno test tools/ci-controller/tests/sorted_match_test.ts
 deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
+deno test tools/ci-controller/tests/process_refinement_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
