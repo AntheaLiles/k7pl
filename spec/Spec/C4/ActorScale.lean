@@ -26,6 +26,46 @@ L'envoi n'engage pas le destinataire à répondre.
 Agha, Mason, Smith et Talcott distinguent les acteurs d'une configuration de son interface avec l'environnement
 {cite "aghaFoundationActorComputation1997"}[].
 K7PL reprend la réaction à un message. La productivité des réponses dépend des entrées que le profil garantit.
+La configuration d'Agha et de ses coauteurs sépare la table des acteurs et le multiensemble des messages en transit.
+Les noms des acteurs accessibles de l'extérieur forment les points d'entrée.
+Les noms externes désignent les acteurs situés hors de la configuration.
+Identifier les messages en transit aux dépôts d'une boîte suppose ici un transport sans perte ni duplication.
+L'ordre de réception et les données de reprise enrichissent cette représentation.
+
+_Un acteur à deux clauses._ Dans ce profil original, une écriture mémorise le nom de son occurrence.
+Une lecture renvoie le nom mémorisé avec celui de la demande. Le registre vaut initialement $`z`.
+Les deux clauses acceptent chacune un seul message. Chaque retrait choisit une occurrence de la boîte.
+Le profil compare ce choix libre à la première occurrence admissible dans l'ordre des dépôts.
+
+Thati, Ziaei et Agha étudient une discipline des noms dans le calcul π asynchrone
+{cite "thatiMayTesting2002"}[]. Nous reprenons l'unicité du récepteur, la fraîcheur des créations et la persistance.
+Le nom $`a` désigne le seul point d'entrée de cet acteur. Seul l'acteur y reçoit.
+Le nom externe $`o` reçoit les réponses. Les noms $`a,o,z` et les deux étiquettes $`e,l` sont distincts.
+Chaque dépôt introduit un nom frais $`i`. Il se traduit par $`\overline a\langle i,t\rangle` avec $`t\in\{e,l\}`.
+Pour une mémoire $`s`, la récursion gardée suivante décrit le récepteur.
+
+$$`A(a,s)=a(i,t).\,[t=e]\big(A(a,i),\ A(a,s)\mid\overline o\langle i,s\rangle\big).`
+
+Le test choisit le premier terme pour une écriture et le second pour une lecture.
+Le récepteur initial $`A(a,z)` et les dépôts sont en parallèle. Chaque branche restitue un seul récepteur.
+La réponse est disponible en sortie. Sa livraison peut encore attendre.
+Deux récepteurs à la même adresse permettent de lire l'ancienne valeur après une écriture.
+Omettre la continuation de l'écriture bloque la lecture suivante.
+Confondre les canaux de réponse et de demande permet au récepteur de reprendre sa propre sortie.
+
+Déposons une écriture puis une lecture. La file sert d'abord l'écriture.
+Le choix libre permet aussi de lire $`z`. Les deux ordres donnent la même mémoire finale.
+Comparer les mémoires seules perd donc une différence observable.
+Pour les jonctions de plusieurs messages, la correspondance doit aussi préserver l'atomicité du retrait.
+Restent à établir la simulation dans les deux sens, le transport de l'équité et la pleine abstraction.
+
+_Équité du retrait._ Au chapitre 6, prenons pour projection la boîte avec les identités de ses occurrences.
+La classe de l'acteur réunit tous ses retraits. Celle de la lecture réunit les retraits étiquetés par cette clause.
+La classe de $`i` retient ceux qui consomment cette occurrence.
+Gardons une lecture en attente. Déposons puis servons une nouvelle lecture à chaque tour.
+L'acteur et la clause progressent. La première lecture reste activée sans jamais être servie.
+L'équité faible du retrait de cette lecture exclut ce chemin, tout comme le choix du premier message admissible.
+La garantie de livraison chez Agha et ses coauteurs ne décide pas de la sélection après dépôt.
 
 Dans les processus séquentiels communicants de Hoare (CSP), entrée et sortie se synchronisent
 {cite "hoareCommunicatingProcesses1978"}[].
@@ -71,6 +111,14 @@ Le superviseur limite aussi la fréquence des redémarrages {cite "erlangSupervi
 Relancer un processus laisse ouverte la reconstruction de son état logique.
 Le postulat P4 exige cette reconstruction à partir du journal, sous les hypothèses du profil.
 Le choix des notifications, de la stratégie et du seuil de reprise reste à relier au modèle de panne de K7PL.
+
+Le profil à deux clauses exclut les liens, moniteurs, arbres, stratégies et seuils de supervision.
+La réception sélective sert de comparaison. Le profil de reprise suppose une panne locale entre deux retraits.
+Le lot initial et la suite ordonnée des identités retirées survivent. Les envois externes restent hors du rejeu.
+À chaque coupure, la dernière écriture du préfixe donne la mémoire, ou $`z` en son absence.
+Retirer du lot les identités du préfixe restitue la boîte. Chaque lecture dépend des écritures qui la précèdent.
+La persistance du récepteur en calcul π ne fournit pas ce journal.
+Garantir le journal complet et la reprise à chaque préfixe demande encore de traiter la panne pendant une émission.
 
 Pony emploie des capacités de référence pour restreindre les accès concurrents
 {cite "clebschDenyCapabilities2015"}[].

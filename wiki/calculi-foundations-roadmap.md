@@ -447,13 +447,13 @@ The profile counts moves and predicate calls separately. No placement strategy o
 
 ### Actor model — constitutive
 
-_Review, lines 487–499._ [C4](../spec/Spec/C4/ActorScale.lean) separates Agha and OTP. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
-defines fairness over step classes. Compare first matching receive with a conjunctive guard.
-Test starvation of one occurrence despite repeated clause selection, then track the journal across restart.
+_Review, lines 487–499._ [Two unary clauses](calculi-specification-evidence.md#actor-reception-and-replay) compare a guarded asynchronous
+receiver with a mailbox and an ordered policy. A clause can progress while a particular occurrence starves.
+Multi-message joins, open contexts and durable delivery remain obligations.
 
-- [ ] Separate Hewitt/Agha from industrial Erlang/OTP; state what is adopted from each; define or exclude links, monitors, strategies, supervision trees, restart intensity, selective receive and fault model.
-- [ ] Relate mailbox/replay to Agha's configurations and receptacles; define fairness over transitions.
-- [ ] **Required demonstration:** encode a K7PL actor in asynchronous π under uniqueness/freshness/persistence assumptions, translating clauses and stating fidelity obligations.
+- [x] Separate Hewitt/Agha from industrial Erlang/OTP; state what is adopted from each; define or exclude links, monitors, strategies, supervision trees, restart intensity, selective receive and fault model.
+- [x] Relate mailbox/replay to Agha's configurations and receptacles; define fairness over transitions.
+- [x] **Required demonstration:** encode a K7PL actor in asynchronous π under uniqueness/freshness/persistence assumptions, translating clauses and stating fidelity obligations.
 
 ### Nominal calculus — direct neighbour, metatheory
 
