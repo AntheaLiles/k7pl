@@ -475,15 +475,12 @@ The final marking merges distinct histories. The fixed slots do not implement fr
 
 ### Timed and stochastic calculi — direct neighbour
 
-_Review, lines 529–541._ [C3](../spec/Spec/C3/TypingRules.lean) and [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
-give temporal obligations. Test the deadline at its boundary and one tick later.
-Estimate the same workload with explicit rates separately. A measured rate cannot discharge a delay bound.
+_Review, lines 529–541._ [Deadline and rate](calculi-specification-evidence.md#deadline-and-rate)
+separates urgency, time domains and a two-phase performance estimate.
+PEPA remains a comparison model. Rates are illustrative and uncalibrated. No deadline transfers to K7PL.
 
-Dropping PEPA would lose rate-based evaluation. A deadline check cannot replace it.
-Revisit when workload rates and a measurement profile are available. No downgrade approved.
-
-- [ ] Distinguish TeCCS/TiCCS/TCCS, deterministic delay and exponential rates; state for each modality whether it guarantees a delay or estimates a rate; include or exclude PEPA.
-- [ ] **Required demonstration:** timed automaton/TCTL for bounded delay and a separate PEPA model for performance estimation.
+- [x] Distinguish TeCCS/TiCCS/TCCS, deterministic delay and exponential rates; state for each modality whether it guarantees a delay or estimates a rate; include or exclude PEPA.
+- [x] **Required demonstration:** timed automaton/TCTL for bounded delay and a separate PEPA model for performance estimation.
 
 ### Probabilistic process calculi — useful contrast
 
