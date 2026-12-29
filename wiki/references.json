@@ -10275,6 +10275,35 @@
    "urldate": "2025-04-30",
    "volume": "4"
   },
+  "thatiMayTesting2002": {
+   "booktitle": "Formal Methods for Open Object-Based Distributed Systems V (FMOODS 2002)",
+   "date": "2002",
+   "doi": "10.1007/978-0-387-35496-5_11",
+   "langid": "english",
+   "pages": "147--162",
+   "persons": {
+    "author": [
+     {
+      "first": "Prasannaa",
+      "last": "Thati",
+      "lineage": ""
+     },
+     {
+      "first": "Reza",
+      "last": "Ziaei",
+      "lineage": ""
+     },
+     {
+      "first": "Gul",
+      "last": "Agha",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Theory of May Testing for Actors",
+   "type": "inproceedings",
+   "url": "https://osl.cs.illinois.edu/media/papers/thati-2002-fmoods-a_theory_of_may_testing_for_actors.pdf"
+  },
   "thiemannLabeldependentSessionTypes": {
    "date": "2020-01",
    "doi": "10.1145/3371135",

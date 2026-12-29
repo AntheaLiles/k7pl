@@ -647,6 +647,36 @@ between the per-solution chemistry and the two local scans. The probe also denie
 a duplicate transfer and a repeated transfer to the same site. No interleaving, recovery or delegated
 endpoint is modelled. A transfer of atomic local consumption across failure remains à surveiller dans la littérature.
 
+## Actor reception and replay
+
+[Actor scale](../spec/Spec/C4/ActorScale.lean) maps Agha et al. §3.2.1 to a single public address, local
+state, pending messages and an external reply address. The identification of transit with deposit is
+a profile assumption. Their fairness on configurations does not schedule guarded K7PL joins.
+The scope of links, monitors and supervision follows the three cited OTP entries only for comparison.
+A selective receive can skip messages. See the [join comparison](../spec/Spec/C4/SystemScale.lean)
+for a guard needing two messages. The two unary clauses here cover all admitted tags.
+
+Thati, Ziaei and Agha, §2 of the authors' version of *A Theory of May Testing for Actors*,
+supply the name discipline and asynchronous conditional. The following instance is original.
+No derivation of their typing judgement or transfer of their testing equivalence is claimed.
+A fresh input identity comes from the environment. The test renames identities by position.
+There is one receiver, no address extrusion and no competing input at the reply address.
+
+[Probe](../tools/ci-controller/tests/actor_encoding_test.ts) compares all words of length zero through four
+over write and read, and every removal order. At each prefix it compares enabled identities, pending
+arguments, state and the multiset of available replies after communication and local choice.
+It does not compare the order of delivery. Duplicated input permits a stale reply, a missing continuation
+strands the next message and channel aliasing permits self-consumption outside the typed profile.
+An ordered mailbox rules out reading the initial value after an earlier pending write.
+The unbounded starvation path in C4 is a separate argument, outside this finite execution.
+
+For write 0, read 1 and write 2, the two orders 012 and 210 produce replies carrying 0 and 2.
+At each cut, independent reconstruction from the last preceding write and the residual batch
+agrees with sequential execution. Restart without the prefix restores already consumed occurrences.
+The observer reconstructs replies for comparison only. No external send is replayed.
+Atomic logging, duplication after a crash, equivalence of complete journals, general simulation,
+full abstraction and preservation of fairness remain open.
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
@@ -1336,6 +1366,7 @@ deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
 deno test tools/ci-controller/tests/silent_steps_test.ts
 deno test tools/ci-controller/tests/reaction_contexts_test.ts
+deno test tools/ci-controller/tests/actor_encoding_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
