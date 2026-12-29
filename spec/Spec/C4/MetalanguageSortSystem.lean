@@ -187,11 +187,11 @@ traduction emploie pour passer un fil sans événement.
 :::
 ::::
 
-La quatrième clause est l'endroit où l'on sort du cadre emprunté, et cela se dit. Ce cadre est un cadre de communication
-_binaire_ ; ses auteurs signalent qu'ils héritent du $`\pi`-calcul l'encodage du join-calculus plutôt que d'en traiter
-les primitives. Or K7PL tient l'atomicité d'un motif de jonction pour primitive : c'est une transition de réseau de
-Petri consommant plusieurs places d'un seul tenant, et c'est P1 qui le veut. On ajoute donc la clause, _qui est une
-conjonction de la deuxième_, et l'on examine ci-dessous la clôture du jugement de sortes.
+La quatrième clause étend le cadre binaire de Borgström et de ses coauteurs.
+Ce cadre hérite du calcul π un encodage du calcul de jonction.
+K7PL retient comme primitive la consommation atomique des occurrences d'un motif de jonction, au titre de P1.
+Un tir de réseau de Petri consomme lui aussi les jetons requis en un seul pas {cite "nielsenPetriNets1981"}[].
+La quatrième clause combine les contrôles de la deuxième. Examinons la clôture du jugement de sortes.
 Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
 
 _Un test de la condition d'appariement._ Borgström et ses coauteurs {cite "borgstromSortedSemanticFramework2016"}[]

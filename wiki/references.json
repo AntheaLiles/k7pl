@@ -4182,6 +4182,35 @@
    "urldate": "2025-05-15",
    "volume": "11"
   },
+  "esparzaImprovement1996": {
+   "booktitle": "Tools and Algorithms for the Construction and Analysis of Systems (TACAS 1996)",
+   "date": "1996",
+   "doi": "10.1007/3-540-61042-1_40",
+   "langid": "english",
+   "pages": "87--106",
+   "persons": {
+    "author": [
+     {
+      "first": "Javier",
+      "last": "Esparza",
+      "lineage": ""
+     },
+     {
+      "first": "Stefan",
+      "last": "Römer",
+      "lineage": ""
+     },
+     {
+      "first": "Walter",
+      "last": "Vogler",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "An Improvement of McMillan’s Unfolding Algorithm",
+   "type": "inproceedings",
+   "url": "https://archive.model.in.tum.de/um/bibdb/esparza/ImpUnfolding.pdf"
+  },
   "falkoffEvolutionAPL1978": {
    "date": "1978-08",
    "doi": "10.1145/960118.808372",
@@ -8332,6 +8361,37 @@
    "type": "inproceedings",
    "url": "https://www.ps.uni-saarland.de/Publications/documents/NiehrenMueller_Free.pdf",
    "volume": "1023"
+  },
+  "nielsenPetriNets1981": {
+   "date": "1981",
+   "doi": "10.1016/0304-3975(81)90112-2",
+   "journaltitle": "Theoretical Computer Science",
+   "langid": "english",
+   "number": "1",
+   "pages": "85--108",
+   "persons": {
+    "author": [
+     {
+      "first": "Mogens",
+      "last": "Nielsen",
+      "lineage": ""
+     },
+     {
+      "first": "Gordon",
+      "last": "Plotkin",
+      "lineage": ""
+     },
+     {
+      "first": "Glynn",
+      "last": "Winskel",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Petri Nets, Event Structures and Domains, Part I",
+   "type": "article",
+   "url": "https://www.cl.cam.ac.uk/~gw104/PetriNetsPart1.pdf",
+   "volume": "13"
   },
   "niuCostawareLogicalFramework2022": {
    "date": "2021-07-09",

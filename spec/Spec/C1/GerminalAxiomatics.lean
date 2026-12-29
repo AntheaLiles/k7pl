@@ -171,14 +171,16 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   mais la même ressource à un grade admettant la contraction, et son image dans le métalangage est le service répliqué
   $`!x(y).P` : celui-là même par lequel une capacité de lecture se traduit. Le partage d'un canal et le partage d'une
   région relèvent donc du même geste, ce que le chapitre 3 obtient pour la mémoire par l'image cartésienne de la région.
-  Il n'y avait pas deux questions, il y en avait une, posée deux fois. Un motif de jonction
-  $`x(u) \mid y(v) \triangleright P` n'est ainsi rien d'autre qu'un produit tensoriel $`x \otimes y` consommé atomiquement
-  dans $`\Delta` (c'est-à-dire, dans le vocabulaire de la concurrence vraie dont procède cette lecture
-  {cite "prattTransitionCancellationConcurrency2003"}[], une transition de réseau de Petri, dont plusieurs places d'entrée
-  sont consommées d'un seul tenant). Le rapprochement n'est pas ornemental : c'est dans ce cadre, étendu aux réseaux
-  colorés, qu'un langage concurrent d'ordre supérieur à état partagé reçoit une interprétation compositionnelle adéquate
-  {cite "castellanGeometryCausalityMultitoken2023"}[]. Sa réalisation par anneaux verrou-libres fait l'objet du chapitre
-  4, Théorie des automates (§{num "sec:c4-echelle-du-systeme"}[]).
+  Un motif de jonction $`x(u) \mid y(v) \triangleright P` requiert deux occurrences disponibles ensemble.
+  La cible de typage représente leur consommation atomique par le produit tensoriel $`x \otimes y` dans $`\Delta`.
+  Un marquage de réseau de Petri compte des jetons par place. Un tir retire ensemble les jetons requis
+  et dépose ceux de la sortie {cite "nielsenPetriNets1981"}[]. Les places subsistent.
+  Compter les messages par canal oublie leurs identités. Le tenseur seul ne décide ni de la sélection ni du tir.
+  Établir la correspondance demande de préserver le retrait, les liaisons et les dépendances causales.
+  Cette lecture rejoint l'étude de la concurrence vraie {cite "prattTransitionCancellationConcurrency2003"}[].
+  Sur des réseaux colorés, un langage concurrent d'ordre supérieur à état partagé reçoit une interprétation
+  compositionnelle adéquate {cite "castellanGeometryCausalityMultitoken2023"}[].
+  Le chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) examine le cas de K7PL et la cible par anneaux sans verrou.
 
 : $`\mathcal{G}`
 
