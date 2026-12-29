@@ -7887,6 +7887,31 @@
    "url": "https://link.springer.com/chapter/10.1007/BFb0014062",
    "volume": "902"
   },
+  "mendlerObservational2010": {
+   "date": "2010",
+   "journaltitle": "Information and Computation",
+   "langid": "english",
+   "number": "6",
+   "pages": "634--651",
+   "persons": {
+    "author": [
+     {
+      "first": "Michael",
+      "last": "Mendler",
+      "lineage": ""
+     },
+     {
+      "first": "Gerald",
+      "last": "Lüttgen",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "Is Observational Congruence on µ-Expressions Axiomatisable in Equational Horn Logic?",
+   "type": "article",
+   "url": "https://swt-bamberg.de/luettgen/publications/pdf/IandC2010a.pdf",
+   "volume": "208"
+  },
   "meredithReflective2005": {
    "date": "2005-12-22",
    "doi": "10.1016/j.entcs.2005.05.016",
@@ -8707,6 +8732,32 @@
    "title": "Modal Logics for Nominal Transition Systems",
    "type": "inproceedings",
    "volume": "42"
+  },
+  "parrowTauFusion1998": {
+   "booktitle": "CONCUR'98 Concurrency Theory",
+   "date": "1998",
+   "doi": "10.1007/BFb0055618",
+   "langid": "english",
+   "pages": "99--114",
+   "persons": {
+    "author": [
+     {
+      "first": "Joachim",
+      "last": "Parrow",
+      "lineage": ""
+     },
+     {
+      "first": "Björn",
+      "last": "Victor",
+      "lineage": ""
+     }
+    ]
+   },
+   "series": "Lecture Notes in Computer Science",
+   "title": "The Tau-Laws of Fusion",
+   "type": "inproceedings",
+   "url": "https://user.it.uu.se/~victor/tr/taufusion.shtml",
+   "volume": "1466"
   },
   "pattersonNext700Compiler": {
    "date": "2019-07-26",
