@@ -547,6 +547,34 @@ without fairness or eventual write. No extra registered profile or change to the
 The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
 à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
 
+## Silent steps and deadlines
+
+[Root condition and Table 1](https://swt-bamberg.de/luettgen/publications/pdf/IandC2010a.pdf#page=6)
+give the distinction between an empty reply under weak bisimulation and a nonempty reply at the root.
+[SilentLaws](../proofs/Metatheory/SilentLaws.lean) checks T1–T3 using the existing
+[closed terms](../proofs/Metatheory/SilentChoice.lean). The authors' µ-expressions are process terms.
+These proofs do not cover recursion or the [fusion axioms](https://user.it.uu.se/~victor/tr/taufusion.shtml).
+
+The [finite experiment](../tools/ci-controller/tests/silent_steps_test.ts) retains edges and projects their labels.
+It deletes unmatched pairs from the universal relation to a fixed point in both directions. The root test then
+requires a real central edge, with silent paths on both sides. For each of two hiding policies it checks T1 on
+four labels and five continuations, T2 on five continuations and T3 on four labels and 25 continuation pairs.
+The continuations are stop, result, timeout, elaboration then result, and a choice between result and timeout.
+All instances pass with the designated silent action. Substituting a visible tick for silence breaks each law
+on a fixed witness. Adding a competing timeout also distinguishes a leading silent commitment from its erasure.
+
+| After request | Immediate result | Weak outcome hiding only elaboration | Weak outcome hiding both |
+| --- | --- | --- | --- |
+| No intermediate step | yes | result | result |
+| Pure internal step then result | no | result | result |
+| Tick then timeout | no | visible tick before timeout | timeout |
+
+The threshold of one tick is an original diagnostic on the [C4 labels](../spec/Spec/C4/OperationalSemantics.lean),
+without a physical clock. The control loop forgets the growing journal. The [modal evaluator](../tools/modal/finite.ts)
+finds an infinite silent path only under the coarser projection. Ordinary weak bisimulation then relates the loop
+to inaction while the root test separates them. Neither the finite check nor the closed-term transcription licenses
+erasure in K7PL. A contextual transfer covering deadlines, replay and silent divergence remains à surveiller dans la littérature.
+
 ## Four uses of rho
 
 | Source | Mechanism | K7PL comparison |
@@ -1248,6 +1276,7 @@ deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
+deno test tools/ci-controller/tests/silent_steps_test.ts
 deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts

@@ -220,6 +220,24 @@ Dans $`\tau.a.0+b.0`, le pas silencieux supprime la possibilité de $`b`.
 Le processus $`a.0+b.0` ne peut pas lui répondre en perdant cette possibilité.
 La bisimilarité faible échoue donc à se conserver sous ce choix.
 
+La congruence d'observation exige au premier pas une réponse $`\tau^*\alpha\tau^*`, même pour $`\alpha=\tau`.
+Les deux continuations doivent alors être faiblement bisimilaires. L'exigence vaut dans les deux sens.
+Mendler et Lüttgen {cite "mendlerObservational2010"}[] précisent ce critère page 6 du manuscrit.
+Leur tableau 1 énonce trois lois pour le silence.
+Dans le fragment clos à deux actions visibles, elles s'écrivent pour tout préfixe $`\alpha`, silence compris.
+
+$$`\begin{aligned}
+\alpha.\tau.P &\simeq \alpha.P\\
+P+\tau.P &\simeq \tau.P\\
+\alpha.Q+\alpha.(P+\tau.Q) &\simeq \alpha.(P+\tau.Q).
+\end{aligned}`
+
+Dans la dernière loi, la réponse au premier choix peut passer par $`P+\tau.Q` puis rejoindre $`Q` en un pas interne.
+Le signe $`\simeq` désigne ici le critère au premier pas.
+Parrow et Victor {cite "parrowTauFusion1998"}[] traitent l'hypercongruence faible du calcul de fusion fini,
+avec et sans test d'inégalité. Leurs lois tiennent compte de la fusion des noms.
+Ces trois égalités sur le choix ne justifient pas leur transport aux jonctions de K7PL.
+
 Pour les noms mobiles, le tableau 2 de Milner, Parrow et Walker
 {cite "milnerCalculusMobileProcessesII1992"}[] définit les transitions entre agents.
 Les étiquettes distinguent le silence $`\tau`, l'émission libre $`\overline a b`,
