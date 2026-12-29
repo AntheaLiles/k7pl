@@ -1405,6 +1405,13 @@
       "role": "Delpeuch and Vicary (2022), p. 10:4, equations (1.1) to (1.10), unit scalars only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.SortedNames.substitution",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Borgstrom et al. (2016), Theorem 2.11(1), exact-sort substitution in the name-only binary fragment."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

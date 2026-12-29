@@ -48,6 +48,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Apt, Blair and Walker, Lemma 1, pp. 97–98](https://ir.cwi.nl/pub/10404/10404D.pdf#page=9) | Natural levels exist exactly when no negative edge has a return path. Finite dependency graph. | [Stratification.criterion](../proofs/Metatheory/Stratification.lean) |
 | [Lamport, Fig. 5, pp. 17–18](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf#page=17) | WF2 argument on a fixed behaviour. Tail premise assumed. No transfer to labels or K7PL. | [FairRefinement.wf2](../proofs/Metatheory/FairRefinement.lean) |
 | [Delpeuch and Vicary, p. 10:4](https://arxiv.org/pdf/1804.07832#page=4) | Eckmann–Hilton calculation for scalars with common unit and exchange. No typed process or coherence theorem. | [StringDiagrams.scalar_exchange](../proofs/Metatheory/StringDiagrams.lean) |
+| [Borgström et al., Thm. 2.11(1)](https://arxiv.org/pdf/1510.01044#page=11) | Single variable pattern, free names replaced at equal sorts, binders by indices. No transition or congruence claim. | [SortedNames.substitution](../proofs/Metatheory/SortedNames.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -402,6 +403,20 @@ loops, not a lower bound. Validation and filtering implement one abstract update
 With keys 0, 1, 1 a plain two-name reaction admits both pairs, the keyed join only the second.
 Two [selective receives](https://www.erlang.org/doc/system/expressions.html#receive) can instead hold the first
 result indefinitely. This models queue selection without timeout or rollback. No runtime or delegation policy follows.
+
+## Sorted substitution
+
+[Borgström et al., Def. 2.5, Ex. 2.6 and Thm. 2.11](https://arxiv.org/pdf/1510.01044#page=9)
+require a well-sorted substitution on each successful match. The [Lean fragment](../proofs/Metatheory/SortedNames.lean)
+uses variables as input patterns and local indices under restriction and input. Free-name substitutions preserve
+sorts by construction. The induction handles parallel agents but no communication step.
+
+The [C4 tests](../tools/ci-controller/tests/sorted_match_test.ts) distinguish a high binder and low payload on a
+high channel. The two capacity checks pass but the substitution is illegal. Use the single-variable filter instead
+and the reaction disappears. This is a counterexample to the unchecked matching rule, not to the framework.
+The tests also exhibit capture and exercise a simultaneous swap within each of eight sorts.
+Full equivariance, the match support law on compound patterns, reachability of mismatches in translated processes
+and the [remaining instance conditions](#sort-obligations) are open.
 
 ## Expansion order and demand
 
@@ -865,6 +880,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | --- | --- |
 | Sort assignment and four compatibility predicates | Specified in C4. The Lean model copies the send and receive rows, parameterized by the level relation. It does not derive the sort assignment from translation. |
 | Substitution and usage preorders | Counterexample checked. Given two operation labels at the same level, both predicates give identical incoming and outgoing roles. The sorts are distinct. Equality-based substitution rejects the pair. This refutes the claim that discrete substitution forces identity preorders. It does not refute the possibility of a psi instance. |
+| Name binders | [Sorted substitution](#sorted-substitution) holds for a binary fragment. Prefix compatibility alone fails the match condition. |
 | Conjunctive input | Componentwise sort checks are preserved by sort equality. Simultaneous matching, repeated binders and capture avoidance remain open. |
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
@@ -1006,7 +1022,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1026,6 +1042,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.Stratification)
 (cd proofs && lake env leanchecker --fresh Metatheory.FairRefinement)
 (cd proofs && lake env leanchecker --fresh Metatheory.StringDiagrams)
+(cd proofs && lake env leanchecker --fresh Metatheory.SortedNames)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1051,6 +1068,7 @@ deno test tools/ci-controller/tests/destination_fill_test.ts
 deno test tools/ci-controller/tests/strata_test.ts
 deno test tools/ci-controller/tests/fair_refinement_test.ts
 deno test tools/ci-controller/tests/string_diagrams_test.ts
+deno test tools/ci-controller/tests/sorted_match_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

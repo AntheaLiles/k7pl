@@ -194,6 +194,26 @@ Petri consommant plusieurs places d'un seul tenant, et c'est P1 qui le veut. On 
 conjonction de la deuxième_, et l'on examine ci-dessous la clôture du jugement de sortes.
 Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
 
+_Un test de la condition d'appariement._ Borgström et ses coauteurs {cite "borgstromSortedSemanticFramework2016"}[]
+exigent à la définition 2.5 que tout succès fournisse une substitution admissible.
+Leur exemple 2.6 lie une seule variable et refuse les messages incompatibles avec elle.
+
+Prenons deux niveaux $`L\sqsubset H` et trois noms de programme.
+Le canal $`c` et le lieur $`x` ont le niveau $`H`, la charge $`v` le niveau $`L`.
+Les deux préfixes $`\overline c\langle v\rangle.P` et $`c(x).Q` passent chacun le contrôle des capacités.
+Pourtant $`[x:=v]` change la sorte de $`x`.
+Un appariement fondé sur les deux capacités seules enfreindrait donc la définition 2.5.
+Avec la substitution stricte, le filtre refuse ce couple. Un lieur de niveau $`L` l'accepterait.
+Prouver que la traduction exclut les couples incompatibles reste une obligation de progrès.
+
+_Lieurs et restriction._ Dans $`(\nu y)c(x).\overline x\langle z\rangle.0`, prenons des noms distincts de même sorte
+de programme et substituons $`y` à $`z`. Renommer d'abord le nom restreint en un nom frais conserve $`y` libre.
+Le remplacement textuel le capture sans changer aucune sorte.
+Le théorème 2.11, première partie, se spécialise à des noms libres de sorte fixe et à des lieurs codés par indices.
+Cette spécialisation traite entrée, sortie, restriction, parallèle et inaction.
+Elle laisse ouvertes la préservation par transition et la traduction des jonctions et des transferts.
+Le théorème 3.19 sur la congruence structurelle suppose une instance du cadre.
+
 ::::lemma (label := "thm:cloture_sortage") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title
 clôture du bon sortage par substitution
@@ -574,10 +594,9 @@ précède plutôt qu'à l'abandonner.
    par l'effet, et la jointure des niveaux de lecture, bornée par {sc}[Op] et {sc}[Case], est la
    règle de propagation. Il ne reste rien à vérifier ici.
 
-4. _La mécanisation ne s'appuiera sur rien._ La métathéorie du cadre emprunté n'est vérifiée par
-   machine que pour une unique sorte de noms. Le cas d'un sortage arbitraire y est établi à la main,
-   et ses auteurs signalent qu'un traitement mécanisé passant à l'échelle reste à faire. La
-conception retenue ici a de nombreuses sortes. C'est une charge, non un obstacle.
+4. _Portée de la mécanisation._ Borgström et ses coauteurs {cite "borgstromSortedSemanticFramework2016"}[]
+   distinguent le cas à une sorte de noms traité avec Nominal Isabelle et le passage manuel aux sortes multiples.
+   Le contrôle de substitution sur le fragment binaire ne couvre pas ce passage.
 
 5. _Les conditions de bonne formation du cadre emprunté n'ont pas été revérifiées pour le prédicat
    d'émission étendu._ La capacité qui transmet un maillon le long d'un fil, et la clause du
