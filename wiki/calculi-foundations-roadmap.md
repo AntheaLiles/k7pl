@@ -352,12 +352,12 @@ a bounded two-way correspondence. The general graph invariant, closure and sessi
 
 ### Graded sessions — direct neighbour
 
-_Review, lines 347–359._ Separate [grades](../spec/Spec/C3/GradedSystem.lean) from the [message rules](../spec/Spec/C3/TypingRules.lean).
-Compare borrowing one endpoint, splitting uses and replicating a service on the same bounded protocol.
-Check where each system charges a second use and what context remains. Grade placement stays open.
+_Review, lines 347–359._ [C3](../spec/Spec/C3/GradedSystem.lean) and [the graded comparison](calculi-specification-evidence.md#graded-session-uses)
+separate borrowing, shared single actions, replication and residual contexts.
+The choice of grade placement and adoption remains open. The checked box compares published signatures.
 
 - [ ] Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.
-- [ ] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
+- [x] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
 
 ### Multiparty sessions and choreographies — useful contrast
 

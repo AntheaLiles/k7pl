@@ -438,6 +438,26 @@ timeout differ. A single-slot channel can create opposite waits in distinct phas
 The [C3 obligation](../spec/Spec/C3/ValueConstraints.lean) therefore compares phase-sensitive dependencies with
 a separate capacity invariant. Neither is adopted. No theorem transfers to arbitrary K7PL mailboxes, closure or replay.
 
+## Graded session uses
+
+[Marshall and Orchard, §§5.1–5.2](https://arxiv.org/pdf/2203.12875#page=6) distinguish the channel modality
+from server replication. [Zalakain and Dardha](https://eprints.gla.ac.uk/248913/) thread leftover contexts.
+[Saffrich et al.](https://doi.org/10.1145/3763173) split an ordered prefix from a continuation.
+The [bounded experiment](../tools/ci-controller/tests/graded_sessions_test.ts) implements the stated signature
+constraints on two words. It runs neither Granule nor a K7PL type checker.
+
+| Resource | Send then end | Send then receive then end | Residual after first use |
+| --- | --- | --- | --- |
+| Borrowed prefix | One send | Ordered send before receive | End or receive, never a second endpoint |
+| Channel with two exact uses | Single action allowed | Outside SingleAction | One use on the admitted protocol |
+| Server with at most two uses | Dual starts by receiving | Same | One distinct optional client slot |
+| Server with exactly two uses | Dual starts by receiving | Same | One required client slot |
+
+The last two rows count client slots, not completed interactions. The two-client comparison enumerates all six
+shuffles. A common cursor over two consecutive request/reply rounds allows only 0011 and 1100. Separate cursors
+allow all six. This counts protocol orders only. Priority, cancellation, capacity and recovery obligations remain.
+A natural-number debit on its own cannot represent a protocol continuation. No grade placement has been adopted.
+
 ## Expansion order and demand
 
 [C5 Expand](../spec/Spec/C5/WhatAMacroDeclares.lean) lists argument occurrences in order but
@@ -882,7 +902,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | C1 structural embeddings and C3 composition, adjunction, exchange | [Mixed linear and graded logic](https://doi.org/10.4230/LIPIcs.CSL.2025.32) decomposes a graded modality. [Gaboardi et al.](https://cs-people.bu.edu/gaboardi/publication/GaboardiEtAlIicfp16.pdf) study distributive laws. | Compare unit, associativity, exchange and naturality against the actual composition operators. Establish which embeddings preserve the observed behaviour. |
 | C4 `thm:simulation` and `thm:fidelite_interprete`, full abstraction, restricted names | [Milner](https://www.pure.ed.ac.uk/ws/files/15366259/Functions_as_processes.pdf) separates evaluation regimes. [Fournet and Gonthier](https://doi.org/10.1145/237721.237805) compare asynchronous calculi. [Abstraction](https://doi.org/10.1145/143165.143235) requires an explicit preservation relation. | A fully abstract encoding for the combined observations including joins, guarded sessions, private effects and causal time. |
 | [C3 session payloads](../spec/Spec/C3/ValueConstraints.lean) and [C4 name relation](../spec/Spec/C4/MetalanguageSortSystem.lean) | [Honda, Vasconcelos and Kubo](https://di.fc.ul.pt/~vv/papers/honda.vasconcelos.kubo_language-primitives.pdf) separate Link, Com, Label and Pass. [Van den Heuvel and Pérez, §4.1](https://arxiv.org/abs/2401.14763) distinguish shared-channel locality from full locality. | The owner deferred the choice. Test a channel in a pair under the no-delegation variant. For controlled transfer, track the sender, message and recipient through cancellation and replay. No transfer or locality proof is claimed. |
-| [C3 channel borrowing](../spec/Spec/C3/GradedSystem.lean) and [C4 progress](../spec/Spec/C4/SystemScale.lean) | [Saffrich et al., §§3.3 and 4.4](https://doi.org/10.1145/3763173) introduce priorities in BGV and omit them in the mechanised checker. | Open. Compare ordered borrowing with graded sharing under bounded replication. A typing decision for the fragment without priorities cannot discharge the wait graph simulation or locality. |
+| [C3 channel borrowing](../spec/Spec/C3/GradedSystem.lean) and [C4 progress](../spec/Spec/C4/SystemScale.lean) | [Saffrich et al., §§3.3 and 4.4](https://doi.org/10.1145/3763173) introduce priorities in BGV and omit them in the mechanised checker. | [Bounded comparison](#graded-session-uses) checked. Grade placement remains open. A typing decision for the fragment without priorities cannot discharge the wait graph simulation or locality. |
 | C3 endpoint duality and C4 cut | Jacobs treats binary choice and also describes an n-ary encoding. [Keizer et al.](https://arxiv.org/abs/2011.05712), §4.2, define coalgebraic duality by a greatest fixed point. | Relate the two accounts under temporal modalities, graded usage and cancellation. Require preservation of continuation types after a cut. |
 | C3 `thm:deadlock_acyclique` and C4 `thm:progres` | [Horne, Def. 11 and Thm 12](https://doi.org/10.4230/LIPIcs.CONCUR.2020.12) uses race freedom and multiparty compatibility. Caires and Pfenning use closed contexts and liveness. | Identify when every relevant stuck configuration implies a wait cycle. Address conjunctions, external input, timeout, cancellation and pending messages in the asynchronous model. |
 | [C4 memory](../spec/Spec/C4/MemoryModels.lean) and [C6 lowering](../spec/Spec/C6/WhatTheSolverReturns.lean) | [Perceus](https://www.microsoft.com/en-us/research/publication/perceus-garbage-free-reference-counting-with-reuse/) uses reference counting in a linear calculus. C1 excludes this mechanism even for local sharing. | Show that reuse cannot invalidate a live borrow, an in-flight message or a restored state. A usage bound is not a runtime reference count. |
@@ -1091,6 +1111,7 @@ deno test tools/ci-controller/tests/fair_refinement_test.ts
 deno test tools/ci-controller/tests/string_diagrams_test.ts
 deno test tools/ci-controller/tests/sorted_match_test.ts
 deno test tools/ci-controller/tests/binary_cut_test.ts
+deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts
