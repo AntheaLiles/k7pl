@@ -192,6 +192,17 @@ ValidCapabilitiesMatchGeneration ==
 
 NoCapabilityRevival == validCapabilities \cap everRevokedCapabilities = {}
 
+\* Check the pre-state even if the write would leave writtenCells unchanged.
+AuthorizedWrite ==
+    \A c \in Capabilities, cell \in Cells, f \in {"FibreA", "FibreB"} :
+        (ENABLED WriteCell(c, cell, f)) =>
+            /\ c \in validCapabilities
+            /\ c \notin everRevokedCapabilities
+            /\ CapSlot(c) \in activeSlots
+            /\ capabilityGeneration[c] = generation[CapSlot(c)]
+            /\ f = owners[c]
+            /\ cell \in CapCells(c)
+
 NoUnauthorizedAccess == unauthorizedAccesses = 0
 
 NoOverlappingWriteRights ==

@@ -243,7 +243,15 @@ The two negative traces are recorded in `TLA01-CircularWait-ExpectedCounterexamp
 ### TLA-07 — Capabilities, regions and entity lifetime
 
 
-**Implementation status:** `model-drafted`. `K7PLMemoryCapabilities.tla`; finite slots, two generation values, capability-to-region ranges, revocation and restore. Profiles: `TLA07-CapabilityLifetime.cfg`, `TLA07-GenerationWrapControl.cfg`, `TLA07-StaleAccessControl.cfg`, `TLA07-RevocationRestoreControl.cfg`. The 41308633862 run failed parsing all four profiles in `ValidCapabilitiesMatchGeneration`; subsequent LET-binding corrections in commits `39924233` and `70a15318` await TLC validation. The fixed `CapCells` ranges are disjoint constants; no grant/split/merge/transfer operation changes the ownership/permission set. The current model does not prove rights preservation. The two-value generation domain is a counterexample device, not a production-width argument; G7 remains open.
+**Implementation status:** `model-drafted`. The finite profile uses one slot and two generations.
+`TransferCapability` changes the owner while `CapCells` fixes two disjoint ranges.
+`NoUnauthorizedAccess` checks the stale-access counter. `AuthorizedWrite` separately checks each
+enabled write against the current owner, range, active slot, generation and revocation history.
+The [differential check](../tools/modal/capability_transfer.ts) uses copies of the lifetime profile.
+It admits a write by a new owner and detects two guard mutations, one retaining the initial owner
+and one widening the range. The three negative profiles still target wrap, stale access and revival.
+Splitting, merging, concurrent aliases and production-width reuse remain open under G7.
+
 **Specification:** C3 `LeSystemeGradue`; C4 `EchelleDeLActeur` (arenas, regions, partitioned ranges, EntityRef); C4 `ModelesDeMemoire`; C2 capacity lemma.
 
 **Question.** Do allocation, transfer, revocation, deletion, slot reuse and restore preserve capability ownership and entity identity? First define who owns each region/range, how rights change, and how ReadCap/WriteCap ownership is represented. Constant disjoint cell sets alone cannot test preservation.
