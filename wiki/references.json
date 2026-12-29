@@ -2310,6 +2310,37 @@
    "urldate": "2025-05-15",
    "volume": "6"
   },
+  "brookesTheory1984": {
+   "date": "1984-07",
+   "doi": "10.1145/828.833",
+   "journaltitle": "Journal of the ACM",
+   "langid": "english",
+   "number": "3",
+   "pages": "560--599",
+   "persons": {
+    "author": [
+     {
+      "first": "S. D.",
+      "last": "Brookes",
+      "lineage": ""
+     },
+     {
+      "first": "C. A. R.",
+      "last": "Hoare",
+      "lineage": ""
+     },
+     {
+      "first": "A. W.",
+      "last": "Roscoe",
+      "lineage": ""
+     }
+    ]
+   },
+   "title": "A Theory of Communicating Sequential Processes",
+   "type": "article",
+   "url": "https://www.cs.ox.ac.uk/people/bill.roscoe/publications/4.pdf",
+   "volume": "31"
+  },
   "brownDevelopmentAPL2Syntax1985": {
    "date": "1985-01",
    "doi": "10.1147/rd.291.0037",
@@ -4098,6 +4129,29 @@
    "url": "https://dl.acm.org/doi/10.1145/960118.808372",
    "urldate": "2026-08-26",
    "volume": "13"
+  },
+  "fdrManual2010": {
+   "date": "2010-05-06",
+   "edition": "8",
+   "langid": "english",
+   "persons": {
+    "author": [
+     {
+      "first": "",
+      "last": "Formal Systems (Europe) Ltd",
+      "lineage": ""
+     },
+     {
+      "first": "",
+      "last": "Oxford University Computing Laboratory",
+      "lineage": ""
+     }
+    ]
+   },
+   "publisher": "Oxford University Computing Laboratory",
+   "title": "Failures-Divergence Refinement: FDR2 User Manual",
+   "type": "report",
+   "url": "https://www.cs.ox.ac.uk/projects/concurrency-tools/download/fdr2manual"
   },
   "felicissimoDefinitionalProofIrrelevance2025": {
    "date": "2025",
