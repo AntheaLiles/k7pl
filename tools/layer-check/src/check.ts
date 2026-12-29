@@ -25,6 +25,7 @@
 
 import type { Reading, Refusal } from "./kast.ts";
 import type { Unit } from "./units.ts";
+import { l3TextProblem } from "./l3_text.ts";
 
 const DECLARED =
   /(?:rejet[ée]*|refused)\s*:\s*((?:ERR-[A-Z]+-\d+(?:\s+at\s+line\s+\d+)?[\s,]*)+)/giu;
@@ -127,7 +128,8 @@ export function judge(
     if (row === undefined) return fail(`${r.code} has no row in annex A`);
     if (row !== r.message) return fail(`${r.code}: K emits "${r.message}", annex A says "${row}"`);
   }
-  return verdict;
+  const problem = l3TextProblem(unit.code);
+  return problem === undefined ? verdict : fail(problem);
 }
 
 /** Problems of the association between the codes K declares, annex A and the corpus. */

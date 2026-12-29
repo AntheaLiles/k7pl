@@ -87,7 +87,8 @@ Dans un motif d'expression régulière, ces caractères appartiennent aux donné
 L'échappement du texte source et l'interprétation du motif relèvent de deux lectures distinctes.
 Dans un texte brut, les séquences `%28` et `%29` représentent ces deux caractères après décodage.
 Les règles lexicales actuelles acceptent aussi des parenthèses non échappées dans une chaîne.
-Le contrôle de cette restriction sur les chaînes de couche 3 reste à intégrer aux lecteurs.
+Le contrôle des exemples dans `tools/layer-check` vérifie séparément cette restriction de couche 3.
+Son intégration aux lecteurs eux-mêmes reste ouverte.
 
 Des neuf manières de placer une paire de délimiteurs dans une autre, cette grammaire en admet six. Les trois autres s'y
 ajoutent comme les productions qui lui manquent ({num "lst:inclusions-refusees"}[]) : tout texte bien parenthésé se lit
