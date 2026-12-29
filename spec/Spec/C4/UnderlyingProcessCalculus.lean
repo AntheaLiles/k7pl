@@ -234,6 +234,20 @@ L'équivalence forte de la définition 10 exige la bisimilarité après toute su
 Cet exemple distingue donc deux relations dans le calcul avec somme.
 Pour K7PL, le critère de renommage demande de préciser quelles identifications la traduction doit respecter.
 
+Chez Parrow et Victor {cite "parrowFusion1998"}[], la _fusion_ identifie des noms dans la portée concernée.
+Elle se distingue de la fusion de programmes qui élimine une structure intermédiaire.
+L'entrée et la sortie sont symétriques. Seule la délimitation de portée lie des noms.
+Chez Laneve et Victor {cite "laneveSolos2003"}[], une entrée portant deux fois $`x` rencontre une sortie portant $`y,z`.
+Les portées lient $`x` et $`y`. Les équations $`x=y` et $`x=z` propagent $`z` dans le reste du terme sous ces portées.
+Si $`x` n'apparaît pas libre dans ce reste, y remplacer $`y` seul a le même effet.
+
+L'hyperéquivalence forte exige une bisimulation stable par substitution {cite "victorHyperequivalence1998"}[].
+Considérons une garde $`[a=b]` devant une entrée et une sortie parallèles de même objet sur un canal privé frais.
+Tant que les noms diffèrent, la garde bloque. Une permutation les garde distincts.
+Une substitution qui les identifie ouvre la garde et permet une communication interne.
+Le processus inactif ne peut répondre à ce pas. Le test écarte ici l'hyperéquivalence forte avec l'inaction.
+Le sort de ce pas en observation faible reste à examiner.
+
 Pour {num "def:lts-k7pl"}[], assimiler $`\mathsf{int}` à un silence exige de préciser ce que le profil observe.
 Le regroupement des pas peut produire une infinité de successeurs pour une même observation.
 Pour les noms mobiles, Parrow et ses coauteurs traitent les actions liantes et les conjonctions à support fini

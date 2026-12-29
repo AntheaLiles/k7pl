@@ -400,12 +400,13 @@ TLC detects a retained right and an out-of-range write. Dynamic partitioning rem
 
 ### Fusion calculus — useful contrast
 
-_Review, lines 417–429._ The [session relation](../spec/Spec/C4/MetalanguageSortSystem.lean) indexes corresponding names.
-Test a substitution identifying two names with incompatible usage rights. Check whether the relation
-survives identification and whether the same observation survives in the fusion model.
+_Review, lines 417–429._ [Name fusion](calculi-specification-evidence.md#name-fusion) separates a scope binder from input.
+[Lean](../proofs/Metatheory/FusionCatalyst.lean) checks the published substitution on free occurrences.
+A guard separates permutations from substitutions. A common quotient can still conflate linear rights.
+Neither the session relation nor its preservation is inferred from this diagnostic.
 
-- [ ] Distinguish Parrow–Victor name fusion from generic fusion; state whether global identification is incompatible with locality/linearity.
-- [ ] **Required demonstration:** small example comparing a single binder/global fusion with K7PL channels, to evaluate concretely substitution-closed hyper-equivalence against the session logical relation indexed by name correspondence.
+- [x] Distinguish Parrow–Victor name fusion from generic fusion; state whether global identification is incompatible with locality/linearity.
+- [x] **Required demonstration:** small example comparing a single binder/global fusion with K7PL channels, to evaluate concretely substitution-closed hyper-equivalence against the session logical relation indexed by name correspondence.
 
 ### ρ-calculi — four homonyms, out of scope
 

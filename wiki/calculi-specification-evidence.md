@@ -505,6 +505,17 @@ allows all continuations. A new implementation divergence before that boundary f
 These original actor profiles have no termination event, fairness or deadlines. The tests execute a local
 comparison, without invoking FDR. They do not model general K7PL mailbox selection or establish adequacy.
 
+## Catalyst substitution
+
+[Laneve and Victor, §2.2, Table 1 and the catalyst example](https://user.it.uu.se/~victor/tr/solos-final.pdf#page=6)
+pair tuples `xx` and `yz`. The two scopes bind x and y. With z free and distinct, the least equivalence
+containing x=y and x=z identifies all three. The substitution takes x and y to z and fixes every other name.
+[Lean, FusionCatalyst.catalyst](../proofs/Metatheory/FusionCatalyst.lean) checks agreement in both directions,
+the exact domain, avoidance of the bound names and the residual equality on any list of free occurrences.
+If x is fresh for the residual, replacing y alone has the same effect there. An occurrence of x would separate
+the two substitutions. This transcribes the name calculation only. Reduction modulo scope extrusion, capture
+avoidance under binders, session ownership and behavioural equivalence remain separate obligations.
+
 ## Spatial boundaries
 
 Cardelli and Gordon, *Anytime, Anywhere*, §3.2 give satisfaction for void, location and composition.
@@ -534,6 +545,33 @@ the same path refutes the auxiliary denial of a recipient write. This witnesses 
 without fairness or eventual write. No extra registered profile or change to the expected negative controls.
 The extension to mobile nested arenas, partition and recombination with in-flight aliases remains
 à surveiller dans la littérature. The memory hypotheses H1 to H3 stay open.
+
+## Name fusion
+
+[Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
+binding. The [catalyst substitution](#catalyst-substitution) records the propagation through a residual.
+[Victor](https://user.it.uu.se/~victor/tr/symhyper.shtml) distinguishes strong and weak hyperequivalence.
+The following examples are K7PL comparisons. They test one necessary strong condition and the name index
+of the [session relation](../spec/Spec/C4/MetalanguageSortSystem.lean), without implementing a bisimulation solver.
+
+[The finite probe](../tools/ci-controller/tests/name_fusion_test.ts) compares inaction with
+`(u)([a=b]u z | [a=b]output(u,z))`. Both offers use the same guard. The subject u stays private and
+fresh outside the substitution domain and range. Equal payloads induce the identity substitution in
+[Laneve and Victor, §2.2](https://user.it.uu.se/~victor/tr/solos-final.pdf#page=6).
+Of 27 endomaps of a,b,z, nine enable a private step, including the map taking a to b alone.
+None of the six permutations do. Inaction cannot match that step. This single witness refutes strong
+closure for this pair. It says nothing about a weak match or equivalence of K7PL terms.
+
+Starting from three corresponding pairs, the test independently enumerates the maps on each side.
+It counts distinct pairs and both images, then compares this result with equality of the two induced
+partitions. Exactly 153 of 729 pairs induce bijections on images. A one-sided collapse fails.
+A common collapse can retain the reaction test yet confuse link and ambient time at one level,
+or accumulate two unit demands against one linear permission. One demand in the same class removes
+only that arithmetic objection. These examples do not assert that a K7PL program can create the aliases.
+
+Keeping fresh pairs excludes collisions. Admitting quotient worlds would require a replacement for
+monotone world extension and a proof about scope, sort, exclusive use, continuations and journal equality.
+A transfer preserving all five under the K7PL observation policy remains à surveiller dans la littérature.
 
 ## Expansion order and demand
 
@@ -1139,7 +1177,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FusionCatalyst Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -1163,6 +1201,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.BinaryCut)
 (cd proofs && lake env leanchecker --fresh Metatheory.RoleProjection)
 (cd proofs && lake env leanchecker --fresh Metatheory.InitialRefusals)
+(cd proofs && lake env leanchecker --fresh Metatheory.FusionCatalyst)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -1193,6 +1232,7 @@ deno test tools/ci-controller/tests/binary_cut_test.ts
 deno test tools/ci-controller/tests/graded_sessions_test.ts
 deno test tools/ci-controller/tests/role_projection_test.ts
 deno test tools/ci-controller/tests/process_refinement_test.ts
+deno test tools/ci-controller/tests/name_fusion_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

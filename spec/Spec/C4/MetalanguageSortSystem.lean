@@ -493,6 +493,16 @@ comparaison des fils : deux processus sont $`\ell`-_comparables_ lorsque, pour c
 journaux $`J_k` de l'un et de l'autre sont comparables pour le préfixe (§{num "sec:g-sortes-fil"}[]) ; ils sont _égaux_
 quand les deux ont terminé.
 
+Une fusion de noms {cite "parrowFusion1998"}[] éprouve la bijection.
+Supposons deux paires $`(a,a')` et $`(b,b')` de noms distincts de part et d'autre.
+Identifier les noms à gauche seulement donnerait deux images à un nom. À droite seulement, on perdrait l'injectivité.
+Identifier les noms des deux côtés donne une bijection entre classes, sans étendre la bijection initiale.
+Même à niveau égal, un maillon et un canal de temps ambiant n'ont pas la même sorte.
+Même à sorte égale, deux usages indépendants peuvent alors réclamer deux fois le même droit linéaire.
+Le remplacement peut aussi rendre un canal accessible à une continuation qui ne le connaissait pas.
+Conserver les noms distincts protège ces séparations mais exclut le test par identification.
+Passer aux classes demande de justifier la portée, les droits et la relation des continuations, puis le rejeu.
+
 ::::formula (label := "eq:relation-sessions-mondes") (kind := "formule")
 ```
 \begin{align*}

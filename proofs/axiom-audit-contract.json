@@ -1437,6 +1437,13 @@
       "role": "Brookes, Hoare and Roscoe (1984), Examples 2 to 4, Figure 2, initial observations only."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.FusionCatalyst.catalyst",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Laneve and Victor (2003), section 2.2, Table 1 and catalyst example, substitution on free occurrences only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"
