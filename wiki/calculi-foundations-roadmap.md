@@ -283,14 +283,13 @@ A bounded publication check leaves freshness, eventual completion and durable re
 
 ### Datalog and deductive fixed-point calculus — direct neighbour
 
-_Review, lines 247–259._ [Case III](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) is descriptive.
-[CallGraph](../proofs/Metatheory/CallGraph.lean) proves positive reachability and a delta identity.
-[The executable comparison](calculi-specification-evidence.md#finite-call-graph-experiment) checks the finite fixtures.
-Add a negative dependency between strata and two derivations of the same fact.
-Report distinct facts, derivations and solver cost separately.
+_Review, lines 247–259._ [Strata and provenance](calculi-specification-evidence.md#strata-and-provenance) extends the
+[positive comparison](calculi-specification-evidence.md#finite-call-graph-experiment) with a negative dependency.
+[Case III](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) remains descriptive.
+The [integration study](https://github.com/AntheaLiles/k7pl/pull/353) owns the language interface and recovery policy.
 
-- [ ] Anchor Case Study III in Datalog; situate monotone fix, semi-naïve evaluation, stratified negation (Apt–Blair–Walker) and semiring provenance.
-- [ ] **Required demonstration:** minimal deductive engine, naïve/semi-naïve comparison, stratified case and provenance count compared with solver budget.
+- [x] Anchor Case Study III in Datalog; situate monotone fix, semi-naïve evaluation, stratified negation (Apt–Blair–Walker) and semiring provenance.
+- [x] **Required demonstration:** minimal deductive engine, naïve/semi-naïve comparison, stratified case and provenance count compared with solver budget.
 
 ### Refinement calculus — direct neighbour
 

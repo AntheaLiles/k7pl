@@ -179,7 +179,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L6 — object contrast | [Rows, receivers and lenses](calculi-specification-evidence.md#fields-and-receivers) | Documented exclusion. Composition on total lenses does not prove a frame law or fusion. |
 | L6 — indexed grades | [Traversal and erased contexts](calculi-specification-evidence.md#indexed-traversal) | Arithmetic and one finite instance. No general substitution or erasure transfer. |
 | L6 — destinations | [Scope ages and slot obligations](calculi-specification-evidence.md#destination-obligations) | Two-hole experiment. Keep H1, completion, rank preservation, replay and constant-time publication open. |
-| L6 — case study III | Positive query proved and tested | Finite reachability and semi-naïve deltas. Real workloads, grade conversion and richer rules remain open. |
+| L6 — case study III | [Stratification and path counts](calculi-specification-evidence.md#strata-and-provenance) | Finite signed graph theorem and bounded comparison. Grade conversion, recovery and hardware costs remain open. |
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), canonical notices and generated SpecBib checked separately. |
 
 Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.

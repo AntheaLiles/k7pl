@@ -45,6 +45,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Foster et al., p. 13](https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf#page=13) | Composition laws from Lemmas 4.3–4.4 for total lenses on existing sources. No creation or continuity. | [LensComposition.getPut and putGet](../proofs/Metatheory/LensComposition.lean) |
 | [Kura et al., p. 5](https://arxiv.org/pdf/2601.14846#page=5) | Tick bound at termination and after a step. No finite global constant suffices. | [IndexedCost.done, advance and no_uniform_bound](../proofs/Metatheory/IndexedCost.lean) |
 | [Bagrel and Spiwack, Fig. 4](https://arxiv.org/pdf/2503.07489#page=10) | Four instances of age and multiplicity operations. No type safety transfer. | [DestinationModes](../proofs/Metatheory/DestinationModes.lean) |
+| [Apt, Blair and Walker, Lemma 1, pp. 97–98](https://ir.cwi.nl/pub/10404/10404D.pdf#page=9) | Natural levels exist exactly when no negative edge has a return path. Finite dependency graph. | [Stratification.criterion](../proofs/Metatheory/Stratification.lean) |
 | [Pédrot and Tabareau, §2.1, Theorem 1](https://www.xn--pdrot-bsa.fr/articles/dcbpv.pdf#page=3) | Boolean inconsistency argument. Conversion as equality, open inhabitation abstract. Assumes formation of the Leibniz motive and a separating predicate. No instantiation of the three premises for K7PL. | [FireTriangle.inconsistent](../proofs/Metatheory/FireTriangle.lean) |
 | [Hennessy and Milner, §2 and Appendix A, pp. 155–156](https://www.scss.tcd.ie/matthew.hennessy/pubs/old/HMjacm85.pdf), Thm 2.1 | Finite images for each state and label. The intersection of all finite approximants is the greatest solution of the two-sided matching equation. | [HennessyMilner.greatest](../proofs/Metatheory/HennessyMilner.lean) |
 | Same source, Thm 2.2 and its depth-indexed intermediate result | Finitary formulas with truth, negation, conjunction and diamond. No assumption of finitely many labels or states. No fixed points in the syntax. | [HennessyMilner.bounded and HennessyMilner.characterization](../proofs/Metatheory/HennessyMilner.lean) |
@@ -309,6 +310,31 @@ The test scans the cells. It provides no constant-time bound or simulation of an
 A rank chain can leave a hole open. Once-only local writes can still form a cycle.
 [C4](../spec/Spec/C4/MemoryModels.lean) compares atomic publication with replay of an old snapshot.
 A transfer preserving allocation identity, strict grades and the whole journal remains à surveiller dans la littérature.
+
+## Strata and provenance
+
+[C2](../spec/Spec/C2/AdjunctionsAndEnrichment.lean) retains the compiler stratification decision.
+For each finite predicate, the number of reachable predicates including itself is constant within its component.
+A negative edge without a return path strictly reduces this number. Equal numbers on unrelated components are harmless.
+The [Lean criterion](../proofs/Metatheory/Stratification.lean) implements the component numbering of Lemma 1.
+The compiler still needs a faithful dependency graph. This does not prove termination of arbitrary strata.
+
+The [reference solver](../tools/case-study-iii/strata.ts) enumerates level vectors on at most six predicates.
+For n predicates, n levels suffice by compressing distinct assigned levels in increasing order.
+A second procedure returns a concrete negative cycle. The [tests](../tools/ci-controller/tests/strata_test.ts)
+compare the two on all 256 signed graphs on two predicates, including both signs on one pair.
+A negative self-edge fails. Exhausting a budget before a verdict returns unknown and publishes no facts.
+The unit is one candidate assignment, not a K7PL solver certificate, an SMT call or elapsed time.
+
+Use [the diamond](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) from the integration study.
+Both modes count 4 initial edges, 1 new fact and 0 more. Naïve scans 9 rows and tries 4 joins.
+Delta scans 5 and tries 2. Insertion and deletion recompute snapshots from scratch.
+Enumerate positive edge products separately, through length four on five acyclic vertices.
+With a direct edge, all Boolean facts are present initially but two additional derivations remain.
+On a self-loop the count increases through all eight tested depths.
+[Green et al., §5](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf) address infinite sums.
+No annotation is assigned to negation. A cost transfer covering negative updates, cyclic provenance
+and physical column access remains à surveiller dans la littérature.
 
 ## Expansion order and demand
 
@@ -764,7 +790,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | C3 `Slice`/`Par` and C4 `thm:surete_spatiale`, fractional permissions and splitting | [Bornat et al.](https://www.eis.mdx.ac.uk/staffpages/r_bornat/papers/fractional_permissions.pdf) separate concurrent reads from exclusive mutation. | Relate unique root issuance, permission composition and historical write supports. Existing snapshots are experiments. |
 | C4 labels and C6 modal tests | Hennessy and Milner require finite images per observation. | Check this for each observation, particularly if it hides fresh names or groups internal steps. A finite set of rules does not bound the number of distinct successors. Watch for a nominal treatment compatible with occurrence identity. |
 | C6 modal transport, alternation and fairness | Wilke and Lamport above treat different models. | A transition-to-state interpretation that preserves the selected properties, action identity and fair paths despite silent steps. |
-| C7 `thm:terminaison_strates`, stratification and semi-naïve evaluation | [Apt, Blair and Walker](https://ir.cwi.nl/pub/10404/10404D.pdf) treat stratified programs. | Connect their model to layer 3 finite height, layer 2 requests and layer 1 disjoint column access. |
+| C2 `thm:terminaison_strates` and C7 stratification experiment | [Apt, Blair and Walker](https://ir.cwi.nl/pub/10404/10404D.pdf) treat stratified programs. | Connect their model to layer 3 finite height, layer 2 requests and layer 1 disjoint column access. |
 
 ## Sort obligations
 
@@ -913,7 +939,7 @@ Counts include the final stability check. Each run reserves 9216 bytes for two 3
 Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
 
 ```sh
-(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
+(cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.OperationalCorrespondence)
 (cd proofs && lake env leanchecker --fresh Metatheory.DivergenceWitness)
 (cd proofs && lake env leanchecker --fresh Metatheory.FullAbstraction)
@@ -930,6 +956,7 @@ Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, wi
 (cd proofs && lake env leanchecker --fresh Metatheory.LensComposition)
 (cd proofs && lake env leanchecker --fresh Metatheory.IndexedCost)
 (cd proofs && lake env leanchecker --fresh Metatheory.DestinationModes)
+(cd proofs && lake env leanchecker --fresh Metatheory.Stratification)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
@@ -952,6 +979,7 @@ deno test tools/ci-controller/tests/cartesian_machine_test.ts
 deno test tools/ci-controller/tests/graded_rows_test.ts
 deno test tools/ci-controller/tests/indexed_grade_test.ts
 deno test tools/ci-controller/tests/destination_fill_test.ts
+deno test tools/ci-controller/tests/strata_test.ts
 deno test tools/ci-controller/tests/expansion_order_test.ts
 deno test tools/ci-controller/tests/scope_transport_test.ts
 deno test tools/ci-controller/tests/graded_resumption_test.ts

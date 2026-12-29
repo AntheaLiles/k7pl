@@ -72,8 +72,8 @@ The deadlock-freedom theorem depends on a simulation (Sim) between the static de
 
 [C4/SystemScale.lean, lines 700–719](https://github.com/AntheaLiles/k7pl/blob/cc2898acf6fb0fb32cf34cd67bbdf67138f95880/spec/Spec/C4/SystemScale.lean#L700-L719) classifies Datalog extension as out of scope.
 
-The positive query now has synthetic operation counts. The engine is a design target.
-Syntax, stratification, grades and native performance are still open.
+The [comparison](calculi-specification-evidence.md#strata-and-provenance) now includes negative dependencies and path counts.
+Syntax, compiler extraction of dependencies, grade transport and native performance remain open.
 
 ### 2.7 Layer-3 parallel safety is a design target, not an established result
 
