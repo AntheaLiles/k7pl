@@ -180,6 +180,14 @@ Ce calcul de référence ne donne pas une règle de réduction pour les jonction
 
 Le calcul des systèmes communicants de Milner (CCS) {cite "milnerCalculusCommunicatingSystems1980"}[]
 permet de distinguer observation et congruence. Le raccord de ses synchronisations aux pas de K7PL reste ouvert.
+
+En CCS, restreindre $`h` bloque une action isolée sur $`h` ou son complément.
+Dans $`h.a.0`, cette restriction empêche d'atteindre $`a`.
+En parallèle avec $`\overline h.0`, la synchronisation interne reste possible sous la restriction.
+Dans le calcul des processus mobiles {cite "milnerCalculusMobileProcessesI1992"}[], la restriction lie un nom.
+Sa portée peut s'étendre lors de la transmission du nom privé sur un canal public.
+En CSP, masquer $`h` rend interne l'événement autorisé {cite "fdrManual2010"}[].
+Sur la séquence isolée, cette opération laisse donc $`a` accessible.
 Park emploie la bisimulation pour comparer des expressions régulières par leurs dérivées
 {cite "parkConcurrencyAutomata1981"}[]. Le choix des observations détermine ce que la comparaison préserve.
 

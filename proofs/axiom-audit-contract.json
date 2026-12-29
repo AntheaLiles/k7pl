@@ -1432,6 +1432,11 @@
       "role": "Honda, Yoshida and Carbone (2008), Definition 4.1 and the coherence examples following Theorem 4.3."
     },
     {
+      "name": "K7PL.Proofs.Metatheory.InitialRefusals.figure_two",
+      "axioms": [],
+      "role": "Brookes, Hoare and Roscoe (1984), Examples 2 to 4, Figure 2, initial observations only."
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
       "axioms": [
         "propext"

@@ -35,6 +35,7 @@ import Metatheory.StringDiagrams
 import Metatheory.SortedNames
 import Metatheory.BinaryCut
 import Metatheory.RoleProjection
+import Metatheory.InitialRefusals
 import Metatheory.SessionDuality
 import Metatheory.SessionMacros
 import Metatheory.HennessyMilner
