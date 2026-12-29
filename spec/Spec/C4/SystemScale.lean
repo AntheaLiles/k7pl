@@ -303,21 +303,16 @@ Pour une règle positive qui prolonge chaque chemin par une arête, l'évaluatio
 La différence est ici une différence ensembliste. Un ordre quelconque ne fournit pas une opération
 de différence. L'appartenance est booléenne et se distingue du semi-anneau d'usage $`\mathcal{R}`.
 
-Cette restriction répond en outre à une question que le chapitre 6 aurait rencontrée sans elle : comment un compilateur
-constate-t-il qu'une obligation est indécidable _avant_ de tenter de la décharger. Il ne le constate pas, et il ne le
-peut pas : décider si une obligation est décidable est lui-même indécidable en général. Ce qui vaut est ce que fait
-cette section : restreindre le _langage des obligations_, de sorte qu'une obligation indécidable ne soit pas rejetée
-mais _inexprimable_. C'est la garantie par inexpressibilité du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]),
-appliquée ici au langage des obligations, et elle a le bénéfice qui lui est propre : rendre inexprimable plutôt
-qu'interdire retire une liste de cas à tenir à jour.
+Dans le cas III, le choix du domaine fini et des règles positives donne un critère d'admission vérifiable.
+Une négation sur un résultat stabilisé demande en outre une dépendance stricte entre les strates.
+Les prédicats numériques sur des entiers non bornés changent le problème.
 
-Une frontière doit en revanche être fixée, et elle est stricte. Un tel moteur augmenté d'arithmétique entière et de
-négation stratifiée serait _indécidable_. La décidabilité ne revient qu'en restreignant les prédicats numériques à des
-bornes maximales ou minimales et sous une condition de linéarité limitant la multiplication, et la complexité ne retombe
-aux bornes usuelles (polynomiale en la taille des données) que sous une exigence supplémentaire de stabilité
-{cite "kaminskiComplexityExpressivePower2022"}[]. Une extension déductive de K7PL se tiendrait donc sous ces trois
-restrictions, ou renoncerait à l'arithmétique : hors d'elles, ce n'est pas la prédictibilité que le langage perdrait,
-c'est la décidabilité.
+Kaminski et ses coauteurs établissent l'indécidabilité de la déduction d'un fait pour un fragment positif
+avec addition sur les entiers (théorème 2.2) {cite "kaminskiComplexityExpressivePower2022"}[].
+Leur théorème 6.12 donne pour les programmes _limit-linear_ stables une complexité complète pour P
+en fonction des données et complète pour EXP quand le programme varie aussi.
+Ces hypothèses donnent une voie à étudier. Elles ne caractérisent pas tous les fragments décidables.
+K7PL peut aussi comparer un domaine numérique fini, qui exige de préciser le traitement des dépassements.
 
 Deux résultats éclairent le coût de la restriction aux graphes acycliques.
 Horne établit l'absence de blocage pour les réseaux compatibles au sens multipartite et exempts de courses

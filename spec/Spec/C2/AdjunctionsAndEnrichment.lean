@@ -414,6 +414,12 @@ de l'absence d'un fait (la négation stratifiée du chapitre 7 (§{num "sec:c7-e
 et le point fixe qui la contiendrait ne relèverait pas de cet énoncé. Elle est nommée ici, où elle borne le théorème,
 plutôt que cinq chapitres plus loin, où elle ne ferait que le constater.
 
+Apt, Blair et Walker orientent les dépendances du prédicat défini vers chaque prédicat lu
+{cite "aptDeclarative1988"}[].
+Sur un graphe fini, une stratification existe exactement quand aucun cycle ne comporte d'arête négative.
+Une dépendance positive autorise le même niveau. Une négative exige un niveau strictement inférieur.
+Le critère porte sur le graphe fourni. Extraire toutes les dépendances des règles reste une obligation de compilation.
+
 Le remède connu est la stratification, que la littérature des bases de données décrit comme la clôture par composition
 des programmes qui ne nient que des relations données en entrée {cite "abiteboulFoundationsDatabases1995"}[]. Une
 relation niée y est fixée avant la récursion qui la lit ; une fois remplacée, avec son complément, par une constante, la

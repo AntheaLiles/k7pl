@@ -653,10 +653,10 @@ la présence d'un canal de temps ne prouve ni la conservation de l'ordre causal,
 comportements supplémentaires de la cible. Une stratégie déterministe qui sélectionne une exécution
 cible particulière demanderait de justifier aussi ce choix.
 
-Ce qui reste hors du périmètre y reste _par construction_ et non par défaut : la traduction n'emporte ni les grades ni
-les raffinements, et c'est cet oubli qui fait d'elle un système de raffinement plutôt qu'une simple traduction. Un
-interpréteur fidèle ne dira donc rien de ce qu'une discipline de ressource garantit – il n'a pas à le dire, ces
-garanties étant établies avant l'exécution et effacées à la Phase 10.
+La traduction oublie les grades et les raffinements. Pour en faire le foncteur du chapitre 2,
+la traduction doit préserver les identités et la composition des dérivations.
+L'effacement exige aussi de montrer que les garanties statiques subsistent dans les comportements observables.
+Ce trajet va du terme typé au processus. Contrôler une réalisation demande de remonter de ses exécutions au modèle.
 :::
 
 :::note

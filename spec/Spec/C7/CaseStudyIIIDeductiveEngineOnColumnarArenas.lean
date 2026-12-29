@@ -76,7 +76,23 @@ ci-dessus concerne uniquement les ensembles de faits positifs, sans multiplicit�
 provenance. Une représentation plus riche demanderait son propre ordre et son propre argument de
 terminaison.
 
-La distance est ainsi parcourue entre quatre postulats et un programme qui s'exécute : d'un jugement unique à la
-catégorie qui l'interprète, au système de types qui en tire ses conséquences, aux automates qui l'exécutent, à la
-syntaxe qui le rend écrivible, au pipeline qui le vérifie, aux cas d'usage qui l'éprouvent. Les annexes n'ajoutent
-aucune construction : elles ne sont que les références de détail convoquées sans être développées au fil du texte.
+_Comparaison stratifiée._ Déclarons cinq sommets $`a,b,c,d,e` et les arêtes $`ab,ac,bd,cd`.
+Après fermeture, une seconde strate retient les sommets déclarés qui restent inaccessibles depuis $`a`.
+Elle donne $`\{a,e\}`. Choisir les seules extrémités des arêtes comme univers ferait perdre le sommet isolé $`e`.
+Ajouter $`de` retire $`e` du complément. Chaque strate converge mais ce résultat décroît quand l'entrée croît.
+
+Pour les faits positifs, la provenance additionne les dérivations et multiplie les annotations des prémisses
+{cite "greenProvenance2007"}[].
+Le fait $`(a,d)` porte le polynôme $`x_{ab}x_{bd}+x_{ac}x_{cd}`. À poids unitaires, il compte deux chemins.
+Retirer $`bd` laisse un chemin et le même fait. Une boucle peut donner une infinité de dérivations pour un seul fait.
+La stabilité des ensembles ne justifie donc aucun arrêt du calcul des multiplicités.
+
+Le solveur expérimental compte les affectations de niveaux essayées pour les arêtes, les sommets,
+l'accessibilité et le complément, dans cet ordre. Il essaie les niveaux de zéro à trois par ordre lexicographique.
+Le quadruplet $`(0,0,0,0)` échoue sur la négation. Le suivant $`(0,0,0,1)` convient.
+Ajouter l'arête $`ad` porte la multiplicité à trois sans modifier les deux essais de stratification.
+Épuiser le budget après un essai laisse la question ouverte. Ce coût dépend de la procédure de recherche.
+
+Ces essais portent sur la requête de couche 3. La couche 2 doit publier des résultats par version cohérente.
+La couche 1 doit préserver la séparation des colonnes et des plages de lecture pendant le calcul.
+La syntaxe du moteur, son implantation native et la mesure de ses performances restent ouvertes.

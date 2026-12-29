@@ -24,6 +24,17 @@ tag := "c2-le-systeme-de-raffinement"
 Le projet est de réunir l'effacement, la non-interférence et la précision autour d'un même foncteur.
 Leurs prémisses diffèrent. On distingue la construction commune des lois propres à chaque lecture.
 
+_Trois emplois du raffinement._ Le premier relie les dérivations typées aux termes sous-jacents.
+Le deuxième concerne les informations que la traduction vers les processus oublie.
+Le troisième compare les comportements d'une réalisation à ceux que son modèle autorise.
+
+Back étudie les transformations qui préservent la correction {cite "backCorrectRefinement1981"}[].
+Morgan développe un programme par étapes à partir de sa spécification {cite "morganSpecifications1994"}[].
+K7PL peut comparer chaque passe sous un contrat commun, au prix d'une preuve de composition.
+Comparer directement la réalisation au modèle reporte la preuve sur le trajet entier.
+Les deux voies exigent de préciser les observations et les hypothèses de progrès.
+Une inclusion de comportements ne donne à elle seule ni réflexion des observations ni pleine abstraction.
+
 Le cadre est celui des systèmes de raffinement de types {cite "melliesFunctorsAreType2015"}[]. On y part d'un foncteur
 $`p : \mathcal{D} \to \mathcal{T}`, où $`\mathcal{T}` est une catégorie de _termes sous-jacents_ et $`\mathcal{D}` une
 catégorie de _dérivations_ au-dessus d'eux. Les objets de $`\mathcal{D}` que $`p` envoie sur un même objet de
