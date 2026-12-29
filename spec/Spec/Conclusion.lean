@@ -45,14 +45,18 @@ acquisition-libération et sa portée d'une machine ; les trois critères de ter
 l'implication linéaire. C'est sur eux que portent les définitions normatives des chapitres, et c'est à eux que les
 objets construits ensuite se raccordent.
 
-Sont construits, sans être éprouvés, l'extension déductive et son opérateur de point fixe, les modalités temporelles et
-le débit qu'elles expriment, l'axe de confidentialité et sa modalité graduée, la déclassification par échappatoires
-nommées, le métalangage et la traduction vers lui. Le jeu de règles de typage est complet pour les constructeurs du
-noyau (§{num "sec:g-regles"}[]) : ce qui reste à établir n'en est plus l'existence mais les propriétés (la préservation,
-la cohérence de la subsomption, la complétude des refus), énoncées avec leurs obligations aux lieux où elles sont
-posées. La traduction vers le métalangage appelle une réserve propre : correcte pour les termes, elle ne reflète pas la
-discipline d'ordre des zones (§{num "sec:c3-le-systeme-gradue"}[]), et toute propriété de la source dérivée d'elle
-demande à être revérifiée.
+L'extension déductive, les modalités temporelles, l'axe de confidentialité et la déclassification
+ont reçu des formulations dont les obligations figurent dans les chapitres correspondants.
+Le jeu de règles du chapitre 3 (§{num "sec:g-regles"}[]) vise tous les constructeurs du noyau.
+La matrice contrôle la présence des règles inventoriées. Le noyau effectif en formalise une partie.
+Établir la couverture demande de relier chaque constructeur à ses règles et chaque refus à ses prémisses.
+La préservation, la cohérence de la subsomption et la complétude des refus restent des objectifs distincts.
+
+La correction de la traduction des termes exige la préservation du typage
+({num "thm:traduction_metalangage"}[]) et la simulation des pas ({num "thm:simulation"}[]).
+Les deux énoncés ont une esquisse. La traduction ne reflète pas l'ordre des zones (§{num "sec:c3-le-systeme-gradue"}[]).
+Chaque résultat qui utilise cet ordre demande donc une justification à la source ou une traduction qui le conserve.
+La pleine abstraction demande en outre de préserver et de refléter l'équivalence pour les observations retenues.
 
 Restent nommés, sans être posés, les deux objets que l'introduction désignait : la loi distributive graduée entre les
 deux côtés de l'adjonction (§{num "sec:c1-de-la-loi-distributive"}[]) et la gradation indexée par les valeurs. Leur
@@ -62,16 +66,15 @@ retient le joint des grades de ses branches (§{num "sec:c3-le-systeme-gradue"}[
 des programmes corrects. Les dépendances sont connues dans les deux cas, et c'est ce qui distingue ce programme d'une
 dette : le document sait ce qu'il cherche, et chaque preuve ouverte nomme l'objet dont elle attend la construction.
 
-Ce que le document n'établit pas se dit avec la même netteté. Il ne comporte aucune mesure : ses garanties de
-performance sont des conséquences des propriétés du système de types, et les études de cas portent elles-mêmes la
-réserve qui vaut pour l'ouvrage entier, trois combinaisons de mécanismes ne prouvant pas qu'une combinatoire tienne
-partout (§{num "sec:c7-etude-de-cas-iii"}[]). Il ne décrit pas davantage une implémentation complète : le noyau effectif
-du chapitre 3, les définitions K du chapitre 5 et les modèles TLA+ du chapitre 4 sont des fragments outillés, tenus par
-le continuum de vérification du chapitre 6, non une chaîne menant d'un texte source à un programme exécuté.
+Les comparaisons du chapitre 4 comptent des opérations dans des modèles explicites.
+Aucune mesure sur matériel ne valide encore la performance native de ces profils.
+Les études de cas (§{num "sec:c7-etude-de-cas-iii"}[]) examinent des combinaisons particulières de mécanismes.
+Leur généralisation exige de justifier la composition des garanties.
+Le noyau effectif du chapitre 3, les définitions K du chapitre 5 et les modèles TLA+ du chapitre 4
+couvrent chacun un fragment. Le raccord de ces fragments à une exécution depuis le texte source reste à construire.
 
-L'exigence de rédaction posée au chapitre 1 vaut pour cette conclusion comme pour le reste : aucun statut n'y est
-annoncé au delà de l'état des définitions et des preuves. Le bilan tient alors en trois phrases. La performance et la
-sûreté ont reçu, dans la gradation, une expression commune dont les fondements sont arrêtés et le système de types
-construit. La résilience est construite dans ses mécanismes et reste la moins éprouvée des trois exigences. Et le
-programme qui demeure est nommé : deux objets, dont la construction fermerait les preuves que ce document laisse
-ouvertes en les nommant.
+La gradation donne une expression commune aux exigences de performance et de sûreté mémoire.
+L'isolation et le rejeu portent l'exigence de résilience. Leur validation demande de relier les modèles à l'exécution.
+La loi distributive et la gradation indexée lèveraient deux obstacles à cette validation.
+Même avec ces constructions, la preuve de traduction, la sûreté parallèle et la préservation des sessions
+gardent leurs propres obligations. Le déterminisme du rejeu exige aussi de justifier la complétude du journal.
