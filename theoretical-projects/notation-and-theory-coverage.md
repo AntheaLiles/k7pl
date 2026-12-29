@@ -9,14 +9,17 @@ SPDX-License-Identifier: CC-BY-4.0
 
 - [ ] Study replacing L1 braces with parentheses. Keep L3 square brackets and preserve the distinction
   between strict linear L1, productive affine L2 and pure terminating L3.
-- [ ] Reconcile the two readings of ordinary parentheses in [chapter 5](../spec/Spec/C5/UniversalSExpressions.lean)
-  with the [layer grammar](../lexicon/syntax/layers.k) and
-  [reading errors](../spec/Spec/AnnexA/ReadingAndDelimiters.lean).
-  Trace the earlier decision that rules out neutral parentheses.
+- [ ] Enforce the author's L3 constraint in every candidate. Only atoms and bracketed forms may occur
+  inside brackets. Reject syntactic parentheses even for pure calls. Allow parenthesis characters only
+  as escaped text data, for example in a regular expression. An escape never opens a layer.
+- [ ] Check [chapter 5](../spec/Spec/C5/UniversalSExpressions.lean), the [layer grammar](../lexicon/syntax/layers.k),
+  [string tokens](../lexicon/syntax/tokens.k) and [reading errors](../spec/Spec/AnnexA/ReadingAndDelimiters.lean).
+  Test escaped and unescaped text separately from the rejected nesting. Keep diagnostics distinct.
 - [ ] Compare an explicit layer marker in every L1 form with a layer inherited from the enclosing
   context. Test a marker only at layer changes as a third case. Specify how a standalone form starts.
 - [ ] Try the same empty, nested, quoted, generated and train forms under each reading. Cover all nine
-  parent/child layer pairs, including parentheses inside brackets. Distinguish grouping from a change of layer.
+  parent/child layer pairs, including rejection of parentheses inside brackets.
+  Distinguish grouping from a change of layer outside L3.
 - [ ] Compare ambiguity, error location, round-trip printing, readability and migration of existing sources.
   Return competing grammars, counterexamples and lost guarantees to the author before changing any reader.
 
