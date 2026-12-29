@@ -105,6 +105,16 @@ demande de préciser quelles écritures une lecture peut observer pendant la fou
 L'implantation doit respecter cette politique. La sûreté mémoire de P3 exige aussi que les accès
 portent sur des régions encore vivantes.
 
+Le modèle fini `K7PLMemoryCapabilities` distingue la région, fixe, du titulaire du droit, qui peut changer.
+Dans le profil `TLA07-CapabilityLifetime`, TLC vérifie `AuthorizedWrite` avant chaque écriture possible.
+La capacité doit rester valide, sans révocation passée, sur un emplacement actif de même génération.
+Seul le titulaire courant peut écrire dans les cellules de cette capacité.
+Le transfert autorise une écriture du destinataire sans déplacer la région.
+Sur une copie du modèle, conserver le droit du titulaire initial après transfert contredit l'invariant.
+Une autre copie échoue dès l'octroi si l'écriture peut viser la cellule voisine.
+Ce contrôle se limite à deux fibrilles et deux cellules disjointes sur un emplacement à deux générations.
+La préservation des droits au découpage puis à la réunion des régions reste ouverte.
+
 ::::proposition (label := "thm:introduction_unique") (level := "langage") (role := "proposition") (state := "under-review") (evidence := "proofsketch") (scope := "memory-safety")
 :::title
 loi unique d'introduction des ressources d'écriture
