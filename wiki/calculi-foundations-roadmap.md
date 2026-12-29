@@ -429,12 +429,12 @@ It needs a justification for each hidden class, including journal, contexts and 
 
 ### Bigraphs — useful contrast
 
-_Review, lines 459–471._ Start with one [system](../spec/Spec/C4/SystemScale.lean) reaction. Vary nesting while preserving links,
-then vary connectivity while preserving nesting. Exhibit the required relative pushout and the induced
-labels before claiming congruence. An architectural diagram alone cannot establish it.
+_Review, lines 459–471._ [Places, links and reaction labels](calculi-specification-evidence.md#places-links-and-reaction-labels)
+vary the parent and link of one deadline independently. A relative pushout in an additive context category
+gives the label for a restricted join. A second receiver separates the first pair. General matching stays open.
 
-- [ ] Situate place graphs/link graphs, RPOs and derived congruence; distinguish an interpretive framework from an execution foundation.
-- [ ] **Required demonstration:** example where RPO derives a rewriting equivalence, with explicit limits (concrete/abstract, matching).
+- [x] Situate place graphs/link graphs, RPOs and derived congruence; distinguish an interpretive framework from an execution foundation.
+- [x] **Required demonstration:** example where RPO derives a rewriting equivalence, with explicit limits (concrete/abstract, matching).
 
 ### Chemical Abstract Machine (CHAM) — direct neighbour
 
