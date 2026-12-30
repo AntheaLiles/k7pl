@@ -114,7 +114,8 @@ def test_historical_audit_is_pinned_and_current_integration_keeps_stage_c_open()
         # PR #352: compare channel uses and server activations. No rule or interface changed.
         # PR #352: distinguish the L3 delimiter rejection from its open typing correspondence.
         # Only the ERR-TOP-001 paragraph changed. No rule, interface or proof status changed.
-        "spec/Spec/C3/GradedSystem.lean": "cbd000812676232b6338fb9582e2058700660ca9",
+        # PR #352: compare multicast payloads. Stage C rules and statement metadata are unchanged.
+        "spec/Spec/C3/GradedSystem.lean": "9f8911d4df1022b41a0c7084b4290cb52dcb2820",
         "spec/Spec/C3/TypeGrammar.lean": "7799b142f784de0240af93a7d2a688a0cb276ba0",
         # PR #352: clarify the depth guarantee without changing Out, Cop or Sub.
         # PR #352: review existential opacity and the graded diagonal. No rule or header changed.
