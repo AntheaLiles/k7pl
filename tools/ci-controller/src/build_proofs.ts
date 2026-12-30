@@ -311,6 +311,18 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.ExplicitLoop.fails_preservation",
   "K7PL.Proofs.Metatheory.SilentProjection.edges",
   "K7PL.Proofs.Metatheory.SilentProjection.laws",
+  "K7PL.Proofs.Metatheory.Boudol.sendFresh",
+  "K7PL.Proofs.Metatheory.Boudol.move_iff",
+  "K7PL.Proofs.Metatheory.Boudol.hidden_iff",
+  "K7PL.Proofs.Metatheory.Boudol.class_completion",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_paths",
+  "K7PL.Proofs.Metatheory.Boudol.inert_step",
+  "K7PL.Proofs.Metatheory.Boudol.private_completion",
+  "K7PL.Proofs.Metatheory.ScopedForwarding.scoped_seq",
+  "K7PL.Proofs.Metatheory.ScopedForwarding.answers_seq",
+  "K7PL.Proofs.Metatheory.ScopedForwarding.delimitation",
+  "K7PL.Proofs.Metatheory.ScopedForwarding.bind_escape",
+  "K7PL.Proofs.Metatheory.ScopedForwarding.forwarded",
 ] as const;
 
 /**

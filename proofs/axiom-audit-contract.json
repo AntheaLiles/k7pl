@@ -1778,6 +1778,88 @@
       "name": "K7PL.Proofs.Metatheory.SilentProjection.laws",
       "axioms": [],
       "role": "Mendler and Lüttgen (2010), T1 to T3 instantiated with hidden elaboration and tick"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sendFresh",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Lemma 3: send a restricted name by scope extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.move_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek structural rule: reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.hidden_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek Definition 5: private reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: chosen handshake on congruence classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_paths",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Theorems 1-2 on process classes assuming first completion and commutation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.inert_step",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Observation 3 for weakened private communication with distinct payload"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: two private steps for a selected source reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.scoped_seq",
+      "axioms": [],
+      "role": "Bosman et al. section 3.1: sequencing a scoped operation preserves its body"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.answers_seq",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bosman et al. section 3.1: scoped sequencing in the ordered list interpretation of choose and once"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.delimitation",
+      "axioms": [],
+      "role": "Bosman et al. sections 2.2 and 3.1: two choices with and without a delimited continuation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.bind_escape",
+      "axioms": [],
+      "role": "Bosman et al. Figure 7: bind lets a choice escape the state suspension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.forwarded",
+      "axioms": [],
+      "role": "Bosman et al. Figure 8: generalized forwarding prunes the inner choice"
     }
   ]
 }
