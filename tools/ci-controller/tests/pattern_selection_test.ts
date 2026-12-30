@@ -172,6 +172,109 @@ function selectPair(box: Msg[], strategy: "first" | "minimum") {
   return { chosen, probes, comparisons };
 }
 
+// Same two clauses and stable occurrence order as selectPair. Both clauses
+// accept either tick payload. This index would be unsound for expiry guards.
+// Rebuild at every selection, counting touches independently of hash cost.
+function indexedMinimum(box: Msg[]) {
+  const ticks = new Map<number, Msg>();
+  const seen = new Set<number>();
+  let probes = 0, lookups = 0, replacements = 0;
+  let chosen: Hit | undefined;
+  for (const t of box) {
+    if (seen.has(t.id)) throw new Error("duplicate occurrence");
+    seen.add(t.id);
+    if (t.tag !== "tick") continue;
+    const prev = ticks.get(t.request);
+    lookups++;
+    if (!prev || t.id < prev.id) {
+      ticks.set(t.request, t);
+      replacements++;
+    }
+  }
+  for (const r of box) {
+    if (r.tag !== "result") continue;
+    lookups++;
+    const t = ticks.get(r.request);
+    if (!t) continue;
+    probes++;
+    const hit = join(partition[r.payload ? 0 : 1], r, t);
+    if (!hit) throw new Error("partition drift");
+    if (!chosen || r.id < chosen.ids[0]) chosen = hit;
+  }
+  return {
+    chosen,
+    probes,
+    lookups,
+    replacements,
+    visits: 2 * box.length,
+    keys: ticks.size,
+    identities: seen.size,
+  };
+}
+
+Deno.test("C4: cold index charges on misses, skew, late hits and crossed keys", () => {
+  for (const n of [1, 8, 32, 128]) {
+    const ids = Array.from({ length: n }, (_, i) => i);
+    for (const kind of ["miss", "hot", "last", "crossed"]) {
+      const box = [
+        ...ids.map((i) =>
+          result(n - 1 - i, kind === "hot" ? 0 : i, i === n - 1)
+        ),
+        ...ids.map((i) =>
+          tick(
+            2 * n - 1 - i,
+            kind === "hot"
+              ? 0
+              : kind === "crossed"
+              ? n - 1 - i
+              : kind === "last" && i === n - 1
+              ? i
+              : n + i,
+          )
+        ),
+      ];
+      const first = selectPair(box, "first");
+      const full = selectPair(box, "minimum");
+      const index = indexedMinimum(box);
+      assertEquals(index.chosen, full.chosen);
+      assertEquals(indexedMinimum(box.toReversed()).chosen, full.chosen);
+      assertEquals(full.probes, 8 * n * n);
+      assertEquals([
+        index.visits,
+        index.lookups,
+        index.replacements,
+        index.keys,
+        index.identities,
+      ], [4 * n, 2 * n, n, kind === "hot" ? 1 : n, 2 * n]);
+      assertEquals(index.probes, kind === "miss" ? 0 : kind === "last" ? 1 : n);
+      assertEquals(
+        first.probes,
+        kind === "miss"
+          ? 8 * n * n
+          : kind === "last"
+          ? 2 * n * n
+          : (n - 1) * 2 * n + n + 1,
+      );
+      if (index.chosen) {
+        const work = { validation: 0, filter: 0 };
+        const left = take(box, index.chosen, work)!;
+        assertEquals(left.length, 2 * n - 2);
+        assertEquals(work.filter, 2 * n);
+        assertEquals(work.validation, kind === "crossed" ? 2 * n + 1 : 3 * n);
+        assertEquals(first.chosen?.ids[1], kind === "last" ? n : 2 * n - 1);
+        assertEquals(index.chosen.ids[1], kind === "crossed" ? 2 * n - 1 : n);
+      } else assertEquals(first.chosen, undefined);
+    }
+  }
+  let rejected = false;
+  try {
+    indexedMinimum([result(3, 0), tick(3, 0)]);
+  } catch (e) {
+    rejected = e instanceof Error && e.message === "duplicate occurrence";
+  }
+  assert(rejected);
+});
+
 Deno.test("C4: count matching, selection and grouped removal separately", () => {
   const box = [result(2, 0), result(1, 0), tick(3, 0)];
   for (
@@ -220,6 +323,8 @@ Deno.test("C4: bounded search agrees with enumeration and the minimum survives r
     const expected =
       all.toSorted((a, b) => a.ids[0] - b.ids[0] || a.ids[1] - b.ids[1])[0];
     assertEquals(least.chosen, expected);
+    assertEquals(indexedMinimum(box).chosen, expected);
+    assertEquals(indexedMinimum(box.toReversed()).chosen, expected);
     assertEquals(selectPair(box.toReversed(), "minimum").chosen, expected);
     if (box.length === 4) return;
     for (const channel of [result, tick]) {

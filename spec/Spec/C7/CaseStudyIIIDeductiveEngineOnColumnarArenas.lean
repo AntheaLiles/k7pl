@@ -65,8 +65,10 @@ Cette représentation soulève une question de typage précise. Peut-on lire une
 en écrivant dans une plage disjointe, puis réunir les droits au tour suivant ? Il reste à typer ce
 protocole dans K7PL. Le besoin d'une conversion entre grades dépend de cette représentation.
 La borne sur les tours ne mesure ni les accès à l'index, ni la localité, ni le coût d'une conversion.
-Une expérience sur des graphes synthétiques peut compter les accès sans établir la latence du moteur
-sur une arène réelle.
+Une expérience sur le graphe des appels du vérificateur de la spécification compare deux représentations.
+La première suspend le droit d'écriture sur un intervalle. La seconde marque aussi chaque ligne.
+La révocation invalide toutes les vues avant la restitution du droit, même si les bornes restent identiques.
+Le coût observé compte les octets de métadonnées écrits. La latence native et le typage restent à établir.
 
 La cible complète associe le calcul terminant de chaque strate, le service productif des requêtes
 et la gestion linéaire des colonnes. La validation doit relier l'ordre des strates au graphe de dépendances,

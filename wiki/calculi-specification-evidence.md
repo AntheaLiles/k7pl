@@ -436,6 +436,32 @@ With keys 0, 1, 1 a plain two-name reaction admits both pairs, the keyed join on
 Two [selective receives](https://www.erlang.org/doc/system/expressions.html#receive) can instead hold the first
 result indefinitely. This models queue selection without timeout or rollback. No runtime or delegation policy follows.
 
+### Cold index versus scanning
+
+The [same experiment](../tools/ci-controller/tests/pattern_selection_test.ts) compares two
+implementations of the minimum pair policy. The original C4 comparison uses unique occurrence IDs,
+two exhaustive result clauses and no expiry guard. A fresh index keeps the least tick ID per key.
+For any result, replacing a matching tick by that minimum cannot increase the pair. Filtering by
+expiry after this replacement could lose the only eligible tick. Reject duplicate occurrence IDs.
+All 4,681 small queues and their reversals agree with enumeration under the declared partition.
+
+Run `deno test tools/ci-controller/tests/pattern_selection_test.ts`. Put n results before n ticks
+with IDs descending within each block. Only the last result has a true payload. Vary n over
+1, 8, 32 and 128. Count calls of the same predicate. The first-hit policy has a different contract.
+
+| Workload at n = 128 | First hit | Minimum scan | Minimum with index | Tick keys | Validation visits for minimum |
+|---|---:|---:|---:|---:|---:|
+| Disjoint keys | 131072 | 131072 | 0 | 128 | 0 |
+| Only the last pair matches | 32768 | 131072 | 1 | 128 | 384 |
+| One shared key | 32641 | 131072 | 128 | 1 | 384 |
+| One tick per result in reverse key order | 32641 | 131072 | 128 | 128 | 257 |
+
+Each indexed selection additionally visits 512 entries, checks 256 IDs for uniqueness, retains 256 IDs,
+looks up 256 keys and writes 128 tick entries. A successful removal filters another 256 positions.
+On the shared key the first hit consumes tick 255 and the minimum consumes 128. Fewer predicate calls
+do not establish lower latency, atomicity across rings or robustness to concurrent arrivals.
+No selection rule is adopted.
+
 ## Sorted substitution
 
 [Borgström et al., Def. 2.5, Ex. 2.6 and Thm. 2.11](https://arxiv.org/pdf/1510.01044#page=9)
@@ -1522,9 +1548,43 @@ Each cell gives naïve / delta. Views copy zero payload bytes. The two represent
 rounds, access counts and locality counts on all three-vertex graphs. The snapshot tests also check
 eight bytes per scanned pair and the largest copied range, including the empty graph.
 Run `deno run tools/case-study-iii/reachability.ts` to print the twelve rows.
-A copy is a representation cost, not a measured grade coercion. To measure that cost, specify the
-permission conversion at the freeze boundary and compare its implementation with the same access stream.
-This part of the measurement action remains open.
+### Access rights on a recorded call graph
+
+[Grade discipline](../spec/Spec/C3/GradedSystem.lean) separates exclusive writing and duplicable reading.
+The following original [TypeScript experiment](../tools/case-study-iii/reachability.ts) counts metadata
+traffic separately from copying. It converts the write domain of the paired columns to a temporary
+readable interval and its writable complement. The first implementation writes two 32-bit bounds at
+entry and clears them at release. The second additionally toggles a byte for each row in the interval.
+An empty scan borrows nothing. A shared token expires on release, even if the bounds recur.
+[Controls](../tools/ci-controller/tests/case_study_iii_test.ts) reject overlapping writes, out-of-range reads,
+foreign tokens and stale aliases. Both representations agree with the unguarded runs on all 512 small graphs.
+
+Run from the root with CPython 3.12.16 and Deno 2.9.8. The [extractor](../tools/case-study-iii/call_graph.ts)
+takes named calls between the checker and its check modules from an actual execution. It drops anonymous
+frames, module initialisers and external names. It merges calls with the same qualified spelling.
+This dynamic projection of the repository checker does not predict K7PL application call frequencies.
+
+```sh
+trace=$(mktemp)
+python3 -m trace --trackcalls scripts/check_spec.py > "$trace" &&
+deno run --allow-read="$trace" tools/case-study-iii/call_graph.ts "$trace"
+```
+
+The sorted graph digest was `616f1ccfe1fdf9fe818d2d1149d26932c926b94108a66b5e29787a197e49d778`.
+A changed checker or interpreter may change the graph. The 89 named vertices and 188 distinct edges
+gave 447 positive pairs. Seed and additions were 188, 174, 62, 19, 4 and 0. Independent graph searches
+verify each result. A locality pair spans consecutive index probes, including seed insertions.
+
+| Evaluation | Read checks | Join attempts | Adjacent pairs | Same row pairs | Metadata bytes written, bounds / tagged |
+|---|---:|---:|---:|---:|---:|
+| All facts | 1864 | 2109 | 374 | 1866 | 80 / 3808 |
+| Delta | 447 | 482 | 109 | 522 | 80 / 974 |
+
+Both issue 447 paired write checks, reserve 71,289 table bytes and copy zero payload bytes.
+The guards reserve another 8 or 7,929 bytes in typed arrays. Five loans write 80 bytes of bounds.
+Tagging adds two bytes per scanned pair. Counts exclude object storage, outgoing lists, runtime checks,
+cache effects and timing. Measuring this conversion does not establish a K7PL typing derivation,
+constant-time reclamation or safe concurrent borrowing.
 
 ## Verification by artifact
 
