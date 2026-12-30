@@ -797,6 +797,21 @@ the full semantics. Search for a formal reconciliation of Example 2 and the elec
 and a linear notification protocol without leftover messages (*à surveiller dans la littérature*).
 No scheduler, delivery discipline or change to the safety core is selected.
 
+## Reading shared notation
+
+Resolve the notation at its use site before comparing two results.
+
+| Where | Distinguishing question |
+|---|---|
+| [μ and Π](../spec/Spec/C1/GerminalAxiomatics.lean) | Does μ form an initial algebra, bind a modal variable, capture a continuation or bind protocol recursion? In a machine configuration it denotes arena state. Π forms a dependent product. π names a process calculus. |
+| [Substitution](../spec/Spec/C5/SpecialisedNotations.lean) | Does σ substitute terms, Σ form a dependent sum or ς bind a method receiver? |
+| [Patterns](../spec/Spec/C5/UniversalSExpressions.lean) | Which payload matches? Which messages must coexist? Which whole value does `@` retain? A capture grants no second use. |
+| [CSP and divergence](../spec/Spec/C4/ActorScale.lean) | CSP here denotes communicating processes, not constraint satisfaction. Which events become internal? An infinite λ reduction alone does not answer that question. |
+| [Restriction and hiding](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | Can an isolated action proceed? CCS restriction blocks it but permits synchronisation. π binds a private name whose scope may extend. CSP hiding internalises a permitted event. |
+| [Boundaries](../spec/Spec/C4/ActorScale.lean) | Does the boundary contain processes (mobile ambient), delimit allocations (arena) or concern rights available without transfer (ambient authority)? |
+| [Rates](../spec/Spec/C4/SystemScale.lean) and [time bounds](../spec/Spec/C6/VerificationAndTestStrategies.lean) | A PEPA rate has units of inverse time. A duration bounds elapsed time. The reciprocal of an exponential rate gives a mean, never a deadline. |
+| [Coordination](../spec/Spec/C4/SystemScale.lean) | Does a choreography describe interactions or an orchestrator direct them? Projecting a global type, a choreography or an execution yields a local type, participant code or visible events respectively. |
+
 ## Name fusion
 
 [Parrow and Victor](https://user.it.uu.se/~victor/tr/fusion.shtml) separate symmetric communication from
