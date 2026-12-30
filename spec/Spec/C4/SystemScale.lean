@@ -712,6 +712,10 @@ fini est le service répliqué $`n` fois sur un canal de la boîte ; la traducti
 grade $`\omega`. La reprise formelle de leurs énoncés sur cette définition unique reste à faire : c'est une réécriture,
 non une découverte.
 
+La bibliothèque d'anneaux de DPDK {cite "DPDK-RING"}[] décrit une file de capacité fixe en ordre d'arrivée.
+Elle distingue les modes à un ou plusieurs producteurs et consommateurs.
+Un retrait groupé dans une file ne garantit pas une jonction atomique entre plusieurs files.
+
 Le profil natif privilégie un anneau SPSC par couple (émetteur, boîte) et une file de jonction par acteur.
 L'unicité du producteur et du consommateur par anneau vise à éviter la concurrence sur chaque curseur.
 L'objectif est un retrait sans verrou ni comparaison et échange sur les extrémités.

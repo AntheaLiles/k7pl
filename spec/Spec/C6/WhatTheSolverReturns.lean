@@ -443,6 +443,15 @@ la passerelle du chapitre 4 : faire coexister du code sûr et du code étranger 
 La même famille de travaux porte les gestionnaires d'effets jusqu'à cette cible
 {cite "phipps-costinContinuingWebAssemblyEffect2023"}[], ce qui referme le second bout du même trajet.
 
+À la frontière avec le code étranger, deux garanties se distinguent.
+Sammler et ses coauteurs {cite "sammlerHighlevelBenefitsLowlevel2020"}[] étudient la sûreté du code de confiance
+en présence de code non fiable dans un compartiment isolé.
+Van Strydonck, Piessens et Devriese {cite "vanstrydonckLinearCapabilitiesFully2019"}[] établissent la pleine abstraction
+pour une source vérifiée en logique de séparation et une cible qui interdit de copier les capacités linéaires.
+Pour K7PL, préserver la sûreté demande de justifier le confinement des accès à l'arène.
+Préserver et refléter les équivalences contextuelles exige aussi de comparer les observations des deux langages.
+Une cible sans contrôle matériel de la copie demande de justifier autrement cette hypothèse.
+
 La seconde est une réserve sur le choix d'infrastructure, et elle vise ce document plutôt qu'un tiers. Écrire un
 dialecte de types linéaires pour une infrastructure dont le système de types est faible coûte cher, et ce n'est pas la
 seule voie disponible. Une représentation intermédiaire fondée sur le lambda-calcul et les types _dépendants_,

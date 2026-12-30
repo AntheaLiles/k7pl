@@ -315,6 +315,11 @@ Le porteur complet $`\mathcal{G}=\mathcal{R}\times\mathcal{M}\times\mathcal{L}\t
 hétérogène. L'ordre produit est défini composante par composante, mais les opérations et l'action d'un scalaire doivent
 être spécifiées séparément pour chaque facteur.
 
+Bianchini et ses coauteurs {cite "bianchiniMultiGradedFeatherweightJava2023"}[] combinent des grades hétérogènes
+au moyen d'homomorphismes entre algèbres de grades.
+Dans K7PL, la donnée du produit ne fournit pas de transport de l'usage rationnel vers le budget entier.
+La comparaison demande de préciser les opérations et l'ordre que chaque transport doit préserver.
+
 Cette précision devient indispensable pour la mise à l'échelle. Les règles du chapitre 3 écrivent $`r\cdot\Delta` comme
 si un grade complet était un scalaire. Or une action globale $`\mathcal{R}\times\mathcal{G}\to\mathcal{G}` n'est pas
 encore définie : l'usage admet des rationnels positifs tandis que le budget est porté par $`\mathbb{N}_\infty`. Une
