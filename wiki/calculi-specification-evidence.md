@@ -120,8 +120,15 @@ Compare [Eff](https://doi.org/10.1016/j.jlamp.2014.02.001) for first-class handl
 These choices concern values and effect interfaces. They do not specify journal order.
 [Scoped handlers](https://arxiv.org/pdf/2304.09697) separate two continuations and handle forwarding.
 [Hefty algebras](https://www.casperbp.dk/store/hefty-algebras.pdf) make elaboration modular.
-The former requires typing the relay and both continuations. The latter requires an interface and
-preservation under each elaboration. Their combination with a graded temporal bound remains open.
+[Bosman et al., §§2.2 and 3.1](https://arxiv.org/pdf/2304.09697#page=7) give the sequencing rule.
+The [typed tree transcription](../proofs/Metatheory/ScopedForwarding.lean) leaves the body untouched.
+It checks sequencing in the ordered list interpretation of return, choice and once.
+Pruning the first choice yields two pairs. Including the continuation in the body yields only one.
+[Figures 7 and 8](https://arxiv.org/pdf/2304.09697#page=20) compare the same increment and inner choice.
+At state zero, forwarding by bind prunes a suspended function. Running it gives both booleans at state one.
+Generalized forwarding runs the function inside the scope. Only true at state one survives.
+These are specialized handler clauses. Row typing, arbitrary relays and the preservation of each elaboration
+under a graded temporal bound remain open.
 
 ## Scoped transformers and their limits
 
@@ -1773,6 +1780,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.SilentLaws)
 (cd proofs && lake env leanchecker --fresh Metatheory.LocalNames)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
+(cd proofs && lake build Metatheory.ScopedForwarding && lake env leanchecker --fresh Metatheory.ScopedForwarding)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
 (cd proofs && lake env leanchecker --fresh Metatheory.FireTriangle)
 (cd proofs && lake env leanchecker --fresh Metatheory.SessionDuality)
