@@ -873,6 +873,42 @@ the full semantics. Search for a formal reconciliation of Example 2 and the elec
 and a linear notification protocol without leftover messages (*à surveiller dans la littérature*).
 No scheduler, delivery discipline or change to the safety core is selected.
 
+### Almost-sure election without scheduler fairness
+
+For the requested contrast, take the published [asynchronous PRISM model](https://www.prismmodelchecker.org/casestudies/asynchronous_leader/)
+of an Itai–Rodeh variant, process 1 and cyclic renamings. An active participant draws a fair bit.
+Receiving a one while holding zero makes it a relay. Counter messages distinguish a sole survivor.
+The source discusses fair adversaries. The following independent [finite check](../tools/ci-controller/tests/asynchronous_election_test.ts)
+retains all enabled groups in its transition graph, without a fairness filter. Each scheduler
+must choose an enabled group after each finite history. Randomising that choice is allowed. The
+scheduler cannot see the next coin, suppress an outcome or add idle moves. This is a different
+protocol from Table 3 above. The unresolved group and notification questions there remain required.
+
+Run `deno test tools/ci-controller/tests/asynchronous_election_test.ts`. Explore to saturation,
+synchronising each sender with its receiver from the same prestate. State and transition counts
+match the published table. Matching counts alone cannot certify equivalence of implementations.
+
+| Ring size | Reachable states | Transitions | Leader states | Maximum rank R |
+|---|---:|---:|---:|---:|
+| 3 | 364 | 654 | 3 | 23 |
+| 4 | 3172 | 7144 | 4 | 32 |
+| 5 | 27299 | 74365 | 5 | 50 |
+
+Check uniqueness on every state, closure of the goal and absence of deadlocks. Starting at the
+goal, apply [Parker's minimum reachability predecessor](https://www.prismmodelchecker.org/lectures/pmc/13-mdp%20reachability.pdf#page=6).
+Check the resulting certificate locally. At each positive rank every group has a lower successor.
+All groups are deterministic or fair binary draws. Conditional on any unfinished history, the
+probability of descending at each step until success within R steps is at least 2^(-R).
+By conditioning again after each block, failure after k blocks has probability at most
+(1 − 2^(-R))^k, which tends to zero. This argument needs no independence between scheduler choices.
+It covers unbounded time on each enumerated graph, without asserting a bound uniform in ring size.
+
+For a pathwise counterexample, repeatedly draw only zeros and transmit preferences then counters
+in cyclic order. The test checks a complete cycle back to the initial state without a leader.
+Adding a scheduler-controlled idle loop at the start also defeats the probabilistic result.
+The proof of the bound is analytical. The finite certificates are checked in TypeScript.
+Neither the probability nor the reference model establishes a safety or liveness property of K7PL.
+
 ## Reading shared notation
 
 Resolve the notation at its use site before comparing two results.
