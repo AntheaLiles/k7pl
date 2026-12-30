@@ -55,7 +55,14 @@ where to check a transfer first. It decides nothing about the language.
 - [x] Gather the 39 theories treated in #352 with their role, source-side evidence, open items and a first layer.
 - [ ] Confirm each row against the [evidence matrix][evidence] once #352 merges: primary statement, hypotheses,
   model, proof and limits.
-- [ ] Map the cited entries of the bibliography to these rows. Add a row for each theory that has none.
+- [x] Map the cited entries of the bibliography to these rows. Add a row for each theory that has none.
+  The 391 entries are mapped in [the theory sources](theory-sources.md#theories-with-cited-sources).
+  The 18 cited theories with no #352 row are listed [below](#cited-theories-without-a-352-row).
+- [x] Source every theory the specification evokes. [The theory sources](theory-sources.md) list 139
+  theories with an uncited mention, a primary source proposed for 126 of them, and 3 items to watch.
+- [ ] The author judges the fit of each proposed source and answers the
+  [citations to check](theory-sources.md#citations-to-check-for-the-author). Bibliography changes wait for
+  the writing phase.
 - [ ] Add a row for each area of the next section once its primary result is located.
 - [ ] Confirm the proposed pairing of model families after the same-run comparison in #350.
 
@@ -102,6 +109,33 @@ where to check a transfer first. It decides nothing about the language.
 | Petri nets | semantic model | Reachable markings for two to six results | Fresh names; distinct histories behind equal markings | L2 |
 | Timed and stochastic calculi | direct neighbour | TCTL interval endpoints; PEPA with illustrative rates | No deadline transfers yet; calibration before any performance claim | L2 |
 | Probabilistic calculi | useful contrast | Almost-sure election on rings of three to five under every scheduler | Arbitrary size, Herescu–Palamidessi, retry and notice; outside the safety core | L2 |
+
+### Cited theories without a #352 row
+
+The specification cites these theories, but #352 treats none of them as a calculus. The entries are listed
+in [the theory sources](theory-sources.md#theories-with-cited-sources). The closest area is proposed.
+A row moves to the table above only once a demonstration or a bounded comparison exists for it.
+
+| Theory | Entries | Chapters | Closest area |
+|---|---|---|---|
+| Refinement types and refinement systems | 2 | C2, C3, C6 | Value constraints, abstract interpretation, decision procedures, certificates |
+| Containers and indexed containers | 3 | C1, C2 | Induction, coinduction, well-founded descent, guarded productivity |
+| Initial algebras, final coalgebras and recursion schemes | 14 | C2, C3, C4 | Induction, coinduction, well-founded descent, guarded productivity |
+| Modal λ-calculi | 1 | C1 | none yet |
+| Automata, categorical and coalgebraic automata | 13 | C1, C3, C4, C5 | Recognisers and transducers on words, trees and nested structures |
+| Parsing expression grammars | 2 | C4 | Recognisers and transducers on words, trees and nested structures |
+| Game semantics and geometry of interaction | 3 | C1, C6 | none yet |
+| Information flow and noninterference | 13 | C1, C2, C3, C4, C6 | Information flow, integrity, declassification, authority, side channels |
+| Cost semantics and amortised analysis | 12 | C1, C2, C4, C6 | Native parallel cost, locality, cache and communication |
+| Weak memory and linearizability | 4 | C4, C6 | Weak memory, hardware consistency, provenance, separation, borrowing, reclamation |
+| Full abstraction, secure and verified compilation | 7 | C6 | Categorical models of inclusion, conservativity and erasure |
+| Dataflow and streams | 2 | C2, C4 | none yet |
+| Macros, hygiene and staging | 3 | C5 | none yet |
+| Type classes, implicits and coherence | 4 | C5 | none yet |
+| Module systems | 1 | C6 | none yet |
+| Arithmetic: division by zero, floating point, error analysis | 4 | C3, C4 | none yet |
+| Predicative classification | 1 | C1 | none yet |
+| Semantics and syntax (survey) | 1 | C6 | none yet |
 
 ### Areas not yet inventoried
 
