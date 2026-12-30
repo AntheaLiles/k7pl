@@ -436,6 +436,32 @@ With keys 0, 1, 1 a plain two-name reaction admits both pairs, the keyed join on
 Two [selective receives](https://www.erlang.org/doc/system/expressions.html#receive) can instead hold the first
 result indefinitely. This models queue selection without timeout or rollback. No runtime or delegation policy follows.
 
+### Cold index versus scanning
+
+The [same experiment](../tools/ci-controller/tests/pattern_selection_test.ts) compares two
+implementations of the minimum pair policy. The original C4 comparison uses unique occurrence IDs,
+two exhaustive result clauses and no expiry guard. A fresh index keeps the least tick ID per key.
+For any result, replacing a matching tick by that minimum cannot increase the pair. Filtering by
+expiry after this replacement could lose the only eligible tick. Reject duplicate occurrence IDs.
+All 4,681 small queues and their reversals agree with enumeration under the declared partition.
+
+Run `deno test tools/ci-controller/tests/pattern_selection_test.ts`. Put n results before n ticks
+with IDs descending within each block. Only the last result has a true payload. Vary n over
+1, 8, 32 and 128. Count calls of the same predicate. The first-hit policy has a different contract.
+
+| Workload at n = 128 | First hit | Minimum scan | Minimum with index | Tick keys | Validation visits for minimum |
+|---|---:|---:|---:|---:|---:|
+| Disjoint keys | 131072 | 131072 | 0 | 128 | 0 |
+| Only the last pair matches | 32768 | 131072 | 1 | 128 | 384 |
+| One shared key | 32641 | 131072 | 128 | 1 | 384 |
+| One tick per result in reverse key order | 32641 | 131072 | 128 | 128 | 257 |
+
+Each indexed selection additionally visits 512 entries, checks 256 IDs for uniqueness, retains 256 IDs,
+looks up 256 keys and writes 128 tick entries. A successful removal filters another 256 positions.
+On the shared key the first hit consumes tick 255 and the minimum consumes 128. Fewer predicate calls
+do not establish lower latency, atomicity across rings or robustness to concurrent arrivals.
+No selection rule is adopted.
+
 ## Sorted substitution
 
 [Borgström et al., Def. 2.5, Ex. 2.6 and Thm. 2.11](https://arxiv.org/pdf/1510.01044#page=9)
