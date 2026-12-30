@@ -262,6 +262,13 @@ et la possibilité, le joueur 1 pour la conjonction et la nécessité.
 Le joueur sans coup légal perd. Sur une partie infinie, le joueur 0 gagne si la plus grande priorité
 qui revient infiniment souvent est paire. Cette convention est celle de Wilke.
 
+Le lemme 4 donne le sens de la substitution positive {cite "wilkeAlternatingTreeAutomata"}[].
+On remplace les tests positifs d'une proposition par un saut vers l'entrée d'un second automate.
+Aucun test négatif de cette proposition ne doit subsister dans le premier automate.
+La transcription Lean vérifie les deux sens de l'équivalence pour des ensembles d'états disjoints.
+L'automate composé accepte exactement quand le premier accepte en tenant la proposition pour vraie
+aux seuls mondes que le second accepte. Une branche entrée dans le second y reste.
+
 Le lemme 5 découpe les branches aux retours vers le lieur {cite "wilkeAlternatingTreeAutomata"}[].
 Pour μ, ces retours forment un arbre bien fondé, sans borne uniforme imposée à sa profondeur.
 Pour ν, ils peuvent se répéter indéfiniment si la priorité du lieur domine les priorités récurrentes.

@@ -333,6 +333,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Priority.recurrent",
   "K7PL.Proofs.Metatheory.Wilke.Priority.suffix",
   "K7PL.Proofs.Metatheory.Wilke.Priority.finite_returns",
+  "K7PL.Proofs.Metatheory.Wilke.run_mono",
+  "K7PL.Proofs.Metatheory.Wilke.Graph.unroll",
+  "K7PL.Proofs.Metatheory.Wilke.graph_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Composition.negative_boundary",
+  "K7PL.Proofs.Metatheory.Wilke.Composition.cut",
+  "K7PL.Proofs.Metatheory.Wilke.Composition.graft",
+  "K7PL.Proofs.Metatheory.Wilke.Composition.substitution",
 ] as const;
 
 /**
