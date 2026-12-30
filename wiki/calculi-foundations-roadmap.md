@@ -93,8 +93,11 @@ The witness below is [Boudol's translation](../proofs/Metatheory/Boudol.lean). T
 handshake, competing clients and one defective translation per criterion. Each failure concerns
 that mutant alone. The paper establishes all five criteria for the reference translation.
 [Lean](../proofs/Metatheory/ProcessReduction.lean) now matches each reference reduction in three
-communications and preserves reachable success. Operational soundness, the reverse success
-implication without hypotheses and divergence reflection still need transcription.
+communications and preserves reachable success.
+[Inert paths](../proofs/Metatheory/InertPaths.lean) checks the finite and infinite path arguments
+on congruence classes with explicit premises. Construct the quotient, instantiate the private
+handshake and commuting square and transport results back to concrete processes.
+Operational soundness, reverse success and divergence reflection on processes remain open.
 No counterexample to K7PL follows from a missing proof.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
