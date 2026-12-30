@@ -29,18 +29,18 @@ what was abandoned. The live bibliography is the data file below.
   on an unresolved bibliography key. In the published
   wiki export it appears under `assets/`, not as a
   page.
-- [bibliography-decisions.json](bibliography-decisions.json) —
-  dated, reasoned decisions about bibliography keys:
-  keys maintained although uncited (each entry is a
-  decision, dated and reasoned; the pass check reports
-  such keys without failing, but fails on any uncited
-  key not in this list — the difference between a
-  decision and a silence), keys lifted, a status note
-  of 2026-08-10 on the bibliography references, keys
-  cited without a PDF, and erroneous metadata. No
-  script reads this file; it is the decision record
-  for the keys it names, and its reasons must not be
-  silently dropped when a key is changed.
+- [bibliography-decisions.json](bibliography-decisions.json) preserves dated reasons for keeping or
+  lifting bibliography exceptions. Only `maintenues_sans_citation` covers current uncited entries.
+  A previously cited key or a key outside the catalogue cannot authorise a future exception by accident.
+  The original reasons remain in `historique_maintenues_sans_citation`.
+  The other sections record earlier resolutions, PDF availability and metadata issues.
+
+The [usage check](../tools/ci-controller/tests/bibliography_usage_test.ts) follows literal Verso
+includes from `spec/Spec.lean` and splits grouped citations. It ignores fenced examples.
+It checks exact agreement between uncited entries and current decisions in both directions.
+It does not verify the scientific relevance of a citation or expand arbitrary macros.
+Run from the repository root with `deno test --allow-read tools/ci-controller/tests/bibliography_usage_test.ts`.
+Run `python3 scripts/ci/test_specbib_fresh.py` separately to verify the generated notices.
 
 ## Rules
 
