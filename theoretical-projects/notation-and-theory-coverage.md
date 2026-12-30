@@ -3,7 +3,14 @@ SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# K7PL work beyond the four active programmes
+# K7PL work beyond the three active programmes
+
+This list holds the notation study, the residual theory coverage and, since 30 December 2026,
+the [Datalog study](datalog-layer-integration.md) merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353).
+The three active programmes are [#335](https://github.com/AntheaLiles/k7pl/pull/335),
+[#350](https://github.com/AntheaLiles/k7pl/pull/350) and [#352](https://github.com/AntheaLiles/k7pl/pull/352).
+Transfers to K7PL belong to [#357](https://github.com/AntheaLiles/k7pl/pull/357).
+Nothing here changes the specification, the readers, a language decision or a proof status.
 
 ## First objective. Recover fully parenthesised notation
 
@@ -26,13 +33,148 @@ SPDX-License-Identifier: CC-BY-4.0
 ## Establish the residual scope
 
 - [ ] Reconcile [the specification](../spec/Spec/Conclusion.lean), its annex, [open questions](../wiki/questions.md),
-  [roadmap](../wiki/roadmap.md) and [adversarial cases](k7os/SPEC-DELTA-REGISTER.md) against the four PRs.
+  [roadmap](../wiki/roadmap.md) and [adversarial cases](k7os/SPEC-DELTA-REGISTER.md) against the three other PRs.
   Count open commitments in those PRs as covered. Record outstanding questions by statement and model.
 - [ ] Keep lexical dossiers and trains in [#335](https://github.com/AntheaLiles/k7pl/pull/335),
   the Lean and Veil migration in [#350](https://github.com/AntheaLiles/k7pl/pull/350),
-  the calculi and their demonstrations in [#352](https://github.com/AntheaLiles/k7pl/pull/352)
-  and Datalog integration in [#353](https://github.com/AntheaLiles/k7pl/pull/353).
+  and the calculi and their demonstrations in [#352](https://github.com/AntheaLiles/k7pl/pull/352).
+  Datalog integration, merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353), is tracked below.
   Recheck scope at each revision. Retain only distinct residual questions below.
+
+## Theory inventory
+
+Consolidated on 30 December 2026 from the [calculi inventory][roadmap], the [execution plan][plan] and the
+[carried-forward work][carried] of #352 at `1df65424`, and from the [model registry][models] of #350 at `f33cf131`.
+Refresh it when one of these heads moves. #352 keeps its own demonstrations and open commitments.
+They are listed here for coverage only and count as covered by #352.
+
+The role is the one #352 assigns. A source-side check establishes a published result under its own
+hypotheses, or a bounded comparison. It never establishes the K7PL property. The last column proposes
+where to check a transfer first. It decides nothing about the language.
+
+- [x] Gather the 39 theories treated in #352 with their role, source-side evidence, open items and a first layer.
+- [ ] Confirm each row against the [evidence matrix][evidence] once #352 merges: primary statement, hypotheses,
+  model, proof and limits.
+- [ ] Map the cited entries of the bibliography to these rows. Add a row for each theory that has none.
+- [ ] Add a row for each area of the next section once its primary result is located.
+- [ ] Confirm the proposed pairing of model families after the same-run comparison in #350.
+
+### Theories treated in #352
+
+| Theory | Role | Checked on the source side | Still open | Layers first |
+|---|---|---|---|---|
+| λ-calculus | constitutive | Lean: STLC substitution, full β preservation, weak call-by-value safety; confluence of annotated preterms; strong normalisation at arrow types; `rename_subst`. Analytical L3 observer (Böhm, Lévy–Longo, Lassen) | Language-wide observer and its transport to π; graded substitution and termination for L3; Loader's Theorem 3.12 | L3 |
+| π-calculus | constitutive | Lean: Peters–van Glabbeek on abstract relations, divergence witness, full abstraction lemmas, Milner–Parrow–Walker name identification, Boudol in three communications, inert paths under premises | Binding actions, admissible typed contexts, congruence; operational soundness, reverse success and divergence reflection on processes; the five Gorla criteria | L2 |
+| Modal μ-calculus | property logic under review | Lean: Tarski, one-action fairness (Lamport), Wilke Theorem 3 and Example 1, Theorem 1 without fixed points, recursive segments. Finite profiles; scheduler checked with TLC | Flat priority machine and separation argument; minimum fragment; fairness and safety definitions; transport to actor transitions; decidability | L2 |
+| Simply typed λ and System F | direct neighbour | Analytical graded diagonal with finite controls; Lean reference security module and a conditional implication | Graded abstraction theorem, interpretation of effects, link from causal order to replay | L3, L2 traces |
+| Linear logic and linear λ | constitutive | Grade-one example, both branches, synchronous cut, seven local typing derivations (Jacobs) | Effective K7PL translation, preservation, delegation | L1, L2 sessions |
+| Graded λ, coeffects and modes | constitutive | Lean: exact-count linear and graded substitution (GrMini) | Partial budget transport, zone extension, effectful substitution; separate coeffects, grades, modes, effects and time | L1, then all |
+| CBPV | constitutive | Finite usage matrix (nine capture cases); conditional Fire Triangle in Lean | Graded F ⊣ U adjunction and thunkability, K7PL consistency, shared cell and L2 sharing | L2 |
+| Algebraic effects and handlers | constitutive | Lean: exception homomorphism, scoped choice, forwarding counterexample. Finite ordered quotient with a membership procedure; grouping by three | Full K7PL laws; ω composition counterexample; admission of zero repetitions; ordered quotient and C4 step | L2 |
+| λμ and control | useful contrast | Sequential graded-resumption handler: exact and upper limits, shared and fresh captures, lost acknowledgement | Capture typing, failure and trace preservation; multiple uses stay excluded | L2 |
+| Explicit substitutions (λσ) | useful contrast | Lean: Melliès loop; two terminating direct traversals | Citation of λσ and Melliès; normalisation of the actual expansion rules; hygiene, graded law, recursive expansion, surface binding | macro expansion |
+| Resource and differential λ | direct neighbour | Two Lean examples and a scalar sensitivity comparison | Effectful programs; sensitivity kept apart from budget and journal | L1, L3 |
+| Pattern calculus | direct neighbour | Conditional and exhaustive selection on a fixed tuple | Payload semantics, selection between tuples, atomic consumption, journal equality | L2 |
+| κ-calculus | direct neighbour | One-input integer fragment by symbolic readback and finite execution | Full L3 train language, higher-order arguments, budgeted specialisation, stack bounds, floating-point order | L3 |
+| Combinatory logic | useful contrast, demonstration required | Categorical machine on products: six typed steps, bounded compiler | General elimination; Wasm transfer | L3 |
+| ς object calculus | out of scope | Documented exclusion; rows, receivers and lenses | Collision policy and linear frame preservation of K7PL rows | L1 |
+| Dependent Π | direct neighbour | Indexed traversal from C1 through C3 to C6; one finite instance | General simultaneous substitution and erasure | L1 grades |
+| Destinations and ownership | direct neighbour | Two-hole experiment, bounded publication | Freshness, completion, rank preservation, H1, replay, constant-time publication | L1 |
+| Datalog | direct neighbour | Finite signed-graph theorem, naïve and semi-naïve rounds, provenance counts | See [Datalog across the three layers](#datalog-across-the-three-layers) | L3, L2, L1 |
+| Refinement calculus | direct neighbour | Weak fairness on a reference machine, service example, two failures | Activation and occurrence transfer; full abstraction; K7PL fairness | L2 |
+| Chord diagrams | direct neighbour | Scalar planar calculation in Lean; ordered join and cut | Process coherence, journal equality | L2 |
+| Quantum calculi | out of scope | Exclusion documented | None | none |
+| Join-calculus | constitutive | Matching costs on snapshots: plain, keyed and sequential reception; 4,681 queues | Coverage and determinism proofs; concurrent insertion and cancellation; locality; native atomicity | L2, L1 |
+| Psi-calculi | partial borrowing | Binary sorted substitution; matching by prefix permissions refuted | Instance (equivariance, sorts, compatibility, subsort), congruence, join and link cases | L2 |
+| Session calculi | constitutive | Lean: single-cut progress, finite binary duality (Jacobs); FIFO lifting on 13 pairs | Type preservation, wait-graph simulation, closure, general graph invariant | L2 |
+| Graded sessions | direct neighbour | Lean channel, server and payload signatures; two traces | Grade placement and adoption, compared in phase 3 below | L2, L1 |
+| Multiparty sessions | useful contrast | Static projection and a dynamic counterexample | Recovery and locality; delegation deferred by the author | L2 |
+| CCS | direct neighbour | Lean: Hennessy–Milner under image-finiteness; weak equivalence lost under choice | Mobile names and K7PL contexts | L2 |
+| CSP | useful contrast | Finite traces, refusals and divergence | Actor scheduling | L2 |
+| Ambient calculi | useful contrast | TLC: retained right and out-of-range write on fixed regions | Admission, mobility, dynamic partitions | L1 |
+| Fusion calculus | useful contrast, demonstration required | Lean catalyst substitution; guard on permutations | Linear rights under a common quotient; session worlds | L2 |
+| ρ-calculi | out of scope | Exclusion trigger checked | A demonstration only if pattern rewriting becomes normative | conditional |
+| τ (silent action) | action, not a calculus | Lean T1–T3 on closed prefix terms | Each hidden class of the language LTS; journal, contexts, divergence, timed contexts | L2 |
+| Bigraphs | useful contrast | One additive relative pushout and a separating receiver | General matching, K7PL congruence | L2 |
+| CHAM | direct neighbour | Same keyed join flat, sealed and with transfers | Placement strategy; permission and cost kept independent | L2 |
+| Actor model | constitutive | Two unary clauses with guarded input and replay | Encoding in asynchronous π; multi-message joins, open contexts, durable delivery | L2 |
+| Nominal calculus | metatheory | Lean: Pitts opening and closing, linear opening with scope recovery | Branch usage; graded, many-sorted transfer; sorted syntax | all |
+| Petri nets | semantic model | Reachable markings for two to six results | Fresh names; distinct histories behind equal markings | L2 |
+| Timed and stochastic calculi | direct neighbour | TCTL interval endpoints; PEPA with illustrative rates | No deadline transfers yet; calibration before any performance claim | L2 |
+| Probabilistic calculi | useful contrast | Almost-sure election on rings of three to five under every scheduler | Arbitrary size, Herescu–Palamidessi, retry and notice; outside the safety core | L2 |
+
+### Areas not yet inventoried
+
+These areas come from [the coverage items](#complete-the-theoretical-coverage-and-its-models) below.
+Each becomes a row above once its primary result, hypotheses, model and limits are located.
+
+| Area | Possible place in K7PL |
+|---|---|
+| Categorical models of inclusion, conservativity and erasure | Layer inclusions and erasure maps |
+| Graded distributive laws and value-indexed grading | Branch joins of grades |
+| Induction, coinduction, well-founded descent, guarded productivity | L3 termination and L2 productivity |
+| Recognisers and transducers on words, trees and nested structures | Patterns compiled to automata, readers |
+| Value constraints, abstract interpretation, decision procedures, certificates | Refinements and solver answers |
+| Native parallel cost, locality, cache and communication | L1 performance claims |
+| Weak memory, hardware consistency, provenance, separation, borrowing, reclamation | Arenas, foreign and unsafe boundaries |
+| Information flow, integrity, declassification, authority, side channels | Noninterference and declassification |
+| Crash recovery, partial writes, partitions, external effects, isolation | Durable isolated execution |
+| Developer intent, contracts and application-level validation | Contracts and diagnostics |
+
+### Bounded models after #350
+
+The [model registry][models] holds 16 families. The pairing is proposed here. A bounded verdict is
+evidence at its bounds only, and none discharges a proof.
+
+| Family | Theories it can witness |
+|---|---|
+| TLA01 Session Network, TLA14 Noise Session | Session calculi, wait graphs |
+| TLA02 Join Patterns | Join-calculus, pattern selection |
+| TLA03 Scheduler, TLA10 Temporal Scheduling | Fairness, modal μ, timed calculi |
+| TLA04 Actor Lifecycle, TLA05 Cancellation | Actor model, handlers, recovery |
+| TLA06 Foreign Boundary, TLA07 Memory Capabilities | Ambients, arenas, H1, foreign boundaries |
+| TLA08 Parallel Execution | Fork and join decomposition (L1.1) |
+| TLA09 Resource Accounting | Grades and budgets |
+| TLA11 Trace Noninterference | Parametricity, information flow |
+| TLA12 Reactive Pipeline | Actors, observation of flows |
+| TLA13 Deductive Job | Datalog |
+| TLA15 Replica Convergence, TLA16 SPSCQueue | Persistence, weak memory |
+
+## Datalog across the three layers
+
+Merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353). The [study](datalog-layer-integration.md)
+asks how K7PL can integrate Datalog while preserving termination in L3, productivity and durable isolation
+in L2, and linear ownership and native parallel performance in L1. #352 keeps the foundational comparisons
+and the Case III demonstrations. The decision to stratify negation at compile time stands. The interface and
+the transfer of results across layers remain open.
+
+- [x] Locate the existing decision, C2 proof sketch, C4 boundary, C7 example and Annex A rejection.
+- [x] Specify expected observations for a diamond graph, an isolated vertex, insertion, deletion and a negative cycle. Execution is pending.
+- [ ] Compare library, embedded rules and common representation. Return trade-offs for author review.
+- [ ] L3. Define the universe, stratification algorithm, rejection witness, semantics and termination hypotheses.
+- [ ] L2. Define effects, productivity, completion of an input version, retractions, failure and replay.
+- [ ] L1. Measure partitioning, joins, ownership, reclamation and capacity limits on native workloads.
+- [ ] Relate the three executions to the same committed answer, including negative controls.
+- [ ] Map primary results to Lean 4 transcriptions and document missing transfer theorems at each boundary.
+- [ ] Reconcile the affected specification statements following author review.
+
+## Phase 3 comparisons after #352
+
+Keep notation first. Carry the comparisons below to the affected theories and examples before asking for a
+language decision. Transfer proofs belong to #357. Use the same witnesses and observations for competing options.
+Document the primary source, applicable hypotheses, falsifying case, integration cost and behaviour lost for
+each option.
+
+- [ ] Compare the exact λ source fragments and their evaluation strategies against synchronous and asynchronous π targets. Fix the observers, contexts, barbs and congruences used by each comparison.
+- [ ] Compare direct substitution with private communication on an identity return, including binding, grades and time. Retain the structural congruence target.
+- [ ] Compare a specialised cut with a typed relay. Keep ordinary substitution sort-preserving.
+- [ ] Test result-before-log, final log equality, each prefix, causal reordering of two independent outputs and recovery. Keep full journal equality as the target.
+- [ ] Compare conditional End and closure-sensitive End when only one endpoint closes. Test excluded and transferred endpoints inside nested payloads, cancellation and recovery.
+- [ ] Compare leftover typing with graded channel sharing on the same clients. Record the grade location and the cost of adoption, adaptation or exclusion.
+- [ ] Distinguish mailbox drainage from journal handoff on loss and residual messages. Specify the environment and administrative steps in both profiles.
+- [ ] Compare alternation-free and unrestricted fixed points on one-path recurrence. Keep fresh names and spatial isolation as separate extensions. Assess data, freshness, renaming, composition and decidability independently.
+- [ ] Compare silent and visible actions with a deadline, divergence and fairness. Justify image-finiteness or nominal observation for each candidate profile.
+- [ ] Require a reason at the relevant model before any demotion of an outstanding contrast. Preserve every demonstration still due under #352.
 
 ## Complete the theoretical coverage and its models
 
@@ -82,3 +224,9 @@ SPDX-License-Identifier: CC-BY-4.0
   including reproducibility criteria and cases that would refute a claim.
 - [ ] Identify remaining work on diagnostics, source navigation, interactive explanations of obligations
   and validation with developers. Keep implementation and user studies outside this inventory.
+
+[roadmap]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-roadmap.md
+[plan]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-execution-plan.md
+[carried]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-execution-plan.md#work-carried-forward-from-pr-352
+[evidence]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-specification-evidence.md
+[models]: https://github.com/AntheaLiles/k7pl/blob/f33cf13111e27bf92303f2a45b3c8a60a45c4a52/models/TLC-PROFILES.json
