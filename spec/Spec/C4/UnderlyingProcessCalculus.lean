@@ -97,7 +97,21 @@ La transcription en Lean couvre les lemmes 2 et 3 de cette référence.
 La traduction préserve la congruence structurelle et chaque réduction source admet un trajet cible de trois pas.
 L'existence de ce trajet n'impose ni son unicité ni son exécution sans entrelacement.
 Un succès sans garde persiste par réduction (lemme 11). Un succès accessible à la source l'est donc à la cible.
-La réciproque du théorème 3 reste conditionnée à la transcription du théorème 1 sur les dérivés de la cible.
+La réciproque du théorème 3 exige encore le théorème 1 sur les dérivés de la cible.
+
+La transcription des corollaires 1 à 3 de van Glabbeek {cite "vanGlabbeekValidity2018"}[] isole le rôle des pas inertes.
+On raisonne sur des classes modulo congruence structurelle.
+Le lemme 9 fournit une hypothèse de commutation.
+Un pas concurrent du pas inerte peut atteindre la même classe ou laisser un pas inerte à effectuer.
+Dans le second cas, effectuer d'abord le pas inerte puis le pas concurrent rejoint cette classe commune.
+
+Sur un chemin fini, cette permutation n'augmente pas la longueur.
+Après le premier pas issu d'une traduction, le lemme 8 et l'observation 4 demandent un pas source
+dont la traduction se rejoint par des pas inertes.
+L'induction du théorème 1 porte alors sur la longueur restante, chaque pas inerte étant une réduction.
+Sur un chemin infini, le corollaire 3 permet de recommencer après chaque pas source.
+On obtient ainsi la réflexion de la divergence du théorème 2 sous les hypothèses indiquées.
+Construire les classes et établir ces hypothèses sur les communications privées restent des obligations en Lean.
 Ces résultats portent sur le calcul sans somme. La traduction de K7PL doit encore traiter temps et jonctions.
 
 Le typage polymorphe borne les usages admis par le contexte.

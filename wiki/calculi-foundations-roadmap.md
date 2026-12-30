@@ -21,6 +21,8 @@ transcribed in Lean establishes its source result. Transfer to K7PL requires the
 The [recount](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) reads these boxes.
 The PR mirrors them. Work packages overlap and their actions are counted separately.
 Keep results and decisions with the affected statement, proof or model. The entries below point back to them.
+[Work carried forward](calculi-foundations-execution-plan.md#work-carried-forward-from-pr-352) associates the open
+checks with their artifacts. The merge decision does not waive demonstrations or settle language choices.
 
 ## Treatment rules
 
@@ -93,8 +95,11 @@ The witness below is [Boudol's translation](../proofs/Metatheory/Boudol.lean). T
 handshake, competing clients and one defective translation per criterion. Each failure concerns
 that mutant alone. The paper establishes all five criteria for the reference translation.
 [Lean](../proofs/Metatheory/ProcessReduction.lean) now matches each reference reduction in three
-communications and preserves reachable success. Operational soundness, the reverse success
-implication without hypotheses and divergence reflection still need transcription.
+communications and preserves reachable success.
+[Inert paths](../proofs/Metatheory/InertPaths.lean) checks the finite and infinite path arguments
+on congruence classes with explicit premises. Construct the quotient, instantiate the private
+handshake and commuting square and transport results back to concrete processes.
+Operational soundness, reverse success and divergence reflection on processes remain open.
 No counterexample to K7PL follows from a missing proof.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.
@@ -503,6 +508,8 @@ transport costs and linear residues. Their statement does not establish a transf
 [Annex A](../spec/Spec/AnnexA.lean) gives an illustrative diagnostic catalogue.
 A diagnostic alone cannot establish the property it names.
 [Shared notation](calculi-specification-evidence.md#reading-shared-notation) links each contrast to its use site.
+[Evidence by artifact](calculi-specification-evidence.md#verification-by-artifact) identifies the reviewed tree,
+job logs, reproduction commands and later changes. Unfinished demonstrations still need their own evidence.
 
 - [x] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
 - [x] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.

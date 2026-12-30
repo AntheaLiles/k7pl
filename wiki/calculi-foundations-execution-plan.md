@@ -160,6 +160,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L1.1 — source correspondence | Kernel-dependent proofs deferred to §6 | Continue work on global identity, message dependencies, nested frames, process completion, residual messages and environment closure. |
 | L1.1 — nested occurrences | Candidate proof | [Append-only history and message dependencies](calculi-l1-1-transition-system.md#510-nested-occurrences-and-message-dependencies). Relate identifiers, guard selection and effects to source steps. |
 | L1 — property logic | Published results transcribed | [Tarski](../proofs/Metatheory/Tarski.lean) covers monotone maps on complete lattices. [Lamport §5.3](../proofs/Metatheory/ActionFairness.lean) treats one action. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean) relates acceptance to parity games. [Example 1](../proofs/Metatheory/WilkePaths.lean) covers the path queries. The [scheduler](calculi-specification-evidence.md#scheduler-profile-and-differential-replay) exercises fairness on one graph. Recursive formula translation, runtime projection and fair-path transport remain open. |
+| L2 — Boudol | [Conditional path arguments](../proofs/Metatheory/InertPaths.lean) | Instantiate first-step completion and commutation on structural classes. Success reflection on concrete syntax still needs operational soundness. |
 | L2 — translation | [Properties classified](calculi-specification-evidence.md#status-of-the-process-translation) | [Success and divergence](../proofs/Metatheory/OperationalCorrespondence.lean) and [full abstraction](../proofs/Metatheory/FullAbstraction.lean) are transcribed for abstract relations. The [time projection](calculi-specification-evidence.md#transfers-and-observable-prefixes) compares two transfer mechanisms. Full fidelity and all [five checks](calculi-specification-evidence.md#translation-criteria) remain open for K7PL. |
 | L3 — join selection | [Search and receive](calculi-specification-evidence.md#join-search-and-receive) | Finite probes and residuals. Native atomicity, distributed locality and fairness remain open. |
 | L3 — sorted substitution | [Binary fragment](calculi-specification-evidence.md#sorted-substitution) | Checked substitution and a failed matching rule. No inherited congruence. |
@@ -206,6 +207,36 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), [shared notation](calculi-specification-evidence.md#reading-shared-notation), canonical notices and generated SpecBib checked separately. |
 
 Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.
+
+### Work carried forward from PR #352
+
+The author approved merging the reviewed changes with the unfinished work still open.
+This changes the merge condition only. Every demonstration in the [inventory](calculi-foundations-roadmap.md)
+remains required. The [PR checklists](https://github.com/AntheaLiles/k7pl/pull/352) record the review snapshot.
+Do not add the overlapping rows together to estimate scientific progress.
+
+Resume at the affected artifact below. Use the original action in §2 and the corresponding ledger entry above
+for its full scope. Update the statement, proof or profile with the disposition and limits before updating
+the inventory. The missing kernel premises in §6 block only the transfers that require them.
+
+| Artifact | Next discriminating check and cost of deferral |
+|---|---|
+| [C3 effective rules](../spec/Spec/C3/EffectiveKernel.lean) and [fork traces](calculi-l1-1-transition-system.md) | Relate the initial state, arena permissions, nested frames, allocation and message dependencies to elementary steps and erasure. Until then neither faithful replay nor general parallel safety follows. |
+| [C4 observations](calculi-specification-evidence.md#five-observations-in-c4) and [C6 logic](calculi-specification-evidence.md#scope-of-the-property-logic) | Compare drainage with journal handoff on losses and residuals. Specify barbs, contexts, silent divergence and fair transport. Complete Wilke on recursion. Compare both alternation scopes and assess nominal and spatial extensions separately before claiming decidability. |
+| [C4 translation](../spec/Spec/C4/UnderlyingProcessCalculus.lean) and [inert paths](../proofs/Metatheory/InertPaths.lean) | Instantiate first steps and commutation. Check each constructor, direct substitution versus private communication, cut versus relay, and prefix versus final journals. Typing, adequacy, the five Gorla criteria and full abstraction each require their own evidence. |
+| [Session endpoints](calculi-specification-evidence.md#binary-cut-and-fifo) and [grades](calculi-specification-evidence.md#graded-session-uses) | Compare conditional and closure-sensitive End, delegation and exclusion, and leftover and graded use. Derive preservation and wait-graph simulation before claiming locality or global progress. |
+| [Join selection](calculi-specification-evidence.md#join-search-and-receive) and [sorts](calculi-specification-evidence.md#sort-obligations) | Fix matching workloads, test competition and measure search. Prove coverage and determinism. Verify the psi instance including substitution and equivariance before importing any congruence. |
+| [C2 schemas](../spec/Spec/C2/SixMetatheorySchemas.lean) and [C3 typing](../spec/Spec/C3/TypingRules.lean) | Fix each source fragment and evaluation strategy. Check substitution, graded composition, exchange, CBPV sharing, parametricity and coherence on actual rules. Keep L3 termination separate from L2 productivity. |
+| [Transformers](calculi-specification-evidence.md#scoped-transformers-and-their-limits) and [scope](calculi-specification-evidence.md#scope-transport-and-strong-normalisation) | Prove laws, normal forms, decidability and both temporal projections. Test expansion, hygiene and erased steps against the explicit-substitution counterexample. A scope index alone cannot discharge termination. |
+| [Silent steps](calculi-specification-evidence.md#silent-steps-and-deadlines), [names](calculi-specification-evidence.md#freshness-and-use) and [election](calculi-specification-evidence.md#transition-groups-and-election) | Check hiding under deadlines, linear consumption and capture across binders, and almost-sure election for every admitted scheduler. Keep probabilistic and deterministic guarantees distinct. |
+| [Destinations](calculi-specification-evidence.md#destination-obligations) and [columnar arenas](calculi-specification-evidence.md#read-windows-and-locality) | Check collisions, reclamation, erasure, native publication and recovery. Measure typed grade conversion independently of copying. Synthetic graphs cannot settle hardware costs. |
+| [Exchange proposition](../spec/Spec/C3/GradedSystem.lean) and [statement reader](../scripts/spec_checks/statement_ontology.py) | Reconcile delimiter handling and the pinned inventory under review. Inclusion in a count cannot establish the proposition. |
+| [Verification dossier](calculi-specification-evidence.md#verification-by-artifact) and [source audit](calculi-foundations-evidence-audit.md) | Finish each source check and matrix row with hypotheses, reproduction, failures and exact CI scope. No demotion by omission. Keep unresolved links on literature watch. |
+
+[PR #350](https://github.com/AntheaLiles/k7pl/pull/350) takes the toolchain port, pure Lean layer checks,
+inventory reconciliation and [TLC profile comparison](../models/README.md) after integration.
+Replay the exact axiom sets and compare each profile's bounds, assumptions, result and negative witness.
+TLC remains the differential oracle until measured parity. Leave the K grammar unchanged.
 
 ## 6. Deferred until the initial kernel is available
 

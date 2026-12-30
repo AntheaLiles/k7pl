@@ -20,6 +20,8 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - C3 et C4 précisent les hypothèses de `Slice`, `Par` et `Vmap` sans modifier leurs règles ni leurs statuts.
 - C4 distingue la sélection des messages, la séparation des accès et le coût de la réalisation native.
 - La correspondance avant conditionnelle est une étape vers la fidélité. La pleine abstraction reste ouverte.
+- C4 et C6 distinguent le progrès, la famine et la terminaison sur deux profils de lot fermé.
+- C6 raccorde les numéros locaux du schéma aux opérations et précise le contrôle des résultats du solveur.
 - C6 précise la logique des propriétés, l'équité des transitions et les limites du rejeu.
 - C7 situe la requête positive dans le programme du moteur déductif et borne sa convergence.
 

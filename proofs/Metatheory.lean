@@ -14,6 +14,7 @@ import Metatheory.DivergenceWitness
 import Metatheory.FullAbstraction
 import Metatheory.Boudol
 import Metatheory.ProcessReduction
+import Metatheory.InertPaths
 import Metatheory.STLC
 import Metatheory.LambdaConfluence
 import Metatheory.LambdaNormalization

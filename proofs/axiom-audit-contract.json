@@ -1001,6 +1001,51 @@
       "role": "van Glabbeek 2018, Theorem 3 conditional on Theorem 1"
     },
     {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 1, one inert step under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.many",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 2, inert sequence under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 1, relational part on classes under Observations 3-4 and Lemmas 8-9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.infinite_after",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 3, infinite path under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.reflects",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 2, relational part on classes under Lemmas 8-9 with Observation 4"
+    },
+    {
       "name": "K7PL.Proofs.Metatheory.STLC.rename_typed",
       "axioms": [],
       "role": "PLFA 22.08 DeBruijn rename, extrinsic typing"
