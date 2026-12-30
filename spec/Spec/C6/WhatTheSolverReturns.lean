@@ -427,7 +427,8 @@ programmes de même sens dont les arbres normalisés diffèrent reçoivent deux 
 pas décidable.
 
 Un mode `+dev` n'exécute que les phases 0 à 5 (de l'analyse syntaxique à la vérification de pureté, points de contrôle
-compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9. Ce cache, comme
+compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9.
+L'édition de liens correspond à la phase 10. Ce cache, comme
 le reste du pipeline, s'appuie sur ce même hachage pour ne recompiler que ce qui a changé. En production, le
 remplacement d'un acteur ne repasse jamais par ce pipeline : l'orchestrateur substitue directement l'image compilée par
 échange de pointeur, draine l'ancien acteur, et rejoue le journal Cap'n Proto pour reconstituer l'état exact : le JIT,

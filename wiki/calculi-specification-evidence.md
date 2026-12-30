@@ -182,7 +182,10 @@ a reduction under a scoped handler. Neither contract is selected.
 The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
 expansion node. The [drawing](../spec/figures/sources/compilation-process.drawio) and the
 [C6 phase descriptions](../spec/Spec/C6/CompilationProcess.lean) separate parsing (0) from expansion (1).
-The drawing is not the Verso source. Refer to the operations by name pending reconciliation.
+The drawing is not the Verso source. The C6 crosswalk keeps figure ordinals local and uses the named
+operations for cross-references. The wiring graph check differs from C5 fragment compatibility.
+Configuration resolution does not discharge type unification. Optimisation and link-time purge
+have separate preservation obligations.
 Separate passes expose the intermediate tree. A fused implementation needs a way to inspect the same boundary.
 Checking a macro definition, authorising its execution and typing the generated program are distinct actions.
 

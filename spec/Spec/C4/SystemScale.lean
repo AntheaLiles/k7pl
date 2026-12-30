@@ -417,14 +417,14 @@ ordre d'initialisation par DAG topologique
 :::statement +titled
 Ordre compatible avec les dépendances
 
-Si le graphe de dépendances $`G` des acteurs et canaux est acyclique (vérifié en Phase 1.5 (chapitre 6,
-§{num "sec:c6-le-processus-de-compilation"}[])), il existe un tri topologique $`T` dans lequel chaque dépendance précède
+Si le graphe de dépendances $`G` des acteurs et canaux est acyclique, comme l'exige l'analyse de configuration
+(§{num "sec:c6-le-processus-de-compilation"}[]), il existe un tri topologique $`T` dans lequel chaque dépendance précède
 le nœud qui en dépend. Cet ordre exclut une dépendance circulaire ; il ne garantit pas, à lui seul, que chaque
 initialiseur termine ni que l'ordonnanceur fait progresser toutes les initialisations.
 :::
 
 :::proofsketch
-La Phase 1.5 calcule le tri topologique et échoue la compilation si un cycle est détecté (`ERR-ARC-001`). Pour un graphe
+L'analyse de configuration calcule le tri et refuse les cycles (`ERR-ARC-001`). Pour un graphe
 acyclique, l'existence de cet ordre découle du théorème {num "thm:tri_topologique"}[] (chapitre 2,
 §{num "sec:c2-six-schemas-de-metatheorie"}[]). L'argument établit l'ordre des dépendances, non la terminaison des
 opérations d'initialisation ni le progrès du runtime.

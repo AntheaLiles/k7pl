@@ -44,7 +44,8 @@ imposer une verbosité excessive, au point d'envisager de l'assouplir {cite "dem
 Chaque calcul composé reprend la paire de signes de sa couche. La paire change avec le fragment.
 
 La phase 0 contrôle l'imbrication des délimiteurs sans résoudre les noms.
-La phase 1.5 vérifie après résolution que le fragment annoncé convient à la fonction appelée.
+Après résolution du nom, le contrôle du fragment vérifie sa compatibilité avec la fonction appelée.
+Ce contrôle se distingue du tri du graphe de câblage.
 Une imbrication admise à la lecture peut donc encore conduire à un refus.
 
 Le deuxième arbitrage concerne les glyphes. Ils ne constituent pas des primitives syntaxiques, mais des macros de la

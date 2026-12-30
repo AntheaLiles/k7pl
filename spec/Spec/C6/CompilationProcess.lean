@@ -21,29 +21,22 @@ tag := "c6-le-processus-de-compilation"
 
 {label "sec:c6-le-processus-de-compilation"}
 
-Compiler un programme K7PL, c'est établir, dans un ordre que presque rien ne permet d'inverser (la Phase~5 et la
-suivante font exception, leur ordre étant un choix d'ingénieur que la section sur la vérification et le test reconnaît ;
-une optimisation pouvant engendrer des contraintes que la Phase~5 avait déjà déchargées, ces deux phases sont à itérer
-jusqu'à stabilisation plutôt qu'à enchaîner une fois), chacun des trois ordres de vérification du jugement germinal du
-chapitre 1, puis effacer entièrement les preuves qui les ont établies, ne laissant dans le binaire final que le terme
-qu'elles autorisent. Le pipeline présenté en figure {num "fig:comp-process"}[] décrit le parcours linéaire hors de
-l'itération ; la boucle entre les phases 5 et 6 représente leur réexécution jusqu'à stabilisation. Hors de cette boucle,
-chaque étape suppose la précédente acquise.
+Compiler un programme K7PL exige d'établir les trois composantes du jugement germinal du chapitre 1.
+La cible est l'effacement intégral des preuves dans le binaire, avec préservation du programme qu'elles autorisent.
+L'ordre de présentation exprime les dépendances retenues pour le compilateur.
+La résolution des contraintes et l'optimisation doivent pouvoir se répéter jusqu'à stabilisation.
 
-Un point de lecture s'impose avant de le suivre, car il évite une méprise sur ce que ces étapes sont, et lève une
-objection de comptage. Ce ne sont pas huit _passes_ mais huit _ordres de vérification_, chacun supposant le précédent
-acquis. La figure en montre dix, deux d'entre elles portant un numéro fractionnaire : ce sont des _points de contrôle_
-intercalaires (l'analyse de configuration en 1.5, qui comprend la vérification d'acyclicité, puis sa résolution en 2.5)
-et non des ordres supplémentaires, puisqu'elles n'établissent aucune des trois composantes du jugement. La numérotation
-fractionnaire dit exactement cela, et le compte reste de huit. Une implantation en comptera bien davantage, et c'est la
-configuration recommandée plutôt qu'une tension. Le cadre nanopass critique le compilateur organisé en un petit nombre
-de passes monolithiques, difficile à comprendre et à maintenir, où même un développeur expérimenté introduit des défauts
-subtils en modifiant une passe. Il recommande à la place une collection de passes fines n'accomplissant chacune qu'une
-seule tâche, structure qui _aligne_ l'implantation sur l'organisation logique
-{cite "sarkarEDUCATIONALPEARLNanopass2005"}[]. La littérature sur la compilation vérifiée y ajoute une seconde raison,
-indépendante de la maintenabilité : une passe qui n'accomplit qu'une tâche se vérifie isolément
-{cite "pattersonNext700Compiler"}[]. Deux sources, deux motifs, une même recommandation : et huit phases logiques n'en
-contredisent aucun.
+La figure {num "fig:comp-process"}[] présente huit opérations et deux contrôles intercalaires.
+Les numéros de ses cases sont locaux au dessin.
+Les phases du texte identifient les opérations détaillées du compilateur.
+Le nom de l'opération et le jugement à établir permettent de suivre une obligation entre les deux descriptions.
+La présentation par phases logiques laisse ouverte la décomposition en passes d'implantation.
+
+Le cadre nanopass sépare les transformations pour faciliter la maintenance
+{cite "sarkarEDUCATIONALPEARLNanopass2005"}[].
+La compilation vérifiée donne une seconde raison de les séparer.
+Une transformation isolée peut recevoir son propre énoncé de préservation {cite "pattersonNext700Compiler"}[].
+Il reste à composer ces garanties sur les représentations intermédiaires.
 
 ::::figure (label := "fig:comp-process") (src := "compilation-process") (alt := "Pipeline en serpentin : huit ordres de vérification et deux points de contrôle intercalaires. Une boucle entre ConstraintSolve (phase 5) et Optimize (phase 6) indique leur itération jusqu'à stabilisation.") (width := "90")
 :::caption
@@ -58,13 +51,25 @@ leur itération jusqu'à stabilisation ; 1.5 et 2.5 sont intercalaires.
 ::::
 
 :::note
-La figure place l'analyse syntaxique en 1 et ne représente pas séparément l'expansion.
-Le texte distingue l'analyse en 0 de l'expansion en 1.
-Une passe commune doit conserver l'arbre avant expansion si l'on veut contrôler cette frontière.
-Deux passes distinctes exposent cet intermédiaire et demandent de préserver sa portée lors du transfert.
-La figure place l'acyclicité en 1.5, le typage en 2, `TermProof` en 4 et `ConstraintSolve` en 5.
-Le texte qui suit situe ces contrôles en 2, 3, 6 et 7.
-La correspondance des phases reste à fixer avant d'utiliser leur numéro pour identifier une obligation.
+La correspondance se lit dans le sens du dessin vers le texte.
+
+* `Parse` (1) correspond à l'analyse syntaxique (0). L'expansion (1) intervient sur l'arbre obtenu.
+  Elle n'a pas de case propre. Une passe commune doit permettre d'inspecter l'arbre avant expansion.
+  Deux passes distinctes doivent préserver les liaisons lors du transfert.
+
+* `ConfigAnalysis` (1.5) contrôle le câblage (2). `TypeCheck` (2) établit le jugement de typage (3).
+  Le contrôle de configuration (2.5) ne désigne pas la résolution des variables d'unification (4).
+  Le premier concerne la configuration, la seconde complète le type.
+
+* `PurityCheck` (3) contrôle la pureté (5). `TermProof` (4) correspond au contrôle des indices de taille (6).
+  Ce dernier vise la terminaison en couche 3 et la productivité en couche 2.
+  Un algorithme partagé ne donne pas une preuve commune des deux propriétés.
+
+* `ConstraintSolve` (5) et `Optimize` (6) correspondent aux phases 7 et 8.
+  Une optimisation peut créer de nouvelles contraintes. La stabilisation doit être justifiée.
+
+* `CodeGen` (7) produit le code (9). `Link` (8) désigne l'édition de liens (10).
+  L'effacement des grades en phase 8 et la purge des blocs de spécification en phase 10 sont distincts.
 :::
 
 Tout commence par construire l'arbre syntaxique du texte du chapitre 5 et par y désucrer les sigils en attributs
