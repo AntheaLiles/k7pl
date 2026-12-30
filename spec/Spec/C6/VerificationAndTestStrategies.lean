@@ -262,11 +262,27 @@ et la possibilité, le joueur 1 pour la conjonction et la nécessité.
 Le joueur sans coup légal perd. Sur une partie infinie, le joueur 0 gagne si la plus grande priorité
 qui revient infiniment souvent est paire. Cette convention est celle de Wilke.
 
+Le lemme 4 donne le sens de la substitution positive {cite "wilkeAlternatingTreeAutomata"}[].
+On remplace les tests positifs d'une proposition par un saut vers l'entrée d'un second automate.
+Aucun test négatif de cette proposition ne doit subsister dans le premier automate.
+La transcription Lean vérifie les deux sens de l'équivalence pour des ensembles d'états disjoints.
+L'automate composé accepte exactement quand le premier accepte en tenant la proposition pour vraie
+aux seuls mondes que le second accepte. Une branche entrée dans le second y reste.
+
 Le lemme 5 découpe les branches aux retours vers le lieur {cite "wilkeAlternatingTreeAutomata"}[].
 Pour μ, ces retours forment un arbre bien fondé, sans borne uniforme imposée à sa profondeur.
 Pour ν, ils peuvent se répéter indéfiniment si la priorité du lieur domine les priorités récurrentes.
 La transcription Lean traite les segments pour des corps positifs, y compris les alternances imbriquées.
-Le raccord aux états et aux priorités de l'automate compilé reste ouvert.
+Dans l'automate fini, la transcription calcule la priorité du lieur après raccordement des retours.
+Elle repose sur les chemins non vides qui relient son état d'entrée à lui-même.
+Une priorité supérieure accessible sans retour ne change pas le verdict d'une branche qui revient indéfiniment.
+Sur une telle branche, le joueur 0 gagne pour ν et perd pour μ.
+Après un dernier retour, seule la suite des priorités du corps intervient.
+La transcription vérifie aussi le dépliage de chaque lieur sur l'automate.
+Le premier saut mène au corps. Le test de la variable liée renvoie à l'entrée.
+Les mondes acceptés forment un point fixe du corps. Cette équation ne détermine pas lequel.
+Pour le corps identité, toute partie de l'ensemble des mondes est un point fixe.
+Le raccord entre les segments et les exécutions de l'automate compilé reste ouvert.
 
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.

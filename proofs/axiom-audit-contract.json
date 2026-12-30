@@ -1886,6 +1886,164 @@
       "name": "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
       "axioms": [],
       "role": "Marshall and Orchard section 5.3: sum conditional on three deliveries, no communication theorem"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.legal_edge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke section 2.3.3: legal moves project to the transition graph"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.reaches_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Wilke equations 54-55: finite component test uses nonempty paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.dominates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: installed entry priority has the binder parity and dominates its component"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.recurrent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: infinitely many entries on a legal branch"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.suffix",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemmas 4-5: parity ignores any finite prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.finite_returns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: after the last entry the original priorities suffice"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.run_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke section 2.2.3: extra children preserve local transition obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Graph.unroll",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 representation: unroll an accepting occurrence graph from any vertex"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.graph_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 representation: equivalence with run trees including parity below each occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.negative_boundary",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Local control for Wilke Lemma 4: rejection of an unsupported negative hole breaks unrestricted substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.cut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 forward direction: restrict the run to each component and interpret successful calls"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.graft",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 converse: attach accepting runs at positive calls and verify every infinite path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.substitution",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equation 53 for positive substitution of finite alternating automata on arbitrary Kripke structures"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.reindex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: reindex states preserving all transitions and priorities"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.jump_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: add or remove a single entry jump"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: fold the disjoint body copy onto the recursive machine"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 57-62: recursive acceptance is a fixed point of the positive body"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: extremal bounds from the fixed point equation alone"
     }
   ]
 }
