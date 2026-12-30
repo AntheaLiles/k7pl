@@ -68,9 +68,9 @@ Trois formes appellent une précision, car leur statut n'est pas celui des autre
 c'est délibéré~: il est une _instance_ du schéma $`\mathsf{operation}_{\varepsilon}`, non un constructeur de plus.
 $`\mathsf{scoped}_{f}(v, c)` est la forme des opérations _à portée_, qui prennent un calcul en argument et ne sont pas
 des effets algébriques ordinaires~; sa règle est écrite au §{num "sec:g-regles"}[] et la structure qu'elle suppose y est
-construite. Et l'expansion de macro, dont le théorème~{num "thm:expansion_macro"}[] énonce la dérivabilité, n'a pas de
-forme dans cette grammaire parce qu'elle n'en est pas une~: elle opère en Phase~0, sur l'arbre, avant que cette
-grammaire ne s'applique.
+construite. L'expansion de macro, dont {num "thm:expansion_macro"}[] énonce la dérivabilité,
+agit sur l'arbre issu de l'analyse syntaxique avant l'application de la grammaire du noyau.
+Le chapitre 6 distingue la lecture en phase 0 de l'expansion en phase 1.
 
 Le vocabulaire de cette grammaire suit une règle qui explique une apparente redondance. Les constructeurs du noyau
 nomment ce qu'une chose _est/~; les mots de surface nomment ce qu'un programme en /fait_. $`\mathsf{operation}` et

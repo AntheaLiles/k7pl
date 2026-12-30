@@ -119,7 +119,7 @@ définition y est identifiée par le condensat de son arbre normalisé, comme le
 (§{num "sec:c6-le-processus-de-compilation"}[]) : elle n'est typée qu'une fois, et ses résultats se gardent sans jamais
 s'invalider, puisqu'un changement réel change son condensat. Un fichier n'est qu'un périmètre lexical : il borne la
 portée de ses noms et ne délimite ni un module ni une unité. Ce qui se distribue, se versionne et se certifie est le
-_paquet_, et la frontière de paquet est celle où un certificat est exigé
+_paquet_. Le certificat qui accompagne une obligation exportée doit permettre de refaire le contrôle
 (§{num "sec:c6-le-processus-de-compilation"}[]).
 
 Une conséquence pratique en découle, et elle n'est pas confortable : si le grade est dans l'interface, alors le changer
@@ -427,7 +427,8 @@ programmes de même sens dont les arbres normalisés diffèrent reçoivent deux 
 pas décidable.
 
 Un mode `+dev` n'exécute que les phases 0 à 5 (de l'analyse syntaxique à la vérification de pureté, points de contrôle
-compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9. Ce cache, comme
+compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9.
+L'édition de liens correspond à la phase 10. Ce cache, comme
 le reste du pipeline, s'appuie sur ce même hachage pour ne recompiler que ce qui a changé. En production, le
 remplacement d'un acteur ne repasse jamais par ce pipeline : l'orchestrateur substitue directement l'image compilée par
 échange de pointeur, draine l'ancien acteur, et rejoue le journal Cap'n Proto pour reconstituer l'état exact : le JIT,

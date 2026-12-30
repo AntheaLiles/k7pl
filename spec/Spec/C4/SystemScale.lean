@@ -391,8 +391,15 @@ d'invoquer l'équité mémoire : sans propagation équitable des écritures, un 
 observer la publication d'un producteur {cite "lahavMakingWeakMemory2021"}[]. L'absence de blocage est une autre
 propriété, qui requiert la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
 ni le progrès global ni la terminaison équitable {cite "jacobsSelfDualDistillationSession2022"}[] {cite "PADOVANI"}[].
-Ces dernières propriétés dépendent aussi du profil d'ordonnancement et des hypothèses de communication ; elles ne sont
-pas déduites du seul typage.
+La dualité associe deux actions complémentaires du protocole. Elle ne les planifie pas.
+Le progrès local ({num "thm:progres"}[]) concerne un calcul clos sous ses hypothèses de disponibilité.
+Le progrès global exige un pas depuis tout état accessible non final du profil fermé.
+Ici, l'absence de blocage mutuel vise les groupes en attente réciproque.
+Une session dont la requête reste sans réponse peut subir une famine pendant que le groupe avance.
+Inversement, servir chaque requête d'un flux infini laisse le service actif.
+La terminaison équitable exige que toute exécution maximale admise par l'hypothèse d'équité se termine.
+Sa portée demande de préciser la fin attendue et les chemins exclus, puis de justifier ces exclusions.
+Elle ne constitue pas le contrat de productivité d'un acteur persistant.
 
 Le modèle abstrait ne fixe pas le mécanisme d'isolation entre acteurs. Les garanties de typage peuvent établir des
 propriétés logiques d'accès dans le modèle ; elles ne démontrent pas, à elles seules, l'absence de canaux cachés ni
@@ -410,14 +417,14 @@ ordre d'initialisation par DAG topologique
 :::statement +titled
 Ordre compatible avec les dépendances
 
-Si le graphe de dépendances $`G` des acteurs et canaux est acyclique (vérifié en Phase 1.5 (chapitre 6,
-§{num "sec:c6-le-processus-de-compilation"}[])), il existe un tri topologique $`T` dans lequel chaque dépendance précède
+Si le graphe de dépendances $`G` des acteurs et canaux est acyclique, comme l'exige l'analyse de configuration
+(§{num "sec:c6-le-processus-de-compilation"}[]), il existe un tri topologique $`T` dans lequel chaque dépendance précède
 le nœud qui en dépend. Cet ordre exclut une dépendance circulaire ; il ne garantit pas, à lui seul, que chaque
 initialiseur termine ni que l'ordonnanceur fait progresser toutes les initialisations.
 :::
 
 :::proofsketch
-La Phase 1.5 calcule le tri topologique et échoue la compilation si un cycle est détecté (`ERR-ARC-001`). Pour un graphe
+L'analyse de configuration calcule le tri et refuse les cycles (`ERR-ARC-001`). Pour un graphe
 acyclique, l'existence de cet ordre découle du théorème {num "thm:tri_topologique"}[] (chapitre 2,
 §{num "sec:c2-six-schemas-de-metatheorie"}[]). L'argument établit l'ordre des dépendances, non la terminaison des
 opérations d'initialisation ni le progrès du runtime.

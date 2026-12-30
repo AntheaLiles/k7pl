@@ -106,11 +106,31 @@ processus, le sort des messages résiduels et la fermeture de l'environnement. D
 $`\mathsf{environment}(e)` ne couvre que la défaillance de $`\mathsf{try}` ; aucune transition d'arrivée de message
 externe n'est définie.
 
+_Comparaison de profils fermés._ On suppose un lot fini sans entrée externe ni opération de reprise en attente.
+Le prédicat $`D` exige la fin de tous les processus et l'absence de continuation suspendue.
+Le prédicat $`V` exige des boîtes vides et l'absence de message en transit.
+Le prédicat $`J` exige que chaque occurrence résiduelle soit conservée avec son identité et sa destination
+dans un journal durable dont la reprise est confiée à un autre lot.
+
+Avec $`Q` pour la quiescence, on compare $`F_v=Q\land D\land V` et $`F_j=Q\land D\land(V\lor J)`.
+Une boîte non vide entièrement journalisée sépare les deux fins.
+La première impose le drainage. La seconde impose de justifier le transfert et la reprise sans double livraison.
+Une occurrence perdue avant journalisation exige un invariant de conservation distinct dans les deux profils.
+
+Pour une fin $`F` donnée, $`Q\land\neg F` caractérise un arrêt bloqué du lot fermé.
+Un _blocage mutuel_ concerne un groupe non vide de processus en attente.
+Aucune continuation admise ne peut y débloquer le premier participant par un pas extérieur au groupe.
+Chacun dépend d'au moins un autre membre pour avancer.
+Un groupe bloqué peut coexister avec un acteur indépendant qui avance indéfiniment.
+Un arrêt sur message résiduel après la fin de tous les processus ne comporte au contraire aucun cycle d'attente.
+Ces critères laissent ouverts le choix de fin et la caractérisation des dépendances des gardes.
+
 Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
 $`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence
 d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
 $`\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $`\alpha_i=\mathsf{int}` à chaque
-étape. Une exécution infinie productive n'est donc pas, par définition, une divergence silencieuse.
+étape. Un chemin avec une infinité d'émissions visibles diffère donc d'un chemin entièrement interne.
+Un même état peut admettre les deux chemins.
 
 La fonction d'observation dépend de l'observateur. Elle
 sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est interne par construction ; les autres

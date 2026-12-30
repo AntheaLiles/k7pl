@@ -239,7 +239,7 @@ A valid entry cites only earlier identifiers. Its causal past consists exactly o
 - Connect §5.9 to the explicit dependency history of §5.10 and justify the required edges for each rule. Relate the occurrence counters to actual branch transitions and prove that the interpreter produces a permitted linear extension.
 - Relate the TLA-08 snapshot companion to the Lean definitions and the eventual source semantics. Account for identity, local views, result positions, frontier inheritance and completion.
 - Specify the environment's transition contract; do not model arbitrary environment actions without a source-level justification.
-- Decide whether global finality is defined by process termination, actor deactivation, empty mailboxes or another explicit lifecycle condition.
+- [Compare drainage and journal handoff](calculi-specification-evidence.md#progress-in-a-closed-batch). Decide the lifecycle, including actor deactivation, and justify conservation across the chosen boundary.
 - Define the observation map only after the action alphabet and state invariants are stable.
 - Keep the effect trace's event order separate from the LTS transition order; prove their compatibility rather than identifying them by notation.
 - Do not introduce fairness assumptions into the transition relation. Fairness belongs to a separately stated class of executions.

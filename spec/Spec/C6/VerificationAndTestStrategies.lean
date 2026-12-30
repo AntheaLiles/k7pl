@@ -28,32 +28,22 @@ de terminaison l'est moins : un argument structurel de décroissance sur une alg
 de l'absence d'effets. L'ordre retenu simplifie l'implémentation et regroupe les vérifications par nature ; à cet
 endroit précis, c'est un choix d'ingénierie présenté comme une contrainte logique.
 
-La vérification décrite au §{num "sec:c6-le-processus-de-compilation"}[] a pour conséquence de vider de leur sens la
-plupart des catégories usuelles de test, en les faisant coïncider avec des mécanismes déjà établis plutôt qu'avec des
-pratiques séparées. Un test unitaire, dans cette lecture, est _couvert pour partie_ par un type de raffinement vérifié
-par le solveur SMT de la Phase 7. Un test d'intégration l'est par la vérification du DAG topologique du chapitre 4
-(§{num "sec:c4-echelle-du-systeme"}[]). Un test de résilience l'est par l'arbre de supervision lui-même, dont la
-politique de redémarrage (chapitre 4, §{num "sec:c4-echelle-du-systeme"}[]) encaisse la panne plutôt que de la simuler.
-Une part de ce que le développeur écrirait ailleurs comme suite de tests est donc vérifiée une fois pour toutes à la
-compilation. Le mot _couvre_ est ici plus juste que le mot _est_, et la nuance n'est pas de prudence. Un test
-d'intégration éprouve des propriétés que la structure statique n'exprime pas ; un arbre de supervision est une structure
-de contrôle et non la propriété de résilience elle-même. Le test de propriétés reste donc nécessaire là où l'obligation
-n'a pas de forme statique, et l'oracle de référence demeure une hypothèse de confiance. Écrire l'équivalence plutôt que
-le recouvrement ferait passer pour démontré ce qui n'est qu'espéré.
+Un raffinement vérifié couvre les entrées et la propriété qu'il spécifie.
+Le contrôle du graphe de dépendances porte sur les cycles d'initialisation (§{num "sec:c4-echelle-du-systeme"}[]).
+Une politique de supervision indique les acteurs à redémarrer.
+Ces garanties laissent à tester l'accord avec le comportement voulu, les interactions et la reprise après panne.
+Une reprise peut respecter l'ordre de redémarrage tout en rejouant deux fois une demande.
 
-Les doctests occupent, dans ce paysage, une position particulière : le compilateur les exécute comme des tests unitaires
-ordinaires pendant la compilation, avant la génération de code (Phase 9), ce qui en fait la seule forme de test dont
-l'échec bloque la compilation elle-même plutôt qu'une exécution ultérieure. En mode `+strict-tdd`, un symbole public
-sans doctest associé est lui-même rejeté : la documentation devient une obligation de preuve comme une autre, vérifiée
-avec le même sérieux que le jugement lui-même.
+Les exemples exécutables de la documentation, ou _doctests_, sont des tests unitaires de compilation.
+Ils doivent réussir avant la génération de code en phase 9. Un échec bloque la compilation.
+En mode `+strict-tdd`, l'absence de doctest pour un symbole public la bloque aussi.
+Le succès atteste le résultat des exemples exécutés. Une propriété universelle exige une justification distincte.
 
-Un résidu dynamique subsiste néanmoins, et ce chapitre ne prétend pas l'éliminer : la falsification des indices SMT par
-test de propriétés (§{num "sec:c6-le-processus-de-compilation"}[], Phase 7), activée en mode `+verify`, reste un test au
-sens classique du terme : une exécution qui pourrait échouer, plutôt qu'une preuve qui ne le peut pas. Le chemin nominal
-de K7PL est statique de bout en bout ; ce résidu en est la seule exception assumée, et il ne porte que sur les indices
-qu'un développeur a lui-même fournis, jamais sur le cœur du système de types.
+En mode `+verify`, les tests de propriétés cherchent à réfuter les indices SMT fournis par le développeur
+(§{num "sec:c6-le-processus-de-compilation"}[], phase 7).
+Un témoin vérifié peut réfuter une borne. Une recherche infructueuse ne décharge aucune obligation.
 
-Une seconde exception, d'un autre ordre, tient à l'oracle lui-même : l'interpréteur de référence est supposé
+Une autre limite tient à l'oracle lui-même : l'interpréteur de référence est supposé
 sémantiquement correct par construction, sans qu'aucune preuve ne relie son comportement à la sémantique catégorique des
 chapitres 1 et 2. C'est une hypothèse de confiance, non un théorème.
 
@@ -134,6 +124,9 @@ Le théorème 1 de Tarski donne les points fixes extrêmes {cite "tarskiLatticeF
 $`\mu Z.\varphi` et $`\nu Z.\varphi` en désignent respectivement le plus petit et le plus grand point fixe.
 
 Avec $`*` pour l'ensemble des pas, la sûreté $`\nu Z.(\neg erreur\land [*]Z)` exclut toute erreur accessible.
+Pour une fin $`F` du profil fermé, le progrès global de {num "def:lts-k7pl"}[] se lit
+$`\nu Z.((F\lor\langle *\rangle\top)\land [*]Z)`.
+Il autorise une boucle sans service. La vivacité par réponse exige de servir chaque demande admise.
 La formule $`\mu Z.(servi\lor\langle *\rangle Z)` exprime la possibilité d'un service.
 Pour exiger le service sur toute exécution maximale, on emploie
 $`\mu Z.(servi\lor(\langle *\rangle\top\land [*]Z))`.
@@ -245,6 +238,20 @@ La règle WF2 de Lamport sépare le transfert de l'activation et celui des occur
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
 L'équité du planificateur et les engagements de l'environnement restent des hypothèses distinctes.
+
+Pour un message identifié, quatre questions portent sur des pas différents.
+L'ordonnanceur choisit-il le destinataire quand il peut avancer ?
+La mémoire rend-elle visible l'écriture publiée {cite "lahavMakingWeakMemory2021"}[] ?
+Le transport dépose-t-il le message envoyé ? L'environnement fournit-il l'entrée qui complète la garde ?
+Une boucle de sondage peut réaliser le choix de l'acteur sans rendre la publication visible.
+Un dépôt visible peut laisser la garde en attente d'une seconde entrée.
+Une garde activée peut encore perdre chaque compétition pour une occurrence commune.
+
+Le profil distingue donc les pas de planification, de propagation, de livraison et d'entrée externe.
+Si l'envoi dépose directement le message, la livraison fait partie du même pas.
+Si le transport est séparé, la réponse attendue exige de relier chaque envoi au dépôt de la même occurrence.
+Le système actuel ne fournit ni les pas de propagation matérielle ni une arrivée externe générale.
+Leur équité reste une hypothèse à formuler sur le raffinement qui introduira ces pas.
 
 Les théorèmes 1 et 3 de Wilke relient formule, automate d'arbres alternant et jeu de parité
 {cite "wilkeAlternatingTreeAutomata"}[].

@@ -182,7 +182,10 @@ a reduction under a scoped handler. Neither contract is selected.
 The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
 expansion node. The [drawing](../spec/figures/sources/compilation-process.drawio) and the
 [C6 phase descriptions](../spec/Spec/C6/CompilationProcess.lean) separate parsing (0) from expansion (1).
-The drawing is not the Verso source. Refer to the operations by name pending reconciliation.
+The drawing is not the Verso source. The C6 crosswalk keeps figure ordinals local and uses the named
+operations for cross-references. The wiring graph check differs from C5 fragment compatibility.
+Configuration resolution does not discharge type unification. Optimisation and link-time purge
+have separate preservation obligations.
 Separate passes expose the intermediate tree. A fused implementation needs a way to inspect the same boundary.
 Checking a macro definition, authorising its execution and typing the generated program are distinct actions.
 
@@ -464,6 +467,28 @@ The three-party receive cycle has dual endpoints but no enabled first output. An
 timeout differ. A single-slot channel can create opposite waits in distinct phases without deadlocking.
 The [C3 obligation](../spec/Spec/C3/ValueConstraints.lean) therefore compares phase-sensitive dependencies with
 a separate capacity invariant. Neither is adopted. No theorem transfers to arbitrary K7PL mailboxes, closure or replay.
+
+## Progress in a closed batch
+
+[C4](../spec/Spec/C4/OperationalSemantics.lean) compares two finality predicates under a closed environment.
+The [session discussion](../spec/Spec/C4/SystemScale.lean) distinguishes duality, a local step,
+a global step, mutual blocking, starvation and termination under fairness.
+[Padovani and Zavattaro, ECOOP version, definitions 1–3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol333-ecoop2025/LIPIcs.ECOOP.2025.24/LIPIcs.ECOOP.2025.24.pdf#page=7)
+use irreducibility and a condition on opportunities to terminate. An irreducible configuration may
+still fail the batch contract. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) uses fairness of
+specific transitions. Transferring one assumption to the other requires a separate argument.
+[Lahav et al.](https://people.mpi-sws.org/~viktor/papers/oopsla2021-fairness.pdf) distinguish thread
+and memory fairness. A transport receipt, a matching guard and an external input are distinct events.
+
+Run `deno test tools/ci-controller/tests/closed_batch_test.ts` with Deno 2.9.8.
+The [original fixture](../tools/ci-controller/tests/closed_batch_test.ts) checks a queue and an in-flight
+occurrence. A complete handoff meets only the journal policy. Missing, duplicated or misdirected records
+fail. Losing both messages and all records makes both predicates accept, so conservation during execution
+remains necessary. The fixture checks identities and destinations, not persistence or recovery.
+On the separate three-state graph the progress fixed point contains all states, inevitable service only
+the final one. The loop alternately enables and disables service without taking it.
+Weak fairness of service allows the loop. Strong fairness excludes it.
+Both policies stay under study. The source-to-profile relation and the global lifecycle remain open.
 
 ## Graded session uses
 

@@ -21,29 +21,22 @@ tag := "c6-le-processus-de-compilation"
 
 {label "sec:c6-le-processus-de-compilation"}
 
-Compiler un programme K7PL, c'est établir, dans un ordre que presque rien ne permet d'inverser (la Phase~5 et la
-suivante font exception, leur ordre étant un choix d'ingénieur que la section sur la vérification et le test reconnaît ;
-une optimisation pouvant engendrer des contraintes que la Phase~5 avait déjà déchargées, ces deux phases sont à itérer
-jusqu'à stabilisation plutôt qu'à enchaîner une fois), chacun des trois ordres de vérification du jugement germinal du
-chapitre 1, puis effacer entièrement les preuves qui les ont établies, ne laissant dans le binaire final que le terme
-qu'elles autorisent. Le pipeline présenté en figure {num "fig:comp-process"}[] décrit le parcours linéaire hors de
-l'itération ; la boucle entre les phases 5 et 6 représente leur réexécution jusqu'à stabilisation. Hors de cette boucle,
-chaque étape suppose la précédente acquise.
+Compiler un programme K7PL exige d'établir les trois composantes du jugement germinal du chapitre 1.
+La cible est l'effacement intégral des preuves dans le binaire, avec préservation du programme qu'elles autorisent.
+L'ordre de présentation exprime les dépendances retenues pour le compilateur.
+La résolution des contraintes et l'optimisation doivent pouvoir se répéter jusqu'à stabilisation.
 
-Un point de lecture s'impose avant de le suivre, car il évite une méprise sur ce que ces étapes sont, et lève une
-objection de comptage. Ce ne sont pas huit _passes_ mais huit _ordres de vérification_, chacun supposant le précédent
-acquis. La figure en montre dix, deux d'entre elles portant un numéro fractionnaire : ce sont des _points de contrôle_
-intercalaires (l'analyse de configuration en 1.5, qui comprend la vérification d'acyclicité, puis sa résolution en 2.5)
-et non des ordres supplémentaires, puisqu'elles n'établissent aucune des trois composantes du jugement. La numérotation
-fractionnaire dit exactement cela, et le compte reste de huit. Une implantation en comptera bien davantage, et c'est la
-configuration recommandée plutôt qu'une tension. Le cadre nanopass critique le compilateur organisé en un petit nombre
-de passes monolithiques, difficile à comprendre et à maintenir, où même un développeur expérimenté introduit des défauts
-subtils en modifiant une passe. Il recommande à la place une collection de passes fines n'accomplissant chacune qu'une
-seule tâche, structure qui _aligne_ l'implantation sur l'organisation logique
-{cite "sarkarEDUCATIONALPEARLNanopass2005"}[]. La littérature sur la compilation vérifiée y ajoute une seconde raison,
-indépendante de la maintenabilité : une passe qui n'accomplit qu'une tâche se vérifie isolément
-{cite "pattersonNext700Compiler"}[]. Deux sources, deux motifs, une même recommandation : et huit phases logiques n'en
-contredisent aucun.
+La figure {num "fig:comp-process"}[] présente huit opérations et deux contrôles intercalaires.
+Les numéros de ses cases sont locaux au dessin.
+Les phases du texte identifient les opérations détaillées du compilateur.
+Le nom de l'opération et le jugement à établir permettent de suivre une obligation entre les deux descriptions.
+La présentation par phases logiques laisse ouverte la décomposition en passes d'implantation.
+
+Le cadre nanopass sépare les transformations pour faciliter la maintenance
+{cite "sarkarEDUCATIONALPEARLNanopass2005"}[].
+La compilation vérifiée donne une seconde raison de les séparer.
+Une transformation isolée peut recevoir son propre énoncé de préservation {cite "pattersonNext700Compiler"}[].
+Il reste à composer ces garanties sur les représentations intermédiaires.
 
 ::::figure (label := "fig:comp-process") (src := "compilation-process") (alt := "Pipeline en serpentin : huit ordres de vérification et deux points de contrôle intercalaires. Une boucle entre ConstraintSolve (phase 5) et Optimize (phase 6) indique leur itération jusqu'à stabilisation.") (width := "90")
 :::caption
@@ -58,13 +51,25 @@ leur itération jusqu'à stabilisation ; 1.5 et 2.5 sont intercalaires.
 ::::
 
 :::note
-La figure place l'analyse syntaxique en 1 et ne représente pas séparément l'expansion.
-Le texte distingue l'analyse en 0 de l'expansion en 1.
-Une passe commune doit conserver l'arbre avant expansion si l'on veut contrôler cette frontière.
-Deux passes distinctes exposent cet intermédiaire et demandent de préserver sa portée lors du transfert.
-La figure place l'acyclicité en 1.5, le typage en 2, `TermProof` en 4 et `ConstraintSolve` en 5.
-Le texte qui suit situe ces contrôles en 2, 3, 6 et 7.
-La correspondance des phases reste à fixer avant d'utiliser leur numéro pour identifier une obligation.
+La correspondance se lit dans le sens du dessin vers le texte.
+
+* `Parse` (1) correspond à l'analyse syntaxique (0). L'expansion (1) intervient sur l'arbre obtenu.
+  Elle n'a pas de case propre. Une passe commune doit permettre d'inspecter l'arbre avant expansion.
+  Deux passes distinctes doivent préserver les liaisons lors du transfert.
+
+* `ConfigAnalysis` (1.5) contrôle le câblage (2). `TypeCheck` (2) établit le jugement de typage (3).
+  Le contrôle de configuration (2.5) ne désigne pas la résolution des variables d'unification (4).
+  Le premier concerne la configuration, la seconde complète le type.
+
+* `PurityCheck` (3) contrôle la pureté (5). `TermProof` (4) correspond au contrôle des indices de taille (6).
+  Ce dernier vise la terminaison en couche 3 et la productivité en couche 2.
+  Un algorithme partagé ne donne pas une preuve commune des deux propriétés.
+
+* `ConstraintSolve` (5) et `Optimize` (6) correspondent aux phases 7 et 8.
+  Une optimisation peut créer de nouvelles contraintes. La stabilisation doit être justifiée.
+
+* `CodeGen` (7) produit le code (9). `Link` (8) désigne l'édition de liens (10).
+  L'effacement des grades en phase 8 et la purge des blocs de spécification en phase 10 sont distincts.
 :::
 
 Tout commence par construire l'arbre syntaxique du texte du chapitre 5 et par y désucrer les sigils en attributs
@@ -150,16 +155,26 @@ disjoints, tandis que le reste est exporté vers un solveur SMT externe, sur les
 (§{num "sec:c3-les-contraintes-de-valeur"}[]). Ces théories doivent être nommées, faute de quoi la prévisibilité
 annoncée reste une intention~: l'arithmétique linéaire sur les entiers et les rationnels pour les bornes de taille et
 les grades fractionnaires, les tableaux pour les accès d'arène, les fonctions non interprétées pour les prédicats de
-raffinement opaques. Toutes sont décidables, ce qui fonde l'argument de terminaison de la Phase~7 ; leur combinaison ne
-l'est pas nécessairement, et la dette est ici de nommer ce sur quoi le compilateur se restreint. Soit
-$`\mathcal{T}_{\text{K7PL}}` la combinaison de ces théories. Le compilateur ne soumet au solveur que le fragment
-$`\mathcal{T}_0 \subseteq \mathcal{T}_{\text{K7PL}}` dont la décidabilité est acquise ; toute obligation hors de
-$`\mathcal{T}_0` est _rejetée à la compilation_ avec un code d'erreur, et jamais soumise. Ce que ce document ne fait pas
-encore est de délimiter $`\mathcal{T}_0`, et l'argument de terminaison de la Phase 7 vaut de ce fragment plutôt que de
-la combinaison entière. Le solveur reste une boîte noire pour les obligations internes à une compilation, reproduites
-dans le même environnement. Pour celles qui traversent la frontière de paquet, un _certificat_ est exigé : une réponse
-négative ne se croit pas sur parole, les solveurs modernes sachant produire des preuves vérifiables indépendamment. La
-Phase~7 porte cette clause. Une réserve porte sur l'ordre de cette phase et de la suivante. Les optimisations que la
+raffinement opaques. La cible de la phase 7 est un fragment sans quantificateurs.
+La décidabilité des théories prises séparément ne garantit pas celle de leur combinaison.
+Le compilateur doit délimiter le fragment $`\mathcal T_0\subseteq\mathcal T_{\mathrm{K7PL}}` et établir sa décidabilité.
+Il doit rejeter avant soumission toute obligation extérieure au fragment en indiquant la cause du refus.
+La délimitation et la preuve de terminaison de la procédure sur ce domaine restent ouvertes.
+
+Soit $`H` la conjonction des hypothèses traduites et $`P` la propriété à établir sous ces hypothèses.
+La requête de réfutation porte sur $`H\land\neg P`.
+Un verdict d'insatisfiabilité exige une preuve reconstruite ou un certificat contrôlé indépendamment.
+Un contre-exemple doit satisfaire les hypothèses et réfuter la conclusion.
+Les deux voies demandent de justifier la traduction entre l'obligation et la requête.
+Un verdict inconnu, un budget épuisé ou une justification invérifiable laisse l'obligation ouverte.
+Le compilateur doit alors refuser de la tenir pour acquise.
+
+La phase 7 applique ce contrôle aux résultats internes comme aux résultats importés.
+À la frontière de paquet, le certificat doit en outre accompagner l'obligation pour permettre sa vérification.
+La répétition d'une réponse dans le même environnement ne la valide pas.
+Ce contrat ne présume aucune intégration effective du solveur ni du vérificateur de certificats.
+
+Une réserve porte sur l'ordre de cette phase et de la suivante. Les optimisations que la
 Phase~8 conduit (déforestation, _inlining_, défonctionnalisation) transforment les contextes et peuvent donc engendrer
 des contraintes de grades que la Phase~7 avait déjà déchargées~: une boucle fusionnée multiplie les grades de ses deux
 corps, un appel intégré substitue son contexte à l'échelle de son propre grade. Le pipeline suppose ici une dépendance à
