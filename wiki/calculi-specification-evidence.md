@@ -1594,6 +1594,30 @@ The compiled automaton accepts exactly when one infinite path visits the atom ar
 For the identity body the least machine always rejects and the greatest always accepts.
 This is compatible with the general separation result below. It does not prove that result.
 
+Run the following inspection after building Metatheory. Each tuple gives the number of states,
+the start address and the priority vector in address order. The two identity cases have two states
+and entry priorities one and zero. The two nested cases have three states and entry priorities
+one and zero. Formula 2 has nine states, entry eight and nonzero priorities one and two at
+addresses six and eight. These addresses describe this compiler only. This execution inspects
+the output representation. The theorem quantifies over all formulas of the fragment.
+
+```sh
+(cd proofs && lake env lean --stdin <<'LEAN'
+import Metatheory.WilkeCompiler
+open K7PL.Proofs.Metatheory.Wilke
+open Compiler Segments
+def inspect (p : Formula Unit) :=
+  let a := (compile p).a
+  (compile p |>.size, a.start.val, (List.finRange _).map a.priority)
+#eval inspect (.mu (.ref 0))
+#eval inspect (.nu (.ref 0))
+#eval inspect (.mu (.nu (.ref 1)))
+#eval inspect (.nu (.mu (.ref 1)))
+#eval inspect (recurrence ())
+LEAN
+)
+```
+
 ## Scope of the property logic
 
 [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) keeps both alternation options under review.
@@ -1789,6 +1813,17 @@ constant-time reclamation or safe concurrent borrowing.
 
 Start at the [previously checked revision](https://github.com/AntheaLiles/k7pl/commit/0673037254aa673f538ad4bab95e9d680e42cc7b).
 Its [formal job](https://github.com/AntheaLiles/k7pl/actions/runs/52752999504/job/163282014419) predates these changes.
+[Run 52814110961](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961) tested
+[1df65424](https://github.com/AntheaLiles/k7pl/commit/1df654241e22e23d30c4bbd211ef82e0321629d4)
+against `4e4a401e` in merge tree `8da4b074`.
+The [formal audit](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163625813257)
+matched 270 declaration sets including the seven new Lean modules through GradedFork.
+The [controller job](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163491126807)
+ran all four test files selected below among 519 passing tests.
+The [model job](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163625621965)
+covered the 48 registered profiles.
+[Export validation](https://github.com/AntheaLiles/k7pl/actions/runs/52814110429/job/163483042440)
+passed without publication. These jobs do not cover the later compiler proof or the dynamic checker trace.
 Use the [PR checks](https://github.com/AntheaLiles/k7pl/pull/352/checks) only after matching the tested head.
 For a merge run, verify the second parent. Record a job result only for the files that job runs.
 The links below give the assumptions, primary sources, limits and negative controls for each change.
