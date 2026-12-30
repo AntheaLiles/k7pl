@@ -1,7 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 // SPDX-License-Identifier: CECILL-2.1
 
-import { closure, type Edge } from "../../case-study-iii/reachability.ts";
+import { graph } from "../../case-study-iii/call_graph.ts";
+import {
+  closure,
+  type Edge,
+  Permissions,
+} from "../../case-study-iii/reachability.ts";
 import { assert, assertEquals } from "./assert.ts";
 
 // Independent oracle. Start from edges alone, without a reflexive diagonal.
@@ -42,6 +47,25 @@ Deno.test("C7: all 512 directed three-vertex graphs agree by round and with Wars
       delta = closure(3, edges, "delta");
     for (const mode of ["naive", "delta"] as const) {
       const view = mode === "naive" ? naive : delta;
+      for (const encoding of ["range", "rows"] as const) {
+        const { permissions, ...actual } = closure(
+          3,
+          edges,
+          mode,
+          "view",
+          encoding,
+        );
+        const { permissions: _none, ...expected } = view;
+        assertEquals(actual, expected);
+        const nonempty = view.deltas[0] ? view.deltas.length - 1 : 0;
+        assertEquals(permissions, {
+          readChecks: view.scanned,
+          writeChecks: view.source.length,
+          conversionBytes: 16 * nonempty +
+            (encoding === "rows" ? 2 * view.scanned : 0),
+          reservedBytes: encoding === "rows" ? 17 : 8,
+        });
+      }
       const copy = closure(3, edges, mode, "copy");
       assertEquals(rounds(3, copy), rounds(3, view));
       assertEquals([copy.adjacent, copy.sameRow, copy.scanned, copy.probes], [
@@ -104,4 +128,68 @@ Deno.test("C7: invalid graph inputs cannot alias a different cell", () => {
     }
     assert(rejected);
   }
+});
+Deno.test("C7: read aliases expire together, including after reuse of the same range", () => {
+  function rejects(f: () => unknown) {
+    let failed = false;
+    try {
+      f();
+    } catch {
+      failed = true;
+    }
+    assert(failed);
+  }
+  for (const encoding of ["rows", "range"] as const) {
+    const g = new Permissions(4, encoding);
+    const other = new Permissions(4, encoding);
+    rejects(() => g.freeze(-1, 1));
+    rejects(() => g.freeze(1, 5));
+    rejects(() => g.freeze(1, 1));
+    const reader = g.freeze(1, 3), alias = reader;
+    const alien = other.freeze(1, 3);
+    reader.check(1);
+    alias.check(2);
+    g.write(0);
+    g.write(3);
+    rejects(() => g.write(1));
+    rejects(() => g.write(2));
+    rejects(() => g.write(4));
+    rejects(() => alias.check(3));
+    rejects(() => g.freeze(1, 2));
+    rejects(() => g.release(alien));
+    rejects(() => g.report());
+    g.release(reader);
+    g.write(1);
+    rejects(() => alias.check(1));
+    const next = g.freeze(1, 3);
+    rejects(() => g.release(reader));
+    rejects(() => reader.check(1));
+    next.check(2);
+    g.release(next);
+    rejects(() => g.release(next));
+    other.release(alien);
+    assertEquals(g.report().readChecks, 3);
+  }
+});
+Deno.test("C7: checker graph projection discards external and anonymous calls", () => {
+  const lines = [
+    "*** scripts/spec_checks/corpus.py ***",
+    "check_spec.main -> corpus.flat",
+    "corpus.flat -> corpus.read",
+    "corpus.flat -> corpus.read",
+    "corpus.flat -> corpus.<genexpr>",
+    "corpus.flat -> external.read",
+    "external.read -> corpus.flat",
+  ];
+  const sample = graph(lines.join("\n"));
+  assertEquals(sample, {
+    vertices: ["check_spec.main", "corpus.flat", "corpus.read"],
+    edges: [[0, 1], [1, 2]],
+  });
+  assertEquals(graph(lines.toReversed().join("\n")), sample);
+  assertEquals(closure(3, sample.edges, "delta", "view", "rows").deltas, [
+    2,
+    1,
+    0,
+  ]);
 });

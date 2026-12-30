@@ -5,16 +5,94 @@
  * One append-only table. [start,end) is the most recent delta. */
 export type Edge = readonly [number, number];
 
+// C3/C7 experiment only. For the paired columns the write domain is the complement
+// of one borrowed interval. A token can be shared until its scope ends.
+// Revocation invalidates every alias, including across identical intervals.
+export type Encoding = "range" | "rows";
+type ReadCap = { readonly grade: "cartesian"; check(index: number): void };
+
+export class Permissions {
+  #tags: Uint8Array;
+  #bounds = new Uint32Array(2);
+  #active?: ReadCap;
+  #changes = 0;
+  #reads = 0;
+  #writes = 0;
+  constructor(readonly capacity: number, readonly encoding: Encoding) {
+    if (!Number.isSafeInteger(capacity) || capacity < 0 || capacity > 2 ** 20) {
+      throw new RangeError("capacity");
+    }
+    this.#tags = new Uint8Array(encoding === "rows" ? capacity : 0);
+  }
+  #inside(i: number) {
+    if (!Number.isInteger(i) || i < 0 || i >= this.capacity) {
+      throw new RangeError("row");
+    }
+    return this.encoding === "rows"
+      ? this.#tags[i] === 1
+      : this.#bounds[0] <= i && i < this.#bounds[1];
+  }
+  write(i: number) {
+    if (this.#inside(i)) throw new Error("borrowed");
+    this.#writes++;
+  }
+  #convert(begin: number, end: number, read: boolean) {
+    if (this.encoding === "rows") {
+      this.#tags.fill(Number(read), begin, end);
+      this.#changes += end - begin;
+    }
+    this.#bounds[0] = read ? begin : 0;
+    this.#bounds[1] = read ? end : 0;
+    this.#changes += 8;
+  }
+  freeze(begin: number, end: number): ReadCap {
+    if (this.#active) throw new Error("live loan");
+    if (
+      !Number.isInteger(begin) || !Number.isInteger(end) || begin < 0 ||
+      end > this.capacity || begin >= end
+    ) throw new RangeError("window");
+    const cap: ReadCap = Object.freeze({
+      grade: "cartesian",
+      check: (i: number) => {
+        if (this.#active !== cap || !this.#inside(i)) {
+          throw new Error("invalid read");
+        }
+        this.#reads++;
+      },
+    });
+    this.#convert(begin, end, true);
+    this.#active = cap;
+    return cap;
+  }
+  release(cap: ReadCap) {
+    if (!this.#active || this.#active !== cap) throw new Error("wrong loan");
+    const [begin, end] = this.#bounds;
+    this.#active = undefined;
+    this.#convert(begin, end, false);
+  }
+  report() {
+    if (this.#active) throw new Error("unreleased loan");
+    return {
+      readChecks: this.#reads,
+      writeChecks: this.#writes,
+      conversionBytes: this.#changes,
+      reservedBytes: this.#bounds.byteLength + this.#tags.byteLength,
+    };
+  }
+}
+
 export function closure(
   n: number,
   edges: readonly Edge[],
   mode: "naive" | "delta",
   freeze: "view" | "copy" = "view",
+  permissions?: Encoding,
 ) {
   // Limit allocations in this small reference implementation.
   if (!Number.isInteger(n) || n < 0 || n > 1024) {
     throw new RangeError("vertex count");
   }
+  const guards = permissions ? new Permissions(n * n, permissions) : undefined;
   const source = new Uint32Array(n * n);
   const target = new Uint32Array(n * n);
   const known = new Uint8Array(n * n);
@@ -35,6 +113,7 @@ export function closure(
     previous = index;
     if (known[index]) return false;
     known[index] = 1;
+    guards?.write(count);
     source[count] = x;
     target[count++] = y;
     return true;
@@ -54,6 +133,7 @@ export function closure(
     const end = count;
     // Freeze the read range so discoveries cannot re-enter this same round.
     const begin = mode === "delta" ? start : 0;
+    const cap = begin < end ? guards?.freeze(begin, end) : undefined;
     const window = (column: Uint32Array) =>
       freeze === "copy"
         ? column.slice(begin, end)
@@ -65,12 +145,15 @@ export function closure(
       peakCopyBytes = Math.max(peakCopyBytes, bytes);
     }
     for (let i = 0; i < to.length; i++) {
+      cap?.check(begin + i);
       scanned++;
+      const x = from[i];
       for (const z of outgoing[to[i]]) {
         probes++;
-        insert(from[i], z);
+        insert(x, z);
       }
     }
+    if (cap) guards!.release(cap);
     deltas.push(count - end);
     if (count === end) break;
     start = end;
@@ -85,6 +168,7 @@ export function closure(
     sameRow,
     copiedBytes,
     peakCopyBytes,
+    permissions: guards?.report(),
     tableBytes: source.byteLength + target.byteLength + known.byteLength,
   };
 }
