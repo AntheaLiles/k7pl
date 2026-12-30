@@ -2702,6 +2702,126 @@ Joins sit across the third and fourth axes; reactivity across the third.
    chapter 4 still writes `(match ...)`; applying it waits for the author's
    go-ahead.
 
+## Programme of the dossiers, realigned on 2026-12-30
+
+On 2026-12-30 the author asked to realign the programme of this PR with
+the work PR 352 has treated, and with the work that follows it, before
+the actions of this PR resume. This section compares the open dossier
+and the next ones with that work. Observed facts, interpretations and
+proposals are kept apart. Nothing is decided here, and the
+specification is still written once every dossier is done
+(VOC-2026-11-14-013).
+
+### What changed around this PR
+
+Observed facts.
+
+- **PR 350** (Lean and Veil migration) is merged into this branch at
+  `f13460db`. The layer readers are ported to Lean
+  (`K7pl.Frontend.LayeredText`), and `tools/layer-check` compares them
+  with the K readers.
+- **PR 352** (calculi foundations) treats 39 theories, from the three
+  poles (λ, π, modal μ) to neighbours and contrasts. Each has a role, a
+  source-side check (a Lean transcription, a bounded model or an
+  analytical comparison) and open items. It also lists the notations
+  that several theories share: four μ, Π and π, σ, Σ and ς, three
+  notions of pattern, CSP, restriction and hiding, ambient, authority
+  and arena, divergence, rate and duration, choreography and
+  orchestration.
+- **PR 356** now carries the notation study, the theory inventory
+  consolidated on 2026-12-30, the phase 3 comparisons and the Datalog
+  study merged from PR 353. Its first objective is to study replacing
+  the braces of layer 1 with parentheses, layer 3 keeping its brackets.
+- **PR 357** lists the transfers of published guarantees to K7PL.
+- The script that checked the examples of the cards against the nesting
+  rule was a transcription kept outside the repository. It was lost with
+  the session's container. The page of the questionnaire and its
+  answers remain.
+
+### Dossier 2, card by card
+
+Observed facts in the first two columns; the third is a proposal.
+
+| Card | What PR 352 and the next PRs bring | Proposal |
+|---|---|---|
+| Q-FRM-201, declaring and naming a type | No calculus bears on the word. The delimiters of the examples depend on the notation study of PR 356 | Answer on the form; delimiters provisional |
+| Q-FRM-202, typed holes and ∀ | Chapter 3 relates Gen and Inst to System F. Chapter 2 uses parametricity in a proposed non-interference argument. PR 352 checks a graded diagonal example; a graded abstraction theorem stays open | Say in the card that a ∀ kept in the kernel carries that argument, whatever the surface forbids |
+| Q-FRM-203, comparators | Chapter 4 reconciles five equalities: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation, bisimilarity. At the proposed observer of layer 3, identity and tag exchange separate. Phase 3 of PR 356 fixes the observers | `equiv` names which relation it decides, and on which layer; the relation is decided apart from the word |
+| Q-FRM-204, arena, `slice`, `free` | Reclamation without GC or reference counting is restored as the aim of chapters 4 and 6. A partitioned fork derives cell exclusivity for one arena. The initial arena and unique write authority (H1), and the rules of `Slice` and `Par`, wait for the kernel. Destinations are compared with Bagrel and Spiwack | Answer the form; its semantics follows the kernel premise |
+| Q-FRM-205, grades and budgets | PR 352 separates grades, bags, directional sensitivity and cost, and checks exact-count graded substitution. Phase 3 of PR 356 compares leftover typing with graded channel sharing and asks where the grade resides | Keep the place of the grade open in the card until that comparison |
+| Q-FRM-206, pair, record or row | PR 352 compares product code on 885 terms, both row biases and disjoint union. Rows are a K7PL construction; the collision policy on linear fields stays open | Show both row biases and the open collision policy in the options |
+| Q-FRM-207, foreign interface | No calculus in PR 352. PR 350 models the foreign boundary (TLA06). PR 356 lists foreign and unsafe boundaries, and contracts, among the areas to inventory | Answerable now |
+| Q-FRM-208, sources and simulation | PR 352 checks fairness on a scheduler model and shows that a result can be delivered before it is recorded. Phase 3 of PR 356 compares mailbox drainage with journal handoff | Answer the form; the contract of the environment comes from that comparison |
+| Q-FRM-209, supervision | Chapter 4 in PR 352 now cites OTP: the strategy fixes which children restart, and the supervisor limits restart frequency. Postulate P4 requires rebuilding the logical state from the journal. « Le choix des notifications, de la stratégie et du seuil de reprise reste à relier au modèle de panne de K7PL. » PR 356 lists failure and persistence among the areas to inventory | Cite that passage in the card; the word is chosen here, the threshold with the fault model |
+
+### The next dossiers
+
+Proposals.
+
+- **Notation first.** Every example of the dossiers writes layer 1 with
+  `{ }`. If PR 356 moves layer 1 to parentheses, the examples change,
+  not the forms the author chose. The answers to dossier 2 can bear on
+  the forms now, and the examples are rewritten once the notation is
+  decided.
+- **Dossier 3, automata and actors.** PR 352 brings the join-calculus
+  (matching cost, coverage), the pattern calculus (selection on tuples,
+  three notions of pattern), the actor model (two unary clauses and
+  replay), sessions and graded sessions, multiparty sessions, the
+  chemical machine, Petri nets, bigraphs (place and link graphs, near
+  `loc`, `move` and `at`), ambients (movement against transfer) and
+  fairness. PR 356 compares conditional and closure-sensitive End,
+  leftover and graded sharing, drainage and handoff, and inventories
+  recognisers and transducers. Build dossier 3 after those comparisons,
+  so that no word decides a semantic question, and take the running
+  scenario from the witnesses of PR 352 where one fits.
+- **Dossier 4, rules and deduction.** PR 356 now compares three
+  interfaces for Datalog: a typed library, embedded rules, or a common
+  representation. How rules are written depends in part on that choice.
+  The refinement calculus, value constraints and induction and
+  coinduction (for `fold` and `unfold`) come with it. Open dossier 4
+  together with the Datalog trade-offs, as one question to the author.
+- **`declassify`** stays with resources once grades are written. PR 356
+  lists information flow among the areas to inventory, and PR 350 models
+  trace noninterference (TLA11).
+
+### Points put back
+
+- **Q-FRM-104**, how a reaction names what it caught: nominal binding
+  (fresh names opened linearly) and the three notions of pattern of
+  PR 352 bear on it. Move it to dossier 3.
+- **Q-FRM-105**, holes in a text: a destination in PR 352 also has holes
+  (Bagrel and Spiwack). The non-collision criterion applies. Move it to
+  dossier 3 with Q-FRM-104.
+- **The n-ary reading of `imply` and `nimply`** (proposed right fold)
+  and of `xor` and `xnor` (parity): PR 352 brings nothing on it. Still
+  to put back.
+- **Chapter 1's table and chapter 5**: PR 352 changes chapter 1. Read the
+  table again once PR 352 is merged.
+
+### Method
+
+Proposals.
+
+- Weigh non-collision (Q-METH-001) against the shared notations listed
+  by PR 352.
+- Check the examples with the repository's readers (`tools/layer-check`,
+  the Lean reader of PR 350) rather than a transcription of the rule.
+- A word does not carry a proof status: the word of a construct whose
+  guarantee is a transfer in PR 357 says nothing of that guarantee.
+
+### Order
+
+Proposals.
+
+1. Answers to dossier 2, on the forms; delimiters provisional.
+2. The notation decision of PR 356; the examples are rewritten.
+3. PR 352 merged; chapter 1's table read again.
+4. Phase 3 of PR 356 on End, sharing and drainage; then dossier 3.
+5. The Datalog trade-offs of PR 356; then dossier 4.
+6. The global lot, glyphs and the writing of the specification, as
+   decided (VOC-2026-10-26-002, VOC-2026-11-03-018,
+   VOC-2026-11-14-013).
+
 ## Thematic dossier 2 (2026-11-14): layer 1
 
 The author confirmed the reading of layer 1 on 2026-11-14

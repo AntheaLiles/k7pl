@@ -860,6 +860,16 @@ contradiction to state, not to resolve in silence.
   - supervision.
   It takes up Q-LEM-104, 112, 113, 123, 124, 219 and 220, set aside
   since lemma lots 2 and 3.
+- **Programme of the dossiers realigned on 2026-12-30 (proposed, not
+  decided).** At the author's request, [research](research.md),
+  « Programme of the dossiers, realigned on 2026-12-30 », compares
+  dossier 2 and the next dossiers with the work of PR 352 and with
+  PR 356 and PR 357:
+  - each card of dossier 2 with what PR 352 brings and what waits;
+  - the examples rewritten once PR 356 decides the notation of layer 1;
+  - dossier 3 after the phase 3 comparisons of PR 356, dossier 4 with
+    its Datalog trade-offs;
+  - Q-FRM-104 and Q-FRM-105 moved to dossier 3.
 - **Statement of 2026-11-14: n-ary logic, layer 3, layer 1, and when
   the specification is written.** Recorded verbatim in
   [questions](questions.md) as VOC-2026-11-14-009 to -013. In short:
