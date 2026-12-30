@@ -134,6 +134,9 @@ Le théorème 1 de Tarski donne les points fixes extrêmes {cite "tarskiLatticeF
 $`\mu Z.\varphi` et $`\nu Z.\varphi` en désignent respectivement le plus petit et le plus grand point fixe.
 
 Avec $`*` pour l'ensemble des pas, la sûreté $`\nu Z.(\neg erreur\land [*]Z)` exclut toute erreur accessible.
+Pour une fin $`F` du profil fermé, le progrès global de {num "def:lts-k7pl"}[] se lit
+$`\nu Z.((F\lor\langle *\rangle\top)\land [*]Z)`.
+Il autorise une boucle sans service. La vivacité par réponse exige de servir chaque demande admise.
 La formule $`\mu Z.(servi\lor\langle *\rangle Z)` exprime la possibilité d'un service.
 Pour exiger le service sur toute exécution maximale, on emploie
 $`\mu Z.(servi\lor(\langle *\rangle\top\land [*]Z))`.
@@ -245,6 +248,20 @@ La règle WF2 de Lamport sépare le transfert de l'activation et celui des occur
 L'équité d'un acteur permet encore de délaisser une occurrence particulière dans sa boîte.
 Une garantie par message exige de suivre son identité et de préciser quand une garde le rend admissible.
 L'équité du planificateur et les engagements de l'environnement restent des hypothèses distinctes.
+
+Pour un message identifié, quatre questions portent sur des pas différents.
+L'ordonnanceur choisit-il le destinataire quand il peut avancer ?
+La mémoire rend-elle visible l'écriture publiée {cite "lahavMakingWeakMemory2021"}[] ?
+Le transport dépose-t-il le message envoyé ? L'environnement fournit-il l'entrée qui complète la garde ?
+Une boucle de sondage peut réaliser le choix de l'acteur sans rendre la publication visible.
+Un dépôt visible peut laisser la garde en attente d'une seconde entrée.
+Une garde activée peut encore perdre chaque compétition pour une occurrence commune.
+
+Le profil distingue donc les pas de planification, de propagation, de livraison et d'entrée externe.
+Si l'envoi dépose directement le message, la livraison fait partie du même pas.
+Si le transport est séparé, la réponse attendue exige de relier chaque envoi au dépôt de la même occurrence.
+Le système actuel ne fournit ni les pas de propagation matérielle ni une arrivée externe générale.
+Leur équité reste une hypothèse à formuler sur le raffinement qui introduira ces pas.
 
 Les théorèmes 1 et 3 de Wilke relient formule, automate d'arbres alternant et jeu de parité
 {cite "wilkeAlternatingTreeAutomata"}[].

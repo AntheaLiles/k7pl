@@ -391,8 +391,15 @@ d'invoquer l'équité mémoire : sans propagation équitable des écritures, un 
 observer la publication d'un producteur {cite "lahavMakingWeakMemory2021"}[]. L'absence de blocage est une autre
 propriété, qui requiert la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
 ni le progrès global ni la terminaison équitable {cite "jacobsSelfDualDistillationSession2022"}[] {cite "PADOVANI"}[].
-Ces dernières propriétés dépendent aussi du profil d'ordonnancement et des hypothèses de communication ; elles ne sont
-pas déduites du seul typage.
+La dualité associe deux actions complémentaires du protocole. Elle ne les planifie pas.
+Le progrès local ({num "thm:progres"}[]) concerne un calcul clos sous ses hypothèses de disponibilité.
+Le progrès global exige un pas depuis tout état accessible non final du profil fermé.
+Ici, l'absence de blocage mutuel vise les groupes en attente réciproque.
+Une session dont la requête reste sans réponse peut subir une famine pendant que le groupe avance.
+Inversement, servir chaque requête d'un flux infini laisse le service actif.
+La terminaison équitable exige que toute exécution maximale admise par l'hypothèse d'équité se termine.
+Sa portée demande de préciser la fin attendue et les chemins exclus, puis de justifier ces exclusions.
+Elle ne constitue pas le contrat de productivité d'un acteur persistant.
 
 Le modèle abstrait ne fixe pas le mécanisme d'isolation entre acteurs. Les garanties de typage peuvent établir des
 propriétés logiques d'accès dans le modèle ; elles ne démontrent pas, à elles seules, l'absence de canaux cachés ni
