@@ -278,6 +278,10 @@ Elle repose sur les chemins non vides qui relient son état d'entrée à lui-mê
 Une priorité supérieure accessible sans retour ne change pas le verdict d'une branche qui revient indéfiniment.
 Sur une telle branche, le joueur 0 gagne pour ν et perd pour μ.
 Après un dernier retour, seule la suite des priorités du corps intervient.
+La transcription vérifie aussi le dépliage de chaque lieur sur l'automate.
+Le premier saut mène au corps. Le test de la variable liée renvoie à l'entrée.
+Les mondes acceptés forment un point fixe du corps. Cette équation ne détermine pas lequel.
+Pour le corps identité, toute partie de l'ensemble des mondes est un point fixe.
 Le raccord entre les segments et les exécutions de l'automate compilé reste ouvert.
 
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée

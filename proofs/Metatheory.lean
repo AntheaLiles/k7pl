@@ -58,3 +58,4 @@ import Metatheory.GradedFork
 import Metatheory.WilkePriority
 import Metatheory.WilkeRuns
 import Metatheory.WilkeComposition
+import Metatheory.WilkeUnfold

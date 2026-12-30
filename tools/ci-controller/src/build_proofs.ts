@@ -340,6 +340,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Composition.cut",
   "K7PL.Proofs.Metatheory.Wilke.Composition.graft",
   "K7PL.Proofs.Metatheory.Wilke.Composition.substitution",
+  "K7PL.Proofs.Metatheory.Wilke.Unfold.reindex",
+  "K7PL.Proofs.Metatheory.Wilke.Unfold.jump_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
+  "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
 ] as const;
 
 /**

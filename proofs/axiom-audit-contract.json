@@ -1999,6 +1999,51 @@
         "Quot.sound"
       ],
       "role": "Wilke equation 53 for positive substitution of finite alternating automata on arbitrary Kripke structures"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.reindex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: reindex states preserving all transitions and priorities"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.jump_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: add or remove a single entry jump"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: fold the disjoint body copy onto the recursive machine"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 57-62: recursive acceptance is a fixed point of the positive body"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: extremal bounds from the fixed point equation alone"
     }
   ]
 }
