@@ -289,6 +289,16 @@ Pour ν, on part d'une partie incluse dans son image.
 Chaque monde de cette partie admet une exécution du corps dont les retours restent dans la partie.
 La greffe de ces exécutions conserve l'acceptation, même si les retours sont en nombre infini.
 
+La construction structurelle du théorème 1 traite les formules positives en leurs variables liées.
+La négation porte sur les atomes. Deux occurrences d'une même sous-formule peuvent recevoir des états distincts.
+Un indice désigne le lieur en remontant depuis l'occurrence, à partir de zéro.
+Sous deux lieurs, l'indice un désigne donc le lieur extérieur.
+La transcription Lean relie satisfaction, acceptation par l'automate fini et stratégie gagnante du joueur 0.
+Cette équivalence vaut sur toute structure de Kripke pointée, même si un monde a une infinité de successeurs.
+Pour le corps identité, l'automate de μ rejette tout monde et celui de ν accepte tout monde.
+Pour le service récurrent, l'automate reconnaît les visites infiniment fréquentes sur un même chemin.
+Le résultat ne fournit ni stratégie calculée ni interprétation des chemins équitables du langage.
+
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.
 Pour des points fixes imbriqués, la borne vaut pour un calcul intérieur à paramètres fixés.

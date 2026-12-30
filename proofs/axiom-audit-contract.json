@@ -2062,6 +2062,77 @@
         "Quot.sound"
       ],
       "role": "Wilke Lemma 5, equation 56: greatest fixed point for the even entry by repeated grafting"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.recurrence_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Example 1 Formula 2: the compiled nested automaton recognises infinite visits on one path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.identity_boundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1 boundary: the compiled identity bodies separate least and greatest solutions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.at_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemmas 2-3: re-root accepting graphs at local Boolean and modal obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.negative_origin",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: the compiler only negates original atoms and preserves positive binder holes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1 by Lemmas 2, 3 and 5 for indexed positive formulas and arbitrary valuations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: finite alternating automaton acceptance iff modal satisfaction on arbitrary pointed models"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_segments",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: flat acceptance and the return-segment presentation recognise the same worlds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.wins_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorems 1 and 3: winning strategies of the compiled game iff satisfaction"
     }
   ]
 }
