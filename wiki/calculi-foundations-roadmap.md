@@ -187,7 +187,9 @@ The graded adjunction, K7PL consistency and the treatment of a shared cell remai
 _Review, lines 107–119._ [Reference homomorphism and scoped choice](calculi-specification-evidence.md#handling-and-delimitation).
 [Finite normal forms, temporal projections and counterexamples](calculi-specification-evidence.md#scoped-transformers-and-their-limits)
 separate generated syntax from semantic membership. The full demonstration stays open.
-Unrestricted ω composition fails in the language model. The ordered quotient and C4 step under Sc need proofs.
+Unrestricted ω composition fails in the language model.
+[Grouping by three](calculi-specification-evidence.md#grouping-before-iteration) separates reachability
+even when grouping by two succeeds. The ordered quotient and C4 step under Sc need proofs.
 
 - [x] Cite Plotkin–Power (2003) and Plotkin–Pretnar (2009).
 - [x] Cite Plotkin alone; situate Eff, Koka, scoped effects and hefted algebras; document the factorisation condition.
@@ -500,10 +502,11 @@ that order only. The [conclusion](../spec/Spec/Conclusion.lean) applies three pr
 transport costs and linear residues. Their statement does not establish a transfer.
 [Annex A](../spec/Spec/AnnexA.lean) gives an illustrative diagnostic catalogue.
 A diagnostic alone cannot establish the property it names.
+[Shared notation](calculi-specification-evidence.md#reading-shared-notation) links each contrast to its use site.
 
 - [x] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
 - [x] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.
-- [ ] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
+- [x] Disambiguate homonyms: four μs; Π/π; σ/Σ/ς; three pattern notions; CSP; CCS/π restriction vs CSP hiding; ambient/authority/arena; CSP/λ divergence; rate/duration; choreography/orchestration and projections.
 - [x] Preserve the priority order: (1) μ and property logic; (2) equivalences and Gorla validation of λ→π; (3) founders' lineage (Church, Milner π, Honda, Wadler, Plotkin–Pretnar, Levy, Girard, Kozen); (4) absences/contrasts, actors/OTP, arenas/ambients, refinements, Datalog Case Study III, guarantee/estimation.
 - [ ] For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link.
 - [x] Do not merge the statuses “inherited”, “adapted”, “analogous”, “conjectured” and “proved”.

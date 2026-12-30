@@ -153,6 +153,30 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+### Grouping before iteration
+
+[Kozen](https://www.cs.cornell.edu/~kozen/Papers/ka.pdf), introduction, interprets product as relational
+composition and star as reflexive transitive closure. [Kiefer and Ryzhikov](https://arxiv.org/pdf/2408.05762),
+§1, explain eventual periodicity of positive Boolean matrix powers.
+The following comparison is original to the C3 audit. Here ω denotes arbitrarily many finite repetitions.
+
+Run `deno test tools/ci-controller/tests/scoped_transformers_test.ts`.
+On all 512 labelled relations R on three states, traverse the positive powers until the first repeated matrix.
+Right multiplication by R then repeats the same suffix. Compare the union including identity with a graph search.
+For each distinct power compare (Rⁿ)* with R*. The former keeps only paths grouped into blocks of n steps.
+The reverse nesting (R*)ⁿ retains R* for positive n. Grouping by zero yields the identity separately.
+
+| First positive n with different reachability | Relations | Witness or boundary |
+|---|---:|---|
+| 2 | 111 | An isolated edge disappears after squaring. |
+| 3 | 2 | Either orientation of the three-cycle. Its square reverses the cycle, its cube is identity. |
+| None | 399 | Includes all 333 relations with R contained in R², including all 64 reflexive ones. |
+
+Using R* as an upper bound covers all tested groupings but admits spurious destinations on both failing rows.
+Requiring growth from the first positive power excludes 66 passing relations in this model.
+The test forgets labels, multiplicities and time. It cannot certify exact replay, a graded quotient or
+a reduction under a scoped handler. Neither contract is selected.
+
 ## Expansion inputs and compiler phases
 
 The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
@@ -796,6 +820,21 @@ Keep the general claim open. Validate group derivability, decision visibility an
 the full semantics. Search for a formal reconciliation of Example 2 and the election proof,
 and a linear notification protocol without leftover messages (*à surveiller dans la littérature*).
 No scheduler, delivery discipline or change to the safety core is selected.
+
+## Reading shared notation
+
+Resolve the notation at its use site before comparing two results.
+
+| Where | Distinguishing question |
+|---|---|
+| [μ and Π](../spec/Spec/C1/GerminalAxiomatics.lean) | Does μ form an initial algebra, bind a modal variable, capture a continuation or bind protocol recursion? In a machine configuration it denotes arena state. Π forms a dependent product. π names a process calculus. |
+| [Substitution](../spec/Spec/C5/SpecialisedNotations.lean) | Does σ substitute terms, Σ form a dependent sum or ς bind a method receiver? |
+| [Patterns](../spec/Spec/C5/UniversalSExpressions.lean) | Which payload matches? Which messages must coexist? Which whole value does `@` retain? A capture grants no second use. |
+| [CSP and divergence](../spec/Spec/C4/ActorScale.lean) | CSP here denotes communicating processes, not constraint satisfaction. Which events become internal? An infinite λ reduction alone does not answer that question. |
+| [Restriction and hiding](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | Can an isolated action proceed? CCS restriction blocks it but permits synchronisation. π binds a private name whose scope may extend. CSP hiding internalises a permitted event. |
+| [Boundaries](../spec/Spec/C4/ActorScale.lean) | Does the boundary contain processes (mobile ambient), delimit allocations (arena) or concern rights available without transfer (ambient authority)? |
+| [Rates](../spec/Spec/C4/SystemScale.lean) and [time bounds](../spec/Spec/C6/VerificationAndTestStrategies.lean) | A PEPA rate has units of inverse time. A duration bounds elapsed time. The reciprocal of an exponential rate gives a mean, never a deadline. |
+| [Coordination](../spec/Spec/C4/SystemScale.lean) | Does a choreography describe interactions or an orchestrator direct them? Projecting a global type, a choreography or an execution yields a local type, participant code or visible events respectively. |
 
 ## Name fusion
 
