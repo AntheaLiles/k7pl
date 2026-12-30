@@ -307,6 +307,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.LinearNames.in_scope",
   "K7PL.Proofs.Metatheory.LinearNames.binders",
   "K7PL.Proofs.Metatheory.LinearNames.fresh_use",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.typed",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.fails_preservation",
 ] as const;
 
 /**

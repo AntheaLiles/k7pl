@@ -1009,7 +1009,17 @@ The rank argument concerns those traversal rules on finite trees. It does not sh
 
 [Abadi et al.](https://doi.org/10.1017/S0956796800000186) make substitutions explicit.
 [Melliès](https://link.springer.com/chapter/10.1007/BFb0014062) refutes unrestricted transfer to λσ
-even from simply typed terms. The publisher abstract establishes the result, not a reconstruction of the sequence.
+even from simply typed terms. [ExplicitLoop](../proofs/Metatheory/ExplicitLoop.lean) reconstructs the
+witness using [Schack-Nielsen and Schürmann, Figure 1 and the counterexample](https://researcher.itu.dk/ws/files/108313418/ITU2011150pdf.pdf).
+The initial annotated term has type base → base. The existing reducibility proof establishes strong
+normalisation under ordinary β. Translation erases annotations and changes zero-based indices to
+one-based ones. Under the outer binder a β-step creates a suspended redex. Propagating the closure
+first and delaying cancellation of the shift embeds the next redex inside the substitution.
+Induction on the previous delays proves that this can be repeated after any finite number of stages.
+Accessibility for the explicit reduction would contradict this progress invariant. Only the contextual
+rules needed to witness the failure are included. No bound on reduction length is used.
+Run `cd proofs && lake build Metatheory.ExplicitLoop && lake env leanchecker --fresh Metatheory.ExplicitLoop`.
+
 [Kesner, Theorem 3.6](https://arxiv.org/pdf/0905.2539#page=8) proves preservation for λex on pure λ inputs.
 Neither reduction system is specified as K7PL's. A future explicit calculus must identify the rules and prove
 simulation, confluence and preservation separately. No decision between representations is implied.

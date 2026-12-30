@@ -50,3 +50,4 @@ import Metatheory.WilkeBasic
 import Metatheory.WilkePaths
 import Metatheory.WilkeSegments
 import Metatheory.LinearNames
+import Metatheory.ExplicitLoop

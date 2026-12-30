@@ -216,7 +216,9 @@ The demonstration is sequential and external to K7PL. Capture typing and preserv
 _Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes syntax by scope and discusses duplication.
 [Lean instance and traversal checks](calculi-specification-evidence.md#scope-transport-and-strong-normalisation)
 separate capture from scope and structural traversal from strong normalisation of a rewrite system.
-The source request to explain avoidance by index stays open because that inference fails.
+[The same typed witness in Lean](../proofs/Metatheory/ExplicitLoop.lean) normalises for ordinary β
+and fails strong normalisation after explicit substitution. The proposed explanation by index alone
+fails. Keep the claim open until the actual expansion rules admit a separate argument.
 The example uses a specific injection, with a decreasing measure for pending renamings only.
 [Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
 separate the body prefix, occurrence order and per-path usage.
