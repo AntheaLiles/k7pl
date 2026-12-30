@@ -1712,6 +1712,41 @@ constant-time reclamation or safe concurrent borrowing.
 
 ## Verification by artifact
 
+### Evidence added after the integration review
+
+Start at the [previously checked revision](https://github.com/AntheaLiles/k7pl/commit/0673037254aa673f538ad4bab95e9d680e42cc7b).
+Its [formal job](https://github.com/AntheaLiles/k7pl/actions/runs/52752999504/job/163282014419) predates these changes.
+Use the [PR checks](https://github.com/AntheaLiles/k7pl/pull/352/checks) only after matching the tested head.
+For a merge run, verify the second parent. Record a job result only for the files that job runs.
+The links below give the assumptions, primary sources, limits and negative controls for each change.
+
+| Local evidence | Expected observation | Remaining obligation |
+|---|---|---|
+| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | Supply flat run decomposition, priorities and general separation |
+| [Private moves](#reference-translation-into-asynchronous-π) | Private steps complete a chosen handshake on terms and classes | Complete every first step and commute competing moves |
+| [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
+| [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
+| [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |
+| [Scoped choice](#handling-and-delimitation) | Figures 7 and 8 yield two answers and one respectively | Check row typing and cost transport |
+| [Session signatures](#graded-session-uses) | Channel, server and payload grades give different client types | Compare residual typing and choose where the grade resides |
+| [Ordered quotient](#a-decidable-ordered-quotient-for-scoped-annotations) | Compare all generated maps on the finite carrier | Restore multiplicity and handle unrestricted iteration |
+| [Rings](#almost-sure-election-without-scheduler-fairness) | Check ranks and a losing path on each finite graph | Resolve the separate Table 3 discrepancy and arbitrary size |
+| [Selection](#cold-index-versus-scanning) | Compare two policies and scanner versus index | Check concurrent updates and fairness |
+| [Access rights](#access-rights-on-a-recorded-call-graph) | Reproduce the graph digest and permission traffic for both loops | Check typed borrowing and native costs |
+
+Use the [pinned declarations](../proofs/axiom-audit-contract.json) for the exact names and dependencies.
+The following local selection fails on any unsuccessful command. Recreate the checker trace separately
+with the command in the access-rights section. A controller test on a fixture does not run that trace.
+
+```sh
+set -e
+(cd proofs && lake build Grades Structural Memory Metatheory && lake env leanchecker --fresh Metatheory)
+(cd tools/ci-controller && deno test tests/asynchronous_election_test.ts tests/transformer_quotient_test.ts \
+  tests/pattern_selection_test.ts tests/case_study_iii_test.ts)
+```
+
+### Earlier evidence by job
+
 The verification links below apply only to [the inspected head](https://github.com/AntheaLiles/k7pl/commit/7ade9cb4640e1084f2452eb1678289142c5f8808)
 tested against `4e4a401e0cc6c33d68d214bcdc346005ba3d7e98` in
 [run 52642488699](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699).
