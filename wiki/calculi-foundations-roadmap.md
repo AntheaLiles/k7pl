@@ -506,6 +506,8 @@ transport costs and linear residues. Their statement does not establish a transf
 [Annex A](../spec/Spec/AnnexA.lean) gives an illustrative diagnostic catalogue.
 A diagnostic alone cannot establish the property it names.
 [Shared notation](calculi-specification-evidence.md#reading-shared-notation) links each contrast to its use site.
+[Evidence by artifact](calculi-specification-evidence.md#verification-by-artifact) identifies the reviewed tree,
+job logs, reproduction commands and later changes. Unfinished demonstrations still need their own evidence.
 
 - [x] State the three criteria for adopting an imported calculus: congruence of the equivalence, distributed implementation cost, compatibility with affine/linear resources.
 - [x] State the distinct roles: λ substrate, π target/borrowed and bounded process calculus, modal μ property logic; nominal = metatheory, probabilistic = equivalence, Petri = semantic model, choreographies = type discipline/global language, CHAM = semantic format.

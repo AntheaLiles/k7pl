@@ -1511,9 +1511,52 @@ A copy is a representation cost, not a measured grade coercion. To measure that 
 permission conversion at the freeze boundary and compare its implementation with the same access stream.
 This part of the measurement action remains open.
 
+## Verification by artifact
+
+The verification links below apply only to [the inspected head](https://github.com/AntheaLiles/k7pl/commit/7ade9cb4640e1084f2452eb1678289142c5f8808)
+tested against `4e4a401e0cc6c33d68d214bcdc346005ba3d7e98` in
+[run 52642488699](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699).
+GitHub tested the merge tree `813b4c8c`. Read the statement, assumptions and limits at each linked
+example above. These jobs check the following evidence classes, not every scientific argument in the prose.
+
+| Evidence | Log and scope | Boundary |
+|---|---|---|
+| Lean modules | [Formal build](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162915290324) records the build of each changed leaf module in Grades, Memory, Structural and Metatheory. Look up the declaration in the `AXIOM-AUDIT` lines. | Exact dependency audit passed for 235 declarations across the formal chain. This is not a count of theorems about K7PL. |
+| Deno experiments | [Controller tests](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162914705724) ran every changed test module under `tools/ci-controller/tests`. Search for its filename and the test name. The whole suite passed 508 tests. | A fixture's finite domain and interpretation still apply. The test job does not run every stand-alone experiment. |
+| TLC | [Registered models](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162914950263) matched all 48 expected outcomes, including negative controls. Use the profile identifier from the [snapshot record](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension). | Results concern the configured bounds. Stand-alone mutations outside the manifest require their own run. |
+| Specification | [Fast checks](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162914950506), [Verso](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162915386587) and [PDF](https://github.com/AntheaLiles/k7pl/actions/runs/52642488699/job/162917868092) succeeded. | Compiling an example does not validate its mathematical interpretation. See the [statement audit](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) for the reader discrepancy. |
+
+To reproduce the selection without a second file inventory, run in a checkout containing both commits.
+
+```sh
+base=4e4a401e0cc6c33d68d214bcdc346005ba3d7e98
+reviewed=7ade9cb4640e1084f2452eb1678289142c5f8808
+git diff --name-only "$base" "$reviewed" -- 'proofs/*/*.lean' 'tools/ci-controller/tests/*_test.ts'
+git diff --name-status "$reviewed" HEAD -- proofs tools/ci-controller tools/case-study-iii models spec
+```
+
+The second command identifies later changes to review separately, including imported code.
+The newer inert-path proof, closed-batch and citation checks and window measurements have local evidence.
+No entry above transfers the old CI verdict to them. The analytical examples, kernel-dependent
+proofs and uninstantiated source correspondences retain their stated limits.
+
 ## Reproduction
 
-Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root, with the pinned Lake dependencies available, run
+Use the repository pins Lean 4.34.0 and Deno 2.9.8. From the repository root with the pinned Lake dependencies,
+build the four maintained domains and run the complete controller suite, including
+[the citation audit](../tools/ci-controller/tests/bibliography_usage_test.ts),
+[capability controls](../tools/ci-controller/tests/capability_transfer_test.ts) and
+[model inventory tests](../tools/ci-controller/tests/tla_model_check_test.ts).
+
+```sh
+(cd proofs && lake build Grades Structural Memory Metatheory)
+(cd tools/ci-controller && deno fmt --check && deno lint && deno task test)
+```
+
+For targeted checks, the fork series comprises [independent paths](../proofs/Metatheory/Interleaving.lean),
+[frontiers](../proofs/Metatheory/ForkTrace.lean), [linear extensions](../proofs/Metatheory/ForkLinearization.lean)
+and [prefixes](../proofs/Metatheory/ForkPrefix.lean). See the [fork analysis](calculi-l1-1-transition-system.md)
+for the hypotheses on snapshots and writes. Run the following selections as appropriate.
 
 ```sh
 (cd proofs && lake build Grades.ValueSubstitution Metatheory.CausalHistory Metatheory.ProcessBoundaries Metatheory.FiniteModal Metatheory.CallGraph Metatheory.ActionFairness Metatheory.Tarski Metatheory.OperationalCorrespondence Metatheory.DivergenceWitness Metatheory.FullAbstraction Metatheory.Boudol Metatheory.ProcessReduction Metatheory.STLC Metatheory.LambdaConfluence Metatheory.LambdaNormalization Metatheory.ParametricSecurity Metatheory.GradedSubstitution Metatheory.Handlers Metatheory.Metasubstitution Metatheory.LinearSubstitution Metatheory.PatternBranch Metatheory.ContextualCalculus Metatheory.CartesianMachine Metatheory.LensComposition Metatheory.IndexedCost Metatheory.DestinationModes Metatheory.Stratification Metatheory.FairRefinement Metatheory.StringDiagrams Metatheory.SortedNames Metatheory.BinaryCut Metatheory.RoleProjection Metatheory.InitialRefusals Metatheory.FusionCatalyst Metatheory.FireTriangle Metatheory.SessionDuality Metatheory.SessionMacros Metatheory.HennessyMilner Metatheory.SilentChoice Metatheory.SilentLaws Metatheory.NameIdentification Metatheory.Wilke Metatheory.WilkeBasic Metatheory.WilkePaths)
