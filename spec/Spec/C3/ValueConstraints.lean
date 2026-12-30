@@ -402,14 +402,21 @@ un invariant ; le système de types doit rejeter ce cas avant même la générat
 impossible en est un cas. Un état indésirable atteint l'exécution mais reste un échec ordinaire, représenté par un
 `Result`. Un état transitoire, enfin, n'est l'échec de rien : une condition temporaire (un tampon plein) résorbable par
 un gestionnaire, modélisée comme un effet algébrique (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[])
-plutôt que confondue avec une erreur définitive. La théorie des roues instancie ce premier régime pour l'arithmétique :
-une opération invalide ($`0/0`) ne lève pas d'exception mais produit une singularité : $`\bot`, $`\infty`, $`\circ`,
-$`\delta`, constructeurs d'un type algébrique $`\mathsf{Wheel}(T)` distinct du flottant IEEE 754 sous-jacent, dont la
-conversion reste explicite dans les deux sens. Les deux premières viennent de la théorie des roues
-{cite "carlstromWheelsDivisionZero2004"}[] ; les deux dernières, et leur combinaison $`\circ\delta`, sont une extension
-de K7PL, définie plus bas. Ces singularités se propagent algébriquement à travers les opérations vectorielles, sans
-jamais introduire de branchement ; si $`\bot` atteint la sortie d'une fonction, le résultat est simplement l'absence de
-donnée : un échec prouvé plutôt que silencieux.
+plutôt que confondue avec une erreur définitive.
+
+En arithmétique, une opération partielle peut devenir totale par extension de son domaine.
+Dans les _common meadows_ de Bergstra et Ponse {cite "bergstraDivisionZeroCommon2015"}[],
+toute division par zéro produit une même valeur supplémentaire qui se propage à travers les opérations.
+La roue de fractions retenue ici distingue $`0/0 = \bot` et $`1/0 = \infty` {cite "carlstromWheelsDivisionZero2004"}[].
+Une valeur singulière admise dans le calcul se distingue donc d'un état rejeté au typage.
+
+K7PL ajoute $`\circ`, $`\delta` et leur combinaison $`\circ\delta`.
+Le type $`\mathsf{Wheel}(T)` et le format flottant sous-jacent ont des opérations distinctes.
+La conversion reste explicite dans les deux sens.
+La cible est une propagation vectorielle sans branchement, avec absence de donnée en sortie pour $`\bot`.
+La proposition suivante porte sur les quatre singularités simples.
+Si leur combinaison possède un code propre, son traitement exige aussi de vérifier la séparation de ce code.
+Si elle se réduit à une singularité simple, la table de propagation doit préciser laquelle.
 
 ::::proposition (label := "thm:homomorphisme_roues") (level := "representation") (role := "proposition") (state := "under-review") (evidence := "proofsketch") (scope := "representation")
 :::title
@@ -425,11 +432,12 @@ injective sur ces quatre singularités ; (ii) $`\text{select}(m, i(x), y) = i(x)
 :::
 
 :::proofsketch
-La norme IEEE 754 laisse libres les bits de charge utile d'un NaN silencieux ; K7PL y encode chaque singularité de façon
-déterministe, d'où l'injectivité (i). L'égalité de couche 3 est l'identité bit à bit sur les valeurs finies et l'égalité
-de classe sur les singularités, plutôt que l'égalité IEEE 754 standard, défectueuse pour `NaN`. L'opérateur `select`
-s'abaisse en masquage vectoriel sans branchement ; la nature binaire du masque garantit que la charge utile de la
-branche inactive est annihilée plutôt que corrompue, d'où (ii).
+IEEE 754 définit les formats et opérations flottantes {cite "ieeeIEEEStandardFloatingPoint2019"}[].
+La convention d'encodage appartient à K7PL. Le déterminisme seul permettrait d'attribuer le même motif aux quatre cas.
+L'injectivité demande de distinguer les motifs deux à deux dans la charge utile d'un NaN silencieux.
+L'égalité de couche 3 compare les valeurs finies bit à bit et les singularités par classe.
+Pour un masque de bits uniforme, la sélection garde tous les bits de la branche choisie et écarte les autres.
+La conservation de ce comportement lors de l'abaissement reste à vérifier sur chaque cible.
 :::
 :::note
 _Obligation ouverte._ Les clauses (i) et (ii) sont des propriétés de représentation ; la propagation des singularités
@@ -447,18 +455,15 @@ réalisation de l'arithmétique des roues
 Réalisation de l'arithmétique de couche 3
 
 L'arithmétique de couche 3 sur les valeurs encodées est _spécifiée par K7PL_, par la table de propagation des
-singularités, et non déléguée à IEEE 754. La réalisation de (iii) est une exigence, vérifiée par test différentiel
+singularités. La vérification de cette réalisation demande un test différentiel
 (§{num "sec:c6-le-processus-de-compilation"}[]).
 :::
 
 :::note
-Ce que l'énoncé _ne dit pas_ : l'encodage n'est pas un homomorphisme de la théorie des roues vers les flottants. En
-roues, $`0/0 = \bot` et $`1/0 = \infty`, un seul infini non signé ; IEEE 754 a deux infinis, $`1/{+0} = +\infty` et
-$`1/{-0} = -\infty`, que l'encodage doit distinguer ou identifier explicitement ; et la propagation de la charge utile
-d'un NaN à travers $`+` est seulement recommandée par la norme, non exigée, les opérations invalides produisant le NaN
-par défaut. Les lois de la théorie des roues, par exemple $`\bot + y = \bot`, ne tiennent donc sur les valeurs encodées
-que parce que la table de propagation de (iii) les impose : c'est K7PL qui les spécifie, aucun effet ne dépendant de la
-machine.
+La représentation ne fournit pas un homomorphisme arithmétique.
+La roue retient un seul infini non signé. La conversion doit expliciter le sort des deux infinis signés.
+La propagation de la charge utile à travers une addition reste à contrôler pour chaque profil.
+La table de K7PL doit imposer les lois visées, dont $`\bot + y = \bot`, indépendamment de la machine.
 :::
 ::::
 ::::requirement (label := "thm:representation_inobservable") (level := "representation") (state := "not-applicable") (evidence := "none") (scope := "representation")
