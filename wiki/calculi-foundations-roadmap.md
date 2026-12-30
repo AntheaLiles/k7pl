@@ -21,6 +21,8 @@ transcribed in Lean establishes its source result. Transfer to K7PL requires the
 The [recount](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) reads these boxes.
 The PR mirrors them. Work packages overlap and their actions are counted separately.
 Keep results and decisions with the affected statement, proof or model. The entries below point back to them.
+[Work carried forward](calculi-foundations-execution-plan.md#work-carried-forward-from-pr-352) associates the open
+checks with their artifacts. The merge decision does not waive demonstrations or settle language choices.
 
 ## Treatment rules
 

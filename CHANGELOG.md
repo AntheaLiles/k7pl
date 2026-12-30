@@ -23,6 +23,8 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Added
 
+- PR #352 checks conditional path arguments for the asynchronous encoding in Lean.
+- The controller checks grouped Verso citations, closed batches and read windows on finite graphs.
 - PR #352 transcribes Lamport's fairness implication in Lean with a shared state projection.
 - PR #352 adds audited Lean results on source value substitution, finite modal paths, causal histories, joins, sorts and positive reachability. A Deno experiment compares naïve and delta evaluation on finite graphs.
 
