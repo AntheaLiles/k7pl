@@ -1778,6 +1778,61 @@
       "name": "K7PL.Proofs.Metatheory.SilentProjection.laws",
       "axioms": [],
       "role": "Mendler and Lüttgen (2010), T1 to T3 instantiated with hidden elaboration and tick"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sendFresh",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Lemma 3: send a restricted name by scope extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.move_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek structural rule: reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.hidden_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek Definition 5: private reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: chosen handshake on congruence classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_paths",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Theorems 1-2 on process classes assuming first completion and commutation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.inert_step",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Observation 3 for weakened private communication with distinct payload"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: two private steps for a selected source reduction"
     }
   ]
 }

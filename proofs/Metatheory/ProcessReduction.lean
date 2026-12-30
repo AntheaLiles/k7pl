@@ -161,7 +161,7 @@ private theorem discard (p : Proc N) : Cong true (hide (rename some p)) p :=
 
 -- Send a fresh private name. Weakening the receiver and then opening
 -- its binder at the transmitted name cancels, including under prefixes.
-private theorem fresh (x : N) (r q : Proc (Option N)) :
+theorem sendFresh (x : N) (r q : Proc (Option N)) :
     Step true (par (hide (par (send (some x) none zero) r)) (recv x q))
       (hide (par r q)) := by
   let s := send (some x) none zero
@@ -198,8 +198,8 @@ private theorem handshake (x y : N) (p : Proc N) (q : Proc (Option N)) :
       Step true b (encode (par p (rename (plug y) q))) := by
   let r := par (send none (two y) zero) (rename two (encode p))
   let s := recv none (rename (Option.map two) (encode q))
-  have first := fresh x (recv none r) (hide (par (send (some none) none zero) s))
-  have second := fresh (none : Option N) s r
+  have first := sendFresh x (recv none r) (hide (par (send (some none) none zero) s))
+  have second := sendFresh (none : Option N) s r
   refine ⟨_, _, first, .hideCtx (.via (.comm _ _) second (.refl _)), ?_⟩
   rw [encode, encode_rename]
   exact .via (.refl _) (.hideCtx (.hideCtx (deliver y (encode p) (encode q))))

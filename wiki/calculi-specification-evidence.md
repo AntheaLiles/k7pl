@@ -73,7 +73,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §§3–4.3](https://arxiv.org/pdf/1802.09182v2#page=3) | Translation lands in asynchronous syntax. Lemma 2 preserves congruence, Lemma 3 matches one reduction by a path of length three. | [Boudol.encode_async, encode_congr, three_steps and operational_completeness](../proofs/Metatheory/ProcessReduction.lean) |
 | Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. Only Theorem 1 remains an assumption for the reverse direction. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
-| [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. No concrete quotient, Lemma 8 or Lemma 9 is supplied. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
+| [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. The next row supplies the quotient and inclusion for a restricted private step. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
+| [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The ambient quotient enforces asynchronous steps, without an Async subtype. Lemma 8 with Observation 4 and Lemma 9 remain hypotheses. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -1361,7 +1362,7 @@ to removing the first unused restriction early by structural congruence.
 | --- | --- | --- |
 | Compositionality | Fixed contexts in §3, including guarded continuations on input and output | Recursive clauses for zero, prefixes, parallel, restriction, replication and success. No general context theorem. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
-| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. Theorem 1 checked on classes under the inert-move premises. Their realisation on terms remains open. |
+| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. The chosen path ends in two private moves. Theorem 1 still needs completion from any first move and commutation on classes. |
 | Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on classes](../proofs/Metatheory/InertPaths.lean) conditional on first-step completion and commutation. Neither premise follows from sampling. |
 | Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
 
@@ -1749,6 +1750,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.Boudol)
 (cd proofs && lake env leanchecker --fresh Metatheory.ProcessReduction)
 (cd proofs && lake build Metatheory.InertPaths && lake env leanchecker --fresh Metatheory.InertPaths)
+(cd proofs && lake build Metatheory.PrivateSteps && lake env leanchecker --fresh Metatheory.PrivateSteps)
 (cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)
