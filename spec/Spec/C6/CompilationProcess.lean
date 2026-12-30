@@ -150,16 +150,26 @@ disjoints, tandis que le reste est exporté vers un solveur SMT externe, sur les
 (§{num "sec:c3-les-contraintes-de-valeur"}[]). Ces théories doivent être nommées, faute de quoi la prévisibilité
 annoncée reste une intention~: l'arithmétique linéaire sur les entiers et les rationnels pour les bornes de taille et
 les grades fractionnaires, les tableaux pour les accès d'arène, les fonctions non interprétées pour les prédicats de
-raffinement opaques. Toutes sont décidables, ce qui fonde l'argument de terminaison de la Phase~7 ; leur combinaison ne
-l'est pas nécessairement, et la dette est ici de nommer ce sur quoi le compilateur se restreint. Soit
-$`\mathcal{T}_{\text{K7PL}}` la combinaison de ces théories. Le compilateur ne soumet au solveur que le fragment
-$`\mathcal{T}_0 \subseteq \mathcal{T}_{\text{K7PL}}` dont la décidabilité est acquise ; toute obligation hors de
-$`\mathcal{T}_0` est _rejetée à la compilation_ avec un code d'erreur, et jamais soumise. Ce que ce document ne fait pas
-encore est de délimiter $`\mathcal{T}_0`, et l'argument de terminaison de la Phase 7 vaut de ce fragment plutôt que de
-la combinaison entière. Le solveur reste une boîte noire pour les obligations internes à une compilation, reproduites
-dans le même environnement. Pour celles qui traversent la frontière de paquet, un _certificat_ est exigé : une réponse
-négative ne se croit pas sur parole, les solveurs modernes sachant produire des preuves vérifiables indépendamment. La
-Phase~7 porte cette clause. Une réserve porte sur l'ordre de cette phase et de la suivante. Les optimisations que la
+raffinement opaques. La cible de la phase 7 est un fragment sans quantificateurs.
+La décidabilité des théories prises séparément ne garantit pas celle de leur combinaison.
+Le compilateur doit délimiter le fragment $`\mathcal T_0\subseteq\mathcal T_{\mathrm{K7PL}}` et établir sa décidabilité.
+Il doit rejeter avant soumission toute obligation extérieure au fragment en indiquant la cause du refus.
+La délimitation et la preuve de terminaison de la procédure sur ce domaine restent ouvertes.
+
+Soit $`H` la conjonction des hypothèses traduites et $`P` la propriété à établir sous ces hypothèses.
+La requête de réfutation porte sur $`H\land\neg P`.
+Un verdict d'insatisfiabilité exige une preuve reconstruite ou un certificat contrôlé indépendamment.
+Un contre-exemple doit satisfaire les hypothèses et réfuter la conclusion.
+Les deux voies demandent de justifier la traduction entre l'obligation et la requête.
+Un verdict inconnu, un budget épuisé ou une justification invérifiable laisse l'obligation ouverte.
+Le compilateur doit alors refuser de la tenir pour acquise.
+
+La phase 7 applique ce contrôle aux résultats internes comme aux résultats importés.
+À la frontière de paquet, le certificat doit en outre accompagner l'obligation pour permettre sa vérification.
+La répétition d'une réponse dans le même environnement ne la valide pas.
+Ce contrat ne présume aucune intégration effective du solveur ni du vérificateur de certificats.
+
+Une réserve porte sur l'ordre de cette phase et de la suivante. Les optimisations que la
 Phase~8 conduit (déforestation, _inlining_, défonctionnalisation) transforment les contextes et peuvent donc engendrer
 des contraintes de grades que la Phase~7 avait déjà déchargées~: une boucle fusionnée multiplie les grades de ses deux
 corps, un appel intégré substitue son contexte à l'échelle de son propre grade. Le pipeline suppose ici une dépendance à
