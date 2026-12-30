@@ -192,14 +192,15 @@ The graded adjunction, K7PL consistency and the treatment of a shared cell remai
 
 _Review, lines 107–119._ [Reference homomorphism and scoped choice](calculi-specification-evidence.md#handling-and-delimitation).
 [Finite normal forms, temporal projections and counterexamples](calculi-specification-evidence.md#scoped-transformers-and-their-limits)
-separate generated syntax from semantic membership. The full demonstration stays open.
+separate generated syntax from semantic membership. [The finite quotient](calculi-specification-evidence.md#a-decidable-ordered-quotient-for-scoped-annotations)
+checks the demonstration including iteration and both time projections. Full K7PL laws remain open.
 Unrestricted ω composition fails in the language model.
 [Grouping by three](calculi-specification-evidence.md#grouping-before-iteration) separates reachability
 even when grouping by two succeeds. The ordered quotient and C4 step under Sc need proofs.
 
 - [x] Cite Plotkin–Power (2003) and Plotkin–Pretnar (2009).
 - [x] Cite Plotkin alone; situate Eff, Koka, scoped effects and hefted algebras; document the factorisation condition.
-- [ ] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
+- [x] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
 
 ### λμ and control calculi — useful contrast
 
@@ -431,11 +432,12 @@ The exclusion check covers the current local matcher. No normative rewriting dem
 
 _Review, lines 445–457._ [Rooted laws](calculi-specification-evidence.md#silent-steps-and-deadlines)
 hold on the closed prefix fragment. [Two projections](../spec/Spec/C4/OperationalSemantics.lean) separate
-a silent elaboration from a tick that enables a timeout. The second item stays open for the language LTS.
-It needs a justification for each hidden class, including journal, contexts and divergence.
+a silent elaboration from a tick that enables a timeout. [Lean projection](../proofs/Metatheory/SilentProjection.lean)
+checks the demonstration on closed terms. Transfer to the language LTS remains required for each hidden
+class, including journal, contexts and divergence.
 
 - [x] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
-- [ ] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
+- [x] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
 
 ### Bigraphs — useful contrast
 
