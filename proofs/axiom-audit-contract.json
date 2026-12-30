@@ -1860,6 +1860,32 @@
       "name": "K7PL.Proofs.Metatheory.ScopedForwarding.forwarded",
       "axioms": [],
       "role": "Bosman et al. Figure 8: generalized forwarding prunes the inner choice"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.sendVec",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.1: natural-grade channel signature of the vector example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.addServer",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.2: offered service and distinct exact or optional client slots"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.broadcaster",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.3: multicast grade on the payload of the integer example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
+      "axioms": [],
+      "role": "Marshall and Orchard section 5.3: sum conditional on three deliveries, no communication theorem"
     }
   ]
 }

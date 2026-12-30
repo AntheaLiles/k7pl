@@ -323,6 +323,10 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.ScopedForwarding.delimitation",
   "K7PL.Proofs.Metatheory.ScopedForwarding.bind_escape",
   "K7PL.Proofs.Metatheory.ScopedForwarding.forwarded",
+  "K7PL.Proofs.Metatheory.GradedFork.sendVec",
+  "K7PL.Proofs.Metatheory.GradedFork.addServer",
+  "K7PL.Proofs.Metatheory.GradedFork.broadcaster",
+  "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
 ] as const;
 
 /**
