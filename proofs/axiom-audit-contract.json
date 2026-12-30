@@ -1684,6 +1684,34 @@
         "Classical.choice"
       ],
       "role": "Wilke (2001), Example 1, formula 2: one infinite path with infinitely many visits"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.odd_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 odd returns in decomposed runs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.even_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 even returns in decomposed runs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.return_parity",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 priority of infinite returns"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.positive",
+      "axioms": [],
+      "role": "Wilke (2001), Theorem 1 positive environment extension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.runs_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 1 on nested return segments before flattening"
     }
   ]
 }

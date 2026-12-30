@@ -297,6 +297,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Paths.termination_iff",
   "K7PL.Proofs.Metatheory.Wilke.Paths.eventually_iff",
   "K7PL.Proofs.Metatheory.Wilke.Paths.recurring_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Segments.odd_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Segments.even_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Segments.return_parity",
+  "K7PL.Proofs.Metatheory.Wilke.Segments.positive",
+  "K7PL.Proofs.Metatheory.Wilke.Segments.runs_iff",
 ] as const;
 
 /**
