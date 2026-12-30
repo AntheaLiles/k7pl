@@ -173,6 +173,17 @@ The eight changed marks concern the pure comparison, Gorla assessment, protocol 
 the psi checklist and two reporting rules. They do not certify eight new theorems.
 The plan groups dependencies differently. Never add its actions to roadmap entries.
 
+The diagnostic below counts result roles separately from evidence annotations across all roles.
+It adds legacy `thm` headers to the result count without assigning evidence to them.
+It scans single-line headers with four or more colons, not the rendered Verso tree.
+Compare the output with `python3 scripts/check_spec.py`. The readers in
+[manuscript metrics](../scripts/manuscript_metrics.py) and
+[statement ontology](../scripts/spec_checks/statement_ontology.py) match exactly four colons.
+They miss the five-colon proposition `thm:echange_contraction` in
+[graded typing](../spec/Spec/C3/GradedSystem.lean), including its nested four-colon slots.
+The discrepancy remains open. This diagnostic changes neither the pinned inventory nor the proposition's
+`under-review` state and `none` evidence.
+
 To reproduce from the repository root, count live sources once and check the generated bibliography.
 
 ```sh
@@ -182,6 +193,34 @@ const map = read("calculi-foundations-roadmap.md");
 const plan = read("calculi-foundations-execution-plan.md");
 const marks = [...map.matchAll(/^- \[([ x])\] /gm)];
 const checked = marks.filter(m => m[1] === "x").length;
+const declarations = [];
+const legacy = [];
+const deeper = [];
+function visit(dir) {
+  for (const file of Deno.readDirSync(dir)) {
+    const path = dir + "/" + file.name;
+    if (file.isDirectory) visit(path);
+    else if (file.isFile && path.endsWith(".lean")) {
+      const text = Deno.readTextFileSync(path);
+      for (const [,fence,kind,attrs] of text.matchAll(/^(:{4,})([a-zA-Z]+) (.*)$/gm)) {
+        const label = attrs.match(/\(label := "([^"]+)"\)/)?.[1];
+        const evidence = attrs.match(/\(evidence := "([^"]+)"\)/)?.[1];
+        if (kind === "thm") legacy.push(label);
+        if (!evidence) continue;
+        if (fence.length > 4) deeper.push(label);
+        declarations.push({kind,evidence});
+      }
+    }
+  }
+}
+visit("spec/Spec");
+const roles = new Set(["theorem","lemma","corollary","proposition"]);
+console.log({legacy, deeper, resultsIncludingLegacy:
+  declarations.filter(d => roles.has(d.kind)).length + legacy.length});
+for (const field of ["kind","evidence"]) {
+  const counts = Object.groupBy(declarations, d => d[field]);
+  console.log(field, Object.fromEntries(Object.keys(counts).sort().map(k => [k, counts[k].length])));
+}
 console.log({calculi: [...map.matchAll(/^### /gm)].length, entries: marks.length,
   checked, open: marks.length - checked, actions: [...plan.matchAll(/^\d+\. /gm)].length,
   references: Object.keys(JSON.parse(read("references.json")).entries).length});

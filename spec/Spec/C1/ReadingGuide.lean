@@ -23,9 +23,11 @@ Quatre mots ont ici un sens fixe et ne s'emploient pas l'un pour l'autre. Les é
 inégales, et c'est à ces mots qu'on les reconnaît. Un _postulat_ est posé et non dérivé : les quatre du chapitre 1 sont
 de cette espèce, et ils servent de filtre d'évaluation plutôt que de nomenclature. Un _théorème_ est un énoncé de
 résultat. Sa démonstration, son esquisse éventuelle et sa réserve sont des éléments distincts : le nom du bloc ne vaut
-ni preuve acquise ni validation de sa portée. Un _engagement_ est tenu pour vrai sans démonstration, et le dit ; la
-liste en est donnée ci-dessous, exhaustive et courte. Une _lecture_ est une analogie organisatrice, sans force
-démonstrative : le mot sert quand une structure éclaire sans engager.
+ni preuve acquise ni validation de sa portée.
+Un _engagement_ précise ce que la conception assume ou vise et ce qui reste à établir.
+Une hypothèse admise dans un raisonnement se distingue d'une cible à démontrer.
+Ainsi, la reconstruction et le transfert des propriétés de l'équation fondamentale restent deux cibles.
+Une _lecture_ rapproche des structures sans en déduire un résultat.
 
 Trois mots complètent ces quatre, que ce document emploie constamment et qu'il serait malhonnête de laisser hors de la
 convention. Une _réserve_ borne la portée d'un résultat, pour empêcher qu'on lui prête plus qu'il n'établit. Une
@@ -33,8 +35,8 @@ _obligation_ est une preuve à fournir au vérificateur, portée par un terme et
 une contrainte que l'implémentation doit satisfaire, et dont ni la démonstration ni la réfutation n'appartiennent à ce
 texte.
 
-Ces quatre termes décrivent la nature ou la fonction d'un énoncé, pas son état épistémique ni le type d'évidence qui
-l'appuie. L'absence d'un marqueur ne suffit pas à établir qu'un énoncé découle de ce qui précède. Toute affirmation
+Ces termes décrivent la nature ou la fonction d'un énoncé. Son état et son appui se précisent séparément.
+L'absence d'un marqueur ne suffit pas à établir qu'un énoncé découle de ce qui précède. Toute affirmation
 normative ou tout résultat doit être rattaché à une définition, une preuve, une réserve ou une obligation identifiable.
 
 *État épistémique et qualification de l'évidence*
@@ -80,14 +82,16 @@ Les états d'assurance d'un document ou d'un chantier (par exemple PARTIAL ou OP
 ; ils ne doivent pas être déduits automatiquement du rôle d'un énoncé. Une CI verte signifie que les contrôles
 configurés ont réussi sur leur périmètre d'impact, non que toutes les revendications de K7PL sont prouvées.
 
-Dans l'état présent de l'ouvrage, la distinction entre esquisse et preuve n'est pas théorique : tout appui de démonstration déclaré est une esquisse (68 énoncés), et aucun énoncé ne déclare une preuve rédigée ni une preuve Lean.
+La nature de l'énoncé et son appui se comptent séparément.
+Un bloc de théorème peut porter une esquisse. Son titre ne garantit aucune étape de la démonstration.
+Une preuve Lean d'un résultat publié ne change pas automatiquement l'appui déclaré pour un énoncé de K7PL.
+Le rapprochement demande de comparer les hypothèses, le domaine, la conclusion et les observations.
 
-Il y a onze engagements, et leur brièveté est en soi une donnée : la plupart de ce qui en fut un au cours de la
-rédaction est devenu soit un théorème, soit une réserve explicite.
+La table {num "tab:engagements"}[] indique une voie de validation pour chaque engagement recensé dans la table.
 
 ::::k7table (label := "tab:engagements") (align := "Z{1.06}lZ{0.74}l")
 :::caption
-Les onze engagements, ce qu'ils affirment, ce qui les tient et par où ils se lèveront
+Engagements, appuis et voies de validation
 :::
 
 :::table +header
@@ -97,7 +101,7 @@ Les onze engagements, ce qu'ils affirment, ce qui les tient et par où ils se l�
   * Route
 * * La cohérence au sens de Kelly et Mac Lane
   * §{num "sec:c2-la-comonade-exponentielle-et"}[]
-  * La littérature primaire le référence sans le redémontrer
+  * Résultat source à transcrire et à relier au fragment concerné
   * littérature
 * * L'enrichissement sur les préordres, pour la part qui excède l'ordre des fibres
   * §{num "sec:c2-adjonctions-et-enrichissement"}[]
@@ -153,22 +157,20 @@ regarde pour chacun s'il existe une reformulation acceptée : ce qui rend un _ta
 disponible_, et non une opinion. Écrire ces deux protocoles ne les acquitte pas ; cela dit ce qu'un pair devrait refaire
 pour les contredire. Les autres sont des propositions dont on saurait dire par quoi les établir.
 
-Une règle gouverne cette table, et elle vaut d'être posée parce qu'un engagement qui ne dit pas comment il se lèvera
-n'est pas un engagement mais un aveu. _Tout engagement de ce document nomme la route par laquelle il se lèvera, et il
-n'y en a que trois._ La _littérature_ : l'énoncé est déjà établi ailleurs, et il se référence dans sa source primaire
-plutôt qu'il ne se redémontre. La _démonstration_ : il ne l'est pas, et ce document ou sa mécanisation doit le prouver :
-auquel cas l'engagement porte le nom du théorème qui l'acquittera. La _mesure_ : il ne se démontre pas du tout, étant un
-énoncé sur l'usage ou sur une réalisation, et l'engagement porte alors le protocole qui le trancherait.
+Chaque ligne indique la prochaine voie de validation. Ces voies peuvent se combiner.
 
-Trois conséquences suivent, et la première a déjà joué. Un engagement dont la route est la démonstration _cesse d'être
-un engagement le jour où le théorème est écrit_ : la fidélité de l'interpréteur de référence en était sortie, la section
-sur la traduction passant pour avoir démontré que celle-ci préserve le typage ; elle y est rentrée, l'induction étant
-planifiée et non conduite. La table le dit : un document qui ne relit pas ses engagements finit par s'accuser de dettes
-qu'il a payées, ou par se croire quitte de celles qu'il n'a pas payées. La deuxième est qu'un engagement dont la route
-est la mesure ne se lèvera jamais par la lecture, et qu'il est vain de l'y attendre. La troisième est qu'un engagement
-_sans route nommée_ est une anomalie : il en reste un dans cette table, l'enrichissement sur les préordres pour la part
-qui excède l'ordre des fibres, et sa route est la démonstration : le théorème {num "thm:raffinement"}[] en dérive
-l'autre part, et rien n'établit encore celle-là.
+* La _littérature_ fournit l'énoncé source, ses hypothèses et sa démonstration.
+  La transcription en Lean 4 identifie la référence et le résultat exact.
+  Son contrôle porte sur le fragment transcrit. Le transfert à K7PL demande de justifier chaque hypothèse.
+  La cohérence de la partie monoïdale ne fournit pas les lois de la comonade graduée.
+
+* La _démonstration_ exige une preuve de l'énoncé dans le domaine déclaré.
+  Nommer un théorème, en donner une esquisse ou vérifier un nombre borné de cas laisse cette obligation ouverte.
+  Pour la fidélité de l'interpréteur, l'induction de typage et l'hypothèse de simulation restent à établir.
+  Pour l'enrichissement sur les préordres, la part qui excède l'ordre des fibres demande encore une preuve.
+
+* La _mesure_ exige un protocole, une réalisation ou un corpus identifié et un résultat reproductible.
+  Une mesure de coût ne prouve ni l'isolation ni la sûreté de tous les programmes admis.
 
 Une lecture est une analogie qui organise sans engager. Il n'en reste que deux, et c'est le résultat d'un travail. Les
 autres analogies ont été soit esquissées (le
