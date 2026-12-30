@@ -495,10 +495,13 @@ PEPA remains a comparison model. Rates are illustrative and uncalibrated. No dea
 _Review, lines 543–555._ [Transition groups and election](calculi-specification-evidence.md#transition-groups-and-election)
 tests the joint effect of group availability and notification on two symmetric participants.
 A solo retry policy prevents election in the permissive profile. The other profile restricts scheduling.
-The requirement under every scheduler stays open. No downgrade or adoption is implied.
+[Asynchronous election](calculi-specification-evidence.md#almost-sure-election-without-scheduler-fairness)
+demonstrates the requested property for three finite rings, over unbounded time and every scheduler.
+The separate Herescu–Palamidessi correspondence and the arbitrary-size case remain open.
+Neither protocol has been adopted.
 
 - [x] Keep probability outside the safety core; distinguish internal probabilistic choice from nondeterministic scheduling.
-- [ ] **Required demonstration:** almost-sure election under every scheduler, clearly separated from deterministic guarantees.
+- [x] **Required demonstration:** almost-sure election under every scheduler, clearly separated from deterministic guarantees.
 
 ## Cross-cutting synthesis and deliverables
 
