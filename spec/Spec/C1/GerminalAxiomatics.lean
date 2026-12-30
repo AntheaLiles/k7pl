@@ -970,10 +970,9 @@ $`\mathcal{G}_{\text{pile}}` et $`\mathcal{G}_{\text{budget}}` sont deux sous-do
 valeurs : par projection du produit,
 $`\mathcal{G}_{\text{pile}} = \mathbb{N}_\infty \times \{\mathrm{d}\} \times \mathcal{L} \times \{0\}` (budget nul) et
 $`\mathcal{G}_{\text{budget}} = \mathbb{N}_\infty \times \{\mathrm{d},\mathrm{m}\} \times \mathcal{L} \times \mathbb{N}_\infty`.
-P3 gouverne la borne synthétisée et l'admission à la bibliothèque ; il ne gouverne ni le coût de compilation ni
-l'amortissement interne d'un régime de mémoire, à la condition que la borne synthétisée soit sûre. La preuve que cette
-restriction est conservative (qu'elle ajoute des contraintes d'usage sans altérer la sémantique dénotationnelle
-sous-jacente) repose sur l'existence de foncteurs d'inclusion fidèles
+P3 gouverne la borne synthétisée et l'admission à la bibliothèque.
+Si la borne est sûre, le coût de compilation et l'amortissement interne d'un régime de mémoire lui échappent.
+Justifier la conservation de la sémantique sur le domaine commun demande de construire les inclusions fidèles visées
 $`F_{1 \to 2} : \text{Linéaire} \hookrightarrow \text{Affine}` et
 $`F_{2 \to 3} : \text{Affine} \hookrightarrow \text{Cartésien}`. Leur construction relève du chapitre 2.
 La fidélité distingue les morphismes. La conservation des garanties entre modes exige aussi des lois de transport.
@@ -1050,16 +1049,22 @@ Les coalgèbres terminales $`\nu F` éclairent la productivité en couche 2.
 Le schéma {num "thm:progression_polarisee"}[] vise une présentation commune des deux garanties.
 La couche 1 impose ses propres contraintes d'usage linéaire.
 
-Une voie reste ouverte du côté de la construction. Cette table présente la sédimentation comme une _lecture_ : trois
-fragments d'une même catégorie, reliés par des inclusions fidèles. Elle pourrait recevoir une _construction_ : la
-littérature des automates catégoriques bâtit des classes obtenues en _recollant_ plusieurs régimes en une catégorie
-unique, avec la minimisation acquise par conception plutôt que démontrée après coup
-{cite "colcombetAutomataCategoryGlued2017b"}[]. La construction n'exige pas la structure linéaire de son exemple
-principal (elle est énoncée pour un couple quelconque d'une catégorie et d'une sous-catégorie) et ce qu'elle demande à
-la place est un _système de factorisation à travers_ cette sous-catégorie. Le motif de cette notion généralisée est
-celui-là même qui intéresserait ce document : elle existe pour les sous-catégories closes par quotients mais non par
-sous-objets, ce qu'un fragment substructurel est plausiblement. L'obligation est donc concrète, et elle n'est pas
-remplie ici.
+Le recollement fournit une piste pour construire un modèle commun aux trois restrictions.
+Chez Colcombet et Petrişan {cite "colcombetAutomataCategoryGlued2017b"}[], deux résultats interviennent.
+Pour un langage reconnu dans la sous-catégorie, la définition 3.8 factorise le morphisme de l'automate initial
+vers l'automate final de la catégorie ambiante à travers la sous-catégorie des automates admis.
+Cela suppose les deux automates et un système de factorisation approprié, avec entrée et sortie dans la sous-catégorie.
+Le théorème 3.9 identifie à isomorphisme près le minimum obtenu dans les deux ordres, accessibilité et observation.
+
+Le passage aux recollements finis a ses propres hypothèses.
+Le théorème 4.5 requiert intersections et produits fibrés dans la catégorie ambiante
+et les conditions des lemmes 3.12 et 3.13 sur la sous-catégorie.
+Le corollaire 4.6 applique ces résultats aux automates hybrides sur des espaces vectoriels recollés.
+
+Pour K7PL, le choix des objets et morphismes doit rendre compte des usages autorisés par chaque couche.
+La stabilité des fragments par quotient et la factorisation à travers chacun d'eux restent à vérifier.
+Même une minimisation pour un langage observable fixé laisserait à établir la fidélité des inclusions
+et la conservation des garanties de ressources, d'isolation et de rejeu.
 
 La table se prolonge enfin par la table {num "tab:dimensions"}[], qui décline cette même stratification sur les axes
 d'ingénierie du langage :

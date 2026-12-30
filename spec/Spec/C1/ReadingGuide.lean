@@ -87,7 +87,7 @@ Un bloc de théorème peut porter une esquisse. Son titre ne garantit aucune ét
 Une preuve Lean d'un résultat publié ne change pas automatiquement l'appui déclaré pour un énoncé de K7PL.
 Le rapprochement demande de comparer les hypothèses, le domaine, la conclusion et les observations.
 
-La table {num "tab:engagements"}[] indique une voie de validation pour chaque engagement recensé dans la table.
+La table {num "tab:engagements"}[] indique comment examiner les engagements qu'elle recense.
 
 ::::k7table (label := "tab:engagements") (align := "Z{1.06}lZ{0.74}l")
 :::caption
@@ -172,18 +172,21 @@ Chaque ligne indique la prochaine voie de validation. Ces voies peuvent se combi
 * La _mesure_ exige un protocole, une réalisation ou un corpus identifié et un résultat reproductible.
   Une mesure de coût ne prouve ni l'isolation ni la sûreté de tous les programmes admis.
 
-Une lecture est une analogie qui organise sans engager. Il n'en reste que deux, et c'est le résultat d'un travail. Les
-autres analogies ont été soit esquissées (le
-namespace comme inclusion fonctorielle, l'orchestrateur comme coalgèbre, le grade de présence comme
-fragment affine sur les rangées disjointes) soit requalifiées en réserve.
+La _sédimentation_ est la démarche de K7PL pour confronter les théories aux trois restrictions d'un même calcul.
+Pour chaque passage, on identifie la construction source, ses hypothèses et les observations qu'elle conserve.
+Une hypothèse sans justification dans la couche d'arrivée laisse le passage ouvert.
+Le dépôt de couches successives reste une image.
 
-La _sédimentation triadique_ est une lecture : que les trois couches se « déposent » l'une sur l'autre est une image, et
-ce qui la soutient formellement est l'inclusion des fragments, qui est autre chose. Cette réserve a une mesure :
-l'inclusion tient sur l'axe des ressources et s'inverse sur _deux_ autres. Sur celui des effets, où la couche 3 est la
-plus pauvre puisqu'elle n'en a aucun ; et sur celui de la concurrence, où elle est la plus pauvre également, son
-parallélisme étant déterministe quand la couche 2 porte l'entrelacement (§{num "sec:g-parallelisme"}[]). Une image qui
-ne vaut que sur un axe doit dire lequel. La _couche 2 comme langage de liaison_, au sens d'Ousterhout, en est une
-seconde : elle situe le rôle sans rien en dériver.
+L'ordre des permissions structurelles va de la couche 1 linéaire stricte à la couche 2 affine, puis à la couche 3.
+L'affaiblissement puis la contraction élargissent les usages admis.
+Cet ordre ne classe ni les effets ni les formes de concurrence (§{num "sec:g-parallelisme"}[]).
+La couche 3 cartésienne exige pureté et terminaison. Son parallélisme doit rester déterministe.
+La couche 2 admet des entrelacements et exige la productivité sous les hypothèses d'entrée déclarées.
+Pour le rejeu, conserver l'ordre causal et reproduire le journal complet sont deux obligations distinctes.
+
+La _couche 2 comme langage de liaison_, au sens d'Ousterhout, est une lecture de son rôle.
+Les rapprochements avec une inclusion fonctorielle pour l'espace de noms ou une coalgèbre pour l'orchestrateur
+restent des esquisses, comme celui du grade de présence avec le fragment affine sur les rangées disjointes.
 
 Un dernier choix précède tous les autres, et il est écrit ici parce que la question serait sinon reposée à chaque
 relecture : le socle de K7PL est une _famille modale et graduée_, non un socle homotopique. Quatre motifs, dont trois
