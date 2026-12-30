@@ -297,7 +297,7 @@ A bounded publication check leaves freshness, eventual completion and durable re
 _Review, lines 247–259._ [Strata and provenance](calculi-specification-evidence.md#strata-and-provenance) extends the
 [positive comparison](calculi-specification-evidence.md#finite-call-graph-experiment) with a negative dependency.
 [Case III](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) remains descriptive.
-The [integration study](https://github.com/AntheaLiles/k7pl/pull/353) owns the language interface and recovery policy.
+The [integration study in PR #356](https://github.com/AntheaLiles/k7pl/pull/356) owns the language interface and recovery policy.
 
 - [x] Anchor Case Study III in Datalog; situate monotone fix, semi-naïve evaluation, stratified negation (Apt–Blair–Walker) and semiring provenance.
 - [x] **Required demonstration:** minimal deductive engine, naïve/semi-naïve comparison, stratified case and provenance count compared with solver budget.

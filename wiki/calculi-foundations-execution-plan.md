@@ -215,8 +215,9 @@ This changes the merge condition only. Every demonstration in the [inventory](ca
 remains required. The [PR checklists](https://github.com/AntheaLiles/k7pl/pull/352) record the review snapshot.
 Do not add the overlapping rows together to estimate scientific progress.
 
-The author will merge #352 before [the Datalog study](https://github.com/AntheaLiles/k7pl/pull/353).
-[Phase 3](https://github.com/AntheaLiles/k7pl/pull/356) then compares the competing contracts.
+After #352, [PR #356](https://github.com/AntheaLiles/k7pl/pull/356) compares the competing contracts in phase 3.
+It also carries the [Datalog study](https://github.com/AntheaLiles/k7pl/blob/bc7bfa1728f4f5ed874f56564dff1fbe5204e31a/theoretical-projects/datalog-layer-integration.md)
+from [the closed PR #353](https://github.com/AntheaLiles/k7pl/pull/353).
 [Phase 5](https://github.com/AntheaLiles/k7pl/pull/357) tracks transfers to the language and kernel premises.
 A comparison does not imply adoption. A published result still needs its own hypotheses checked for each layer.
 The [reproduction table](calculi-specification-evidence.md#evidence-added-after-the-integration-review)
