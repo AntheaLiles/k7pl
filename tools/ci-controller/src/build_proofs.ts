@@ -345,6 +345,16 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
   "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
   "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
+  "K7PL.Proofs.Metatheory.Wilke.Extrema.least_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Extrema.greatest_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.recurrence_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.identity_boundary",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.at_step",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.negative_origin",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.correct",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_sat",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_segments",
+  "K7PL.Proofs.Metatheory.Wilke.Compiler.wins_iff_sat",
 ] as const;
 
 /**

@@ -89,10 +89,12 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
 | [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), formulas 0, 1 and 2 | Absence of an infinite path, finite reachability and infinitely many visits on one path. Arbitrary binary relation. | [Wilke.Paths](../proofs/Metatheory/WilkePaths.lean) |
 | [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1, equations (38)–(42), free atoms only | Constants, positive and negative atoms, conjunction, disjunction, box and diamond. Decidable equality on atoms. No branching bound. | [Wilke.Basic.accepts_iff_sat and wins_iff_sat](../proofs/Metatheory/WilkeBasic.lean) |
-| Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). Flat compilation open. |
+| Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). [Flat acceptance agrees](#structural-compilation). |
 | [Wilke, equations (52)–(53)](#positive-automaton-substitution) | Finite control, a positive hole and disjoint addresses. | [Wilke.Composition.substitution](../proofs/Metatheory/WilkeComposition.lean) proves both directions. |
 | [Wilke, equations (57)–(62)](#recursive-unfolding) | Recursive entry, a positive body and one disjoint copy. | [Wilke.Unfold.unfold_iff and fixed](../proofs/Metatheory/WilkeUnfold.lean) prove the fixed point equation. |
+| [Wilke, Lemma 5](#recursive-unfolding) | A finite body positive in the distinguished proposition. | [Wilke.Extrema.least_iff and greatest_iff](../proofs/Metatheory/WilkeExtrema.lean) select the two extremal solutions. |
 | Wilke, equations (54)–(56), branch cases after (63) | Finite control graph with rerouted returns. Legal paths through a fresh entry initialised to priority zero. | [Wilke.Priority.reaches_iff, dominates, recurrent and finite_returns](../proofs/Metatheory/WilkePriority.lean) |
+| [Wilke, Theorem 1, (44)](#structural-compilation) | Structural construction by Lemmas 2, 3 and 5. Positive indexed formulas, separate free references and atoms. | [Wilke.Compiler.accepts_iff_sat, accepts_iff_segments and wins_iff_sat](../proofs/Metatheory/WilkeCompiler.lean) |
 | [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
 
 Example 1 gives the statements. The Lean proof uses intersection of prefixed predicates and
@@ -1549,6 +1551,7 @@ run for each such world. A branch either remains in the host or stays in one gue
 The guest reads the original model. It has no return edge to the host.
 A local control maps an unsupported negative test to rejection. If the guest rejects everywhere,
 the negated semantic test holds but that implementation rejects. This is a limit of the chosen clause.
+
 ### Recursive unfolding
 
 [Equations (54)–(62)](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=19)
@@ -1557,7 +1560,63 @@ give the entry a jump to the body and redirect positive tests to the entry.
 original states. It preserves transitions and priorities. One extra jump leaves parity unchanged.
 Lemma 4 then gives the fixed point equation for either binder. This bounds acceptance between
 the least and greatest solutions. For the identity body every region is a solution.
-The equation alone cannot select the correct extreme. The full formula compiler remains open.
+The equation alone cannot select the correct extreme.
+
+[The two extrema](../proofs/Metatheory/WilkeExtrema.lean) discharge the other directions of (56).
+For μ, suppose an accepted entry lies outside a prefixed region. If no such entry can be reached
+after its initial jump, the remaining subgraph witnesses membership in the body over that region.
+This contradicts closure. Therefore every bad entry has another bad entry at positive distance.
+[The recurrence formula](../proofs/Metatheory/WilkePaths.lean) supplies a single path returning
+infinitely often, which the odd entry forbids. This reads the well-founded argument contrapositively.
+
+For ν, take a postfixed region and one body run per world in it. The limit in (63) is represented
+by a graph with one entry per chosen run. Retain the required transitions. A branch either returns
+infinitely often or remains in one chosen body run after a finite prefix. Both cases satisfy parity.
+These arguments allow infinitely branching models and assume no effective enumeration of worlds.
+
+### Structural compilation
+
+[Theorem 1, (44)](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=17)
+equates the formula language with acceptance by a finite alternating tree automaton.
+The [structural transcription](../proofs/Metatheory/WilkeCompiler.lean) follows the proof by constructors.
+Disjoint copies implement the two Boolean cases. Prefixing lifts modal obligations to successors.
+An empty successor set satisfies the box and defeats the diamond. Reindexing preserves each child language.
+An inner binder shifts old references and introduces a new positive hole. Negative tests can only
+come from original atoms. Lemma 5 applies at every depth, including mixed μ and ν.
+
+The result is extensional. The construction may copy repeated operands. It does not claim
+identity of state numbers, minimal index or equality of run witnesses. The formula, segment
+semantics, flat acceptance and winning strategy existence agree for each valuation and world.
+The pointed structure can be infinite. No solver, finite strategy representation or time bound follows.
+
+For Example 1, Formula 2, the outer variable occurs with index one under the inner binder.
+The compiled automaton accepts exactly when one infinite path visits the atom arbitrarily late.
+For the identity body the least machine always rejects and the greatest always accepts.
+This is compatible with the general separation result below. It does not prove that result.
+
+Run the following inspection after building Metatheory. Each tuple gives the number of states,
+the start address and the priority vector in address order. The two identity cases have two states
+and entry priorities one and zero. The two nested cases have three states and entry priorities
+one and zero. Formula 2 has nine states, entry eight and nonzero priorities one and two at
+addresses six and eight. These addresses describe this compiler only. This execution inspects
+the output representation. The theorem quantifies over all formulas of the fragment.
+
+```sh
+(cd proofs && lake env lean --stdin <<'LEAN'
+import Metatheory.WilkeCompiler
+open K7PL.Proofs.Metatheory.Wilke
+open Compiler Segments
+def inspect (p : Formula Unit) :=
+  let a := (compile p).a
+  (compile p |>.size, a.start.val, (List.finRange _).map a.priority)
+#eval inspect (.mu (.ref 0))
+#eval inspect (.nu (.ref 0))
+#eval inspect (.mu (.nu (.ref 1)))
+#eval inspect (.nu (.mu (.ref 1)))
+#eval inspect (recurrence ())
+LEAN
+)
+```
 
 ## Scope of the property logic
 
@@ -1754,13 +1813,24 @@ constant-time reclamation or safe concurrent borrowing.
 
 Start at the [previously checked revision](https://github.com/AntheaLiles/k7pl/commit/0673037254aa673f538ad4bab95e9d680e42cc7b).
 Its [formal job](https://github.com/AntheaLiles/k7pl/actions/runs/52752999504/job/163282014419) predates these changes.
+[Run 52814110961](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961) tested
+[1df65424](https://github.com/AntheaLiles/k7pl/commit/1df654241e22e23d30c4bbd211ef82e0321629d4)
+against `4e4a401e` in merge tree `8da4b074`.
+The [formal audit](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163625813257)
+matched 270 declaration sets including the seven new Lean modules through GradedFork.
+The [controller job](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163491126807)
+ran all four test files selected below among 519 passing tests.
+The [model job](https://github.com/AntheaLiles/k7pl/actions/runs/52814110961/job/163625621965)
+covered the 48 registered profiles.
+[Export validation](https://github.com/AntheaLiles/k7pl/actions/runs/52814110429/job/163483042440)
+passed without publication. These jobs do not cover the later compiler proof or the dynamic checker trace.
 Use the [PR checks](https://github.com/AntheaLiles/k7pl/pull/352/checks) only after matching the tested head.
 For a merge run, verify the second parent. Record a job result only for the files that job runs.
 The links below give the assumptions, primary sources, limits and negative controls for each change.
 
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
-| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | Supply flat run decomposition and general separation |
+| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. General separation remains open. |
 | [Private moves](#reference-translation-into-asynchronous-π) | Private steps complete a chosen handshake on terms and classes | Complete every first step and commute competing moves |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
@@ -1876,6 +1946,8 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake build Metatheory.WilkeRuns && lake env leanchecker --fresh Metatheory.WilkeRuns)
 (cd proofs && lake build Metatheory.WilkeComposition && lake env leanchecker --fresh Metatheory.WilkeComposition)
 (cd proofs && lake build Metatheory.WilkeUnfold && lake env leanchecker --fresh Metatheory.WilkeUnfold)
+(cd proofs && lake build Metatheory.WilkeExtrema && lake env leanchecker --fresh Metatheory.WilkeExtrema)
+(cd proofs && lake build Metatheory.WilkeCompiler && lake env leanchecker --fresh Metatheory.WilkeCompiler)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

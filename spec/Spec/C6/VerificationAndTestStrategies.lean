@@ -282,7 +282,22 @@ La transcription vérifie aussi le dépliage de chaque lieur sur l'automate.
 Le premier saut mène au corps. Le test de la variable liée renvoie à l'entrée.
 Les mondes acceptés forment un point fixe du corps. Cette équation ne détermine pas lequel.
 Pour le corps identité, toute partie de l'ensemble des mondes est un point fixe.
-Le raccord entre les segments et les exécutions de l'automate compilé reste ouvert.
+La preuve Lean du lemme 5 distingue les deux solutions extrêmes sur l'automate.
+Pour μ, une entrée acceptée hors d'une partie qui contient son image imposerait un nouveau retour hors de cette partie.
+En répétant le raisonnement, une même branche reviendrait indéfiniment à l'entrée de priorité impaire.
+Pour ν, on part d'une partie incluse dans son image.
+Chaque monde de cette partie admet une exécution du corps dont les retours restent dans la partie.
+La greffe de ces exécutions conserve l'acceptation, même si les retours sont en nombre infini.
+
+La construction structurelle du théorème 1 traite les formules positives en leurs variables liées.
+La négation porte sur les atomes. Deux occurrences d'une même sous-formule peuvent recevoir des états distincts.
+Un indice désigne le lieur en remontant depuis l'occurrence, à partir de zéro.
+Sous deux lieurs, l'indice un désigne donc le lieur extérieur.
+La transcription Lean relie satisfaction, acceptation par l'automate fini et stratégie gagnante du joueur 0.
+Cette équivalence vaut sur toute structure de Kripke pointée, même si un monde a une infinité de successeurs.
+Pour le corps identité, l'automate de μ rejette tout monde et celui de ν accepte tout monde.
+Pour le service récurrent, l'automate reconnaît les visites infiniment fréquentes sur un même chemin.
+Le résultat ne fournit ni stratégie calculée ni interprétation des chemins équitables du langage.
 
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.
