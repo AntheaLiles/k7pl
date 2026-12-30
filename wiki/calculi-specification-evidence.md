@@ -631,6 +631,13 @@ give the distinction between an empty reply under weak bisimulation and a nonemp
 [closed terms](../proofs/Metatheory/SilentChoice.lean). The authors' µ-expressions are process terms.
 These proofs do not cover recursion or the [fusion axioms](https://user.it.uu.se/~victor/tr/taufusion.shtml).
 
+[SilentProjection](../proofs/Metatheory/SilentProjection.lean) gives the requested demonstration
+for closed stop, prefix and binary choice. A two-output observer sees result and timeout.
+It maps both elaboration and tick to τ. The edge equivalence checks both directions, including
+the projected continuation. T1–T3 then hold for either internal event and arbitrary finite
+continuations in this grammar. A tick leading to timeout is still distinguishable from a result.
+Run `cd proofs && lake build Metatheory.SilentProjection && lake env leanchecker --fresh Metatheory.SilentProjection`.
+
 The [finite experiment](../tools/ci-controller/tests/silent_steps_test.ts) retains edges and projects their labels.
 It deletes unmatched pairs from the universal relation to a fixed point in both directions. The root test then
 requires a real central edge, with silent paths on both sides. For each of two hiding policies it checks T1 on

@@ -1768,6 +1768,16 @@
         "Quot.sound"
       ],
       "role": "Melliès (1995), a strongly normalising source has a non-accessible image under explicit substitutions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentProjection.edges",
+      "axioms": [],
+      "role": "Closed prefix and choice transitions under the two-output observation for the Mendler and Lüttgen example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentProjection.laws",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), T1 to T3 instantiated with hidden elaboration and tick"
     }
   ]
 }

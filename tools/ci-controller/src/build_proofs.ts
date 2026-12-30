@@ -309,6 +309,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.LinearNames.fresh_use",
   "K7PL.Proofs.Metatheory.ExplicitLoop.typed",
   "K7PL.Proofs.Metatheory.ExplicitLoop.fails_preservation",
+  "K7PL.Proofs.Metatheory.SilentProjection.edges",
+  "K7PL.Proofs.Metatheory.SilentProjection.laws",
 ] as const;
 
 /**

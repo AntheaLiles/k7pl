@@ -431,11 +431,12 @@ The exclusion check covers the current local matcher. No normative rewriting dem
 
 _Review, lines 445–457._ [Rooted laws](calculi-specification-evidence.md#silent-steps-and-deadlines)
 hold on the closed prefix fragment. [Two projections](../spec/Spec/C4/OperationalSemantics.lean) separate
-a silent elaboration from a tick that enables a timeout. The second item stays open for the language LTS.
-It needs a justification for each hidden class, including journal, contexts and divergence.
+a silent elaboration from a tick that enables a timeout. [Lean projection](../proofs/Metatheory/SilentProjection.lean)
+checks the demonstration on closed terms. Transfer to the language LTS remains required for each hidden
+class, including journal, contexts and divergence.
 
 - [x] Define τ, divergence and weak equivalence in the π apparatus; cite CCS/fusion τ-laws.
-- [ ] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
+- [x] **Required demonstration:** make internal elaboration/tick steps unobservable and verify the corresponding τ-laws.
 
 ### Bigraphs — useful contrast
 
