@@ -776,12 +776,27 @@ while preserving the closed result up to renaming. Blind replacement can capture
 support alone cannot distinguish zero, one and two bound uses.
 [Scope transport](../tools/ci-controller/tests/scope_transport_test.ts) separately exercises nested indices.
 
+[De Groote and Tourneur](https://eptcs.org/paper.cgi?LFSA2026.5.pdf), Figure 4 and Lemmas 4–5,
+pass the residual context of the function to the argument. [LinearNames](../proofs/Metatheory/LinearNames.lean)
+represents unavailable slots by none. Each surviving slot retains its type. For every index, the
+number of occurrences plus residual availability equals initial availability. Proposition 3 uses
+this equality at index zero to check every abstraction. The extra initial-segment condition of
+Definition 6 is distinct from this binder property.
+
+For the required demonstration take a body checked with one available input and none remaining.
+Opening with a fresh atom introduces exactly one occurrence, leaves no dangling index and closes
+back to the identical body. Under a further binder the function sits at index one and the argument
+at zero. Reusing the same index on both sides is impossible. The opening check combines the
+published results on the common syntax. It is a local representation check, not an attributed
+result about graded substitution. The atom stands for a constant on the opened side.
+Run `cd proofs && lake build Metatheory.LinearNames && lake env leanchecker --fresh Metatheory.LinearNames`.
+
 [Wood and Atkey](https://bentnib.org/linear-metatheory.html) transport resource annotations
 through traversals using semiring matrices. This gives a route for the usage part of the problem.
 [Graded substitution](../proofs/Metatheory/GradedSubstitution.lean) assumes names chosen apart.
 Neither step identifies the nominal quotient with scoped K7PL syntax. The missing proof must relate opening, closing and substitution to the
 typed syntax under nested binders and preserve the usage of each free and bound resource per branch.
-The witness includes neither sort-changing transfers nor extrusion. Keep the demonstration open.
+This transfer to K7PL must also handle sort-changing transfers and extrusion.
 Track the graded, many-sorted correspondence as *à surveiller dans la littérature* beyond the cited results.
 
 ## Unfolding a join

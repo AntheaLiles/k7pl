@@ -1712,6 +1712,49 @@
         "Quot.sound"
       ],
       "role": "Wilke (2001), Theorem 1 on nested return segments before flattening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.residual",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Lemma 4, surviving slots retain their types"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.uses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Lemma 5, input availability equals use plus residual"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.in_scope",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Figure 4, finite context scope check"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.binders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Proposition 3, binder clause"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.fresh_use",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Representation check combining their Lemma 5 with Pitts (2023), Corollary 2.5 for one fresh opening"
     }
   ]
 }

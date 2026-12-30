@@ -49,3 +49,4 @@ import Metatheory.Wilke
 import Metatheory.WilkeBasic
 import Metatheory.WilkePaths
 import Metatheory.WilkeSegments
+import Metatheory.LinearNames

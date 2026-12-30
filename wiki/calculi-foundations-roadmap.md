@@ -467,10 +467,11 @@ Multi-message joins, open contexts and durable delivery remain obligations.
 
 _Review, lines 501–513._ [Freshness and use](calculi-specification-evidence.md#freshness-and-use) compares nominal abstraction and
 indices under one binder, including capture and usage failures. [Pitts in Lean](../proofs/Metatheory/LocalNames.lean)
-checks the two inverses under arbitrary nesting. Branch usage and typed correspondence remain open.
+checks the two inverses under arbitrary nesting. [Linear opening](../proofs/Metatheory/LinearNames.lean)
+adds a typed one-slot witness, linear consumption and scope recovery. Branch usage and transfer to K7PL remain open.
 
 - [x] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
-- [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
+- [x] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
 ### Petri nets — direct neighbour, semantic model
 
