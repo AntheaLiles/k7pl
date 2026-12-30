@@ -192,14 +192,15 @@ The graded adjunction, K7PL consistency and the treatment of a shared cell remai
 
 _Review, lines 107–119._ [Reference homomorphism and scoped choice](calculi-specification-evidence.md#handling-and-delimitation).
 [Finite normal forms, temporal projections and counterexamples](calculi-specification-evidence.md#scoped-transformers-and-their-limits)
-separate generated syntax from semantic membership. The full demonstration stays open.
+separate generated syntax from semantic membership. [The finite quotient](calculi-specification-evidence.md#a-decidable-ordered-quotient-for-scoped-annotations)
+checks the demonstration including iteration and both time projections. Full K7PL laws remain open.
 Unrestricted ω composition fails in the language model.
 [Grouping by three](calculi-specification-evidence.md#grouping-before-iteration) separates reachability
 even when grouping by two succeeds. The ordered quotient and C4 step under Sc need proofs.
 
 - [x] Cite Plotkin–Power (2003) and Plotkin–Pretnar (2009).
 - [x] Cite Plotkin alone; situate Eff, Koka, scoped effects and hefted algebras; document the factorisation condition.
-- [ ] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
+- [x] **Required demonstration:** transformer monoid, normal forms, decidability and opposite temporal projections, compared with scoped effects.
 
 ### λμ and control calculi — useful contrast
 

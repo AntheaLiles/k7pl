@@ -178,6 +178,46 @@ Requiring growth from the first positive power excludes 66 passing relations in 
 The test forgets labels, multiplicities and time. It cannot certify exact replay, a graded quotient or
 a reduction under a scoped handler. Neither contract is selected.
 
+### A decidable ordered quotient for scoped annotations
+
+The [finite experiment](../tools/ci-controller/tests/transformer_quotient_test.ts) is an original
+comparison for C3. Use [Brown's free left regular band](https://pi.math.cornell.edu/~kbrown/scan/2000.0013.pdf#page=3)
+on a and b. Retain the first occurrence of each letter, in order. The empty word, a, b, ab and ba
+are all the elements. Concatenation followed by this reduction is associative because deleting
+later duplicates in either factor leaves the same first occurrences. Erasing a letter commutes
+with this reduction. The order distinguishes ab from ba as different singleton languages, but
+aa and a already coincide. The comparison discards multiplicity and cannot validate exact journals.
+
+Take all 32 subsets under inclusion, with set product and finite iteration including zero.
+Pair these with two independent time bounds from 0 to 10 and an overflow value 11.
+Use the product order. Saturate addition and multiplication. Iteration sends any positive
+coordinate to overflow. The annotation is a bound even for an empty language.
+Each transformer has a table of 4,608 outputs. Enumerate erasures of a and b, iteration,
+and powers from 0 through 11. The test checks powers 11 and 12 on every input. Right multiplication
+by the same language preserves their equality at all later powers. Time has also saturated or stayed zero.
+The iteration loop adds elements until the finite set stops growing.
+
+Start from identity. Append each generator in that order, retaining the first exact table at
+each breadth. The [short-lex convention](https://ems.press/content/serial-article-files/44785?nt=1#page=5)
+compares length before generator order. This direct enumeration uses no rewriting optimisation.
+There are finitely many tables. Appending a generator to equal tables gives equal tables, so
+discarding a later duplicate loses no extension. Every retained word is the least for its table.
+A generated expression normalises by table lookup. A supplied total table is a member exactly
+when lookup succeeds. This procedure accepts neither opaque functions nor arbitrary programs as input.
+
+Run `deno test tools/ci-controller/tests/transformer_quotient_test.ts`. Expect 49 tables, longest
+representative of length three. All 2,401 products stay inside. Associativity is associativity
+of function composition. The tests verify identity, replay of each representative, monotonicity on
+order covers and commutation of erasure with each generator. Grouping by positive powers before
+iteration preserves closure here, unlike the free-language and three-cycle witnesses above.
+
+Repeating ab twice with times 2 and 3 then erasing b keeps a with times 4 and 6.
+Observation keeps a with times 4 and 0. The latter function lies outside this generated monoid.
+A budget of five would admit the wrong computation if charged from that observation.
+[Scoped handling](#handling-and-delimitation) still acts on values and continuations. A table cannot
+choose the first successful result, type a forwarded continuation or justify the C4 body step at zero demand.
+The full ordered presentation, its unbounded iteration and the operational transfer remain open.
+
 ## Expansion inputs and compiler phases
 
 The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate
