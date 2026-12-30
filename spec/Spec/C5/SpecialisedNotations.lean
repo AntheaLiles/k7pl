@@ -306,6 +306,13 @@ Le calcul $`\lambda\sigma` représente les substitutions dans la syntaxe {cite "
 Melliès y exhibe une réduction infinie d'un terme simplement typé {cite "melliesTypedExplicitSubstitutions1995"}[].
 La préservation de la normalisation forte exige que toutes les réductions terminent pour chaque terme source
 fortement normalisant. Le succès d'une stratégie particulière laisse les autres réductions à examiner.
+
+Le témoin de Melliès se note, avec le premier indice égal à un et $`I=\lambda 1`, $`\lambda((\lambda(I(I\,1)))(I\,1))`.
+Le terme source simplement typé est fortement normalisant pour β. Sa traduction à substitutions explicites
+admet une suite infinie. La transcription Lean vérifie les deux propriétés sur le même terme.
+La composition propage une substitution avant de simplifier le décalage. Un nouveau rédex apparaît
+alors sous les clôtures. Le choix de l'indice laisse cette réduction possible.
+
 Pour $`\lambda_{\mathrm{ex}}`, Kesner établit cette préservation pour les termes du λ-calcul
 {cite "kesnerSafeComposition2009"}[]. Changer les règles de composition change donc le problème.
 

@@ -302,6 +302,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Segments.return_parity",
   "K7PL.Proofs.Metatheory.Wilke.Segments.positive",
   "K7PL.Proofs.Metatheory.Wilke.Segments.runs_iff",
+  "K7PL.Proofs.Metatheory.LinearNames.residual",
+  "K7PL.Proofs.Metatheory.LinearNames.uses",
+  "K7PL.Proofs.Metatheory.LinearNames.in_scope",
+  "K7PL.Proofs.Metatheory.LinearNames.binders",
+  "K7PL.Proofs.Metatheory.LinearNames.fresh_use",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.typed",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.fails_preservation",
 ] as const;
 
 /**

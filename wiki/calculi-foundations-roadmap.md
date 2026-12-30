@@ -216,7 +216,9 @@ The demonstration is sequential and external to K7PL. Capture typing and preserv
 _Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes syntax by scope and discusses duplication.
 [Lean instance and traversal checks](calculi-specification-evidence.md#scope-transport-and-strong-normalisation)
 separate capture from scope and structural traversal from strong normalisation of a rewrite system.
-The source request to explain avoidance by index stays open because that inference fails.
+[The same typed witness in Lean](../proofs/Metatheory/ExplicitLoop.lean) normalises for ordinary β
+and fails strong normalisation after explicit substitution. The proposed explanation by index alone
+fails. Keep the claim open until the actual expansion rules admit a separate argument.
 The example uses a specific injection, with a decreasing measure for pending renamings only.
 [Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
 separate the body prefix, occurrence order and per-path usage.
@@ -467,10 +469,11 @@ Multi-message joins, open contexts and durable delivery remain obligations.
 
 _Review, lines 501–513._ [Freshness and use](calculi-specification-evidence.md#freshness-and-use) compares nominal abstraction and
 indices under one binder, including capture and usage failures. [Pitts in Lean](../proofs/Metatheory/LocalNames.lean)
-checks the two inverses under arbitrary nesting. Branch usage and typed correspondence remain open.
+checks the two inverses under arbitrary nesting. [Linear opening](../proofs/Metatheory/LinearNames.lean)
+adds a typed one-slot witness, linear consumption and scope recovery. Branch usage and transfer to K7PL remain open.
 
 - [x] Explain finite support, freshness, equivariance and nominal abstraction; compose freshness and linearity; compare Pitts/nominal Isabelle with scope indices.
-- [ ] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
+- [x] **Required demonstration:** fresh name consumed linearly, capture impossible, and proof of the nominal/scope invariant.
 
 ### Petri nets — direct neighbour, semantic model
 
