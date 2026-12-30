@@ -186,8 +186,8 @@ export async function packageEvidence(
   const art = (rel: string) => `${artifactRoot}/${rel}`;
   await copyItem(ws("lexicon"), art("lexicon"));
   await copyItem(
-    ws("src/k/.build/generated/check_k_examples.py"),
-    art("src/k/check_k_examples.py"),
+    ws("src/k/.build/generated/example-results.json"),
+    art("src/k/example-results.json"),
   );
   await copyItem(ws("src/k/Makefile"), art("src/k/"));
   await copyItem(ws("tests/examples/add.k7"), art("tests/examples/"));

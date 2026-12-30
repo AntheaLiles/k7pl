@@ -95,7 +95,7 @@ Deno.test("impact surfaces are declared per component (D2 slice 1)", () => {
   );
   assert(
     byId.get("veil-models")!.readInputs.some((input) =>
-      input.path === "scripts/ci/compare_tla_veil_evidence.py"
+      input.path === "tools/ci-controller/src/model_evidence.ts"
     ),
   );
   // Read-by rules, now declared: python tests read wiki/assurance.md,

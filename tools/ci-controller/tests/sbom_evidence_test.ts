@@ -627,7 +627,7 @@ Deno.test("the inputs keep their names order and real hashes", async () => {
         "lake-manifest.json",
         "lakefile.lean",
         "lean-toolchain",
-        "scripts/ci/lake_manifest_to_spdx.py",
+        "tools/ci-controller/src/lake_to_spdx.ts",
         "tools/Compliance/SbomAudit.lean",
         "tools/Compliance/SbomAuditMain.lean",
         "k7pl-lake.spdx.json",

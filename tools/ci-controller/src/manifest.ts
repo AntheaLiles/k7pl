@@ -826,6 +826,13 @@ export async function verifyTags(
       );
       continue;
     }
+    // An immutable requirement is checked against the trusted lakefile by
+    // checkConsistency. Its upstream manifest is fetched at that exact SHA.
+    if (fullmatch(REV_RE, tag)) {
+      if (tag !== rev) errors.push(pythonStr(name) + ": commit mismatch");
+      else verified.add(String(name));
+      continue;
+    }
     let lines: string[];
     try {
       lines = await lsRemote(String(url), tag);
@@ -884,10 +891,21 @@ export async function fetchUpstreamManifest(url: string): Promise<Uint8Array> {
   if (match === null || match[1] !== RAW_HOST) {
     throw new Error(`refusing to fetch ${pythonRepr(url)}`);
   }
-  const response = await fetch(url, {
-    headers: { "User-Agent": "k7pl-check-manifest" },
-    signal: AbortSignal.timeout(60_000),
-  });
+  const signal = AbortSignal.timeout(60_000);
+  const request = () =>
+    fetch(url, {
+      headers: { "User-Agent": "k7pl-check-manifest" },
+      redirect: "error",
+      signal,
+    });
+  const transient = new Set([408, 429, 500, 502, 503, 504]);
+  let response = await request();
+  for (const delay of [1000, 3000]) {
+    if (!transient.has(response.status)) break;
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    response = await request();
+  }
   if (!response.ok) {
     throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
   }
@@ -1059,8 +1077,24 @@ export async function checkUpstream(
  */
 const MAX_JSON_DEPTH = 1000;
 
-function parseJsonBounded(text: string): unknown {
+export function parseJsonBounded(text: string): unknown {
   const value = JSON.parse(text);
+  // Scan object keys before the parsed result is consumed. JSON.parse alone
+  // silently keeps the last value, including for escaped duplicate keys.
+  const keys: Set<string>[] = [];
+  const tokens = /"(?:[^"\\]|\\.)*"\s*:?|[{}]/g;
+  for (const [token] of text.matchAll(tokens)) {
+    if (token === "{") keys.push(new Set());
+    else if (token === "}") keys.pop();
+    else if (token.endsWith(":")) {
+      const current = keys.at(-1);
+      const key = JSON.parse(token.slice(0, -1));
+      if (!current || current.has(key)) {
+        throw new Error("duplicate JSON key");
+      }
+      current.add(key);
+    }
+  }
   const stack: Array<{ value: unknown; depth: number }> = [{ value, depth: 0 }];
   while (stack.length > 0) {
     const { value: current, depth } = stack.pop()!;

@@ -128,6 +128,10 @@ jobs:
       - name: Check that every Lean file is built
         run: deno run --allow-read tools/ci-controller/src/lean_modules.ts
 
+      - name: Test the Deno CI controller and migration inventories
+        working-directory: tools/ci-controller
+        run: deno task test
+
       - name: Register the Lean problem matcher
         run: echo "::add-matcher::.github/lean-problem-matcher.json"
 
@@ -144,7 +148,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          deno run --allow-read --allow-write --allow-env tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
+          deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-lake.spdx.json"
           lake exe sbomAudit lake-manifest.json "$RUNNER_TEMP/k7pl-lake.spdx.json" > "$RUNNER_TEMP/k7pl-sbom-audit.json"
           deno run --allow-read --allow-write --allow-run=lake --allow-env=GITHUB_ACTIONS,GITHUB_EVENT_PATH,RUNNER_TEMP,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,GITHUB_WORKFLOW,GITHUB_SHA,GITHUB_STEP_SUMMARY tools/ci-controller/src/sbom_evidence.ts --report "$RUNNER_TEMP/k7pl-sbom-audit.json" --manifest lake-manifest.json --sbom "$RUNNER_TEMP/k7pl-lake.spdx.json" --output "$RUNNER_TEMP/k7pl-sbom-evidence.json"
 
@@ -227,11 +231,18 @@ jobs:
       - name: Build the pinned Veil library
         run: lake build Veil.DSL
 
-      - name: Check the TLA-03 positive, liveness and negative profiles
+      - uses: ./.github/actions/setup-deno
+
+      - name: Check safety, liveness and replay negative controls
         env:
           K7PL_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           K7PL_BASE_SHA: ${{ github.event.pull_request.base.sha || 'unknown' }}
-        run: bash scripts/ci/run_veil_models.sh
+        run: >-
+          deno run --allow-read --allow-write="${{ runner.temp }}/veil-model-check-evidence"
+          --allow-run=lake,lean
+          --allow-env=GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA
+          tools/ci-controller/src/model_evidence.ts record
+          "${{ runner.temp }}/veil-model-check-evidence"
 
       - name: Upload Veil model-check evidence
         if: ${{ always() }}
@@ -239,7 +250,7 @@ jobs:
         with:
           name: veil-model-check-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/veil-model-check-evidence/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
   lake-check:
@@ -262,7 +273,23 @@ jobs:
         run: lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 
       - name: Replay default root targets through Lean and external checkers
-        run: lake check --paranoid
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          df -h .
+          free -h
+          /usr/bin/time -v lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake-replay.log"
+
+      - name: Retain kernel replay diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lake-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lake-replay.log
+          if-no-files-found: error
+          retention-days: 14
 
   proofs-workspace:
     name: Workspace proofs (Lean 4.36)
@@ -326,25 +353,33 @@ jobs:
         run: python3 -m pytest tests/python -q
 
       - name: Generate deterministic SPDX 2.3 validation input
-        run: python3 scripts/ci/lake_manifest_to_spdx.py --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
+        run: deno run --allow-read --allow-write --allow-env=SOURCE_DATE_EPOCH tools/ci-controller/src/lake_to_spdx.ts --created 2026-10-10T00:00:00Z --output "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json"
 
       - name: Validate SPDX 2.3 with spdx-tools
-        run: bash scripts/ci/verify_validate_spdx.sh
+        run: |
+          unset LD_LIBRARY_PATH
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts validate \
+            "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
+            "$RUNNER_TEMP/k7pl-spdx-validation.json"
 
       - name: Measure repeated SPDX validation cost
         run: |
           set -euo pipefail
-          python3 scripts/ci/benchmark_spdx_validator.py \
+          unset LD_LIBRARY_PATH
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts benchmark \
             "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
-            --repetitions 5 \
-            --output "$RUNNER_TEMP/k7pl-spdx-validation-benchmark.json"
+            "$RUNNER_TEMP/k7pl-spdx-validation-benchmark.json" 5
 
       - name: Probe the SPDX validator against exploratory negative cases (non-blocking)
         continue-on-error: true
         run: |
-          python3 scripts/ci/evaluate_spdx_negative_corpus.py \
-            --input "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
-            --output "$RUNNER_TEMP/k7pl-spdx-negative-probes.json"
+          unset LD_LIBRARY_PATH
+          deno run --allow-read --allow-write --allow-run=deno,pip,pyspdxtools --allow-env \
+            tools/ci-controller/src/spdx_checks.ts probe \
+            "$RUNNER_TEMP/k7pl-spdx-validation.spdx.json" \
+            "$RUNNER_TEMP/k7pl-spdx-negative-probes.json"
 
       - name: Upload independent SPDX validation evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -437,7 +472,7 @@ jobs:
         run: lake build Spec
 
       # The B/C/D prototypes (tools/prototypes-bcd/) are a non-default lean_lib that `Spec` does not
-      # import. check_lean_modules.py counts their roots as reachable, so this job builds them.
+      # import. lean_modules.ts counts their roots as reachable, so this job builds them.
       - name: Build the B/C/D prototypes
         run: lake build K7plPrototypes
 
@@ -597,22 +632,16 @@ jobs:
   verification-result:
     name: Résultat de la vérification
     if: always()
-    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf]
+    needs: [quick, impl, lake-check, proofs-workspace, python-tests, tikz-assets, spec, spec-pdf, veil-models]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Accept successful or intentionally skipped jobs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-deno
+      - name: Require each selected job to have succeeded
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          set -euo pipefail
-          echo "results: $RESULTS"
-          for result in $RESULTS; do
-            case "$result" in
-              success|skipped) ;;
-              *)
-                echo "::error::un contrôle requis a échoué ou a été interrompu ($result)"
-                exit 1
-                ;;
-            esac
-          done
+          JOBS: ${{ toJSON(needs) }}
+          FLAGS: ${{ toJSON(inputs) }}
+        run: deno run --allow-env=JOBS,FLAGS tools/ci-controller/src/verification.ts

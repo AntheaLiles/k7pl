@@ -154,7 +154,7 @@ def readSurfaceStructure (source : String) : Except ParseFailure StructuralProgr
   let parsed ← readTreeStructure source
   pure { expressions := parsed.nodes.map fromNode }
 
-/-!
+/--
 The structurally specified outer form of a C5 X-expression.
 
 The attribute group is retained as surface expressions: C5 gives its position
@@ -180,7 +180,9 @@ inductive XExpressionErrorKind where
 
 /-- A located error from the bounded X-expression outer-form parser. -/
 structure XExpressionError where
+  /-- Reason for rejecting the outer form. -/
   kind : XExpressionErrorKind
+  /-- Span of the rejected form or tag. -/
   span : Span
   deriving Repr, BEq
 
@@ -196,10 +198,10 @@ def parseXExpression : Expr → Except XExpressionError XExpression
   | .sequence .paren items span =>
       match items[0]? with
       | none => .error { kind := .missingTag, span }
-      | some (.atom .symbol tag _) =>
+      | some (Expr.atom AtomClass.symbol tag _) =>
           let rest := items.extract 1 items.size
           match rest[0]? with
-          | some (.sequence .square attributes _) =>
+          | some (Expr.sequence Delimiter.square attributes _) =>
               .ok {
                 tag := tag
                 attributes := some attributes
@@ -288,16 +290,22 @@ private partial def collectSourceMapEntries (path : SurfacePath) (expression : E
   }]
   if let .sequence _ items _ := expression then
     for index in [:items.size] do
-      entries := entries ++ collectSourceMapEntries
-        { indices := path.indices.push index } items[index]!
+      match items[index]? with
+      | some child =>
+          entries := entries ++ collectSourceMapEntries
+            { indices := path.indices.push index } child
+      | none => pure ()
   return entries
 
 /-- Build a source map for a top-level expression forest. -/
 private def sourceMapOfExpressions (expressions : Array Expr) : SourceMap := Id.run do
   let mut entries := #[]
   for index in [:expressions.size] do
-    entries := entries ++ collectSourceMapEntries
-      { indices := #[index] } expressions[index]!
+    match expressions[index]? with
+    | some expression =>
+        entries := entries ++ collectSourceMapEntries
+          { indices := #[index] } expression
+    | none => pure ()
   return { entries := entries }
 
 /-- Source provenance for every node in a successfully parsed program. -/

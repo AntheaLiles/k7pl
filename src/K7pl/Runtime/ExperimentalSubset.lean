@@ -8,8 +8,8 @@
 This module formalizes only the current K prototype fragment: integer and
 Boolean literals, addition, integer comparison, and conditional selection.
 
-It is not the operational semantics of the full 49-constructor K7PL core
-grammar. Resource, trace, mailbox, effect, concurrency, and When rules remain
+This leaves the other forms of the normative K7PL core
+grammar outside the fragment. Resource, trace, mailbox, effect, concurrency, and When rules remain
 outside this subset.
 -/
 
@@ -344,24 +344,164 @@ theorem progress {expression : Expr} {ty : ValueType}
               rcases conditionStep with ⟨conditionNext, step⟩
               exact Or.inr ⟨.select conditionNext consequent alternative, .selectCondition step⟩
 
-/--
-For a well-typed expression, every successful executable successor is justified
-by the relational small-step semantics. The typing premise is essential: the
-executable function is intentionally partial on ill-typed expressions.
--/
+private theorem liftSuccessor {child source next : Expr} (wrap : Expr → Expr)
+    (ih : ∀ {e}, successor? child = some e → Step child e)
+    (lift : ∀ {e}, Step child e → Step source (wrap e))
+    (h : (successor? child).map wrap = some next) : Step source next := by
+  cases eq : successor? child with
+  | none => simp [eq] at h
+  | some e =>
+      rw [eq] at h
+      have same : wrap e = next := Option.some.inj h
+      rw [← same]
+      exact lift (ih eq)
+
+/-- Every returned successor has a derivation, including on untyped inputs. -/
+theorem successor_sound {expression next : Expr}
+    (result : successor? expression = some next) : Step expression next := by
+  induction expression generalizing next with
+  | integer n => simp [successor?] at result
+  | boolean b => simp [successor?] at result
+  | add left right il ir =>
+      cases left with
+      | integer n =>
+          cases right with
+          | integer m =>
+              simp [successor?] at result
+              cases result
+              exact .addRoot n m
+          | _ => exact liftSuccessor (Expr.add (.integer n)) ir (Step.addRight n) result
+      | _ => exact liftSuccessor (fun e => .add e right) il Step.addLeft result
+  | lessThan left right il ir =>
+      cases left with
+      | integer n =>
+          cases right with
+          | integer m =>
+              simp [successor?] at result
+              cases result
+              exact .lessThanRoot n m
+          | _ => exact liftSuccessor (Expr.lessThan (.integer n)) ir (Step.lessThanRight n) result
+      | _ => exact liftSuccessor (fun e => .lessThan e right) il Step.lessThanLeft result
+  | select condition yes no ic _ _ =>
+      cases condition with
+      | boolean b =>
+          cases b <;> simp [successor?] at result <;> cases result
+          · exact .selectFalse
+          · exact .selectTrue
+      | _ => exact liftSuccessor (fun e => .select e yes no) ic Step.selectCondition result
+
+/-- Agreement for the fixed left-to-right strategy, including stuck terms. -/
+theorem successor_iff {e next : Expr} :
+    successor? e = some next ↔ Step e next :=
+  ⟨successor_sound, successor_complete⟩
+
+/-- The typed corollary retained for clients of the first prototype. -/
 theorem successor_sound_of_typed {expression next : Expr} {ty : ValueType}
-    (typed : HasType expression ty)
+    (_typed : HasType expression ty)
     (result : successor? expression = some next) :
-    Step expression next := by
-  rcases progress typed with value | ⟨candidate, step⟩
-  · cases value with
-    | integer n => simp [successor?] at result
-    | boolean b => simp [successor?] at result
-  · have candidateResult := successor_complete step
-    have same : some next = some candidate := result.symm.trans candidateResult
-    have nextEq : next = candidate := Option.some.inj same
-    cases nextEq
-    exact step
+    Step expression next := successor_sound result
+
+/-- Partial classifier of the four K lexemes. A missing result denotes
+an expression with no ground IntType or BoolType classification. -/
+def classify? : Expr → Option ValueType
+  | .integer _ => some .int
+  | .boolean _ => some .bool
+  | .add a b =>
+      if classify? a = some .int ∧ classify? b = some .int then some .int else none
+  | .lessThan a b =>
+      if classify? a = some .int ∧ classify? b = some .int then some .bool else none
+  | .select c a b =>
+      if classify? c = some .bool ∧ classify? a = classify? b then classify? a else none
+
+/-- A derivation in the fragment determines the classifier's answer. -/
+theorem classify_complete {e : Expr} {ty : ValueType} (h : HasType e ty) :
+    classify? e = some ty := by
+  induction h with
+  | intLit _ | boolLit _ => rfl
+  | add _ _ il ir | lessThan _ _ il ir => simp [classify?, il, ir]
+  | select _ _ _ ic ia ib =>
+      simp [classify?, ic, ia, ib]
+
+/-- A ground classification always has a derivation in the four-lexeme fragment. -/
+theorem classify_sound {e : Expr} {ty : ValueType} (h : classify? e = some ty) :
+    HasType e ty := by
+  induction e generalizing ty with
+  | integer n =>
+      have eq : ValueType.int = ty := Option.some.inj h
+      cases eq
+      exact .intLit n
+  | boolean b =>
+      have eq : ValueType.bool = ty := Option.some.inj h
+      cases eq
+      exact .boolLit b
+  | add a b ia ib =>
+      rw [classify?] at h
+      split at h
+      · rename_i args
+        have eq := Option.some.inj h
+        cases eq
+        exact .add (ia args.1) (ib args.2)
+      · contradiction
+  | lessThan a b ia ib =>
+      rw [classify?] at h
+      split at h
+      · rename_i args
+        have eq := Option.some.inj h
+        cases eq
+        exact .lessThan (ia args.1) (ib args.2)
+      · contradiction
+  | select c a b ic ia ib =>
+      rw [classify?] at h
+      split at h
+      · rename_i args
+        exact .select (ic args.1) (ia h) (ib (args.2.symm.trans h))
+      · contradiction
+
+/-- Exact domain and result of the fragment classifier. -/
+theorem classify_iff {e : Expr} {ty : ValueType} :
+    classify? e = some ty ↔ HasType e ty :=
+  ⟨classify_sound, classify_complete⟩
+
+/-- The selected left-first reduction preserves the partial evaluator, even on stuck terms. -/
+theorem step_evaluate {e f : Expr} (h : Step e f) : evaluate e = evaluate f := by
+  induction h with
+  | addRoot _ _ | lessThanRoot _ _ | selectTrue | selectFalse => rfl
+  | addLeft _ ih | addRight _ _ ih | lessThanLeft _ ih | lessThanRight _ _ ih
+  | selectCondition _ ih => simp only [evaluate, ih]
+
+/--
+Closure of the selected steps under the evaluation contexts allowed by
+the K lexemes. The two binary operators permit either operand to reduce.
+Selection permits only a condition step before the branch is chosen.
+This abstracts from K heating and cooling and does not model their traces.
+-/
+inductive StrictStep : Expr → Expr → Prop where
+  | chosen {e f : Expr} : Step e f → StrictStep e f
+  | addLeft {a b c : Expr} : StrictStep a b → StrictStep (.add a c) (.add b c)
+  | addRight {a b c : Expr} : StrictStep a b → StrictStep (.add c a) (.add c b)
+  | ltLeft {a b c : Expr} : StrictStep a b → StrictStep (.lessThan a c) (.lessThan b c)
+  | ltRight {a b c : Expr} : StrictStep a b → StrictStep (.lessThan c a) (.lessThan c b)
+  | guard {a b c d : Expr} : StrictStep a b → StrictStep (.select a c d) (.select b c d)
+
+/-- Either strict operand order gives the same observation at every reduction. -/
+theorem strictStep_evaluate {e f : Expr} (h : StrictStep e f) :
+    evaluate e = evaluate f := by
+  induction h with
+  | chosen step => exact step_evaluate step
+  | addLeft _ ih | addRight _ ih | ltLeft _ ih | ltRight _ ih | guard _ ih =>
+      simp only [evaluate, ih]
+
+/-- Zero or more reductions of the pure lexeme expressions. -/
+inductive StrictSteps (e : Expr) : Expr → Prop where
+  | refl : StrictSteps e e
+  | tail {f g : Expr} : StrictSteps e f → StrictStep f g → StrictSteps e g
+
+/-- Every finite sequence of these contractions preserves the partial evaluator. -/
+theorem strictSteps_evaluate {e f : Expr} (h : StrictSteps e f) :
+    evaluate e = evaluate f := by
+  induction h with
+  | refl => rfl
+  | tail _ step ih => exact ih.trans (strictStep_evaluate step)
 
 /--
 The configuration envelope used by the normative sequential semantics is
@@ -401,6 +541,21 @@ theorem configSuccessor_complete {Memory Trace : Type}
   cases step with
   | pure expression nextExpression memory trace expressionStep =>
       simp [configSuccessor?, successor_complete expressionStep]
+
+/-- Configuration lifting preserves both directions of successor correspondence. -/
+theorem configSuccessor_iff {Memory Trace : Type}
+    {initial next : Configuration Memory Trace} :
+    configSuccessor? initial = some next ↔ ConfigStep initial next := by
+  refine ⟨?_, configSuccessor_complete⟩
+  intro result
+  cases initial with
+  | mk e memory trace =>
+      cases h : successor? e with
+      | none => simp [configSuccessor?, h] at result
+      | some f =>
+          simp [configSuccessor?, h] at result
+          subst next
+          exact .pure e f memory trace (successor_sound h)
 
 /-- A pure step preserves the arena state and execution trace. -/
 theorem configStep_frame {Memory Trace : Type}

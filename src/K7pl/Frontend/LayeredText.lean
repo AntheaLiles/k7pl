@@ -246,10 +246,6 @@ private def validUnsignedDecimal (cs : List Char) : Bool :=
     | none => false
   else false
 
-/-- A signed decimal has exactly one optional sign, before the mantissa. -/
-private def validDecimal (cs : List Char) : Bool :=
-  validUnsignedDecimal (stripSign cs)
-
 private partial def complexSplit (leadingChars rest : List Char) : Bool :=
   match rest with
   | [] => false
@@ -258,7 +254,7 @@ private partial def complexSplit (leadingChars rest : List Char) : Bool :=
       let sign := current == '+' || current == '-'
       let exponentSign := previous == some 'e' || previous == some 'E'
       let found := sign && !leadingChars.isEmpty && !exponentSign &&
-        validDecimal leadingChars && validUnsignedDecimal tail
+        validUnsignedDecimal leadingChars && validUnsignedDecimal tail
       found || complexSplit (leadingChars ++ [current]) tail
 
 private def isNumber (text : String) : Bool :=
@@ -270,7 +266,7 @@ private def isNumber (text : String) : Bool :=
   else
     match splitUnique unsigned '/' with
     | some (numerator, denominator) => validDigits numerator && validDigits denominator
-    | none => validDecimal unsigned
+    | none => validUnsignedDecimal unsigned
 
 private def trainGlyphs : List Char :=
   ['+', '-', '×', '÷', '⌊', '⌈', '≠', '⊏', '⊔', '⍋', '⍒', '↕', '∾', '⊣', '⊢',

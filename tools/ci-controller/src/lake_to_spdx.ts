@@ -62,7 +62,7 @@ export type SpdxEnv = Record<string, string | undefined>;
  */
 export function normalizeCreated(
   value?: string | null,
-  env: SpdxEnv = Deno.env.toObject(),
+  env: SpdxEnv = { SOURCE_DATE_EPOCH: Deno.env.get("SOURCE_DATE_EPOCH") },
 ): string {
   if (value !== null && value !== undefined) {
     return normalizeExplicitCreated(value);
@@ -374,14 +374,14 @@ function parseSpdxArgs(argv: string[]): SpdxArgs {
 export async function runLakeToSpdx(
   argv: string[],
   repoRoot = ".",
-  env: SpdxEnv = Deno.env.toObject(),
+  env: SpdxEnv = { SOURCE_DATE_EPOCH: Deno.env.get("SOURCE_DATE_EPOCH") },
 ): Promise<CliResult> {
   const args = parseSpdxArgs(argv);
   if (args.error !== null) {
     return {
       exitCode: 2,
       stdout: "",
-      stderr: `lake_manifest_to_spdx.py: ${args.error}\n`,
+      stderr: `lake_to_spdx.ts: ${args.error}\n`,
     };
   }
   try {
@@ -420,7 +420,7 @@ export async function runLakeToSpdx(
     return {
       exitCode: 1,
       stdout: "",
-      stderr: `lake_manifest_to_spdx.py: ${message}\n`,
+      stderr: `lake_to_spdx.ts: ${message}\n`,
     };
   }
 }

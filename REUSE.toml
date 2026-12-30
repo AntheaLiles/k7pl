@@ -22,6 +22,7 @@ path = [
   ".github/lean-spec-warning-problem-matcher.json",
   ".github/reuse-problem-matcher.json",
   "scripts/ci/badge_criteria_registry.json",
+  "scripts/ci/cvc5-provenance.json",
   "models/TLA01-CircularWait-ExpectedCounterexample.json",
   "models/TLA01-SimulationGap-ExpectedCounterexample.json",
   "models/D01-NativeBoundary-ExpectedCounterexample.json",

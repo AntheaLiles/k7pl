@@ -21,7 +21,7 @@ rm -rf "$ARTIFACT_ROOT" "$ARCHIVE"
 mkdir -p "$ARTIFACT_ROOT/proofs" "$ARTIFACT_ROOT/spec/formal-chain" "$ARTIFACT_ROOT/src/k" "$ARTIFACT_ROOT/tests/examples/native-boundary" "$ARTIFACT_ROOT/wiki"
 
 cp -a "$GITHUB_WORKSPACE/lexicon" "$ARTIFACT_ROOT/lexicon"
-cp -a "$GITHUB_WORKSPACE/src/k/.build/generated/check_k_examples.py" "$ARTIFACT_ROOT/src/k/check_k_examples.py"
+cp -a "$GITHUB_WORKSPACE/src/k/.build/generated/example-results.json" "$ARTIFACT_ROOT/src/k/example-results.json"
 cp -a "$GITHUB_WORKSPACE/src/k/Makefile" "$ARTIFACT_ROOT/src/k/"
 cp -a "$GITHUB_WORKSPACE/tests/examples/add.k7" "$GITHUB_WORKSPACE/tests/examples/select.k7" "$ARTIFACT_ROOT/tests/examples/"
 cp -a "$GITHUB_WORKSPACE/tests/examples/native-boundary/." "$ARTIFACT_ROOT/tests/examples/native-boundary/"

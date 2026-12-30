@@ -50,7 +50,7 @@ toolchains:
     version: "3.13"
     source: actions/setup-python
   - id: deno
-    version: 2.9.8
+    version: 2.9.10
     source: denoland/deno and denoland/setup-deno
     note: The jobs that run the controller install Deno
       through the shared composite action, which pins setup-deno v2.0.5 at
@@ -254,6 +254,18 @@ components:
       - path: lib/
         surfaces:
           - k_examples
+      - path: tests/MigrationOracle.lean
+        surfaces:
+          - k_examples
+      - path: src/K7pl/Frontend/LayeredText.lean
+        surfaces:
+          - k_examples
+      - path: src/K7pl/Runtime/NativeBoundary.lean
+        surfaces:
+          - k_examples
+      - path: src/K7pl/Runtime/ExperimentalSubset.lean
+        surfaces:
+          - k_examples
       - path: tools/layer-check/
         surfaces:
           - k_examples
@@ -272,8 +284,7 @@ components:
     allowed_claim_classes:
       - execution
     notes:
-      - "src/k/ contains only a Makefile in the repository; the K sources live in lexicon/, which the Verso K blocks display, only the Python checker is extracted from spec/ by Verso (extract-code), and the compiled definitions live under src/k/.build/, which is not tracked. A claim from this component is execution only: it never, by itself, establishes a property."
-      - "Future tree rename: this component becomes semantics/ (with lexicon/ and siblings); only its roots change."
+      - "src/k/ contains only a Makefile in the repository; the K sources live in lexicon/, which the Verso K blocks display, Verso extracts JSON example expectations (extract-code), and the compiled definitions live under src/k/.build/, which is not tracked. A claim from this component is execution only: it never, by itself, establishes a property."
 
   - id: lean-proofs
     name: Lean proof project (Klean output)
@@ -358,17 +369,77 @@ components:
     roots:
       - models/veil/
     build_command: lake build Veil.DSL
-    check_command: bash scripts/ci/run_veil_models.sh
+    check_command: deno run --allow-read --allow-write --allow-run=lean,lake --allow-env tools/ci-controller/src/model_evidence.ts record veil-model-check-evidence
     cache_determinants:
       - lakefile.lean
       - lake-manifest.json
       - lean-toolchain
       - models/veil/
+      - models/K7PLResourceAccounting.tla
+      - models/TLA01-AcyclicNominal.cfg
+      - models/TLA01-CircularWait.cfg
+      - models/TLA01-ExternalWait.cfg
+      - models/TLA01-SimulationGap.cfg
+      - models/TLA01-Timeout.cfg
+      - models/TLA01SessionNetwork.tla
+      - models/TLA09-BudgetOverdrawControl.cfg
+      - models/TLA09-GradeOveruseControl.cfg
+      - models/TLA09-ResourceBudget.cfg
+      - models/K7PLActorLifecycle.tla
+      - models/TLA04-ConsistentLifecycle.cfg
+      - models/TLA04-EarlyPublishControl.cfg
+      - models/K7PLCancellation.tla
+      - models/TLA05-CancelCommitRace.cfg
+      - models/TLA05-PostAckCommitControl.cfg
+      - models/K7PLForeignBoundary.tla
+      - models/TLA06-RevocationProtocol.cfg
+      - models/TLA06-CallerAliasControl.cfg
+      - models/TLA06-StaleAliasControl.cfg
+      - models/K7PLTemporalScheduling.tla
+      - models/TLA10-SeparateWaitAndCost.cfg
+      - models/TLA10-ChargeWaitControl.cfg
+      - models/K7PLNoiseSession.tla
+      - models/TLA14-NoiseHandshake.cfg
+      - models/TLA14-SkippedMessageControl.cfg
+      - models/K7PLJoinPatterns.tla
+      - models/TLA02-AtomicJoin.cfg
+      - models/TLA02-PartialConsume.cfg
+      - models/K7PLParallelExecution.tla
+      - models/TLA08-PartialOrderJoin.cfg
+      - models/TLA08-EarlyJoinControl.cfg
+      - models/K7PLTraceNoninterference.tla
+      - models/TLA11-PairedLowObservation.cfg
+      - models/TLA11-HighInfluenceControl.cfg
+      - models/K7PLDeductiveJob.tla
+      - models/TLA13-DeductiveSaturation.cfg
+      - models/TLA13-EarlyPublishControl.cfg
+      - models/K7PLSPSCQueue.tla
+      - models/TLA16-SPSCQueue.cfg
+      - models/TLA16-OverwriteUnreadControl.cfg
+      - models/D01NativeBoundary.tla
+      - models/D01-NativeBoundary.cfg
+      - models/D01-NativeBoundary-Unconfined.cfg
+      - models/R9ActorCancellation.tla
+      - models/R9ActorCancellation.cfg
+      - models/R9-NaiveCancelClaim.cfg
+      - tools/ci-controller/src/safety_profiles.ts
+      - models/K7PLMemoryCapabilities.tla
+      - models/K7PLReactivePipeline.tla
+      - models/TLA07-CapabilityLifetime.cfg
+      - models/TLA07-GenerationWrapControl.cfg
+      - models/TLA07-StaleAccessControl.cfg
+      - models/TLA07-RevocationRestoreControl.cfg
+      - models/TLA12-ReactivePipeline.cfg
+      - models/TLA12-UnauthorizedDOMWriteControl.cfg
+      - models/TLA12-ApplyAfterRevocationControl.cfg
       - models/K7PLScheduler.tla
+      - models/K7PLReplicaConvergence.tla
+      - models/TLA15-ConnectedGSet.cfg
+      - models/TLA15-OverwriteMergeControl.cfg
       - models/TLA03-FairScheduler.cfg
       - models/TLA03-StarvationControl.cfg
       - models/TLC-PROFILES.json
-      - scripts/ci/compare_tla_veil_evidence.py
+      - tools/ci-controller/src/model_evidence.ts
     depends_on: []
     required_checks:
       - veil-model-check
@@ -376,6 +447,9 @@ components:
     impact_surfaces:
       - tla_model_check
     read_inputs:
+      - path: src/K7pl/Runtime/NativeBoundary.lean
+        surfaces:
+          - tla_model_check
       - path: models/K7PLScheduler.tla
         surfaces:
           - tla_model_check
@@ -388,18 +462,18 @@ components:
       - path: models/TLC-PROFILES.json
         surfaces:
           - tla_model_check
-      - path: scripts/ci/run_veil_models.sh
+      - path: scripts/ci/cvc5-provenance.json
         surfaces:
           - tla_model_check
-      - path: scripts/ci/compare_tla_veil_evidence.py
+      - path: tools/ci-controller/src/model_evidence.ts
         surfaces:
           - tla_model_check
     allowed_claim_classes:
       - verification
     notes:
-      - "The Veil DSL pilot is a finite-state verification translation of TLA-03; it emits verification evidence only, never proof claims."
-      - "The TLA source and both TLC profiles are explicit read inputs. Changing either reruns the TLC and Veil checks."
-      - "Only TLA-03 is migrated in this pilot. Remaining model families stay on TLC until their translations and differential evidence are complete."
+      - "The Veil DSL pilot is a finite-state verification translation of D01, R9, TLA-02–08 and TLA-10–16; it emits verification evidence only, never proof claims."
+      - "The model suite reads the registered modules and configurations. Changing either reruns the TLC and Veil checks."
+      - "The pilot covers D01, R9, TLA-02–08 and TLA-10–16. Remaining model families stay on TLC until their translations and differential evidence are complete."
       - "The Veil revision and native CVC5 licensing gate are recorded in wiki/lean-veil-migration.md."
 
   - id: theoretical-projects

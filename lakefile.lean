@@ -149,3 +149,9 @@ lean_exe spec where
   root := `SpecMain
   leanOptions := k7plSpecOptions
   supportInterpreter := true
+
+/-- Observations for differential tests against the retained K definitions. -/
+lean_exe migrationOracle where
+  srcDir := "tests"
+  root := `MigrationOracle
+  leanOptions := k7plBaseOptions

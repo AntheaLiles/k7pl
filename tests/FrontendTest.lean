@@ -178,4 +178,17 @@ def tests : List (String × Bool) :=
 #guard tokenStart (tokenizeTree "[a\r\nb]") 3 ==
   some { offset := 4, line := 2, column := 1 }
 
+-- All pairs, with and without disabled openings, and a second nested crossing.
+private def groups : List (String × String) := [("[", "]"), ("(", ")"), ("{", "}")]
+
+private def nestingAgreement : Bool :=
+  groups.all fun a => groups.all fun b => groups.all fun c =>
+    ["", ";"].all fun beforeB => ["", ";"].all fun beforeC =>
+      let text := a.1 ++ beforeB ++ b.1 ++ beforeC ++ c.1 ++ "x" ++ c.2 ++ b.2 ++ a.2
+      treeParses text && treeCodes text == streamCodes text
+
+#guard nestingAgreement
+#guard atomClasses (tokenizeTree "--1 +-2 -+3 --3+4i") ==
+  #[.symbol, .symbol, .symbol, .symbol]
+
 end FrontendTest

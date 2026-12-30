@@ -85,7 +85,7 @@ def tests : List (String × Bool) :=
               match parseXExpression expression with
               | .ok parsed =>
                   parsed.tag == "node" &&
-                  parsed.attributes.map Array.size == some 3 &&
+                  parsed.attributes.map Array.size == some 4 &&
                   parsed.children.size == 1 &&
                   parsed.span == expression.span
               | .error _ => false
@@ -202,13 +202,14 @@ def tests : List (String × Bool) :=
       entries.all (fun entry => entry.corePath.isNone && entry.origin.expansionStack.isEmpty)
   | .error _ => false
 
+-- The surface reader keeps each atom of [id 7] until an attribute grammar is defined.
 #guard match readSurfaceStructure "(node [id 7] child)" with
   | .ok program =>
       match program.expressions[0]? with
       | some expression =>
           match parseXExpression expression with
           | .ok parsed =>
-              parsed.tag == "node" && parsed.attributes.map Array.size == some 1 &&
+              parsed.tag == "node" && parsed.attributes.map Array.size == some 2 &&
               parsed.children.size == 1
           | .error _ => false
       | none => false

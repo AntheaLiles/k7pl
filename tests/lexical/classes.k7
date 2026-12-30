@@ -22,3 +22,6 @@
 ;;;; Strings, which may span lines (Q-STR-103)
 ["text" "two
 lines"] ;; expect: String String
+
+;;;; At most one leading sign, including the real component of a complex.
+[--1 +-2 -+3 --3+4i +inf -nan 1e+3 1e1_2] ;; expect: Symbol Symbol Symbol Symbol Number Symbol Number Symbol
