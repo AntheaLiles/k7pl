@@ -196,6 +196,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L6 — object contrast | [Rows, receivers and lenses](calculi-specification-evidence.md#fields-and-receivers) | Documented exclusion. Composition on total lenses does not prove a frame law or fusion. |
 | L6 — indexed grades | [Traversal and erased contexts](calculi-specification-evidence.md#indexed-traversal) | Arithmetic and one finite instance. No general substitution or erasure transfer. |
 | L6 — destinations | [Scope ages and slot obligations](calculi-specification-evidence.md#destination-obligations) | Two-hole experiment. Keep H1, completion, rank preservation, replay and constant-time publication open. |
+| L6 — call graph | [Read windows and locality](calculi-specification-evidence.md#read-windows-and-locality) | Logical locality and materialisation measured. A grade coercion still needs a typed implementation. |
 | L6 — fair refinement | [Service projection](calculi-specification-evidence.md#fair-refinement) | Weak fairness on a reference machine. Activation and occurrence transfer for K7PL remain open. |
 | L6 — planar composition | [Ordered join and cut](calculi-specification-evidence.md#ordered-join-and-cut) | Typed equation for one wiring. No process coherence or replay transfer. |
 | L6 — quantum contrast | [Classical resource discipline](calculi-specification-evidence.md#classical-resource-discipline) | Existing exclusion documented. No quantum demonstration. |

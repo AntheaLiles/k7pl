@@ -1460,7 +1460,30 @@ The [Deno implementation](../tools/case-study-iii/reachability.ts) takes directe
 | Chain plus 31 to 0 | 1024 | 31 | 16896 / 1024 | 16896 / 1024 |
 | Star from 0 to all others | 31 | 0 | 31 / 31 | 0 / 0 |
 
-Counts include the final stability check. Each run reserves 9216 bytes for two 32-bit columns and the byte index, excluding adjacency lists, runtime overhead and input. These are deterministic operation counts, not latency, cache locality, total memory or coercion costs. The star shows why a strict saving cannot be claimed for every graph. The [tests](../tools/ci-controller/tests/case_study_iii_test.ts) compare additions round by round for all 512 three-vertex directed graphs, including loops. An independent Warshall implementation checks the final sets. This finite test does not certify the TypeScript implementation against Lean.
+Counts include the final stability check. Each run reserves 9216 bytes for two 32-bit columns and the byte index, excluding adjacency lists, runtime overhead and input. The counts describe the algorithm. They exclude hardware timing and runtime allocation overhead. The star shows why a strict saving cannot be claimed for every graph. The [tests](../tools/ci-controller/tests/case_study_iii_test.ts) compare additions round by round for all 512 three-vertex directed graphs, including loops. An independent Warshall implementation checks the final sets. This finite test does not certify the TypeScript implementation against Lean.
+
+### Read windows and locality
+
+For the same datasets compare two implementations of the frozen range.
+A view aliases the append-only columns without copying their contents. A snapshot copies both 32-bit
+columns of that range once per round, including the final stability check.
+Count consecutive probes of the membership index, including seeds and failed inserts.
+Adjacent means an absolute byte stride of one. Same row means equal source vertex.
+Neither measures cache hits. On the cycle adjacent addresses can straddle rows.
+
+| Graph | Adjacent pairs | Same row pairs | Total snapshot bytes | Largest snapshot in bytes |
+|---|---:|---:|---:|---:|
+| Chain | 0 / 0 | 1 / 0 | 83328 / 3968 | 3968 / 248 |
+| Cycle | 527 / 32 | 0 / 0 | 135168 / 8192 | 8192 / 256 |
+| Star | 30 / 30 | 30 / 30 | 248 / 248 | 248 / 248 |
+
+Each cell gives naïve / delta. Views copy zero payload bytes. The two representations produce the same
+rounds, access counts and locality counts on all three-vertex graphs. The snapshot tests also check
+eight bytes per scanned pair and the largest copied range, including the empty graph.
+Run `deno run tools/case-study-iii/reachability.ts` to print the twelve rows.
+A copy is a representation cost, not a measured grade coercion. To measure that cost, specify the
+permission conversion at the freeze boundary and compare its implementation with the same access stream.
+This part of the measurement action remains open.
 
 ## Reproduction
 
