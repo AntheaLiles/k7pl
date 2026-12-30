@@ -88,7 +88,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
 | [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), formulas 0, 1 and 2 | Absence of an infinite path, finite reachability and infinitely many visits on one path. Arbitrary binary relation. | [Wilke.Paths](../proofs/Metatheory/WilkePaths.lean) |
 | [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1, equations (38)–(42), free atoms only | Constants, positive and negative atoms, conjunction, disjunction, box and diamond. Decidable equality on atoms. No branching bound. | [Wilke.Basic.accepts_iff_sat and wins_iff_sat](../proofs/Metatheory/WilkeBasic.lean) |
-| Same theorem, bound case of (40), (43) and Lemmas 4–5 | Redirect bound variables to their binders, account for substitution and prove the least and greatest fixed-point cases. | Open |
+| Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). Flat compilation open. |
 | [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
 
 Example 1 gives the statements. The Lean proof uses intersection of prefixed predicates and
@@ -1356,6 +1356,21 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | Equivariance, nominal support, assertion composition, entailment, pattern variables and matching | Open for the full target. Omitting explicit assertions in the language still requires an interpretation satisfying the framework's laws. |
 | Atomic join and transfer | K7PL extensions. Provide a justified encoding or reprove the affected results before using congruence. |
 
+## Recursive run segments
+
+[Wilke, Lemma 5](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=19)
+cuts a run at successive occurrences of the binder. [Lean](../proofs/Metatheory/WilkeSegments.lean)
+represents an open body by the worlds allowed at its exits. The occurrence graph for ν may revisit
+an entry. The tree for μ requires a subtree at each exit. Tree induction works even when no uniform
+finite return bound exists. Negative atoms are allowed, negative recursive references are excluded.
+The proof of positivity covers nested mixed binders on arbitrary Kripke structures.
+
+For the body X at a single world, a loop witnesses νX.X. A tree for μX.X would require a smaller
+tree at every return. Equivalently the empty set is prefixed and excludes the world.
+The priority lemma assumes that the recurring binder dominates other recurrent priorities.
+Constructing that assignment for the flat machine, cutting and grafting its runs (Lemma 4) and
+identifying the compiled addresses remain open. No scheduler or actor result follows.
+
 ## Scope of the property logic
 
 [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) keeps both alternation options under review.
@@ -1596,6 +1611,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.NameIdentification)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
+(cd proofs && lake build Metatheory.WilkeSegments && lake env leanchecker --fresh Metatheory.WilkeSegments)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

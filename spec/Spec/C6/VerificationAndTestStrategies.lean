@@ -262,6 +262,12 @@ et la possibilité, le joueur 1 pour la conjonction et la nécessité.
 Le joueur sans coup légal perd. Sur une partie infinie, le joueur 0 gagne si la plus grande priorité
 qui revient infiniment souvent est paire. Cette convention est celle de Wilke.
 
+Le lemme 5 découpe les branches aux retours vers le lieur {cite "wilkeAlternatingTreeAutomata"}[].
+Pour μ, ces retours forment un arbre bien fondé, sans borne uniforme imposée à sa profondeur.
+Pour ν, ils peuvent se répéter indéfiniment si la priorité du lieur domine les priorités récurrentes.
+La transcription Lean traite les segments pour des corps positifs, y compris les alternances imbriquées.
+Le raccord aux états et aux priorités de l'automate compilé reste ouvert.
+
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.
 Pour des points fixes imbriqués, la borne vaut pour un calcul intérieur à paramètres fixés.
