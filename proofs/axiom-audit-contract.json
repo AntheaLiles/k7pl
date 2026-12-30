@@ -1886,6 +1886,57 @@
       "name": "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
       "axioms": [],
       "role": "Marshall and Orchard section 5.3: sum conditional on three deliveries, no communication theorem"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.legal_edge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke section 2.3.3: legal moves project to the transition graph"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.reaches_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Wilke equations 54-55: finite component test uses nonempty paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.dominates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: installed entry priority has the binder parity and dominates its component"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.recurrent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: infinitely many entries on a legal branch"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.suffix",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemmas 4-5: parity ignores any finite prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.finite_returns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: after the last entry the original priorities suffice"
     }
   ]
 }

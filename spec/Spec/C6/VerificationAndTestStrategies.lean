@@ -266,7 +266,12 @@ Le lemme 5 découpe les branches aux retours vers le lieur {cite "wilkeAlternati
 Pour μ, ces retours forment un arbre bien fondé, sans borne uniforme imposée à sa profondeur.
 Pour ν, ils peuvent se répéter indéfiniment si la priorité du lieur domine les priorités récurrentes.
 La transcription Lean traite les segments pour des corps positifs, y compris les alternances imbriquées.
-Le raccord aux états et aux priorités de l'automate compilé reste ouvert.
+Dans l'automate fini, la transcription calcule la priorité du lieur après raccordement des retours.
+Elle repose sur les chemins non vides qui relient son état d'entrée à lui-même.
+Une priorité supérieure accessible sans retour ne change pas le verdict d'une branche qui revient indéfiniment.
+Sur une telle branche, le joueur 0 gagne pour ν et perd pour μ.
+Après un dernier retour, seule la suite des priorités du corps intervient.
+Le raccord entre les segments et les exécutions de l'automate compilé reste ouvert.
 
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.

@@ -90,6 +90,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), formulas 0, 1 and 2 | Absence of an infinite path, finite reachability and infinitely many visits on one path. Arbitrary binary relation. | [Wilke.Paths](../proofs/Metatheory/WilkePaths.lean) |
 | [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1, equations (38)–(42), free atoms only | Constants, positive and negative atoms, conjunction, disjunction, box and diamond. Decidable equality on atoms. No branching bound. | [Wilke.Basic.accepts_iff_sat and wins_iff_sat](../proofs/Metatheory/WilkeBasic.lean) |
 | Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). Flat compilation open. |
+| Wilke, equations (54)–(56), branch cases after (63) | Finite control graph with rerouted returns. Legal paths through a fresh entry initialised to priority zero. | [Wilke.Priority.reaches_iff, dominates, recurrent and finite_returns](../proofs/Metatheory/WilkePriority.lean) |
 | [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
 
 Example 1 gives the statements. The Lean proof uses intersection of prefixed predicates and
@@ -1517,9 +1518,22 @@ The proof of positivity covers nested mixed binders on arbitrary Kripke structur
 
 For the body X at a single world, a loop witnesses νX.X. A tree for μX.X would require a smaller
 tree at every return. Equivalently the empty set is prefixed and excludes the world.
-The priority lemma assumes that the recurring binder dominates other recurrent priorities.
-Constructing that assignment for the flat machine, cutting and grafting its runs (Lemma 4) and
-identifying the compiled addresses remain open. No scheduler or actor result follows.
+
+[Wilke, pp. 376–378](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=19)
+uses the largest recurrent priority. The [Lean construction](../proofs/Metatheory/WilkePriority.lean)
+reads the component test after adjoining the new entry and redirecting references to it.
+This reading follows the branch argument after (63). The entry would be absent in the original graph.
+Start its old priority at zero. A nonempty path back distinguishes a cycle from an isolated state.
+If the maximum is four, the μ priority is five when that maximum lies in the entry component.
+It is three when four is reachable but has no path back and the entry still cycles.
+The component test is an executable reference implementation. It recomputes subproblems.
+
+The recurrence theorem projects a legal path to the transition graph. Once the entry is visited,
+any state before a later return belongs to its component. Thus the entry priority dominates all
+recurring priorities. On finitely many visits the old priorities suffice on a suffix.
+Extra children in an accepting run need pruning before applying the legal-path result.
+Cutting and grafting full runs (Lemma 4) and identifying the compiled addresses remain open.
+No scheduler or actor result follows.
 
 ## Scope of the property logic
 
@@ -1722,7 +1736,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
-| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | Supply flat run decomposition, priorities and general separation |
+| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | Supply flat run decomposition and general separation |
 | [Private moves](#reference-translation-into-asynchronous-π) | Private steps complete a chosen handshake on terms and classes | Complete every first step and commute competing moves |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
@@ -1834,6 +1848,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkePaths)
 (cd proofs && lake env leanchecker --fresh Metatheory.WilkeBasic)
 (cd proofs && lake build Metatheory.WilkeSegments && lake env leanchecker --fresh Metatheory.WilkeSegments)
+(cd proofs && lake build Metatheory.WilkePriority && lake env leanchecker --fresh Metatheory.WilkePriority)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

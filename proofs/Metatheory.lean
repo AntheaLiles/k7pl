@@ -55,3 +55,4 @@ import Metatheory.SilentProjection
 import Metatheory.PrivateSteps
 import Metatheory.ScopedForwarding
 import Metatheory.GradedFork
+import Metatheory.WilkePriority

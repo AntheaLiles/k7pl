@@ -327,6 +327,12 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.GradedFork.addServer",
   "K7PL.Proofs.Metatheory.GradedFork.broadcaster",
   "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.legal_edge",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.reaches_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.dominates",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.recurrent",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.suffix",
+  "K7PL.Proofs.Metatheory.Wilke.Priority.finite_returns",
 ] as const;
 
 /**
