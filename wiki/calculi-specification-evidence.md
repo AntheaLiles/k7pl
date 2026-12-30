@@ -92,6 +92,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). Flat compilation open. |
 | [Wilke, equations (52)–(53)](#positive-automaton-substitution) | Finite control, a positive hole and disjoint addresses. | [Wilke.Composition.substitution](../proofs/Metatheory/WilkeComposition.lean) proves both directions. |
 | [Wilke, equations (57)–(62)](#recursive-unfolding) | Recursive entry, a positive body and one disjoint copy. | [Wilke.Unfold.unfold_iff and fixed](../proofs/Metatheory/WilkeUnfold.lean) prove the fixed point equation. |
+| [Wilke, Lemma 5](#recursive-unfolding) | A finite body positive in the distinguished proposition. | [Wilke.Extrema.least_iff and greatest_iff](../proofs/Metatheory/WilkeExtrema.lean) select the two extremal solutions. |
 | Wilke, equations (54)–(56), branch cases after (63) | Finite control graph with rerouted returns. Legal paths through a fresh entry initialised to priority zero. | [Wilke.Priority.reaches_iff, dominates, recurrent and finite_returns](../proofs/Metatheory/WilkePriority.lean) |
 | [Wilke, equation (69) and Thm 3](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=24) | A finite automaton accepts a pointed Kripke structure iff Player 0 has a winning strategy in the associated parity game. Worlds may be infinite in number. | [Wilke.step_iff and accepts_iff](../proofs/Metatheory/Wilke.lean) |
 
@@ -1549,6 +1550,7 @@ run for each such world. A branch either remains in the host or stays in one gue
 The guest reads the original model. It has no return edge to the host.
 A local control maps an unsupported negative test to rejection. If the guest rejects everywhere,
 the negated semantic test holds but that implementation rejects. This is a limit of the chosen clause.
+
 ### Recursive unfolding
 
 [Equations (54)–(62)](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf#page=19)
@@ -1557,7 +1559,19 @@ give the entry a jump to the body and redirect positive tests to the entry.
 original states. It preserves transitions and priorities. One extra jump leaves parity unchanged.
 Lemma 4 then gives the fixed point equation for either binder. This bounds acceptance between
 the least and greatest solutions. For the identity body every region is a solution.
-The equation alone cannot select the correct extreme. The full formula compiler remains open.
+The equation alone cannot select the correct extreme.
+
+[The two extrema](../proofs/Metatheory/WilkeExtrema.lean) discharge the other directions of (56).
+For μ, suppose an accepted entry lies outside a prefixed region. If no such entry can be reached
+after its initial jump, the remaining subgraph witnesses membership in the body over that region.
+This contradicts closure. Therefore every bad entry has another bad entry at positive distance.
+[The recurrence formula](../proofs/Metatheory/WilkePaths.lean) supplies a single path returning
+infinitely often, which the odd entry forbids. This reads the well-founded argument contrapositively.
+
+For ν, take a postfixed region and one body run per world in it. The limit in (63) is represented
+by a graph with one entry per chosen run. Retain the required transitions. A branch either returns
+infinitely often or remains in one chosen body run after a finite prefix. Both cases satisfy parity.
+These arguments allow infinitely branching models and assume no effective enumeration of worlds.
 
 ## Scope of the property logic
 
@@ -1876,6 +1890,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake build Metatheory.WilkeRuns && lake env leanchecker --fresh Metatheory.WilkeRuns)
 (cd proofs && lake build Metatheory.WilkeComposition && lake env leanchecker --fresh Metatheory.WilkeComposition)
 (cd proofs && lake build Metatheory.WilkeUnfold && lake env leanchecker --fresh Metatheory.WilkeUnfold)
+(cd proofs && lake build Metatheory.WilkeExtrema && lake env leanchecker --fresh Metatheory.WilkeExtrema)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

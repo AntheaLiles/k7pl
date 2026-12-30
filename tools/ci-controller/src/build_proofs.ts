@@ -345,6 +345,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
   "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
   "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
+  "K7PL.Proofs.Metatheory.Wilke.Extrema.least_iff",
+  "K7PL.Proofs.Metatheory.Wilke.Extrema.greatest_iff",
 ] as const;
 
 /**

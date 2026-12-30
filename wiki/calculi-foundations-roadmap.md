@@ -126,6 +126,7 @@ without fixed points. [Return segments](../proofs/Metatheory/WilkeSegments.lean)
 on positive bodies. [Entry priorities](../proofs/Metatheory/WilkePriority.lean) classify legal branches.
 [Positive substitution](../proofs/Metatheory/WilkeComposition.lean) checks both directions of Lemma 4.
 [Unfolding](../proofs/Metatheory/WilkeUnfold.lean) gives a fixed point of the body for either binder.
+[The two extremal laws](../proofs/Metatheory/WilkeExtrema.lean) select the least for μ and greatest for ν.
 The recursive compiler, the Lean separation argument and the minimum fragment
 needed by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.

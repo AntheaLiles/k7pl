@@ -2044,6 +2044,24 @@
         "Quot.sound"
       ],
       "role": "Wilke Lemma 5: extremal bounds from the fixed point equation alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Extrema.least_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5, equation 56: least fixed point for the odd entry by exclusion of a recurring bad return"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Extrema.greatest_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5, equation 56: greatest fixed point for the even entry by repeated grafting"
     }
   ]
 }

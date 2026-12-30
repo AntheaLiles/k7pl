@@ -59,3 +59,4 @@ import Metatheory.WilkePriority
 import Metatheory.WilkeRuns
 import Metatheory.WilkeComposition
 import Metatheory.WilkeUnfold
+import Metatheory.WilkeExtrema

@@ -282,7 +282,12 @@ La transcription vérifie aussi le dépliage de chaque lieur sur l'automate.
 Le premier saut mène au corps. Le test de la variable liée renvoie à l'entrée.
 Les mondes acceptés forment un point fixe du corps. Cette équation ne détermine pas lequel.
 Pour le corps identité, toute partie de l'ensemble des mondes est un point fixe.
-Le raccord entre les segments et les exécutions de l'automate compilé reste ouvert.
+La preuve Lean du lemme 5 distingue les deux solutions extrêmes sur l'automate.
+Pour μ, une entrée acceptée hors d'une partie qui contient son image imposerait un nouveau retour hors de cette partie.
+En répétant le raisonnement, une même branche reviendrait indéfiniment à l'entrée de priorité impaire.
+Pour ν, on part d'une partie incluse dans son image.
+Chaque monde de cette partie admet une exécution du corps dont les retours restent dans la partie.
+La greffe de ces exécutions conserve l'acceptation, même si les retours sont en nombre infini.
 
 Sur un graphe fini explicite à $`n` états, chaque itération monotone depuis l'extrémité appropriée
 du treillis des parties effectue au plus $`n` changements stricts avant stabilisation.
