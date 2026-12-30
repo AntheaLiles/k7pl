@@ -153,6 +153,30 @@ At demand two a single execution can meet a bound but fail exact replay.
 No rule or status changes here. Check admission, trace transformation and the result type before transfer.
 The C3 composition target remains under review even though the unrestricted language instance fails.
 
+### Grouping before iteration
+
+[Kozen](https://www.cs.cornell.edu/~kozen/Papers/ka.pdf), introduction, interprets product as relational
+composition and star as reflexive transitive closure. [Kiefer and Ryzhikov](https://arxiv.org/pdf/2408.05762),
+§1, explain eventual periodicity of positive Boolean matrix powers.
+The following comparison is original to the C3 audit. Here ω denotes arbitrarily many finite repetitions.
+
+Run `deno test tools/ci-controller/tests/scoped_transformers_test.ts`.
+On all 512 labelled relations R on three states, traverse the positive powers until the first repeated matrix.
+Right multiplication by R then repeats the same suffix. Compare the union including identity with a graph search.
+For each distinct power compare (Rⁿ)* with R*. The former keeps only paths grouped into blocks of n steps.
+The reverse nesting (R*)ⁿ retains R* for positive n. Grouping by zero yields the identity separately.
+
+| First positive n with different reachability | Relations | Witness or boundary |
+|---|---:|---|
+| 2 | 111 | An isolated edge disappears after squaring. |
+| 3 | 2 | Either orientation of the three-cycle. Its square reverses the cycle, its cube is identity. |
+| None | 399 | Includes all 333 relations with R contained in R², including all 64 reflexive ones. |
+
+Using R* as an upper bound covers all tested groupings but admits spurious destinations on both failing rows.
+Requiring growth from the first positive power excludes 66 passing relations in this model.
+The test forgets labels, multiplicities and time. It cannot certify exact replay, a graded quotient or
+a reduction under a scoped handler. Neither contract is selected.
+
 ## Expansion inputs and compiler phases
 
 The [canonical figure](../spec/figures/tikz/compilation-pipeline.tex) labels parsing as 1, with no separate

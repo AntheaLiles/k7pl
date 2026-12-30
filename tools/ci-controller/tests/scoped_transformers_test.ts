@@ -187,3 +187,82 @@ Deno.test("mixed relations require a check, not automatic rejection", () => {
   assertEquals(erase("ab"), erase("ba"));
   assert(erase("a") !== erase("b"));
 });
+
+// Kozen, A Completeness Theorem for Kleene Algebras, relational model.
+// Kiefer and Ryzhikov, arXiv:2408.05762, section 1, Boolean power sequence.
+// Original finite comparison for C3. Bits represent directed edges, not words.
+const vertices = [0, 1, 2];
+const edge = (i: number, j: number) => 1 << (3 * i + j);
+const unit = edge(0, 0) | edge(1, 1) | edge(2, 2);
+function product(a: number, b: number): number {
+  let result = 0;
+  for (const i of vertices) {
+    for (const j of vertices) {
+      if (vertices.some((k) => (a & edge(i, k)) && (b & edge(k, j)))) {
+        result |= edge(i, j);
+      }
+    }
+  }
+  return result;
+}
+// Compute reachability independently by graph traversal, including zero steps.
+function star(r: number): number {
+  let result = 0;
+  for (const i of vertices) {
+    const seen = new Set([i]);
+    for (const j of seen) {
+      result |= edge(i, j);
+      for (const k of vertices) if (r & edge(j, k)) seen.add(k);
+    }
+  }
+  return result;
+}
+
+Deno.test("omega after a positive power: first failure on each three-state relation", () => {
+  const failures = new Map<number, number[]>();
+  let reflexive = 0, increasing = 0, exact = 0;
+  for (let r = 0; r < 512; r++) {
+    const upper = star(r);
+    const powers = new Set<number>();
+    let union = unit, first = 0;
+    for (let p = r; !powers.has(p); p = product(p, r)) {
+      powers.add(p);
+      union |= p;
+      const nested = star(p);
+      assert((nested & ~upper) === 0);
+      if (first === 0 && nested !== upper) first = powers.size;
+    }
+    assertEquals(union, upper);
+    // Opposite order: all positive powers of the closure remain equal.
+    assertEquals(product(upper, upper), upper);
+    if ((r & unit) === unit) reflexive++;
+    if ((r & ~product(r, r)) === 0) {
+      increasing++;
+      assertEquals(first, 0);
+    }
+    if (first === 0) exact++;
+    else {
+      if (!failures.has(first)) failures.set(first, []);
+      failures.get(first)!.push(r);
+    }
+  }
+  assertEquals([reflexive, increasing, exact], [64, 333, 399]);
+  assertEquals(failures.get(2)?.length, 111);
+  assertEquals(
+    failures.get(3),
+    [
+      edge(0, 1) | edge(1, 2) | edge(2, 0),
+      edge(0, 2) | edge(2, 1) | edge(1, 0),
+    ].sort((a, b) => a - b),
+  );
+});
+
+Deno.test("a three-cycle separates grouping by two from grouping by three", () => {
+  const cycle = edge(0, 1) | edge(1, 2) | edge(2, 0);
+  const square = product(cycle, cycle);
+  assertEquals(star(square), 511);
+  assertEquals(star(product(square, cycle)), unit);
+  // A zero exponent is a separate case, not a positive grouping.
+  assertEquals(star(unit), unit);
+  assert(star(cycle) !== unit);
+});
