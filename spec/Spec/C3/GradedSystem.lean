@@ -496,6 +496,12 @@ Un seul client peut donc participer. Avec `forkReplicateExactly`, deux clients d
 Dans les deux cas, le droit de la seconde extrémité ne permet pas de réutiliser la première.
 Le premier usage engagé doit encore respecter la suite de son protocole.
 
+La diffusion de Marshall et Orchard {cite "marshallReplicate2022"}[] place le grade sur la valeur transmise.
+Avec `forkMulticast`, le protocole de diffusion autorise la fin, l'envoi et la sélection entre deux suites admises.
+Trois destinataires reçoivent chacun une extrémité distincte pour lire l'entier 42.
+La somme vaut 126 si les trois lectures aboutissent. La signature ne garantit pas cette livraison.
+Une réponse sur le même canal sort du fragment de diffusion.
+
 Pour une requête suivie d'une réponse, emprunter le préfixe d'envoi laisse la réception au propriétaire.
 Il ne peut la commencer avant la fin de l'emprunt. Aucune seconde session n'est créée.
 Zalakain et Dardha {cite "zalakainLeftovers2021"}[] transmettent le contexte résiduel d'une dérivation à la suivante.
@@ -510,6 +516,7 @@ Ce test porte sur l'ordre des actions. Il ne prouve ni disponibilité du serveur
 
 Garder le grade sur la liaison au canal demande une condition de partage préservant l'état du protocole.
 Graduer la liaison au serveur demande de borner les activations et d'isoler leurs continuations.
+Graduer la valeur diffusée demande de justifier sa disponibilité pour chaque destinataire.
 Conserver uniquement l'emprunt ordonné interdit les usages simultanés d'une même extrémité.
 Aucune de ces lectures ne fixe à elle seule le coût mémoire, le délai ou le comportement après reprise.
 

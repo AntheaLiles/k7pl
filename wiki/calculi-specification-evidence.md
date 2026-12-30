@@ -585,6 +585,14 @@ shuffles. A common cursor over two consecutive request/reply rounds allows only 
 allow all six. This counts protocol orders only. Priority, cancellation, capacity and recovery obligations remain.
 A natural-number debit on its own cannot represent a protocol continuation. No grade placement has been adopted.
 
+The [Lean signatures](../proofs/Metatheory/GradedFork.lean) check the natural instance of forkNonLinear
+and the two-client offer in §5.2. The offer admits both replication signatures and fails SingleAction.
+[Section 5.3](https://arxiv.org/pdf/2203.12875#page=8) puts the grade on a multicast payload.
+The Sends premise permits termination, sends and selections with admissible branches. It rejects the offer.
+The broadcaster has a triple-use integer and yields three separate receiving endpoints.
+The sum 126 assumes three deliveries of 42. Neither delivery nor promotion is checked.
+Section 6 leaves type safety for the extended language open.
+
 ## Role projection and recovery
 
 [Honda, Yoshida and Carbone](https://www.doc.ic.ac.uk/~yoshida/multiparty/multiparty.pdf#page=6) require
@@ -1779,6 +1787,7 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.FusionCatalyst)
 (cd proofs && lake env leanchecker --fresh Metatheory.SilentLaws)
 (cd proofs && lake env leanchecker --fresh Metatheory.LocalNames)
+(cd proofs && lake build Metatheory.GradedFork && lake env leanchecker --fresh Metatheory.GradedFork)
 (cd proofs && lake env leanchecker --fresh Metatheory.Handlers)
 (cd proofs && lake build Metatheory.ScopedForwarding && lake env leanchecker --fresh Metatheory.ScopedForwarding)
 (cd proofs && lake env leanchecker --fresh Metatheory.Metasubstitution)
