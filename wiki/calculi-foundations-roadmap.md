@@ -96,10 +96,15 @@ handshake, competing clients and one defective translation per criterion. Each f
 that mutant alone. The paper establishes all five criteria for the reference translation.
 [Lean](../proofs/Metatheory/ProcessReduction.lean) now matches each reference reduction in three
 communications and preserves reachable success.
-[Inert paths](../proofs/Metatheory/InertPaths.lean) checks the finite and infinite path arguments
-on congruence classes with explicit premises. Construct the quotient, instantiate the private
-handshake and commuting square and transport results back to concrete processes.
-Operational soundness, reverse success and divergence reflection on processes remain open.
+[Scoped contexts](../proofs/Metatheory/BoudolContexts.lean) commute with filling.
+The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a quotient and a selected handshake.
+[Path lifting](../proofs/Metatheory/ProcessPaths.lean) recovers representatives from class paths.
+[Exposure](../proofs/Metatheory/ExposedSteps.lean) proves the square for disjoint components.
+[Restriction collection](../proofs/Metatheory/StaticRestrictions.lean) preserves a shared residual.
+Normalising that residual and removing unused restrictions remain open for Lemma 4.
+Recover a source communication for every first move and align congruent exposures for Lemma 9.
+Soundness up to final congruence, reverse success and divergence reflection still require these premises.
+Literal target equality also needs a separate zero-step argument.
 No counterexample to K7PL follows from a missing proof.
 
 - [x] Cite Milner–Parrow–Walker (1992), Parts I and II, and Milner (1992), *Functions as Processes*.

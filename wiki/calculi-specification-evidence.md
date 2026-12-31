@@ -73,7 +73,8 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §§3–4.3](https://arxiv.org/pdf/1802.09182v2#page=3) | Translation lands in asynchronous syntax. Lemma 2 preserves congruence, Lemma 3 matches one reduction by a path of length three. | [Boudol.encode_async, encode_congr, three_steps and operational_completeness](../proofs/Metatheory/ProcessReduction.lean) |
 | Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. Only Theorem 1 remains an assumption for the reverse direction. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
-| [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. The next row supplies the quotient and inclusion for a restricted private step. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
+| [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. PrivateSteps supplies the quotient and inclusion for a restricted private step. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
+| [Same source, §4.1](https://arxiv.org/pdf/1802.09182#page=3) | Translate an arbitrary scoped context before filling. Target syntax restricts outputs to messages. Hole order and multiplicity are preserved. | [Contexts.compositional](../proofs/Metatheory/BoudolContexts.lean) |
 | [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The ambient quotient enforces asynchronous steps, without an Async subtype. Lemma 8 with Observation 4 and Lemma 9 remain hypotheses. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
@@ -1380,11 +1381,35 @@ to removing the first unused restriction early by structural congruence.
 
 | Criterion | Published argument | Scope of local verification |
 | --- | --- | --- |
-| Compositionality | Fixed contexts in §3, including guarded continuations on input and output | Recursive clauses for zero, prefixes, parallel, restriction, replication and success. No general context theorem. |
+| Compositionality | Fixed contexts in §3, including guarded continuations on input and output | [Context theorem](../proofs/Metatheory/BoudolContexts.lean) for scoped arguments, including binding contexts. Fresh names use two new binders. No named-syntax correspondence inferred. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
 | Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. The chosen path ends in two private moves. Theorem 1 still needs completion from any first move and commutation on classes. |
-| Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on classes](../proofs/Metatheory/InertPaths.lean) conditional on first-step completion and commutation. Neither premise follows from sampling. |
+| Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on representatives](../proofs/Metatheory/ProcessPaths.lean) under first-step completion and commutation. The lifting of infinite paths is unconditional. |
 | Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
+
+[Static contexts](../proofs/Metatheory/ExposedSteps.lean) expose one reacting pair up to
+congruence, even when the derivation unfolds replication. For a private step, the communicating
+name is bound and does not occur in the payload or the receiver continuation.
+[Collecting restrictions](../proofs/Metatheory/StaticRestrictions.lean) on the path to the
+hole uses the same residual on both sides. [Lemma 4](https://arxiv.org/pdf/1802.09182#page=3)
+also requires a plain residual and the removal of unused restrictions. Both remain open.
+
+The local predicates below are sufficient proof obligations for the published argument.
+
+* `Recovery` takes any exposed first communication of an encoding. It must recover a source
+  step and two private moves to the translated derivative. Lemma 3 chooses a first communication.
+  The converse quantifier in Lemma 8 with Observation 4 is essential.
+* `Alignment` compares two congruent presentations of the same term. The derivatives must
+  agree up to congruence or admit a common presentation in separate parallel components.
+  `separate_square` constructs the square in the latter case, also under restrictions.
+  The common presentation is still required, especially across replication folding and unfolding.
+
+[Path lifting](../proofs/Metatheory/ProcessPaths.lean) distinguishes a class from its representatives.
+A zero-step class path can relate distinct congruent terms. A nonempty path can absorb the final
+congruence into the last communication. Under both class premises, `conditional_sound` allows
+final congruence. The exact target of Theorem 1 stays open. Immediate success respects congruence,
+so `conditional_success` does not need literal equality. Infinite paths lift from any chosen
+initial representative, preserving actual steps. No unfolding alone counts as divergence.
 
 Arity, multiplicity and timing are independent. In an asynchronous untyped term two inputs can
 compete for one message. A common payload type does not prevent that race. In the linear context
@@ -1936,6 +1961,8 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake env leanchecker --fresh Metatheory.ProcessReduction)
 (cd proofs && lake build Metatheory.InertPaths && lake env leanchecker --fresh Metatheory.InertPaths)
 (cd proofs && lake build Metatheory.PrivateSteps && lake env leanchecker --fresh Metatheory.PrivateSteps)
+(cd proofs && lake build Metatheory.ProcessPaths Metatheory.StaticRestrictions Metatheory.BoudolContexts)
+(cd proofs && lake env leanchecker --fresh Metatheory)
 (cd proofs && lake env leanchecker --fresh Metatheory.STLC)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaConfluence)
 (cd proofs && lake env leanchecker --fresh Metatheory.LambdaNormalization)

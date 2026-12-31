@@ -2270,6 +2270,118 @@
         "Classical.choice"
       ],
       "role": "Carreiro et al. p. 15:15: infinitely many observations on a single path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_path_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Finite quotient paths lift to a congruence or an actual reduction path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_infinite_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Infinite quotient paths lift with the chosen initial process"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 1 up to final target congruence under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 2 on concrete processes under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 3 on concrete processes under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_step",
+      "axioms": [],
+      "role": "Asynchronous target steps expose a single communication in a static context"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_inert",
+      "axioms": [],
+      "role": "Inert steps expose a single isolated private pair in a static context"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.separate_square",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 9: commuting square for separately exposed communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commutes_of_alignment",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 on classes under joint alignment of congruent exposures"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_of_recovery",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8 with Observation 4 on classes under recovery of exposed pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.same_holes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Boudol context translation preserves the ordered list of typed hole occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.fill_translation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Filling translated argument contexts commutes with the scoped Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.compositional",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Definition 2(1) and section 4.1: one scoped asynchronous context for all arguments"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Frame.collect",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 4: collect restrictions on the path to the hole uniformly for all fillings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_step",
+      "axioms": [],
+      "role": "Target reduction iff a communicating pair is exposed with a shared residual under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_inert",
+      "axioms": [],
+      "role": "Inert reduction iff an isolated pair is exposed with a shared residual under restrictions"
     }
   ]
 }

@@ -371,6 +371,22 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
   "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
   "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
+  "K7PL.Proofs.Metatheory.Boudol.class_path_iff",
+  "K7PL.Proofs.Metatheory.Boudol.class_infinite_iff",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_success",
+  "K7PL.Proofs.Metatheory.Boudol.expose_step",
+  "K7PL.Proofs.Metatheory.Boudol.expose_inert",
+  "K7PL.Proofs.Metatheory.Boudol.separate_square",
+  "K7PL.Proofs.Metatheory.Boudol.commutes_of_alignment",
+  "K7PL.Proofs.Metatheory.Boudol.first_of_recovery",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.same_holes",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.fill_translation",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.compositional",
+  "K7PL.Proofs.Metatheory.Boudol.Frame.collect",
+  "K7PL.Proofs.Metatheory.Boudol.collected_step",
+  "K7PL.Proofs.Metatheory.Boudol.collected_inert",
 ] as const;
 
 /**

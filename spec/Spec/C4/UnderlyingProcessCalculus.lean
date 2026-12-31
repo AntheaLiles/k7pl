@@ -93,11 +93,16 @@ Dans le cas de communication du lemme 3, trois échanges transmettent successive
 Après le deuxième, la continuation de l'émetteur peut déjà agir.
 Le récepteur attend encore la charge. Cet état intermédiaire compte pour les tests qui observent les pas.
 
-La transcription en Lean couvre les lemmes 2 et 3 de cette référence.
+La transcription Lean du paragraphe 4.1 représente chaque trou avec sa portée de noms.
+La traduction du contexte conserve l'ordre des trous et le nombre de leurs occurrences.
+Y insérer les arguments traduits donne le même terme que traduire le contexte rempli.
+Les deux nouveaux lieurs réservent les noms frais sans examiner les arguments.
+
+Les lemmes 2 et 3 portent sur la congruence et les réductions.
 La traduction préserve la congruence structurelle et chaque réduction source admet un trajet cible de trois pas.
 L'existence de ce trajet n'impose ni son unicité ni son exécution sans entrelacement.
 Un succès sans garde persiste par réduction (lemme 11). Un succès accessible à la source l'est donc à la cible.
-La réciproque du théorème 3 exige encore le théorème 1 sur les dérivés de la cible.
+Pour la réciproque du théorème 3, la congruence finale préserve le succès sans garde.
 
 La transcription des corollaires 1 à 3 de van Glabbeek {cite "vanGlabbeekValidity2018"}[] isole le rôle des pas inertes.
 On raisonne sur des classes modulo congruence structurelle.
@@ -111,7 +116,19 @@ dont la traduction se rejoint par des pas inertes.
 L'induction du théorème 1 porte alors sur la longueur restante, chaque pas inerte étant une réduction.
 Sur un chemin infini, le corollaire 3 permet de recommencer après chaque pas source.
 On obtient ainsi la réflexion de la divergence du théorème 2 sous les hypothèses indiquées.
-Construire les classes et établir ces hypothèses sur les communications privées restent des obligations en Lean.
+Les classes sont construites en Lean. Un chemin infini se relève depuis tout représentant initial.
+À longueur nulle, deux représentants de la même classe peuvent différer par congruence.
+Ce changement de représentant ne compte pour aucune communication.
+
+La transcription isole la paire active de chaque réduction.
+Les restrictions qui entourent cette paire se déplacent ensemble avec le même résidu avant et après le pas.
+Le lemme 4 demande encore de normaliser ce résidu et d'écarter les restrictions inutiles.
+Deux communications déjà isolées dans des composantes parallèles distinctes commutent.
+Le lemme 9 reste ouvert quand les deux présentations diffèrent par congruence, notamment par réplication.
+
+Le trajet choisi du lemme 3 finit par deux pas privés.
+Pour tout premier pas cible, retrouver le pas source puis ces deux pas privés reste à établir.
+Cette obligation et la commutation générale conditionnent encore la réflexion de la divergence et du succès.
 Ces résultats portent sur le calcul sans somme. La traduction de K7PL doit encore traiter temps et jonctions.
 
 Le typage polymorphe borne les usages admis par le contexte.
