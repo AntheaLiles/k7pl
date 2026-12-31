@@ -3332,6 +3332,47 @@
         "Quot.sound"
       ],
       "role": "Theorem 3, equivalence of reachable success in the scoped reference calculi"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_representatives",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with target structural congruence for the reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with equality on reference classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_correspondence",
+      "axioms": [],
+      "role": "Target structural congruence is a reduction correspondence simulation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_observations",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Target structural congruence respects reachable success and reflects divergence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reference_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate the Peters and van Glabbeek weak witness with the scoped Boudol graph and observations"
     }
   ]
 }

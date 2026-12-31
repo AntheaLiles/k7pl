@@ -103,3 +103,4 @@ import Metatheory.RecloseOutputs
 import Metatheory.SourceOccurrences
 import Metatheory.SourceRecognition
 import Metatheory.ReferencePaths
+import Metatheory.ReferenceCorrespondence

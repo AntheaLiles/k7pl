@@ -512,6 +512,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.sound_modulo",
   "K7PL.Proofs.Metatheory.Boudol.reflect_divergence",
   "K7PL.Proofs.Metatheory.Boudol.reachable_success",
+  "K7PL.Proofs.Metatheory.Boudol.weak_representatives",
+  "K7PL.Proofs.Metatheory.Boudol.weak_classes",
+  "K7PL.Proofs.Metatheory.Boudol.target_correspondence",
+  "K7PL.Proofs.Metatheory.Boudol.target_observations",
+  "K7PL.Proofs.Metatheory.Boudol.reference_witness",
 ] as const;
 
 /**
