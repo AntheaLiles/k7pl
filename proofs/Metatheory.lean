@@ -63,3 +63,5 @@ import Metatheory.WilkeExtrema
 import Metatheory.WilkeCompiler
 import Metatheory.AnalyticDiagonal
 import Metatheory.BranchCoding
+import Metatheory.ModalChains
+import Metatheory.AlternationFree

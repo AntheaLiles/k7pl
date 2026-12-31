@@ -2195,6 +2195,68 @@
         "Quot.sound"
       ],
       "role": "Wilke existential path recurrence on the binary coding iff the diagonal holds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.upward",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Ascending chain law for least-compatible bodies on the binary tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.downward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Descending chain law for greatest-compatible bodies on the binary tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.least_stages",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Least fixed point as a union of finite stages on binary trees under the scope condition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.greatest_stages",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Greatest fixed point as an intersection of finite stages under the dual scope condition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.both_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Both polarities of alternation-free satisfaction admit closed projections on coded trees"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No alternation-free equivalent of Wilke recurrence on all diagonal trees"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No single alternation-free formula for existential recurrence over all models on the vertex type"
     }
   ]
 }

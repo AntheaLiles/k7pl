@@ -362,6 +362,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Diagonal.test_both",
   "K7PL.Proofs.Metatheory.Diagonal.marked_both",
   "K7PL.Proofs.Metatheory.Diagonal.recurrence_diagonal",
+  "K7PL.Proofs.Metatheory.Diagonal.upward",
+  "K7PL.Proofs.Metatheory.Diagonal.downward",
+  "K7PL.Proofs.Metatheory.Diagonal.least_stages",
+  "K7PL.Proofs.Metatheory.Diagonal.greatest_stages",
+  "K7PL.Proofs.Metatheory.Diagonal.both_sat",
+  "K7PL.Proofs.Metatheory.Diagonal.separation",
+  "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
 ] as const;
 
 /**
