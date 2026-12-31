@@ -477,6 +477,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.Match.reflect_some",
   "K7PL.Proofs.Metatheory.Boudol.scope_bijection",
   "K7PL.Proofs.Metatheory.Boudol.scope_matching",
+  "K7PL.Proofs.Metatheory.Boudol.private_square",
+  "K7PL.Proofs.Metatheory.Boudol.private_commutes",
+  "K7PL.Proofs.Metatheory.Boudol.one_private",
+  "K7PL.Proofs.Metatheory.Boudol.many_private",
+  "K7PL.Proofs.Metatheory.Boudol.infinite_private",
+  "K7PL.Proofs.Metatheory.Boudol.infinite_private_step",
+  "K7PL.Proofs.Metatheory.Boudol.consequences_of_recognition",
 ] as const;
 
 /**

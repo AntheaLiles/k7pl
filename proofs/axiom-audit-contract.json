@@ -3055,6 +3055,69 @@
         "Quot.sound"
       ],
       "role": "Establish the scoped matching premise for arbitrary name types"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 9 for an isolated private pair with noncongruent derivatives in the asynchronous calculus"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_commutes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive the commuting square on classes for the asynchronous private relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.one_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 1, keep the same path bound across one private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.many_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 2, keep the same path bound across a finite private chain"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 3, retain an infinite target path after a private step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lift retention of an infinite path to the specified target representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.consequences_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional soundness up to congruence, divergence reflection and reachable success given source recognition"
     }
   ]
 }
