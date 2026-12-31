@@ -443,6 +443,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.expand_private",
   "K7PL.Proofs.Metatheory.Boudol.expands_async_congr",
   "K7PL.Proofs.Metatheory.Boudol.rigid_peak",
+  "K7PL.Proofs.Metatheory.Boudol.private_normal",
+  "K7PL.Proofs.Metatheory.Boudol.plain_peak",
 ] as const;
 
 /**

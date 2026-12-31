@@ -2792,6 +2792,24 @@
         "Quot.sound"
       ],
       "role": "Remove replication rules between competing redex presentations, without assuming shared positions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Normalise a private pair while trimming the same outer binders before and after the step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.plain_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Give both sides of an asynchronous private peak live scopes and plain residuals, before matching positions"
     }
   ]
 }
