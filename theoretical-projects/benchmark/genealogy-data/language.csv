@@ -1,0 +1,195 @@
+name,year,reference,memorymng,memorymodel,runtime,datamodel,paradigm,origins,note_identite,statut_trace,type_entite,inconnus_restants
+A+,,,,,,,,,,antécédent externe,antecedent_externe,
+AKL,,,,,,,,,,antécédent externe,antecedent_externe,
+ALF,,,,,,,,,,antécédent externe,antecedent_externe,
+ALGOL,,,,,,,,,,antécédent externe,antecedent_externe,
+ALGOL 60,,,,,,,,,,antécédent externe,antecedent_externe,
+ALGOL 68,,,,,,,,,,antécédent externe,antecedent_externe,
+AmbientTalk,,,,,,,,,,antécédent externe,antecedent_externe,
+C,,,,,,,,,,antécédent externe,antecedent_externe,
+C#,,,,,,,,,,antécédent externe,antecedent_externe,
+C++,,,,,,,,,,antécédent externe,antecedent_externe,
+CBPV de Levy,,,,,,,,,,antécédent externe,antecedent_externe,
+CLOS,,,,,,,,,,antécédent externe,antecedent_externe,
+CLU,,,,,,,,,,antécédent externe,antecedent_externe,
+COMIT,,,,,,,,,,antécédent externe,antecedent_externe,
+CSP de Hoare,,,,,,,,,,antécédent externe,antecedent_externe,
+Caml,,,,,,,,,,antécédent externe,antecedent_externe,
+Caml Light,,,,,,,,,,antécédent externe,antecedent_externe,
+Cardelli ML,,,,,,,,,,antécédent externe,antecedent_externe,
+Clojure,,,,,,,,,,antécédent externe,antecedent_externe,
+Common Lisp,,,,,,,,,,antécédent externe,antecedent_externe,
+Cyclone,,,,,,,,,,antécédent externe,antecedent_externe,
+DEL,,,,,,,,,,antécédent externe,antecedent_externe,
+Demos,,,,,,,,,,antécédent externe,antecedent_externe,
+Doop,,,,,,,,,,antécédent externe,antecedent_externe,
+Dyalog APL,,,,,,,,,,antécédent externe,antecedent_externe,
+E,,,,,,,,,,antécédent externe,antecedent_externe,
+EXEC 2,,,,,,,,,,antécédent externe,antecedent_externe,
+Epigram,,,,,,,,,,antécédent externe,antecedent_externe,
+FGHC,,,,,,,,,,antécédent externe,antecedent_externe,
+FL,,,,,,,,,,antécédent externe,antecedent_externe,
+FP,,,,,,,,,,antécédent externe,antecedent_externe,
+FP de Backus,,,,,,,,,,antécédent externe,antecedent_externe,
+GNU APL,,,,,,,,,,antécédent externe,antecedent_externe,
+HOPE,,,,,,,,,,antécédent externe,antecedent_externe,
+High Performance Fortran,,,,,,,,,,antécédent externe,antecedent_externe,
+IPL-V,,,,,,,,,,antécédent externe,antecedent_externe,
+Idol,,,,,,,,,,antécédent externe,antecedent_externe,
+Java,,,,,,,,,,antécédent externe,antecedent_externe,
+JavaScript,,,,,,,,,,antécédent externe,antecedent_externe,
+Kotlin,,,,,,,,,,antécédent externe,antecedent_externe,
+LAURE,,,,,,,,,,antécédent externe,antecedent_externe,
+LCF/ML,,,,,,,,,,antécédent externe,antecedent_externe,
+LORE,,,,,,,,,,antécédent externe,antecedent_externe,
+Limbo,,,,,,,,,,antécédent externe,antecedent_externe,
+Lisp,,,,,,,,,,antécédent externe,antecedent_externe,
+MATLAB,,,,,,,,,,antécédent externe,antecedent_externe,
+ML,,,,,,,,,,antécédent externe,antecedent_externe,
+Maclisp,,,,,,,,,,antécédent externe,antecedent_externe,
+Macro SAP,,,,,,,,,,antécédent externe,antecedent_externe,
+Mocklisp,,,,,,,,,,antécédent externe,antecedent_externe,
+Modula,,,,,,,,,,antécédent externe,antecedent_externe,
+Modula-2,,,,,,,,,,antécédent externe,antecedent_externe,
+Modula-3,,,,,,,,,,antécédent externe,antecedent_externe,
+Newsqueak,,,,,,,,,,antécédent externe,antecedent_externe,
+OPS5,,,,,,,,,,antécédent externe,antecedent_externe,
+Object Pascal,,,,,,,,,,antécédent externe,antecedent_externe,
+Objective-C,,,,,,,,,,antécédent externe,antecedent_externe,
+PL/I,,,,,,,,,,antécédent externe,antecedent_externe,
+PLEX,,,,,,,,,,antécédent externe,antecedent_externe,
+Parlog,,,,,,,,,,antécédent externe,antecedent_externe,
+Pascal,,,,,,,,,,antécédent externe,antecedent_externe,
+Perl,,,,,,,,,,antécédent externe,antecedent_externe,
+Pizza,,,,,,,,,,antécédent externe,antecedent_externe,
+Portable Native Client,,,,,,,,,,antécédent externe,antecedent_externe,
+Python,,,,,,,,,,antécédent externe,antecedent_externe,
+Q-systems,,,,,,,,,,antécédent externe,antecedent_externe,
+RDF,,,,,,,,,,antécédent externe,antecedent_externe,
+RDQL,,,,,,,,,,antécédent externe,antecedent_externe,
+RTL de Davidson et Fraser,,,,,,,,,,antécédent externe,antecedent_externe,
+SCL,,,,,,,,,,antécédent externe,antecedent_externe,
+SEQUEL,,,,,,,,,,antécédent externe,antecedent_externe,
+SETL,,,,,,,,,,antécédent externe,antecedent_externe,
+SHARP APL,,,,,,,,,,antécédent externe,antecedent_externe,
+SIMSCRIPT,,,,,,,,,,antécédent externe,antecedent_externe,
+SL5,,,,,,,,,,antécédent externe,antecedent_externe,
+SNOBOL4,,,,,,,,,,antécédent externe,antecedent_externe,
+SOL,,,,,,,,,,antécédent externe,antecedent_externe,
+SQUARE,,,,,,,,,,antécédent externe,antecedent_externe,
+Scheme,,,,,,,,,,antécédent externe,antecedent_externe,
+Self,,,,,,,,,,antécédent externe,antecedent_externe,
+Simula 67,,,,,,,,,,antécédent externe,antecedent_externe,
+Smalltalk,,,,,,,,,,antécédent externe,antecedent_externe,
+Speedcoding,,,,,,,,,,antécédent externe,antecedent_externe,
+SquishQL,,,,,,,,,,antécédent externe,antecedent_externe,
+TypeScript,,,,,,,,,,antécédent externe,antecedent_externe,
+Unix shell,,,,,,,,,,antécédent externe,antecedent_externe,
+XPath,,,,,,,,,,antécédent externe,antecedent_externe,
+Z,,,,,,,,,,antécédent externe,antecedent_externe,
+ZPL,,,,,,,,,,antécédent externe,antecedent_externe,
+asm.js,,,,,,,,,,antécédent externe,antecedent_externe,
+bddbddb,,,,,,,,,,antécédent externe,antecedent_externe,
+capacités objet,,,,,,,,,,antécédent externe,antecedent_externe,
+clauses de Horn de Kowalski,,,,,,,,,,antécédent externe,antecedent_externe,
+diagrammes d'influence,,,,,,,,,,antécédent externe,antecedent_externe,
+ed pour sed,,,,,,,,,,antécédent externe,antecedent_externe,
+egrep,,,,,,,,,,antécédent externe,antecedent_externe,
+extensions Cray MTA de C et Fortran,,,,,,,,,,antécédent externe,antecedent_externe,
+interpréteur personnel de Moore,,,,,,,,,,antécédent externe,antecedent_externe,
+langage de Marc Rochkind,,,,,,,,,,antécédent externe,antecedent_externe,
+modèle d'acteurs,,,,,,,,,,antécédent externe,antecedent_externe,
+modèle de contraintes concurrentes de Saraswat,,,,,,,,,,antécédent externe,antecedent_externe,
+modèle de tableaux imbriqués de Brown,,,,,,,,,,antécédent externe,antecedent_externe,
+modèle relationnel de Codd,,,,,,,,,,antécédent externe,antecedent_externe,
+notation en brins de Trenchard More,,,,,,,,,,antécédent externe,antecedent_externe,
+notation mathématique et algèbre matricielle,,,,,,,,,,antécédent externe,antecedent_externe,
+programmation logique concurrente,,,,,,,,,,antécédent externe,antecedent_externe,
+programmation logique par contraintes,,,,,,,,,,antécédent externe,antecedent_externe,
+programmation par contraintes concurrentes de Saraswat,,,,,,,,,,antécédent externe,antecedent_externe,
+prototype d'Arthur Whitney,,,,,,,,,,antécédent externe,antecedent_externe,
+qed,,,,,,,,,,antécédent externe,antecedent_externe,
+record class de Hoare,,,,,,,,,,antécédent externe,antecedent_externe,
+résolution de Robinson,,,,,,,,,,antécédent externe,antecedent_externe,
+sed,,,,,,,,,,antécédent externe,antecedent_externe,
+système de Laning et Zierler,,,,,,,,,,antécédent externe,antecedent_externe,
+théorie des types de Martin-Löf,,,,,,,,,,antécédent externe,antecedent_externe,
+travaux de McIlroy sur les macros,,,,,,,,,,antécédent externe,antecedent_externe,
+Iverson,,,,,,,,,,spec-prose,auteur_reference,
+APL,1962,"ISO 8485:1989 et ISO/IEC 13751:2001, confirmées en 2024 au stade 90.93 ; Kenneth E. Iverson, *A Programming Language*, Wiley, 1962 ; Kenneth E. Iverson, « Notation as a Tool of Thought », 1980",GC,heap,interprété,array; notation; numeric,autre précisé; fonctionnel,notation mathématique et algèbre matricielle,,spec-prose,inspiration,"Textes des normes payants non consultés, notation dès 1957, APL/360 achevé en 1966"
+APL2,1984,"James A. Brown et Harlan P. Crowder, « APL2: Getting Started », *IBM Systems Journal* 30(4), 1991, p. 433-445 ; James A. Brown, Sandra Pakin et Raymond P. Polivka, *APL2 at a Glance*, Prentice Hall, 1988",GC,heap,interprété,array; notation; numeric,autre précisé; fonctionnel,APL; modèle de tableaux imbriqués de Brown; notation en brins de Trenchard More,,spec-prose,inspiration,"Prototype en 1982, travail de Brown dès 1971, aucune norme propre"
+AWK,1977,"IEEE Std 1003.1-2024, norme POSIX, utilitaire awk, langage de balayage et de traitement de motifs",comptage de références,heap,interprété,array; string; text,déclaratif; impératif,egrep; langage de Marc Rochkind; sed,,déclaration-seule,inspiration,"Algorithme mémoire propre à chaque implémentation, non normé"
+Ada,1980,"ISO/IEC 8652:2023, norme du langage Ada",manuel; régions,arena; heap; stack,compilé natif,array; numeric; object,impératif; objet,ALGOL 68; Pascal,,hors-spec-seulement,inspiration,"Contenu fin de la norme non lu, métadonnées d'organisme seulement"
+Agda,"1999 (Agda 1), 2007 (Agda 2)","Ana Bove, Peter Dybjer et Ulf Norell, « A Brief Overview of Agda - A Functional Language with Dependent Types », TPHOLs 2009, LNCS 5674, Springer, 2009, p. 73-78",GC,heap,compilé natif; transpilation,notation,fonctionnel,ALF; Epigram; Haskell; théorie des types de Martin-Löf,,hors-spec-seulement,inspiration,"Mémoire dépendante du backend, aucune revendication unique possible"
+Alef,1992,"Phil Winterbottom, « Alef Language Reference Manual », *Plan 9 Programmer's Manual: Volume Two*, AT&T Bell Labs, 1995",manuel,heap; stack,compilé natif,object,autre précisé; impératif; objet,C; CSP de Hoare; Newsqueak,,déclaration-seule,inspiration,"Année 1992 déduite de la première édition, manuel daté 1993 puis 1995"
+Analytica de Lumina,fin des années 1980 à 1991,"Millett Granger Morgan et Max Henrion, *Uncertainty: A Guide to Dealing with Uncertainty in Quantitative Risk and Policy Analysis*, Cambridge University Press, 1990, chapitre 10, « Analytica: A Software Tool for Uncertainty Analysis and Model Communication »",inconnu,inconnu,autre précisé; interprété,array; numeric,autre précisé; déclaratif; fonctionnel,Demos; diagrammes d'influence,identité tranchée par Cyprien,déclaration-seule,inspiration,"Régime interne d'allocation non établi, ni GC ni RC documentés, année bornée, Demos conçu vers 1979 à 1982"
+BQN,2020,"Conor Hoekstra, « Combinatory Logic and Combinators in Array Languages », ARRAY 2022, ACM, 2022 ; spécification d'auteur de Marshall Lochbaum, non versionnée, étiquetée en complément",comptage de références,heap; stack,bytecode et machine virtuelle; JIT,array; notation,autre précisé; fonctionnel,A+; APL; Dyalog APL; J,,spec-prose,inspiration,"Aucun article définissant le langage, RC borné à CBQN comme état d'implémentation"
+Ballerina,2017,"*Ballerina Language Specification*, version 2024R1, 18 juillet 2024, WSO2, contributeurs principaux James Clark, Sanjiva Weerawarana et Sameera Jayasoma",GC,heap; stack,bytecode et machine virtuelle; JIT,object,autre précisé; déclaratif; impératif,C#; Go; Java; JavaScript; Kotlin; Python; Rust; Swift; TypeScript,,déclaration-seule,inspiration,"Annonce publique 2017, version 1.0 en 2019, preuve du GC plus faible que la spécification, régime borné au runtime"
+CLAIRE de Caseau,1994,"Yves Caseau, François-Xavier Josset et François Laburthe, « CLAIRE: Combining Sets, Search and Rules to Better Express Algorithms », *Theory and Practice of Logic Programming* 2(6), 2002, p. 769-805",GC,heap; stack,compilé natif; interprété; transpilation,object,fonctionnel; impératif; logique; objet,LAURE; LORE; Lisp; ML; OPS5; SETL; Smalltalk,"identité tranchée par Cyprien, version précise restante",déclaration-seule,inspiration,"Version précise du langage restante à nommer selon la revendication, GC borné à l'implémentation de référence"
+Chapel,2009,"Bradford L. Chamberlain, David Callahan et Hans P. Zima, « Parallel Programmability and the Chapel Language », *International Journal of High Performance Computing Applications* 21(3), 2007, p. 291-312",manuel; comptage de références; unicité,heap; espace d'adressage partitionné; stack,compilé natif,array; numeric; object,autre précisé; fonctionnel; impératif; objet,High Performance Fortran; ZPL; extensions Cray MTA de C et Fortran,,déclaration-seule,inspiration,Vérification des durées de vie déclarée incomplète dans la spécification lue
+Curry,1995,"Michael Hanus, éditeur, *Curry: An Integrated Functional Logic Language*, version 0.9.0, 13 janvier 2016, étiqueté",GC,heap,transpilation,autre précisé,déclaratif; fonctionnel; logique,Haskell; Prolog,,déclaration-seule,inspiration,"Régime mémoire dépendant de l'implémentation, couverture partielle"
+Cypher,2011,"ISO/IEC 39075:2024, GQL, par procuration ; openCypher version 9 en spécification communautaire étiquetée en complément",inconnu,inconnu,moteur de requête,graphe,autre précisé; déclaratif,SPARQL; SQL; XPath,graphie Cipher corrigée par Cyprien,déclaration-seule,inspiration,"Cypher non normalisé sous ce nom, openCypher version 9 en spécification communautaire étiquetée"
+Datalog,1977,"Stefano Ceri, Georg Gottlob et Letizia Tanca, « What You Always Wanted to Know About Datalog (And Never Dared to Ask) », *IEEE Transactions on Knowledge and Data Engineering* 1(1), mars 1989, p. 146-166",inconnu,autre précisé,compilé natif; déductif; moteur de requête,relationnel,déclaratif; logique,Prolog; modèle relationnel de Codd,,spec-prose,inspiration,"Nom Datalog forgé plus tard, milieu des années 1980, aucune norme repérée"
+Dylan,1992,"Andrew Shalit, *The Dylan Reference Manual: The Definitive Guide to the New Object-Oriented Dynamic Language*, Addison-Wesley Developers Press, 1996",GC,heap; stack,compilé natif,list; object,fonctionnel; objet,CLOS; Common Lisp; Scheme; Smalltalk,,déclaration-seule,inspiration,"Syntaxe préfixe en 1992, syntaxe infixée en 1993-1994"
+ECL de HPCC Systems,2000,"*ECL Language Reference*, HPCC Systems, version 9.4.4-1",comptage de références,heap,compilé natif; moteur de requête; transpilation,array; relationnel,autre précisé; déclaratif,,identité tranchée par Cyprien,déclaration-seule,inspiration,"Antécédents langagiers non établis, aucun nommé dans les sources, régime interne de mémoire non documenté"
+Eiffel,1986,"ISO/IEC 25436:2006, norme du langage Eiffel ; Piotr Nienaltowski, Volkan Arslan et Bertrand Meyer, « Concurrent object-oriented programming on .NET », *IEE Proceedings - Software* 150(5), 2003, p. 308-314, pour SCOOP",GC,heap; stack,compilé natif; transpilation,object,par acteurs; déclaratif; impératif; objet,Ada; Simula 67; Z,,déclaration-seule,inspiration,
+Elisp,1985,"*GNU Emacs Lisp Reference Manual*, correspondant à Emacs version 30.2, Free Software Foundation",GC,heap,bytecode et machine virtuelle; compilé natif; interprété,list; text,dialectal; fonctionnel; impératif,Common Lisp; Maclisp; Mocklisp,,hors-spec-seulement,inspiration,DOI de l'article d'évolution non vérifié ici
+Elixir,2011,"Documentation officielle Elixir, version v1.18.0 du 19 décembre 2024 épinglée",GC; comptage de références,heap; par acteur; par processus; stack,bytecode et machine virtuelle; JIT,list; notation,par acteurs; fonctionnel,Clojure; Erlang; Ruby,,déclaration-seule,inspiration,Influence Clojure à confirmer en source primaire
+Erlang,1986,"Joe Armstrong, « A History of Erlang », *Proceedings of the Third ACM SIGPLAN Conference on History of Programming Languages*, HOPL III, 2007",GC; comptage de références,heap; par acteur; par processus; stack,bytecode et machine virtuelle; JIT,autre précisé; list,par acteurs; fonctionnel,Lisp; PLEX; Prolog; Smalltalk,,hors-spec-seulement,inspiration,
+F#,"2002 (conception), 2005 (1.0)","Don Syme, « The Early History of F# », *Proceedings of the ACM on Programming Languages* 4, HOPL, article 75, juin 2020",GC,heap; stack,bytecode et machine virtuelle; JIT; transpilation,object,fonctionnel; impératif; objet,C#; Haskell; ML; OCaml,,spec-prose,inspiration,"Couverture partielle, spécification versionnée à citer pour les versions récentes"
+FIXAPL,non établie,à établir,GC,heap,interprété,array; notation,autre précisé; fonctionnel,,,spec-prose,inspiration,"Mémoire, année et antécédents APL, BQN et Uiua non établis au seuil de la règle"
+Factor,2003,"Sviatoslav Pestov, Daniel Ehrenberg et Joe Groff, « Factor: A Dynamic Stack-based Programming Language », DLS 2010, *ACM SIGPLAN Notices* 45(12), 2010, p. 43-58",GC,heap; stack,compilé natif; JIT,object; stack,concaténatif; fonctionnel; objet,Forth; Joy; Lisp; Smalltalk,,spec-prose,inspiration,"Préfixe de DOI divergent dans une source secondaire, lot 9 retenu"
+Forsp,2024,"Anthony Bonkoski, dit xorvoid, « Forsp: A Forth+Lisp Hybrid Lambda Calculus Language », billet d'auteur, 2024, étiqueté",arènes; autre précisé,heap; stack,interprété,list; stack,concaténatif; fonctionnel,CBPV de Levy; Forth; Lisp; Scheme,,déclaration-seule,inspiration,"Source faible, modèle mémoire non énoncé par l'auteur, échec de recherche d'article documenté au lot 9"
+Forth,1970,"ISO/IEC 15145:1997, *Information technology - Programming languages - FORTH*, confirmé, stade 90.93",arènes; manuel; pile,mémoire linéaire; stack,autre précisé; compilé natif; interprété,notation; stack,concaténatif; impératif,Lisp; interpréteur personnel de Moore,,spec-prose,inspiration,"Antécédents langagiers directs faiblement documentés, Lisp non prouvé comme source"
+Fortran,1957,"ISO/IEC 1539-1:2023, *Programming languages - Fortran - Part 1: Base language*, 5e édition, novembre 2023",manuel; pile,heap; stack,compilé natif,array; numeric,autre précisé; impératif; objet,Speedcoding; système de Laning et Zierler,,déclaration-seule,inspiration,Contenu fin de la norme non lu
+Gambit Scheme,1988,"Marc Feeley, *Gambit v4.9.8*, manuel, édition v4.9.8, 9 août 2026",GC,heap; stack,compilé natif; interprété; transpilation,list; notation,dialectal; fonctionnel; impératif,Lisp; MultiLisp; Scheme,,déclaration-seule,inspiration,Influence MultiLisp à confirmer en source primaire
+Gerbil,2016 (diffusion publique),"Guide et documentation de référence Gerbil, auteur principal Dimitris Vyzovitis, version v0.19",GC,heap; stack,compilé natif; interprété; transpilation,list; notation,dialectal; fonctionnel; impératif; objet,Gambit Scheme; Racket; Scheme,,spec-prose,inspiration,"Développement privé antérieur, année d'origine non établie en source citable"
+Go,2009,"*The Go Programming Language Specification*, version de langage go1.27, 26 mai 2026, manuel de référence officiel",GC,heap; stack,compilé natif,array; string,impératif,Alef; C; CSP de Hoare; Limbo; Newsqueak; Oberon,,hors-spec-seulement,inspiration,
+Icon,1978,"Ralph E. Griswold et Madge T. Griswold, *The Icon Programming Language*, 3e édition, Peer-to-Peer Communications, 1996",GC,autre précisé; heap,bytecode et machine virtuelle; interprété,list; string; text,autre précisé; impératif,COMIT; SL5; SNOBOL4,,hors-spec-seulement,inspiration,
+Idris,2007,"Edwin Brady, « Idris, a General-Purpose Dependently Typed Programming Language: Design and Implementation », *Journal of Functional Programming* 23(5), 2013, p. 552-593",GC; linéaire,heap,compilé natif; transpilation,autre précisé,déclaratif; fonctionnel,Agda; Epigram; Haskell,,spec-prose,inspiration,"Idris 2 non couvert par l'article de référence, Idris 1.0 en 2017"
+J,1990,"Roger Hui, Kenneth Iverson, E. E. McDonnell et Arthur Whitney, « APL? », *Conference Proceedings on APL 90: For the Future*, 1990, p. 192-200 ; Roger Hui et Morten Kromberg, « APL Since 1978 », *Proceedings of the ACM on Programming Languages* 4, HOPL, 2020",comptage de références,heap; stack,interprété,array; notation,autre précisé; fonctionnel; impératif; objet,FL; FP; SHARP APL; prototype d'Arthur Whitney,,hors-spec-seulement,inspiration,"Première implémentation en 1989, articles en couverture partielle, pas un manuel"
+JQ,2012,"Manuel officiel jq, version 1.8.2 épinglée",comptage de références,heap; stack,bytecode et machine virtuelle; moteur de requête,array; object,déclaratif; fonctionnel,AWK; Haskell; Icon; sed,,hors-spec-seulement,inspiration,"Influences Haskell et Icon à confirmer en source primaire, RC lu sur documentation d'API et non sur manuel du langage"
+Janus concurrent par contraintes,1989-1990,"Vijay A. Saraswat, Ken Kahn et Jacob Levy, « Janus: A Step Towards Distributed Constraint Programming », *Proceedings of the North American Conference on Logic Programming*, octobre 1990 ; Kenneth M. Kahn et Vijay A. Saraswat, « Actors as a Special Case of Concurrent Constraint (Logic) Programming », OOPSLA/ECOOP 1990",autre précisé; capacités,heap; stack,compilé natif; transpilation,autre précisé,par acteurs; déclaratif; logique,FGHC; Parlog; modèle d'acteurs; programmation par contraintes concurrentes de Saraswat,"identité tranchée par Cyprien, la ligne source visait le Janus réversible",déclaration-seule,inspiration,ISBN des actes repris de l'annexe sans contrôle primaire abouti
+Joy,2001,"Manfred von Thun, « Joy: Forth's Functional Cousin », EuroForth 2001, 9 octobre 2001, étiqueté",GC,heap; stack,interprété,list; stack,concaténatif; fonctionnel,FP de Backus; Forth; Scheme,,déclaration-seule,inspiration,"Source faible, influence Scheme non vérifiée en primaire"
+Julia,2012,"Jeff Bezanson, Alan Edelman, Stefan Karpinski et Viral B. Shah, « Julia: A Fresh Approach to Numerical Computing », *SIAM Review* 59(1), 2017, p. 65-98",GC,heap; stack,interprété; JIT,array; numeric,autre précisé; fonctionnel; impératif,Dylan; Fortran; Lisp; MATLAB; Scheme,,hors-spec-seulement,inspiration,
+"K, langage de tableaux",1993,"Arthur Whitney, « K », *Vector* 10(1), 1993, étiqueté ; Roger Hui et Morten Kromberg, « APL Since 1978 », 2020, pour la filiation",comptage de références,heap; stack,bytecode et machine virtuelle; interprété,array; notation,autre précisé; fonctionnel; impératif,A+; APL; Scheme,,hors-spec-seulement,inspiration,"Évaluation par les pairs de l'article K non établie, régime mémoire propriétaire non documenté"
+Kap,2020,"Billet d'auteur de Elias Mårtenson du 5 juin 2020, étiqueté",GC,heap,interprété,array; notation,autre précisé; fonctionnel; impératif,APL; BQN; GNU APL; Lisp,,déclaration-seule,inspiration,"Page de référence non contrôlée, accès refusé lors de la vérification, revendications bornées"
+LFE,2008,"Robert Virding, *LFE User Guide* et *LFE Reference Guide*, étiquetés",GC; comptage de références,heap; par processus; stack,bytecode et machine virtuelle; interprété; JIT,list; notation,par acteurs; dialectal; fonctionnel,Common Lisp; Erlang; Maclisp; Scheme,,spec-prose,inspiration,"Source faible au sens du lot 9, poids relatif des dialectes Lisp non établi"
+Logo,1967,"Harold Abelson et Andrea A. diSessa, *Turtle Geometry: The Computer as a Medium for Exploring Mathematics*, MIT Press, 1981",GC,heap; stack,interprété,list; text,dialectal; fonctionnel; impératif,Lisp,,déclaration-seule,inspiration,"Aucun standard Logo, centaines de dialectes, GC borné aux implémentations nommées"
+Lua,1993,"Roberto Ierusalimschy, Luiz Henrique de Figueiredo et Waldemar Celes Filho, « Lua - An Extensible Extension Language », *Software: Practice and Experience* 26(6), 1996, p. 635-652",GC,heap; stack,bytecode et machine virtuelle; interprété,object; string; text,fonctionnel; impératif; objet,AWK; CLU; DEL; Modula; SNOBOL; SOL; Scheme,,hors-spec-seulement,inspiration,"Couverture partielle, manuel versionné à citer pour les versions récentes"
+MultiLisp,"début des années 1980, article en 1985","Robert H. Halstead Jr., « MULTILISP: A Language for Concurrent Symbolic Computation », *ACM Transactions on Programming Languages and Systems* 7(4), octobre 1985, p. 501-538",GC,heap,compilé natif; interprété,list,dialectal; fonctionnel; impératif,Lisp; Scheme,,déclaration-seule,inspiration,"Année exacte de première apparition non établie, 1980 rapporté sans preuve primaire ici"
+Nim,2008,"Andreas Rumpf et Zahary Karadjov, *Nim Manual*, version 2.4.5",GC; manuel; comptage de références,heap; stack,compilé natif; interprété; transpilation,notation; object,autre précisé; fonctionnel; impératif; objet,Ada; Lisp; Modula-3; Object Pascal; Python,,déclaration-seule,inspiration,"Modèle dépendant de l'option de compilation, valeur par défaut datée Nim 2.0"
+OCaml,1996,"KC Sivaramakrishnan, Stephen Dolan, Leo White, Sadiq Jaffer, Tom Kelly, Anmol Sahoo, Sudha Parimala, Atul Dhiman et Anil Madhavapeddy, « Retrofitting Parallelism onto OCaml », *Proceedings of the ACM on Programming Languages* 4, ICFP, 2020 ; Stephen Dolan, KC Sivaramakrishnan et Anil Madhavapeddy, « Bounding Data Races in Space and Time », PLDI 2018, p. 242-255",GC,heap; stack,bytecode et machine virtuelle; compilé natif; interprété,object,fonctionnel; impératif; objet,Caml; Caml Light; ML; Standard ML,,spec-prose,inspiration,"Modes d'affinité et d'unicité en extension non codés comme régime de base, renommé OCaml en 2011"
+Oberon,1987,"Niklaus Wirth, « The Programming Language Oberon », *Software: Practice and Experience* 18(7), 1988, p. 671-690 ; Niklaus Wirth et Jürg Gutknecht, *Project Oberon*, Addison-Wesley, 1992",GC,heap; stack,compilé natif,object,impératif; objet,ALGOL; Modula-2; Pascal,,hors-spec-seulement,inspiration,
+Oz,1991,"Peter Van Roy et Seif Haridi, *Concepts, Techniques, and Models of Computer Programming*, MIT Press, 2004",GC,autre précisé; heap,bytecode et machine virtuelle; interprété,object,déclaratif; fonctionnel; logique; objet,AKL; Prolog; modèle de contraintes concurrentes de Saraswat; programmation logique concurrente; programmation logique par contraintes,"identité tranchée par Cyprien, périmètre Mozart restant",hors-spec-seulement,inspiration,"Périmètre Mozart à dire selon la revendication, livre en couverture partielle"
+Perl 5,1994,"Christiansen, brian d foy, Wall et Orwant, *Programming Perl*, 4e édition, O'Reilly, 2012",comptage de références,heap; stack,interprété,list; string; text,fonctionnel; impératif; objet,AWK; C; Lisp; Unix shell; sed,,hors-spec-seulement,inspiration,
+Pony,2015 (publication de référence),"Sylvan Clebsch, Juliana Franco, Sophia Drossopoulou, Albert Mingkun Yang, Tobias Wrigstad et Jan Vitek, « Orca: GC and Type System Co-Design for Actor Languages », *Proceedings of the ACM on Programming Languages* 1, OOPSLA, 2017 ; Sylvan Clebsch, Sophia Drossopoulou, Sebastian Blessing et Andy McNeil, « Deny Capabilities for Safe, Fast Actors », AGERE! 2015, p. 1-12",capacités; GC; comptage de références,heap; par acteur,compilé natif,autre précisé; object,par acteurs; objet,AmbientTalk; E; Erlang; capacités objet,,spec-prose,inspiration,"Année de première diffusion du langage non établie en source primaire ici, antécédents en parenté et non en descendance"
+Prolog,1972,"ISO/IEC 13211-1:1995, *Information technology - Programming languages - Prolog - Part 1: General core*, confirmé en 2024, stade 90.93",GC; pile,autre précisé; heap; stack,bytecode et machine virtuelle; compilé natif; déductif; interprété,list,déclaratif; logique,Q-systems; clauses de Horn de Kowalski; résolution de Robinson,,déclaration-seule,inspiration,"Aucun modèle mémoire prescrit par la norme, échec documenté sur le texte payant non lu"
+REXX,1979,"ANSI X3.274-1996, *Information Technology - Programming Language REXX*",inconnu,inconnu,compilé natif; interprété,string; text,impératif,ALGOL; EXEC 2; PL/I,,déclaration-seule,inspiration,"Algorithme de récupération non établi, confirmation ANSI directe non obtenue"
+RTL de GCC,"1980 (idée), 1987 (GCC)","*GCC Internals*, chapitre « RTL Representation », documentation GCC 11.2.0",GC,heap,autre précisé,autre précisé; notation,impératif,Lisp; RTL de Davidson et Fraser,incarnation tranchée par Cyprien,déclaration-seule,inspiration,"Manuel à réépingler selon la revendication, couverture partielle"
+Racket,1995,"Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi, Eli Barzilay, Jay McCarthy et Sam Tobin-Hochstadt, « A Programmable Programming Language », *Communications of the ACM* 61(3), mars 2018, p. 62-71",GC,heap,bytecode et machine virtuelle; compilé natif; JIT,list; object,fonctionnel; impératif; objet,Lisp; Scheme,,spec-prose,inspiration,"Année de PLT Scheme, renommé Racket en 2010, couverture partielle de l'article"
+Raku,"2000 (conception), 2015 (v6.c)","Spécification par suite de tests roast, versions de langage v6.c (2015) et v6.d (2018), branches 6.c-errata et 6.d-errata, étiquetée",GC,heap,bytecode et machine virtuelle; JIT,object; string; text,déclaratif; fonctionnel; impératif; objet,Haskell; Perl 5; Ruby; Smalltalk,,hors-spec-seulement,inspiration,"Modèle mémoire non prescrit par la spécification, dépend du backend"
+Rebol,1997,"Elan Goldman et John Blanton, *REBOL: The Official Guide*, McGraw-Hill Osborne, 2000",GC,heap,interprété,notation; object; string,dialectal; fonctionnel; impératif; objet,Forth; Lisp; Logo; Self,,hors-spec-seulement,inspiration,"Preuve primaire du GC et des influences à renforcer, livre couvrant REBOL/Core"
+"Red, couche haute et Red/System",2011,"Ivo Balbaert, *Learn Red - Fundamentals of Red*, Packt, mai 2018 ; spécification Red/System d'auteur étiquetée en complément",GC; manuel,heap; stack,compilé natif; interprété,notation; object; string,dialectal; fonctionnel; impératif; objet,Lisp; Lua; Rebol,"identité tranchée par Cyprien, stratification restante",déclaration-seule,inspiration,"Influences Lisp et Lua non vérifiées en source primaire, GC daté par version"
+Ruby,"1993 (conception), 1995 (diffusion)","ISO/IEC 30170:2012, *Information technology - Programming languages - Ruby*, édition 1, avril 2012, confirmé, stade 90.93",GC,heap,bytecode et machine virtuelle; JIT,object; string; text,fonctionnel; impératif; objet,Ada; Eiffel; Lisp; Perl; Smalltalk,,spec-prose,inspiration,"Norme ancienne au regard des versions récentes, GC versionné par implémentation"
+Rust,2010 (annonce publique),"Ralf Jung, Jacques-Henri Jourdan, Robbert Krebbers et Derek Dreyer, « RustBelt: Securing the Foundations of the Rust Programming Language », *Proceedings of the ACM on Programming Languages* 2, POPL, 2018 ; Hoang-Hai Dang, Jacques-Henri Jourdan, Jan-Oliver Kaiser et Derek Dreyer, « RustBelt Meets Relaxed Memory », *Proceedings of the ACM on Programming Languages* 4, POPL, 2020",unicité,heap; stack,compilé natif,autre précisé,fonctionnel; impératif; objet,Alef; Cyclone; Erlang; Limbo; OCaml; Standard ML,,spec-prose,inspiration,Aucune norme ni définition complète du langage dans les articles cités
+SNOBOL,1962,"Griswold, Poage et Polonsky, *The SNOBOL4 Programming Language*, 2e édition, Prentice-Hall, 1971",GC,heap; stack,interprété,string; text,déclaratif; impératif,COMIT; SCL,,hors-spec-seulement,inspiration,Algorithme exact du collecteur non établi
+SPARQL,2008,"*SPARQL 1.1 Query Language*, W3C Recommendation, 21 mars 2013, éditeurs Steve Harris et Andy Seaborne",inconnu,inconnu,moteur de requête,graphe,déclaratif,RDF; RDQL; SQL; SquishQL,,déclaration-seule,inspiration,"SPARQL 1.0 en 2008, groupe de travail ouvert en 2004"
+SQL,1974,"ISO/IEC 9075-1:2023, *Information technology - Database languages SQL - Part 1: Framework (SQL/Framework)*, 6e édition, juin 2023",inconnu,inconnu,moteur de requête,relationnel,déclaratif; impératif,SEQUEL; SQUARE; modèle relationnel de Codd,,spec-prose,inspiration,"Partie 2 portant le langage proprement dit à citer selon la revendication, première norme ANSI 1986"
+Scala,"2001 (conception), 2004 (sortie)","*Scala Language Specification*, Scala 3.4, LAMP/EPFL",GC,heap,bytecode et machine virtuelle; compilé natif; JIT; transpilation,object,fonctionnel; impératif; objet,Haskell; Java; OCaml; Pizza; Standard ML,,déclaration-seule,inspiration,"Régime mémoire par plateforme, spécification en cours d'élaboration"
+Simula,"1962 (Simula I), 1967 (Simula 67)","Ole-Johan Dahl et Kristen Nygaard, « SIMULA, an ALGOL-Based Simulation Language », *Communications of the ACM* 9(9), 1966, p. 671-678 ; Ole-Johan Dahl, Bjørn Myhrhaug et Kristen Nygaard, *SIMULA 67 Common Base Language*, Norwegian Computing Center, 1968 ; Kristen Nygaard et Ole-Johan Dahl, 1978",GC,heap; stack,compilé natif,autre précisé; object,impératif; objet,ALGOL 60; SIMSCRIPT; record class de Hoare,,déclaration-seule,inspiration,
+Soufflé,2016,"Herbert Jordan, Bernhard Scholz et Pavle Subotić, « Soufflé: On Synthesis of Program Analyzers », CAV 2016, LNCS 9780, Springer, 2016, p. 422-430",manuel,heap,compilé natif; déductif; interprété; transpilation,relationnel,déclaratif; logique,Datalog; Doop; bddbddb,,déclaration-seule,inspiration,"Travaux exploratoires en 2015, arènes non établies et non affirmées"
+Standard ML,"1983 (standardisation), 1990 (définition)","Robin Milner, Mads Tofte, Robert Harper et David MacQueen, *The Definition of Standard ML (Revised)*, MIT Press, 1997",GC; régions,heap,compilé natif; interprété,autre précisé,fonctionnel; impératif,Cardelli ML; HOPE; LCF/ML,,spec-prose,inspiration,"Définition révisée SML 97 en 1997, modèle mémoire d'implémentation"
+Swift,"2010 (développement), 2014 (annonce)","Apple, *The Swift Programming Language*, édition Swift 6.4, 2026",comptage de références,heap; stack,compilé natif,object,par acteurs; fonctionnel; impératif; objet,C#; CLU; Haskell; Objective-C; Python; Ruby; Rust,,hors-spec-seulement,inspiration,"Manuel vivant à réépingler, contrôle direct de la page officielle resté indirect au lot 9"
+TRAC,1959-1964,"Calvin N. Mooers et L. Peter Deutsch, « TRAC, A Text-Handling Language », *Proceedings of the 1965 20th National Conference*, ACM, 1965, p. 229-246",inconnu,autre précisé,interprété,notation; string; text,autre précisé; fonctionnel,COMIT; IPL-V; Lisp; Macro SAP; travaux de McIlroy sur les macros,,déclaration-seule,inspiration,"Description en tampons et pile issue de reconstructions secondaires, prudence"
+Tcl,1988,"John K. Ousterhout, « Tcl: An Embeddable Command Language », *Proceedings of the 1990 Winter USENIX Conference*, 1990, p. 133-146",comptage de références,heap,bytecode et machine virtuelle; interprété,notation; string; text,fonctionnel; impératif; objet,C; Unix shell,,hors-spec-seulement,inspiration,Antécédents directs nommés par l'auteur non établis au-delà de C et du shell
+Tea de Jorge Nunes,1997,"Livre blanc PDM&FC, 2000, étiqueté",GC,heap,bytecode et machine virtuelle; interprété,object; text,fonctionnel; impératif; objet,Java; Scheme; Tcl,identité tranchée par Cyprien,déclaration-seule,inspiration,"Année et influences bornées à la source faible, aucun standard ni article repérés"
+Uiua,2023,"Documentation d'auteur Uiua, version 0.18.0 du 5 février 2026, étiquetée",comptage de références,heap; stack,interprété,array; notation; stack,autre précisé; concaténatif; fonctionnel,APL; BQN; Forth; J,,spec-prose,inspiration,"Langage déclaré non stable, RC borné à l'implémentation et à la version"
+Unicon,fin des années 1990,"Clinton L. Jeffery, « Goal-directed object-oriented programming in Unicon », *Proceedings of the 2001 ACM Symposium on Applied Computing*, 2001",GC,heap,bytecode et machine virtuelle; interprété,list; object; string; text,déclaratif; impératif; objet,Icon; Idol; SNOBOL,,hors-spec-seulement,inspiration,Année exacte de première diffusion non établie en source primaire
+Verilisp,"2009, trace publique seulement",à établir,autre précisé,autre précisé,transpilation,list,déclaratif; fonctionnel; impératif,,,déclaration-seule,inspiration,"Mémoire, antécédents et année de création non établis au seuil de la règle, mention Hacker News du 20 août 2009 comme seule trace datée"
+WebAssembly Text Format,2017,"*WebAssembly Core Specification*, W3C Recommendation, 5 décembre 2019, éditeur Andreas Rossberg, version 1.0, format textuel défini dans la spécification cœur",manuel,mémoire linéaire; stack,bytecode et machine virtuelle; JIT,notation; stack,autre précisé; impératif,Lisp; Portable Native Client; asm.js,,spec-prose,inspiration,"Version 2.0 non retenue comme référence, couverture partielle"
+Zig,2016,"Alex Rios, *Learning Zig: A Reimagined Introduction to Low-Level Programming with Zig*, Packt, novembre 2025",arènes; manuel,arena; heap; stack,compilé natif,array; string,impératif,C; C++; Go; Rust,,hors-spec-seulement,inspiration,"Langage pré-1.0, influences secondaires non vérifiées en source primaire"
+ed / sed,1969-1974,"IEEE Std 1003.1-2024, norme POSIX, utilitaires ed et sed",inconnu,autre précisé,interprété,notation; string; text,déclaratif; impératif,ed pour sed; qed,,déclaration-seule,inspiration,"Année d'ed variable selon événement retenu, développement 1969 ou diffusion Unix, algorithme mémoire non normé"
+Carp,,,inconnu,inconnu,,,,,,temoin prototype mémoire,temoin_externe,
+Granule,,,inconnu,inconnu,,,,,,temoin prototype mémoire,temoin_externe,
+Haskell,,,inconnu,inconnu,,,,,,temoin prototype mémoire,temoin_externe,

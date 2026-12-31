@@ -1,0 +1,13 @@
+numero,arbitrage,options,decision
+1,Généalogie déclarée sans trace,"inclure les 33 noms étiquetés déclaration d’auteur, ou limiter aux filiations tracées",
+2,Lieu de l’annexe,"annexe dans la spec, ou document compagnon séparé",
+3,Graphes publiés,"trois graphes séparés, ou matrice seule, ou arbre de synthèse unique",
+4,Granularité des lignes,"80 constituants en 14 familles, ou grain des assertions, ou grain par axe",
+5,Profondeur de codage,"complète sur familles discriminantes et conjonctions, ou uniforme, ou noyau seul",
+6,Vocabulaire des relations,"socle fermé de sept types, ou vocabulaire étendu",
+7,Unité des colonnes,"entité versionnée, ou langage entier avec version en attribut",
+8,Parentés non revendiquées,"codées avec statut explicite, ou registre limité aux filiations assumées",
+9,Fiabilité du codage,"double codage avec kappa pondéré publié, ou codage d’auteur unique déclaré",
+10,Régime des données,"registre tabulaire versionné, ou ontologie OWL, ou document figé par édition",
+11,Discriminant non conforme,"réouverture automatique de la décision, ou maintien avec justification révisée",
+12,Lignes de preuve externe,"codées comme mécanismes quand une bibliothèque vérifiée les porte, ou descriptives hors couverture",

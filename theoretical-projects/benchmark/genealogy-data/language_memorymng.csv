@@ -1,0 +1,98 @@
+language,memorymng,justification,source
+APL,GC,"Workspace interprété; stockage IBM à GC compactant, variantes refcount possibles",IBM Systems Journal storage management; APLX concepts
+APL2,GC,"Tableaux imbriqués, interpréteur et workspace IBM",IBM Workstation APL2; IBM storage management
+AWK,comptage de références,Pattern-action POSIX; gawk interprète et compte les références,IEEE Std 1003.1-2024; GNU Awk manual
+Ada,manuel,Aucun GC requis; storage pools et subpools,ISO/IEC 8652:2023; Ada Reference Manual 13.11
+Ada,régions,Aucun GC requis; storage pools et subpools,ISO/IEC 8652:2023; Ada Reference Manual 13.11
+Agda,GC,"Backend GHC vers Haskell puis natif, GC hérité","Bove, Dybjer et Norell 2009; documentation Agda"
+Alef,manuel,"CSP par canaux; pas de GC, mémoire gérée par le programme","Winterbottom, Alef Language Reference Manual, Plan 9, 1995"
+Analytica de Lumina,inconnu,"Langage visuel déclaratif; moteur propriétaire, mémoire non documentée publiquement","Morgan et Henrion 1990, chapitre 10; Analytica Docs"
+BQN,comptage de références,"Bytecode à pile, CBQN JIT; objets heap comptés par références",Hoekstra 2022; BQN VM and runtime; CBQN source overview
+Ballerina,GC,"jBallerina vers bytecode JVM, GC JVM",Ballerina Language Specification 2024R1; Clark 2019
+CLAIRE de Caseau,GC,Interpréteur et compilation vers C++; GC mark-and-sweep,"Caseau, Josset et Laburthe 2002"
+Carp,inconnu,"témoin externe, dimension non recherchée en v2","migration v2.1, entite_modeles_memoire"
+Chapel,unicité,"PGAS par locales; owned unique, shared refcounté, unmanaged manuel","Chamberlain, Callahan et Zima 2007; Chapel Classes et Locales"
+Chapel,comptage de références,"PGAS par locales; owned unique, shared refcounté, unmanaged manuel","Chamberlain, Callahan et Zima 2007; Chapel Classes et Locales"
+Chapel,manuel,"PGAS par locales; owned unique, shared refcounté, unmanaged manuel","Chamberlain, Callahan et Zima 2007; Chapel Classes et Locales"
+Curry,GC,"PAKCS vers Prolog, KiCS2 vers Haskell, GC hérité de la cible","Curry Report 0.9.0; Böhm, Hanus et Teegen 2021"
+Cypher,inconnu,"Motifs sur graphe; openCypher ne fixe ni gestion ni modèle mémoire, dépendants du moteur",ISO/IEC 39075:2024 par procuration; openCypher 9
+Datalog,inconnu,"Point fixe; Soufflé compile vers C++, langage sans gestion mémoire fixée, modèle relationnel","Ceri, Gottlob et Tanca 1989; Jordan, Scholz et Subotić 2016"
+Dylan,GC,"Dispatch multiple, compilation efficace, GC du heap",Shalit 1996; Open Dylan
+ECL de HPCC Systems,comptage de références,Dataflow traduit en C++; lignes à link count,ECL Language Reference 9.4.4-1; HPCC Memory Manager
+Eiffel,GC,"Contrats et SCOOP; compilation vers C puis machine, GC déplaçant",ISO/IEC 25436:2006
+Elisp,GC,Dialecte Lisp d'Emacs; GC mark-and-sweep sur heap segmenté,"GNU Emacs Lisp Reference Manual, Garbage Collection"
+Elixir,GC,"BEAM; GC par processus, grands binaires refcountés",Documentation Elixir v1.18.0; Erlang garbage collector
+Elixir,comptage de références,"BEAM; GC par processus, grands binaires refcountés",Documentation Elixir v1.18.0; Erlang garbage collector
+Erlang,GC,"Processus isolés; bytecode BEAM et JIT, heap et GC par processus",Armstrong 2007; Erlang garbage collector
+Erlang,comptage de références,"Processus isolés; bytecode BEAM et JIT, heap et GC par processus",Armstrong 2007; Erlang garbage collector
+F#,GC,"CLR, IL puis JIT, GC générationnel; Fable transpile",Syme 2020; Microsoft F# Fundamentals
+FIXAPL,GC,"Implémentation TypeScript et REPL web; GC et heap hérités de JavaScript, non spécifiés par le langage","FIXAPL, dépôt d'auteur étiqueté, référence à établir"
+Factor,GC,Toujours compilé natif; GC générationnel,"Pestov, Ehrenberg et Groff 2010; Factor FAQ"
+Forsp,arènes,"Interpréteur C; pas de nettoyage avant sortie du processus, allocation type arena","Bonkoski 2024, billet d'auteur étiqueté"
+Forsp,autre précisé,"Interpréteur C; pas de nettoyage avant sortie du processus, allocation type arena","Bonkoski 2024, billet d'auteur étiqueté"
+Forth,manuel,"Threaded code ou natif selon système; dictionnaire et piles, allocation manuelle",ISO/IEC 15145:1997
+Forth,arènes,"Threaded code ou natif selon système; dictionnaire et piles, allocation manuelle",ISO/IEC 15145:1997
+Forth,pile,"Threaded code ou natif selon système; dictionnaire et piles, allocation manuelle",ISO/IEC 15145:1997
+Fortran,manuel,Tableaux allocatables; aucun GC normatif; paradigme tableau en autre,ISO/IEC 1539-1:2023
+Fortran,pile,Tableaux allocatables; aucun GC normatif; paradigme tableau en autre,ISO/IEC 1539-1:2023
+Gambit Scheme,GC,"gsi interprète, gsc traduit vers C ou JavaScript; GC précis",Gambit manual 4.9.8
+Gerbil,GC,Dialecte Scheme sur Gambit; GC hérité,Gerbil Guide v0.19
+Go,GC,"Binaire natif, GC concurrent; pile goroutine ou tas après escape analysis",Go Specification go1.27; Go runtime GC
+Granule,inconnu,"témoin externe, dimension non recherchée en v2","migration v2.1, entite_modeles_memoire"
+Haskell,inconnu,"témoin externe, dimension non recherchée en v2","migration v2.1, entite_modeles_memoire"
+Icon,GC,"Icode interprété; évaluation dirigée par but; GC sur régions statique, chaînes et blocs",Griswold et Griswold 1996; Griswold TR 90-1d
+Idris,GC,"QTT multiplicité 1; récupération par GC du backend Chez, JS ou C",Brady 2013; Idris 2 FAQ et multiplicities
+Idris,linéaire,"QTT multiplicité 1; récupération par GC du backend Chez, JS ou C",Brady 2013; Idris 2 FAQ et multiplicities
+J,comptage de références,Interpréteur de tableaux tacite; noms comptés par références,"Hui, Iverson, McDonnell et Whitney 1990; J Dictionary"
+JQ,comptage de références,Filtre JSON en bytecode VM à pile; valeurs jv refcountées,Manuel jq 1.8.2; libjq jv
+Janus concurrent par contraintes,autre précisé,"Droits asker et teller, teller non copiable; récupération non prescrite, jc vers C","Saraswat, Kahn et Levy 1990; Gudeman et al., jc"
+Janus concurrent par contraintes,capacités,"Droits asker et teller, teller non copiable; récupération non prescrite, jc vers C","Saraswat, Kahn et Levy 1990; Gudeman et al., jc"
+Joy,GC,Fonctions pile vers pile; nœuds de listes collectés,"von Thun 2001, Mathematical foundations of Joy"
+Julia,GC,JIT LLVM; dispatch multiple en autre; GC générationnel,Bezanson et al. 2017; Julia GC et LLVM docs
+"K, langage de tableaux",comptage de références,"Tableaux APL; bytecode VM, valeurs composées refcountées",Whitney 1993; Hui et Kromberg 2020
+Kap,GC,"Interpréteur Kotlin Multiplatform; mémoire de l'hôte, GC","Mårtenson 2020, billet d'auteur étiqueté"
+LFE,GC,"Lisp sur BEAM; GC par processus, gros binaires refcountés","Virding, LFE User Guide; Erlang garbage collector"
+LFE,comptage de références,"Lisp sur BEAM; GC par processus, gros binaires refcountés","Virding, LFE User Guide; Erlang garbage collector"
+Logo,GC,Dialecte Lisp interprété; GC générationnel UCBLogo,Abelson et diSessa 1981; UCBLogo manual
+Lua,GC,VM à registres; objet par métatables; GC générationnel ou incrémental,"Ierusalimschy, de Figueiredo et Celes Filho 1996; Lua 5.4 Reference Manual"
+MultiLisp,GC,Scheme parallèle à futures; GC multiprocesseur incrémental,Halstead 1985
+Nim,comptage de références,"Vers C, C++ ou JS; ORC refcount plus collecteur de cycles, modes ARC, GC et none","Nim Manual 2.4.5, Memory management"
+Nim,GC,"Vers C, C++ ou JS; ORC refcount plus collecteur de cycles, modes ARC, GC et none","Nim Manual 2.4.5, Memory management"
+Nim,manuel,"Vers C, C++ ou JS; ORC refcount plus collecteur de cycles, modes ARC, GC et none","Nim Manual 2.4.5, Memory management"
+OCaml,GC,"Bytecode, natif et toplevel; GC générationnel incrémental",Sivaramakrishnan et al. 2020; OCaml manual
+Oberon,GC,"Compilation native modulaire; pas de désallocation explicite, GC du système",Wirth 1988; Wirth et Gutknecht 1992
+Oz,GC,"Mozart bytecode; variables logiques et contraintes; GC copiant, espaces de calcul","Van Roy et Haridi 2004; Smolka, Survey of Oz"
+Perl 5,comptage de références,"Optree exécutée par l'interpréteur; SV, AV et HV refcountés",Christiansen et al. 2012; perlguts
+Pony,GC,LLVM; capacités de référence; GC intra-acteur et ORCA inter-acteurs,Clebsch et al. 2017; Clebsch et al. 2015
+Pony,capacités,LLVM; capacités de référence; GC intra-acteur et ORCA inter-acteurs,Clebsch et al. 2017; Clebsch et al. 2015
+Pony,comptage de références,LLVM; capacités de référence; GC intra-acteur et ORCA inter-acteurs,Clebsch et al. 2017; Clebsch et al. 2015
+Prolog,GC,"SLD et WAM; tas, piles locale et globale, trail; récupération au backtracking et GC",ISO/IEC 13211-1:1995; Warren 1983
+Prolog,pile,"SLD et WAM; tas, piles locale et globale, trail; récupération au backtracking et GC",ISO/IEC 13211-1:1995; Warren 1983
+REXX,inconnu,Norme procédurale à stockage automatique; mécanisme et organisation mémoire non prescrits,ANSI X3.274-1996
+RTL de GCC,GC,"Représentation intermédiaire non exécutée; nœuds RTX dans le tas du compilateur géré par GGC, mémoire cible non définie","GCC Internals, RTL Representation et GGC"
+Racket,GC,Racket CS via Chez vers machine; GC précis,"Felleisen et al. 2018; Racket Guide, Performance"
+Raku,GC,Rakudo vers bytecode MoarVM JIT; GC générationnel précis,Spécification roast v6.c et v6.d; MoarVM README
+Rebol,GC,"Interpréteur de blocs et dialectes; recycle règle la collecte, séries en pools du tas",Goldman et Blanton 2000; REBOL/Core User's Guide; REBOL 3 recycle
+"Red, couche haute et Red/System",GC,"Red évaluable et compilable, GC mark-and-sweep; Red/System bas niveau, allocation explicite",Balbaert 2018; Red/System Language Specification étiquetée
+"Red, couche haute et Red/System",manuel,"Red évaluable et compilable, GC mark-and-sweep; Red/System bas niveau, allocation explicite",Balbaert 2018; Red/System Language Specification étiquetée
+Ruby,GC,CRuby bytecode YARV et YJIT; objets sur tas collecté,ISO/IEC 30170:2012; RubyVM::YJIT documentation
+Rust,unicité,"Propriété unique et emprunts, libération déterministe; Rc et Arc en bibliothèque","Jung et al. 2018; The Rust Programming Language, ownership"
+SNOBOL,GC,"SNOBOL4 interprété, motifs; région dynamique collectée et pile d'appariement","Griswold, Poage et Polonsky 1971"
+SPARQL,inconnu,"Motifs de graphes RDF; allocation et libération non normalisées, moteur dépendant","W3C SPARQL 1.1 Query Language, Recommendation 2013"
+SQL,inconnu,"Relationnel déclaratif; mémoire physique du moteur, non de la norme",ISO/IEC 9075-1:2023
+Scala,GC,JVM bytecode JIT et GC; Scala.js et Scala Native en cibles secondaires,Scala Language Specification 3.4; Scala Features
+Simula,GC,"Classes, objets, coroutines et GC; objets sur tas","Dahl et Nygaard 1966; Dahl, Myhrhaug et Nygaard 1968"
+Soufflé,manuel,Datalog; machine relationnelle ou synthèse C++ natif; relations sur tas sans GC du langage,"Jordan, Scholz et Subotić 2016; Soufflé Program"
+Standard ML,GC,SML/NJ et MLton natifs avec GC; ML Kit inférence de régions,"Milner, Tofte, Harper et MacQueen 1997"
+Standard ML,régions,SML/NJ et MLton natifs avec GC; ML Kit inférence de régions,"Milner, Tofte, Harper et MacQueen 1997"
+Swift,comptage de références,LLVM natif; ARC sur instances de classes et acteurs,"The Swift Programming Language, ARC et Concurrency"
+TRAC,inconnu,"Expansion de formes-chaînes; GC non normalisé par les sources primaires, tampons et formes",Mooers et Deutsch 1965
+Tcl,comptage de références,Bytecodes en Tcl_Obj; valeurs sur tas refcountées,"Ousterhout 1990; Tcl Library Procedures, Tcl_Obj"
+Tea de Jorge Nunes,GC,Interpréteur Java pour JVM; tas JVM collecté,"Nunes, livre blanc Tea PDM&FC, juin 2000, étiqueté"
+Uiua,comptage de références,Tableau tacite à pile; tampons copy-on-write refcountés,Documentation d'auteur Uiua 0.18.0 étiquetée; crate uiua
+Unicon,GC,"Objet et évaluation dirigée par but; VM héritée d'Icon, GC chaînes et blocs",Jeffery 2001; Programming with Unicon
+Verilisp,autre précisé,"Macros Common Lisp générant du Verilog; mémoire hôte pendant génération, circuit sans tas ni GC","Verilisp, dépôt du projet étiqueté, référence à établir"
+WebAssembly Text Format,manuel,"Forme textuelle du bytecode Wasm; mémoire linéaire gérée explicitement, extension GC distincte","WebAssembly Core Specification, W3C Recommendation 2019"
+Zig,manuel,"Allocateurs explicites, aucun allocateur par défaut; arènes libérées en bloc","Zig Language Reference, Memory"
+Zig,arènes,"Allocateurs explicites, aucun allocateur par défaut; arènes libérées en bloc","Zig Language Reference, Memory"
+ed / sed,inconnu,"POSIX spécifie le comportement, non l'allocation; tampons et espaces pattern et hold","IEEE Std 1003.1-2024, ed et sed"

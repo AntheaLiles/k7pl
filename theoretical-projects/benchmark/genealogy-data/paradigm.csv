@@ -1,0 +1,10 @@
+label,definition
+par acteurs,"acteurs et messages comme paradigme, non comme filiation"
+autre précisé,"autre paradigme précisé en justification, par exemple array, CSP, dataflow, motifs"
+concaténatif,composition de fonctions sur pile par juxtaposition
+déclaratif,description du résultat plutôt que des étapes
+dialectal,"dialectes, blocs lus selon un contexte d'interprétation"
+fonctionnel,"fonctions comme valeurs, évaluation d'expressions"
+impératif,instructions et état mutable
+logique,"relations, unification, recherche"
+objet,"classes ou prototypes, messages, dispatch"

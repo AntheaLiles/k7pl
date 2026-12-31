@@ -1,0 +1,12 @@
+label,definition
+arènes,allocation dans une arène libérée en bloc
+autre précisé,autre gestion précisée en justification
+capacités,"droits d'accès portés par les références, révocation ou transfert contrôlés"
+GC,"ramasse-miettes, récupération automatique par collecteur"
+inconnu,"gestion non établie, raison en justification"
+linéaire,usage exactement une fois imposé par le type
+manuel,allocation et libération explicites par le programme
+comptage de références,libération quand le compteur de références tombe à zéro
+régions,libération en bloc à la sortie d'une région de durée de vie
+pile,durée de vie liée à la portée et à la pile d'exécution
+unicité,"propriété unique et emprunts, libération déterministe"
