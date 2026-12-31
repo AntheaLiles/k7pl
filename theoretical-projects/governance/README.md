@@ -24,8 +24,9 @@ Observed facts.
   Projects could not be read.
 
 Each claim below is marked as observed in the repository, a proposal of a note, or open. The copyright
-line of these files follows the repository's convention for authored material; the author confirms it
-for texts an assistant prepared (question G-26).
+line of these files follows the repository's convention for authored material; whether it holds for texts
+an assistant prepared is question G-26, set aside until
+[the study of copyright for assistant-prepared texts](ai-assistance-and-copyright.md) is reviewed.
 
 ## Records
 
@@ -36,6 +37,9 @@ for texts an assistant prepared (question G-26).
 | [artefact-attached-governance-synthesis-2026-12-26.md](artefact-attached-governance-synthesis-2026-12-26.md) | « Gouvernance K7PL attachée aux artefacts : synthèse opérationnelle » | 1,937 | Operational summary of the revision |
 | [takeover-and-human-factor-2026-12-27.md](takeover-and-human-factor-2026-12-27.md) | « K7PL, reprise et facteur humain » | 190 | Opens the take-over work stream |
 | [muse-work-plan-2026-12-27.md](muse-work-plan-2026-12-27.md) | « Plan de travail Muse sur K7PL : cinq chantiers hors PR #350, #352 et #335 » | 1,031 | Umbrella plan of the five work streams |
+
+One file is not a record: [the study of copyright for assistant-prepared texts](ai-assistance-and-copyright.md),
+written by the assistant on 31 December 2026 at the author's request (D-P2 of #362).
 
 ## What the notes propose
 
@@ -108,7 +112,8 @@ The work plan names five streams. Where each is recorded:
 
 ## Questions for the author
 
-None is answered here.
+The author set G-26 aside on 31 December 2026 ([their answer](#answers-of-the-author-31-december-2026));
+the others are open.
 
 | Id | Question | Options in the notes | Raised by |
 |---|---|---|---|
@@ -139,10 +144,22 @@ G-17 to G-20 (thresholds, usability public and tasks, scope of the diagnostic co
 wired to Lean) are carried by the studies of their streams: A-T1 in #361, F-ARB-16 and F-ARB-04 in #363,
 B-7 in #358, D17 in #362.
 
+## Answers of the author, 31 December 2026
+
+The author answered in the arbitration questionnaire on 31 December 2026. Each answer is quoted as given.
+Answers are dated preferences until the global lot ratifies them (VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| G-26 | Set aside for now. | Nothing. The records and their copyright line stay as they are. |
+| D-P2 of #362 | « I don't know so yes please explore the copyright for assistant-prepared texts and prepare a specific AI disclosure in the LICENSE file […] » (quoted in full in the study) | [The study of copyright for assistant-prepared texts](ai-assistance-and-copyright.md) and a draft section « Assistance by AI systems » in [`LICENSE.md`](../../LICENSE.md#assistance-by-ai-systems-draft), both awaiting review. The repository has no `LICENSE` file; `LICENSE.md` is the licence document. |
+
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: G-01, then G-08 and G-22, before any record is moved; G-26 before this PR leaves
-  draft.
+- HUMAN ACTION REQUIRED: G-01, then G-08 and G-22, before any record is moved.
+- HUMAN ACTION REQUIRED: legal review of [the copyright study](ai-assistance-and-copyright.md) and of the
+  draft section « Assistance by AI systems » of [`LICENSE.md`](../../LICENSE.md#assistance-by-ai-systems-draft);
+  then G-26 and the other set-aside publication questions.
 - FUTURE, if the author retains the artefact-attached design: a generated index of decisions, a check of
   both link directions, and per-artefact PR forms, each as its own PR, none of which moves
   `wiki/questions.md` or `wiki/decisions.md` before the global lot.
