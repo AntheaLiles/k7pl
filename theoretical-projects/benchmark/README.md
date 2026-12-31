@@ -267,6 +267,7 @@ stays a proposal until then.
 | [language-study-early-history-research-2026-12-31.md](language-study-early-history-research-2026-12-31.md) | A-G1, A-G18: the early working folder, August to September 2026 ([below](#history-of-the-language-study)) |
 | [language-study-later-history-research-2026-12-31.md](language-study-later-history-research-2026-12-31.md) | A-G1, A-G18: what became of it, October to December 2026 ([below](#history-of-the-language-study)) |
 | [author-conversations-research-2026-12-31.md](author-conversations-research-2026-12-31.md) | A-G1, A-G18: four conversations of July and August 2026, printed by the author ([below](#history-of-the-language-study)) |
+| [language-family-lisp-research-2026-12-31.md](language-family-lisp-research-2026-12-31.md) | The Lisp family ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 | [language-family-snobol-research-2026-12-31.md](language-family-snobol-research-2026-12-31.md) | The SNOBOL family and the string-pattern lineage ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 
 Recommendations, in one line each:
@@ -383,6 +384,43 @@ serait-ce qu'au regard de la fondation des calculi »), except the Algol/C linea
 depth. Six read-only reports cover the families. Each gives the calculus anchor, a dated family tree, every
 trace of the study in the history, notes and conversations, and proposed rows for the genealogy data. The
 proposed rows are not written into `genealogy-data/`: they wait for the author's choices.
+
+### Lisp
+
+[Report](language-family-lisp-research-2026-12-31.md). The author names as studied: « Common Lisp, Guile, Gerbil,
+Chicken, Chez, Janet, TXR, Coalton, LeLisp, Pico Lisp, et beaucoup d'autres ».
+
+Observed facts.
+
+- **Anchor.** McCarthy took only Church's λ-notation from the λ-calculus; the semantic link to the calculus comes
+  with Scheme in 1975. The family therefore joins the calculus by two edges, not one. On main, the specification
+  anchors Lisp only through representation and macros (S-expressions, quotation, hygiene, Lisp-1 and Lisp-2) and
+  cites neither Church nor McCarthy; #352 adds Church 1936; #356 proposes McCarthy 1960, Kohlbecker et al. 1986 and
+  Bawden 1999.
+- **TXR Lisp** is the most traced member: one of the three Lisps main names for layer 2 (`spec/Spec/C5.lean:80`),
+  read in the early corpus, and in two answers of the author on #335 (`@` reserved for pattern matching in the
+  manner of TXR, VOC-2026-10-27-044; TXR Lisp to be read again, VOC-2026-11-12-016). It has no row in the data.
+- **Coalton** was read in the early corpus only (fixed arity instead of currying, named arguments, escape to the
+  host); the quotes match its author's preview of March 2026.
+- **Le Lisp** has two holdings in the Zotero library (`93468086:archives/outillage-org/donnees/arcs.json:3098`,
+  `3145`), with no reading. **PicoLisp** has no trace in any material.
+- **Guile, CHICKEN, Chez Scheme, Janet, SBCL** appear only as benchmark comparators (27 December 2026), apart from a
+  Chez holding and Bone Lisp, « seule entrée manquante » of the early ordered list T-57.
+- **Three states of the layer-2 claim**: the Org manuscript says the parenthesised syntax of couche 2 owes « plus
+  précisément » to TXR Lisp, Gerbil and LFE, « eux seuls » having shown the way
+  (`93468086:archives/manuscrit-org/chapitres/c5-syntaxe.org:32`); main says it « s'inspire plus particulièrement
+  de » them; on 12 November 2026 the author called couche 2 « un Lisp/Scheme classique, sur le heap »
+  (VOC-2026-11-12-017, `wiki/questions.md:7700` on #335).
+- **Data.** Lisp, Scheme and Common Lisp have no origin edge, so the data has no Lisp backbone and no link to the
+  λ-calculus. Gambit is « aucune trace » against the early corpus. Clojure, CLOS and Lisp have no row in
+  `relation_k7pl.csv`.
+
+The report proposes 9 `language.csv`, 15 `language_origin.csv` and 7 `relation_k7pl.csv` rows, with new values for
+`statut_trace` (« témoin comparateur du protocole », « fonds sans lecture ») and `type_relation`. Its questions:
+what « étudié » covers for Le Lisp and PicoLisp; whether the comparator Schemes count as design studies; whether
+C5 should cite McCarthy 1960 and Kohlbecker 1986, which is a change to `spec/` and needs the author's request;
+whether « Lisp/Scheme classique » replaces or completes the sentence on TXR Lisp, Gerbil and LFE. It lists what it
+could not verify; the bibliographic lookups stopped after 36 queries.
 
 ### SNOBOL and the string-pattern lineage
 
