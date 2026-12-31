@@ -39,3 +39,11 @@ simulation remains open (see `wiki/semantics.md`).
 ## K7PL TLA+ work programme
 
 The non-normative K7PL TLA+ programme, including its sixteen work packages, chapter coverage, formal architecture, toolchain plan and open semantic gates, is maintained directly under repository-root [`models/`](../models/README.md). It is part of this K7PL repository and therefore does not use a redundant `k7pl/` subdirectory.
+
+## Lean ecosystem
+
+[`lean-ecosystem/`](lean-ecosystem/README.md) keeps the three planning notes of 2026-12-25 and 2026-12-26
+that the Lean and Veil migration reviews: a consolidated plan, kept byte for byte so that the SHA-256 recorded
+in `wiki/lean4-opportunity-review.md` still matches, a matrix of modelling, proof and solving systems, and a
+study of Lean 4 opportunities with an ecosystem watch. The notes are not sources; their questions (ARB-01 to
+ARB-27, L-P1, L-P2) are open.
