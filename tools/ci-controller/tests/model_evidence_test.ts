@@ -38,6 +38,8 @@ Deno.test("TLC must finish a nonempty temporal check", () => {
   }
   rejects(() => tlcResult(log.replace("2 branches", "0 branches")));
   rejects(() => tlcResult([end, start, pass, stats].join("\n")));
+  rejects(() => tlcResult(log.replace(stats, "Progress(5): " + stats)));
+  rejects(() => tlcResult(log + "\n" + log));
 });
 
 Deno.test("a violation must name the invariant and provide a trace", () => {
@@ -51,6 +53,17 @@ Deno.test("a violation must name the invariant and provide a trace", () => {
   assertEquals(tlcResult(log, "NoStall").trace_states, 2);
   rejects(() => tlcResult(log, "TypeOK"));
   rejects(() => tlcResult(log.replace("State 2:", ""), "NoStall"));
+  rejects(() => tlcResult(log + "\nError: unrelated failure", "NoStall"));
+  rejects(() =>
+    tlcResult(
+      log + "\nModel checking completed. No error has been found.",
+      "NoStall",
+    )
+  );
+  rejects(() =>
+    tlcResult(log.replace("Initial predicate", "RunStep"), "NoStall")
+  );
+  rejects(() => tlcResult(log.split("\n").reverse().join("\n"), "NoStall"));
   rejects(() => replay(log, false, true));
 });
 
@@ -83,6 +96,7 @@ Deno.test("replay rejects changed fields even with the right action", () => {
   assertEquals(replay(log, true, true), ["StallScheduler"]);
   rejects(() => replay(log.replace("true", "false"), true, true));
   rejects(() => replay(log.replace("PC0", "PC1"), true, true));
+  rejects(() => replay(log + "\nunexpected = false", true, true));
 });
 
 Deno.test("profile constants and safety properties must match", () => {

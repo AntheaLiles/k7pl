@@ -70,18 +70,30 @@ export function tlcResult(
   invariant?: string,
   temporal = true,
 ) {
-  const counts = /([\d,]+) states generated, ([\d,]+) distinct states found/g;
-  const last = [...log.matchAll(counts)].at(-1);
-  check(last, "missing TLC state counts");
+  // Progress lines repeat the totals before TLC finishes temporal checks.
+  const counts = /^([\d,]+) states generated, ([\d,]+) distinct states found/gm;
+  const summaries = [...log.matchAll(counts)];
+  equal(summaries.length, 1, "TLC final state summaries");
+  const last = summaries[0];
   const distinct = count(last[2]);
   const generated = count(last[1]);
   check(generated >= distinct, "invalid state totals");
+  const pass = "Model checking completed. No error has been found.";
   if (invariant) {
-    const errors = [...log.matchAll(/^Error: Invariant (\w+) is violated\./gm)];
-    equal(errors.map((m) => m[1]), [invariant], "TLC invariant");
-    check(log.includes("Error: The behavior up to this point is:"), "no trace");
+    const errors = [...log.matchAll(/^Error:.*$/gm)];
+    equal(errors.map((m) => m[0]), [
+      `Error: Invariant ${invariant} is violated.`,
+      "Error: The behavior up to this point is:",
+    ], "TLC counterexample");
+    check(!log.includes(pass), "conflicting TLC verdicts");
     const steps = [...log.matchAll(/^State (\d+): <(\w+)/gm)];
     check(steps.length >= 2, "short trace");
+    equal(steps[0][2], "Initial", "TLC initial state");
+    check(
+      errors[1].index < steps[0].index &&
+        steps[steps.length - 1].index < last.index,
+      "misplaced TLC trace",
+    );
     steps.forEach((s, i) => equal(Number(s[1]), i + 1, "TLC state"));
     return {
       verdict: "expected_violation",
@@ -91,9 +103,12 @@ export function tlcResult(
       distinct,
     };
   }
-  const pass = "Model checking completed. No error has been found.";
+  const completed = log.indexOf(pass);
+  check(
+    !log.includes("Error:") && completed >= 0 && completed < last.index,
+    "TLC failed",
+  );
   if (!temporal) {
-    check(!log.includes("Error:") && log.includes(pass), "TLC failed");
     return { verdict: "pass", generated, distinct };
   }
   const start = /Checking (?:([\d,]+) branches of )?temporal properties/;
@@ -104,7 +119,7 @@ export function tlcResult(
     match.index,
   );
   check(finish >= 0, "unfinished TLC liveness");
-  check(!log.includes("Error:") && log.includes(pass, finish), "TLC failed");
+  check(finish < completed, "TLC completed before liveness");
   return {
     verdict: "pass",
     liveness_branches: match[1] ? count(match[1]) : null,
@@ -156,6 +171,7 @@ export function replay(log: string, veil: boolean, scheduler: boolean) {
       check(!fields.has(field[1]), "duplicate field");
       fields.set(field[1], field[2]);
     }
+    equal(fields.size, scheduler ? 5 : veil ? 8 : 4, "trace field count");
     if (scheduler) {
       const zero = veil ? "{0 ↦ PC0, 1 ↦ PC0}" : "(FibreA :> 0 @@ FibreB :> 0)";
       const ready = veil
