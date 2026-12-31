@@ -33,7 +33,7 @@ confirms it for texts an assistant prepared (question D-P2).
 | Record | Original title | Words | Role |
 |---|---|---|---|
 | [editorial-workstream-brief-2026-12-27.md](editorial-workstream-brief-2026-12-27.md) | « K7PL, rédactionnel de la spec, site web et PDF » | 291 | The brief: ambitions, state, targets, invariants, next actions |
-| [editorial-site-pdf-synthesis-2026-12-27.md](editorial-site-pdf-synthesis-2026-12-27.md) | « K7PL, synthèse du chantier rédactionnel, site et PDF » | 6,192 | Synthesis of three reports: findings, a sequence of lots, eleven arbitrations and four gates. One paragraph is withheld (D-P1) |
+| [editorial-site-pdf-synthesis-2026-12-27.md](editorial-site-pdf-synthesis-2026-12-27.md) | « K7PL, synthèse du chantier rédactionnel, site et PDF » | 6,192 | Synthesis of three reports: findings, a sequence of lots, eleven arbitrations and four gates. One paragraph is reworded at the author's request (D-P1) |
 | [verso-interactivity-input-disposition.md](verso-interactivity-input-disposition.md) | written here | | Why the DeepSeek note is not committed, and the status of each of its nine proposals |
 
 ## What the notes propose
@@ -99,7 +99,8 @@ counts of unlabelled sections and near-collisions, the claimed change of section
 
 ## Questions for the author
 
-None is answered here. All come from the notes, except D0 and the publication questions.
+All come from the notes, except D0 and the publication questions. The author answered D0 and D-P1 to D-P3 on
+31 December 2026 ([their answers](#answers-of-the-author-31-december-2026)); the others are open.
 
 | Id | Question | Options in the notes | Depends on |
 |---|---|---|---|
@@ -130,9 +131,25 @@ None is answered here. All come from the notes, except D0 and the publication qu
 | D-P2 | Keep these records, and confirm the copyright line for assistant-prepared texts | keep / keep the study only | — |
 | D-P3 | Commit the DeepSeek note verbatim after all? | no, the disposition is enough / yes | — |
 
+## Answers of the author, 31 December 2026
+
+The author answered four questions in the arbitration questionnaire on 31 December 2026. Each answer is
+quoted as given. Answers are dated preferences until the global lot ratifies them (VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| D0 | « Spec is not yet stabilized so we shall expect further modification in its content. » | Recorded. The answer picks neither option. Interpretation, not confirmed: an editorial lot must expect the content of `spec/` to keep changing, so renaming or restyling now could be redone. See also CF-1 in #356, where the author reorders the work. |
+| D-P1 | « publish it reworded without the quotation » | Applied: line 11 of [the synthesis](editorial-site-pdf-synthesis-2026-12-27.md) is a paraphrase, marked as such. |
+| D-P2 | « I don't know so yes please explore the copyright for assistant-prepared texts and prepare a specific AI disclosure in the LICENSE file so we can explain how are used Claude (principal assistant), GPT (scientific reviewing and criticizing, some lean 4 code), Muse (ideation and project overseer), DeepSeek + Kimi + Qwen (independant criticism and review without context aside from open data). » | The study and the draft disclosure are in #360, the governance pull request, because they concern every record. The records stay; their copyright line is unchanged until the author decides. |
+| D-P3 | « no, the disposition is enough » | Nothing changes: [the disposition](verso-interactivity-input-disposition.md) stays, and the DeepSeek note is not committed. |
+
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: D-P1 to D-P3 before this PR leaves draft; D0 before any lot is planned.
+- DONE: D-P1 applied: line 11 of the synthesis is reworded without the quotation.
+- PREPARED in #360: the study of copyright for assistant-prepared texts and the draft disclosure in
+  `LICENSE.md` that D-P2 asks for. HUMAN ACTION REQUIRED: the author reviews them; until then the
+  copyright line of these records stays as it is.
+- HUMAN ACTION REQUIRED: D1 to D21 before any lot is planned.
 - FUTURE: every lot that writes `spec/` waits for the end of the dossiers and for #352 and #350 to merge.
 - FUTURE: if the author wants the synthesis's figures kept, a counting script regenerates them from the
   repository rather than committing the numbers.

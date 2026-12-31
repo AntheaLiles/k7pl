@@ -13,10 +13,11 @@ DOI provenance), none of which is in the archive. It applies nothing to the repo
 The text is kept in French, its original language. It is not normative and records no decision. It was
 prepared for the author by a third-party assistant, as the author reports; its author is not recorded here.
 
-**One paragraph is withheld.** Line 11 of the note quotes a private statement of a third party, which the
-note itself cites « sans attribution externe ». It is replaced by a bracketed marker until the author
-decides whether it may be published (question D-P1 of [the study](README.md#questions-for-the-author)).
-Every other line is kept as received.
+**One paragraph is reworded.** Line 11 of the note quotes a private statement of a third party, which the
+note itself cites « sans attribution externe ». On 31 December 2026 the author chose to publish it
+reworded without the quotation (D-P1, [the answers](README.md#answers-of-the-author-31-december-2026)).
+The paragraph below is a paraphrase written for this record and marked as such; the quotation is in
+neither this file nor its history. Every other line is kept as received.
 
 Read it with these warnings, which [the study](README.md#repository-facts-rechecked) details:
 
@@ -41,7 +42,7 @@ Synthèse du 27 décembre 2026, croisant trois rapports rentrés le même jour :
 
 [Choix d'auteur] Exigence de style, dans les termes de Cyprien : tout l'irrite dans la rédaction actuelle, la structure des arguments, leur rédaction, les mots choisis, le verbe employé, la pauvreté du langage, l'enfantillage, la verbosité là où une ou deux phrases bien construites exprimeraient la même chose ; l'attente est une expertise de rédaction scientifique, des arguments directs et bien introduits, aucune redite.
 
-[Withheld until the author consents to its publication: one paragraph quoting a private statement of a third party. See the preface.]
+[Reworded at the author's request on 31 December 2026; not the wording of the note. See the preface.] [Choix d'auteur] Principe directeur transmis par son codirecteur de thèse : chaque terme d'un texte scientifique se justifie par l'information qu'il porte, et le chercheur doit d'abord viser le terme exact, celui qui dit le plus en un mot.
 
 [Inférence] Ce principe gouverne aussi les noms. Un label est un mot lu hors contexte, dans une URL, un graphe, une citation ou une dictée ; un texte alternatif, une légende, un titre et une métadonnée DOI sont des phrases de la spécification au même titre que le corps. Renommer avant d'avoir arrêté la grammaire des noms figerait une langue implicite ; auditer l'accessibilité avant de stabiliser les ancres exposerait à refaire l'échantillon. La séquence de la section 5 découle de cette dépendance, pas d'une préférence d'organisation.
 
