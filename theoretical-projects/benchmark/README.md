@@ -268,6 +268,7 @@ stays a proposal until then.
 | [language-study-later-history-research-2026-12-31.md](language-study-later-history-research-2026-12-31.md) | A-G1, A-G18: what became of it, October to December 2026 ([below](#history-of-the-language-study)) |
 | [author-conversations-research-2026-12-31.md](author-conversations-research-2026-12-31.md) | A-G1, A-G18: four conversations of July and August 2026, printed by the author ([below](#history-of-the-language-study)) |
 | [language-family-lisp-research-2026-12-31.md](language-family-lisp-research-2026-12-31.md) | The Lisp family ([below](#genealogy-by-family-anchored-in-the-calculi)) |
+| [language-family-ml-type-theory-research-2026-12-31.md](language-family-ml-type-theory-research-2026-12-31.md) | The ML and typed functional family, with its anchors in type theory and category theory ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 | [language-family-snobol-research-2026-12-31.md](language-family-snobol-research-2026-12-31.md) | The SNOBOL family and the string-pattern lineage ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 | [language-family-array-research-2026-12-31.md](language-family-array-research-2026-12-31.md) | The array family ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 | [language-family-logic-query-research-2026-12-31.md](language-family-logic-query-research-2026-12-31.md) | Logic, constraint and query languages ([below](#genealogy-by-family-anchored-in-the-calculi)) |
@@ -446,6 +447,52 @@ C5 should cite McCarthy 1960 and Kohlbecker 1986, which is a change to `spec/` a
 whether « Lisp/Scheme classique » replaces or completes the sentence on TXR Lisp, Gerbil and LFE. It lists what it
 could not verify; the bibliographic lookups stopped after 36 queries.
 
+### ML, type theory and category theory
+
+[Report](language-family-ml-type-theory-research-2026-12-31.md). The author's request names Futhark and « yon »
+(« l'ancrage en type theory et category theory permettent aussi de réancrer nos études de futhark, yon, et d'autres
+langages de même nature »).
+
+Observed facts.
+
+- **Anchor.** The gap between the calculus and the first ML closes through Landin: MacQueen's slides of 2015 say
+  LCF/ML is « Based on Landin's ISWIM », with Milner's let-polymorphism as the typing edge. The chain is
+  λ-calculus → ISWIM (1966) → LCF/ML. Main cites none of Church, the simply typed λ-calculus, System F, Moggi,
+  Girard, Lambek or Levy; #352 keys most of them.
+- *Interpretation* of the report: K7PL descends from this family by calculus, not by language. Its anchors are
+  the simply typed λ-calculus as a comparison for layer 3 (#352,
+  `spec/Spec/C1/GerminalAxiomatics.lean:757-758`), Girard's linear logic and its graded descendants, and
+  call-by-push-value as the evaluation regime. The languages are witnesses, sources of mechanisms (Granule for
+  the grade, `spec/Spec/C3/GradedSystem.lean:24`; Clean for uniqueness, `:378-379`; OCaml's modes) or
+  counter-examples (Standard ML, Haskell).
+- **Futhark** is studied far more than the specification shows. Main and #352 name it in one sentence of
+  chapter 3 with no citation key, unchanged since the first Verso specification (`72ed0100`). The early corpus
+  calls it « le datum le plus proche de notre architecture à trois couches » and holds an argument, marked
+  « À écrire au corps », that never reached `spec/` or the wiki: restrictions that add up across targets (« l'UNION
+  des restrictions de toutes les cibles supportées ») against restrictions localised by layer
+  (`93468086:docs/recherche/corpus.md:5878-5904`). The Futhark paper of 2017
+  ([10.1145/3062341.3062354](https://doi.org/10.1145/3062341.3062354)) says its uniqueness types are « similar to,
+  but simpler than the one of Clean »: a designer-attested edge Clean → Futhark, on the very mechanism K7PL
+  borrows.
+- **Dex** treats arrays as « eagerly-memoized functions on typed index sets »
+  ([10.1145/3473593](https://doi.org/10.1145/3473593)). *Interpretation*: the same idea as `eq:yoneda-tableau`,
+  an array as `Hom(Fin(n), T)`; the specification cites Dex only for bounds checks.
+- **« yon »** has no trace in the history, the notes, the conversations or the other reports. Candidates, none
+  chosen: Yon, a language self-described as « topos-oriented », first presented in June 2026; the Yoneda reading
+  behind `eq:yoneda-tableau`; Yona; or a slip for another name.
+- **Data.** Granule and Haskell appear only as memory-prototype witnesses, although the specification takes the
+  grade from Granule and the purity argument from Haskell. Futhark, Dex, Clean, Koka, Miranda, Halide and the
+  calculus nodes are missing. The Idris relation cites `spec/Spec/C3/GradedSystem.lean:168`, a blank line on
+  `main`; the sentence is at `:165`.
+
+The report proposes 14 `language.csv`, 13 `language_origin.csv` and 7 `relation_k7pl.csv` rows, with one new
+relation type, « contraste déclaré par les concepteurs ». Its questions: what « yon » means; whether the
+Futhark and Dex sentence gets keys, a change to `spec/` that needs the author's request; whether the corpus
+argument on Futhark goes further; whether Granule and Haskell are retyped as inspirations; how the calculus
+nodes are named across the family reports; which calculus is the reference for the pure fragment (CALC-14);
+whether Halide's place in chapter 6, reported in the Spécification conversation and in no repository state, was
+dropped on purpose; whether Accelerate, SaC, Lift, Remora and NESL were studied.
+
 ### SNOBOL and the string-pattern lineage
 
 [Report](language-family-snobol-research-2026-12-31.md). The author's statement of 31 December 2026: « Toute la
@@ -555,6 +602,27 @@ The report proposes 12 `language.csv`, 17 `language_origin.csv` and 9 `relation_
 « acteur » a lineage; which state of CSP the benchmark follows; κ-calculus or Kerby's combinators for the trains;
 Dennis–Van Horn, Miller or both for capabilities.
 
+### The calculi backbone
+
+A synthesis of the six reports. *Interpretation*: each edge below is cited in the report named, and the
+grouping is a proposal for the author, not a decision.
+
+| Calculus node | Families attached, and by which edge | Report |
+|---|---|---|
+| λ-calculus (Church 1936) | Lisp, by two edges: McCarthy's notation, then Scheme's semantics; ML, through ISWIM and LCF/ML | Lisp; ML |
+| Type theory: simply typed λ, System F, Martin-Löf, the calculus of constructions | ML; the provers (ALF and Agda, Coq and Lean); the pure layer as a point of comparison | ML |
+| Linear logic and its graded descendants | Clean, then Futhark, by uniqueness; Granule, by grades; linear logic programming | ML; logic |
+| Category theory: cartesian closed categories, κ, monads, Yoneda | Caml, through the categorical abstract machine; effects (Moggi); arrays as functions on an index (Dex, `eq:yoneda-tableau`) | ML; arrays |
+| Combinatory logic | J's hook and fork (McDonnell and Iverson); concatenative languages (von Thun, Kerby); the trains of layer 3 | arrays; concatenative |
+| Formal languages and automata | SNOBOL's patterns, the R-expressions of the manuscript; no trace of string rewriting | SNOBOL |
+| Resolution, Horn clauses, least fixed points | Prolog, Datalog; constraint and concurrent constraint programming | logic |
+| Process calculi and actors | CSP, the join calculus, the π-calculus, actors; Erlang, Pony, Go | concatenative and process |
+
+The families meet at four places: unification (logic and ML), the least fixed point (Datalog and the lattices
+of layer 3), linear logic (uniqueness, linear logic programming, layer 1), and combinatory logic (arrays and
+concatenative languages, both behind the trains). The Algol/C lineage, which the author left aside, is only
+listed in the concatenative and process report.
+
 ## Remaining actions
 
 - DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
@@ -571,6 +639,11 @@ Dennis–Van Horn, Miller or both for capabilities.
   `OLD/chantier/litterature-grise.org` can be deposited; they are the only leads left for the other 23 names.
 - DONE: the report on the four printed conversations is committed, with the author's agreement.
 - HUMAN ACTION REQUIRED: settle the reading of narrowing between this study and #356.
+- HUMAN ACTION REQUIRED: answer the questions of the six family reports, each in its last section; first, how
+  the calculus nodes are named in the data across families, and what « yon » means. No proposed row is
+  applied before.
+- HUMAN ACTION REQUIRED: say which family reports ask for a change to `spec/` (citation keys for McCarthy,
+  Kohlbecker, Futhark and Dex, the corpus argument on Futhark) and whether to make it; `spec/` is unchanged.
 - FUTURE (A-T5): code the comparators absent from the data under the citation rule.
 - FUTURE (A-G2): create `bench/` when the first benchmark is prepared.
 - HUMAN ACTION REQUIRED: A-P1, set aside until the study of copyright for assistant-prepared texts in #360
