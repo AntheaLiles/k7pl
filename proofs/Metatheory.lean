@@ -84,3 +84,4 @@ import Metatheory.ExpansionTransport
 import Metatheory.RigidStructure
 import Metatheory.PreparedReduction
 import Metatheory.PrefixCounts
+import Metatheory.HandshakeShapes

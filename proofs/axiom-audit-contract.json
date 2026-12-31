@@ -2711,6 +2711,24 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 7: an exposed first payload is bound, outside the initial name scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.roles_rigid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 7, local name roles and receiver shapes are invariant under rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.roles_encode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Boudol translations satisfy the active prefix roles with only source names in the outer scope"
     }
   ]
 }
