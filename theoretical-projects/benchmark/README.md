@@ -55,7 +55,7 @@ the specification or of Lean. #335 records the three senses (`wiki/research.md` 
 | [genealogy-annex-pilot-2026-12-27.md](genealogy-annex-pilot-2026-12-27.md) | « Annexe de généalogie de K7PL, version pilote restructurée » | 20,729 | The drafted annex, before the coding campaign |
 | [benchmark-preparation-resynthesis-2026-12-27.md](benchmark-preparation-resynthesis-2026-12-27.md) | « K7PL. Préparation du benchmark », a Word document converted to Markdown | 24,708 | Restart point: decisions as reported, data model, file inventory, 600 references |
 
-The research prepared on 31 December 2026 for the questions the author left open is in five further
+The research prepared on 31 December 2026 for the questions the author left open is in seven further
 files, listed in [their own section](#research-on-the-open-questions-31-december-2026).
 
 The notes were written in about this order: the card, the method synthesis, the register, the three
@@ -263,6 +263,8 @@ stays a proposal until then.
 | [declared-filiations-1-17-research-2026-12-31.md](declared-filiations-1-17-research-2026-12-31.md) | A-G1, A-G18: AWK to Joy |
 | [declared-filiations-18-33-research-2026-12-31.md](declared-filiations-18-33-research-2026-12-31.md) | A-G1, A-G17, A-G18: Kap to `sed` |
 | [identities-keys-families-research-2026-12-31.md](identities-keys-families-research-2026-12-31.md) | A-G17; A-T10 (set aside, kept for when it reopens); A-T5 and A-T8 |
+| [language-study-early-history-research-2026-12-31.md](language-study-early-history-research-2026-12-31.md) | A-G1, A-G18: the early working folder, August to September 2026 ([below](#history-of-the-language-study)) |
+| [language-study-later-history-research-2026-12-31.md](language-study-later-history-research-2026-12-31.md) | A-G1, A-G18: what became of it, October to December 2026 ([below](#history-of-the-language-study)) |
 
 Recommendations, in one line each:
 
@@ -285,7 +287,7 @@ Recommendations, in one line each:
 | A-G15 | An ordinal scale (two attributes per constituent): unknown stays unknown, not applicable is excluded | |
 | A-G16 | Into the register, where they already are; into the benchmark only where a statement with a discriminant exists | The normative status of those claims |
 | A-G17 | Eleven of the thirteen identities are stated with a reference that meets the citation rule or a versioned official manual (for example CLAIRE 3, openCypher 9, POSIX `sed`, Oz 3 as implemented by Mozart, TRAC T-64, the concurrent-constraint Janus). Tea and Verilisp cannot be fully established | Tea and Verilisp; the version of each column |
-| A-G18 | Of the 33 traits: 5 confirmed (Forsp, Fortran, Joy, Nim, and Soufflé with a correction on provenance), 20 corrected, 3 with a counterpart only in the wiki of #335 (Kap, REXX, Red), 5 without any counterpart found (Analytica, Logo, GCC RTL, Tea, Verilisp) | Each trait, name by name |
+| A-G18 | Of the 33 traits, read against today's heads: 5 confirmed (Forsp, Fortran, Joy, Nim, and Soufflé with a correction on provenance), 20 corrected, 3 with a counterpart only in the wiki of #335 (Kap, REXX, Red), 5 without any counterpart found (Analytica, Logo, GCC RTL, Tea, Verilisp). The [history](#history-of-the-language-study) adds a trace for 10 names | Each trait, name by name |
 | A-T5, A-T8 | Frame the benchmark by the type labels of Wikipedia's « List of programming languages by type » (revision 1393671698), as labels only: Wikipedia does not meet the citation rule. Ordering A, axis first: the current Lisp and ML frame, then memory management, system and concurrent languages, array languages, logic, constraint and dataflow, concatenative, text and scripting. Ordering B follows the filiations instead. The page has no label for durable execution or isolation, so axis 3 needs a facet of the study's own | The ordering |
 | A-T10 | All 66 keys are defined in `wiki/references.json` of #352 (65 on `main`, where `bancilhonRamakrishnan1986` is missing); all 45 DOIs resolve; 3 incomplete records are identified and 2 are not found (`EFFCOST`, `PCPR18AdjointLogic`) | Reopening the question |
 
@@ -311,6 +313,64 @@ Findings along the way. They are recorded only; nothing else changed.
   passage reads « La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de
   références » (line 364). Recorded for the author; `spec/` is unchanged.
 
+## History of the language study
+
+The author pointed to the project's early commits and to earlier conversations (« L'historique de l'étude
+des langage est à chercher dans les premiers commits du projet »). Two reports read the whole git history,
+read-only; a third read four conversations the author printed to PDF.
+
+Observed facts.
+
+- The study of languages began before the repository. Commit `93468086` (1 October 2026) deposited the
+  author's working folder of August and September 2026, with `docs/recherche/corpus.md` (8,236 lines,
+  « K7PL — le corpus, et ce qu'il permet de lire »), the method, the journal and the Org manuscript.
+- Commit `d84021fd` (6 October) took annex C out of `spec/`, and with it the passage on `stream-sed` and
+  `stream-awk` (`72ed0100:spec/Spec/AnnexeC.lean:36-40`). Commit `6f883465` (25 October) deleted the
+  corpus and the early folder; the only disposition recorded is `wiki/research.md:653-661` at that commit,
+  « It is abandoned as an instrument, with its reason traced ».
+- The research of the same morning read today's heads only, so it could not see these traces.
+  « Déclaration-seule » stays true of today's heads; it is not true of the history.
+
+Ten of the 33 names have a trace by name in that history. In most of them, the early lesson is not the
+mechanism the December declaration assumes.
+
+| Name | Early trace | What the early study took | Against the December hypothesis |
+|---|---|---|---|
+| AWK, `sed` | `72ed0100:spec/Spec/AnnexeC.lean:36-40`; `93468086:archives/manuscrit-org/K7_Sushi.org:7` | the utilities replaced by stream combinators on R-expressions, « un motif compilé en automate » | same trait; specification text until 6 October. `ed`: no trace |
+| Forsp | `93468086:docs/recherche/corpus.md:6880-6882`, sources of 7 August | the minimum of special forms; thunk and force as in CBPV | confirmed, now by a dated reading |
+| Elixir | `corpus.md:288` | a sibling language on the same machine as the way to change a syntax after adoption | a second, different lesson |
+| Dylan | `corpus.md:6220`, `8106` | a failed attempt to make Lisp readable | a contrast on notation |
+| Gambit Scheme | `corpus.md:8106` | the `six` alternative syntax of Gambit-C | a contrast on notation |
+| Fortran | `corpus.md:6072`, `8230` | ignored spaces as a notation hazard | a different lesson |
+| Prolog | `corpus.md:180` | the case convention separating constructors from variables | a lexical contrast |
+| REXX | `corpus.md:6345`, `6607-6621` | Winkler and Flatscher's notation rules for beginners | a different lesson, earlier than the wiki |
+| Red (through Rebol) | `corpus.md:5785`, `8212` | Rebol, « minuscule mais puissant », as a case of non-adoption | Rebol only; Red itself has no trace |
+
+The other 23 names have no trace in the history before the study itself, apart from concepts without the
+name (Simula's « semicoroutines », Soufflé's Datalog, Scala's capabilities) and Kap, named in the wiki of
+#335 since its rebase of 26 December. Nothing in the history lists the 33 names or gives their origin.
+The early folder names three objects that could have held it, none of them in the repository: the notes per
+language of the « témoin des cent langages » (`corpus.md:8214`), the ordered list of T-57 (`corpus.md:8226`)
+and a file `OLD/chantier/litterature-grise.org` (`corpus.md:29`).
+
+The four conversations the author printed on 31 December 2026 are « K7PL - Etat de l'Art » (211 pages,
+partial, 27 July to 2 August 2026), « K7PL - Spécification » (19 pages), « Théorie de l'information
+algorithmique et K7PL » (6 pages) and « Consolidation des peer-reviews en liste de tâches » (5 pages).
+SHA-256: `ca1bb92f108dc581d3458710246042271b7d7251c364adbd942a78db1d310ef7`,
+`28fc7f12b528287f5c75d792fdd022eafa2b74130c8b54c80f3c6ced64f1b0c8`,
+`f6946b756a9db05b0c50a3bf1e7583e554edd38e1b4b846a249c6caf7acd392e`,
+`8f25de6765024888a1d0071f1217a582bffd3144cdf11b11acfa4c3f695b4c33`. They are not committed, and the
+report on them stays outside the repository until the author decides whether their content can be published
+here. For the 33 names they add one trace: Nim, which the assistant added as an example.
+
+Proposals, for the author:
+
+- Give the ten names a status of their own, « historical trace », pinned to the commit that holds it, and
+  keep the early lesson apart from the declared mechanism.
+- Two readings disagree on narrowing: the filiation report reads K7PL's narrowing as a homonym of Curry's,
+  while [`theory-sources.md`](https://github.com/AntheaLiles/k7pl/blob/research/notation-and-theory-coverage/theoretical-projects/theory-sources.md)
+  of #356 proposes Antoy, Echahed and Hanus (1994) as its likely source.
+
 ## Remaining actions
 
 - DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
@@ -321,6 +381,12 @@ Findings along the way. They are recorded only; nothing else changed.
   A-G4 to A-G18, A-T5 and A-T8 ordering, A-T9), and decide the points left to the author alone in its table.
 - HUMAN ACTION REQUIRED (A-G18): once the traits are ratified, correct the data name by name, starting with
   the Janus relation; until then the data stays as it is.
+- HUMAN ACTION REQUIRED: say whether a trace in the deleted corpus, or in the annex removed from `spec/`,
+  counts as a trace for « déclaré sans trace », and whether the ten names take the status proposed.
+- HUMAN ACTION REQUIRED: identify the « témoin des cent langages », and say whether
+  `OLD/chantier/litterature-grise.org` can be deposited; they are the only leads left for the other 23 names.
+- HUMAN ACTION REQUIRED: say whether the report on the four printed conversations may be committed.
+- HUMAN ACTION REQUIRED: settle the reading of narrowing between this study and #356.
 - FUTURE (A-T5): code the comparators absent from the data under the citation rule.
 - FUTURE (A-G2): create `bench/` when the first benchmark is prepared.
 - HUMAN ACTION REQUIRED: A-P1, set aside until the study of copyright for assistant-prepared texts in #360
