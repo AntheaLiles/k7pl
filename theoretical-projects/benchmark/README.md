@@ -56,7 +56,8 @@ the specification or of Lean. #335 records the three senses (`wiki/research.md` 
 | [benchmark-preparation-resynthesis-2026-12-27.md](benchmark-preparation-resynthesis-2026-12-27.md) | « K7PL. Préparation du benchmark », a Word document converted to Markdown | 24,708 | Restart point: decisions as reported, data model, file inventory, 600 references |
 
 The research prepared on 31 December 2026 for the questions the author left open is in seven further
-files, listed in [their own section](#research-on-the-open-questions-31-december-2026).
+files, listed in [their own section](#research-on-the-open-questions-31-december-2026), with one more on the
+author's printed conversations.
 
 The notes were written in about this order: the card, the method synthesis, the register, the three
 genealogy notes, a coding campaign whose files are not in the archive, the data, the protocol, then the
@@ -265,6 +266,7 @@ stays a proposal until then.
 | [identities-keys-families-research-2026-12-31.md](identities-keys-families-research-2026-12-31.md) | A-G17; A-T10 (set aside, kept for when it reopens); A-T5 and A-T8 |
 | [language-study-early-history-research-2026-12-31.md](language-study-early-history-research-2026-12-31.md) | A-G1, A-G18: the early working folder, August to September 2026 ([below](#history-of-the-language-study)) |
 | [language-study-later-history-research-2026-12-31.md](language-study-later-history-research-2026-12-31.md) | A-G1, A-G18: what became of it, October to December 2026 ([below](#history-of-the-language-study)) |
+| [author-conversations-research-2026-12-31.md](author-conversations-research-2026-12-31.md) | A-G1, A-G18: four conversations of July and August 2026, printed by the author ([below](#history-of-the-language-study)) |
 
 Recommendations, in one line each:
 
@@ -359,9 +361,10 @@ algorithmique et K7PL » (6 pages) and « Consolidation des peer-reviews en list
 SHA-256: `ca1bb92f108dc581d3458710246042271b7d7251c364adbd942a78db1d310ef7`,
 `28fc7f12b528287f5c75d792fdd022eafa2b74130c8b54c80f3c6ced64f1b0c8`,
 `f6946b756a9db05b0c50a3bf1e7583e554edd38e1b4b846a249c6caf7acd392e`,
-`8f25de6765024888a1d0071f1217a582bffd3144cdf11b11acfa4c3f695b4c33`. They are not committed, and the
-report on them stays outside the repository until the author decides whether their content can be published
-here. For the 33 names they add one trace: Nim, which the assistant added as an example.
+`8f25de6765024888a1d0071f1217a582bffd3144cdf11b11acfa4c3f695b4c33`. The PDFs are not committed; the
+[report on them](author-conversations-research-2026-12-31.md) is, with the author's agreement
+(« Oui, verse le rapport »). For the 33 names they add one trace: Nim, which the assistant added as an
+example.
 
 Proposals, for the author:
 
@@ -385,7 +388,7 @@ Proposals, for the author:
   counts as a trace for « déclaré sans trace », and whether the ten names take the status proposed.
 - HUMAN ACTION REQUIRED: identify the « témoin des cent langages », and say whether
   `OLD/chantier/litterature-grise.org` can be deposited; they are the only leads left for the other 23 names.
-- HUMAN ACTION REQUIRED: say whether the report on the four printed conversations may be committed.
+- DONE: the report on the four printed conversations is committed, with the author's agreement.
 - HUMAN ACTION REQUIRED: settle the reading of narrowing between this study and #356.
 - FUTURE (A-T5): code the comparators absent from the data under the citation rule.
 - FUTURE (A-G2): create `bench/` when the first benchmark is prepared.
