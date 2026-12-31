@@ -51,7 +51,7 @@ theorem private_fresh (t : Proc N) : ¬ Free none (rename some t) := by
   obtain ⟨_,e,_⟩ := free_origin _ _ _ h
   cases e
 
-private theorem swap_inj : Function.Injective (swap (N := N)) := by
+theorem swap_inj : Function.Injective (swap (N := N)) := by
   intro a b h
   have inv (v : Option (Option N)) : swap (swap v) = v := by
     rcases v with _ | (_ | v) <;> rfl

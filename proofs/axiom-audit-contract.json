@@ -2693,6 +2693,24 @@
         "Quot.sound"
       ],
       "role": "First target move on classes now requires only source-prefix recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.count_rigid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Observation 1: exposed prefix multiplicities of a fixed name survive rigid laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.bound_payload",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 7: an exposed first payload is bound, outside the initial name scope"
     }
   ]
 }
