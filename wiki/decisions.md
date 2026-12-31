@@ -869,7 +869,10 @@ contradiction to state, not to resolve in silence.
   - the examples rewritten once PR 356 decides the notation of layer 1;
   - dossier 3 after the phase 3 comparisons of PR 356, dossier 4 with
     its Datalog trade-offs;
-  - Q-FRM-104 and Q-FRM-105 moved to dossier 3.
+  - Q-FRM-104 and Q-FRM-105 moved to dossier 3;
+  - added on 2026-12-31, from notes the author shared that day: a dossier
+    on macros, phases and DSLs, a dossier on diagnostics and the dialogue
+    with tools, and the three senses of « lemme ».
 - **Statement of 2026-11-14: n-ary logic, layer 3, layer 1, and when
   the specification is written.** Recorded verbatim in
   [questions](questions.md) as VOC-2026-11-14-009 to -013. In short:

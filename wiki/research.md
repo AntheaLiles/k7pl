@@ -2783,6 +2783,50 @@ Proposals.
 - **`declassify`** stays with resources once grades are written. PR 356
   lists information flow among the areas to inventory, and PR 350 models
   trace noninterference (TLA11).
+- **A dossier on macros, phases and DSLs.** Added on 2026-12-31 from the
+  bootstrap evaluation that the author shared that day. That note, dated
+  26 December 2026, is not in the repository. Its first question asks
+  whether K7PL can host DSLs the way Racket hosts languages with
+  `#lang`, without denaturing the project. It answers yes under five
+  conditions, which are its proposal, not a decision:
+  1. the expansion produces kernel code that the ordinary checker
+     verifies, with no side semantics;
+  2. the DSL declares its grades, effects and layer at its interface, as
+     a macro does;
+  3. graded hygiene holds; it is a conjecture today, so graded DSLs stay
+     under an explicit reservation;
+  4. each language comes with its editor information and documentation
+     when it is defined;
+  5. composing DSLs is treated as a question of its own, not assumed
+     free.
+
+  Observed in the specification at `36e0db34` (head of PR 352): chapter 6
+  numbers the compilation steps (`ConfigAnalysis` 1.5, `CodeGen` 7) and
+  also tells the pipeline as a story (Phase 0 desugaring, then macro
+  expansion as « phase 1 dans ce récit »). Chapter 5 sets the target
+  $\varepsilon_{\mathrm{exp}} = \mathbf{1}$ for the effect of an
+  expansion and states that it needs a lemma on confinement. The note
+  reported both points as inconsistencies at its date; whether they
+  remain is checked when the dossier opens. The words of this dossier
+  (the form that names a language, the declared interface of a DSL,
+  phase markers) depend on chapter 5, which sets reader macros aside
+  (`spec/Spec/C5.lean`). Open it after dossier 4: one of the three
+  interfaces PR 356 compares for Datalog embeds rules in the language,
+  which is already a question about a hosted language.
+- **A dossier on diagnostics and the dialogue with tools.** Added on
+  2026-12-31 from a note on tool design that the author shared that day
+  (not in the repository; written by another assistant, so its figures
+  and named projects are unchecked). It proposes structured diagnostics
+  with causal context, severity levels (error, note, remark, warning)
+  and a typed interface between the compiler, the language server and
+  the solver. Observed in the repository: the K readers and the Lean
+  reader emit stable codes (`ERR-TOP-*`, `ERR-DLM-*` and others, in
+  `lexicon/syntax/codes.k` and `K7pl.Frontend.LayeredText`), and chapter 6
+  describes what the solver returns (`C6/WhatTheSolverReturns.lean`).
+  What remains to choose with the author is the vocabulary: the words of
+  severity, the shape of a diagnostic and of a solver verdict, and which
+  codes are part of the language. Each claim of the note is sourced
+  before it enters a card.
 
 ### Points put back
 
@@ -2808,6 +2852,19 @@ Proposals.
   the Lean reader of PR 350) rather than a transcription of the rule.
 - A word does not carry a proof status: the word of a construct whose
   guarantee is a transfer in PR 357 says nothing of that guarantee.
+- **Three senses of « lemme ».** Added on 2026-12-31. The project uses
+  the word in three senses, and the benchmark preparation adds the
+  third:
+  - a *lexical lemma* is the citation form of a K7PL word, chosen in the
+    lemma lots of this PR (for instance `case`);
+  - a *specification or Lean lemma* is an auxiliary statement with a
+    proof, in `spec/` or in Lean;
+  - a *constituent lemma* of the benchmark is one of its 80 properties,
+    each tied to statements of the specification and carrying a
+    discriminant.
+
+  In this PR, « lemma » alone means the lexical lemma. Where another
+  sense could be read, the text names it.
 
 ### Order
 
@@ -2818,7 +2875,9 @@ Proposals.
 3. PR 352 merged; chapter 1's table read again.
 4. Phase 3 of PR 356 on End, sharing and drainage; then dossier 3.
 5. The Datalog trade-offs of PR 356; then dossier 4.
-6. The global lot, glyphs and the writing of the specification, as
+6. The dossier on macros, phases and DSLs; the dossier on diagnostics,
+   which depends on no other and can move earlier.
+7. The global lot, glyphs and the writing of the specification, as
    decided (VOC-2026-10-26-002, VOC-2026-11-03-018,
    VOC-2026-11-14-013).
 
