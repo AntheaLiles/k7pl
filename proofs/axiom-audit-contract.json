@@ -2382,6 +2382,28 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.collected_inert",
       "axioms": [],
       "role": "Inert reduction iff an isolated pair is exposed with a shared residual under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.async_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Async syntax is invariant under target structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.async_step",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Asynchronous target steps preserve the asynchronous grammar"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.plain_form",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4: a residual is congruent to a plain term under restrictions"
     }
   ]
 }
