@@ -115,14 +115,18 @@ La définition 5 teste la fraîcheur dans le voisin et dans la continuation apr�
 Prise seule, cette condition admet $`(\nu v)(\overline v v\mid v(z).0)` avec un voisin nul.
 La continuation ignore la valeur reçue. Le nom privé disparaît après la communication.
 Lean vérifie que ce terme se réduit à zéro, mais qu'aucun pas inerte local ne peut en partir.
-Ce contrôle ne dit pas si la traduction peut produire un tel terme.
+Ce processus fermé ne termine aucun chemin fini issu d'une traduction, même à congruence près.
+En effet, depuis toute classe atteinte, des pas inertes permettent de rejoindre une classe traduite.
+En l'absence de pas inerte, la classe atteinte est donc déjà celle d'une traduction.
+Toute réduction qui en part admet alors deux échanges privés à sa suite, alors que zéro n'en admet aucun.
+Ce contrôle local laisse ouverte la présence du processus comme sous-terme.
 
-Sur un chemin fini, cette permutation n'augmente pas la longueur.
-Après le premier pas issu d'une traduction, le lemme 8 et l'observation 4 demandent un pas source
-dont la traduction se rejoint par des pas inertes.
+Sur un chemin fini, permuter un pas inerte avec les réductions suivantes n'allonge pas le chemin restant.
+Pour tout premier pas issu d'une traduction, Lean retrouve un pas source (lemme 8 et observation 4).
+Deux pas inertes permettent alors d'atteindre exactement la traduction du résultat source.
 L'induction du théorème 1 porte alors sur la longueur restante, chaque pas inerte étant une réduction.
 Sur un chemin infini, le corollaire 3 permet de recommencer après chaque pas source.
-On obtient ainsi la réflexion de la divergence du théorème 2 sous les hypothèses indiquées.
+Toute divergence de la traduction implique ainsi une divergence du processus source (théorème 2).
 Les classes sont construites en Lean. Un chemin infini se relève depuis tout représentant initial.
 À longueur nulle, deux représentants de la même classe peuvent différer par congruence.
 Ce changement de représentant ne compte pour aucune communication.
@@ -143,8 +147,10 @@ Cette propriété ne couvre pas toutes les congruences. Ajouter un parallèle av
 Après tout premier pas de la traduction, deux échanges privés peuvent livrer la valeur.
 Le nom auxiliaire distingue l'attente de l'émetteur de l'entrée du récepteur.
 Il n'apparaît libre ni dans le reste du processus ni dans les continuations avant substitution.
-Ce résultat porte sur la cible. Le lemme 7 demande encore de retrouver un contexte source commun.
-Une fois ce contexte et les préfixes source identifiés, le lemme 8 relie la livraison au pas source.
+La transcription du lemme 7 sépare les noms issus de la source des noms auxiliaires.
+Elle associe chaque offre à son attente privée, puis rétablit les restrictions de la traduction.
+Elle retrouve les deux occurrences de préfixes dans un contexte source commun, même si des offres sont identiques.
+Le reste du processus cible correspond à la traduction du voisin dans ce contexte.
 
 Le lemme 9 compare un échange privé et une communication possible depuis le même processus asynchrone.
 La transcription écarte les dépliages et repliages de la comparaison entre les deux présentations.
@@ -165,8 +171,9 @@ Sur des canaux distincts, un pas de chaque côté mène au même processus.
 Tout représentant d'une classe atteignable depuis une traduction reste asynchrone.
 Exiger cette propriété au départ des échanges privés conserve donc tous leurs chemins depuis ces classes.
 La relation de réduction cible reste inchangée.
-La correspondance à congruence finale près et la réflexion de la divergence et du succès restent conditionnelles.
-Dans cette transcription, le lemme 7 doit encore restituer le contexte source et ses deux préfixes.
+Pour la traduction de Boudol ainsi transcrite, Lean établit la correspondance sur les classes (théorème 1).
+Sur les représentants, le résultat final peut différer par congruence structurelle.
+La possibilité de réussir coïncide à la source et à la cible, y compris sans réduction (théorème 3).
 
 _Identité du terme et congruence finale._ Le paragraphe 4.3 de van Glabbeek retient l'identité à la cible.
 Le contrôle suivant concerne la transcription locale. Posons $`P=\overline a a.0`.
@@ -612,7 +619,13 @@ Si le second terme d'une paire reliée diverge, le premier doit pouvoir diverger
 Cette exigence porte alors aussi sur $`R_T`. Elle dépasse celle qui compare seulement un terme
 à sa traduction. Pour K7PL, le signal de succès et le traitement des pas administratifs restent à définir.
 
-Leur figure 1 montre la différence. À la source, $`s_1` peut boucler ou atteindre $`s_2`, terminal.
+Pour la traduction de Boudol, Lean établit la correspondance faible avec la congruence structurelle à la cible.
+Sur les classes de congruence, la relation cible est l'égalité.
+Sur les représentants, le préordre mixte respecte la possibilité de réussir et reflète la divergence.
+Ce résultat concerne les réductions du calcul sans somme. La simulation de K7PL reste à établir.
+
+La figure 1 de Peters et van Glabbeek montre la différence.
+À la source, $`s_1` peut boucler ou atteindre $`s_2`, terminal.
 La traduction envoie $`s_i` sur $`t_i`. À la cible, $`t_1` mène à $`t_3` qui boucle, et $`t_2` est terminal.
 Le préordre cible ajoute à l'identité la paire $`(t_2,t_3)`.
 

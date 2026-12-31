@@ -105,13 +105,15 @@ The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a 
 [Lemma 5](../proofs/Metatheory/PreparedReduction.lean) moves replication expansions to the front.
 [Lemma 6](../proofs/Metatheory/ReplicationReflection.lean) reflects forward replication expansions.
 [Two private moves](../proofs/Metatheory/PrefixDelivery.lean) can complete any initial target communication.
-[First-step recovery](../proofs/Metatheory/FirstCommunication.lean) still requires the source context of Lemma 7.
+[Lemma 7](../proofs/Metatheory/SourceRecognition.lean) recovers both prefixes in one source context.
 [Lemma 9](../proofs/Metatheory/PlainPeak.lean) now has two normalised presentations for asynchronous terms.
 [Observation 1](../proofs/Metatheory/ScopeMatching.lean) matches live scopes bijectively and fixes the outer names.
 [Private commutation](../proofs/Metatheory/PrivateCommutation.lean) holds for the scoped pair and yields Corollaries 1–3.
 [Class paths](../proofs/Metatheory/AsyncPaths.lean) preserve asynchrony without discarding target transitions.
-Recover the common source context of Lemma 7. [Sending the subject itself](../proofs/Metatheory/PrivateFreshness.lean) separates the local rule from the freshness test alone.
-Soundness on classes, reverse success and divergence reflection remain conditional.
+[Sending the subject itself](../proofs/Metatheory/PrivateFreshness.lean) separates the local rule from the freshness test alone.
+[The closed control](../proofs/Metatheory/ReachabilityBoundary.lean) cannot be a whole derivative. Subterms remain open.
+[Theorems 1–3](../proofs/Metatheory/ReferencePaths.lean) give class completion, success equivalence and divergence reflection.
+[Weak correspondence](../proofs/Metatheory/ReferenceCorrespondence.lean) uses final congruence on representatives.
 [Literal completion](calculi-specification-evidence.md#literal-completion-and-final-congruence)
 fails for the local representatives. Both contracts remain under study for K7PL.
 
