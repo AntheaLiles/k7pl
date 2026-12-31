@@ -267,6 +267,7 @@ stays a proposal until then.
 | [language-study-early-history-research-2026-12-31.md](language-study-early-history-research-2026-12-31.md) | A-G1, A-G18: the early working folder, August to September 2026 ([below](#history-of-the-language-study)) |
 | [language-study-later-history-research-2026-12-31.md](language-study-later-history-research-2026-12-31.md) | A-G1, A-G18: what became of it, October to December 2026 ([below](#history-of-the-language-study)) |
 | [author-conversations-research-2026-12-31.md](author-conversations-research-2026-12-31.md) | A-G1, A-G18: four conversations of July and August 2026, printed by the author ([below](#history-of-the-language-study)) |
+| [language-family-snobol-research-2026-12-31.md](language-family-snobol-research-2026-12-31.md) | The SNOBOL family and the string-pattern lineage ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 
 Recommendations, in one line each:
 
@@ -373,6 +374,49 @@ Proposals, for the author:
 - Two readings disagree on narrowing: the filiation report reads K7PL's narrowing as a homonym of Curry's,
   while [`theory-sources.md`](https://github.com/AntheaLiles/k7pl/blob/research/notation-and-theory-coverage/theoretical-projects/theory-sources.md)
   of #356 proposes Antoy, Echahed and Hanus (1994) as its likely source.
+
+## Genealogy by family, anchored in the calculi
+
+The author asked for the study to be deepened to every language the project studied, and for the genealogy to
+be traced from the foundations of the calculi (« il est tout a fait possible de tracer la généalogie ne
+serait-ce qu'au regard de la fondation des calculi »), except the Algol/C lineage, which was not explored in
+depth. Six read-only reports cover the families. Each gives the calculus anchor, a dated family tree, every
+trace of the study in the history, notes and conversations, and proposed rows for the genealogy data. The
+proposed rows are not written into `genealogy-data/`: they wait for the author's choices.
+
+### SNOBOL and the string-pattern lineage
+
+[Report](language-family-snobol-research-2026-12-31.md). The author's statement of 31 December 2026: « Toute la
+filliation SNOBOL est à inclure aussi car elle fonde l'ambition initiale de la couche 3 ».
+
+Observed facts.
+
+- In the Org manuscript (`93468086`), couche 3 holds « les deux automates de couche 3 — l'un pour le filtrage,
+  l'autre pour le calcul » (`archives/manuscrit-org/chapitres/c4-automates.org:19`). The filtering automaton is
+  the R-expression, which unifies « le filtrage structurel, PCRE, PEG et les grammaires » (`:21`). Main still
+  places it in couche 3 (`spec/Spec/C4/LocalScale.lean:25-26`).
+- SNOBOL itself is named in none of the Org manuscript, the early or current specification, #352, or the four
+  conversations. Its traces are the corpus of August–September 2026, for syntax lessons from Griswold
+  (`93468086:docs/recherche/corpus.md:370-404`), the wiki of #335 from 26 October 2026, for SNOBOL4 string
+  literals (an option not kept), and the notes of 27 December.
+- No trace in the history anchors the family in string rewriting (Post, Thue, Markov). K7PL anchors it in
+  formal languages and automata (Chomsky, Rabin–Scott, Brzozowski, PEG, visibly pushdown languages, the
+  ρ-calculus of #352).
+
+Discrepancies, for the author:
+
+- The data gives SNOBOL's layer as « C2 lecture, R-expressions » (`genealogy-data/relation_k7pl.csv:2`), while the
+  manuscript and the specification put R-expressions in couche 3.
+- On 12 November 2026 the author gave couche 3 the array lineage: « La couche 3 utilise uniquement des opérateurs
+  sur la stack issue des travaux historiques CBQN, Uiua, KAP, J, FIXAPL, etc. » (VOC-2026-11-12-016,
+  `wiki/questions.md:7596` on #335). The statement of 31 December gives it the SNOBOL lineage.
+- Data rows: SNOBOL is dated 1962 but cites the 1971 SNOBOL4 book; `sed` is three nodes; AWK and ed/sed are
+  still « aucune trace » against the Sushi annex; the corpus gives a Griswold 1974 DOI that OpenAlex does not
+  confirm.
+
+The report proposes 11 `language.csv`, 10 `language_origin.csv` and 5 `relation_k7pl.csv` rows, with two new
+relation types. It asks the author which state « l'ambition initiale » refers to, and what K7PL takes from
+SNOBOL: first-class patterns, backtracking as a costed class, failure as control, or the syntax lessons.
 
 ## Remaining actions
 
