@@ -25,6 +25,7 @@ Licenses used
 | `CC-BY-4.0`     | Creative Commons Attribution 4.0 International | `LICENSES/CC-BY-4.0.txt`   |
 | `CC0-1.0`       | Creative Commons Zero v1.0 Universal           | `LICENSES/CC0-1.0.txt`     |
 | `Apache-2.0`    | Apache License 2.0                             | `LICENSES/Apache-2.0.txt`  |
+| `etalab-2.0`    | Licence Ouverte / Open Licence 2.0 (Etalab)    | `LICENSES/etalab-2.0.txt`  |
 
 Policy
 ------
@@ -56,6 +57,16 @@ Policy
   some generated artifacts. The aim is to allow their reuse without imposing
   the software copyleft or an attribution requirement, where the project's
   rights allow it.
+
+- **Datasets and databases → Licence Ouverte / Open Licence 2.0**
+  (SPDX: `etalab-2.0`)
+
+  The author's answer of 31 December 2026 (question A-P2 of
+  `theoretical-projects/benchmark/README.md`). It applies so far to
+  `theoretical-projects/benchmark/genealogy-data/`, through `REUSE.toml`.
+  Like CC-BY-4.0, the licence requires attribution, and its text declares it
+  compatible with CC-BY. The bibliographic data stays under `CC0-1.0` until
+  the author decides otherwise.
 
 This classification follows the **functional nature of the work**, not its file
 extension: a script remains software, a document remains documentary content

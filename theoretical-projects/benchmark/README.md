@@ -24,7 +24,9 @@ Observed facts.
   `spec/` changed.
 - Most work files the notes cite are not in the archive: the SQLite base the notes call the source of
   truth, the register of the 414 assertions, the file of 234 anchors, the coding lots and their report,
-  and three protocol drafts. Claims that rest on them cannot be checked here.
+  and three protocol drafts. Claims that rest on them cannot be checked here. The author answered on
+  31 December 2026 that these files were a misunderstanding of the assistant, and that the file format
+  does not matter (A-P3).
 - Source files, SHA-256: `k7pl-genealogie.xlsx` `61f8998daf8d6576ed82312fb489dde2dc1c75c1aac0f45603f34bb4b7fdcca0`;
   `k7pl-performance-preparation-benchmark.docx` `44a30ffa305be955d722f9d6c722089fe931f03f032e2ea33e7f01ef70ba4497`.
   Neither binary is committed.
@@ -90,8 +92,9 @@ Observed on the data:
 - `relation_k7pl.csv` names 18 entries that are not languages of `language.csv` (annotated names, or
   mechanisms); it is not a join.
 
-The CSV files were exported once from the workbook with Python's `openpyxl` (values, not formulas) and
-`csv` modules. The workbook is not committed because it adds only derived views; the resynthesis itself
+The CSV files are under the Licence Ouverte / Open Licence 2.0 (`etalab-2.0`), through `REUSE.toml`, as
+the author asked (A-P2); [`LICENSE.md`](../../LICENSE.md) records the policy. They were exported once
+from the workbook with Python's `openpyxl` (values, not formulas) and `csv` modules. The workbook is not committed because it adds only derived views; the resynthesis itself
 calls the spreadsheet unfit as the reference base.
 
 ## What the notes propose
@@ -144,7 +147,8 @@ These are the notes' proposals, summarised. They are not findings of this study.
 
 ## Questions for the author
 
-None is answered here. Where the protocol recommends an option, the recommendation is the assistant's.
+Where the protocol recommends an option, the recommendation is the assistant's. The author answered A-P1 to
+A-P3 on 31 December 2026 ([their answers](#answers-of-the-author-31-december-2026)); the others are open.
 
 Method:
 
@@ -207,10 +211,24 @@ Publication and data:
 | A-P2 | Licence of the data | CC-BY-4.0, as `theoretical-projects/` today / CC0-1.0, as the bibliographic data |
 | A-P3 | The missing work files (SQLite base, assertion register, anchors, coding lots) | add them / record their absence |
 
+## Answers of the author, 31 December 2026
+
+The author answered the three publication questions in the arbitration questionnaire on 31 December 2026.
+Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+(VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| A-P1 | Set aside for now. | Nothing. The records, the data and their copyright line stay as they are. The author asked, under D-P2 of #362, for a study of copyright for assistant-prepared texts; it is in #360. |
+| A-P2 | Other: « Dataset and databases should be ETALAB licence. » | Applied to the 21 CSV files of [`genealogy-data/`](genealogy-data/): `REUSE.toml` declares them `etalab-2.0`, `LICENSES/etalab-2.0.txt` holds the text, and [`LICENSE.md`](../../LICENSE.md) and the root `README.md` list the licence. Interpretation, not confirmed: the answer may also cover other datasets of the repository, such as the bibliographic data under `CC0-1.0`; they are unchanged. |
+| A-P3 | Other: « Was a misunderstanding from the AI Agent. The file format don't matter to me, it could be csv, json, yaml, event an xml based format as long as the goal is reached. » | Recorded. No SQLite base or other work file is expected. The CSV tables stay the data of record, checked by `scripts/check_genealogy_data.py`. |
+
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: A-P1 to A-P3 before this PR leaves draft; then the method questions, before the
-  discriminants and thresholds.
+- DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
+  `reuse download`.
+- HUMAN ACTION REQUIRED: A-P1, set aside until the study of copyright for assistant-prepared texts in #360
+  is reviewed; then the method questions, before the discriminants and thresholds.
 - FUTURE: re-extract the assertions and the anchors at the head of #352 that is merged, with anchors by
   label rather than by line.
 - FUTURE: no measure can be taken before K7PL has an executable fragment; the protocol's pilot needs one.

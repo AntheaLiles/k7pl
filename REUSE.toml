@@ -85,6 +85,14 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Cyprien PIERRE"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Datasets and databases: Etalab Open Licence 2.0, the author's answer A-P2
+# of 31 December 2026 (theoretical-projects/benchmark/README.md).
+[[annotations]]
+path = "theoretical-projects/benchmark/genealogy-data/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Cyprien PIERRE"
+SPDX-License-Identifier = "etalab-2.0"
+
 # Ancien outillage Org : le code reste du logiciel.
 [[annotations]]
 path = "docs/archives/outillage-org/**"

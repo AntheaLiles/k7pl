@@ -121,6 +121,8 @@ and the known limits of the build chain.
 - Libraries written in K7PL: [CeCILL-C](LICENSES/CECILL-C.txt)
 - Specifications and documentation: [CC-BY-4.0](LICENSES/CC-BY-4.0.txt)
 - Infrastructure and configuration: [CC0-1.0](LICENSES/CC0-1.0.txt)
+- Datasets and databases: [Licence Ouverte 2.0 (Etalab)](LICENSES/etalab-2.0.txt), so far the genealogy
+  data of `theoretical-projects/benchmark/genealogy-data/`
 - Three proof-visualization files: [Apache-2.0](LICENSES/Apache-2.0.txt) —
   `tools/SpecExt/ProofVisualization.lean`, `scripts/ci/build_proof_visualizations.py` and
   `scripts/ci/test_build_proof_visualizations.py`
