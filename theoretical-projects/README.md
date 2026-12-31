@@ -35,6 +35,18 @@ checked model is not a proof of correspondence with the
 complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
+## usability
+
+`usability/` keeps the notes of 2026-12-27 that frame an
+evaluation of K7PL's usability with people, shared by the
+author on 2026-12-31: a work stream card and a framing
+synthesis (surfaces that can be evaluated now, a matrix of
+configurations, training as a variable, a gated sequence). It
+sets each proposal against the questionnaire of the lexical
+work, which records one respondent's preferences, not a
+measure. Nothing is measured, and the questions (F-ARB-01 to
+F-ARB-16, F-P1, F-P2) are open.
+
 
 ## K7PL TLA+ work programme
 
