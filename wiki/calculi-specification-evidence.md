@@ -1426,8 +1426,25 @@ congruence, even when the derivation unfolds replication. The scoped proofs belo
 * [Lemma 9](../proofs/Metatheory/PrivateOverlap.lean). In one parallel tree,
   [occurrence selection](../proofs/Metatheory/ParallelOccurrences.lean) keeps positions even
   for identical prefixes. Freshness makes a competing choice on the private subject unique.
-  Distinct subjects yield a common residual and a square. `commute_shared` still requires a
-  shared presentation across arbitrary structural derivations, including replication folds.
+  Distinct subjects yield a common residual and a square.
+  [Replication](../proofs/Metatheory/RigidPeak.lean) can be removed from the conversion between
+  the two redex presentations of an asynchronous process. The processes may still contain replications.
+  [Normalisation](../proofs/Metatheory/PlainPeak.lean) yields two plain bodies under live restrictions.
+  The private side retains its binder with a weakened neighbour. Both endpoints are preserved up to congruence.
+* [Observation 1 and Lemma 9](../proofs/Metatheory/ParallelMatching.lean).
+  `ScopeMatching` is a local premise about names and components. Its injection must also transport
+  the surrounding restrictions uniformly for every body. The paper uses named binders.
+  The scoped formulation still needs a proof. Under this premise, `Match.select` transports both
+  occurrences with the remaining components, and `outcome_of_matching` gives congruent derivatives
+  or a joining square. The latter theorem requires an asynchronous starting process.
+  It does not discharge `commute_shared` on arbitrary raw terms.
+* [Asynchronous class paths](../proofs/Metatheory/AsyncPaths.lean). `reachable_async` holds
+  for every class reachable from an encoding. `restrict_private` gives the same private paths
+  from any asynchronous class. The auxiliary relation tests this property at the start of
+  a private step. Neither the target step relation nor the quantification over target paths changes.
+  `paths_of_matching` uses `Recognition` and `ScopeMatching`. These are still premises.
+  With them the class argument yields completion up to congruence, divergence reflection and
+  reachable success equivalence on representatives. None supplies literal completion.
 
 [Path lifting](../proofs/Metatheory/ProcessPaths.lean) distinguishes a class from its representatives.
 A zero-step class path can relate distinct congruent terms. A nonempty path can absorb the final
@@ -1927,7 +1944,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
-| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Recover the source context and present competing steps together. Justify the comparison on representatives |
+| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Recover the source context and prove scoped matching. Asynchronous closure holds on classes. Justify the comparison on representatives |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |

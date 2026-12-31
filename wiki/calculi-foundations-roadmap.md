@@ -106,7 +106,10 @@ The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a 
 [Lemma 6](../proofs/Metatheory/ReplicationReflection.lean) reflects forward replication expansions.
 [Two private moves](../proofs/Metatheory/PrefixDelivery.lean) can complete any initial target communication.
 [First-step recovery](../proofs/Metatheory/FirstCommunication.lean) still requires the source context of Lemma 7.
-[Lemma 9](../proofs/Metatheory/PrivateOverlap.lean) still requires a shared presentation.
+[Lemma 9](../proofs/Metatheory/PlainPeak.lean) now has two normalised presentations for asynchronous terms.
+[Matching occurrences](../proofs/Metatheory/ParallelMatching.lean) gives both outcomes under scoped matching.
+[Class paths](../proofs/Metatheory/AsyncPaths.lean) preserve asynchrony without discarding target transitions.
+Prove the scoped form of Observation 1 and recover the common source context of Lemma 7.
 Soundness on classes, reverse success and divergence reflection remain conditional.
 [Literal completion](calculi-specification-evidence.md#literal-completion-and-final-congruence)
 fails for the local representatives. Both contracts remain under study for K7PL.

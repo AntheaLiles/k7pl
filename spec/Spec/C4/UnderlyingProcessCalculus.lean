@@ -139,10 +139,22 @@ Il n'apparaît libre ni dans le reste du processus ni dans les continuations ava
 Ce résultat porte sur la cible. Le lemme 7 demande encore de retrouver un contexte source commun.
 Une fois ce contexte et les préfixes source identifiés, le lemme 8 relie la livraison au pas source.
 
-Pour le lemme 9, considérons les deux communications dans un même arbre de compositions parallèles.
-Sur le canal privé, les deux choix coïncident. Sur des canaux distincts, ils laissent le même résidu.
-Il reste à obtenir cette présentation commune à partir de deux dérivations arbitraires.
-La réflexion de la divergence et celle du succès restent conditionnelles.
+Le lemme 9 compare un échange privé et une communication possible depuis le même processus asynchrone.
+La transcription écarte les dépliages et repliages de la comparaison entre les deux présentations.
+Elle rassemble les restrictions de chaque côté en gardant le canal privé hors de portée du voisin.
+Les deux présentations peuvent encore différer par l'ordre des restrictions et des composantes parallèles.
+
+Il reste à établir la version de l'observation 1 adaptée à cette représentation des noms.
+Le renommage recherché préserve les portées et fait correspondre les composantes avec leur multiplicité.
+Sous cette hypothèse, Lean transporte les deux choix dans un même arbre de compositions parallèles.
+Sur le canal privé, les résultats sont congruents.
+Sur des canaux distincts, un pas de chaque côté mène au même processus.
+
+Tout représentant d'une classe atteignable depuis une traduction reste asynchrone.
+Exiger cette propriété au départ des échanges privés conserve donc tous leurs chemins depuis ces classes.
+La relation de réduction cible reste inchangée.
+La reconnaissance du contexte source et le renommage des portées restent à démontrer.
+La correspondance à congruence finale près et la réflexion de la divergence et du succès en dépendent.
 
 _Identité du terme et congruence finale._ Le paragraphe 4.3 de van Glabbeek retient l'identité à la cible.
 Le contrôle suivant concerne la transcription locale. Posons $`P=\overline a a.0`.
