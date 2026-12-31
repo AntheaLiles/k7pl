@@ -2752,6 +2752,23 @@
         "Quot.sound"
       ],
       "role": "Recover receiver and private wait shapes with their freshness constraints, before source reconstruction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rebind_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Isolate an internal name below other restrictions when its lifted slot is fresh"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Complete any first target step by two private moves in a shared target context, without source recognition"
     }
   ]
 }

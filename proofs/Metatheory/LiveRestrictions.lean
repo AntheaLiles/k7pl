@@ -67,7 +67,7 @@ theorem inner_embed (d : Restrictions M N) (b : N) : d.inner.embed b = some (d.e
   | empty => rfl
   | bind _ ih => exact ih (some b)
 
-private theorem from_inside (d : Restrictions M N)
+theorem from_inside (d : Restrictions M N)
     (P : ∀ {A : Type}, Restrictions A N → Prop) (base : P .empty)
     (add : ∀ {A : Type} (e : Restrictions A N), P e → P e.inner) : P d := by
   induction d with
