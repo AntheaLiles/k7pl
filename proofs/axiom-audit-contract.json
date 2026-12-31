@@ -2631,6 +2631,16 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
       "axioms": [],
       "role": "Van Glabbeek Lemma 5: factor target congruence into expansions, rigid laws and folds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.congr",
+      "axioms": [],
+      "role": "Every rigid rearrangement is a target congruence without using replication expansion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.outside",
+      "axioms": [],
+      "role": "Move a parallel component through a restriction stack without replication unfolding"
     }
   ]
 }
