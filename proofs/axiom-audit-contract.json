@@ -3017,6 +3017,44 @@
         "Quot.sound"
       ],
       "role": "Every live binder receives a genuine distinct name that preserves the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.vacuous_scope",
+      "axioms": [],
+      "role": "Vacuous binders can defeat the injection despite rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_injective",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Renaming along an injection reflects exact equality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.reflect_some",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Reflect parallel matching across weakening, including an empty outer scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_bijection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Observation 1 on scoped terms with a bijection of live names fixing the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Establish the scoped matching premise for arbitrary name types"
     }
   ]
 }

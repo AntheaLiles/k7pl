@@ -472,6 +472,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.Opening.canonical",
   "K7PL.Proofs.Metatheory.Boudol.Opening.read_scope",
   "K7PL.Proofs.Metatheory.Boudol.Opening.live_injection",
+  "K7PL.Proofs.Metatheory.Boudol.vacuous_scope",
+  "K7PL.Proofs.Metatheory.Boudol.rename_injective",
+  "K7PL.Proofs.Metatheory.Boudol.Match.reflect_some",
+  "K7PL.Proofs.Metatheory.Boudol.scope_bijection",
+  "K7PL.Proofs.Metatheory.Boudol.scope_matching",
 ] as const;
 
 /**
