@@ -36,6 +36,16 @@ complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
 
+## bootstrap
+
+`bootstrap/` gathers two notes the author shared on
+2026-12-31. The first evaluates bootstrapping K7PL: hosted
+DSLs, the specification written in K7PL, and K7PL proved
+in itself. It is kept verbatim, with its claims rechecked.
+The second, on tool design, is reduced to what could be
+traced to a source. It lists questions for
+the author (B-1 to B-6). Nothing in it is decided.
+
 ## K7PL TLA+ work programme
 
 The non-normative K7PL TLA+ programme, including its sixteen work packages, chapter coverage, formal architecture, toolchain plan and open semantic gates, is maintained directly under repository-root [`models/`](../models/README.md). It is part of this K7PL repository and therefore does not use a redundant `k7pl/` subdirectory.

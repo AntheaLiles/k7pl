@@ -1,0 +1,182 @@
+<!--
+SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Bootstrap and tooling
+
+This study gathers two notes on how K7PL could build, check and document itself, and on how its tools
+should talk to people and to other tools. Nothing here is normative and nothing is decided. Every
+proposal waits for the author, and nothing enters `spec/` before every dossier is done
+(VOC-2026-11-14-013 in the wiki of #335).
+
+## Status and provenance
+
+Observed facts.
+
+- The author shared both notes on 31 December 2026. Neither was in the repository before.
+- [The bootstrap evaluation](evaluation-2026-12-26.md), dated 26 December 2026, is kept verbatim in
+  French. Its author is not recorded.
+- The note on tool design is undated and was written by another assistant. It is not kept verbatim.
+  [The tooling sources](tooling-sources.md) keep what could be traced to a source and list the rest.
+- Heads read on 31 December 2026: `main` at `4e4a401e`, #352 at `36e0db34`, #350 at `f33cf131`.
+
+Each claim below is marked as observed in the repository, verified against a bibliographic record, a
+proposal of a note, or open.
+
+## What the evaluation proposes
+
+These are the evaluation's answers, summarised. They are proposals, not findings of this study.
+
+1. **DSLs in the manner of Racket's `#lang`.** Yes, without denaturing K7PL, under five conditions:
+   1. expansion produces kernel code that the ordinary checker verifies, with no side semantics;
+   2. a DSL declares its grades, effects and layer at its interface, as a macro does;
+   3. graded hygiene holds; it is a conjecture today, so graded DSLs stay under an explicit reservation;
+   4. each language comes with its editor information and documentation when it is defined;
+   5. composing DSLs is a question of its own, not assumed free.
+2. **Writing `spec/` in K7PL itself.** Possible once K7PL has a stable kernel, an elaborator, modules and
+   rendering, on the model of Lean and Verso or Racket and Scribble. A first step of high value comes
+   earlier: generate the normative tables (symbols, constructors, rules) from one checked source, and
+   make the prose that cites them a checked view.
+3. **Proving K7PL in K7PL.** Not in the strong sense: a consistent theory that interprets enough
+   arithmetic does not prove its own consistency (Gödel), and Löb's theorem sharpens the limit. Three
+   weak senses remain, to be kept apart:
+   - the checker is proved correct against the formal rules, in Lean first;
+   - consistency is proved relative to another system, fragment by fragment, layer 3 first;
+   - untrusted tools (solver, elaborator, optimiser) emit certificates that a small kernel checks,
+     in the LCF style.
+4. **The related questions.** Three levels for the compiler: self-hosting, diverse double compiling,
+   verified compilation. For the solver, the certificate format comes before any solver written in
+   K7PL. Then the build system and packages, CI, the language server and formatter, and generated
+   documentation. Test oracles should *not* be bootstrapped, because their value is their
+   independence. The evaluation ends with a register of the residual trusted base: each bootstrapped
+   stage names what stays outside it.
+
+## Repository facts rechecked
+
+The evaluation counts the repository at its date. Recounted on 31 December 2026.
+
+| Claim of the evaluation | `main` `4e4a401e` | #352 `36e0db34` | Status |
+|---|---|---|---|
+| `lexicon/`: 14 K files, 528 lines | 14 files, 528 lines | 14 files, 528 lines | holds; also 14 files at #350 `f33cf131` |
+| `spec/`: 68 Lean files | 68 (`spec/Spec.lean` and `spec/Spec/`) | 68 | holds; `spec/formal-chain/` adds 5 |
+| about 153,000 words of Verso prose | 156,323 words by `wc -w`, code included | 170,828 | holds on `main` within the method's margin |
+| one ordinary Lean file, 298 lines, the only one importing Mathlib | `spec/Spec/C3/EffectiveKernel.lean`, 298 lines | same | holds |
+| 84 qualified statements: 70 proof sketch, 13 none, 1 literature | 80: 66 proof sketch, 13 none, 1 literature | 81: 66, 14, 1 | differs by 4; the evaluation's method is not known |
+| no statement with an established Lean proof | no `evidence` value names Lean | same | holds for the evidence field; #352 adds Lean proofs under `proofs/` that no field cites yet |
+| 14 TikZ figures | 14 | 15 | holds on `main` |
+| bibliography of 265 entries | 265 (`wiki/references.json`) | 391 | holds on `main` |
+| 53 typing rules | 53 in `wiki/STATUS.md` | not recounted | holds on `main` |
+| about 2,900 lines of formal Lean and 136 theorems | 2,923 lines and 136 theorems (`proofs/`, `src/`, `EffectiveKernel.lean`) | not recounted | holds on `main` |
+| about 45,000 lines of tooling | 44,343 (`tools/`, `scripts/`, `.github/`) | not recounted | holds on `main` |
+| no occurrence of bootstrap, auto-hébergement, métacirculaire, tour de langages, `#lang`, DSL, réification | 0 each in `spec/Spec` | 0 each | holds |
+
+Not rechecked: the seven rules of the executable fragment, the eleven commitments and their routes, and
+the line counts of the readers.
+
+## The two inconsistencies the evaluation reports
+
+**Phase numbering.** The evaluation finds macro expansion numbered both Phase 0 and Phase 1, a
+Phase 1.5 next to a numbering without fractions, and the solver loop numbered both 5–6 and 7–8.
+
+- On `main`, `spec/Spec/C6/CompilationProcess.lean` gives the figure's numbering (`ConfigAnalysis` 1.5,
+  `ConstraintSolve` 5, `Optimize` 6) and the text's numbering (Phase 0, Phase 1) with no
+  correspondence between them. Observed.
+- On #352, commit `a52aff8b` of 30 December 2026 adds a note that maps one to the other:
+  « `ConstraintSolve` (5) et `Optimize` (6) correspondent aux phases 7 et 8 », and expansion is
+  « phase 1 dans ce récit ». The other mentions of phases in chapters 6 and 7 follow the text's
+  numbering. Observed.
+- Status: resolved on #352, still present on `main` until #352 merges. Nothing to ask.
+
+**The effect of an expansion.** The evaluation finds an empty effect in a sandbox stated in one place,
+and an optional confinement that nothing imposes in another.
+
+- On `main`, chapter 6 runs macros « dans le bac à sable du chapitre 3 » with « aucun effet sur le
+  monde extérieur », and chapter 5 states that $\varepsilon_{\mathrm{exp}} = \mathbf{1}$ « est un lemme
+  du bac à sable ». In the same chapter 5, Terra and Racket « n'imposent pas à K7PL un mécanisme de
+  confinement ». Observed.
+- On #352, chapter 6 speaks of « le confinement visé » and adds that chapter 3 « laisse le mécanisme
+  de contrôle ouvert ». Chapter 3 lists the confinement of macros among « des stratégies possibles,
+  non des mécanismes imposés ». Chapter 5 turns the empty effect into a target that « demande un lemme
+  sur le confinement et la projection observée ». It also studies a second profile that allows
+  declared reads, which « demande un jugement séparé ». Observed.
+- Status: the contradiction is gone on #352, but the choice is open. It is question B-1 below.
+
+## Questions for the author
+
+Open. None of them asks to change `spec/` now.
+
+- **B-1. Confinement of expansion.** Is the confinement of macro expansion a requirement of K7PL, or one
+  strategy among those chapter 3 allows? Is the profile with declared reads kept? Conditions 1 and 2
+  of the evaluation depend on the answer.
+- **B-2. The five conditions.** Do they become the criteria of the dossier on macros, phases and DSLs
+  that #335 schedules after dossier 4? Condition 3 rests on a conjecture, graded hygiene.
+- **B-3. Weak senses of « proved in itself ».** Should the specification name the three weak senses
+  when it is written, each with the specification it is proved against, its axioms and its residual
+  base?
+- **B-4. Register of the residual trusted base.** Should the specification keep such a register,
+  as it keeps its eleven commitments? Each bootstrapped stage would name its residual base, its route
+  of reduction, and what never reduces.
+- **B-5. Generated normative tables.** Should generating the tables of symbols, constructors and rules
+  from one checked source become a tooling task after #350? #350 ports the readers to Lean.
+- **B-6. Independent oracles.** Should an independent oracle stay once a migration ends? #350 keeps
+  TLC as a migration oracle until the TLC and Veil verdicts agree, then removes it from active CI. The
+  evaluation argues that an oracle is worth its independence from the system it checks.
+
+## Sources
+
+Each work was checked in OpenAlex on 31 December 2026 by title, authors and year. The level follows
+the citation rule of 27 December 2026, recorded in #356. Only Gorla is already in the bibliography
+(`wiki/references.json`), on #352.
+
+| Work | Used by the evaluation for | Record | Level |
+|---|---|---|---|
+| Gödel 1931, « Über formal unentscheidbare Sätze… » | consistency not provable from inside | [10.1007/bf01700692](https://doi.org/10.1007/bf01700692) | reference article |
+| Löb 1955, « Solution of a problem of Leon Henkin » | provable reflection | [10.2307/2266895](https://doi.org/10.2307/2266895) | reference article |
+| Thompson 1984, « Reflections on trusting trust » | the compiler attack | [10.1145/358198.358210](https://doi.org/10.1145/358198.358210) | reference article |
+| Wheeler 2005, « Countering trusting trust through diverse double-compiling » | diverse double compiling | [10.1109/csac.2005.17](https://doi.org/10.1109/csac.2005.17) | reference article |
+| Wheeler, « Fully countering trusting trust… » (thesis 2009, arXiv 2010) | the same, in full | [arXiv 1004.5534](https://arxiv.org/abs/1004.5534) (likely match) | reference thesis |
+| Gordon, Milner and Wadsworth 1979, *Edinburgh LCF* | the LCF architecture | [10.1007/3-540-09724-4](https://doi.org/10.1007/3-540-09724-4) (likely match) | reference book |
+| Sozeau et al. 2020, « The MetaCoq project » | a checker proved against its specification | [10.1007/s10817-019-09540-0](https://doi.org/10.1007/s10817-019-09540-0) | reference article |
+| Sozeau et al., « Coq Coq correct! » (POPL 2020) | the same | [10.1145/3371076](https://doi.org/10.1145/3371076) | reference article |
+| Kumar et al. 2014, « CakeML: a verified implementation of ML » | verified compiler and bootstrap | [10.1145/2535838.2535841](https://doi.org/10.1145/2535838.2535841) | reference article |
+| Leroy 2009, « Formal verification of a realistic compiler » | CompCert | [10.1145/1538788.1538814](https://doi.org/10.1145/1538788.1538814) | reference article |
+| Carneiro, « Lean4Lean: Verifying a typechecker for Lean, in Lean » | the Lean kernel in Lean | [10.4230/lipics.types.2025.2](https://doi.org/10.4230/lipics.types.2025.2) | reference article |
+| Klein et al. 2009, « seL4: formal verification of an OS kernel » | a kernel proved against its specification | [10.1145/1629575.1629596](https://doi.org/10.1145/1629575.1629596) | reference article |
+| Klein et al. 2014, « Comprehensive formal verification of an OS microkernel » | the assumptions of that proof | [10.1145/2560537](https://doi.org/10.1145/2560537) | reference article |
+| de Moura and Ullrich 2021, « The Lean 4 theorem prover and programming language » | Lean 4 implemented in Lean | [10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37) | reference article |
+| Flatt, Barzilay and Findler 2009, « Scribble » | Racket's documentation language | [10.1145/1596550.1596569](https://doi.org/10.1145/1596550.1596569) | reference article |
+| Tobin-Hochstadt et al. 2011, « Languages as libraries » | `#lang` and hosted languages | [10.1145/1993498.1993514](https://doi.org/10.1145/1993498.1993514) | reference article |
+| Flatt 2012, « Creating languages in Racket » | the same | [10.1145/2063176.2063195](https://doi.org/10.1145/2063176.2063195) | reference article |
+| Flatt 2016, « Binding as sets of scopes » | hygiene by sets of scopes | [10.1145/2837614.2837620](https://doi.org/10.1145/2837614.2837620) | reference article |
+| Tobin-Hochstadt and Felleisen 2008, « The design and implementation of Typed Scheme » | Typed Racket | [10.1145/1328438.1328486](https://doi.org/10.1145/1328438.1328486) | reference article |
+| Ballantyne, King and Felleisen 2020, « Macros for domain-specific languages » | friction when DSLs compose | [10.1145/3428297](https://doi.org/10.1145/3428297) | reference article |
+| Smith 1984, « Reflection and semantics in Lisp » | the criteria of reflection | [10.1145/800017.800513](https://doi.org/10.1145/800017.800513) | reference article |
+| Bengtson et al. 2011, « Psi-calculi » | a metalanguage that inherits bisimilarity | [10.2168/lmcs-7(1:11)2011](https://doi.org/10.2168/lmcs-7(1:11)2011) | reference article |
+| Gorla 2010, « Towards a unified approach to encodability and separation results for process calculi » | encodability criteria | [10.1016/j.ic.2010.05.002](https://doi.org/10.1016/j.ic.2010.05.002); key `gorlaEncodability2010` on #352 | reference article |
+
+To establish, with no reference proposed:
+
+- Verso as Lean's hosted documentation language: no article found in OpenAlex. Under the citation
+  rule, a dated version of its manual would only fix the state of an implementation.
+- Coq written in OCaml and Agda in Haskell: facts about implementations, to date from their manuals.
+- The claims of the evaluation about the scope of each proof (what MetaCoq excludes, what CompCert and
+  seL4 assume) were not checked against the papers.
+
+## Links with the other work
+
+- #335 schedules a dossier on macros, phases and DSLs and a dossier on diagnostics and the dialogue
+  with tools. B-1 and B-2 feed the first; [the tooling sources](tooling-sources.md) feed the second.
+- #350 ports the K readers to Lean (`K7pl.Frontend.LayeredText`) and keeps TLC as a migration oracle
+  until the TLC and Veil verdicts agree (B-5, B-6).
+- #352 reconciles the phase numbering and restates the effect of an expansion as a target.
+- #356 records the citation rule used above and compares three interfaces for Datalog. One of them
+  embeds rules in the language, which is already a question about a hosted language.
+
+## Remaining actions
+
+- [ ] The author answers B-1 to B-6.
+- [ ] Recount the statements by evidence with the evaluation's method, or record that it is unknown.
+- [ ] Check against the papers what each cited proof assumes and excludes.
+- [ ] Date the Verso, Coq and Agda manuals if those claims are kept.
+- [ ] Recheck the facts above once #352 and #350 merge.
