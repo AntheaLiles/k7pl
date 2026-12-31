@@ -61,3 +61,5 @@ import Metatheory.WilkeComposition
 import Metatheory.WilkeUnfold
 import Metatheory.WilkeExtrema
 import Metatheory.WilkeCompiler
+import Metatheory.AnalyticDiagonal
+import Metatheory.BranchCoding

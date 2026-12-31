@@ -2133,6 +2133,68 @@
         "Quot.sound"
       ],
       "role": "Wilke Theorems 1 and 3: winning strategies of the compiled game iff satisfaction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.exists_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Baire space: countable union of projections of closed pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.forall_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Baire space: countable intersection via interleaved witnesses"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.codes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Prefix coding of projections of sequentially closed relations on Baire space"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.diagonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "The complement of the universal diagonal is not a closed projection"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.test_both",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Both polarities of each diagonal prefix test admit closed projections"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.marked_both",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Closed projections for both readings of a binary vertex label"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.recurrence_diagonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke existential path recurrence on the binary coding iff the diagonal holds"
     }
   ]
 }

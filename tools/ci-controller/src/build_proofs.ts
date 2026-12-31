@@ -355,6 +355,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_sat",
   "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_segments",
   "K7PL.Proofs.Metatheory.Wilke.Compiler.wins_iff_sat",
+  "K7PL.Proofs.Metatheory.Diagonal.exists_projection",
+  "K7PL.Proofs.Metatheory.Diagonal.forall_projection",
+  "K7PL.Proofs.Metatheory.Diagonal.codes",
+  "K7PL.Proofs.Metatheory.Diagonal.diagonal",
+  "K7PL.Proofs.Metatheory.Diagonal.test_both",
+  "K7PL.Proofs.Metatheory.Diagonal.marked_both",
+  "K7PL.Proofs.Metatheory.Diagonal.recurrence_diagonal",
 ] as const;
 
 /**
