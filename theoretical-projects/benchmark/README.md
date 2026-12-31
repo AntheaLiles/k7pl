@@ -7,9 +7,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This study keeps the notes that prepare a benchmark of K7PL's three original axes (parallel low-level
 performance, memory safety without a garbage collector or reference counting, resilience by durable
-execution and isolation), and the genealogy of the languages K7PL draws on. No measure has been taken,
-no threshold is set and no comparison language is chosen. Nothing here is normative and nothing is
-decided. Every proposal waits for the author, and nothing enters `spec/` before every dossier is done
+execution and isolation), and the genealogy of the languages K7PL draws on. No measure has been taken
+and no threshold is set. The author's answers of 31 December 2026, comparators included, are dated
+preferences. Nothing here is normative. Every other proposal waits for the author, and nothing enters `spec/` before every dossier is done
 (VOC-2026-11-14-013 in the wiki of #335).
 
 ## Status and provenance
@@ -54,6 +54,9 @@ the specification or of Lean. #335 records the three senses (`wiki/research.md` 
 | [genealogy-annex-structure-2026-12-27.md](genealogy-annex-structure-2026-12-27.md) | « K7PL, structure proposée pour l'annexe de généalogie » | 7,217 | Structure: a register of typed relations and derived views |
 | [genealogy-annex-pilot-2026-12-27.md](genealogy-annex-pilot-2026-12-27.md) | « Annexe de généalogie de K7PL, version pilote restructurée » | 20,729 | The drafted annex, before the coding campaign |
 | [benchmark-preparation-resynthesis-2026-12-27.md](benchmark-preparation-resynthesis-2026-12-27.md) | « K7PL. Préparation du benchmark », a Word document converted to Markdown | 24,708 | Restart point: decisions as reported, data model, file inventory, 600 references |
+
+The research prepared on 31 December 2026 for the questions the author left open is in five further
+files, listed in [their own section](#research-on-the-open-questions-31-december-2026).
 
 The notes were written in about this order: the card, the method synthesis, the register, the three
 genealogy notes, a coding campaign whose files are not in the archive, the data, the protocol, then the
@@ -147,8 +150,9 @@ These are the notes' proposals, summarised. They are not findings of this study.
 
 ## Questions for the author
 
-Where the protocol recommends an option, the recommendation is the assistant's. The author answered A-P1 to
-A-P3 on 31 December 2026 ([their answers](#answers-of-the-author-31-december-2026)); the others are open.
+Where the protocol recommends an option, the recommendation is the assistant's. The author answered on
+31 December 2026 ([their answers](#answers-of-the-author-31-december-2026)). The questions left open are
+researched [below](#research-on-the-open-questions-31-december-2026), with a recommendation for each.
 
 Method:
 
@@ -213,22 +217,114 @@ Publication and data:
 
 ## Answers of the author, 31 December 2026
 
-The author answered the three publication questions in the arbitration questionnaire on 31 December 2026.
-Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+The author answered the arbitration questionnaire on 31 December 2026, in two passes: the publication
+questions first, then the method, threshold and genealogy questions. Of the 41 questions, 20 are answered,
+3 are set aside (A-P1, A-T10, A-G3) and 18 are left without an answer. For those 18 the author asked the
+assistant to research them: « Il y a plein de questions pour lesquelles je n'ai pas de réponse et que tu
+devrais rechercher directement ». Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
 (VOC-2026-10-26-002).
 
 | Id | Answer, as given | What this branch did |
 |---|---|---|
+| A-M1 | « separately (recommended by the protocol) » | Recorded: cold start, transient and steady state are scored separately. |
+| A-M2 | « both » | Recorded: fresh processes and iterations within one process. |
+| A-M3 | « swept as a curve (recommended) » | Recorded: the memory budget is swept as a curve. |
+| A-M4 | « both, by axis » | Recorded: an external checker and the validation of the outputs, chosen axis by axis. |
+| A-M7 | « deterministic simulation and real execution as separate families » | Recorded. |
+| A-M8 | « shared abstractions and idiomatic » | Recorded. |
+| A-M10 | « as drafted » | Recorded: the protocol's control sheet per comparator is kept as drafted. |
+| A-T1 | « from the pilot's dispersion, before any campaign that claims a result » | Recorded. Every constant the research proposes for A-M9 is therefore a placeholder until the pilot. |
+| A-T2 | Other: « All of them. » | Recorded: Ada, Chapel, Nim, Red, Rust and Zig join the comparators, outside the Lisp and ML frame. The protocol's list of comparators is a record and stays as written. |
+| A-T3 | « as drafted by the assistant » | Applied: the `falsification` column of [`genealogy-data/constituant.csv`](genealogy-data/constituant.csv) holds, for each of the 80 constituents, the falsification drafted in the protocol (section « Lemmes constituants, discriminants de la base et falsifications rédigées avant mesure »). Nine cells say that no falsification can be written yet; `lisez-moi.csv` says so too. |
+| A-T4 | « withdraw them from the claims; an addition is specification text, frozen for now » | Recorded: the 31 assertions of the protocol's table « Assertions sans discriminant, traitement explicite et addition d’auteur requise » (lines 354 to 392) are withdrawn from the claims the benchmark tests. The protocol stays as written. |
+| A-T5 | « code them under the citation rule », with the note « J'aimerais frame les benchmark en faisant "lisp languages", "array languages" etc. » | Recorded. The comparators absent from the data are not coded yet. The families are researched below. |
+| A-T6 | « As notes says » | Recorded: versions and settings are pinned at measurement time, once TXR's collector, Janet's collector and Gambit's SMP options are confirmed. |
+| A-T7 | « As the note says » | Recorded: the workloads of Carp and Bone Lisp are bounded to what they can express, with the limit declared. |
+| A-T8 | « Benchmark shall be progressivelly extended to further languages ordered by type of languages (ie like how wikipedia sort programming language by type) » | Recorded. The research below maps the comparators onto that list. |
+| A-T9 | Other: « Both ? » | Recorded as a question back. Recommendation, to ratify: both, split by what is measured. The machine-side costs belong to this benchmark; the human cost of use and accessibility belong to the usability study of #363, which measures people using the language. |
+| A-G1 | Other: « Find the missing filiations » | Researched: the 33 names are traced in two reports below. The data is unchanged until A-G18 is answered. |
+| A-G2 | Other: « Les benchmarks on va les préparer dans bench/ ils seront progressivement rattachés à leurs statements de la spec. » | Recorded. `bench/` does not exist yet, and nothing in `spec/` changes. |
 | A-P1 | Set aside for now. | Nothing. The records, the data and their copyright line stay as they are. The author asked, under D-P2 of #362, for a study of copyright for assistant-prepared texts; it is in #360. |
 | A-P2 | Other: « Dataset and databases should be ETALAB licence. » | Applied to the 21 CSV files of [`genealogy-data/`](genealogy-data/): `REUSE.toml` declares them `etalab-2.0`, `LICENSES/etalab-2.0.txt` holds the text, and [`LICENSE.md`](../../LICENSE.md) and the root `README.md` list the licence. Interpretation, not confirmed: the answer may also cover other datasets of the repository, such as the bibliographic data under `CC0-1.0`; they are unchanged. |
 | A-P3 | Other: « Was a misunderstanding from the AI Agent. The file format don't matter to me, it could be csv, json, yaml, event an xml based format as long as the goal is reached. » | Recorded. No SQLite base or other work file is expected. The CSV tables stay the data of record, checked by `scripts/check_genealogy_data.py`. |
+
+## Research on the open questions, 31 December 2026
+
+At the author's request, an AI assistant researched the questions left without an answer, and the
+filiations the author asked for (A-G1). The research read every branch without changing it. Each report
+separates facts, sources with their status (VERIFIED, RECORD-ONLY, NOT VERIFIED), interpretation and
+recommendation. **Every recommendation is a proposal**: the author ratifies, amends or rejects it, and it
+stays a proposal until then.
+
+| Report | Questions |
+|---|---|
+| [method-questions-research-2026-12-31.md](method-questions-research-2026-12-31.md) | A-M5, A-M6, A-M9 |
+| [genealogy-method-research-2026-12-31.md](genealogy-method-research-2026-12-31.md) | A-G4 to A-G16 |
+| [declared-filiations-1-17-research-2026-12-31.md](declared-filiations-1-17-research-2026-12-31.md) | A-G1, A-G18: AWK to Joy |
+| [declared-filiations-18-33-research-2026-12-31.md](declared-filiations-18-33-research-2026-12-31.md) | A-G1, A-G17, A-G18: Kap to `sed` |
+| [identities-keys-families-research-2026-12-31.md](identities-keys-families-research-2026-12-31.md) | A-G17; A-T10 (set aside, kept for when it reopens); A-T5 and A-T8 |
+
+Recommendations, in one line each:
+
+| Id | Recommendation (proposal) | Left to the author alone |
+|---|---|---|
+| A-M5 | Separate named series on a common hygiene floor: a frozen series for K7PL's own regression tracking, a randomised and interleaved series for every comparison and claim. Numbers from different series are never compared | A dedicated bare-metal machine |
+| A-M6 | Baseline and peak, both disclosed. The baseline is mandatory and is the only configuration that can carry a K7PL claim; a peak result is never published without its baseline. The pilot runs the baseline only | |
+| A-M9 | 95 % intervals by hierarchical bootstrap; a three-way verdict (effect, equivalence within ±δ, inconclusive) per metric; δ = 0 for correctness counts; at least 30 fresh processes per configuration for a primary metric. Every value is a placeholder until the pilot (A-T1) | Family-wise or false-discovery-rate control, and the number of primary comparisons per campaign |
+| A-G4 | The 80 constituents as rows, with a separate table linking constituents to statements; the axis stays an attribute | The list of constituents |
+| A-G5 | Tiered depth: full coding where a benchmark attached to the constituent discriminates, not by family label | The cost trade-off |
+| A-G6 | A closed core vocabulary of relations, the original free text kept in its own column, with claimant and strength of evidence in their own columns | Each mapping of the author's own testimony |
+| A-G7 | The whole language, with the version pinned per cell; a versioned entity only where a guarantee changes, linked by « specialisation of » | |
+| A-G8 | Coded, with an explicit claim status | Whether a given line is claimed |
+| A-G9 | Declare single coding now; prepare double coding on a sample with Krippendorff's alpha | A second coder, which research cannot supply |
+| A-G10 | A versioned table register with dated frozen releases; no OWL ontology now | Releases and any deposit |
+| A-G11 | Reopen automatically; « keep with a revised justification » only as one dated, labelled outcome of the reopened decision | Each resolution |
+| A-G12 | Neither option as worded: a distinct value « external proof » for where the mechanism lives, and calculi allowed as entities | |
+| A-G13 | Both, signed separately: the narrative by the author, the register attributed line by line | Who signs |
+| A-G14 | A blocking mechanical check on the register and on `bench/`; on a change of `spec/`, a report and a periodic review until anchors are labels | Whether spec edits are ever blocked |
+| A-G15 | An ordinal scale (two attributes per constituent): unknown stays unknown, not applicable is excluded | |
+| A-G16 | Into the register, where they already are; into the benchmark only where a statement with a discriminant exists | The normative status of those claims |
+| A-G17 | Eleven of the thirteen identities are stated with a reference that meets the citation rule or a versioned official manual (for example CLAIRE 3, openCypher 9, POSIX `sed`, Oz 3 as implemented by Mozart, TRAC T-64, the concurrent-constraint Janus). Tea and Verilisp cannot be fully established | Tea and Verilisp; the version of each column |
+| A-G18 | Of the 33 traits: 5 confirmed (Forsp, Fortran, Joy, Nim, and Soufflé with a correction on provenance), 20 corrected, 3 with a counterpart only in the wiki of #335 (Kap, REXX, Red), 5 without any counterpart found (Analytica, Logo, GCC RTL, Tea, Verilisp) | Each trait, name by name |
+| A-T5, A-T8 | Frame the benchmark by the type labels of Wikipedia's « List of programming languages by type » (revision 1393671698), as labels only: Wikipedia does not meet the citation rule. Ordering A, axis first: the current Lisp and ML frame, then memory management, system and concurrent languages, array languages, logic, constraint and dataflow, concatenative, text and scripting. Ordering B follows the filiations instead. The page has no label for durable execution or isolation, so axis 3 needs a facet of the study's own | The ordering |
+| A-T10 | All 66 keys are defined in `wiki/references.json` of #352 (65 on `main`, where `bancilhonRamakrishnan1986` is missing); all 45 DOIs resolve; 3 incomplete records are identified and 2 are not found (`EFFCOST`, `PCPR18AdjointLogic`) | Reopening the question |
+
+Findings along the way. They are recorded only; nothing else changed.
+
+- **The wiki of #335 holds traces the pilot annex did not read.** AWK, Elixir, Kap, REXX and Prolog appear
+  there in answers the author recorded (for example VOC-2026-11-12-001 for AWK and VOC-2026-11-06-001 for
+  Elixir), so they are not « déclaration-seule ». The pilot's « Kap et Simula sans trace » is wrong for Kap;
+  for Simula it holds by name, but the specification uses its term « semicoroutine ».
+- **The data holds contradictions.** The Janus relation in `relation_k7pl.csv` still describes the reversible
+  Janus, while the identity reported as chosen, and its coded cells, are the concurrent-constraint Janus. The
+  ECL relation hesitates between three languages, and the study uses « ECL » for Embeddable Common Lisp
+  elsewhere. `sed` is entered twice. The Red/System revision cited (63) is not the one that could be read (60).
+- **The records misquote some sources.** The method synthesis attributes to Mytkowicz et al. (2009) a shift
+  of « environ 10 pour cent »; in the paper, 10 % is the median speedup the surveyed papers report, and the
+  layout effects it measures go from an average spread of 2 % for link order to « almost 300% » for the
+  size of the environment on one program. `10.1145/3798236`, one of the two DOIs given
+  for Antoch et al. (2026), returns 404; `10.1145/3839448` resolves. STABILIZER, cited for re-randomisation,
+  is unmaintained and requires LLVM 3.1.
+- **The specification on `main` is inconsistent about reference counting.** At `4e4a401e`,
+  `spec/Spec/C6/WhatTheSolverReturns.lean:350-351` says that layer 1 uses reference counting where sharing
+  is graded, while `spec/Spec/C1/Introduction.lean:23` excludes it. At #352's head `ee7cc707`, the C6
+  passage reads « La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de
+  références » (line 364). Recorded for the author; `spec/` is unchanged.
 
 ## Remaining actions
 
 - DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
   `reuse download`.
+- DONE: A-T3 applied: the falsifications drafted in the protocol fill the `falsification` column of
+  `constituant.csv`.
+- HUMAN ACTION REQUIRED: ratify, amend or reject each recommendation of the research (A-M5, A-M6, A-M9,
+  A-G4 to A-G18, A-T5 and A-T8 ordering, A-T9), and decide the points left to the author alone in its table.
+- HUMAN ACTION REQUIRED (A-G18): once the traits are ratified, correct the data name by name, starting with
+  the Janus relation; until then the data stays as it is.
+- FUTURE (A-T5): code the comparators absent from the data under the citation rule.
+- FUTURE (A-G2): create `bench/` when the first benchmark is prepared.
 - HUMAN ACTION REQUIRED: A-P1, set aside until the study of copyright for assistant-prepared texts in #360
-  is reviewed; then the method questions, before the discriminants and thresholds.
+  is reviewed.
 - FUTURE: re-extract the assertions and the anchors at the head of #352 that is merged, with anchors by
   label rather than by line.
 - FUTURE: no measure can be taken before K7PL has an executable fragment; the protocol's pilot needs one.
