@@ -371,6 +371,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
   "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
   "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
+  "K7PL.Proofs.Metatheory.Boudol.class_path_iff",
+  "K7PL.Proofs.Metatheory.Boudol.class_infinite_iff",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
+  "K7PL.Proofs.Metatheory.Boudol.conditional_success",
 ] as const;
 
 /**

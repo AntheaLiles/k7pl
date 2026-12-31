@@ -2270,6 +2270,49 @@
         "Classical.choice"
       ],
       "role": "Carreiro et al. p. 15:15: infinitely many observations on a single path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_path_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Finite quotient paths lift to a congruence or an actual reduction path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_infinite_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Infinite quotient paths lift with the chosen initial process"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 1 up to final target congruence under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 2 on concrete processes under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 3 on concrete processes under First and Commutes"
     }
   ]
 }

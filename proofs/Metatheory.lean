@@ -66,3 +66,4 @@ import Metatheory.BranchCoding
 import Metatheory.ModalChains
 import Metatheory.AlternationFree
 import Metatheory.CarreiroRecurrence
+import Metatheory.ProcessPaths
