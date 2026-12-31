@@ -77,3 +77,4 @@ import Metatheory.ReplicationReflection
 import Metatheory.CommunicationNames
 import Metatheory.ParallelOccurrences
 import Metatheory.PrivateOverlap
+import Metatheory.LiteralCompletion

@@ -2527,6 +2527,50 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 9 on classes assuming existence of shared prefix presentations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.chosen_endpoint",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: a chosen path reaches the literal image and the swapped term has the same class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.representative",
+      "axioms": [],
+      "role": "Scoped control: swapping the terminal output components preserves structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.reachable",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: Step.via can return the swapped representative after three communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.terminal",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: the swapped output admits no target step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.outside",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Scoped control: no process translates to the swapped output as literal syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.literal_fails",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Negative control: literal completion from every target derivative fails for scoped Step.via and encode"
     }
   ]
 }

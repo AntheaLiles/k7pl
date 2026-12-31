@@ -408,6 +408,12 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.shared_peak",
   "K7PL.Proofs.Metatheory.Boudol.shared_outcome",
   "K7PL.Proofs.Metatheory.Boudol.commute_shared",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.chosen_endpoint",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.representative",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.reachable",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.terminal",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.outside",
+  "K7PL.Proofs.Metatheory.Boudol.Literal.literal_fails",
 ] as const;
 
 /**
