@@ -94,7 +94,7 @@ inductive Step (async : Bool) : {N : Type} → Proc N → Proc N → Prop where
 
 variable {p q : Proc N} {mode : Bool}
 
-private theorem congr_rename (h : Cong mode p q) (f : N → M) :
+theorem congr_rename (h : Cong mode p q) (f : N → M) :
     Cong mode (rename f p) (rename f q) := by
   induction h generalizing M with
   | refl => exact .refl _
@@ -155,7 +155,7 @@ private theorem rename_id (p : Proc N) : rename id p = p := by
   | send _ _ _ i | rep _ i => simp only [rename, id_eq, i]
   | recv _ _ i | hide _ i => simp only [rename, Option.map_id_fun, id_eq, i]
 
-private theorem discard (p : Proc N) : Cong true (hide (rename some p)) p :=
+theorem discard (p : Proc N) : Cong true (hide (rename some p)) p :=
   .trans (.hideCtx (.symm (.unit _))) (.trans (.extrude p zero)
     (.trans (.parCtx (.refl _) .hideZero) (.unit _)))
 

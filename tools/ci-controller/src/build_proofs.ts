@@ -390,6 +390,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.async_congr",
   "K7PL.Proofs.Metatheory.Boudol.async_step",
   "K7PL.Proofs.Metatheory.Boudol.plain_form",
+  "K7PL.Proofs.Metatheory.Boudol.factor_names",
+  "K7PL.Proofs.Metatheory.Boudol.Restrictions.trim",
 ] as const;
 
 /**

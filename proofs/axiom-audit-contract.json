@@ -2404,6 +2404,20 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 4: a residual is congruent to a plain term under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.factor_names",
+      "axioms": [],
+      "role": "Factor a scoped process through any name map whose image covers its free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.trim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4: remove vacuous restrictions by a shared injection for all supported fillings"
     }
   ]
 }
