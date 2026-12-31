@@ -73,3 +73,9 @@ import Metatheory.StaticRestrictions
 import Metatheory.PlainResidual
 import Metatheory.LiveRestrictions
 import Metatheory.CommunicationForm
+import Metatheory.ReplicationReflection
+import Metatheory.CommunicationNames
+import Metatheory.ParallelOccurrences
+import Metatheory.PrivateOverlap
+import Metatheory.LiteralCompletion
+import Metatheory.FirstCommunication

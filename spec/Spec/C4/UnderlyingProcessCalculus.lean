@@ -120,15 +120,38 @@ Les classes sont construites en Lean. Un chemin infini se relève depuis tout re
 À longueur nulle, deux représentants de la même classe peuvent différer par congruence.
 Ce changement de représentant ne compte pour aucune communication.
 
-La transcription isole la paire active de chaque réduction.
-Les restrictions qui entourent cette paire se déplacent ensemble avec le même résidu avant et après le pas.
-Le lemme 4 demande encore de normaliser ce résidu et d'écarter les restrictions inutiles.
-Deux communications déjà isolées dans des composantes parallèles distinctes commutent.
-Le lemme 9 reste ouvert quand les deux présentations diffèrent par congruence, notamment par réplication.
+La transcription du lemme 4 isole la paire active de chaque réduction asynchrone.
+Le même résidu parallèle accompagne les deux extrémités du pas.
+Chaque nom lié par les restrictions extérieures apparaît libre dans le corps avant le pas.
+Il peut disparaître après la communication.
+Les restrictions sous un préfixe ou une réplication restent en place.
 
-Le trajet choisi du lemme 3 finit par deux pas privés.
-Pour tout premier pas cible, retrouver le pas source puis ces deux pas privés reste à établir.
-Cette obligation et la commutation générale conditionnent encore la réflexion de la divergence et du succès.
+Le lemme 6 remonte à la source toute suite finie de dépliages de réplication dans la traduction.
+Cette propriété ne couvre pas toutes les congruences. Ajouter un parallèle avec zéro ne déplie rien.
+Le lemme 5 doit encore placer les dépliages avant les autres réarrangements.
+Le lemme 7 doit retrouver les préfixes source dans chaque présentation ainsi obtenue.
+Une fois ces préfixes reconnus, la transcription du lemme 8 construit le pas source et les deux échanges privés.
+
+Pour le lemme 9, considérons les deux communications dans un même arbre de compositions parallèles.
+Sur le canal privé, les deux choix coïncident. Sur des canaux distincts, ils laissent le même résidu.
+Il reste à obtenir cette présentation commune à partir de deux dérivations arbitraires.
+La réflexion de la divergence et celle du succès restent conditionnelles.
+
+_Identité du terme et congruence finale._ Le paragraphe 4.3 de van Glabbeek retient l'identité à la cible.
+Le contrôle suivant concerne la transcription locale. Posons $`P=\overline a a.0`.
+La communication de $`\overline a a.P\mid a(z).0` peut donner $`P`.
+Trois échanges dans la traduction peuvent donner exactement $`B(P)`.
+La règle de congruence permet aussi de permuter les deux composantes sous la restriction au dernier échange.
+L'entrée privée précède alors la sortie sur $`a` dans le terme écrit.
+Les deux canaux diffèrent. Aucune communication ne reste possible.
+Une sortie source place toujours la sortie nue à gauche, sous une restriction.
+Aucun autre constructeur ne produit cette sortie nue comme composante droite.
+Le terme permuté reste donc hors de l'image littérale de la traduction.
+La classe de congruence est pourtant celle de $`B(P)`.
+
+Atteindre exactement une traduction depuis tout dérivé échoue donc pour ces représentants.
+Garder cette cible demande de justifier le choix des représentants et la conservation des comportements.
+Comparer les classes efface cet ordre syntaxique et demande que les observations respectent la congruence.
 Ces résultats portent sur le calcul sans somme. La traduction de K7PL doit encore traiter temps et jonctions.
 
 Le typage polymorphe borne les usages admis par le contexte.

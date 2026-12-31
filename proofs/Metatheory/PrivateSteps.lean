@@ -74,9 +74,20 @@ private theorem acknowledge (s r : Proc (Option N)) :
   simp only [rename, rename_comp, f, swap, g]
   simpa only [rename_comp] using h
 
-private theorem privatePair (x y : N) (p : Proc N) (q : Proc (Option N)) :
-    ∃ a b, Step true (encode (par (send x y p) (recv x q))) a ∧ Inert a b ∧
-      Inert b (encode (par p (rename (plug y) q))) := by
+/-- Sender and receiver continuations under the first fresh name. -/
+def senderWait (y : N) (p : Proc N) : Proc (Option N) :=
+  recv none (rename (Option.map some) (par (send none (some y) zero) (rename some (encode p))))
+
+def receiverReply (q : Proc (Option N)) : Proc (Option N) :=
+  let s := recv none (rename (Option.map some) (encode q))
+  hide (par (send (some none) none zero) (rename (Option.map some) s))
+
+def pending (y : N) (p : Proc N) (q : Proc (Option N)) : Proc N :=
+  hide (par (senderWait y p) (receiverReply q))
+
+theorem private_pair_at (x y : N) (p : Proc N) (q : Proc (Option N)) :
+    Step true (encode (par (send x y p) (recv x q))) (pending y p q) ∧
+    ∃ b, Inert (pending y p q) b ∧ Inert b (encode (par p (rename (plug y) q))) := by
   let s := recv none (rename (Option.map some) (encode q))
   let r := par (send none (some y) zero) (rename some (encode p))
   have a := acknowledge s r
@@ -84,13 +95,15 @@ private theorem privatePair (x y : N) (p : Proc N) (q : Proc (Option N)) :
   have i := sendFresh x (recv none (rename (Option.map some) r))
     (hide (par (send (some none) none zero) (rename (Option.map some) s)))
   simp only [encode, encode_rename]
-  refine ⟨_, _, ?_, a, .via (.hideCtx (.comm _ _)) b (.refl _)⟩
-  simpa only [s, r, rename, rename_comp, Function.comp_def, Option.map_map] using! i
+  refine ⟨?_, _, a, .via (.hideCtx (.comm _ _)) b (.refl _)⟩
+  simpa only [pending, senderWait, receiverReply, s, r, rename, rename_comp, Function.comp_def, Option.map_map] using! i
 
 theorem private_completion (h : Step false p q) :
     ∃ a b, Step true (encode p) a ∧ Inert a b ∧ Inert b (encode q) := by
   induction h with
-  | sync x y p q _ => exact privatePair x y p q
+  | sync x y p q _ =>
+    obtain ⟨step,b,i,j⟩ := private_pair_at x y p q
+    exact ⟨_,b,step,i,j⟩
   | left r _ ih =>
     obtain ⟨a, b, i, j, k⟩ := ih
     exact ⟨_, _, .left (encode r) i, .left _ j, .left _ k⟩

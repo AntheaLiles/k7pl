@@ -2443,6 +2443,174 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 4 for scoped asynchronous terms: plain residual and no unused restrictions on entry"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.unmap_expansion",
+      "axioms": [],
+      "role": "A single replication expansion lifts through arbitrary scoped renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansion",
+      "axioms": [],
+      "role": "Each replication expansion of an encoding has a source expansion with the exact translated result"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 6: reflection of finite replication expansion sequences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lower_neighbour",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Reflect a neighbouring reduction across a fresh restriction even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_fresh",
+      "axioms": [],
+      "role": "Weakening a process into a fresh scope leaves its private index unused"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Observation 2: structural congruence preserves free names in either syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_step",
+      "axioms": [
+        "propext"
+      ],
+      "role": "A communication introduces no new free names, including under extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Pick.compare",
+      "axioms": [],
+      "role": "Two selected parallel occurrences coincide or can be removed in either order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.same",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 1 with shared presentation: private subject forces identical choices"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.distinct",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 2 with shared presentation: distinct subjects leave one common residual"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_peak",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 with two choices in one scoped tree: same derivative or disjoint square"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_outcome",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport both outcomes of a shared private peak across endpoint congruences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commute_shared",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 on classes assuming existence of shared prefix presentations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.chosen_endpoint",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: a chosen path reaches the literal image and the swapped term has the same class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.representative",
+      "axioms": [],
+      "role": "Scoped control: swapping the terminal output components preserves structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.reachable",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: Step.via can return the swapped representative after three communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.terminal",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: the swapped output admits no target step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.outside",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Scoped control: no process translates to the swapped output as literal syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.literal_fails",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Negative control: literal completion from every target derivative fails for scoped Step.via and encode"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_pair_at",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "A selected first communication reaches the explicit pending state with two private moves left"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recognise_pair",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "The pending sender and receiver under any translated static context satisfy the recognition premise"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_recognised",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8: recognised prefixes yield a source step and two exact private communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recover_first",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8 and Observation 4 under preparation and prefix recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_on_classes",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the first-step premise on structural classes under preparation and recognition"
     }
   ]
 }
