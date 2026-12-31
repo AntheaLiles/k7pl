@@ -79,3 +79,4 @@ import Metatheory.ParallelOccurrences
 import Metatheory.PrivateOverlap
 import Metatheory.LiteralCompletion
 import Metatheory.FirstCommunication
+import Metatheory.ExpansionConfluence

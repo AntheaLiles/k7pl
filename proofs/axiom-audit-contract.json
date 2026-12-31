@@ -2611,6 +2611,11 @@
         "Quot.sound"
       ],
       "role": "Recover the first-step premise on structural classes under preparation and recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expansion_join",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5, replication case: finite forward expansions join including nested duplication"
     }
   ]
 }
