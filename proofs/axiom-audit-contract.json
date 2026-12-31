@@ -3270,6 +3270,168 @@
         "Quot.sound"
       ],
       "role": "Discharge the scoped source recognition premise for all prepared communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_reaction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 8 and Observation 4, every initial derivative admits two private steps to the exact source translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_paths",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Iterate operational completeness over all finite reference paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Complete arbitrary target paths to the translated source class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_or_congruent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Distinguish a congruent endpoint from a path to the exact translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_modulo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Operational soundness modulo final structural congruence for the scoped reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 2, reflect infinite reduction paths to the reference source"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reachable_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 3, equivalence of reachable success in the scoped reference calculi"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_representatives",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with target structural congruence for the reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with equality on reference classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_correspondence",
+      "axioms": [],
+      "role": "Target structural congruence is a reduction correspondence simulation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_observations",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Target structural congruence respects reachable success and reflects divergence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reference_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate the Peters and van Glabbeek weak witness with the scoped Boudol graph and observations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.private_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Retain the private path in the class induction for van Glabbeek Theorem 1"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary_at",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Check the closed self-payload term over any ambient name type"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.zero_no_inert",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Zero has no private move even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_privately",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every reachable reference class can reach an encoded source class by private moves alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.after_stationary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "An endpoint without private moves can only reduce to a state admitting a private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_unreachable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Exclude the entire self-payload class from translated reachability"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.no_self_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No finite translated run ends at the closed control or a structurally congruent representative"
     }
   ]
 }

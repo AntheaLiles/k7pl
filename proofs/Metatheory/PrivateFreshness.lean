@@ -57,21 +57,33 @@ private theorem private_other (h : Inert p q) : Other p := by
   | under _ i => exact i
   | via l _ _ i => exact (other_congr l).mpr i
 
-def selfPayload : Proc Empty := hide (pair none none zero)
+def selfAt (A : Type) : Proc A := hide (pair none none zero)
+
+def selfPayload : Proc Empty := selfAt Empty
 
 /-- With both the neighbour and receiver body zero, neither contains
 the private name after substitution. The ordinary target step exists.
 No structural conversion can provide a private step of the local rule. -/
-theorem self_payload_boundary :
-    let y : Option Empty := none
-    let r : Proc (Option (Option Empty)) := zero
-    ¬ Free y zero ∧ ¬ Free y (rename (plug y) r) ∧ Async selfPayload ∧
-    Step true selfPayload zero ∧ ¬ ∃ t, Inert selfPayload t := by
+theorem self_payload_boundary_at (A : Type) :
+    let y : Option A := none
+    let r : Proc (Option (Option A)) := zero
+    ¬ Free y zero ∧ ¬ Free y (rename (plug y) r) ∧ Async (selfAt A) ∧
+    Step true (selfAt A) zero ∧ ¬ ∃ t, Inert (selfAt A) t := by
   refine ⟨id,id,⟨rfl,trivial⟩,?_,?_⟩
   · exact .via (.refl _) (.hideCtx (.sync none none zero zero (fun _ => rfl)))
       (.trans (.hideCtx (.unit _)) .hideZero)
   · rintro ⟨_,i⟩
     exact (private_other i).elim (fun h => h rfl) id
+
+theorem self_payload_boundary :
+    let y : Option Empty := none
+    let r : Proc (Option (Option Empty)) := zero
+    ¬ Free y zero ∧ ¬ Free y (rename (plug y) r) ∧ Async selfPayload ∧
+    Step true selfPayload zero ∧ ¬ ∃ t, Inert selfPayload t :=
+  self_payload_boundary_at Empty
+
+theorem zero_no_inert (t : Proc N) : ¬ Inert zero t :=
+  fun h => private_other h
 
 #print axioms self_payload_boundary
 

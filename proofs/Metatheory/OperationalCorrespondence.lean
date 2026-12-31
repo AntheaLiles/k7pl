@@ -19,15 +19,16 @@ taking its transitive closure again. Only unlabelled reductions are used.
 
 namespace K7PL.Proofs.Metatheory.OperationalCorrespondence
 
-variable {S T : Type}
+universe u
+variable {S T : Type u}
 
-def Preordered {A : Type} (R : A → A → Prop) : Prop :=
+def Preordered {A : Type u} (R : A → A → Prop) : Prop :=
   (∀ a, R a a) ∧ ∀ {a b c}, R a b → R b c → R a c
 
 /-- Peters and van Glabbeek, Definition 3.12 (weak reduction correspondence simulation).
 The second match allows a further path from the derivative. This predicate is a parameter
 of the published characterization, with no simulation of a K7PL translation established. -/
-def CorrespondenceSimulation {A : Type} (path R : A → A → Prop) : Prop :=
+def CorrespondenceSimulation {A : Type u} (path R : A → A → Prop) : Prop :=
   ∀ {p q}, R p q →
     (∀ {p'}, path p p' → ∃ q', path q q' ∧ R p' q') ∧
     (∀ {q'}, path q q' → ∃ p' q'', path p p' ∧ path q' q'' ∧ R p' q'')
@@ -131,16 +132,16 @@ theorem weak_iff (src : S → S → Prop) (tgt : T → T → Prop) (enc : S → 
         exact ⟨_, _, a, b, (restrict _ _).mp c⟩
 
 /-- Definition 3.5. Success can be reached in zero or more reductions. -/
-def May {A : Type} (step : A → A → Prop) (ok : A → Prop) (a : A) :=
+def May {A : Type u} (step : A → A → Prop) (ok : A → Prop) (a : A) :=
   ∃ b, MultiStep step a b ∧ ok b
 
 /-- An infinite execution must make a real step at every index. -/
-def Diverges {A : Type} (step : A → A → Prop) (a : A) :=
+def Diverges {A : Type u} (step : A → A → Prop) (a : A) :=
   ∃ f : Nat → A, f 0 = a ∧ ∀ n, step (f n) (f (n + 1))
 
 /-- The extra observation conditions on the witness in §4.2.
 Each summand uses its own paths, including for divergence. -/
-def Observed {A : Type} (R : A → A → Prop) (success diverges : A → Prop) :=
+def Observed {A : Type u} (R : A → A → Prop) (success diverges : A → Prop) :=
   ∀ {p q}, R p q → (success p ↔ success q) ∧ (diverges q → diverges p)
 
 def Witness (src : S → S → Prop) (tgt : T → T → Prop) (enc : S → T) (R : T → T → Prop)

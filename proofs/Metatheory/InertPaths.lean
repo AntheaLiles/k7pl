@@ -73,10 +73,10 @@ private theorem prepend {a b c} (sub : ∀ {x y}, inert x y → step x y)
   | refl => exact tail
   | step move _ ih => exact .step (sub move) (ih tail)
 
-private theorem bounded (sub : ∀ {x y}, inert x y → step x y)
+private theorem bounded
     (diamond : Commutes step inert) (first : First src step inert enc)
     {n s t} (path : Within step n (enc s) t) :
-    ∃ r, MultiStep src s r ∧ MultiStep step t (enc r) := by
+    ∃ r, MultiStep src s r ∧ MultiStep inert t (enc r) := by
   induction n generalizing s t with
   | zero =>
     cases path
@@ -88,13 +88,14 @@ private theorem bounded (sub : ∀ {x y}, inert x y → step x y)
       obtain ⟨a, source, chain⟩ := first move
       obtain ⟨b, shorter, residual⟩ := many diamond chain rest
       obtain ⟨r, p, q⟩ := ih shorter
-      exact ⟨r, .step source p, prepend sub residual q⟩
+      exact ⟨r, .step source p, prepend (fun h => h) residual q⟩
 
-/-- Theorem 1, relational part, conditional on Observation 3, First and Commutes. -/
-theorem soundness (sub : ∀ {x y}, inert x y → step x y)
+/-- Retain the inert chain in the induction of Theorem 1 before
+using Observation 3. This intermediate formulation is local. -/
+theorem private_tail
     (diamond : Commutes step inert) (first : First src step inert enc)
     {s t} (path : MultiStep step (enc s) t) :
-    ∃ r, MultiStep src s r ∧ MultiStep step t (enc r) := by
+    ∃ r, MultiStep src s r ∧ MultiStep inert t (enc r) := by
   have length : ∀ {x y}, MultiStep step x y → ∃ n, Within step n x y := by
     intro x y h
     induction h with
@@ -103,7 +104,15 @@ theorem soundness (sub : ∀ {x y}, inert x y → step x y)
       obtain ⟨n, rest⟩ := ih
       exact ⟨n+1, .more move rest⟩
   obtain ⟨_, short⟩ := length path
-  exact bounded sub diamond first short
+  exact bounded diamond first short
+
+/-- Theorem 1, relational part, conditional on Observation 3, First and Commutes. -/
+theorem soundness (sub : ∀ {x y}, inert x y → step x y)
+    (diamond : Commutes step inert) (first : First src step inert enc)
+    {s t} (path : MultiStep step (enc s) t) :
+    ∃ r, MultiStep src s r ∧ MultiStep step t (enc r) := by
+  obtain ⟨r,h,k⟩ := private_tail diamond first path
+  exact ⟨r,h,prepend sub k (.refl _)⟩
 
 def Infinite (step : T → T → Prop) (x : T) : Prop :=
   ∃ path : Nat → T, path 0 = x ∧ ∀ n, step (path n) (path (n+1))
