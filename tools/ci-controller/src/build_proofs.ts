@@ -381,6 +381,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.separate_square",
   "K7PL.Proofs.Metatheory.Boudol.commutes_of_alignment",
   "K7PL.Proofs.Metatheory.Boudol.first_of_recovery",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.same_holes",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.fill_translation",
+  "K7PL.Proofs.Metatheory.Boudol.Contexts.compositional",
 ] as const;
 
 /**

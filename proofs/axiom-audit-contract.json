@@ -2344,6 +2344,29 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 8 with Observation 4 on classes under recovery of exposed pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.same_holes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Boudol context translation preserves the ordered list of typed hole occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.fill_translation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Filling translated argument contexts commutes with the scoped Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.compositional",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Definition 2(1) and section 4.1: one scoped asynchronous context for all arguments"
     }
   ]
 }
