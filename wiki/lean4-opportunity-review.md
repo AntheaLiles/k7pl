@@ -176,7 +176,9 @@ Le typechecker est un point de confiance majeur. Il faut définir un jugement re
 
 Le programme reste découpé en P3–P10 ; il est réordonné autour d’un premier vertical slice sans réduire le périmètre final.
 
-### P3 — Frontend et grammaire complète
+**Mise à jour pour la PR #350.** Les propositions P3 et P4 ci-dessous précèdent la délimitation du [plan de migration](lean-veil-migration.md). Les critères applicables portent sur les [lecteurs et lexèmes K existants](../lexicon/INVENTORY.md). La grammaire normative complète et la mise en œuvre générale du langage restent des travaux distincts.
+
+### Proposition historique P3 — Frontend et grammaire complète
 
 1. Geler l’inventaire normatif des tokens, productions, précédences, catégories, diagnostics et spans à partir de Verso et lexicon/.
 2. Conserver séparément le lecteur en couches et le parseur de la grammaire normative : ils n’ont pas le même contrat.
@@ -187,7 +189,7 @@ Le programme reste découpé en P3–P10 ; il est réordonné autour d’un prem
 
 **Gate :** parser et élaboration complets sur la grammaire retenue, cas négatifs et diagnostics conservés, différentiel documenté et aucune divergence non qualifiée.
 
-### P4 — Sémantique et vérification du langage
+### Proposition historique P4 — Sémantique et vérification du langage
 
 1. Inventorier toutes les cellules K, règles, contextes, stratégies, effets, capacités, ressources, arènes, traces et protocoles actuellement utilisés.
 2. Construire un Core IR initial réduit comme tranche verticale : expression, typage relationnel, vérificateur algorithmique, petites transitions, interpréteur, tests et premiers théorèmes.

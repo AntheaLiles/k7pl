@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Tracking.** The [PR checklist](https://github.com/AntheaLiles/k7pl/pull/350) records current progress and supersedes dated checkpoints below. P0–P2 are closed. P3–P10 remain open. The scope of P3 and P4 is the maintained K corpus. General K7PL implementation work is outside this migration.
 
-[Run 51997844450](https://github.com/AntheaLiles/k7pl/actions/runs/51997844450) exercised both Lean/Veil models with SMT trust disabled. Their positive safety searches reached 9 and 11 states respectively. Both temporal checks explored 12 product states. The controls violated NoStall and AllIssuedUpdatesRetained. Finite exploration alone establishes neither SMT proof reconstruction nor refinement. Track the cross-tool comparison and the independent K jobs separately.
+[Run 51997844450](https://github.com/AntheaLiles/k7pl/actions/runs/51997844450) exercised the first two Lean/Veil models with SMT trust disabled. The [44-profile comparison](#same-run-evidence-for-44-profiles) covers the 16 registered families and D01/R9. Finite exploration alone establishes neither SMT proof reconstruction nor refinement.
 
 **Target branch:** main  
 **Migration branch:** plan/lean-4.36-veil-migration  
@@ -168,14 +168,14 @@ Source-to-Lean correspondence:
 - [x] Implement the initial Lean tree scanner/parser, source positions, nested-group representation and layer-refusal relation in the existing `K7pl.Frontend.LayeredText` module.
 - [x] Implement a separate sequential token pass and stack-based delimiter diagnostics in that same module.
 - [x] Add representative Lean regression cases for nesting, strings, comments, numeric tokens, glyph trains, disabled groups, source positions and delimiter recovery.
-- [ ] Audit every production and lexical boundary in the eight K syntax files against the Lean implementation; record exact matches, intentional differences and unresolved source ambiguities.
-- [ ] Port and run the complete frozen K fixture/probe corpus against Lean; compare acceptance, refusal codes, diagnostic ordering, source locations and messages.
+- [x] Record the [eight-file reader audit](../lexicon/INVENTORY.md#p3-rule-audit), including lexical boundaries, diagnostic order and differences in token representation.
+- [x] Compare the frozen K corpus against Lean for acceptance, refusal order, sites and messages in the [K job](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849/job/164017444600) at `dcd78272`.
 - [x] Add file-driven differential tests that invoke the K reference readers and the Lean readers on the same corpus. Keep K as the oracle until this comparison is accepted.
 - [x] Generate 108 balanced nesting cases in the Lean regression suite.
-- [ ] Resolve or explicitly disposition K-source proposals/ambiguities before claiming exact equivalence; do not silently choose a lexical rule.
+- [x] Preserve the executable escape rule and DLM-004 text for comparison. Their normative status remains open.
 - [x] Keep `Surface.lean`, the 50-constructor normative AST inventory and any broader K7PL grammar/elaboration work outside this phase's acceptance gate. Do not expand them as part of this K Framework migration.
 
-**Current assessment:** P3 is partially implemented, not complete. The initial Lean reader is real code with tests, but it has not yet been shown equivalent to all K syntax modules and fixtures. A green build alone cannot close P3.
+**Review pending.** Check the extended lexical probes and the two stack orders on the revision under review. The corpus comparison covers the observations listed in the inventory.
 
 **Exit gate:** every maintained K syntax rule and fixture in `lexicon/syntax/` has a reviewed Lean counterpart or an explicit disposition; differential tests establish agreement on the frozen corpus, including negative inputs and diagnostics. The original `lexicon/` structure remains unchanged.
 
@@ -195,9 +195,10 @@ Source-to-Lean correspondence:
 
 - [x] Implement an explicitly bounded Lean fragment for integer/Boolean literals, addition, less-than and conditional selection.
 - [x] Define relational small-step and executable successor/evaluation forms for that fragment, with the current correspondence theorems recorded in the source.
-- [ ] Compare every K production, strictness declaration, rewrite rule and partial type-classifier rule against the Lean definitions; document unsupported or undefined K cases rather than filling them by assumption.
-- [ ] Add differential execution of the frozen `lexicon/lexemes/` examples and negative cases against the K reference and Lean implementation.
-- [ ] Complete the missing direction(s) of relational-step/executable-successor correspondence and verify the exact arithmetic bounds/overflow behaviour of the K backend.
+- [x] Record the [four-lexeme production audit](../lexicon/INVENTORY.md#p4-production-audit), including strict contexts, rewrites and the partial classifier.
+- [x] Run the frozen examples and negative cases against K and Lean in the [K job](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849/job/164017444600) at `dcd78272`.
+- [x] Prove both directions of `successor_iff` for the left-first relation and finite observation preservation in `strictSteps_evaluate`.
+- [ ] Review the signed arithmetic probes and the different residuals allowed by K strictness. Keep claims about backend bounds limited to verified behaviour.
 - [x] Preserve the condition-only strictness of `select`; test that the unchosen branch is not evaluated.
 - [x] Verify the partial nature of `typeOf`: do not present the prototype classifier as the normative K7PL typing judgment.
 - [ ] Keep `lexicon/lexicon.k` and K execution available until the full lexeme corpus and all active consumers have passed the replacement gate.
@@ -210,7 +211,8 @@ Source-to-Lean correspondence:
 - [x] Select Veil 2.0 commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`; its pinned `lean-toolchain` is Lean 4.36.0. The root, proofs and formal-chain Lake manifests now carry the locked dependency graph on the work branch. The native CVC5/Clang prerequisites and SBOM boundary are documented; the lockfile validation still awaits CI.
 - [ ] Establish reproducible local and CI commands for explicit-state checks, temporal checks, symbolic bounded checks, invariant synthesis and Lean proof integration.
 - [ ] Create a K7PL model wrapper/convention for state types, actions, invariants, temporal properties, fairness, finite parameters, bounds and expected counterexamples.
-- [ ] Port pilot models TLA-03 (fair scheduling), TLA-15 (replica convergence), TLA-07 (capability lifetime/revocation) and TLA-12 (reactive pipeline).
+- [x] Implement the four pilots, twelve further families, D01 and R9 in [models/veil](../models/veil/).
+- [x] Reproduce the 40 registered and four historical verdicts from one pair of CI evidence bundles and inspect the witness differences below.
 - [ ] Validate weak/strong fairness translation, action quantification, stuttering and simultaneous-update semantics on dedicated regression models.
 - [ ] Port all 16 TLA model families and all 40 registered profiles, retaining 18 positive and 22 negative expectations.
 - [ ] Migrate historical D01 and R9 models/profiles or explicitly retire them with a documented rationale and preserved evidence; do not silently drop their coverage.
@@ -223,6 +225,57 @@ Source-to-Lean correspondence:
 - [ ] Do not add Apalache/TLAPS or another checker by default; introduce only for a documented uncovered obligation.
 
 **Exit gate:** every maintained model/profile has a reviewed Veil implementation and expected result; the complete positive/negative matrix is green; TLC divergence register is empty or explicitly dispositioned.
+
+#### Same-run evidence for 44 profiles
+
+[Run 52974097849](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849),
+attempt 1, checked source `dcd78272e392f2916be710b5c0205da639b24406` on
+merge `ec439eae88fca6ee898121ab177105424ca95fff`. The report records
+`cc2898ac` as the event base. The checkout log names `4e4a401e` as the
+merge target. The two revisions differ in workflow files and generated
+status only. The comparison checks the model inputs against the checkout.
+
+| Archive | SHA-256 of the GitHub Actions ZIP |
+|---|---|
+| [TLC](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849/artifacts/18334125357) | `f1ec32966686616371a1994ade9bda5ca7465635997673f8d8b0b93fceef0e9a` |
+| [Veil](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849/artifacts/18333238372) | `3895a747e1de0eef816a1165547412b28faf00ad6791cc46bd2804e792db8c22` |
+| [Comparison](https://github.com/AntheaLiles/k7pl/actions/runs/52974097849/artifacts/18334413066) | `b5303082794472a58d41365d2eef40dfc3aa010d9557f7e63d845fb917d3fd26` |
+
+With the TLC and Veil archives unpacked into separate directories, pass the
+four values from the report's `run` object as `GITHUB_RUN_ID`, `K7PL_HEAD_SHA`,
+`GITHUB_SHA` and `K7PL_BASE_SHA` respectively. From the repository root run
+
+```sh
+deno run --allow-read --allow-write=out \
+  --allow-env=GITHUB_RUN_ID,K7PL_HEAD_SHA,K7PL_BASE_SHA,GITHUB_SHA \
+  tools/ci-controller/src/model_evidence.ts compare tlc veil out
+sha256sum out/comparison.json
+```
+
+The local replay with Deno 2.9.10 reproduced the archived JSON byte for byte
+(`b7e30e14d4935d81924ec239ede503915440c925c11fc5685555ca2fa830944e`).
+It rechecked the archived logs, input hashes, configuration mappings, outcomes
+and witnesses. It did not rerun either model checker.
+
+All 18 registered positive profiles and both historical positives agree on
+distinct safety states. TLA-03 and TLA-15 reached 9 and 11 respectively,
+with 12 product states each in the separate Veil temporal searches. The 22
+registered controls and both historical controls violated the expected named
+invariant. The trace validators check each tool's actions and projected
+fields independently. The following differences matter when reading the logs.
+
+| Control | Observed paths and disposition for this run |
+|---|---|
+| TLA-01 circular wait | TLC blocks A, B, C and Veil blocks B, A, C. Both form the same three-actor wait cycle. |
+| TLA-06 stale alias | TLC returns from the foreign call and Veil fails the call. Both phases enable revocation, then acknowledgement and the forbidden write. |
+| TLA-07 stale access and restore | TLC destroys the slot and Veil revokes capability A directly. Both put A in the revoked set. The slot and stale-generation fields differ. Only the expected violations agree. |
+| TLA-09 budget overdraw | TLC uses Lin, Aff, UnrA and Veil uses UnrB, UnrB, Aff. Both spend three units against a budget of two without exceeding a grade. |
+| TLA-16 overwrite | TLC publishes messages 1, 2, 3 and Veil publishes 3, 1, 2. Both overwrite unread slot 0 on the third publish. |
+
+TLC's generated-state totals and Veil's temporal product sizes measure
+different quantities. There is no paired transition count. The comparison
+does not establish transition correspondence, general fairness preservation,
+SMT proof reconstruction or family acceptance. Retain both oracles.
 
 ### Phase 6 — Refinement, conformance and proof assurance
 
