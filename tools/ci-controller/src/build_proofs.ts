@@ -462,6 +462,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.sound_of_matching",
   "K7PL.Proofs.Metatheory.Boudol.divergence_of_matching",
   "K7PL.Proofs.Metatheory.Boudol.success_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.Restrictions.embed_injective",
+  "K7PL.Proofs.Metatheory.Boudol.Restrictions.transport",
 ] as const;
 
 /**

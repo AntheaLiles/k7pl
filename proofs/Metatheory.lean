@@ -91,3 +91,4 @@ import Metatheory.RigidPeak
 import Metatheory.PlainPeak
 import Metatheory.ParallelMatching
 import Metatheory.AsyncPaths
+import Metatheory.ScopeRenaming

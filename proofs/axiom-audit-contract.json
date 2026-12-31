@@ -2944,6 +2944,19 @@
         "Quot.sound"
       ],
       "role": "Conditional reachable success equivalence on representatives under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.embed_injective",
+      "axioms": [],
+      "role": "Distinct outer names remain distinct under nested restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.transport",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport every body across an injective scope map that fixes the outer names"
     }
   ]
 }
