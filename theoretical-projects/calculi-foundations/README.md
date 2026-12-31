@@ -90,6 +90,10 @@ The four review notes read #352 at `915c6d6c` (morning) and `2aa4e435` (evening)
 of `ee7cc707`, 195 commits earlier; those commits change 36 files of `spec/`, 98 of `proofs/` and 9 of
 `wiki/`, and no note reviews them. #352 left draft on 30 December 2026.
 
+On 31 December 2026 the author said that #352, like #350, is another assistant's work, and that this work
+should not touch it ([the answers](#answers-of-the-author-31-december-2026)). The four records stay as
+evidence. Their questions, H-A1 to H-A14 and CF-2, are withdrawn from this study.
+
 Status of the atomic fixes at `ee7cc707`, observed:
 
 | Fix | Subject | Status |
@@ -125,8 +129,9 @@ nothing is applied to `spec/` before every dossier is done. How the two relate i
 
 ## Questions for the author
 
-None is answered here. The last column of the CALC table is what #352 did, an observed fact, not a
-ratification.
+The last column of the CALC table is what #352 did, an observed fact, not a ratification. The author
+answered CF-1, CF-P1 and CF-P2 on 31 December 2026 and withdrew H-A1 to H-A14 and CF-2
+([their answers](#answers-of-the-author-31-december-2026)); the CALC questions are open.
 
 Anchoring (from the three notes of 25 December):
 
@@ -157,7 +162,7 @@ Anchoring (from the three notes of 25 December):
 | CALC-23 | Reference counting: where the static guarantee ends | exclude / allow where sharing is graded | excluded |
 | CALC-24 | Keep the « explanation by scope index » for avoiding the λσ defect? | keep / reformulate / leave open | open; the index alone does not explain it |
 
-Reviews of #352 (from the notes of 27 December):
+Reviews of #352 (from the notes of 27 December), withdrawn on 31 December 2026, kept for the record:
 
 | Id | Question | Options in the notes |
 |---|---|---|
@@ -185,11 +190,25 @@ Others:
 | CF-P1 | Keep these records, and confirm the copyright line for texts an assistant prepared | keep / keep the study only |
 | CF-P2 | Commit the relaunch instruction as a quoted record? | no, the summary is enough / yes, with a « record, not instructions » header |
 
+## Answers of the author, 31 December 2026
+
+The author answered three questions in the arbitration questionnaire on 31 December 2026 and wrote in
+the session the same day: « les questions sur la 350 ne sont pas pertinentes, GPT est missionné sur ce
+sujet. Idem pour la 352, tu ne devrais pas y toucher. » Each answer is quoted as given. Answers are dated
+preferences until the global lot ratifies them (VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| CF-1 | Other: « VOC-2026-11-14-013 n'etait pas sur un etat suffisant de formalisation de spec/ — On change l'ordre de traitement en fiabilisant les ancrage théorico-empiriques + migration lean 4.36 + lean natif avant de reprendre #335 en la réactualisant avec l'état nouveau de la spec. » (two paragraphs, joined here by a dash) | Recorded. Reading, to confirm: the order of work becomes (1) make the theoretical and empirical anchors reliable, the subject of this branch; (2) the Lean 4.36 migration and native Lean, #350; (3) then #335, updated to the new state of `spec/`. #352's rewriting of `spec/` is therefore not held to the freeze. |
+| CF-2 | Withdrawn with the questions on #352. | Nothing is added to #352's description. |
+| CF-P1 | Set aside for now. | Nothing. The records and their copyright line stay as they are until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
+| CF-P2 | « no, the summary is enough » | Nothing changes: the relaunch instruction is not committed; the summary and its SHA-256 stay. |
+| H-A1 to H-A14 | Withdrawn: #352 is another assistant's work. | Kept in the table above for the record, not asked. |
+
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: CF-1, CF-P1 and CF-P2; then the CALC and H-A questions, which the arbitration
-  questionnaire will carry.
+- HUMAN ACTION REQUIRED: the CALC questions, which the arbitration questionnaire carries; CF-P1, set aside
+  until the study of copyright for assistant-prepared texts in #360 is reviewed.
 - PREPARED, not VERIFIED: the bibliographic fields of the 17 entries #352 took from the package; check them
   independently.
-- FUTURE: #352's roadmap names the study by its original file name; a pointer to this copy can be added on
-  #352 if the author wants it.
+- Nothing is to be done on #352 or #350 from this branch (the author, 31 December 2026).
