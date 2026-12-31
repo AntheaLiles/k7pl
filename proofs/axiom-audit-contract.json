@@ -3219,6 +3219,23 @@
         "Quot.sound"
       ],
       "role": "Recover the translation of the residual in the same outer scope as a neighbour over source names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_output",
+      "axioms": [],
+      "role": "Recover the source output and its own private wait while retaining unrelated components"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_input",
+      "axioms": [],
+      "role": "Recover a source input on the original subject and exclude auxiliary waits"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_source_pair",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Recover both source occurrences with one residual and a private name absent from it"
     }
   ]
 }

@@ -100,3 +100,4 @@ import Metatheory.PrivateFreshness
 import Metatheory.SourceAllocation
 import Metatheory.OutputLayout
 import Metatheory.RecloseOutputs
+import Metatheory.SourceOccurrences
