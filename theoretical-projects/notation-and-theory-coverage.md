@@ -58,8 +58,10 @@ where to check a transfer first. It decides nothing about the language.
 - [x] Map the cited entries of the bibliography to these rows. Add a row for each theory that has none.
   The 391 entries are mapped in [the theory sources](theory-sources.md#theories-with-cited-sources).
   The 18 cited theories with no #352 row are listed [below](#cited-theories-without-a-352-row).
-- [x] Source every theory the specification evokes. [The theory sources](theory-sources.md) list 139
-  theories with an uncited mention, a primary source proposed for 126 of them, and 3 items to watch.
+- [x] Source every theory the specification evokes. [The theory sources](theory-sources.md) list 140
+  theories with an uncited mention, a primary source proposed for 127 of them, and 3 items to watch.
+- [x] Refresh the theory sources at the head `36e0db34` of #352, and apply the citation rule of
+  27 December 2026 to the [names without a key](theory-sources.md#names-in-the-text-without-a-key).
 - [ ] The author judges the fit of each proposed source and answers the
   [citations to check](theory-sources.md#citations-to-check-for-the-author). Bibliography changes wait for
   the writing phase.

@@ -13,15 +13,24 @@ It is not normative. It changes nothing in `spec/` or in the bibliography.
 ## Scope and method
 
 - Specification read: `spec/Spec/` at the head of [#352](https://github.com/AntheaLiles/k7pl/pull/352),
-  commit `1df65424`. Line numbers refer to that commit.
+  commit `36e0db34`. Line numbers refer to that commit. The inventory was first built at `1df65424`.
+  Between the two commits only `C4/UnderlyingProcessCalculus.lean` and
+  `C6/VerificationAndTestStrategies.lean` changed. Their line numbers were mapped through the diff, and
+  the 97 added lines were read for new theories.
 - Bibliography read: `wiki/references.json` at the same commit.
 - Citations: every `{cite "…"}` was extracted, with comma-separated keys split. All 391 entries are cited
   at least once. No cited key is missing from the bibliography.
 - Uncited theories: six read-only audits covered the chapters, the annex and the conclusion. Each listed the
   theories evoked, how they are evoked, and the keys present at each mention. Every location below was
   then checked against the text of the commit.
-- Proposed sources: each was checked for existence in OpenAlex on 30 December 2026 with a title, author
-  and year match. A match marked *likely* or *uncertain* still needs a look at the record.
+- Proposed sources: each was checked for existence in OpenAlex on 30 and 31 December 2026 with a title,
+  author and year match. A match marked *likely* or *uncertain* still needs a look at the record.
+- Citation rule of 27 December 2026: a claim about a language or a system cites its standard or norm
+  where one exists, otherwise its reference article or book. A repository or a website only dates the
+  state of an implementation. Without a normative or scientific reference the mention stays to establish,
+  with no invented reference. The rule is recorded in [decisions](../wiki/decisions.md). The levels used
+  below are, in order: standard or norm, reference article or book, versioned official manual, labelled
+  community or author specification, to establish.
 
 | Status | Meaning |
 |---|---|
@@ -43,11 +52,11 @@ once every dossier is done (VOC-2026-11-14-013).
 | Entries grouped under 58 theories | 337 |
 | Entries that are not theories, in 7 groups | 54 |
 | Entries without DOI or URL | 20 |
-| Theories evoked with at least one uncited mention | 139 |
-| Of which with a proposed source | 126 |
+| Theories evoked with at least one uncited mention | 140 |
+| Of which with a proposed source | 127 |
 | Of which cited elsewhere only | 10 |
 | Of which to watch in the literature | 3 |
-| Distinct proposed sources checked in OpenAlex | 169 |
+| Distinct proposed sources checked in OpenAlex | 170 |
 
 ## Theories with cited sources
 
@@ -128,18 +137,18 @@ theory; its fit to the K7PL use stays to be judged.
 | Theory | Uncited mentions | Evoked as | Already in the bibliography | Proposed source | Status | Note |
 |---|---|---|---|---|---|---|
 | Structural (small-step) operational semantics, evaluation contexts | `C4/OperationalSemantics.lean:16, 26`; `C3/TypeGrammar.lean:30`; `C6.lean:33` | foundation | — | [Plotkin 2004](https://doi.org/10.1016/j.jlap.2004.05.001) | proposed | — |
-| Labelled transition systems; Kripke structures | `C4/OperationalSemantics.lean:36-59`; `C6/VerificationAndTestStrategies.lean:110, 259` | foundation | — | [Keller 1976](https://doi.org/10.1145/360248.360251); [Kripke 1963](https://openalex.org/W7248470926) | proposed | — |
+| Labelled transition systems; Kripke structures | `C4/OperationalSemantics.lean:36-59`; `C6/VerificationAndTestStrategies.lean:110, 274, 312` | foundation | — | [Keller 1976](https://doi.org/10.1145/360248.360251); [Kripke 1963](https://openalex.org/W7248470926) | proposed | — |
 | Labelled partial-order traces; causality | `C4/OperationalSemantics.lean:32`; `C3/TypingRules.lean:1436`; `C6/VerificationAndTestStrategies.lean:85` | foundation | `nielsenPetriNets1981` (event structures) | [Pratt 1986](https://doi.org/10.1007/bf01379149); [Mazurkiewicz 1987](https://doi.org/10.1007/3-540-17906-2_30) (likely) | proposed | — |
 | Type safety: progress, preservation, canonical forms | `C4/OperationalSemantics.lean:27, 533, 635, 659`; `C3/OpenStructuresEffectsAndMetatheory.lean:238`; `C6/WhatTheSolverReturns.lean:465` | used | `loaderNotes1998`, `wadlerPLFA2022` (C1) | [Wright and Felleisen 1994](https://doi.org/10.1006/inco.1994.1093) | proposed | — |
 | Substitution lemma; capture-avoiding substitution, α-equivalence, freshness | `C2/SixMetatheorySchemas.lean:34-70`; `C4/OperationalSemantics.lean:27, 220`; `C5/ElaborationTheorem.lean:64` | foundation | `pombrioHygienicResugaringCompositional` (C5, α-equivalence) | [de Bruijn 1972](https://doi.org/10.1016/1385-7258(72)90034-0); [Pierce 2002](https://openalex.org/W1557561422) | proposed | — |
 | Logical relations and the fundamental lemma | `C3/TypeGrammar.lean:27`; `C4/OperationalSemantics.lean:808, 934-1019`; `C2/ExponentialComonadAndFragments.lean:209` | foundation | `gregersenMechanizedLogicalRelations2021` (C6), `reynoldsTypesAbstraction1983` (C2) | [Tait 1967](https://doi.org/10.2307/2271658); [Statman 1985](https://doi.org/10.1016/s0019-9958(85)80001-2) | proposed | Plotkin's 1973 report was not found in OpenAlex. |
 | Relational parametricity | `C2/RefinementSystem.lean:208`; `C5/SpecialisedNotations.lean:168`; `C6.lean:53` | used | `reynoldsTypesAbstraction1983`, `algehedSimpleNoninterferenceParametricity2019` | [Wadler 1989](https://doi.org/10.1145/99370.99404) | proposed | — |
 | Contextual (observational) equivalence | `C1/GerminalAxiomatics.lean:828`; `C2/RefinementSystem.lean:238` | defined | — | [Morris 1968](https://openalex.org/W2141568518) | proposed | — |
-| Full abstraction | `Conclusion.lean:92`; `C2/ExponentialComonadAndFragments.lean:30`; `C4/UnderlyingProcessCalculus.lean:196` | named; goal | `petersAnalysingEncodability2015` (C4), `vanstrydonckLinearCapabilitiesFully2019` (C6) | [Milner 1977](https://doi.org/10.1016/0304-3975(77)90053-6); [Plotkin 1977](https://doi.org/10.1016/0304-3975(77)90044-5) | proposed | — |
-| Simulation and forward simulation of a translation | `C1/ReadingGuide.lean:120`; `C2/SixMetatheorySchemas.lean:254`; `C4/OperationalSemantics.lean:823`; `C4/UnderlyingProcessCalculus.lean:499`; `C5/SpecialisedNotations.lean:323` | open obligation | `petersAnalysingEncodability2015` (operational correspondence) | [Milner 1971](https://openalex.org/W2162844904); [Lynch and Vaandrager 1995](https://doi.org/10.1006/inco.1995.1134) (likely) | proposed | — |
+| Full abstraction | `Conclusion.lean:92`; `C2/ExponentialComonadAndFragments.lean:30`; `C4/UnderlyingProcessCalculus.lean:243` | named; goal | `petersAnalysingEncodability2015` (C4), `vanstrydonckLinearCapabilitiesFully2019` (C6) | [Milner 1977](https://doi.org/10.1016/0304-3975(77)90053-6); [Plotkin 1977](https://doi.org/10.1016/0304-3975(77)90044-5) | proposed | — |
+| Simulation and forward simulation of a translation | `C1/ReadingGuide.lean:120`; `C2/SixMetatheorySchemas.lean:254`; `C4/OperationalSemantics.lean:823`; `C4/UnderlyingProcessCalculus.lean:546`; `C5/SpecialisedNotations.lean:323` | open obligation | `petersAnalysingEncodability2015` (operational correspondence) | [Milner 1971](https://openalex.org/W2162844904); [Lynch and Vaandrager 1995](https://doi.org/10.1006/inco.1995.1134) (likely) | proposed | — |
 | Definitional interpreters; environment abstract machine | `C4/OperationalSemantics.lean:802-818` | compared | `reynoldsGEDANKENSimpleTypeless1970` (GEDANKEN, not the interpreters) | [Reynolds 1972](https://doi.org/10.1145/800194.805852); [Landin 1964](https://doi.org/10.1093/comjnl/6.4.308) | proposed | C4 names Reynolds and GEDANKEN at line 817 without a key. |
 | Continuation-passing translation; call-by-name and call-by-value | `C4/OperationalSemantics.lean:1263` | used | `danvyAbstractingControl1990`, `biernackaOperationalFoundation2005` (C1) | [Plotkin 1975](https://doi.org/10.1016/0304-3975(75)90017-1) | proposed | — |
-| Call-by-push-value as the evaluation order | `C4/OperationalSemantics.lean:514, 1263`; `C4/UnderlyingProcessCalculus.lean:444` | foundation | `levyCallByPushValue1999`, `levyAdjunctionModels2005` | — | cited elsewhere | — |
+| Call-by-push-value as the evaluation order | `C4/OperationalSemantics.lean:514, 1263`; `C4/UnderlyingProcessCalculus.lean:491` | foundation | `levyCallByPushValue1999`, `levyAdjunctionModels2005` | — | cited elsewhere | — |
 | Lazy evaluation | `C5/UniversalSExpressions.lean:244` | used | `hudakHistoryHaskellBeing2007` (C1) | [Friedman and Wise 1976](https://openalex.org/W1525140360) | proposed | Henderson and Morris 1976 matched only its proceedings volume. |
 | Undecidability of semantic program equivalence | `C6/WhatTheSolverReturns.lean:426` | named | — | [Rice 1953](https://doi.org/10.1090/s0002-9947-1953-0053041-6) | proposed | — |
 | Verified compiler correctness | `C1/Postulates.lean:54` | used | `pattersonNext700Compiler`, `wangCompCertELFVerifiedSeparate2020` (C6) | [Leroy 2009](https://doi.org/10.1145/1538788.1538814) | proposed | — |
@@ -190,7 +199,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Preorder-enriched categories | `C1/ReadingGuide.lean:106`; `C2/AdjunctionsAndEnrichment.lean:96` | foundation | — | [Kelly 1982](https://openalex.org/W1507692549) | proposed | — |
 | *-autonomous categories | `C3/ValueConstraints.lean:245-246` | excluded | — | [Barr 1979](https://doi.org/10.1007/bfb0064579) | proposed | — |
 | Initial algebras, Lambek's lemma, catamorphisms | `C1/ReadingGuide.lean:188`; `C2/AlgebrasCoalgebrasAndFixedPoints.lean:26-44`; `C4/LocalScale.lean:188` | foundation | `allaisTypeScopeSafe2018`, `fioreFormalMetatheorySecondorder2022` (C5) | [Lambek 1968](https://doi.org/10.1007/bf01110627); [Goguen et al. 1977](https://doi.org/10.1145/321992.321997); [Meijer, Fokkinga and Paterson 1991](https://doi.org/10.1007/3540543961_7); [Hutton 1999](https://doi.org/10.1017/s0956796899003500) | proposed | — |
-| Final coalgebras, anamorphisms, actors as coalgebras | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:167, 250`; `C4/UnderlyingProcessCalculus.lean:362` | foundation | `abelWellfoundedRecursionCopatterns2016`, `keizerSessionCoalgebrasCoalgebraic2021` | [Rutten 2000](https://doi.org/10.1016/s0304-3975(00)00056-6) | proposed | — |
+| Final coalgebras, anamorphisms, actors as coalgebras | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:167, 250`; `C4/UnderlyingProcessCalculus.lean:409` | foundation | `abelWellfoundedRecursionCopatterns2016`, `keizerSessionCoalgebrasCoalgebraic2021` | [Rutten 2000](https://doi.org/10.1016/s0304-3975(00)00056-6) | proposed | — |
 | Presheaf semantics of binding | `C5/SpecialisedNotations.lean:240` | named | `fioreFormalMetatheorySecondorder2022` | [Fiore, Plotkin and Turi 1999](https://doi.org/10.1109/lics.1999.782615) | proposed | Fiore and Szamozvancev are cited at C5/SpecialisedNotations.lean:137. |
 
 ### Linear and substructural
@@ -200,7 +209,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Substructural fragments: linear, affine, relevant, cartesian | `C1/ReadingGuide.lean:180`; `C3/GradedSystem.lean:89-156`; `C4/OperationalSemantics.lean:424` | foundation | `girardLinearLogic1987`, `hanukaevUnificationGradedSubstructural2026` | [Anderson and Belnap 1975](https://openalex.org/W1593617641) | proposed | Relevant logic is excluded from the normative scope. |
 | Cut elimination | `C4/OperationalSemantics.lean:1232`; `C4/SystemScale.lean:804` | used | `licataFibrationalFrameworkSubstructural2017`, `kanovichSubexponentialsNoncommutativeLinear2019` | [Gentzen 1935](https://doi.org/10.1007/bf01201353) | proposed | — |
 | Implicit computational complexity: bounded linear logic, safe recursion, LFPL | `C1/GerminalAxiomatics.lean:483-501` | compared; not claimed | `ghicaBoundedLinearTypes2014`, `atkeyPolynomialTimeDependent2024`, `caporasoPredicativeApproachClassification2001` | [Girard, Scedrov and Scott 1992](https://doi.org/10.1016/0304-3975(92)90386-t); [Bellantoni and Cook 1992](https://doi.org/10.1007/bf01201998); [Hofmann 2003](https://doi.org/10.1016/s0890-5401(03)00009-9) | proposed | C1 names LFPL at line 501; Hofmann is not cited. |
-| Ordered (non-commutative) contexts | `C4/UnderlyingProcessCalculus.lean:484` | obstacle | `polakowNaturalDeductionIntuitionistic1999` (C3) | — | cited elsewhere | — |
+| Ordered (non-commutative) contexts | `C4/UnderlyingProcessCalculus.lean:531` | obstacle | `polakowNaturalDeductionIntuitionistic1999` (C3) | — | cited elsewhere | — |
 | Fractional permissions | `C1/Postulates.lean:103`; `C4/ActorScale.lean:214` | foundation | — | [Boyland 2003](https://doi.org/10.1007/3-540-44898-5_4) | proposed | — |
 | Linear capabilities and the capability lemma | `C1/Postulates.lean:294`; `C2/SixMetatheorySchemas.lean:259`; `C3/TypingRules.lean:1199`; `C4/MemoryModels.lean:26` | foundation | `vanstrydonckLinearCapabilitiesFully2019` (C6) | [Walker, Crary and Morrisett 2000](https://doi.org/10.1145/363911.363923); [Dennis and Van Horn 1966](https://doi.org/10.1145/365230.365252) | proposed | — |
 | Separation logic | `C1/Postulates.lean:279`; `C2/AmbientCategory.lean:57` | foundation | `devilhenaSeparationLogicEffect2021`, `mevelFormalVerificationConcurrent2021` | [Reynolds 2002](https://doi.org/10.1109/lics.2002.1029817) | proposed | — |
@@ -215,7 +224,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Effect quantales | `C1/GerminalAxiomatics.lean:331`; `C3/TypeGrammar.lean:50`; `C4/OperationalSemantics.lean:371`; `C5/WhatAMacroDeclares.lean:92` | foundation | `gordonPolymorphicIterableSequential2021` | [Gordon 2017](https://doi.org/10.4230/lipics.ecoop.2017.13); [Abramsky and Vickers 1993](https://doi.org/10.1017/s0960129500000189) | proposed | — |
 | Monads as notions of computation | `C1/GerminalAxiomatics.lean:443` | foundation | `moggiNotionsComputationMonads1991` | [Moggi 1989](https://doi.org/10.1109/lics.1989.39155) | proposed | — |
 | Indexed and parametric graded monads; effect monoids with suprema | `C3/TypeGrammar.lean:26`; `C3/TypingRules.lean:950`; `C2/SixMetatheorySchemas.lean:179` | foundation | `kuraCategoryTheoreticFrameworkDependent2026`, `orchardEmbeddingEffectSystems2014` | [Katsumata 2014](https://doi.org/10.1145/2535838.2535846); [Orchard, Wadler and Eades 2020](https://doi.org/10.4204/eptcs.317.2) (likely) | proposed | — |
-| Algebraic effects and handlers | `C1/GerminalAxiomatics.lean:267`; `C3/TermGrammar.lean:69`; `C4/UnderlyingProcessCalculus.lean:799` | foundation | `plotkinAlgebraicOperations2003`, `plotkinHandlersAlgebraicEffects2009`, `bauerProgrammingEffects2015` (C2) | — | cited elsewhere | — |
+| Algebraic effects and handlers | `C1/GerminalAxiomatics.lean:267`; `C3/TermGrammar.lean:69`; `C4/UnderlyingProcessCalculus.lean:846` | foundation | `plotkinAlgebraicOperations2003`, `plotkinHandlersAlgebraicEffects2009`, `bauerProgrammingEffects2015` (C2) | — | cited elsewhere | — |
 | Work–depth cost model | `C1/Postulates.lean:126`; `C2/ExponentialComonadAndFragments.lean:220`; `C3/TypeGrammar.lean:122` | foundation | `mannucciResourceBoundedTypeTheory2025` | [Blelloch 1996](https://doi.org/10.1145/227234.227246); [Blelloch and Greiner 1995](https://doi.org/10.1145/224164.224210) | proposed | — |
 | Amortised analysis by the potential method | `C4/OperationalSemantics.lean:700-714`; `C1/Postulates.lean:145` | used | `rajaniUnifyingTypetheoryHigherorder2021`, `grodinAmortizedAnalysisCoalgebra2024` (C2), `okasakiPurelyFunctionalData` (C1) | [Tarjan 1985](https://doi.org/10.1137/0606031) | proposed | — |
 | Cost semantics by ticks | `C4/OperationalSemantics.lean:146` | defined | `niuCostawareLogicalFramework2022` | [Danielsson 2008](https://doi.org/10.1145/1328438.1328457); [Sands 1990](https://openalex.org/W13464817) | proposed | — |
@@ -227,19 +236,20 @@ theory; its fit to the K7PL use stays to be judged.
 
 | Theory | Uncited mentions | Evoked as | Already in the bibliography | Proposed source | Status | Note |
 |---|---|---|---|---|---|---|
-| Least fixed points by iteration on finite lattices | `C1/Introduction.lean:44`; `C3/TypeGrammar.lean:76`; `C4/OperationalSemantics.lean:231`; `C4/UnderlyingProcessCalculus.lean:322`; `C6/CompilationProcess.lean:27` | foundation | `tarskiLatticeFixpoint1955`, `DATAFUN` | [Cousot and Cousot 1979](https://doi.org/10.2140/pjm.1979.82.43) | proposed | Kleene's 1952 book was not found in OpenAlex. |
+| Least fixed points by iteration on finite lattices | `C1/Introduction.lean:44`; `C3/TypeGrammar.lean:76`; `C4/OperationalSemantics.lean:231`; `C4/UnderlyingProcessCalculus.lean:369`; `C6/CompilationProcess.lean:27` | foundation | `tarskiLatticeFixpoint1955`, `DATAFUN` | [Cousot and Cousot 1979](https://doi.org/10.2140/pjm.1979.82.43) | proposed | Kleene's 1952 book was not found in OpenAlex. |
 | Well-founded measures and termination | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:53, 98-99, 129, 140`; `C3/GradedSystem.lean:555`; `C5/UniversalSExpressions.lean:52` | foundation | — | [Floyd 1967](https://doi.org/10.1090/psapm/019/0235771) | proposed | — |
 | Termination by structural recursion | `C1/Introduction.lean:42` | foundation | `matthesRecursionNestedDatatypes2008` | [Abel and Altenkirch 2002](https://doi.org/10.1017/s0956796801004191) | proposed | — |
 | Sized types | `C6/CompilationProcess.lean:64` | used | `abelWellfoundedRecursionCopatterns2016` | [Hughes, Pareto and Sabry 1996](https://doi.org/10.1145/237721.240882) | proposed | — |
-| Productivity and guarded recursion | `C1/ReadingGuide.lean:184`; `C4/Introduction.lean:54`; `C4/UnderlyingProcessCalculus.lean:354`; `C5/UniversalSExpressions.lean:48` | foundation | `xieConaturalNumbersForm2025` (C2) | [Sijtsma 1989](https://doi.org/10.1145/69558.69563); [Coquand 1994](https://doi.org/10.1007/3-540-58085-9_72); [Nakano 2000](https://doi.org/10.1109/lics.2000.855774) | proposed | — |
+| Productivity and guarded recursion | `C1/ReadingGuide.lean:184`; `C4/Introduction.lean:54`; `C4/UnderlyingProcessCalculus.lean:401`; `C5/UniversalSExpressions.lean:48` | foundation | `xieConaturalNumbersForm2025` (C2) | [Sijtsma 1989](https://doi.org/10.1145/69558.69563); [Coquand 1994](https://doi.org/10.1007/3-540-58085-9_72); [Nakano 2000](https://doi.org/10.1109/lics.2000.855774) | proposed | — |
 | Topological sorting | `C2/SixMetatheorySchemas.lean:101-106`; `C3/ValueConstraints.lean:380` | used | — | [Kahn 1962](https://doi.org/10.1145/368996.369025) | proposed | — |
-| Finite automata, subset construction, Myhill–Nerode | `C1/Introduction.lean:32`; `C3/TypingRules.lean:999`; `C4/LocalScale.lean:38`; `C4/UnderlyingProcessCalculus.lean:555` | foundation | `yadavGeneralCategoricalFramework2022`, `bojanczykAutomataTheoryNominal2014` | [Rabin and Scott 1959](https://doi.org/10.1147/rd.32.0114); [Nerode 1958](https://doi.org/10.1090/s0002-9939-1958-0135681-9) | proposed | C4 names Nerode without a key. |
+| Finite automata, subset construction, Myhill–Nerode | `C1/Introduction.lean:32`; `C3/TypingRules.lean:999`; `C4/LocalScale.lean:38`; `C4/UnderlyingProcessCalculus.lean:602` | foundation | `yadavGeneralCategoricalFramework2022`, `bojanczykAutomataTheoryNominal2014` | [Rabin and Scott 1959](https://doi.org/10.1147/rd.32.0114); [Nerode 1958](https://doi.org/10.1090/s0002-9939-1958-0135681-9) | proposed | C4 names Nerode without a key. |
 | Pushdown automata and visibly pushdown languages | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:520`; `C4/LocalScale.lean:39` | used | `jiaDerivativebasedParserGenerator2021` | [Schützenberger 1963](https://doi.org/10.1016/s0019-9958(63)90306-1); [Alur and Madhusudan 2004](https://doi.org/10.1145/1007352.1007390) | proposed | — |
 | Context-free grammars | `C6.lean:33` | named | — | [Chomsky 1956](https://doi.org/10.1109/tit.1956.1056813) | proposed | — |
 | Brzozowski derivatives | `C6.lean:44` | compared | `nowackiTrackingBorrowsRegular` | [Brzozowski 1964](https://doi.org/10.1145/321239.321249) | proposed | — |
 | Regular-expression denial of service | `C4/LocalScale.lean:53` | named | — | [Davis et al. 2018](https://doi.org/10.1145/3236024.3236027) | proposed | Empirical study. |
 | Coroutines and asymmetric semicoroutines | `C4/LocalScale.lean:198`; `C7/CaseStudyINativeReactiveArchitecture.lean:48` | used | — | [Conway 1963](https://doi.org/10.1145/366663.366704); [de Moura and Ierusalimschy 2009](https://doi.org/10.1145/1462166.1462167) | proposed | — |
 | Truncations of fixed points in the general mixed case | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:191` | open literature item | `damatoFormalisingInductiveCoinductive2025`, `kurzApproximationNestedFixpoints2015` | — | to watch | The specification marks this block `unresolved`. To watch in the literature. |
+| Descriptive set theory: analytic sets and a diagonal argument | `C6/VerificationAndTestStrategies.lean:195-198` | proof method of the Lean separation | `carreiroPowerWeak2020` (line 183) | [Kechris 1995](https://doi.org/10.1007/978-1-4612-4190-4) | proposed | The text names no theory. Countable unions and intersections of approximations, projections of closed relations and a diagonal step are the tools of analytic sets. Added in #352 after 1df65424. |
 
 ### Syntax and macros
 
@@ -261,10 +271,10 @@ theory; its fit to the K7PL use stays to be judged.
 
 | Theory | Uncited mentions | Evoked as | Already in the bibliography | Proposed source | Status | Note |
 |---|---|---|---|---|---|---|
-| Asynchronous π-calculus and Boudol's encoding | `C4/UnderlyingProcessCalculus.lean:84-100`; `C4/SystemScale.lean:881` | used | `vanGlabbeekValidity2018` | [Boudol 1992](https://openalex.org/W2101777639); [Honda and Tokoro 1991](https://doi.org/10.1007/bfb0057019) (likely) | proposed | C4 names Boudol without a key. |
-| Barbed congruence | `C4/UnderlyingProcessCalculus.lean:192` | used | `fournetReflexiveCHAMJoincalculus1996`, `pierceBehavioralEquivalencePolymorphic2000` | [Milner and Sangiorgi 1992](https://doi.org/10.1007/3-540-55719-9_114) | proposed | — |
-| GV (functional session types) | `C4/UnderlyingProcessCalculus.lean:126`; `C3/ValueConstraints.lean:173` | named | `jacobsSelfDualDistillationSession2022` | [Gay and Vasconcelos 2010](https://doi.org/10.1017/s0956796809990268) | proposed | GV is named without a key. |
-| Logical relations for session types | `C4/UnderlyingProcessCalculus.lean:563`; `C4/MetalanguageSortSystem.lean:441-578` | foundation | — | [Pérez et al. 2014](https://doi.org/10.1016/j.ic.2014.08.001) | proposed | — |
+| Asynchronous π-calculus and Boudol's encoding | `C4/UnderlyingProcessCalculus.lean:84-105`; `C4/SystemScale.lean:881` | used | `vanGlabbeekValidity2018` | [Boudol 1992](https://openalex.org/W2101777639); [Honda and Tokoro 1991](https://doi.org/10.1007/bfb0057019) (likely) | proposed | C4 names Boudol without a key. |
+| Barbed congruence | `C4/UnderlyingProcessCalculus.lean:239` | used | `fournetReflexiveCHAMJoincalculus1996`, `pierceBehavioralEquivalencePolymorphic2000` | [Milner and Sangiorgi 1992](https://doi.org/10.1007/3-540-55719-9_114) | proposed | — |
+| GV (functional session types) | `C4/UnderlyingProcessCalculus.lean:173`; `C3/ValueConstraints.lean:173` | named | `jacobsSelfDualDistillationSession2022` | [Gay and Vasconcelos 2010](https://doi.org/10.1017/s0956796809990268) | proposed | GV is named without a key. |
+| Logical relations for session types | `C4/UnderlyingProcessCalculus.lean:610`; `C4/MetalanguageSortSystem.lean:441-578` | foundation | — | [Pérez et al. 2014](https://doi.org/10.1016/j.ic.2014.08.001) | proposed | — |
 | Progress-sensitive noninterference for sessions | `C4/MetalanguageSortSystem.lean:597` | named | — | [Derakhshan, Balzer and Jia 2021](https://doi.org/10.1109/lics52264.2021.9470654) | proposed | The text cites “la littérature récente”. |
 | Session types in general | `C1/Postulates.lean:79` | foundation | `hondaTypesDyadicInteraction1993`, `hondaLanguagePrimitives1998` (C3) | — | cited elsewhere | — |
 | Join patterns and mailbox types | `C3/TermGrammar.lean:37`; `C4/OperationalSemantics.lean:72`; `C5/UniversalSExpressions.lean:163` | used | `fournetReflexiveCHAMJoincalculus1996`, `maAlgebraicPatternMatching2008` | [de'Liguoro and Padovani 2018](https://doi.org/10.4230/lipics.ecoop.2018.15); [Fowler et al. 2023](https://doi.org/10.1145/3607832) (likely) | proposed | — |
@@ -275,7 +285,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Fairness | `C2/AlgebrasCoalgebrasAndFixedPoints.lean:301`; `C4/ActorScale.lean:60` | used | `lamportTemporalLogicActions1994` (C6) | [Lehmann, Pnueli and Stavi 1981](https://doi.org/10.1007/3-540-10843-2_22) | proposed | — |
 | Safety and liveness | `C3/TypingRules.lean:562`; `C6.lean:34` | used | — | [Lamport 1977](https://doi.org/10.1109/tse.1977.229904); [Alpern and Schneider 1985](https://doi.org/10.1016/0020-0190(85)90056-0) | proposed | — |
 | Deadlock and wait-for graphs | `C3/ValueConstraints.lean:224, 283, 352-382` | foundation | `jacobsSelfDualDistillationSession2022`, `toninhoInterconnectabilitySessionBasedLogical2018` | [Holt 1972](https://doi.org/10.1145/356603.356607); [Coffman et al. 1971](https://doi.org/10.1145/356586.356588) | proposed | — |
-| Weak memory, release–acquire, happens-before, data-race freedom | `C1/Introduction.lean:41`; `C4/OperationalSemantics.lean:362`; `C4/MemoryModels.lean:24`; `C4/UnderlyingProcessCalculus.lean:415` | foundation | `lahavMakingWeakMemory2021`, `kirkhamFoundationsEmpiricalMemory2020` | [Lamport 1978](https://doi.org/10.1145/359545.359563); [Adve and Hill 1990](https://doi.org/10.1145/325164.325100); [Boehm and Adve 2008](https://doi.org/10.1145/1375581.1375591) | proposed | — |
+| Weak memory, release–acquire, happens-before, data-race freedom | `C1/Introduction.lean:41`; `C4/OperationalSemantics.lean:362`; `C4/MemoryModels.lean:24`; `C4/UnderlyingProcessCalculus.lean:462` | foundation | `lahavMakingWeakMemory2021`, `kirkhamFoundationsEmpiricalMemory2020` | [Lamport 1978](https://doi.org/10.1145/359545.359563); [Adve and Hill 1990](https://doi.org/10.1145/325164.325100); [Boehm and Adve 2008](https://doi.org/10.1145/1375581.1375591) | proposed | — |
 | Kahn process networks | `C4/SystemScale.lean:205, 221` | conjecture | `leeProblemThreads2006` (secondary) | [Kahn 1974](https://openalex.org/W1597755753); [Kahn and MacQueen 1977](https://openalex.org/W7252380246) (likely) | proposed | C4 names Kahn and MacQueen; only Lee is cited. |
 | Linearizability | `C4/SystemScale.lean:743` | excluded | `oliveiravaleCompositionalTheoryLinearizability2023` | [Herlihy and Wing 1990](https://doi.org/10.1145/78969.78972) | proposed | C4 names Herlihy and Wing without a key. |
 | Conflict-free replicated data types | `C3/GradedSystem.lean:582`; `C4/SystemScale.lean:240` | used | — | [Shapiro et al. 2011](https://doi.org/10.1007/978-3-642-24550-3_29) | proposed | — |
@@ -294,7 +304,7 @@ theory; its fit to the K7PL use stays to be judged.
 
 | Theory | Uncited mentions | Evoked as | Already in the bibliography | Proposed source | Status | Note |
 |---|---|---|---|---|---|---|
-| Noninterference | `C3/TypeGrammar.lean:26`; `C4/OperationalSemantics.lean:522, 894, 952`; `C4/UnderlyingProcessCalculus.lean:614` | foundation | `algehedSimpleNoninterferenceParametricity2019`, `gregersenMechanizedLogicalRelations2021`, `smithNewTypeSystem2001` | [Goguen and Meseguer 1982](https://doi.org/10.1109/sp.1982.10014); [Volpano, Smith and Irvine 1996](https://doi.org/10.3233/jcs-1996-42-304); [Sabelfeld and Myers 2003](https://doi.org/10.1109/jsac.2002.806121) | proposed | — |
+| Noninterference | `C3/TypeGrammar.lean:26`; `C4/OperationalSemantics.lean:522, 894, 952`; `C4/UnderlyingProcessCalculus.lean:661` | foundation | `algehedSimpleNoninterferenceParametricity2019`, `gregersenMechanizedLogicalRelations2021`, `smithNewTypeSystem2001` | [Goguen and Meseguer 1982](https://doi.org/10.1109/sp.1982.10014); [Volpano, Smith and Irvine 1996](https://doi.org/10.3233/jcs-1996-42-304); [Sabelfeld and Myers 2003](https://doi.org/10.1109/jsac.2002.806121) | proposed | — |
 | Lattice model of information flow | `C2/AdjunctionsAndEnrichment.lean:135-136`; `C4/OperationalSemantics.lean:892` | foundation | `marshallGradedModalTypes2023` | [Denning 1976](https://doi.org/10.1145/360051.360056) | proposed | — |
 | Timing channels | `C3/TypeGrammar.lean:26`; `C4/OperationalSemantics.lean:1113` | foundation | `stefanAddressingCovertTermination2012`, `zagieboyloUsingInformationFlow2019` | [Agat 2000](https://doi.org/10.1145/325694.325702) | proposed | — |
 | Delimited release and declassification | `C3/TypeGrammar.lean:26`; `C4/MetalanguageSortSystem.lean:577` | used | `sabelfeldModelDelimitedInformation2004` | — | cited elsewhere | — |
@@ -319,28 +329,32 @@ theory; its fit to the K7PL use stays to be judged.
 
 ## Names in the text without a key
 
-These authors or works are named in prose at the location given, with no key on the surrounding lines.
-Each also appears in the previous section.
+These authors, works or languages are named in prose at the location given, with no key on the
+surrounding lines. The level follows the citation rule of 27 December 2026. It says how strong the proposed
+reference is, not whether it fits the passage.
 
-| Named | Location | Proposed source |
-|---|---|---|
-| Kelly and Mac Lane | `C1/ReadingGuide.lean:102` | `kellyCoherenceClosedCategories1971` (cited in C2) |
-| Benton | `C2/ExponentialComonadAndFragments.lean:561` | [Benton 1995](https://doi.org/10.1007/bfb0022251) |
-| Breazu-Tannen | `C3/TypingRules.lean:490` | [Breazu-Tannen et al. 1991](https://doi.org/10.1016/0890-5401(91)90055-7) |
-| Rondon, Kawaguchi and Jhala | `C3/ValueConstraints.lean:24` | [Rondon, Kawaguchi and Jhala 2008](https://doi.org/10.1145/1375581.1375602) |
-| Definition of Standard ML | `C3/TermGrammar.lean:51` | [Milner et al. 1997](https://openalex.org/W1546727036) |
-| Liskov | `C3/OpenStructuresEffectsAndMetatheory.lean:303` | [Liskov and Wing 1994](https://doi.org/10.1145/197320.197383) |
-| Grass | `C3/GradedSystem.lean:250` | to watch |
-| Boudol | `C4/UnderlyingProcessCalculus.lean:84` | [Boudol 1992](https://openalex.org/W2101777639) |
-| Nerode | `C4/UnderlyingProcessCalculus.lean:555` | [Nerode 1958](https://doi.org/10.1090/s0002-9939-1958-0135681-9) |
-| Reynolds, GEDANKEN | `C4/OperationalSemantics.lean:817` | `reynoldsGEDANKENSimpleTypeless1970` (cited elsewhere); [Reynolds 1972](https://doi.org/10.1145/800194.805852) |
-| Kahn and MacQueen | `C4/SystemScale.lean:221` | [Kahn and MacQueen 1977](https://openalex.org/W7252380246) (likely) |
-| Herlihy and Wing | `C4/SystemScale.lean:743` | [Herlihy and Wing 1990](https://doi.org/10.1145/78969.78972) |
-| Ousterhout | `C1/ReadingGuide.lean:187`; `C4/Introduction.lean:26` | [Ousterhout 1998](https://doi.org/10.1109/2.660187) |
-| Racket, Terra | `C5/SpecialisedNotations.lean:120` | [Flatt 2002](https://doi.org/10.1145/581478.581486) for Racket |
-| Damas and Milner | `C6/CompilationProcess.lean:97` | [Damas and Milner 1982](https://doi.org/10.1145/582153.582176) |
-| Futamura | `C6/WhatTheSolverReturns.lean:321` | [Futamura 1999](https://doi.org/10.1023/a:1010095604496) (likely) |
-| Elm, React | `C7/CaseStudyINativeReactiveArchitecture.lean:25` | [Elliott and Hudak 1997](https://doi.org/10.1145/258948.258973) |
+| Named | Location | Proposed source | Level |
+|---|---|---|---|
+| Kelly and Mac Lane | `C1/ReadingGuide.lean:102` | `kellyCoherenceClosedCategories1971` (cited in C2) | reference article |
+| Benton | `C2/ExponentialComonadAndFragments.lean:561` | [Benton 1995](https://doi.org/10.1007/bfb0022251) | reference article |
+| Breazu-Tannen | `C3/TypingRules.lean:490` | [Breazu-Tannen et al. 1991](https://doi.org/10.1016/0890-5401(91)90055-7) | reference article |
+| Rondon, Kawaguchi and Jhala | `C3/ValueConstraints.lean:24` | [Rondon, Kawaguchi and Jhala 2008](https://doi.org/10.1145/1375581.1375602) | reference article |
+| Definition of Standard ML | `C3/TermGrammar.lean:51` | [Milner et al. 1997](https://openalex.org/W1546727036) | reference book; the formal definition of the language, which has no ISO standard |
+| Liskov | `C3/OpenStructuresEffectsAndMetatheory.lean:303` | [Liskov and Wing 1994](https://doi.org/10.1145/197320.197383) | reference article |
+| Grass | `C3/GradedSystem.lean:250` | to watch | to establish |
+| Boudol | `C4/UnderlyingProcessCalculus.lean:84` | [Boudol 1992](https://openalex.org/W2101777639) | reference article (research report) |
+| van Glabbeek, § 4.3 | `C4/UnderlyingProcessCalculus.lean:147` | `vanGlabbeekValidity2018` (cited at lines 64 and 107) | reference article |
+| Nerode | `C4/UnderlyingProcessCalculus.lean:602` | [Nerode 1958](https://doi.org/10.1090/s0002-9939-1958-0135681-9) | reference article |
+| Reynolds, GEDANKEN | `C4/OperationalSemantics.lean:817` | `reynoldsGEDANKENSimpleTypeless1970` (cited elsewhere); [Reynolds 1972](https://doi.org/10.1145/800194.805852) | reference article |
+| Kahn and MacQueen | `C4/SystemScale.lean:221` | [Kahn and MacQueen 1977](https://openalex.org/W7252380246) (likely) | reference article |
+| Herlihy and Wing | `C4/SystemScale.lean:743` | [Herlihy and Wing 1990](https://doi.org/10.1145/78969.78972) | reference article |
+| Ousterhout | `C1/ReadingGuide.lean:187`; `C4/Introduction.lean:26` | [Ousterhout 1998](https://doi.org/10.1109/2.660187) | reference article |
+| Terra | `C5/SpecialisedNotations.lean:119` | [DeVito et al. 2013](https://doi.org/10.1145/2491956.2462166) | reference article; the passage cites Terra for compile-time generation of low-level code |
+| Racket | `C5/SpecialisedNotations.lean:120` | [Flatt 2002](https://doi.org/10.1145/581478.581486) for phase separation; [Flatt 2016](https://doi.org/10.1145/2837614.2837620) for hygiene | reference article for each mechanism the passage names |
+| Damas and Milner | `C6/CompilationProcess.lean:97` | [Damas and Milner 1982](https://doi.org/10.1145/582153.582176) | reference article |
+| Futamura | `C6/WhatTheSolverReturns.lean:321` | [Futamura 1999](https://doi.org/10.1023/a:1010095604496) (likely) | reference article |
+| Elm | `C7/CaseStudyINativeReactiveArchitecture.lean:25` | [Czaplicki and Chong 2013](https://doi.org/10.1145/2491956.2462161) for the language | reference article for the 2013 language, built on signals; the unidirectional architecture the passage names is documented in the official guide, version and date to establish |
+| React | `C7/CaseStudyINativeReactiveArchitecture.lean:25` | none found | to establish; no standard or reference article found, the official documentation would date only a version |
 
 ## Citations to check, for the author
 
@@ -406,6 +420,8 @@ writing phase, or a note that none exists.
 - [ ] Look again for the items marked *to watch*: Grass, monoidal comonads and their coalgebras, and the
   truncations of fixed points in the general mixed case.
 - [ ] Give each entry without DOI or URL a resolvable identifier, or record that none exists.
-- [ ] Confirm the theory assignment against the [evidence matrix](https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-specification-evidence.md)
+- [ ] Name a reference for the unidirectional architecture attributed to Elm and React, or date the
+  official guide and documentation it rests on, under the citation rule.
+- [ ] Confirm the theory assignment against the [evidence matrix](https://github.com/AntheaLiles/k7pl/blob/36e0db34/wiki/calculi-specification-evidence.md)
   of #352 once it merges.
 - [ ] Refresh this inventory when the head of #352 moves.
