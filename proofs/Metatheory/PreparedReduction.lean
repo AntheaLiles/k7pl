@@ -31,7 +31,7 @@ theorem Expand.asynchronous (e : Expand p q) (a : Async p) : Cong true p q := by
   | under _ i => exact .hideCtx (i a)
   | body _ i => exact .repCtx (i a)
 
-private theorem open_step (d : Restrictions M N) {t : Proc M} (h : Expand (d.wrap t) q) :
+theorem open_step (d : Restrictions M N) {t : Proc M} (h : Expand (d.wrap t) q) :
     ∃ v, Expand t v ∧ d.wrap v = q := by
   induction d with
   | empty => exact ⟨_,h,rfl⟩

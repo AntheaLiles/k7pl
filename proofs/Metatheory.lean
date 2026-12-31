@@ -87,3 +87,7 @@ import Metatheory.PrefixCounts
 import Metatheory.HandshakeShapes
 import Metatheory.PrefixOrigins
 import Metatheory.PrefixDelivery
+import Metatheory.RigidPeak
+import Metatheory.PlainPeak
+import Metatheory.ParallelMatching
+import Metatheory.AsyncPaths
