@@ -40,6 +40,7 @@ confirms it for texts an assistant prepared (question CF-P1).
 | [pr352-reaudit-theory-2026-12-27-evening.md](pr352-reaudit-theory-2026-12-27-evening.md) | « Réaudit PR #352, tête 2aa4e435 : apports théoriques depuis 915c6d6c » | 27 Dec | Its theoretical companion |
 | [pr352-structuring-adjustments-2026-12-27-evening.md](pr352-structuring-adjustments-2026-12-27-evening.md) | « Ajustements PR #352 un à un : avant, après, perte, gain » | 27 Dec | Twelve adjustments with proposed arbitrations |
 | [pr352-atomic-fixes-2026-12-27.md](pr352-atomic-fixes-2026-12-27.md) | untitled list | undated | Twelve atomic fixes, each with an acceptance criterion |
+| [categories-automata-types-exchange-2026-12-31.md](categories-automata-types-exchange-2026-12-31.md) | untitled exchange, shared as `deepseek-theory-inventory.md` | 31 Dec | Anchoring in categories, automata and types; interoperation by actor; deadlock freedom. Checked against the specification and the literature ([below](#the-exchange-of-31-december-2026)) |
 
 **Not committed**: the instruction the author sent to ChatGPT after the morning review
 (`prompt-relance-chatgpt-pr352.md`, 1,208 words, SHA-256 `81b95bdc8264407fae4aa179d4c1c20417cda54578190630796bf6d1b55b4284`).
@@ -83,6 +84,26 @@ became « retient », « est un fragment nommé » became « ne fixe pas le frag
 obligation in chapter 6; a Church 1932 entry was added then removed. #352 also corrected the package: Wadler
 2012 is the classical side, Hennessy–Milner gives strong bisimilarity under image-finiteness, the
 Fournet–Gonthier equivalence is limited to asynchronous π without sum.
+
+## The exchange of 31 December 2026
+
+The author shared, on 31 December 2026, an exchange with a third-party assistant on the anchoring of K7PL in
+categories, automata and types, and on the value of the actor model for interoperation. It is
+[kept as received](categories-automata-types-exchange-2026-12-31.md), with the checks in its preface.
+
+Observed facts.
+
+- Most of what it says of the specification holds: interoperation by a message to an actor, the journal of
+  messages and capabilities, the rejected homotopic socle, the imports, the definition of an automaton.
+- Four claims do not hold. Deadlock freedom is not established, still less mechanised: the theorem is under
+  review and rests on a premise that #352 records as still to be established. The model does not rest on
+  multiparty session types; the text says its networks are strictly less expressive. The specification does
+  discuss choreographies. And it names Lafont categories, not Lafont's interaction nets.
+- One inconsistency of `main` comes to light: the same proof sketch says « Phase 2 » and « Phase 1.5 »
+  (`spec/Spec/C3/ValueConstraints.lean:285`, `:292`).
+- One attribution is wrong: the categorical model of the i/o-typed π-calculus is by Sakayori and Tsukada, ESOP
+  2019. Two claims of existence were not confirmed: a Lean 4 port of graded modal type theory with erasure, and
+  « CSLibExt ».
 
 ## Reviews of #352
 
@@ -211,4 +232,7 @@ preferences until the global lot ratifies them (VOC-2026-10-26-002).
   until the study of copyright for assistant-prepared texts in #360 is reviewed.
 - PREPARED, not VERIFIED: the bibliographic fields of the 17 entries #352 took from the package; check them
   independently.
+- HUMAN ACTION REQUIRED: the three questions of the [exchange of 31 December](categories-automata-types-exchange-2026-12-31.md#questions-for-the-author):
+  whether an anchoring lot for categories, automata and types is opened, and where; Lafont's interaction nets;
+  « Phase 2 » against « Phase 1.5 ».
 - Nothing is to be done on #352 or #350 from this branch (the author, 31 December 2026).
