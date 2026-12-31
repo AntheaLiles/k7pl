@@ -14,7 +14,9 @@ proposal waits for the author, and nothing enters `spec/` before every dossier i
 
 Observed facts.
 
-- The author shared both notes on 31 December 2026. Neither was in the repository before.
+- The author shared both notes on 31 December 2026, then an archive of notes prepared with third-party
+  assistants, which also holds [the card of the tooling work stream](tooling-workstream-card-2026-12-27.md),
+  dated 27 December 2026 and kept verbatim in French. None was in the repository before.
 - [The bootstrap evaluation](evaluation-2026-12-26.md), dated 26 December 2026, is kept verbatim in
   French. Its author is not recorded.
 - The note on tool design is undated and was written by another assistant. It is not kept verbatim.
@@ -102,6 +104,34 @@ and an optional confinement that nothing imposes in another.
   declared reads, which « demande un jugement séparé ». Observed.
 - Status: the contradiction is gone on #352, but the choice is open. It is question B-1 below.
 
+## The tooling work stream card
+
+[The card](tooling-workstream-card-2026-12-27.md) opens a work stream on development tools. These are its
+proposals, summarised; they are not findings of this study.
+
+- **Ambitions**: diagnostics that cross layers and name grade, effect, session, layer and arena; a REPL per
+  layer; a playground with replayable profiles; debugging of actors and junctions; visualisation of
+  transition systems and counterexamples; memory profiling without a garbage collector or reference
+  counting.
+- **Order**: a contract for diagnostics first (codes, structure, causal chain, examples per layer), then the
+  tools in order of dependency. No compiler is assumed; MLIR and LLVM wait for triggers; an embedded DSL
+  comes before a standalone language server; MCP stays a local exposure outside the assurance case.
+- **Next actions**: arbitrate the scope of the contract (layers and macros included or deferred), inventory
+  the existing diagnostics, write a contract v1 with examples, and review it adversarially.
+
+Observed against the repository:
+
+- The author has already decided the shape of a message: each code carries the three levels of annex A
+  (signal, rule, knowledge), and the compiler prints a short message with the code, each code having an
+  explanation page with examples (Q-ERR-002 D, VOC-2026-10-26-031). Messages are translated through a
+  catalogue keyed by code (Q-ERR-003 A). Annex A is recomposed once it is implemented, not before
+  (VOC-2026-10-26-033). All three are in the wiki of #335 at `31e10576`.
+- #335 schedules a dossier on diagnostics and the dialogue with tools. The card's contract would be its
+  material, not a separate decision.
+- The existing diagnostics are the seven refusals of the readers (`ERR-TOP-001` to `003`, `ERR-DLM-001` to
+  `004`) and the 58 codes of annex A. No compiler emits a diagnostic about grades, effects or sessions.
+- « Macro hygiénique graduée » rests on graded hygiene, which the evaluation calls a conjecture (B-2).
+
 ## Questions for the author
 
 Open. None of them asks to change `spec/` now.
@@ -122,6 +152,13 @@ Open. None of them asks to change `spec/` now.
 - **B-6. Independent oracles.** Should an independent oracle stay once a migration ends? #350 keeps
   TLC as a migration oracle until the TLC and Veil verdicts agree, then removes it from active CI. The
   evaluation argues that an oracle is worth its independence from the system it checks.
+- **B-7. Scope of the diagnostic contract.** Are layers and macros in the first contract, or deferred? The
+  card leaves it to the author; the answers Q-ERR-002 D and Q-ERR-003 A already fix the shape of a message.
+- **B-8. Order of the tools.** Does the dossier on diagnostics adopt the card's order: the contract first,
+  an embedded DSL before a standalone language server, MLIR and LLVM on triggers, MCP outside the assurance
+  case?
+- **B-9. Publication.** Keep these records in the repository, and confirm the copyright line for texts an
+  assistant prepared?
 
 ## Sources
 
@@ -175,7 +212,7 @@ To establish, with no reference proposed:
 
 ## Remaining actions
 
-- [ ] The author answers B-1 to B-6.
+- [ ] The author answers B-1 to B-9.
 - [ ] Recount the statements by evidence with the evaluation's method, or record that it is unknown.
 - [ ] Check against the papers what each cited proof assumes and excludes.
 - [ ] Date the Verso, Coq and Agda manuals if those claims are kept.
