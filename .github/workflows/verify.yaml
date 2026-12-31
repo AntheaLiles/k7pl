@@ -272,7 +272,7 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get || echo "::warning::Root Mathlib cache unavailable, full rebuild ahead"
 
-      - name: Replay default root targets through Lean and external checkers
+      - name: Replay default root targets through Lean's kernel
         shell: bash
         run: |
           set -euo pipefail
@@ -280,7 +280,50 @@ jobs:
           lake --version
           df -h .
           free -h
-          /usr/bin/time -v lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake-replay.log"
+          /usr/bin/time -v lake check 2>&1 | tee "$RUNNER_TEMP/lake-replay.log"
+
+      # `lake check --paranoid` would also run nanoda, which needs more memory than this runner
+      # has (see the warning in README.md). Every other checker bundled with the toolchain runs
+      # here, as `lake check --paranoid` runs it, on an export made the way `lake check` makes
+      # its own: by Lake's export half (LAKE_CHECK_EXPORT), in a bubblewrap sandbox with the
+      # same mounts, no network and only `.lake` writable.
+      - name: Replay default root targets through the other bundled checkers
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            prefix="$(lean --print-prefix)"
+            project="$PWD"
+            solution="$RUNNER_TEMP/root-export.ndjson"
+            echo "Exporting the default targets"
+            bwrap --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp \
+              --dir /tmp/home --dev /dev --proc /proc --clearenv --tmpfs /run --tmpfs /var \
+              --ro-bind "$project" "$project" --ro-bind "$prefix" "$prefix" \
+              --bind "$project/.lake" "$project/.lake" \
+              --setenv PATH "$prefix/bin:/usr/bin:/bin" --setenv LEAN_ABORT_ON_PANIC 1 \
+              --setenv LAKE_CHECK_EXPORT 1 --setenv HOME /tmp/home \
+              --unshare-all --die-with-parent --new-session --chdir "$project" \
+              -- "$prefix/bin/lake" check > "$solution"
+            ls -l "$solution"
+            failed=0
+            replay() {
+              local name="$1"
+              shift
+              echo "Running $name kernel on solution"
+              if LEAN_ABORT_ON_PANIC=1 /usr/bin/time -v "$@" "$solution"; then
+                echo "$name kernel accepts the solution"
+              else
+                echo "::error::$name kernel rejected the solution"
+                failed=1
+              fi
+            }
+            replay "Lean paranoid" "$prefix/bin/leanchecker-paranoid" --silent --from-export
+            replay lean4lean "$prefix/bin/lean4lean" --import
+            replay con-leche "$prefix/bin/con-leche"
+            replay con-ron "$prefix/bin/con-ron"
+            rm -f "$solution"
+            exit "$failed"
+          } 2>&1 | tee -a "$RUNNER_TEMP/lake-replay.log"
 
       - name: Retain kernel replay diagnostics
         if: always()

@@ -71,6 +71,11 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
   root, maintained proofs and formal-chain workspaces; validate the three
   dependency graphs together and update them atomically in the secretless
   toolchain-bump job.
+- CI: the root kernel replay no longer runs the nanoda checker, which needs more
+  memory than a GitHub-hosted runner has. It runs `lake check` (Lean's kernel
+  and the axiom audit), then `leanchecker-paranoid`, `lean4lean`, `con-leche`
+  and `con-ron` on a sandboxed export; `README.md` carries a warning until nanoda
+  is back.
 - Specification PDF and TikZ: replace Tectonic/XeTeX with LuaLaTeX/TeX Live,
   including an explicit STIX Two Math font-presence check for Verso 4.36's
   LuaTeX fallback directive.

@@ -784,3 +784,7 @@ The run also validates the recent frontend regression fix for CRLF and escaped s
 ## P7 trust-check update — 2026-12-26
 
 The root verification workflow has been upgraded to lake check --paranoid under Lean 4.36.0. This does not yet establish equivalent coverage for proofs/ or spec/formal-chain/; those workspaces remain explicit follow-up gates. The Deno proof-escape scanner must be run with only the environment permissions it actually reads, including AXIOM_AUDIT_ALLOW where the shared CLI reads it.
+
+## P7 trust-check update — 2026-12-31
+
+The `lake check --paranoid` replay never completed after the 2026-12-26 update: the runner was stopped while nanoda ran, before Lean's built-in kernel and the axiom audit were reached. Measured on the root export, nanoda goes past 26 GB of memory; a standard GitHub-hosted Linux runner has 16 GB. By the author's decision of 2026-12-31, the root job runs `lake check` (Lean's kernel and the axiom audit, in Lake's sandbox), then `leanchecker-paranoid`, `lean4lean`, `con-leche` and `con-ron` on an export made in a `bubblewrap` sandbox with Lake's mounts. nanoda is temporarily left out and `README.md` carries a warning. The measurements, the rejected alternatives and the watch for bringing nanoda back are in [`lean4-coverage-and-watch.md`](lean4-coverage-and-watch.md#nanoda-hors-du-rejeu-racine-2026-12-31). This entry records the change, not its CI result.
