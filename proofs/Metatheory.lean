@@ -97,3 +97,8 @@ import Metatheory.LiveNames
 import Metatheory.ScopeMatching
 import Metatheory.PrivateCommutation
 import Metatheory.PrivateFreshness
+import Metatheory.SourceAllocation
+import Metatheory.OutputLayout
+import Metatheory.RecloseOutputs
+import Metatheory.SourceOccurrences
+import Metatheory.SourceRecognition
