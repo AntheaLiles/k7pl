@@ -102,8 +102,10 @@ The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a 
 [Exposure](../proofs/Metatheory/ExposedSteps.lean) proves the square for disjoint components.
 [Restriction collection](../proofs/Metatheory/StaticRestrictions.lean) preserves a shared residual.
 [Lemma 4](../proofs/Metatheory/CommunicationForm.lean) normalises the residual and removes unused restrictions.
+[Lemma 5](../proofs/Metatheory/PreparedReduction.lean) moves replication expansions to the front.
 [Lemma 6](../proofs/Metatheory/ReplicationReflection.lean) reflects forward replication expansions.
-[First-step recovery](../proofs/Metatheory/FirstCommunication.lean) still requires Lemmas 5 and 7.
+[Two private moves](../proofs/Metatheory/PrefixDelivery.lean) can complete any initial target communication.
+[First-step recovery](../proofs/Metatheory/FirstCommunication.lean) still requires the source context of Lemma 7.
 [Lemma 9](../proofs/Metatheory/PrivateOverlap.lean) still requires a shared presentation.
 Soundness on classes, reverse success and divergence reflection remain conditional.
 [Literal completion](calculi-specification-evidence.md#literal-completion-and-final-congruence)
