@@ -100,11 +100,11 @@ The work plan names five streams. Where each is recorded:
 
 | Stream | Notes | Recorded in |
 |---|---|---|
-| Measured performance | the protocol, the method synthesis, the genealogy annex and workbook, the language register, two Word documents, the stream card | `theoretical-projects/benchmark/` (draft PR A) |
-| Usability of the language | the framing synthesis, the stream card | `theoretical-projects/usability/` (draft PR) |
+| Measured performance | the protocol, the method synthesis, the genealogy annex and workbook, the language register, two Word documents, the stream card | `theoretical-projects/benchmark/` (#361) |
+| Usability of the language | the framing synthesis, the stream card | `theoretical-projects/usability/` (#363) |
 | Take-over and the human factor | the three governance notes, the stream card | this directory |
 | Tool specification | the stream card, and the note on tool design already in #358 | `theoretical-projects/bootstrap/` (#358) |
-| Editorial, site and PDF | the editorial synthesis, the stream card, an exchange on Verso | `theoretical-projects/editorial/` (draft PR D) |
+| Editorial, site and PDF | the editorial synthesis, the stream card, an exchange on Verso | `theoretical-projects/editorial/` (#362) |
 
 ## Questions for the author
 
@@ -136,7 +136,8 @@ None is answered here.
 | G-26 | Publication: keep these records, which address the author by first name and name another of the author's projects, and confirm the copyright line | keep / keep the study only | This study |
 
 G-17 to G-20 (thresholds, usability public and tasks, scope of the diagnostic contract, first statement
-wired to Lean) are carried by the studies of their streams.
+wired to Lean) are carried by the studies of their streams: A-T1 in #361, F-ARB-16 and F-ARB-04 in #363,
+B-7 in #358, D17 in #362.
 
 ## Remaining actions
 
