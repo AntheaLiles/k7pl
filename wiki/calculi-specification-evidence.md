@@ -72,7 +72,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Van Glabbeek, §3 and Lemma 1](https://arxiv.org/pdf/1802.09182v2#page=3) | Boudol's translation on every constructor of the monadic sum-free calculus. Free names coincide and arbitrary name maps commute with translation, including non-injective maps. | [Boudol.free_iff and encode_rename](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §4.5](https://arxiv.org/pdf/1802.09182v2#page=6) | Lemma 10 gives unguarded success. The final implication of Theorem 3 uses operational completeness, weak soundness and persistence of success. Lemmas 3 and 11 and Theorem 1 are hypotheses of this Lean result. | [Boudol.immediate_iff and may_iff_of_operational](../proofs/Metatheory/Boudol.lean) |
 | [Same source, §§3–4.3](https://arxiv.org/pdf/1802.09182v2#page=3) | Translation lands in asynchronous syntax. Lemma 2 preserves congruence, Lemma 3 matches one reduction by a path of length three. | [Boudol.encode_async, encode_congr, three_steps and operational_completeness](../proofs/Metatheory/ProcessReduction.lean) |
-| Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. Only Theorem 1 remains an assumption for the reverse direction. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
+| Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. The literal premise of may_iff_of_soundness fails locally. The class argument below remains conditional. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
 | [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. PrivateSteps supplies the quotient and inclusion for a restricted private step. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
 | [Same source, §4.1](https://arxiv.org/pdf/1802.09182#page=3) | Translate an arbitrary scoped context before filling. Target syntax restricts outputs to messages. Hole order and multiplicity are preserved. | [Contexts.compositional](../proofs/Metatheory/BoudolContexts.lean) |
 | [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The ambient quotient enforces asynchronous steps, without an Async subtype. Lemma 8 with Observation 4 and Lemma 9 remain hypotheses. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
@@ -1367,7 +1367,7 @@ These obligations are distinct from preserving typing and from both directions o
 
 ### Reference translation into asynchronous π
 
-[Van Glabbeek, §§3–4](https://arxiv.org/pdf/1802.09182v2) proves all five criteria for Boudol's
+[Van Glabbeek, §§3–4](https://arxiv.org/pdf/1802.09182#page=3) reports all five criteria for Boudol's
 sum-free monadic translation. The target comparison is identity with bound names identified up to
 renaming. [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) uses it as a reference only.
 The translation in Lean embeds free names under each binder with `some` and reserves `none`
@@ -1383,33 +1383,62 @@ to removing the first unused restriction early by structural congruence.
 | --- | --- | --- |
 | Compositionality | Fixed contexts in §3, including guarded continuations on input and output | [Context theorem](../proofs/Metatheory/BoudolContexts.lean) for scoped arguments, including binding contexts. Fresh names use two new binders. No named-syntax correspondence inferred. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
-| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. The chosen path ends in two private moves. Theorem 1 still needs completion from any first move and commutation on classes. |
+| Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. The chosen path ends in two private moves. [Literal completion](#literal-completion-and-final-congruence) fails locally. Soundness on classes remains conditional. |
 | Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on representatives](../proofs/Metatheory/ProcessPaths.lean) under first-step completion and commutation. The lifting of infinite paths is unconditional. |
 | Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
 
 [Static contexts](../proofs/Metatheory/ExposedSteps.lean) expose one reacting pair up to
-congruence, even when the derivation unfolds replication. For a private step, the communicating
-name is bound and does not occur in the payload or the receiver continuation.
-[Collecting restrictions](../proofs/Metatheory/StaticRestrictions.lean) on the path to the
-hole uses the same residual on both sides. [Lemma 4](https://arxiv.org/pdf/1802.09182#page=3)
-also requires a plain residual and the removal of unused restrictions. Both remain open.
+congruence, even when the derivation unfolds replication. The scoped proofs below follow
+[van Glabbeek, pp. 3–6](https://arxiv.org/pdf/1802.09182#page=3).
 
-The local predicates below are sufficient proof obligations for the published argument.
-
-* `Recovery` takes any exposed first communication of an encoding. It must recover a source
-  step and two private moves to the translated derivative. Lemma 3 chooses a first communication.
-  The converse quantifier in Lemma 8 with Observation 4 is essential.
-* `Alignment` compares two congruent presentations of the same term. The derivatives must
-  agree up to congruence or admit a common presentation in separate parallel components.
-  `separate_square` constructs the square in the latter case, also under restrictions.
-  The common presentation is still required, especially across replication folding and unfolding.
+* [Lemma 4](../proofs/Metatheory/CommunicationForm.lean). `normal_step` supplies both endpoint
+  congruences and the synchronisation. [Collection](../proofs/Metatheory/StaticRestrictions.lean)
+  and [plain form](../proofs/Metatheory/PlainResidual.lean) expose the residual without opening
+  guards or replications. [Trimming](../proofs/Metatheory/LiveRestrictions.lean) uses one
+  injection for the redex and its derivative. A name outside the image of the surrounding
+  scope must occur free before the step. A closed communication can consume its last occurrence.
+* [Lemma 6](../proofs/Metatheory/ReplicationReflection.lean). Every finite sequence of forward
+  replication expansions of an encoding lifts to the source with the exact translated result.
+  The unit law fails the corresponding expansion test on zero.
+* [Observation 2](../proofs/Metatheory/CommunicationNames.lean). Both structural relations preserve
+  free names. A step can lose names. A neighbour extruded under a fresh binder can reduce
+  without acquiring that private name, so its reduction lifts back to the original scope.
+* [Lemma 8 and Observation 4](../proofs/Metatheory/FirstCommunication.lean). Given recognised
+  prefix origins, `finish_recognised` recovers the source step and two private moves with
+  literal completion. `recover_first` still assumes `Preparation` (Lemma 5, put expansions first)
+  and `Recognition` (the scoped origin and continuation information needed from Lemma 7).
+  A first step chosen by Lemma 3 cannot discharge the universal premise.
+* [Lemma 9](../proofs/Metatheory/PrivateOverlap.lean). In one parallel tree,
+  [occurrence selection](../proofs/Metatheory/ParallelOccurrences.lean) keeps positions even
+  for identical prefixes. Freshness makes a competing choice on the private subject unique.
+  Distinct subjects yield a common residual and a square. `commute_shared` still requires a
+  shared presentation across arbitrary structural derivations, including replication folds.
 
 [Path lifting](../proofs/Metatheory/ProcessPaths.lean) distinguishes a class from its representatives.
 A zero-step class path can relate distinct congruent terms. A nonempty path can absorb the final
 congruence into the last communication. Under both class premises, `conditional_sound` allows
-final congruence. The exact target of Theorem 1 stays open. Immediate success respects congruence,
-so `conditional_success` does not need literal equality. Infinite paths lift from any chosen
-initial representative, preserving actual steps. No unfolding alone counts as divergence.
+final congruence. Immediate success respects congruence, so `conditional_success` does not need
+literal equality. Infinite paths lift from any chosen initial representative, preserving actual
+steps. No unfolding alone counts as divergence.
+
+#### Literal completion and final congruence
+
+The [published comparison](https://arxiv.org/pdf/1802.09182#page=3) uses identity in §4.3.
+The [negative control](../proofs/Metatheory/LiteralCompletion.lean) is local to `Step.via` and
+`encode`. It does not concern a K7PL program. Take a source communication whose sender continues
+as one output and whose receiver stops. The following two observations hold for the same source.
+
+* `chosen_endpoint` reaches the literal translation of that output. The swapped representative
+  belongs to the same target class.
+* `reachable` chooses a parallel swap under the restriction at the third communication.
+  Each active subject then has just one polarity. `terminal` rules out another reduction,
+  even after structural rearrangement. `outside` excludes every literal translation by
+  constructor inversion. Thus `literal_fails` refutes completion from every target derivative
+  to an exact translation in this model, including the premise of `may_iff_of_soundness`.
+
+The exact objective remains under study. Selecting representatives would require proving
+behaviour preservation and compatibility with translation. Comparing classes instead loses
+syntactic order and requires observation invariance. Neither contract is adopted for C4.
 
 Arity, multiplicity and timing are independent. In an asynchronous untyped term two inputs can
 compete for one message. A common payload type does not prevent that race. In the linear context
@@ -1883,7 +1912,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
-| [Private moves](#reference-translation-into-asynchronous-π) | Private steps complete a chosen handshake on terms and classes | Complete every first step and commute competing moves |
+| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4 and 6, Observation 2 and a chosen handshake. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Prove preparation, recognition and common presentation. Justify the comparison on representatives |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |
