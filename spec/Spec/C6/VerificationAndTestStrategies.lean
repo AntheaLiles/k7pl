@@ -182,6 +182,21 @@ Le premier pas obligatoire empêche de compter indéfiniment une seule visite te
 Le corps du plus petit point fixe dépend de $`Z`, lié par le plus grand point fixe extérieur.
 Carreiro et ses coauteurs {cite "carreiroPowerWeak2020"}[] (p. 15:15) situent cette propriété
 hors du fragment sans alternance sur les systèmes de transitions en général.
+Leur formule $`\nu X.\mu Y.((p\lor D Y)\land D X)` équivaut à celle de Wilke sur toute structure.
+Les deux modalités peuvent choisir des successeurs distincts.
+Le point fixe intérieur garantit que la recherche peut reprendre après la visite.
+
+La preuve Lean de séparation porte sur une famille d'arbres binaires infinis à une proposition.
+Chaque branche code des entiers par des suites de pas à droite séparées par un pas à gauche.
+Seules les séparations où tous les tests de préfixe réussissent portent la marque $`p`.
+Une branche qui finit par aller toujours à droite ne rencontre plus de marque.
+
+Sans alternance, une variable extérieure ne peut intervenir librement sous un point fixe de signe opposé.
+Sur ces arbres, les approximations finies donnent les plus petits points fixes par union dénombrable.
+Les plus grands s'obtiennent par intersection dénombrable.
+La satisfaction et sa négation sont alors des projections de relations fermées sur les codes.
+Pour la récurrence, un argument diagonal exclut une telle projection pour la négation.
+Aucune formule sans alternance ne convient sur toute la famille.
 Un profil restreint peut admettre une formule plus simple.
 
 Prenons trois états. Depuis l'attente, on peut attendre encore, obtenir le service ou rester bloqué sans service.

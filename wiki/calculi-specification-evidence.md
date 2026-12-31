@@ -1644,8 +1644,35 @@ and checks inevitability on maximal paths, including finite ones.
 
 [Carreiro et al., p. 15:15](https://staff.fnwi.uva.nl/y.venema/papers/2020/carr-powe2020.pdf#page=15)
 separate existence of a path with infinitely many visits from the alternation-free fragment in general.
-The formula below uses Wilke's presentation of that property. The separation proof has not been
-transcribed. Its applicability to the class of reachable K7PL profiles remains open.
+[The two formulas](../proofs/Metatheory/CarreiroRecurrence.lean) agree on arbitrary pointed structures.
+The innermost diamonds in Carreiro et al. can choose different successors. The inner search
+region carries the restart condition. Wilke places that condition directly at the visit.
+
+The Lean argument for strict inclusion uses the following topological route in place of the
+paper's Büchi and co-Büchi argument. This assembly and its choice of codes are local.
+
+1. [ModalChains](../proofs/Metatheory/ModalChains.lean) implements the free-variable test below
+   Definition 3.10. Independent opposite binders are allowed. A common stage for both successors
+   gives the chain laws on the full binary tree. No infinite branching rule is assumed.
+2. [AnalyticDiagonal](../proofs/Metatheory/AnalyticDiagonal.lean) follows
+   [Elements of set theory, §4.6](https://people.clas.ufl.edu/zapletal/files/notesset.pdf),
+   Lemma 4.6.2 and the diagonal preceding Theorem 4.6.3. Codes are sequences of natural numbers.
+   Convergence means eventual equality at each coordinate. A projection existentially hides
+   a witness sequence of a sequentially closed pair relation. Projections are closed under
+   countable unions and intersections. The complement of the universal diagonal is not a projection.
+3. [BranchCoding](../proofs/Metatheory/BranchCoding.lean) specialises the obstruction of
+   [Example 2.3](https://www.mimuw.edu.pl/~niwinski/Prace/lobo_d.pdf#page=3).
+   Compare the unary blocks of [Hummel, Proposition 2.4](https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?GandALF2012.19.pdf=).
+   The mark at a block boundary tests every completed prefix, including the empty one.
+   A final infinite right run contributes no further visits. The root is also a boundary.
+4. [AlternationFree](../proofs/Metatheory/AlternationFree.lean) derives simultaneous projections
+   for satisfaction and its complement by finite iteration and countable closure. Recurrence
+   would give the forbidden complement. See also the weak automaton bound in
+   [Facchini, Proposition 5.4](https://theses.fr/2010BOR14210.pdf). No Borel rank is computed here.
+
+`Diagonal.no_uniform_recurrence` excludes one uniform alternation-free formula over a single
+proposition with free references initially false, already on a fixed countable state type.
+It does not settle the fragment needed on reachable K7PL profiles or identify a finite witness.
 
 The [evaluator](../tools/modal/finite.ts) runs four fixed-point queries on one finite graph.
 No terminal loops are added. It recomputes the inner least fixed point for each outer approximation
@@ -1830,7 +1857,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
-| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. General separation remains open. |
+| [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
 | [Private moves](#reference-translation-into-asynchronous-π) | Private steps complete a chosen handshake on terms and classes | Complete every first step and commute competing moves |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
@@ -1948,6 +1975,9 @@ for the hypotheses on snapshots and writes. Run the following selections as appr
 (cd proofs && lake build Metatheory.WilkeUnfold && lake env leanchecker --fresh Metatheory.WilkeUnfold)
 (cd proofs && lake build Metatheory.WilkeExtrema && lake env leanchecker --fresh Metatheory.WilkeExtrema)
 (cd proofs && lake build Metatheory.WilkeCompiler && lake env leanchecker --fresh Metatheory.WilkeCompiler)
+(cd proofs && lake build Metatheory.AlternationFree Metatheory.CarreiroRecurrence)
+(cd proofs && lake env leanchecker --fresh Metatheory.AlternationFree)
+(cd proofs && lake env leanchecker --fresh Metatheory.CarreiroRecurrence)
 (cd proofs && lake env leanchecker --fresh Metatheory.Wilke)
 deno run tools/modal/finite.ts
 deno test tools/ci-controller/tests/modal_profiles_test.ts

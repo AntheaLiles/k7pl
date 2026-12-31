@@ -136,9 +136,9 @@ The general lower bound comes from Carreiro et al. It is not inferred from that 
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
 alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
 The selection item remains open. The demonstration below covers the service queries and the scheduler model.
-Its alternation witness is existential recurrence on general transition systems, with its path meaning
-proved in Lean and the separation result identified in the literature. Neither the necessity of alternation
-on reachable profiles nor the C4 projection follows from the model check.
+[Both recurrence formulas](../proofs/Metatheory/CarreiroRecurrence.lean) agree on arbitrary structures.
+[Separation](../proofs/Metatheory/AlternationFree.lean) rules out a uniform alternation-free equivalent
+using infinite binary trees. Necessity on reachable profiles and the C4 projection remain open.
 
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.

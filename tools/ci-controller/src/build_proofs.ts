@@ -355,6 +355,22 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_sat",
   "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_segments",
   "K7PL.Proofs.Metatheory.Wilke.Compiler.wins_iff_sat",
+  "K7PL.Proofs.Metatheory.Diagonal.exists_projection",
+  "K7PL.Proofs.Metatheory.Diagonal.forall_projection",
+  "K7PL.Proofs.Metatheory.Diagonal.codes",
+  "K7PL.Proofs.Metatheory.Diagonal.diagonal",
+  "K7PL.Proofs.Metatheory.Diagonal.test_both",
+  "K7PL.Proofs.Metatheory.Diagonal.marked_both",
+  "K7PL.Proofs.Metatheory.Diagonal.recurrence_diagonal",
+  "K7PL.Proofs.Metatheory.Diagonal.upward",
+  "K7PL.Proofs.Metatheory.Diagonal.downward",
+  "K7PL.Proofs.Metatheory.Diagonal.least_stages",
+  "K7PL.Proofs.Metatheory.Diagonal.greatest_stages",
+  "K7PL.Proofs.Metatheory.Diagonal.both_sat",
+  "K7PL.Proofs.Metatheory.Diagonal.separation",
+  "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
+  "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
+  "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
 ] as const;
 
 /**
