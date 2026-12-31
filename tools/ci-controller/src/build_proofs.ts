@@ -505,6 +505,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.map_pending",
   "K7PL.Proofs.Metatheory.Boudol.source_context",
   "K7PL.Proofs.Metatheory.Boudol.recognition",
+  "K7PL.Proofs.Metatheory.Boudol.first_reaction",
+  "K7PL.Proofs.Metatheory.Boudol.complete_paths",
+  "K7PL.Proofs.Metatheory.Boudol.sound_classes",
+  "K7PL.Proofs.Metatheory.Boudol.finish_or_congruent",
+  "K7PL.Proofs.Metatheory.Boudol.sound_modulo",
+  "K7PL.Proofs.Metatheory.Boudol.reflect_divergence",
+  "K7PL.Proofs.Metatheory.Boudol.reachable_success",
 ] as const;
 
 /**

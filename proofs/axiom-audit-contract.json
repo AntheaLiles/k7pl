@@ -3270,6 +3270,68 @@
         "Quot.sound"
       ],
       "role": "Discharge the scoped source recognition premise for all prepared communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_reaction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 8 and Observation 4, every initial derivative admits two private steps to the exact source translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_paths",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Iterate operational completeness over all finite reference paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Complete arbitrary target paths to the translated source class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_or_congruent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Distinguish a congruent endpoint from a path to the exact translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_modulo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Operational soundness modulo final structural congruence for the scoped reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 2, reflect infinite reduction paths to the reference source"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reachable_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 3, equivalence of reachable success in the scoped reference calculi"
     }
   ]
 }
