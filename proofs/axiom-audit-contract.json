@@ -2367,6 +2367,21 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Definition 2(1) and section 4.1: one scoped asynchronous context for all arguments"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Frame.collect",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 4: collect restrictions on the path to the hole uniformly for all fillings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_step",
+      "axioms": [],
+      "role": "Target reduction iff a communicating pair is exposed with a shared residual under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_inert",
+      "axioms": [],
+      "role": "Inert reduction iff an isolated pair is exposed with a shared residual under restrictions"
     }
   ]
 }
