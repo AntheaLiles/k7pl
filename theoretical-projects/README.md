@@ -44,3 +44,10 @@ The non-normative K7PL TLA+ programme, including its sixteen work packages, chap
 
 [Integration across the three layers](datalog-layer-integration.md) studies terminating queries,
 productive updates and linear execution against a common example. Language adoption remains open.
+
+## Foundations of the calculi
+
+[`calculi-foundations/`](calculi-foundations/README.md) keeps the notes of 2026-12-25 that situate K7PL
+against about thirty-five calculi, among them the study #352 takes as its scope, kept byte for byte so that
+its roadmap's line pointers resolve, and the reviews of #352 of 2026-12-27, with the status of each fix at
+#352's head. Its questions (CALC, H-A, CF) are open.
