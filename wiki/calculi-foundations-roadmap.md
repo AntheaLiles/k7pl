@@ -107,9 +107,10 @@ The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a 
 [Two private moves](../proofs/Metatheory/PrefixDelivery.lean) can complete any initial target communication.
 [First-step recovery](../proofs/Metatheory/FirstCommunication.lean) still requires the source context of Lemma 7.
 [Lemma 9](../proofs/Metatheory/PlainPeak.lean) now has two normalised presentations for asynchronous terms.
-[Matching occurrences](../proofs/Metatheory/ParallelMatching.lean) gives both outcomes under scoped matching.
+[Observation 1](../proofs/Metatheory/ScopeMatching.lean) matches live scopes bijectively and fixes the outer names.
+[Private commutation](../proofs/Metatheory/PrivateCommutation.lean) holds for the scoped pair and yields Corollaries 1–3.
 [Class paths](../proofs/Metatheory/AsyncPaths.lean) preserve asynchrony without discarding target transitions.
-Prove the scoped form of Observation 1 and recover the common source context of Lemma 7.
+Recover the common source context of Lemma 7. [Sending the subject itself](../proofs/Metatheory/PrivateFreshness.lean) separates the local rule from the freshness test alone.
 Soundness on classes, reverse success and divergence reflection remain conditional.
 [Literal completion](calculi-specification-evidence.md#literal-completion-and-final-congruence)
 fails for the local representatives. Both contracts remain under study for K7PL.
