@@ -20,40 +20,6 @@ open Proc
 
 variable {N M : Type} {p q : Proc N}
 
-/-- The target structural rules without folding or unfolding replication. -/
-inductive Rigid : {N : Type} → Proc N → Proc N → Prop where
-  | refl {N : Type} (p : Proc N) : Rigid p p
-  | symm {N : Type} {p q : Proc N} : Rigid p q → Rigid q p
-  | trans {N : Type} {p q r : Proc N} : Rigid p q → Rigid q r → Rigid p r
-  | recvCtx {N : Type} (x : N) {p q : Proc (Option N)} : Rigid p q → Rigid (recv x p) (recv x q)
-  | parCtx {N : Type} {p q r s : Proc N} : Rigid p q → Rigid r s → Rigid (par p r) (par q s)
-  | hideCtx {N : Type} {p q : Proc (Option N)} : Rigid p q → Rigid (hide p) (hide q)
-  | repCtx {N : Type} {p q : Proc N} : Rigid p q → Rigid (rep p) (rep q)
-  | assoc {N : Type} (p q r : Proc N) : Rigid (par p (par q r)) (par (par p q) r)
-  | comm {N : Type} (p q : Proc N) : Rigid (par p q) (par q p)
-  | unit {N : Type} (p : Proc N) : Rigid (par p zero) p
-  | hideZero {N : Type} : Rigid (N := N) (hide zero) zero
-  | exchange {N : Type} (p : Proc (Option (Option N))) :
-      Rigid (hide (hide p)) (hide (hide (rename swap p)))
-  | extrude {N : Type} (p : Proc N) (q : Proc (Option N)) :
-      Rigid (hide (par (rename some p) q)) (par p (hide q))
-
-theorem Rigid.congr (h : Rigid p q) : Cong true p q := by
-  induction h with
-  | refl => exact .refl _
-  | symm _ i => exact .symm i
-  | trans _ _ i j => exact .trans i j
-  | recvCtx _ _ i => exact .recvCtx _ i
-  | parCtx _ _ i j => exact .parCtx i j
-  | hideCtx _ i => exact .hideCtx i
-  | repCtx _ i => exact .repCtx i
-  | assoc => exact .assoc _ _ _
-  | comm => exact .comm _ _
-  | unit => exact .unit _
-  | hideZero => exact .hideZero
-  | exchange => exact .exchange _
-  | extrude => exact .extrude _ _
-
 def Frame.target {N : Type} : Frame M N → Frame M N
   | .hole => .hole
   | .side c v => .side c.target (encode v)

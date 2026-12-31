@@ -419,6 +419,18 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.finish_recognised",
   "K7PL.Proofs.Metatheory.Boudol.recover_first",
   "K7PL.Proofs.Metatheory.Boudol.first_on_classes",
+  "K7PL.Proofs.Metatheory.Boudol.expansion_join",
+  "K7PL.Proofs.Metatheory.Boudol.rigid_replay",
+  "K7PL.Proofs.Metatheory.Boudol.replay_many",
+  "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
+  "K7PL.Proofs.Metatheory.Boudol.Rigid.congr",
+  "K7PL.Proofs.Metatheory.Boudol.Rigid.outside",
+  "K7PL.Proofs.Metatheory.Boudol.rigid_plain",
+  "K7PL.Proofs.Metatheory.Boudol.Restrictions.rigid_trim",
+  "K7PL.Proofs.Metatheory.Boudol.postpone_folds",
+  "K7PL.Proofs.Metatheory.Boudol.rigid_normal",
+  "K7PL.Proofs.Metatheory.Boudol.preparation",
+  "K7PL.Proofs.Metatheory.Boudol.first_of_recognition",
 ] as const;
 
 /**

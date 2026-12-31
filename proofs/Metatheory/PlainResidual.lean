@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 -- SPDX-License-Identifier: CC0-1.0
 
-import Metatheory.StaticRestrictions
+import Metatheory.RigidStructure
 
 /-!
 # Plain residuals in the asynchronous pi-calculus
@@ -103,7 +103,7 @@ theorem inside (d : Restrictions M N) (t : Proc M) (v : Proc N) :
 end Restrictions
 
 private theorem mapped_form (t : Proc N) (f : N → L) :
-    ∃ (M : Type) (d : Restrictions M L) (u : Proc M), Plain u ∧ Cong true (rename f t) (d.wrap u) := by
+    ∃ (M : Type) (d : Restrictions M L) (u : Proc M), Plain u ∧ Rigid (rename f t) (d.wrap u) := by
   induction t generalizing L with
   | hide _ ih =>
     obtain ⟨M,d,u,pl,h⟩ := ih (Option.map f)
@@ -113,16 +113,21 @@ private theorem mapped_form (t : Proc N) (f : N → L) :
     obtain ⟨K,e,v,pr,k⟩ := jh (d.embed ∘ f)
     refine ⟨K,d.append e,par (e.weaken u) v,⟨(e.preserves_plain u).mpr pl,pr⟩,?_⟩
     rw [Restrictions.append_wrap]
-    apply Cong.trans (.parCtx h (.refl _))
-    apply Cong.trans (d.outside _ _)
-    apply d.congr
+    apply Rigid.trans (.parCtx h (.refl _))
+    apply Rigid.trans (Rigid.outside d _ _)
+    apply Rigid.scope d
     rw [Restrictions.weaken_eq,rename_comp]
-    exact .trans (.parCtx (.refl _) k) (e.inside _ _)
+    exact .trans (.parCtx (.refl _) k) (Rigid.inside e _ _)
   | _ => refine ⟨_,.empty,_,?_,.refl _⟩; trivial
+
+theorem rigid_plain (t : Proc N) :
+    ∃ (M : Type) (d : Restrictions M N) (u : Proc M), Plain u ∧ Rigid t (d.wrap u) := by
+  simpa only [rename_self] using mapped_form t id
 
 theorem plain_form (t : Proc N) :
     ∃ (M : Type) (d : Restrictions M N) (u : Proc M), Plain u ∧ Cong true t (d.wrap u) := by
-  simpa only [rename_self] using mapped_form t id
+  obtain ⟨A,d,u,pl,h⟩ := rigid_plain t
+  exact ⟨A,d,u,pl,h.congr⟩
 
 #print axioms async_congr
 #print axioms async_step

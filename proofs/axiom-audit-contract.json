@@ -2611,6 +2611,88 @@
         "Quot.sound"
       ],
       "role": "Recover the first-step premise on structural classes under preparation and recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expansion_join",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5, replication case: finite forward expansions join including nested duplication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_replay",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: replay one expansion in either direction across rigid structural rules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.replay_many",
+      "axioms": [],
+      "role": "Transport finite expansion paths through a rigid structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: factor target congruence into expansions, rigid laws and folds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.congr",
+      "axioms": [],
+      "role": "Every rigid rearrangement is a target congruence without using replication expansion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.outside",
+      "axioms": [],
+      "role": "Move a parallel component through a restriction stack without replication unfolding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_plain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Expose a plain parallel body using only rigid structural laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.rigid_trim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Remove unused restrictions by rigid laws for all fillings in the retained scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.postpone_folds",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Postpone all replication folds of the exposed pair until after communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Restore a plain residual and live restrictions on both sides using rigid laws only"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.preparation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 5: prepare any asynchronous reduction by forward expansions and rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "First target move on classes now requires only source-prefix recognition"
     }
   ]
 }

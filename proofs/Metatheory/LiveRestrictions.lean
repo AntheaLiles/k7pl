@@ -78,7 +78,7 @@ private theorem from_inside (d : Restrictions M N)
 private def Trimmable (d : Restrictions M N) :=
   ∀ t : Proc M, ∃ (L : Type) (e : Restrictions L N) (f : L → M) (u : Proc L),
     Function.Injective f ∧ rename f u = t ∧ e.Used u ∧
-    ∀ v, Cong true (d.wrap (rename f v)) (e.wrap v)
+    ∀ v, Rigid (d.wrap (rename f v)) (e.wrap v)
 
 private theorem add_inner (d : Restrictions M N) (ih : Trimmable d) : Trimmable d.inner := by
   intro t
@@ -106,12 +106,12 @@ private theorem add_inner (d : Restrictions M N) (ih : Trimmable d) : Trimmable 
     · rw [← rename_comp,hu]
     · intro w
       rw [inner_wrap,← rename_comp]
-      exact .trans (d.congr (discard _)) (uniform w)
+      exact .trans (Rigid.scope d (Rigid.discard _)) (uniform w)
 
-theorem trim (d : Restrictions M N) (t : Proc M) :
+theorem rigid_trim (d : Restrictions M N) (t : Proc M) :
     ∃ (L : Type) (e : Restrictions L N) (f : L → M) (u : Proc L),
       Function.Injective f ∧ rename f u = t ∧ e.Used u ∧
-      ∀ v, Cong true (d.wrap (rename f v)) (e.wrap v) := by
+      ∀ v, Rigid (d.wrap (rename f v)) (e.wrap v) := by
   have base : Trimmable (empty : Restrictions N N) := by
     intro p
     refine ⟨N,.empty,id,p,fun _ _ h => h,rename_self _,?_,?_⟩
@@ -120,6 +120,13 @@ theorem trim (d : Restrictions M N) (t : Proc M) :
       rw [rename_self]
       exact .refl _
   exact from_inside d (fun {_} k => Trimmable k) base (fun k h => add_inner k h) t
+
+theorem trim (d : Restrictions M N) (t : Proc M) :
+    ∃ (L : Type) (e : Restrictions L N) (f : L → M) (u : Proc L),
+      Function.Injective f ∧ rename f u = t ∧ e.Used u ∧
+      ∀ v, Cong true (d.wrap (rename f v)) (e.wrap v) := by
+  obtain ⟨A,e,f,u,hf,eq,live,k⟩ := d.rigid_trim t
+  exact ⟨A,e,f,u,hf,eq,live,fun v => (k v).congr⟩
 
 end Restrictions
 
