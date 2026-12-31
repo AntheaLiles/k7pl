@@ -451,6 +451,17 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.Match.project",
   "K7PL.Proofs.Metatheory.Boudol.shared_of_matching",
   "K7PL.Proofs.Metatheory.Boudol.outcome_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.lift_completion",
+  "K7PL.Proofs.Metatheory.Boudol.lift_success",
+  "K7PL.Proofs.Metatheory.Boudol.asynchronous_move",
+  "K7PL.Proofs.Metatheory.Boudol.reachable_async",
+  "K7PL.Proofs.Metatheory.Boudol.restrict_private",
+  "K7PL.Proofs.Metatheory.Boudol.first_async",
+  "K7PL.Proofs.Metatheory.Boudol.commute_async",
+  "K7PL.Proofs.Metatheory.Boudol.paths_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.sound_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.divergence_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.success_of_matching",
 ] as const;
 
 /**

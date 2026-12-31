@@ -2851,6 +2851,99 @@
         "Quot.sound"
       ],
       "role": "Derive the two alternatives of Lemma 9 on asynchronous terms conditional on scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lift_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Lift a class completion to syntax allowing final congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lift_success",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transfer reachable success given completion on classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.asynchronous_move",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Every target transition preserves the asynchronous class predicate"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reachable_async",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Every target class reachable from an encoding is asynchronous"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.restrict_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Restrict private paths to asynchronous classes without losing any such path from an asynchronous class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_async",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lift source recognition to the restricted private relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commute_async",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive commutation for the restricted private relation under scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.paths_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive finite path completion and divergence reflection under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional operational soundness up to final target congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.divergence_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional divergence reflection on representatives under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.success_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional reachable success equivalence on representatives under recognition and scoped matching"
     }
   ]
 }

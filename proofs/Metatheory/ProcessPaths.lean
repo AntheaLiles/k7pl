@@ -62,17 +62,16 @@ theorem class_infinite_iff : Infinite (move m) (cls m p) ↔ Infinite (Step m) p
   · rintro ⟨f,start,step⟩
     exact ⟨fun i => cls m (f i),congrArg (cls m) start,fun i => (move_iff m).mpr (step i)⟩
 
-variable (first : First (move false) (move true) hiddenMove (translation (N := N)))
-  (diamond : Commutes (move true) (hiddenMove (N := N)))
-
-include first diamond
+def ClassCompletion (s : Classes false N) :=
+  ∀ t, MultiStep (move true) (translation s) t →
+    ∃ r, MultiStep (move false) s r ∧ MultiStep (move true) t (translation r)
 
 /-- Theorem 1 up to final target congruence. If the source class did
 not change, choose the original source representative. -/
-theorem conditional_sound (h : MultiStep (Step true) (encode p) q) :
+theorem lift_completion (complete : ClassCompletion (cls false p)) (h : MultiStep (Step true) (encode p) q) :
     ∃ r, MultiStep (Step false) p r ∧
       (Cong true q (encode r) ∨ MultiStep (Step true) q (encode r)) := by
-  obtain ⟨a,src,tgt⟩ := (conditional_paths first diamond (cls false p)).1 _ (project_steps h)
+  obtain ⟨a,src,tgt⟩ := complete _ (project_steps h)
   obtain ⟨r,rfl⟩ := Quotient.exists_rep a
   rcases class_path_iff.mp src with c | path
   · have eq : cls false p = cls false r := Quotient.sound c
@@ -81,19 +80,33 @@ theorem conditional_sound (h : MultiStep (Step true) (encode p) q) :
     exact ⟨p,.refl _,class_path_iff.mp tgt⟩
   · exact ⟨r,path,class_path_iff.mp tgt⟩
 
+theorem lift_success (s : Proc N) (complete : ClassCompletion (cls false s)) :
+    May (Step true) (encode s) ↔ May (Step false) s := by
+  refine ⟨?_,may_preserved⟩
+  rintro ⟨t,path,ok⟩
+  obtain ⟨r,src,tgt⟩ := lift_completion complete path
+  refine ⟨r,src,(immediate_iff r).mp ?_⟩
+  rcases tgt with c | steps
+  · exact (immediate_congr c).mp ok
+  · exact preservesInvariant Immediate immediate_persists steps ok
+
+variable (first : First (move false) (move true) hiddenMove (translation (N := N)))
+  (diamond : Commutes (move true) (hiddenMove (N := N)))
+
+include first diamond
+
+theorem conditional_sound (h : MultiStep (Step true) (encode p) q) :
+    ∃ r, MultiStep (Step false) p r ∧
+      (Cong true q (encode r) ∨ MultiStep (Step true) q (encode r)) :=
+  lift_completion (conditional_paths first diamond (cls false p)).1 h
+
 theorem conditional_divergence (h : Infinite (Step true) (encode p)) :
     Infinite (Step false) p :=
   class_infinite_iff.mp ((conditional_paths first diamond (cls false p)).2 (class_infinite_iff.mpr h))
 
 theorem conditional_success (s : Proc N) :
-    May (Step true) (encode s) ↔ May (Step false) s := by
-  refine ⟨?_,may_preserved⟩
-  rintro ⟨t,path,ok⟩
-  obtain ⟨r,src,tgt⟩ := conditional_sound first diamond path
-  refine ⟨r,src,(immediate_iff r).mp ?_⟩
-  rcases tgt with c | steps
-  · exact (immediate_congr c).mp ok
-  · exact preservesInvariant Immediate immediate_persists steps ok
+    May (Step true) (encode s) ↔ May (Step false) s :=
+  lift_success s (conditional_paths first diamond (cls false s)).1
 
 #print axioms class_path_iff
 #print axioms class_infinite_iff
