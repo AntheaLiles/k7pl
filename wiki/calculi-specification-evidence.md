@@ -75,7 +75,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Same source, §4.5 | Congruence preserves immediate success. Lemma 11 follows by reduction induction tracking the untouched parallel component. Theorem 3 holds forwards. The literal premise of may_iff_of_soundness fails locally. The class argument below remains conditional. | [Boudol.immediate_congr, immediate_persists, may_preserved and may_iff_of_soundness](../proofs/Metatheory/ProcessReduction.lean) |
 | [Van Glabbeek, §§4.3–4.4](https://arxiv.org/pdf/1802.09182#page=6) | Corollaries 1–3 transport bounded paths and infinite runs across inert reductions. The relational arguments of Theorems 1 and 2 require the first-step and commuting-square premises on classes. Theorem 1 also uses inclusion of inert moves in reductions. PrivateSteps supplies the quotient and inclusion for a restricted private step. | [InertPaths.one, many, soundness, infinite_after and reflects](../proofs/Metatheory/InertPaths.lean) |
 | [Same source, §4.1](https://arxiv.org/pdf/1802.09182#page=3) | Translate an arbitrary scoped context before filling. Target syntax restricts outputs to messages. Hole order and multiplicity are preserved. | [Contexts.compositional](../proofs/Metatheory/BoudolContexts.lean) |
-| [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The ambient quotient enforces asynchronous steps, without an Async subtype. Lemma 8 with Observation 4 and Lemma 9 remain hypotheses. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
+| [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The quotient also contains raw terms. The private relation used for Lemma 9 checks asynchrony at its starting class. The source reconstruction used by Lemma 8 and Observation 4 remains open. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
 | [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
@@ -1384,7 +1384,7 @@ to removing the first unused restriction early by structural congruence.
 | Compositionality | Fixed contexts in §3, including guarded continuations on input and output | [Context theorem](../proofs/Metatheory/BoudolContexts.lean) for scoped arguments, including binding contexts. Fresh names use two new binders. No named-syntax correspondence inferred. |
 | Name invariance | Lemma 1, identity name policy | Both statements transcribed. No auxiliary name becomes free. |
 | Operational correspondence | Lemma 3 and Theorem 1 | Completeness proved. The three-step path is existential. The chosen path ends in two private moves. [Literal completion](#literal-completion-and-final-congruence) fails locally. Soundness on classes remains conditional. |
-| Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on representatives](../proofs/Metatheory/ProcessPaths.lean) under first-step completion and commutation. The lifting of infinite paths is unconditional. |
+| Divergence reflection | Theorem 2 uses inert reductions | [Theorem 2 on representatives](../proofs/Metatheory/PrivateCommutation.lean) still needs source recognition. Private commutation and lifting infinite paths no longer need a matching premise. |
 | Success sensitivity | Lemmas 10 and 11, Theorem 3 | Immediate success, its persistence and preservation of reachable success proved. Reflection remains conditional. |
 
 [Static contexts](../proofs/Metatheory/ExposedSteps.lean) expose one reacting pair up to
@@ -1431,20 +1431,36 @@ congruence, even when the derivation unfolds replication. The scoped proofs belo
   the two redex presentations of an asynchronous process. The processes may still contain replications.
   [Normalisation](../proofs/Metatheory/PlainPeak.lean) yields two plain bodies under live restrictions.
   The private side retains its binder with a weakened neighbour. Both endpoints are preserved up to congruence.
-* [Observation 1 and Lemma 9](../proofs/Metatheory/ParallelMatching.lean).
-  `ScopeMatching` is a local premise about names and components. Its injection must also transport
-  the surrounding restrictions uniformly for every body. The paper uses named binders.
-  The scoped formulation still needs a proof. Under this premise, `Match.select` transports both
-  occurrences with the remaining components, and `outcome_of_matching` gives congruent derivatives
-  or a joining square. The latter theorem requires an asynchronous starting process.
-  It does not discharge `commute_shared` on arbitrary raw terms.
+* [Observation 1](../proofs/Metatheory/ScopeMatching.lean). `scope_bijection` matches plain
+  bodies under live restrictions. It fixes the outer interface, maps the two sets of bound
+  names onto one another and preserves multiplicity. Without trimming, restricted zero and
+  zero over the empty type are congruent but the required injection can fail (`vacuous_scope`).
+  The following proof machinery is local to the scoped syntax.
+  [Opening](../proofs/Metatheory/OpenComponents.lean) splits available names between siblings.
+  [Live names](../proofs/Metatheory/LiveNames.lean) cannot receive the unused-name marker.
+  [Uniform transport](../proofs/Metatheory/ScopeRenaming.lean) applies even after a last use disappears.
+* [Matching occurrences](../proofs/Metatheory/ParallelMatching.lean). `Match.select` transports
+  both choices with their remaining components. The two derivatives are congruent or join in one
+  step on each side. This argument concerns asynchronous terms. It does not instantiate
+  `commute_shared` on arbitrary raw terms.
 * [Asynchronous class paths](../proofs/Metatheory/AsyncPaths.lean). `reachable_async` holds
   for every class reachable from an encoding. `restrict_private` gives the same private paths
   from any asynchronous class. The auxiliary relation tests this property at the start of
   a private step. Neither the target step relation nor the quantification over target paths changes.
-  `paths_of_matching` uses `Recognition` and `ScopeMatching`. These are still premises.
-  With them the class argument yields completion up to congruence, divergence reflection and
-  reachable success equivalence on representatives. None supplies literal completion.
+* [Lemma 9 and Corollaries 1–3](../proofs/Metatheory/PrivateCommutation.lean).
+  `private_square` and `private_commutes` discharge the matching premise for the local
+  private relation. One or more private moves preserve the finite path bound. An infinite
+  target path remains possible after a private step. This makes no scheduling claim.
+  In [Definition 5](https://trustworthy.systems/publications/full_text/vanGlabbeek_18.pdf#page=5)
+  freshness is tested after substitution. The local rule transmits an outer name and weakens
+  the receiver body under the private binder. If the receiver ignores its argument,
+  post-substitution freshness alone need not separate the payload from the private subject.
+  [Negative control](../proofs/Metatheory/PrivateFreshness.lean). A hidden channel sent to itself
+  with a zero receiver body and zero neighbour reduces to zero. Every local private step needs
+  an exposed output with distinct names, even up to congruence. This example has none.
+  The test does not decide the paper's metavariable conventions or reachability from an encoding.
+  `consequences_of_recognition` still needs the source reconstruction of Lemma 7 for completion
+  up to congruence, divergence reflection and reachable success equivalence on representatives.
 
 [Path lifting](../proofs/Metatheory/ProcessPaths.lean) distinguishes a class from its representatives.
 A zero-step class path can relate distinct congruent terms. A nonempty path can absorb the final
@@ -1944,7 +1960,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
-| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Recover the source context and prove scoped matching. Asynchronous closure holds on classes. Justify the comparison on representatives |
+| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Recover the source context. Scoped matching and private commutation hold. Check reachability of the self-payload control. Justify the comparison on representatives |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |

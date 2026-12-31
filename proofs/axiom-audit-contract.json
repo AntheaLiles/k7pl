@@ -2944,6 +2944,187 @@
         "Quot.sound"
       ],
       "role": "Conditional reachable success equivalence on representatives under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.embed_injective",
+      "axioms": [],
+      "role": "Distinct outer names remain distinct under nested restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.transport",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport every body across an injective scope map that fixes the outer names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.map",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport rigid laws through arbitrary renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.plain_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Opening a plain body only renames its free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.mapped",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Compose renamings before opening the active restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.tracks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport a disjoint allocation of names through rigid rearrangements up to parallel matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_image",
+      "axioms": [],
+      "role": "Free occurrences survive renaming even for non-injective maps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.canonical",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Open a restricted plain body with its own internal names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.read_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Recover the partial assignment of binder names from an opening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.live_injection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every live binder receives a genuine distinct name that preserves the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.vacuous_scope",
+      "axioms": [],
+      "role": "Vacuous binders can defeat the injection despite rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_injective",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Renaming along an injection reflects exact equality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.reflect_some",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Reflect parallel matching across weakening, including an empty outer scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_bijection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Observation 1 on scoped terms with a bijection of live names fixing the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Establish the scoped matching premise for arbitrary name types"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 9 for an isolated private pair with noncongruent derivatives in the asynchronous calculus"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_commutes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive the commuting square on classes for the asynchronous private relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.one_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 1, keep the same path bound across one private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.many_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 2, keep the same path bound across a finite private chain"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 3, retain an infinite target path after a private step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lift retention of an infinite path to the specified target representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.consequences_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional soundness up to congruence, divergence reflection and reachable success given source recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary",
+      "axioms": [
+        "propext"
+      ],
+      "role": "The post-substitution freshness test alone permits an ordinary self-payload step excluded by the local private rule"
     }
   ]
 }

@@ -106,9 +106,16 @@ Pour la réciproque du théorème 3, la congruence finale préserve le succès s
 
 La transcription des corollaires 1 à 3 de van Glabbeek {cite "vanGlabbeekValidity2018"}[] isole le rôle des pas inertes.
 On raisonne sur des classes modulo congruence structurelle.
-Le lemme 9 fournit une hypothèse de commutation.
+Lean établit la commutation du lemme 9 pour les paires privées de la transcription asynchrone.
+La valeur transmise diffère du canal privé, qui reste absent du voisin et de la continuation du récepteur.
 Un pas concurrent du pas inerte peut atteindre la même classe ou laisser un pas inerte à effectuer.
 Dans le second cas, effectuer d'abord le pas inerte puis le pas concurrent rejoint cette classe commune.
+
+La définition 5 teste la fraîcheur dans le voisin et dans la continuation après substitution.
+Prise seule, cette condition admet $`(\nu v)(\overline v v\mid v(z).0)` avec un voisin nul.
+La continuation ignore la valeur reçue. Le nom privé disparaît après la communication.
+Lean vérifie que ce terme se réduit à zéro, mais qu'aucun pas inerte local ne peut en partir.
+Ce contrôle ne dit pas si la traduction peut produire un tel terme.
 
 Sur un chemin fini, cette permutation n'augmente pas la longueur.
 Après le premier pas issu d'une traduction, le lemme 8 et l'observation 4 demandent un pas source
@@ -144,17 +151,22 @@ La transcription écarte les dépliages et repliages de la comparaison entre les
 Elle rassemble les restrictions de chaque côté en gardant le canal privé hors de portée du voisin.
 Les deux présentations peuvent encore différer par l'ordre des restrictions et des composantes parallèles.
 
-Il reste à établir la version de l'observation 1 adaptée à cette représentation des noms.
-Le renommage recherché préserve les portées et fait correspondre les composantes avec leur multiplicité.
-Sous cette hypothèse, Lean transporte les deux choix dans un même arbre de compositions parallèles.
+La transcription de l'observation 1 construit une bijection entre les noms des deux portées.
+Elle fixe les noms extérieurs et fait correspondre les composantes avec leur multiplicité.
+Le même renommage transporte le résultat du pas, même si celui-ci efface la dernière occurrence d'un nom.
+Retirer les restrictions inutilisées importe déjà pour le processus nul.
+Dans la syntaxe Lean sans nom extérieur, la portée de $`(\nu x)0` contient un nom et celle de $`0` aucun.
+Les deux termes sont congruents, mais aucune injection ne va de la première portée dans la seconde.
+
+La bijection des portées normalisées ramène les deux choix à un même arbre de compositions parallèles.
 Sur le canal privé, les résultats sont congruents.
 Sur des canaux distincts, un pas de chaque côté mène au même processus.
 
 Tout représentant d'une classe atteignable depuis une traduction reste asynchrone.
 Exiger cette propriété au départ des échanges privés conserve donc tous leurs chemins depuis ces classes.
 La relation de réduction cible reste inchangée.
-La reconnaissance du contexte source et le renommage des portées restent à démontrer.
-La correspondance à congruence finale près et la réflexion de la divergence et du succès en dépendent.
+La correspondance à congruence finale près et la réflexion de la divergence et du succès restent conditionnelles.
+Dans cette transcription, le lemme 7 doit encore restituer le contexte source et ses deux préfixes.
 
 _Identité du terme et congruence finale._ Le paragraphe 4.3 de van Glabbeek retient l'identité à la cible.
 Le contrôle suivant concerne la transcription locale. Posons $`P=\overline a a.0`.
