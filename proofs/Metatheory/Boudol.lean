@@ -63,7 +63,7 @@ def encode {N : Type} : Proc N → Proc N
   | hide p => hide (encode p)
   | rep p => rep (encode p)
 
-private theorem map_inj (f : N → M) (h : Function.Injective f) :
+theorem map_inj (f : N → M) (h : Function.Injective f) :
     Function.Injective (Option.map f) := by
   rintro (_ | a) (_ | b) eq
   · rfl
@@ -71,7 +71,7 @@ private theorem map_inj (f : N → M) (h : Function.Injective f) :
   · cases eq
   · exact congrArg some (h (Option.some.inj eq))
 
-private theorem free_rename (p : Proc N) (a : N) (f : N → M) (h : Function.Injective f) :
+theorem free_rename (p : Proc N) (a : N) (f : N → M) (h : Function.Injective f) :
     Free (f a) (rename f p) ↔ Free a p := by
   induction p generalizing M with
   | zero | success => exact Iff.rfl
