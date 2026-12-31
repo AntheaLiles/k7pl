@@ -101,3 +101,4 @@ import Metatheory.SourceAllocation
 import Metatheory.OutputLayout
 import Metatheory.RecloseOutputs
 import Metatheory.SourceOccurrences
+import Metatheory.SourceRecognition

@@ -501,6 +501,10 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.select_output",
   "K7PL.Proofs.Metatheory.Boudol.select_input",
   "K7PL.Proofs.Metatheory.Boudol.select_source_pair",
+  "K7PL.Proofs.Metatheory.Boudol.regroup",
+  "K7PL.Proofs.Metatheory.Boudol.map_pending",
+  "K7PL.Proofs.Metatheory.Boudol.source_context",
+  "K7PL.Proofs.Metatheory.Boudol.recognition",
 ] as const;
 
 /**

@@ -3236,6 +3236,40 @@
         "propext"
       ],
       "role": "Recover both source occurrences with one residual and a private name absent from it"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.regroup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Isolate the pending handshake from a fresh neighbour in the exposed target scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.map_pending",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport pending handshakes by renaming the interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.source_context",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 7, recover both source prefixes and the translated neighbour of the supplied derivative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Discharge the scoped source recognition premise for all prepared communications"
     }
   ]
 }

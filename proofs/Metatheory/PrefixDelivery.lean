@@ -51,7 +51,7 @@ theorem rebind_private (d : Restrictions M N) (y : M) (bd : ∀ a, d.embed a ≠
   Restrictions.from_inside d (fun {_} k => Rebind k)
     (fun a h => False.elim (h a rfl)) (fun k i => add_binder k i) y bd t fresh
 
-private theorem regroup (d : Restrictions M N) (y z : M) (p w : Proc M)
+theorem regroup (d : Restrictions M N) (y z : M) (p w : Proc M)
     (r b : Proc (Option M)) (u : Proc M) (bd : ∀ a, d.embed a ≠ y)
     (hr : Cong true r (receiverReply b)) (hu : Cong true u (par (recv y (sendBody z p)) w))
     (fw : ¬ Free y w) (fb : ¬ Free (some y) (receiverReply b)) (fp : ¬ Free (some y) (sendBody z p)) :
