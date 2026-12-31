@@ -96,3 +96,4 @@ import Metatheory.OpenComponents
 import Metatheory.LiveNames
 import Metatheory.ScopeMatching
 import Metatheory.PrivateCommutation
+import Metatheory.PrivateFreshness

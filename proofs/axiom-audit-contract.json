@@ -3118,6 +3118,13 @@
         "Quot.sound"
       ],
       "role": "Conditional soundness up to congruence, divergence reflection and reachable success given source recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary",
+      "axioms": [
+        "propext"
+      ],
+      "role": "The post-substitution freshness test alone permits an ordinary self-payload step excluded by the local private rule"
     }
   ]
 }
