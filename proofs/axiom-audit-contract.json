@@ -2616,6 +2616,21 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.expansion_join",
       "axioms": [],
       "role": "Van Glabbeek Lemma 5, replication case: finite forward expansions join including nested duplication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_replay",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: replay one expansion in either direction across rigid structural rules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.replay_many",
+      "axioms": [],
+      "role": "Transport finite expansion paths through a rigid structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: factor target congruence into expansions, rigid laws and folds"
     }
   ]
 }

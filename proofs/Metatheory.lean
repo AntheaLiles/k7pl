@@ -80,3 +80,4 @@ import Metatheory.PrivateOverlap
 import Metatheory.LiteralCompletion
 import Metatheory.FirstCommunication
 import Metatheory.ExpansionConfluence
+import Metatheory.ExpansionTransport

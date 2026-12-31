@@ -420,6 +420,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.recover_first",
   "K7PL.Proofs.Metatheory.Boudol.first_on_classes",
   "K7PL.Proofs.Metatheory.Boudol.expansion_join",
+  "K7PL.Proofs.Metatheory.Boudol.rigid_replay",
+  "K7PL.Proofs.Metatheory.Boudol.replay_many",
+  "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
 ] as const;
 
 /**
