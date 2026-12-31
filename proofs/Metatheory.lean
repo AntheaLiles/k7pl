@@ -75,3 +75,4 @@ import Metatheory.LiveRestrictions
 import Metatheory.CommunicationForm
 import Metatheory.ReplicationReflection
 import Metatheory.CommunicationNames
+import Metatheory.ParallelOccurrences

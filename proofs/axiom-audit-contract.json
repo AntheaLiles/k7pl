@@ -2484,6 +2484,25 @@
         "propext"
       ],
       "role": "A communication introduces no new free names, including under extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Pick.compare",
+      "axioms": [],
+      "role": "Two selected parallel occurrences coincide or can be removed in either order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.same",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 1 with shared presentation: private subject forces identical choices"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.distinct",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 2 with shared presentation: distinct subjects leave one common residual"
     }
   ]
 }

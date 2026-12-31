@@ -402,6 +402,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.private_fresh",
   "K7PL.Proofs.Metatheory.Boudol.free_congr",
   "K7PL.Proofs.Metatheory.Boudol.free_step",
+  "K7PL.Proofs.Metatheory.Boudol.Pick.compare",
+  "K7PL.Proofs.Metatheory.Boudol.Select.same",
+  "K7PL.Proofs.Metatheory.Boudol.Select.distinct",
 ] as const;
 
 /**
