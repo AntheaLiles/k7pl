@@ -2443,6 +2443,21 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 4 for scoped asynchronous terms: plain residual and no unused restrictions on entry"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.unmap_expansion",
+      "axioms": [],
+      "role": "A single replication expansion lifts through arbitrary scoped renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansion",
+      "axioms": [],
+      "role": "Each replication expansion of an encoding has a source expansion with the exact translated result"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 6: reflection of finite replication expansion sequences"
     }
   ]
 }

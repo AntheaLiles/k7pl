@@ -395,6 +395,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.rename_after",
   "K7PL.Proofs.Metatheory.Boudol.invert_before",
   "K7PL.Proofs.Metatheory.Boudol.normal_step",
+  "K7PL.Proofs.Metatheory.Boudol.unmap_expansion",
+  "K7PL.Proofs.Metatheory.Boudol.reflect_expansion",
+  "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
 ] as const;
 
 /**
