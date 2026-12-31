@@ -90,9 +90,17 @@ Les deux workspaces secondaires ont des conditions de compilation distinctes.
 
 Le workflow `bump-lean.yaml` met à jour ensemble les trois toolchains, le pin Blueprint et les trois manifests. Le job qui exécute `lake update` et les builds n'a aucun secret ; le job qui détient `BUMP_TOKEN` ne lance aucun code Lean et valide les manifests comme des données non fiables avant de les copier. Le workspace historique Paperproof et son extracteur ont été retirés en P2.
 
-Le job racine exécute `lake check --paranoid` sous le sandbox Linux de Lake
-(`bubblewrap`) : il construit les cibles par défaut du workspace racine et
-rejoue leur export dans le noyau Lean. Le workspace `proofs/` est compilé
+Le job racine exécute `lake check` sous le sandbox Linux de Lake
+(`bubblewrap`) : il construit les cibles par défaut du workspace racine,
+rejoue leur export dans le noyau Lean et audite leurs axiomes. Une seconde
+étape produit le même export par la moitié exportatrice de Lake
+(`LAKE_CHECK_EXPORT`), dans un sandbox `bubblewrap` aux montages de Lake, et le
+fait relire par quatre des cinq vérificateurs externes livrés avec la toolchain
+(`leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`). nanoda est
+temporairement exclu : il demande plus de mémoire que le runner n'en a (voir
+l'avertissement du `README.md` et la veille de
+[`wiki/lean4-coverage-and-watch.md`](../../wiki/lean4-coverage-and-watch.md#nanoda-hors-du-rejeu-racine-2026-12-31)).
+Le workspace `proofs/` est compilé
 indépendamment ; son `lake check` n'est pas exécuté, car son package local
 racine est hors du sandbox. Nous ne désactivons pas ce sandbox.
 

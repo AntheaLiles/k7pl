@@ -131,6 +131,35 @@ Le mode paranoid exige que les contrôleurs effectivement distribués acceptent 
 
 **Frontière de confiance SMT vérifiée sur le pin Veil K7PL.** Dans `Veil/Base.lean` au commit `d7f140a3ceb4e979b7be5f22edca87b5e861e5cc`, `veil.smt.trust` est enregistré avec `defValue := true`. L'absence de réglage dans un modèle signifie donc que les résultats UNSAT du solveur sont crus. Tous les modèles K7PL doivent fixer explicitement `set_option veil.smt.trust false`. Le pilote TLA-03 initial ne le faisait pas ; ses résultats safety/liveness restent des verdicts observés, pas des preuves dont la reconstruction est établie. Le modèle, le script CI et le test de contrat imposent désormais ce réglage ; le nouveau run doit confirmer le comportement sur le même SHA Veil.
 
+#### nanoda hors du rejeu racine (2026-12-31)
+
+**Fait observé.** Depuis son passage à `lake check --paranoid` le 26 décembre, le job « Lake kernel replay (root workspace) » n'a jamais abouti. Le runner reçoit un signal d'arrêt deux à trois minutes après le lancement de nanoda, alors que `leanchecker-paranoid` et `lean4lean` ont déjà accepté l'export ([run 52032123460](https://github.com/AntheaLiles/k7pl/actions/runs/52032123460) sur `f33cf131`, [run 52931773843](https://github.com/AntheaLiles/k7pl/actions/runs/52931773843) sur la PR 335). Le noyau Lean intégré et l'audit d'axiomes, lancés après les vérificateurs externes, n'étaient donc plus atteints.
+
+**Mesures (2026-12-31, Lean 4.36.0, `nanoda_bin` 0.4.17, machine de 4 CPU et 15 Gio).** L'export des cibles par défaut fait 1,26 Go : 21,9 millions de lignes, 280 078 déclarations selon `con-leche`.
+
+| Essai | Résultat |
+|---|---|
+| nanoda, 4 threads (réglage imposé par Lake) | 13,1 Go au bout de 62 s, puis arrêt au plafond fixé |
+| nanoda avec 40 Go de swap disque | plateau vers 25,8 Go ; inachevé après 15 min, 88 % d'attente disque |
+| nanoda avec 28 Go de zram (lz4) | compression à 1,64 ; 93 % du temps CPU passé à compresser après 6 min |
+| nanoda, 1 thread | 13,25 Go au bout de 218 s, en hausse |
+| nanoda sur l'export du seul module `Lean` (746 Mo) | plus de 13 Go au bout de 52 s |
+| export de `K7pl` seul | 1,08 Go : découper par cible ne passe pas sous le cœur de Lean |
+| `con-leche` | accepte, 2,2 Go, 123 s |
+| `con-ron` | accepte, 4,2 Go, 250 s |
+
+Un runner Linux standard hébergé par GitHub pour un dépôt public dispose de 4 CPU et 16 Go de RAM ([GitHub Docs, runners hébergés](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). Le cache Mathlib accélère la compilation, pas la vérification, et aucun de ces vérificateurs n'est incrémental.
+
+**Décision de l'autrice (2026-12-31).** Retirer nanoda seul du rejeu racine et le signaler par un avertissement dans le `README.md`. Le job exécute `lake check` (noyau Lean et audit d'axiomes) sous le sandbox de Lake. Les quatre autres vérificateurs livrés (`leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`) relisent ensuite un export produit par la moitié exportatrice de Lake (`LAKE_CHECK_EXPORT`), dans un sandbox `bubblewrap` qui reprend les montages de Lake. Tous restent bloquants.
+
+**Veille pour le réintégrer au plus tôt.**
+
+1. *Amont Lean.* Les notes de [Lean 4.38.0-rc2](https://lean-lang.org/doc/reference/latest/releases/v4.38.0/) ([PR lean4#16903](https://github.com/leanprover/lean4/pull/16903)) cessent temporairement de livrer `lean4lean` et nanoda, et `--paranoid` ne les lance plus, en attendant qu'ils suivent la refonte du noyau (#14977). La raison donnée n'est pas la mémoire. À suivre : leur retour dans le bundle d'une version publiée.
+2. *Amont nanoda.* Le dépôt [`ammkrn/nanoda_lib`](https://github.com/ammkrn/nanoda_lib) suit des épuisements de mémoire sur de gros exports. Exemples, d'après leur seul titre (corps non lus) : [#44](https://github.com/ammkrn/nanoda_lib/issues/44), sur un export Mathlib de Lean 4.35 (fermé le 12 octobre 2026), et [#85](https://github.com/ammkrn/nanoda_lib/issues/85), sur une croissance au-delà de 100 Gio. Aucune note de version n'annonce de baisse de mémoire. À suivre : une version livrée avec la toolchain qui tienne dans 16 Go.
+3. *Infrastructure (action humaine).* Une machine d'environ 32 Go ou plus : runner auto-hébergé, ou [larger runner](https://docs.github.com/en/actions/concepts/runners/larger-runners), réservé aux organisations en plan Team ou Enterprise Cloud et facturé même pour un dépôt public.
+
+**Critère de réintégration.** Un passage complet de nanoda sur l'export racine, sur la machine du job, avec son pic mémoire consigné. On remet alors `lake check --paranoid`, on retire l'étape séparée et l'avertissement du `README.md`. La mesure est à refaire à chaque montée de toolchain (`bump-lean.yaml`).
+
 ### 5.3 Mathlib et CSLib
 
 Mathlib est la bibliothèque mathématique générale, non le langage K7PL. Son apport est réel pour catégories, ordre, algèbre, quantales, fibrations et preuves arithmétiques. Toute utilisation doit être liée à une propriété K7PL identifiée.

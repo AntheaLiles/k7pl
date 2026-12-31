@@ -12,6 +12,15 @@ K7PL is a programming language whose implementation is written in
 and [CSLib](https://github.com/leanprover/cslib). Its specification is written in
 [Verso](https://github.com/leanprover/verso).
 
+> [!WARNING]
+> **The nanoda checker is temporarily disabled in CI.** The kernel replay of the root workspace
+> still runs Lean's kernel, the axiom audit and four of the five external checkers bundled with
+> Lean 4.36.0 (`leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`), but no longer
+> nanoda. The reason is memory: on this project's export nanoda went past 26 GB, so it needs a
+> machine of about 32 GB, while a standard GitHub-hosted Linux runner has 16 GB. What we are
+> watching to bring it back as soon as possible is listed in
+> [the Lean tooling watch](wiki/lean4-coverage-and-watch.md#nanoda-hors-du-rejeu-racine-2026-12-31).
+
 ## Understanding the project
 
 The current documentation path starts with [`wiki/HOME.md`](wiki/HOME.md), then [`wiki/understanding.md`](wiki/understanding.md), [`wiki/layers.md`](wiki/layers.md) and [`wiki/research.md`](wiki/research.md), and the normative specification in [`spec/`](spec/). The factual state is produced by CI in `wiki/STATUS.md`, while [`wiki/assurance.md`](wiki/assurance.md) sets out the scientific assurance case. Historical and tracking material is organised according to the documentation architecture described in [`wiki/HOME.md`](wiki/HOME.md) and [`wiki/understanding.md`](wiki/understanding.md).
