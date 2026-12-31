@@ -2988,6 +2988,35 @@
         "Quot.sound"
       ],
       "role": "Transport a disjoint allocation of names through rigid rearrangements up to parallel matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_image",
+      "axioms": [],
+      "role": "Free occurrences survive renaming even for non-injective maps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.canonical",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Open a restricted plain body with its own internal names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.read_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Recover the partial assignment of binder names from an opening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.live_injection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every live binder receives a genuine distinct name that preserves the outer interface"
     }
   ]
 }

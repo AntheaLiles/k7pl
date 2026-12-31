@@ -93,3 +93,4 @@ import Metatheory.ParallelMatching
 import Metatheory.AsyncPaths
 import Metatheory.ScopeRenaming
 import Metatheory.OpenComponents
+import Metatheory.LiveNames
