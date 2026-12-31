@@ -2418,6 +2418,31 @@
         "Quot.sound"
       ],
       "role": "Van Glabbeek Lemma 4: remove vacuous restrictions by a shared injection for all supported fillings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_after",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Opening the input binder after communication commutes with any outer name map"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.invert_before",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Injective renaming reflects the communicating pair and its substitution result"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.normal_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4 for scoped asynchronous terms: plain residual and no unused restrictions on entry"
     }
   ]
 }
