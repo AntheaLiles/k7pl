@@ -1397,17 +1397,32 @@ congruence, even when the derivation unfolds replication. The scoped proofs belo
   guards or replications. [Trimming](../proofs/Metatheory/LiveRestrictions.lean) uses one
   injection for the redex and its derivative. A name outside the image of the surrounding
   scope must occur free before the step. A closed communication can consume its last occurrence.
+* [Lemma 5](../proofs/Metatheory/PreparedReduction.lean). `preparation` puts expansions first.
+  [Parallel rounds](../proofs/Metatheory/ExpansionConfluence.lean) join finite expansion paths.
+  [Transport](../proofs/Metatheory/ExpansionTransport.lean) factors a structural conversion into
+  expansions, [rearrangement without copying](../proofs/Metatheory/RigidStructure.lean) and folds.
+  The folds can follow the communication. Expanding a replication of restricted zero exposes
+  a restriction, so the proof collects and trims the residual again before applying Lemma 6.
 * [Lemma 6](../proofs/Metatheory/ReplicationReflection.lean). Every finite sequence of forward
   replication expansions of an encoding lifts to the source with the exact translated result.
   The unit law fails the corresponding expansion test on zero.
 * [Observation 2](../proofs/Metatheory/CommunicationNames.lean). Both structural relations preserve
   free names. A step can lose names. A neighbour extruded under a fresh binder can reduce
   without acquiring that private name, so its reduction lifts back to the original scope.
+* [Lemma 7, target prefixes](../proofs/Metatheory/PrefixOrigins.lean).
+  [Counts](../proofs/Metatheory/PrefixCounts.lean) and [roles](../proofs/Metatheory/HandshakeShapes.lean)
+  identify the transmitted private name and its unique exposed waiting input. Neither the residual
+  nor the two guarded bodies use this name freely before substitution.
+  The local bookkeeping does not establish uniqueness of an inverse translation.
+* [Private delivery](../proofs/Metatheory/PrefixDelivery.lean). For every first target step,
+  `first_private` gives two private moves in a common target context. They deliver the payload
+  to a translated continuation. The parallel neighbour remains unchanged. This existence result
+  does not force the scheduler to choose those moves.
 * [Lemma 8 and Observation 4](../proofs/Metatheory/FirstCommunication.lean). Given recognised
   prefix origins, `finish_recognised` recovers the source step and two private moves with
-  literal completion. `recover_first` still assumes `Preparation` (Lemma 5, put expansions first)
-  and `Recognition` (the scoped origin and continuation information needed from Lemma 7).
-  A first step chosen by Lemma 3 cannot discharge the universal premise.
+  literal completion. `first_of_recognition` now needs only `Recognition`. Recover the two
+  prefixes in one source context whose translation accounts for the residual and its binders.
+  The target shapes alone do not supply this remaining part of Lemma 7.
 * [Lemma 9](../proofs/Metatheory/PrivateOverlap.lean). In one parallel tree,
   [occurrence selection](../proofs/Metatheory/ParallelOccurrences.lean) keeps positions even
   for identical prefixes. Freshness makes a competing choice on the private subject unique.
@@ -1912,7 +1927,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
-| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4 and 6, Observation 2 and a chosen handshake. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Prove preparation, recognition and common presentation. Justify the comparison on representatives |
+| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | Recover the source context and present competing steps together. Justify the comparison on representatives |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |

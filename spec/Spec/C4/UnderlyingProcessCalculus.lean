@@ -126,11 +126,18 @@ Chaque nom lié par les restrictions extérieures apparaît libre dans le corps 
 Il peut disparaître après la communication.
 Les restrictions sous un préfixe ou une réplication restent en place.
 
+La transcription du lemme 5 place les dépliages de réplication avant les autres réarrangements.
+Les repliages peuvent attendre la fin de la communication.
+Un dépliage peut exposer une restriction jusque-là cachée sous une réplication.
+La preuve rassemble donc à nouveau les restrictions et écarte celles dont le corps ne dépend plus.
 Le lemme 6 remonte à la source toute suite finie de dépliages de réplication dans la traduction.
 Cette propriété ne couvre pas toutes les congruences. Ajouter un parallèle avec zéro ne déplie rien.
-Le lemme 5 doit encore placer les dépliages avant les autres réarrangements.
-Le lemme 7 doit retrouver les préfixes source dans chaque présentation ainsi obtenue.
-Une fois ces préfixes reconnus, la transcription du lemme 8 construit le pas source et les deux échanges privés.
+
+Après tout premier pas de la traduction, deux échanges privés peuvent livrer la valeur.
+Le nom auxiliaire distingue l'attente de l'émetteur de l'entrée du récepteur.
+Il n'apparaît libre ni dans le reste du processus ni dans les continuations avant substitution.
+Ce résultat porte sur la cible. Le lemme 7 demande encore de retrouver un contexte source commun.
+Une fois ce contexte et les préfixes source identifiés, le lemme 8 relie la livraison au pas source.
 
 Pour le lemme 9, considérons les deux communications dans un même arbre de compositions parallèles.
 Sur le canal privé, les deux choix coïncident. Sur des canaux distincts, ils laissent le même résidu.
