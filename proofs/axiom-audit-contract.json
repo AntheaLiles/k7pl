@@ -3166,6 +3166,43 @@
         "Quot.sound"
       ],
       "role": "Lemma 7, recover a source scope and disjoint auxiliary supply for a matched target form"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_offer",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Decompose a translated output as a restriction on a message and its wait"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_reply",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Identify the reply of a translated input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_offer",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Identify the exact two components after opening the private binder"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.layout_of_opening",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Associate exposed target components with a plain source and disjoint auxiliary names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.avoid",
+      "axioms": [],
+      "role": "An exposed component uses no name outside its source image and auxiliary supply"
     }
   ]
 }
