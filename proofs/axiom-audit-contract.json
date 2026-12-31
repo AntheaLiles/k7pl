@@ -3125,6 +3125,47 @@
         "propext"
       ],
       "role": "The post-substitution freshness test alone permits an ordinary self-payload step excluded by the local private rule"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.peel",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Split outer restrictions from any remaining active binders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.source",
+      "axioms": [],
+      "role": "Interpret rigid rearrangement in the source structural theory"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.encoded",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Lift source rigid laws through the Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.encode_wrap",
+      "axioms": [],
+      "role": "Translation commutes with the outer restriction stack"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.free",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Keep every free occurrence when opening the active names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.source_allocation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 7, recover a source scope and disjoint auxiliary supply for a matched target form"
     }
   ]
 }

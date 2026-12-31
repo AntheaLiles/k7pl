@@ -485,6 +485,12 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.infinite_private_step",
   "K7PL.Proofs.Metatheory.Boudol.consequences_of_recognition",
   "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary",
+  "K7PL.Proofs.Metatheory.Boudol.Opening.peel",
+  "K7PL.Proofs.Metatheory.Boudol.Rigid.source",
+  "K7PL.Proofs.Metatheory.Boudol.Rigid.encoded",
+  "K7PL.Proofs.Metatheory.Boudol.Restrictions.encode_wrap",
+  "K7PL.Proofs.Metatheory.Boudol.Opening.free",
+  "K7PL.Proofs.Metatheory.Boudol.source_allocation",
 ] as const;
 
 /**

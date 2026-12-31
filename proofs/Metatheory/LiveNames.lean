@@ -72,17 +72,25 @@ private theorem Valid.add {f : N → Option M} {s b : M → Prop} {x : Option M}
     · exact k.apart i e.symm z
     · exact h.outside a i e (k.right i z)
 
+/-- Stop after the outer restrictions, leaving any inner openings to their own supply. -/
+theorem peel (e : Restrictions L N) (b : Proc L)
+    (f : N → Option M) (s : M → Prop) (t : Proc (Option M)) (v : Valid f s)
+    (h : Opens f s (e.wrap b) t) :
+    ∃ g u, (∀ a, g (e.embed a) = f a) ∧ Valid g u ∧ Opens g u b t := by
+  induction e generalizing s with
+  | empty => exact ⟨f,s,fun _ => rfl,v,h⟩
+  | bind d ih =>
+    obtain ⟨x,u,k,l⟩ := h
+    obtain ⟨g,w,i,j,r⟩ := ih _ u (v.add k) l
+    exact ⟨g,w,fun a => i (some a),j,r⟩
+
 theorem read_scope (e : Restrictions L N) (b : Proc L) (pl : Plain b)
     (f : N → Option M) (s : M → Prop) (t : Proc (Option M)) (v : Valid f s)
     (h : Opens f s (e.wrap b) t) :
     ∃ g : L → Option M, (∀ a, g (e.embed a) = f a) ∧
       (∀ a b i, g a = some i → g b = some i → a = b) ∧ t = rename g b := by
-  induction e generalizing s with
-  | empty => exact ⟨f,fun _ => rfl,v.unique,(plain_iff b pl f s _).mp h⟩
-  | bind d ih =>
-    obtain ⟨x,u,k,l⟩ := h
-    obtain ⟨g,i,j,r⟩ := ih _ u (v.add k) l
-    exact ⟨g,fun a => i (some a),j,r⟩
+  obtain ⟨g,u,i,j,k⟩ := peel e b f s t v h
+  exact ⟨g,i,j.unique,(plain_iff b pl g u _).mp k⟩
 
 theorem live_injection (d : Restrictions M N) (e : Restrictions L N)
     (a : Proc M) (b : Proc L) (pa : Plain a) (pb : Plain b) (used : e.Used b)
