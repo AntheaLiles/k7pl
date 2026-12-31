@@ -2769,6 +2769,29 @@
         "Quot.sound"
       ],
       "role": "Complete any first target step by two private moves in a shared target context, without source recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expand_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Keep an isolated private communication available through finite asynchronous expansions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expands_async_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Interpret a sequence of expansions of an asynchronous process as structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_peak",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Remove replication rules between competing redex presentations, without assuming shared positions"
     }
   ]
 }
