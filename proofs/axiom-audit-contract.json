@@ -2503,6 +2503,30 @@
         "propext"
       ],
       "role": "Van Glabbeek Lemma 9 case 2 with shared presentation: distinct subjects leave one common residual"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_peak",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 with two choices in one scoped tree: same derivative or disjoint square"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_outcome",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport both outcomes of a shared private peak across endpoint congruences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commute_shared",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 on classes assuming existence of shared prefix presentations"
     }
   ]
 }

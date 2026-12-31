@@ -76,3 +76,4 @@ import Metatheory.CommunicationForm
 import Metatheory.ReplicationReflection
 import Metatheory.CommunicationNames
 import Metatheory.ParallelOccurrences
+import Metatheory.PrivateOverlap

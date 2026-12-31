@@ -405,6 +405,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.Pick.compare",
   "K7PL.Proofs.Metatheory.Boudol.Select.same",
   "K7PL.Proofs.Metatheory.Boudol.Select.distinct",
+  "K7PL.Proofs.Metatheory.Boudol.shared_peak",
+  "K7PL.Proofs.Metatheory.Boudol.shared_outcome",
+  "K7PL.Proofs.Metatheory.Boudol.commute_shared",
 ] as const;
 
 /**
