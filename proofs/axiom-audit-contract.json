@@ -2641,6 +2641,58 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.outside",
       "axioms": [],
       "role": "Move a parallel component through a restriction stack without replication unfolding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_plain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Expose a plain parallel body using only rigid structural laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.rigid_trim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Remove unused restrictions by rigid laws for all fillings in the retained scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.postpone_folds",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Postpone all replication folds of the exposed pair until after communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Restore a plain residual and live restrictions on both sides using rigid laws only"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.preparation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 5: prepare any asynchronous reduction by forward expansions and rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "First target move on classes now requires only source-prefix recognition"
     }
   ]
 }
