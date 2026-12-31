@@ -2957,6 +2957,37 @@
         "Quot.sound"
       ],
       "role": "Transport every body across an injective scope map that fixes the outer names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.map",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport rigid laws through arbitrary renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.plain_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Opening a plain body only renames its free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.mapped",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Compose renamings before opening the active restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.tracks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport a disjoint allocation of names through rigid rearrangements up to parallel matching"
     }
   ]
 }

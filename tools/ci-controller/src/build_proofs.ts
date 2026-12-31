@@ -464,6 +464,10 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.success_of_matching",
   "K7PL.Proofs.Metatheory.Boudol.Restrictions.embed_injective",
   "K7PL.Proofs.Metatheory.Boudol.Restrictions.transport",
+  "K7PL.Proofs.Metatheory.Boudol.Rigid.map",
+  "K7PL.Proofs.Metatheory.Boudol.Opening.plain_iff",
+  "K7PL.Proofs.Metatheory.Boudol.Opening.mapped",
+  "K7PL.Proofs.Metatheory.Boudol.Opening.tracks",
 ] as const;
 
 /**
