@@ -7,8 +7,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This study gathers two notes on how K7PL could build, check and document itself, and on how its tools
 should talk to people and to other tools. Nothing here is normative and nothing is decided. Every
-proposal waits for the author, and nothing enters `spec/` before every dossier is done
-(VOC-2026-11-14-013 in the wiki of #335).
+proposal waits for the author. On 31 December 2026 the author changed the order of work (CF-1 in #356):
+the theoretical and empirical anchors first, then the Lean migration of #350, then #335 updated to the new
+state of `spec/`.
 
 ## Status and provenance
 
@@ -16,9 +17,12 @@ Observed facts.
 
 - The author shared both notes on 31 December 2026, then an archive of notes prepared with third-party
   assistants, which also holds [the card of the tooling work stream](tooling-workstream-card-2026-12-27.md),
-  dated 27 December 2026 and kept verbatim in French. None was in the repository before.
-- [The bootstrap evaluation](evaluation-2026-12-26.md), dated 26 December 2026, is kept verbatim in
-  French. Its author is not recorded.
+  dated 27 December 2026. None was in the repository before.
+- [The bootstrap evaluation](evaluation-2026-12-26.md) is dated 26 December 2026. Its author is not
+  recorded.
+- Both records were first kept verbatim in French. At the author's request of 31 December 2026 (B-9), they
+  are now reworded in English; each keeps the SHA-256 of the text as received, and the French text remains
+  only in the history of this draft branch.
 - The note on tool design is undated and was written by another assistant. It is not kept verbatim.
   [The tooling sources](tooling-sources.md) keep what could be traced to a source and list the rest.
 - Heads read on 31 December 2026: `main` at `4e4a401e`, #352 at `36e0db34`, #350 at `f33cf131`.
@@ -130,11 +134,12 @@ Observed against the repository:
   material, not a separate decision.
 - The existing diagnostics are the seven refusals of the readers (`ERR-TOP-001` to `003`, `ERR-DLM-001` to
   `004`) and the 58 codes of annex A. No compiler emits a diagnostic about grades, effects or sessions.
-- « Macro hygiénique graduée » rests on graded hygiene, which the evaluation calls a conjecture (B-2).
+- The card's graded hygienic macro rests on graded hygiene, which the evaluation calls a conjecture (B-2).
 
 ## Questions for the author
 
-Open. None of them asks to change `spec/` now.
+None of them asks to change `spec/` now. The author answered B-9 on 31 December 2026
+([their answer](#answers-of-the-author-31-december-2026)); B-1 to B-8 are open.
 
 - **B-1. Confinement of expansion.** Is the confinement of macro expansion a requirement of K7PL, or one
   strategy among those chapter 3 allows? Is the profile with declared reads kept? Conditions 1 and 2
@@ -210,9 +215,22 @@ To establish, with no reference proposed:
 - #356 records the citation rule used above and compares three interfaces for Datalog. One of them
   embeds rules in the language, which is already a question about a hosted language.
 
+## Answers of the author, 31 December 2026
+
+The author answered the publication question in the arbitration questionnaire on 31 December 2026. The
+answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+(VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| B-9 | « Reword and include them. » | [The evaluation](evaluation-2026-12-26.md) and [the card](tooling-workstream-card-2026-12-27.md) are restated in English, in new wording, with their structure, claims and figures; each keeps the SHA-256 of the text as received. English follows the repository's default for new authored text; this choice of language is the assistant's interpretation. [The tooling sources](tooling-sources.md) were already a synthesis and are unchanged. The copyright line stays as it is until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
+
 ## Remaining actions
 
-- [ ] The author answers B-1 to B-9.
+- [x] B-9: the two records are reworded in English and included.
+- [ ] The author answers B-1 to B-8.
+- [ ] HUMAN ACTION REQUIRED: the author checks that the rewording keeps the content of the two notes; it
+  was written by the assistant from the received texts.
 - [ ] Recount the statements by evidence with the evaluation's method, or record that it is unknown.
 - [ ] Check against the papers what each cited proof assumes and excludes.
 - [ ] Date the Verso, Coq and Agda manuals if those claims are kept.
