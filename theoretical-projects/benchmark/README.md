@@ -269,6 +269,9 @@ stays a proposal until then.
 | [author-conversations-research-2026-12-31.md](author-conversations-research-2026-12-31.md) | A-G1, A-G18: four conversations of July and August 2026, printed by the author ([below](#history-of-the-language-study)) |
 | [language-family-lisp-research-2026-12-31.md](language-family-lisp-research-2026-12-31.md) | The Lisp family ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 | [language-family-snobol-research-2026-12-31.md](language-family-snobol-research-2026-12-31.md) | The SNOBOL family and the string-pattern lineage ([below](#genealogy-by-family-anchored-in-the-calculi)) |
+| [language-family-array-research-2026-12-31.md](language-family-array-research-2026-12-31.md) | The array family ([below](#genealogy-by-family-anchored-in-the-calculi)) |
+| [language-family-logic-query-research-2026-12-31.md](language-family-logic-query-research-2026-12-31.md) | Logic, constraint and query languages ([below](#genealogy-by-family-anchored-in-the-calculi)) |
+| [language-family-concatenative-process-research-2026-12-31.md](language-family-concatenative-process-research-2026-12-31.md) | Concatenative, process and actor languages, with a short note on the Algol/C lineage ([below](#genealogy-by-family-anchored-in-the-calculi)) |
 
 Recommendations, in one line each:
 
@@ -455,6 +458,81 @@ Discrepancies, for the author:
 The report proposes 11 `language.csv`, 10 `language_origin.csv` and 5 `relation_k7pl.csv` rows, with two new
 relation types. It asks the author which state « l'ambition initiale » refers to, and what K7PL takes from
 SNOBOL: first-class patterns, backtracking as a costed class, failure as control, or the syntax lessons.
+
+### Arrays
+
+[Report](language-family-array-research-2026-12-31.md).
+
+Observed facts.
+
+- **Anchor.** The designers themselves link J to combinatory logic: McDonnell and Iverson, « Phrasal forms »
+  (APL89, [10.1145/75144.75172](https://doi.org/10.1145/75144.75172)), equate the hook with Curry's S combinator and
+  the fork with Backus's construction. Main cites no combinatory-logic or κ-calculus source; #352 adds both
+  (`C5/SpecialisedNotations.lean:49-78`, `C6/VerificationAndTestStrategies.lean:62-74`, commits of 28 December
+  2026), and #356 lists them (`theory-sources.md:84-85`).
+- **Gaps.** More's array theory (1973), Mullin's Mathematics of Arrays (1988), Bernecky's rank operator (1988),
+  Remora (2014) and Gibbons (2017) appear nowhere in the history; the `rank` train modifier of main
+  (`spec/Spec/C5/UniversalSExpressions.lean:242`) cites no source. Gibbons states, for arrays, the isomorphism that
+  main writes as `eq:yoneda-tableau`.
+- **Data.** Kap is « zéro de trace » against the wiki of #335 (`wiki/questions.md:7596`); K should descend from
+  SHARP APL; FIXAPL has no origin, while its README names APL, BQN and Uiua.
+
+The report proposes 8 `language.csv`, 12 `language_origin.csv` and 6 `relation_k7pl.csv` rows. It offers, for the
+author to judge, a reading of the layers by combinators: S, K and I or κ in layer 3, at most BCK in layer 2,
+at most BCI in layer 1. Among its 12 questions: whether combinatory logic is the family's calculus node, with
+More and Mullin as roots of the family; which source backs `rank`; whether CBQN is an alias of BQN.
+
+### Logic, constraint and query languages
+
+[Report](language-family-logic-query-research-2026-12-31.md).
+
+Observed facts.
+
+- **Anchor.** Eleven nodes: Robinson's resolution, Kowalski's Horn clauses, van Emden and Kowalski's least fixpoint,
+  stratified Datalog, Codd, constraint logic programming, concurrent logic and concurrent constraint programming,
+  narrowing, linear logic programming, OPS5, influence diagrams. The family meets the others at unification
+  (with ML), the Tarski fixpoint, linear logic and the ρ and π calculi.
+- **Datalog** is the member the author studied most: a corpus of « 44 entrées, 1471 pages » on 1 August 2026
+  (EdA:7143–7166), `fix` made a primitive after Datafun, stratified negation chosen (VOC-2026-10-27-048). It is the
+  only member the specification cites normatively. Resolution, Horn clauses, Codd, constraint logic programming
+  and concurrent constraint programming have no citation in the specification and no row in #356.
+- **Narrowing** has four readings in the materials, none chosen: needed narrowing (#356), a homonym (the earlier
+  report of this branch), type narrowing per `match` branch (`C6/CompilationProcess.lean:139-140` on #352, `:120`
+  on main), and type- and grade-directed synthesis, the only source cited next to the word. No trace names
+  Curry, Hanus or Antoy.
+- **Data.** The Janus relation describes the reversible Janus, not the concurrent-constraint one; ECL still mixes
+  three languages; Saraswat's model is two entities; Prolog's foundation edges cite an unconsulted standard.
+- The rules-and-deduction dossier chosen on 14 November 2026 (VOC-2026-11-14-008) is not yet written.
+
+The report proposes 24 `language.csv`, 13 `language_origin.csv` and 9 `relation_k7pl.csv` rows. Saraswat, Janus,
+AKL, Parlog, FGHC, CLAIRE, LAURE, OPS5, SPARQL, RDQL, SquishQL, Cypher, XPath, ECL and Analytica have no trace in
+any material.
+
+### Concatenative, process and actor languages
+
+[Report](language-family-concatenative-process-research-2026-12-31.md).
+
+Observed facts.
+
+- **Concatenative.** Main places the layer-3 trains in the « tradition Forth/Factor »
+  (`spec/Spec/C4/LocalScale.lean:175-176`), without a calculus source; #352 adds combinatory logic and the
+  categorical abstract machine as a contrast. The author kept the execution reading and refused the rest: « pas
+  d'effets en couche 3, c'est une couche pure » (`wiki/questions.md:3344` on #335), no triadic `if`, no
+  multiple-result `dup`. The early corpus has traces the data lacks: Slap, a linear typed stack language, whose
+  fiche says « Ce sont exactement les cinq engagements de K7PL » (`93468086:docs/recherche/corpus.md:5827-5876`),
+  colorForth, Koneko and Cognate.
+- **Processes.** Main presents CSP as a filiation; #352 reverses it: « Le rendez-vous ne justifie donc ni la dualité
+  des sessions ni le transport par anneaux sans verrou » (`C4/ActorScale.lean:70-74` on #352). The join calculus is
+  constitutive. Pony is the strongest trace, approved by the author in the Spécification conversation (« Je valide
+  tout le reste », Spec:1036–1037). Erlang, Elixir and Go are studied in the wiki of #335 for their lexicon and
+  OTP resilience.
+- **Data.** Several edges are not supported by the sources they cite: Go's ancestry (in the FAQ, not the
+  specification), Pony → E and Pony → AmbientTalk, Alef → CSP; Pony → Erlang is a contrast in its source.
+- **Algol/C**, as asked, is only listed: the members that appear in the data and in the history.
+
+The report proposes 12 `language.csv`, 17 `language_origin.csv` and 9 `relation_k7pl.csv` rows. Its questions: is
+« acteur » a lineage; which state of CSP the benchmark follows; κ-calculus or Kerby's combinators for the trains;
+Dennis–Van Horn, Miller or both for capabilities.
 
 ## Remaining actions
 
