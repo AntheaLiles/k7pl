@@ -435,6 +435,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.bound_payload",
   "K7PL.Proofs.Metatheory.Boudol.roles_rigid",
   "K7PL.Proofs.Metatheory.Boudol.roles_encode",
+  "K7PL.Proofs.Metatheory.Boudol.open_roles",
+  "K7PL.Proofs.Metatheory.Boudol.Pick.rigid",
+  "K7PL.Proofs.Metatheory.Boudol.prefix_origins",
 ] as const;
 
 /**

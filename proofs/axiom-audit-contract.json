@@ -2729,6 +2729,29 @@
         "Quot.sound"
       ],
       "role": "Boudol translations satisfy the active prefix roles with only source names in the outer scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.open_roles",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Recover active auxiliary balances under a stack of restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Pick.rigid",
+      "axioms": [],
+      "role": "Expose a selected prefix without unfolding a replication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.prefix_origins",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Recover receiver and private wait shapes with their freshness constraints, before source reconstruction"
     }
   ]
 }
