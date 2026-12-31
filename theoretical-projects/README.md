@@ -35,6 +35,18 @@ checked model is not a proof of correspondence with the
 complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
+## platform
+
+`platform/` keeps five notes dated 2026-12-28 on a collective
+platform around K7PL, shared by the author on 2026-12-31: a
+register of verifiable commitments attached to artefacts,
+shared libraries and corpora, recognition of volunteer work, a
+personal node and distributed preservation. It is a separate
+project, recorded as a dated object of study. The notes
+disagree on money; their own first-ranked risk is building the
+platform before K7PL can run third-party code, which it cannot
+yet. Their external facts are listed, unverified where no
+source was found, and their questions (E-1 to E-18) are open.
 
 ## K7PL TLA+ work programme
 
