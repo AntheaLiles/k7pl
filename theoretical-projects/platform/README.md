@@ -96,8 +96,9 @@ linear layer `{ }`. Text derived from the notes must keep the two apart.
 
 ## Questions for the author
 
-None is answered here. E-1 decides whether E-5, E-6, E-8, E-9 and E-10 survive, and parts of E-2, E-4,
-E-7 and E-11.
+E-1 decides whether E-5, E-6, E-8, E-9 and E-10 survive, and parts of E-2, E-4, E-7 and E-11. The author
+answered E-17 and E-18 on 31 December 2026 ([their answers](#answers-of-the-author-31-december-2026));
+the others are open.
 
 | Id | Question | Options in the notes | Raised by |
 |---|---|---|---|
@@ -120,10 +121,25 @@ E-7 and E-11.
 | E-17 | Publication: keep the five records in the repository, and confirm the copyright line for assistant-prepared texts | keep all / keep the intent note only / move to a separate repository | This study |
 | E-18 | Where the platform project lives | `theoretical-projects/platform/` / a separate repository | This study |
 
+## Answers of the author, 31 December 2026
+
+The author answered the two publication questions in the arbitration questionnaire on 31 December 2026.
+Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+(VOC-2026-10-26-002).
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| E-17 | Set aside for now. | Nothing. The records and their copyright line stay as they are until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
+| E-18 | « a separate repository » | Recorded. The platform project is to live outside K7PL. The repository does not exist yet; only the author can create it. Until then the records stay on this draft branch, which is not to be merged. |
+
 ## Remaining actions
 
 - HUMAN ACTION REQUIRED: answer E-1, then the questions it leaves standing.
-- HUMAN ACTION REQUIRED: E-17 and E-18, before this PR leaves draft.
+- HUMAN ACTION REQUIRED: create the separate repository E-18 asks for (name, owner, visibility). Then the
+  five records and this study move there, and this PR is closed without merging, so the platform
+  project leaves `theoretical-projects/`.
+- HUMAN ACTION REQUIRED: E-17, set aside until the study of copyright for assistant-prepared texts in #360
+  is reviewed; it decides what the new repository receives verbatim.
 - FUTURE: trace the 2026 facts listed in [the external claims](external-claims.md) to primary sources, or
   drop them, before any of them is used as a fact.
 - FUTURE: if the platform goes ahead, a gate that requires K7PL to run third-party code, so that the first
