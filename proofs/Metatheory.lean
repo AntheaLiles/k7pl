@@ -99,3 +99,4 @@ import Metatheory.PrivateCommutation
 import Metatheory.PrivateFreshness
 import Metatheory.SourceAllocation
 import Metatheory.OutputLayout
+import Metatheory.RecloseOutputs

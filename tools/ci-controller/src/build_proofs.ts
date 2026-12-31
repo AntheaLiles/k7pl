@@ -496,6 +496,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.expose_offer",
   "K7PL.Proofs.Metatheory.Boudol.layout_of_opening",
   "K7PL.Proofs.Metatheory.Boudol.Layout.avoid",
+  "K7PL.Proofs.Metatheory.Boudol.Layout.reclose",
+  "K7PL.Proofs.Metatheory.Boudol.Layout.restore",
 ] as const;
 
 /**

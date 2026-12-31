@@ -3203,6 +3203,22 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.Layout.avoid",
       "axioms": [],
       "role": "An exposed component uses no name outside its source image and auxiliary supply"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.reclose",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Reclose the translated outputs of an exposed source while retaining a fresh neighbour"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.restore",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the translation of the residual in the same outer scope as a neighbour over source names"
     }
   ]
 }
