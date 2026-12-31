@@ -89,3 +89,4 @@ import Metatheory.PrefixOrigins
 import Metatheory.PrefixDelivery
 import Metatheory.RigidPeak
 import Metatheory.PlainPeak
+import Metatheory.ParallelMatching

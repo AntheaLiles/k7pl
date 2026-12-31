@@ -445,6 +445,12 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.rigid_peak",
   "K7PL.Proofs.Metatheory.Boudol.private_normal",
   "K7PL.Proofs.Metatheory.Boudol.plain_peak",
+  "K7PL.Proofs.Metatheory.Boudol.Match.rigid",
+  "K7PL.Proofs.Metatheory.Boudol.Match.select",
+  "K7PL.Proofs.Metatheory.Boudol.select_before",
+  "K7PL.Proofs.Metatheory.Boudol.Match.project",
+  "K7PL.Proofs.Metatheory.Boudol.shared_of_matching",
+  "K7PL.Proofs.Metatheory.Boudol.outcome_of_matching",
 ] as const;
 
 /**

@@ -2810,6 +2810,47 @@
         "Quot.sound"
       ],
       "role": "Give both sides of an asynchronous private peak live scopes and plain residuals, before matching positions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.rigid",
+      "axioms": [],
+      "role": "Interpret the parallel matching laws as rigid structural rearrangements"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.select",
+      "axioms": [],
+      "role": "Transport both selected occurrences and match their residuals"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_before",
+      "axioms": [],
+      "role": "Select both prefixes in an explicit pair with a parallel neighbour"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.project",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover a matching choice and the congruent result of its communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive a shared presentation for asynchronous peaks given scoped matching of plain forms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.outcome_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive the two alternatives of Lemma 9 on asynchronous terms conditional on scoped matching"
     }
   ]
 }
