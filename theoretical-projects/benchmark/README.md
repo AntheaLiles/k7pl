@@ -320,6 +320,27 @@ Findings along the way. They are recorded only; nothing else changed.
   passage reads « La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de
   références » (line 364). Recorded for the author; `spec/` is unchanged.
 
+## Interoperation figures from an outside exchange
+
+On 31 December 2026 the author shared an exchange with a third-party assistant on interoperation by actor in
+K7PL. It is kept, with its checks, on #356 at
+`theoretical-projects/calculi-foundations/categories-automata-types-exchange-2026-12-31.md`. It quotes
+figures for the transports between an actor and the outside world. They are recorded here as claims to
+measure. None is an input of the protocol, and none bears on K7PL, which has no executable fragment.
+
+| Claim of the exchange | Source given | Status |
+|---|---|---|
+| A read on standard input through a pipe adds about 330 ms of fixed latency, about 12 KB/s against 26 MB/s from a file | « Un benchmark récent », not named | Unsourced. *Interpretation*: a fixed latency of that order suggests a buffering or polling setting of the test, not a property of pipes |
+| A Unix domain socket: latency under 10 µs | none | Order of magnitude, unsourced |
+| Shared memory: more than 10 GB/s, under 1 µs | none | Order of magnitude, unsourced |
+| Cap'n Proto: about 350 ns per message, zero-copy | none | Unsourced; the cost depends on the message and the transport |
+| The Ergo framework: 21 million messages per second locally, about 5.5 million over the network | the framework's own pages | Vendor-reported, on 64 cores; the network figure varies between its pages (5 to 5.8 million). No independent measure |
+
+Proposal, for the author. If the protocol measures interoperation, these become hypotheses: the transport
+(pipe, socket, shared memory), the data contract (Cap'n Proto for messages, Arrow for columnar batches) and
+the message rate between actors, each with a pinned setting and a measured dispersion, under the method of
+the [protocol](benchmark-protocol-2026-12-27.md).
+
 ## History of the language study
 
 The author pointed to the project's early commits and to earlier conversations (« L'historique de l'étude
@@ -557,4 +578,6 @@ Dennis–Van Horn, Miller or both for capabilities.
 - FUTURE: re-extract the assertions and the anchors at the head of #352 that is merged, with anchors by
   label rather than by line.
 - FUTURE: no measure can be taken before K7PL has an executable fragment; the protocol's pilot needs one.
+- HUMAN ACTION REQUIRED: say whether the protocol measures interoperation (transport, data contract, message
+  rate between actors); the figures of the [outside exchange](#interoperation-figures-from-an-outside-exchange) are unsourced or vendor-reported.
 - FUTURE: if the annex goes ahead, a check that each anchor still points at its statement.
