@@ -74,3 +74,4 @@ import Metatheory.PlainResidual
 import Metatheory.LiveRestrictions
 import Metatheory.CommunicationForm
 import Metatheory.ReplicationReflection
+import Metatheory.CommunicationNames

@@ -2458,6 +2458,32 @@
       "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
       "axioms": [],
       "role": "Van Glabbeek Lemma 6: reflection of finite replication expansion sequences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lower_neighbour",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Reflect a neighbouring reduction across a fresh restriction even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_fresh",
+      "axioms": [],
+      "role": "Weakening a process into a fresh scope leaves its private index unused"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Observation 2: structural congruence preserves free names in either syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_step",
+      "axioms": [
+        "propext"
+      ],
+      "role": "A communication introduces no new free names, including under extrusion"
     }
   ]
 }

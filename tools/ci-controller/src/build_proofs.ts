@@ -398,6 +398,10 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.unmap_expansion",
   "K7PL.Proofs.Metatheory.Boudol.reflect_expansion",
   "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
+  "K7PL.Proofs.Metatheory.Boudol.lower_neighbour",
+  "K7PL.Proofs.Metatheory.Boudol.private_fresh",
+  "K7PL.Proofs.Metatheory.Boudol.free_congr",
+  "K7PL.Proofs.Metatheory.Boudol.free_step",
 ] as const;
 
 /**
