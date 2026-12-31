@@ -2571,6 +2571,46 @@
         "Quot.sound"
       ],
       "role": "Negative control: literal completion from every target derivative fails for scoped Step.via and encode"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_pair_at",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "A selected first communication reaches the explicit pending state with two private moves left"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recognise_pair",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "The pending sender and receiver under any translated static context satisfy the recognition premise"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_recognised",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8: recognised prefixes yield a source step and two exact private communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recover_first",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8 and Observation 4 under preparation and prefix recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_on_classes",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the first-step premise on structural classes under preparation and recognition"
     }
   ]
 }
