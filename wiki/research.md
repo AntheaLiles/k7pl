@@ -2774,6 +2774,31 @@ Proposals.
   recognisers and transducers. Build dossier 3 after those comparisons,
   so that no word decides a semantic question, and take the running
   scenario from the witnesses of PR 352 where one fits.
+
+  Added on 2026-12-31 from an exchange with a third-party assistant that
+  the author shared that day. The exchange is kept, with its checks, in
+  `theoretical-projects/calculi-foundations/categories-automata-types-exchange-2026-12-31.md`
+  on PR 356. Its proposals, not decisions, bring four inputs to this
+  dossier:
+  1. *Interoperation by actor.* The outside world is reached by a message
+     to an actor in charge of foreign interoperation (VOC-2026-10-29-012;
+     `spec/Spec/C5/InPractice.lean:127`). The exchange adds two contracts
+     beside the protocol: Cap'n Proto for messages, Arrow for columnar
+     batches. A C FFI stays for in-process calls, and standard streams are
+     a transport, not an FFI. The words of the dossier would name the
+     actor, its protocol and the data contract it carries.
+  2. *Choreographies*, as a design discipline: one global description from
+     which each participant is derived. The specification already says
+     that multiparty compatibility can be established « sans qu'aucun type
+     ne chorégraphie les processus » (`spec/Spec/C4/SystemScale.lean:323`).
+  3. *Deadlock freedom by combination*: typing, the acyclic wiring graph,
+     model checking and runtime checks. The specification does not yet
+     establish it. `thm:deadlock_acyclique` is under review and rests on a
+     premise that PR 352 records as still to be established. A word of
+     this dossier must not suggest the guarantee.
+  4. *Which automata each layer creates*, under the author's definition
+     « Toute fonction ou groupe de fonctions mis en production est un
+     _automate_ » (`spec/Spec/C4/Introduction.lean:22`).
 - **Dossier 4, rules and deduction.** PR 356 now compares three
   interfaces for Datalog: a typed library, embedded rules, or a common
   representation. How rules are written depends in part on that choice.
