@@ -376,6 +376,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
   "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
   "K7PL.Proofs.Metatheory.Boudol.conditional_success",
+  "K7PL.Proofs.Metatheory.Boudol.expose_step",
+  "K7PL.Proofs.Metatheory.Boudol.expose_inert",
+  "K7PL.Proofs.Metatheory.Boudol.separate_square",
+  "K7PL.Proofs.Metatheory.Boudol.commutes_of_alignment",
+  "K7PL.Proofs.Metatheory.Boudol.first_of_recovery",
 ] as const;
 
 /**
