@@ -37,20 +37,37 @@ export function classifyKFailure(output: string): KFailureKind {
   return PARSE_FAILURE.test(output) ? "parse" : "execution";
 }
 
-interface KNode {
+export interface KNode {
   node?: string;
   label?: { name?: string };
   args?: KNode[];
   items?: KNode[];
-  term?: KNode;
+  sort?: { name?: string };
   token?: string;
 }
 
-const CODE = /ERR-[A-Z]+-\d+/;
+/** Select the sole computation, excluding K's sibling generatedCounter cell. */
+export function computation(doc: { term?: KNode }): KNode {
+  const top = doc.term;
+  if (top?.node !== "KApply" || top.label?.name !== "<generatedTop>") {
+    throw new Error("expected K generated configuration");
+  }
+  const cells = top.args?.filter((t) => t.node === "KApply" && t.label?.name === "<k>");
+  if (cells?.length !== 1 || cells[0].args?.length !== 1) {
+    throw new Error("expected one computation cell");
+  }
+  const seq = cells[0].args[0];
+  if (seq.node !== "KSequence" || seq.items?.length !== 1) {
+    throw new Error("expected a single residual computation");
+  }
+  return seq.items[0];
+}
+
+const CODE = /^(ERR-[A-Z]+-\d+)_CODES_Code$/;
 
 function codeOf(node: KNode | undefined): string | undefined {
   const name = node?.label?.name;
-  return name === undefined ? undefined : CODE.exec(name)?.[0];
+  return name === undefined ? undefined : CODE.exec(name)?.[1];
 }
 
 function messageOf(node: KNode | undefined): string | undefined {
@@ -79,7 +96,7 @@ function delimiterOf(node: KNode | undefined, table: Record<string, string>): st
 function refusalOf(node: KNode): Refusal {
   const code = codeOf(node.args?.[0]);
   const message = messageOf(node.args?.[1]);
-  if (code === undefined || message === undefined) {
+  if (node.args?.length !== 2 || code === undefined || message === undefined) {
     throw new Error(`malformed refusal term: ${JSON.stringify(node)}`);
   }
   return { code, message };
@@ -88,7 +105,10 @@ function refusalOf(node: KNode): Refusal {
 function located(node: KNode): Refusal {
   const inner = node.args?.[0];
   const site = node.args?.[1];
-  if (inner?.node !== "KApply" || inner.label?.name !== "refusal" || site?.node !== "KApply") {
+  if (
+    node.args?.length !== 2 || inner?.node !== "KApply" || inner.label?.name !== "refusal" ||
+    site?.node !== "KApply"
+  ) {
     throw new Error(`malformed located term: ${JSON.stringify(node)}`);
   }
   const refusal = refusalOf(inner);
@@ -104,7 +124,9 @@ function located(node: KNode): Refusal {
   }
   const met = delimiterOf(args[2], OPENING);
   const metLine = lineOf(args[3]);
-  if (site.label?.name !== "meets" || met === undefined || metLine === undefined) {
+  if (
+    args.length !== 4 || site.label?.name !== "meets" || met === undefined || metLine === undefined
+  ) {
     throw new Error(`malformed site: ${JSON.stringify(site)}`);
   }
   return {
@@ -114,29 +136,36 @@ function located(node: KNode): Refusal {
   };
 }
 
-/** The refusals of a KAST JSON document, in document order. */
-export function refusalsOf(json: unknown): Refusal[] {
+type ReportList = "reports" | "refusals";
+
+/** Require a fully reduced list in the computation cell, including its terminator. */
+export function refusalsOf(json: unknown, list: ReportList): Refusal[] {
+  let term = computation(json as { term?: KNode });
   const found: Refusal[] = [];
-  const visit = (node: KNode | undefined): void => {
-    if (node === undefined || typeof node !== "object") return;
-    if (node.node === "KApply" && node.label?.name === "located") {
-      found.push(located(node));
-      return;
+  const item = list === "reports" ? "located" : "refusal";
+  while (term.node === "KApply" && term.label?.name === list) {
+    const head = term.args?.[0];
+    if (term.args?.length !== 2 || head?.node !== "KApply" || head.label?.name !== item) {
+      throw new Error(`malformed K ${list} list`);
     }
-    if (node.node === "KApply" && node.label?.name === "refusal") {
-      found.push(refusalOf(node));
-      return;
-    }
-    if (node.term) visit(node.term);
-    for (const child of node.args ?? []) visit(child);
-    for (const child of node.items ?? []) visit(child);
-  };
-  visit(json as KNode);
+    found.push(list === "reports" ? located(head) : refusalOf(head));
+    term = term.args[1];
+  }
+  if (
+    term.node !== "KApply" || term.label?.name !== `.List{"${list}"}` || term.args?.length !== 0
+  ) {
+    throw new Error(`expected the K ${list} terminator`);
+  }
   return found;
 }
 
 /** Runs `krun` on one file and reads its verdict. */
-export async function readWithK(krun: string, definition: string, path: string): Promise<Reading> {
+export async function readWithK(
+  krun: string,
+  definition: string,
+  path: string,
+  list: ReportList,
+): Promise<Reading> {
   const output = await new Deno.Command(krun, {
     args: ["--definition", definition, "--output", "json", path],
     stdout: "piped",
@@ -153,5 +182,5 @@ export async function readWithK(krun: string, definition: string, path: string):
       detail: detail || `krun exited with status ${output.code}`,
     };
   }
-  return { kind: "read", refusals: refusalsOf(JSON.parse(stdout)) };
+  return { kind: "read", refusals: refusalsOf(JSON.parse(stdout), list) };
 }

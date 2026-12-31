@@ -104,8 +104,8 @@ export async function check(args: string[]): Promise<number> {
     }
     const lean = await observations(paths);
     for (const [i, unit] of units.entries()) {
-      const stream = await readWithK(krun, balance, paths[i]);
-      const tree = await readWithK(krun, definition, paths[i]);
+      const stream = await readWithK(krun, balance, paths[i], "reports");
+      const tree = await readWithK(krun, definition, paths[i], "refusals");
       const label = `${unit.file}:${unit.line}`;
       compare(`${label} stream`, lean[i].stream, reports(stream, true));
       compare(`${label} tree`, lean[i].tree, reports(tree, false));

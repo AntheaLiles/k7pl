@@ -51,6 +51,24 @@ private def bad : Expr := .add (.boolean false) (.integer 1)
 #guard evaluate bad == none
 #guard evaluate (.add (.integer 9223372036854775807) (.integer 1)) ==
   some (.integer 9223372036854775808)
+#guard evaluate (.add (.integer (-9223372036854775808)) (.integer (-1))) ==
+  some (.integer (-9223372036854775809))
+#guard evaluate (.lessThan (.integer (-9223372036854775809)) (.integer (-9223372036854775808))) ==
+  some (.boolean true)
+#guard evaluate (.lessThan sample sample) == some (.boolean false)
+#guard evaluate (.select (.integer 1) sample sample) == none
+#guard evaluate (.lessThan (.integer 0) (.boolean false)) == none
+
+-- A Boolean is a KResult. The deterministic Lean strategy stops at the
+-- invalid left operand, while the strict relation can still reduce the right.
+#guard successor? (.add (.boolean true) sample) == none
+#guard evaluate (.add (.boolean true) sample) == none
+example : StrictStep (.add (.boolean true) sample)
+    (.add (.boolean true) (.add (.integer 1) (.integer 5))) :=
+  .addRight (.chosen sample_first_step)
+example : StrictStep (.lessThan sample sample)
+    (.lessThan sample (.add (.integer 1) (.integer 5))) :=
+  .ltRight (.chosen sample_first_step)
 
 /-- A right-first step under a still-reducible left operand. -/
 theorem right_first_context :

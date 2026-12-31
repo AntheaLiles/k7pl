@@ -67,7 +67,7 @@ Deno.test("a declared line must be the line where K emits the code", () => {
   assertEquals(judge(u, read("ERR-DLM-001@2"), unreadable, K_CODES, ANNEX).ok, true);
   const v = judge(u, read("ERR-DLM-001@3"), unreadable, K_CODES, ANNEX);
   assertEquals(v.ok, false);
-  assertStringIncludes(v.reason ?? "", "declared ERR-DLM-001 at line 2, K emits it at lines [3]");
+  assertStringIncludes(v.reason ?? "", "declared ERR-DLM-001 at line 2, K emits it at line 3");
 });
 
 Deno.test("a declared code out of K's reach is reported, and the text must emit nothing", () => {
@@ -129,6 +129,16 @@ Deno.test("repeated refusals are compared with multiplicity, not as a set", () =
     ANNEX,
   );
   assertEquals(twice.ok, true);
+});
+
+Deno.test("each declared refusal checks its own position in the sequence", () => {
+  const u = unit(";; refused: ERR-DLM-001 at line 2, ERR-DLM-001 at line 3");
+  const check = (...lines: number[]) =>
+    judge(u, read(...lines.map((n) => `ERR-DLM-001@${n}`)), unreadable, K_CODES, ANNEX).ok;
+  assertEquals(check(2, 3), true);
+  assertEquals(check(3, 2), false);
+  const nested = unit(";; refused: ERR-TOP-001, ERR-TOP-003");
+  assertEquals(both(nested, "ERR-TOP-003", "ERR-TOP-001").ok, false);
 });
 
 Deno.test("only a parse failure is accepted as the tree reader expected refusal", () => {

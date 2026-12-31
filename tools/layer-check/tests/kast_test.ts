@@ -10,14 +10,14 @@ const fixture = (name: string) =>
 
 Deno.test("refusals are read in the order of the text, with their codes and messages", () => {
   // krun output for `[ ( { } ) ]`.
-  const refusals = refusalsOf(fixture("nested.json"));
+  const refusals = refusalsOf(fixture("nested.json"), "refusals");
   assertEquals(refusals.map((r) => r.code), ["ERR-TOP-001", "ERR-TOP-003"]);
   assertStringIncludes(refusals[1].message, "Structure de couche 1 `{ }` instanciée");
 });
 
 Deno.test("the balance reader gives the delimiter at fault and its line", () => {
   // krun output of the balance reader for "[a (b\n c]\n)".
-  const refusals = refusalsOf(fixture("located.json"));
+  const refusals = refusalsOf(fixture("located.json"), "reports");
   assertEquals(
     refusals.map((r) => [r.code, r.line, r.site]),
     [
@@ -31,7 +31,7 @@ Deno.test("the balance reader gives the delimiter at fault and its line", () => 
 
 Deno.test("a closing delimiter of another pair names the open delimiter it meets", () => {
   // krun output of the balance reader for "[a b)".
-  const refusals = refusalsOf(fixture("meets.json"));
+  const refusals = refusalsOf(fixture("meets.json"), "reports");
   assertEquals(
     refusals.map((r) => [r.code, r.line, r.site]),
     [
@@ -43,7 +43,7 @@ Deno.test("a closing delimiter of another pair names the open delimiter it meets
 
 Deno.test("a string never closed is reported at its opening quote", () => {
   // krun output of the balance reader for "(f \"a\nb\n".
-  const refusals = refusalsOf(fixture("open-string.json"));
+  const refusals = refusalsOf(fixture("open-string.json"), "reports");
   assertEquals(
     refusals.map((r) => [r.code, r.line, r.site]),
     [
@@ -54,20 +54,29 @@ Deno.test("a string never closed is reported at its opening quote", () => {
 });
 
 Deno.test("a well layered text leaves no refusal", () => {
-  assertEquals(refusalsOf(fixture("accepted.json")), []);
+  assertEquals(refusalsOf(fixture("accepted.json"), "refusals"), []);
 });
 
-Deno.test("a malformed refusal or site is an error, not a silent pass", () => {
-  const throws = (json: unknown) => {
+Deno.test("a stuck reader, malformed list or wrong result sort cannot pass", () => {
+  const rejects = (json: unknown) => {
     try {
-      refusalsOf(json);
+      refusalsOf(json, "reports");
     } catch {
       return true;
     }
     return false;
   };
-  assertEquals(throws({ node: "KApply", label: { name: "refusal" }, args: [] }), true);
-  const located = refusalsOf(fixture("located.json"));
-  assertEquals(located.length, 3);
-  assertEquals(throws({ node: "KApply", label: { name: "located" }, args: [] }), true);
+  assertEquals(rejects({}), true);
+  assertEquals(rejects(fixture("accepted.json")), true);
+  const doc = fixture("located.json");
+  const list = doc.term.args[0].args[0].items[0];
+  const [head, tail] = list.args;
+  list.args[1] = { node: "KApply", label: { name: "read" }, args: [] };
+  assertEquals(rejects(doc), true);
+  list.args[1] = tail;
+  assertEquals(rejects(doc), false);
+  head.args[1].args = [];
+  assertEquals(rejects(doc), true);
+  head.args = [];
+  assertEquals(rejects(doc), true);
 });

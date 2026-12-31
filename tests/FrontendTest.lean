@@ -137,6 +137,13 @@ def tests : List (String × Bool) :=
 #guard streamCodes "[f)" == #["ERR-DLM-003", "ERR-DLM-001"]
 #guard streamCodes "{f (g\n   [h x)}" == #["ERR-DLM-001"]
 #guard firstDiagnosticLine "{f (g\n   [h x)}" == 2
+-- Recovery pops the nearest intervening frames first. At EOF the oldest
+-- frame is reported first, including after a mismatch that kept the stack.
+#guard (readStream "{\n (\n  ;[}").map (·.span.start.line) == #[3, 2]
+private def mismatch := readStream ";{\n ;(\n  ]"
+#guard diagnosticCodes mismatch == #["ERR-DLM-003", "ERR-DLM-001", "ERR-DLM-001"]
+#guard mismatch.map (·.span.start.line) == #[3, 1, 2]
+#guard (mismatch[0]?.bind (·.relatedSpan)).map (·.start.line) == some 2
 #guard streamCodes "(\"open" == #["ERR-DLM-004", "ERR-DLM-001"]
 #guard stringTokenCount (tokenizeTree "(f \"first line\nsecond line\")\n(g x") == 1
 #guard stringTokenCount (tokenizeTree "(\"a string with ( [ { delimiters, a \\\"quote\\\" and accents: é ≠\")") == 1

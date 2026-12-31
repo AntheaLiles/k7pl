@@ -2,8 +2,7 @@
 //
 // SPDX-License-Identifier: CECILL-2.1
 
-import type { Reading } from "./kast.ts";
-import { tokensOf } from "./lexical.ts";
+import { computation, type KNode as Term, type Reading } from "./kast.ts";
 
 export interface Observation {
   tree: string[][] | null;
@@ -44,44 +43,53 @@ export async function observations(paths: string[]): Promise<Observation[]> {
   return lines.map((line) => JSON.parse(line));
 }
 
-interface Term {
-  node?: string;
-  label?: { name?: string };
-  args?: Term[];
-  items?: Term[];
+interface Residual {
+  label: string;
+  operands: string[];
 }
 
-/** Select the sole computation, excluding K's sibling generatedCounter cell. */
-export function computation(doc: { term?: Term }): Term {
-  const top = doc.term;
-  if (top?.node !== "KApply" || top.label?.name !== "<generatedTop>") {
-    throw new Error("expected K generated configuration");
+function literal(term: Term): [string, string] {
+  if (term.node !== "KToken" || !term.sort?.name || term.token === undefined) {
+    throw new Error(`expected a literal, got ${JSON.stringify(term)}`);
   }
-  const cells = top.args?.filter((t) => t.node === "KApply" && t.label?.name === "<k>");
-  if (cells?.length !== 1 || cells[0].args?.length !== 1) {
-    throw new Error("expected one computation cell");
+  return [term.sort.name, term.token];
+}
+
+function expectedLiteral(value: string): [string, string] {
+  return [value === "false" || value === "true" ? "Bool" : "Int", value];
+}
+
+/** Match the root and its immediate arguments, including sorts on stuck terms. */
+export function checkResult(label: string, term: Term, expected: string | Residual): void {
+  if (typeof expected === "string") {
+    compare(label, expectedLiteral(expected), literal(term));
+  } else {
+    compare(label, ["KApply", expected.label], [term.node, term.label?.name]);
+    compare(label, expected.operands.map(expectedLiteral), term.args?.map(literal));
   }
-  const seq = cells[0].args[0];
-  if (seq.node !== "KSequence" || seq.items?.length !== 1) {
-    throw new Error("expected a single residual computation");
-  }
-  return seq.items[0];
 }
 
 export async function lexemes(root: string, krun: string, scratch: string): Promise<void> {
   const source = await Deno.readTextFile(`${root}/src/k/.build/generated/example-results.json`);
-  const cases = new Map<string, string>(Object.entries(JSON.parse(source)));
+  const cases = new Map<string, string | Residual>(Object.entries(JSON.parse(source)));
   const dir = `${root}/tests/examples`;
   const files = [...Deno.readDirSync(dir)].filter((e) => e.isFile && e.name.endsWith(".k7"));
   if (!files.length) throw new Error("empty example corpus");
   compare("example inventory", [...cases.keys()].sort(), files.map((e) => e.name).sort());
   const paths = [...cases.keys()].map((name) => `${dir}/${name}`);
-  const probes = [
+  const probes: [string, string | Residual][] = [
     ["(< 2 1)", "false"],
     ["(select true 7 (+ false 1))", "7"],
     ["(select false (+ true 1) 8)", "8"],
     ["(+ 9223372036854775807 1)", "9223372036854775808"],
-    ["(+ true 1)", "stuck"],
+    ["(+ -9223372036854775808 -1)", "-9223372036854775809"],
+    ["(< -9223372036854775809 -9223372036854775808)", "true"],
+    ["(< (+ 1 2) (+ 4 -1))", "false"],
+    ["(+ (+ 1 2) (+ 4 -1))", "6"],
+    ["(+ true 1)", { label: "k7Add", operands: ["true", "1"] }],
+    ["(+ true (+ 1 2))", { label: "k7Add", operands: ["true", "3"] }],
+    ["(< (+ 1 2) false)", { label: "k7Lt", operands: ["3", "false"] }],
+    ["(select 1 2 3)", { label: "k7Select", operands: ["1", "2", "3"] }],
   ];
   for (const [source, expected] of probes) {
     const path = `${scratch}/probe-${paths.length}.k7`;
@@ -94,15 +102,9 @@ export async function lexemes(root: string, krun: string, scratch: string): Prom
     const args = ["--definition", `${root}/src/k/.build/kompiled`, "--output", "json", paths[i]];
     const raw = await run(krun, args);
     const term = computation(JSON.parse(raw));
-    const tokens = tokensOf(term);
-    compare(label, lean[i].value, expected);
-    if (expected === "stuck") {
-      compare(label, term.label?.name, "k7Add");
-      compare(label, tokens.map((t) => t.token), ["true", "1"]);
-    } else {
-      const sort = expected === "false" || expected === "true" ? "Bool" : "Int";
-      compare(label, [[sort, expected]], tokens.map((t) => [t.sort, t.token]));
-    }
-    console.log(`PASS K/Lean ${label} => ${expected}`);
+    const value = typeof expected === "string" ? expected : "stuck";
+    compare(label, lean[i].value, value);
+    checkResult(label, term, expected);
+    console.log(`PASS K/Lean ${label} => ${value}`);
   }
 }
