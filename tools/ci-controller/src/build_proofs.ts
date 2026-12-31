@@ -517,6 +517,13 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.target_correspondence",
   "K7PL.Proofs.Metatheory.Boudol.target_observations",
   "K7PL.Proofs.Metatheory.Boudol.reference_witness",
+  "K7PL.Proofs.Metatheory.InertPaths.private_tail",
+  "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary_at",
+  "K7PL.Proofs.Metatheory.Boudol.zero_no_inert",
+  "K7PL.Proofs.Metatheory.Boudol.complete_privately",
+  "K7PL.Proofs.Metatheory.Boudol.after_stationary",
+  "K7PL.Proofs.Metatheory.Boudol.self_payload_unreachable",
+  "K7PL.Proofs.Metatheory.Boudol.no_self_endpoint",
 ] as const;
 
 /**

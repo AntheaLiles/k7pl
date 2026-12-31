@@ -3373,6 +3373,65 @@
         "Quot.sound"
       ],
       "role": "Instantiate the Peters and van Glabbeek weak witness with the scoped Boudol graph and observations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.private_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Retain the private path in the class induction for van Glabbeek Theorem 1"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary_at",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Check the closed self-payload term over any ambient name type"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.zero_no_inert",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Zero has no private move even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_privately",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every reachable reference class can reach an encoded source class by private moves alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.after_stationary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "An endpoint without private moves can only reduce to a state admitting a private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_unreachable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Exclude the entire self-payload class from translated reachability"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.no_self_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No finite translated run ends at the closed control or a structurally congruent representative"
     }
   ]
 }
