@@ -369,6 +369,8 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Diagonal.both_sat",
   "K7PL.Proofs.Metatheory.Diagonal.separation",
   "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
+  "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
+  "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
 ] as const;
 
 /**

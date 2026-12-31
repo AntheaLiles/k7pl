@@ -2257,6 +2257,19 @@
         "Quot.sound"
       ],
       "role": "No single alternation-free formula for existential recurrence over all models on the vertex type"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
+      "axioms": [],
+      "role": "Carreiro et al. p. 15:15 and Wilke Example 1: equivalence of the two recurrence formulas"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Carreiro et al. p. 15:15: infinitely many observations on a single path"
     }
   ]
 }
