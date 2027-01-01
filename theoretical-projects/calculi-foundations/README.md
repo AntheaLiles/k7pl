@@ -40,6 +40,7 @@ confirms it for texts an assistant prepared (question CF-P1).
 | [pr352-reaudit-theory-2026-12-27-evening.md](pr352-reaudit-theory-2026-12-27-evening.md) | « Réaudit PR #352, tête 2aa4e435 : apports théoriques depuis 915c6d6c » | 27 Dec | Its theoretical companion |
 | [pr352-structuring-adjustments-2026-12-27-evening.md](pr352-structuring-adjustments-2026-12-27-evening.md) | « Ajustements PR #352 un à un : avant, après, perte, gain » | 27 Dec | Twelve adjustments with proposed arbitrations |
 | [pr352-atomic-fixes-2026-12-27.md](pr352-atomic-fixes-2026-12-27.md) | untitled list | undated | Twelve atomic fixes, each with an acceptance criterion |
+| [sedimentation-results-2027-01-01.md](sedimentation-results-2027-01-01.md) | written by an assistant at the author's request | 1 Jan | The CALC questions and X-2, X-3 researched under the [working protocol](../sedimentation-protocol.md) |
 | [categories-automata-types-exchange-2026-12-31.md](categories-automata-types-exchange-2026-12-31.md) | untitled exchange, shared as `deepseek-theory-inventory.md` | 31 Dec | Anchoring in categories, automata and types; interoperation by actor; deadlock freedom. Checked against the specification and the literature ([below](#the-exchange-of-31-december-2026)) |
 
 **Not committed**: the instruction the author sent to ChatGPT after the morning review
@@ -152,7 +153,9 @@ nothing is applied to `spec/` before every dossier is done. How the two relate i
 
 The last column of the CALC table is what #352 did, an observed fact, not a ratification. The author
 answered CF-1, CF-P1 and CF-P2 on 31 December 2026 and withdrew H-A1 to H-A14 and CF-2
-([their answers](#answers-of-the-author-31-december-2026)); the CALC questions are open.
+([their answers](#answers-of-the-author-31-december-2026)). On 1 January 2027 the CALC questions of theory, provenance,
+reference and mechanism went to research instead ([outcomes](#questions-settled-by-sedimentation-1-january-2027));
+CALC-06, CALC-07 and CALC-11 stay with the author.
 
 Anchoring (from the three notes of 25 December):
 
@@ -226,13 +229,78 @@ preferences until the global lot ratifies them (VOC-2026-10-26-002).
 | CF-P2 | « no, the summary is enough » | Nothing changes: the relaunch instruction is not committed; the summary and its SHA-256 stay. |
 | H-A1 to H-A14 | Withdrawn: #352 is another assistant's work. | Kept in the table above for the record, not asked. |
 
+## Questions settled by sedimentation, 1 January 2027
+
+On 1 January 2027 the author asked that the questions choosing between theories, provenances, references and
+mechanisms be researched and compared instead of being put to them:
+
+> « Il y a de nombreuses questions me demandant de faire des choix entre des théories, des provenances, des
+> références et des mécanismes => toutes ces questions doivent faire l'objet d'un travail de recherche et de
+> comparaison et suivre la méthodologie de sédimentation. »
+
+The [research record](sedimentation-results-2027-01-01.md) applies the [working protocol](../sedimentation-protocol.md)
+to 21 CALC questions and to X-2 and X-3. Outcomes are positions until the global lot ratifies them
+(VOC-2026-10-26-002); the author can reopen any with a note. The last column of the CALC table above stays what #352
+did; the table below is what the research found.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| CALC-01 | Settled | Each key at the sentence that uses its result, with no closed list; #352 does the same (eight keys in chapter 1) | Where the Hennessy–Milner, Janin–Walukiewicz and Dam passages of chapter 1 sit is placement |
+| CALC-02 | Settled | An obligation: Kozen's calculus is the host logic, a definition; the fragment is not stated as a fact | — |
+| CALC-03 | Settled | A stated link at the point of use, in chapter 6, limited to the directions used (Wilke, Theorems 1 and 3); the converse cited only if claimed (Emerson and Jutla 1991) | A pointer in chapter 1 is placement |
+| CALC-04 | Settled | An obligation of correspondence; the form is an argued assertion on discrete paths, with three unmatched hypotheses named, among them the weaker ◇ of Das, Hoffmann and Pfenning | — |
+| CALC-05 | Settled | Bounded to discrete step calendars; the links from step to clock and to stuttering are obligations | « bornés » is wording |
+| CALC-08 | Settled | 2003 alone, the journal version of the equivalence between operations and generic effects; #352 does the same | — |
+| CALC-09 | Settled | The paper (TLCA 1999); TAC 2005 is already cited for F ⊣ U; the book is not used; #352 does the same | Watch: a sentence using a result found only in the book |
+| CALC-10 | Settled | Gorla now, Walukiewicz later; #352 does the same | — |
+| CALC-12 | Settled | Explicit, grounded in P1a (the ambient category is symmetric monoidal closed, with no dualising object), not in the absence of delegation that `main` gives | Wording and placement in chapter 1 |
+| CALC-13 | Watch | Girard, Wadler and Plotkin–Power fields settled; Levy's book fields are moot; Amadio–Dam cannot be checked and is moot | Trigger: the printed LNCS 1581 gives TLCA's end page, 242 or 243 |
+| CALC-14 | Settled | System F is the reference, with the simply typed calculus as its monomorphic instance; Girard's linear λ is the reference of layer 1's discipline, not of the pure fragment | — (termination of layer 3 stays an obligation) |
+| CALC-15 | Narrowed | Chapter 6, over the transition system of chapter 4; name quantification and spatiality stay outside the base | Fairness inside the logic or on paths: (a) the full calculus, alternation depth recorded per property; (b) a fragment of depth at most 2; (c) alternation-free, with fairness as a fair-path semantics |
+| CALC-16 | Settled | ○, □ and ◇ are guarantees, no rate estimated; PEPA is joined as a separate estimation model, outside the types and the execution | — |
+| CALC-17 | Settled | Adapted: the grade sits on the binding of the access point or service; payload grades as `!_r V`; a grade on the channel is excluded, against P2 | — |
+| CALC-18 | Narrowed | The fault model must be defined (P4); restart is reconstruction from the journal | Links, monitors and restart strategies: (a) defined in `spec/` as parameters of supervision, journaled; (b) left to the deployment profile |
+| CALC-19 | Narrowed | The absence of delegation is not enforced by `main`'s own rules: `Chan S` can be a payload | (a) exclusion, with a payload criterion proved preserved by reduction; (b) controlled linear transfer through transit, failure and replay |
+| CALC-20 | Settled | The exclusion only; graded resumption is « à surveiller dans la littérature » (a bounded search found nothing) | — |
+| CALC-21 | Settled | Per calculus, by the condition of the 25 December note: κ situated; combinatory logic, fusion, bigraphs and ς stated as absent | — |
+| CALC-22 | Settled | Illustration by default; a figure is a calculus only with its theorem, its axis and an execution obligation | — |
+| CALC-23 | Settled | Reference counting excluded (P3); the static guarantee ends at grade-bounded uses and destructors fixed by the type | `main` contradicts itself (`C6/WhatTheSolverReturns.lean:350-354`, the word « atomique » in `C4/MemoryModels.lean:141`); correcting it is a `spec/` change |
+| CALC-24 | Settled | Reformulate: the λσ defect is avoided because substitution is not reified; the scope index gives freedom from capture, not that avoidance | — |
+| X-2 | Settled | Lafont categories only: no designer attests interaction nets (F-X1) and K7PL borrows no element of them (F-L4) | — |
+| X-3 | Settled for the mechanism | « Phase 2 » in the text and « Phase 1.5 » in the figure name the same configuration pass; the « Phase 1.5 » of `C5.lean:50` is another check | Which numbering `main` keeps is being rewritten by #352, on which the author asked no question (31 December 2026): recorded, not asked |
+
+Counts: 17 CALC questions and X-2 settled, three narrowed (CALC-15, CALC-18, CALC-19), one watched (CALC-13), and
+X-3 settled for its mechanism. CALC-06, CALC-07 and CALC-11 ask about words and placement and stay with the author, as does X-1. The
+points marked as placement or wording are the author's when `spec/` is next edited; they are not asked now.
+
+*Contradictions on `main` that the research found* (the author's chapters; nothing changed):
+
+- reference counting: `C6/WhatTheSolverReturns.lean:350-354` and the word « atomique » in `C4/MemoryModels.lean:141`
+  against P3, the introduction and the conclusion (CALC-23);
+- delegation: stated absent, but `Chan S` can be a payload under `main`'s rules (CALC-19);
+- narrowing « sans recherche » (`C3/ValueConstraints.lean:24-30`) against « une recherche de preuve »
+  (`C3/OpenStructuresEffectsAndMetatheory.lean:166-176`), and P3 at `C3/ValueConstraints.lean:29` against
+  `C1/Postulates.lean:231-237` (F-G1, in #361).
+
+*Observed on #352's bibliography, not acted on* (the author asked that #352 not be touched): Selinger's survey is
+dated 2011 where Crossref gives 2010; Delpeuch and Vicary's entry lacks its LMCS DOI; `plotkinAdequacyLecture2001`
+is a website entry, while a FoSSaCS 2001 paper exists.
+
+*Sources*: [`theory-sources.md`](../theory-sources.md#sources-settled-by-sedimentation-1-january-2027) receives the
+sources the family questions settle (F-G1, F-G5, F-S6, F-C5); the row that proposed functional-logic narrowing is
+set aside.
+
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: the CALC questions, which the arbitration questionnaire carries; CF-P1, set aside
-  until the study of copyright for assistant-prepared texts in #360 is reviewed.
+- DONE (1 January 2027): the CALC questions of theory, provenance, reference and mechanism, and X-2 and X-3, are
+  researched by sedimentation ([outcomes](#questions-settled-by-sedimentation-1-january-2027)).
+- HUMAN ACTION REQUIRED: the narrowed CALC-15, CALC-18 and CALC-19, and CALC-06, CALC-07 and CALC-11, in the
+  consolidated questionnaire; CF-P1, set aside until the study of copyright for assistant-prepared texts in #360 is
+  reviewed.
+- FUTURE: CALC-13, read TLCA's end page in the printed LNCS 1581; X-3, the numbering once #352 has merged.
 - PREPARED, not VERIFIED: the bibliographic fields of the 17 entries #352 took from the package; check them
   independently.
-- HUMAN ACTION REQUIRED: the three questions of the [exchange of 31 December](categories-automata-types-exchange-2026-12-31.md#questions-for-the-author):
-  whether an anchoring lot for categories, automata and types is opened, and where; Lafont's interaction nets;
-  « Phase 2 » against « Phase 1.5 ».
+- HUMAN ACTION REQUIRED: X-1 of the [exchange of 31 December](categories-automata-types-exchange-2026-12-31.md#questions-for-the-author),
+  whether an anchoring lot for categories, automata and types is opened, and where. X-2 (Lafont) and X-3 (« Phase 2 »
+  against « Phase 1.5 ») are settled by sedimentation.
 - Nothing is to be done on #352 or #350 from this branch (the author, 31 December 2026).

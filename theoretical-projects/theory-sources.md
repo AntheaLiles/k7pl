@@ -181,7 +181,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Pre- and postconditions (design by contract) | `C5/UniversalSExpressions.lean:326` | used | — | [Meyer 1992](https://doi.org/10.1109/2.161279); [Findler and Felleisen 2002](https://doi.org/10.1145/581478.581484) | proposed | — |
 | Applicative idiom brackets | `C5/UniversalSExpressions.lean:242` | used | — | [McBride and Paterson 2008](https://doi.org/10.1017/s0956796807006326) | proposed | — |
 | Type-and-effect systems | `C1/GerminalAxiomatics.lean:477`; `C4/OperationalSemantics.lean:530` | foundation | — | [Lucassen and Gifford 1988](https://doi.org/10.1145/73560.73564); [Wadler and Thiemann 2003](https://doi.org/10.1145/601775.601776) | proposed | — |
-| Narrowing | `C3/ValueConstraints.lean:26`; `C5/UniversalSExpressions.lean:329`; `C7/CaseStudyIIInteractiveDevelopmentAndLibrary.lean:36`; `C6/CompilationProcess.lean:139`; `C6/WhatTheSolverReturns.lean:260` | used | — | [Antoy, Echahed and Hanus 1994](https://doi.org/10.1145/174675.177899) (likely) | proposed | — |
+| Narrowing | `C3/ValueConstraints.lean:26`; `C5/UniversalSExpressions.lean:329`; `C7/CaseStudyIIInteractiveDevelopmentAndLibrary.lean:36`; `C6/CompilationProcess.lean:139`; `C6/WhatTheSolverReturns.lean:260` | used | — | [Antoy, Echahed and Hanus 1994](https://doi.org/10.1145/174675.177899) (likely) | proposed | Set aside by F-G1 (sedimentation, 1 January 2027): functional-logic narrowing is not the narrowing `spec/` uses. See [the sources settled by sedimentation](#sources-settled-by-sedimentation-1-january-2027). |
 | Property-based testing | `C3/OpenStructuresEffectsAndMetatheory.lean:183`; `C6/CompilationProcess.lean:311`; `C6/WhatTheSolverReturns.lean:135` | used | — | [Claessen and Hughes 2000](https://doi.org/10.1145/351240.351266) | proposed | A testing method, kept because the text uses it as a hypothesis. |
 
 ### Categories
@@ -211,7 +211,7 @@ theory; its fit to the K7PL use stays to be judged.
 | Implicit computational complexity: bounded linear logic, safe recursion, LFPL | `C1/GerminalAxiomatics.lean:483-501` | compared; not claimed | `ghicaBoundedLinearTypes2014`, `atkeyPolynomialTimeDependent2024`, `caporasoPredicativeApproachClassification2001` | [Girard, Scedrov and Scott 1992](https://doi.org/10.1016/0304-3975(92)90386-t); [Bellantoni and Cook 1992](https://doi.org/10.1007/bf01201998); [Hofmann 2003](https://doi.org/10.1016/s0890-5401(03)00009-9) | proposed | C1 names LFPL at line 501; Hofmann is not cited. |
 | Ordered (non-commutative) contexts | `C4/UnderlyingProcessCalculus.lean:531` | obstacle | `polakowNaturalDeductionIntuitionistic1999` (C3) | — | cited elsewhere | — |
 | Fractional permissions | `C1/Postulates.lean:103`; `C4/ActorScale.lean:214` | foundation | — | [Boyland 2003](https://doi.org/10.1007/3-540-44898-5_4) | proposed | — |
-| Linear capabilities and the capability lemma | `C1/Postulates.lean:294`; `C2/SixMetatheorySchemas.lean:259`; `C3/TypingRules.lean:1199`; `C4/MemoryModels.lean:26` | foundation | `vanstrydonckLinearCapabilitiesFully2019` (C6) | [Walker, Crary and Morrisett 2000](https://doi.org/10.1145/363911.363923); [Dennis and Van Horn 1966](https://doi.org/10.1145/365230.365252) | proposed | — |
+| Linear capabilities and the capability lemma | `C1/Postulates.lean:294`; `C2/SixMetatheorySchemas.lean:259`; `C3/TypingRules.lean:1199`; `C4/MemoryModels.lean:26` | foundation | `vanstrydonckLinearCapabilitiesFully2019` (C6) | [Walker, Crary and Morrisett 2000](https://doi.org/10.1145/363911.363923); [Dennis and Van Horn 1966](https://doi.org/10.1145/365230.365252) | proposed | Confirmed by F-C5 (sedimentation, 1 January 2027): Dennis and Van Horn for the origin, Walker, Crary and Morrisett for linearity; Miller 2006 only attests the genealogy. A source for « autorité ambiante » stays to establish. |
 | Separation logic | `C1/Postulates.lean:279`; `C2/AmbientCategory.lean:57` | foundation | `devilhenaSeparationLogicEffect2021`, `mevelFormalVerificationConcurrent2021` | [Reynolds 2002](https://doi.org/10.1109/lics.2002.1029817) | proposed | — |
 | Region-based memory management | `C1/Postulates.lean:135`; `C4/MemoryModels.lean:158-211` | foundation | `fluetMonadicRegions2006` (C4 ActorScale) | [Tofte and Talpin 1997](https://doi.org/10.1006/inco.1996.2613) | proposed | — |
 | Hash-consing and observable sharing | `C4/MemoryModels.lean:197, 213` | used | `gillTypesafeObservableSharing` | [Filliâtre and Conchon 2006](https://doi.org/10.1145/1159876.1159880); [Claessen and Sands 1999](https://doi.org/10.1007/3-540-46674-6_7) | proposed | — |
@@ -349,6 +349,33 @@ above, located at `36e0db34`. These rows are outside the counts of the summary.
 | [Bernecky 1988](https://doi.org/10.1145/55626.55632), « An introduction to function rank », APL88 | the `rank` train modifier: `C5/UniversalSExpressions.lean:242` on both | F-A4, « All 3 » | proposed, retained | — |
 | [Hui 1995](https://doi.org/10.1145/206913.206968), « Rank and uniformity », APL95 | the same | F-A4 | proposed, retained | — |
 | [Slepak, Shivers and Manolios 2014](https://doi.org/10.1007/978-3-642-54833-8_3), « An Array-Oriented Language with Static Rank Polymorphism », ESOP | the same | F-A4 | proposed, retained | Remora. |
+
+## Sources settled by sedimentation, 1 January 2027
+
+On 1 January 2027 the author asked that the questions choosing between theories, provenances, references and
+mechanisms be researched by sedimentation instead of being put to them (the
+[working protocol](sedimentation-protocol.md)). Four family questions settle sources for `spec/`: F-G1
+([record](https://github.com/AntheaLiles/k7pl/blob/fd43da2c/theoretical-projects/benchmark/sedimentation-results-array-logic-2027-01-01.md#f-g1--which-reading-of--narrowing-)), and F-G5, F-S6 and the source part of F-C5
+([record](https://github.com/AntheaLiles/k7pl/blob/fd43da2c/theoretical-projects/benchmark/sedimentation-results-references-2027-01-01.md)). Under F-X5 the sources they retain become proposed rows here, and `spec/` stays unchanged. Each
+record was checked in Crossref or OpenAlex on 1 January 2027, as the research records state. Mentions are located
+at `main` `4e4a401e`, with #352's head `ee7cc707` in brackets where its lines differ. The outcomes are positions
+until the global lot (VOC-2026-10-26-002). These rows are outside the counts of the summary.
+
+| Source (checked record) | Mention | Settled by | Status | Note |
+|---|---|---|---|---|
+| [Benhamou and Older 1997](https://doi.org/10.1016/s0743-1066(96)00142-2), « Applying interval arithmetic to real, integer, and boolean constraints », *J. Logic Programming* | narrowing as domain reduction: the gloss, `Refs/GlossList.lean:354-357` (#352 `:353`); `C3/ValueConstraints.lean:24-30`; the `logic` keyword, `C5/UniversalSExpressions.lean:328-330` (#352 `:329`) | F-G1 | proposed | Existence checked only. Which word `spec/` uses for this reading stays the author's. |
+| [Apt 1999](https://doi.org/10.1016/s0304-3975(99)00032-8), « The essence of constraint propagation », *TCS* | the same | F-G1 | proposed | Read in full: reduction functions are « (also called relaxation rules or narrowing functions) ». |
+| [Tobin-Hochstadt and Felleisen 2008](https://doi.org/10.1145/1328438.1328486), « The design and implementation of Typed Scheme », POPL | the type of each branch of a `match` refined by narrowing: `C6/CompilationProcess.lean:120` (#352 `:139`) | F-G1 | proposed | Occurrence typing; abstract read. |
+| [Hodas and Miller 1994](https://doi.org/10.1006/inco.1994.1036), « Logic Programming in a Fragment of Intuitionistic Linear Logic », *Information and Computation* | the input-output model of linear logic programming: `C3/OpenStructuresEffectsAndMetatheory.lean:174-175` (#352 `:180-181`) | F-G5 | proposed | The primary source of the model. The mechanism K7PL retains, subtractive management in graded synthesis, is Hughes and Orchard's, already cited there. |
+| Plotkin, « A note on inductive generalization », *Machine Intelligence* 5, pp. 153-163 (OpenAlex W7248963280, no DOI) | anti-unification: `C5/WhatAMacroDeclares.lean:31-33` (#352 `:30-32`) | F-G5 | to establish | The primary source of the least general generalisation; the key cited there is a master's thesis, a secondary source. Record only; the year (1969 or 1970) is not reconciled. |
+| Reynolds, « Transformational systems and the algebraic structure of atomic formulas », *Machine Intelligence* 5, pp. 135-151 (OpenAlex W7249169460, no DOI) | the same | F-G5 | to establish | As above. |
+| [Kleene 1956](https://doi.org/10.1515/9781400882618-002), « Representation of Events in Nerve Nets and Finite Automata », *Automata Studies* | the Kleene star, `C6.lean:45`; R-expressions and their automata, `C4/LocalScale.lean:28-37` (#352 `:36-45`) | F-S6 | proposed | Record only; the text is closed. That the step from expression to automaton is Kleene's theorem is a standard attribution, not checked in the text. |
+| [Thompson 1968](https://doi.org/10.1145/363347.363387), « Regular expression search algorithm », *CACM* | `@polynomial`: `C4/LocalScale.lean:28-37` (#352 `:36-45`) | F-S6 | proposed | Abstract read. Whether the paper supports the polynomial bound is to be confirmed by reading its body. |
+| [Gimpel 1973](https://doi.org/10.1145/361952.361960), « A theory of discrete patterns and their implementation in SNOBOL4 », *CACM* | none in `spec/` | F-S6, with F-S1 | proposed, for the genealogy | Record only. Griswold, Hanson and Korb 1981 (« Generators in Icon ») would join it only if F-S2 part c is answered (c). |
+
+F-C5 adds no row: its two sources are already on the row of linear capabilities, whose note now records the
+outcome. F-G3 adds none either: Datafun is already cited (`DATAFUN`), and linear logic programming is the Hodas and
+Miller row above.
 
 ## Names in the text without a key
 

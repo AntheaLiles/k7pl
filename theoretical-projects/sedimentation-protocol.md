@@ -128,7 +128,28 @@ answers and does not presume them.
 
 | Tab | Record |
 |---|---|
-| Calculi | `calculi-foundations/sedimentation-results-2027-01-01.md` on this branch |
+| Calculi | [`calculi-foundations/sedimentation-results-2027-01-01.md`](calculi-foundations/sedimentation-results-2027-01-01.md) on this branch |
 | Families, Benchmark | `theoretical-projects/benchmark/` on #361 |
 | Lexicon | `wiki/research.md` on #335 |
 | Bootstrap, Platform, Governance, Editorial, Usability | the study of each pull request (#358, #359, #360, #362, #363) |
+
+## Outcomes, 1 January 2027
+
+The research ran on 1 January 2027, in eight parts, reading only. Each part's report is kept as written in the
+record of its tab, with local paths replaced by commits. The counts are by question; a mixed card counts once, under
+the outcome of the part that goes back to the author.
+
+| Tab | Settled | Narrowed | Watch | Record |
+|---|---|---|---|---|
+| Calculi | 17 CALC, X-2, X-3 (mechanism) | CALC-15, CALC-18, CALC-19 | CALC-13 | [README](calculi-foundations/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Families | 18 | F-C9, F-S2, F-S4 | F-S5 | [#361 at `fd43da2c`](https://github.com/AntheaLiles/k7pl/blob/fd43da2c/theoretical-projects/benchmark/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Benchmark | A-G8, A-T10 | A-G18 | | the same |
+| Lexicon | Q-FRM-201, 202, 204, 205, 207 | Q-FRM-203, 208; Q-FRM-209 and 210 in part | | [#335 at `aaf0ca3d`](https://github.com/AntheaLiles/k7pl/blob/aaf0ca3d/wiki/questions.md#statement-of-2027-01-01-choices-of-theory-provenance-reference-and-mechanism-go-to-research) |
+| Bootstrap | | B-1 | | [#358 at `4cf1a7af`](https://github.com/AntheaLiles/k7pl/blob/4cf1a7af/theoretical-projects/bootstrap/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Platform | E-6 (on a condition) | E-7, E-14, E-16 | | [#359 at `f1c5debc`](https://github.com/AntheaLiles/k7pl/blob/f1c5debc/theoretical-projects/platform/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Governance | G-24 | G-23 | | [#360 at `09f8f42c`](https://github.com/AntheaLiles/k7pl/blob/09f8f42c/theoretical-projects/governance/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Editorial | | D14 | D13 | [#362 at `feed34d4`](https://github.com/AntheaLiles/k7pl/blob/feed34d4/theoretical-projects/editorial/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| Usability | F-ARB-09, 13, 14, 15 | F-ARB-10, F-ARB-12 | | [#363 at `9ee50ac5`](https://github.com/AntheaLiles/k7pl/blob/9ee50ac5/theoretical-projects/usability/README.md#questions-settled-by-sedimentation-1-january-2027) |
+
+No part reached « Not applicable ». Two limits hold for every part: a paper whose content is not quoted was checked
+for existence only, and each record lists the sources it could not read.
