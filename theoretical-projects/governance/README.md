@@ -154,6 +154,23 @@ Answers are dated preferences until the global lot ratifies them (VOC-2026-10-26
 | G-26 | Set aside for now. | Nothing. The records and their copyright line stay as they are. |
 | D-P2 of #362 | « I don't know so yes please explore the copyright for assistant-prepared texts and prepare a specific AI disclosure in the LICENSE file […] » (quoted in full in the study) | [The study of copyright for assistant-prepared texts](ai-assistance-and-copyright.md) and a draft section « Assistance by AI systems » in [`LICENSE.md`](../../LICENSE.md#assistance-by-ai-systems-draft), both awaiting review. The repository has no `LICENSE` file; `LICENSE.md` is the licence document. |
 
+## Questions settled by sedimentation, 1 January 2027
+
+At the author's request of 1 January 2027 (« toutes ces questions doivent faire l'objet d'un travail de recherche
+et de comparaison et suivre la méthodologie de sédimentation »), the questions of this study that choose between theories,
+provenances, references or mechanisms were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md)
+instead of being put to the author. The [research record](sedimentation-results-2027-01-01.md) gives the candidates, their
+sources and the step that decided. Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the
+author can reopen any with a note.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| G-23 | Narrowed | `proof_wanted` comes from Batteries, not Lean core. At both pins it emits a private placeholder, with no axiom and no `sorry` (read in the source, not compiled). It complements the `evidence` field, where `formalArtifact` is allowed only with `lean-proof`; it does not replace it. Adopting it belongs after #350 | (a) the existing obligations and `evidence` only; (b) after #350, `theorem_wanted` or `proof_wanted` for formalised unproved statements, with a new `evidence` value; (c) as (b), in a separate `Wanted/` directory, as Mathlib does |
+| G-24 | Settled | Not claimed as original: prior art exists (Doorstop, Sphinx-Needs back links, Rust's tracking issues for unstable features, `leanblueprint checkdecls`, and the traceability literature since Gotel and Finkelstein 1994) | — |
+
+The twenty other questions of this study stay with the author: organisation, conventions and publication.
+
 ## Remaining actions
 
 - HUMAN ACTION REQUIRED: G-01, then G-08 and G-22, before any record is moved.
@@ -163,5 +180,6 @@ Answers are dated preferences until the global lot ratifies them (VOC-2026-10-26
 - FUTURE, if the author retains the artefact-attached design: a generated index of decisions, a check of
   both link directions, and per-artefact PR forms, each as its own PR, none of which moves
   `wiki/questions.md` or `wiki/decisions.md` before the global lot.
-- FUTURE: source the negative claim that no project attaches decisions at the grain of a statement, or
-  drop it.
+- Settled by sedimentation on 1 January 2027 (G-24): the negative claim that no project attaches decisions at the
+  grain of a statement is dropped, not sourced; prior art exists (see the
+  [research record](sedimentation-results-2027-01-01.md#g-24--may-the-tool-maintained-back-link-be-claimed-as-original)).
