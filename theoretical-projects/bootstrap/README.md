@@ -100,13 +100,16 @@ and an optional confinement that nothing imposes in another.
 - On `main`, chapter 6 runs macros « dans le bac à sable du chapitre 3 » with « aucun effet sur le
   monde extérieur », and chapter 5 states that $\varepsilon_{\mathrm{exp}} = \mathbf{1}$ « est un lemme
   du bac à sable ». In the same chapter 5, Terra and Racket « n'imposent pas à K7PL un mécanisme de
-  confinement ». Observed.
+  confinement ». Chapter 3 already lists the confinement of macros among « des stratégies possibles, non des
+  mécanismes imposés » (`spec/Spec/C3/OpenStructuresEffectsAndMetatheory.lean:139-141`), and chapter 5 says that a
+  confined profile « n'est toutefois pas imposé ici » (`spec/Spec/C5/SpecialisedNotations.lean:304-306`). Observed;
+  corrected on 1 January 2027, when this section placed the chapter 3 sentence on #352 only.
 - On #352, chapter 6 speaks of « le confinement visé » and adds that chapter 3 « laisse le mécanisme
-  de contrôle ouvert ». Chapter 3 lists the confinement of macros among « des stratégies possibles,
-  non des mécanismes imposés ». Chapter 5 turns the empty effect into a target that « demande un lemme
+  de contrôle ouvert ». Chapter 3 keeps its sentence on « des stratégies possibles ». Chapter 5 turns the empty effect into a target that « demande un lemme
   sur le confinement et la projection observée ». It also studies a second profile that allows
   declared reads, which « demande un jugement séparé ». Observed.
-- Status: the contradiction is gone on #352, but the choice is open. It is question B-1 below.
+- Status: on `main` the contradiction runs between chapters 3 and 5 on one side and chapters 5 and 6 on the
+  other. It is gone on #352, but the choice is open. It is question B-1 below.
 
 ## The tooling work stream card
 
@@ -224,6 +227,22 @@ answer is quoted as given. Answers are dated preferences until the global lot ra
 | Id | Answer, as given | What this branch did |
 |---|---|---|
 | B-9 | « Reword and include them. » | [The evaluation](evaluation-2026-12-26.md) and [the card](tooling-workstream-card-2026-12-27.md) are restated in English, in new wording, with their structure, claims and figures; each keeps the SHA-256 of the text as received. English follows the repository's default for new authored text; this choice of language is the assistant's interpretation. [The tooling sources](tooling-sources.md) were already a synthesis and are unchanged. The copyright line stays as it is until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
+
+## Questions settled by sedimentation, 1 January 2027
+
+At the author's request of 1 January 2027 (« toutes ces questions doivent faire l'objet d'un travail de recherche
+et de comparaison et suivre la méthodologie de sédimentation »), the questions of this study that choose between theories,
+provenances, references or mechanisms were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md)
+instead of being put to the author. The [research record](sedimentation-results-2027-01-01.md) gives the candidates, their
+sources and the step that decided. Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the
+author can reopen any with a note.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| B-1 | Narrowed | The confined profile reads as layer 3 (no effect); the profile with declared reads reads as layer 2, with a journal and replay; the axis is effects. No postulate excludes either, and nothing is proved for either | (a) confinement required for every expansion, declared reads dropped (changes chapters 3, 5 and 6); (b) confinement by default and declared reads kept as a journaled profile, both instances of one expansion judgement parameterised by ε<sub>exp</sub>; (c) #352's text as it is |
+
+B-2 to B-8 stay with the author: they ask about the organisation of the work, the scope of a contract, tooling and the migration that #350 handles.
 
 ## Remaining actions
 
