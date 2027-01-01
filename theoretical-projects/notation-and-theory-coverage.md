@@ -5,30 +5,12 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # K7PL work beyond the three active programmes
 
-This list holds the notation study, the residual theory coverage and, since 30 December 2026,
+This list holds the residual theory coverage and, since 30 December 2026,
 the [Datalog study](datalog-layer-integration.md) merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353).
 The three active programmes are [#335](https://github.com/AntheaLiles/k7pl/pull/335),
 [#350](https://github.com/AntheaLiles/k7pl/pull/350) and [#352](https://github.com/AntheaLiles/k7pl/pull/352).
 Transfers to K7PL belong to [#357](https://github.com/AntheaLiles/k7pl/pull/357).
 Nothing here changes the specification, the readers, a language decision or a proof status.
-
-## First objective. Recover fully parenthesised notation
-
-- [ ] Study replacing L1 braces with parentheses. Keep L3 square brackets and preserve the distinction
-  between strict linear L1, productive affine L2 and pure terminating L3.
-- [ ] Enforce the author's L3 constraint in every candidate. Only atoms and bracketed forms may occur
-  inside brackets. Reject syntactic parentheses even for pure calls. Allow parenthesis characters only
-  as escaped text data, for example in a regular expression. An escape never opens a layer.
-- [ ] Check [chapter 5](../spec/Spec/C5/UniversalSExpressions.lean), the [layer grammar](../lexicon/syntax/layers.k),
-  [string tokens](../lexicon/syntax/tokens.k) and [reading errors](../spec/Spec/AnnexA/ReadingAndDelimiters.lean).
-  Test escaped and unescaped text separately from the rejected nesting. Keep diagnostics distinct.
-- [ ] Compare an explicit layer marker in every L1 form with a layer inherited from the enclosing
-  context. Test a marker only at layer changes as a third case. Specify how a standalone form starts.
-- [ ] Try the same empty, nested, quoted, generated and train forms under each reading. Cover all nine
-  parent/child layer pairs, including rejection of parentheses inside brackets.
-  Distinguish grouping from a change of layer outside L3.
-- [ ] Compare ambiguity, error location, round-trip printing, readability and migration of existing sources.
-  Return competing grammars, counterexamples and lost guarantees to the author before changing any reader.
 
 ## Establish the residual scope
 
@@ -196,7 +178,7 @@ the transfer of results across layers remain open.
 
 ## Phase 3 comparisons after #352
 
-Keep notation first. Carry the comparisons below to the affected theories and examples before asking for a
+Carry the comparisons below to the affected theories and examples before asking for a
 language decision. Transfer proofs belong to #357. Use the same witnesses and observations for competing options.
 Document the primary source, applicable hypotheses, falsifying case, integration cost and behaviour lost for
 each option.
