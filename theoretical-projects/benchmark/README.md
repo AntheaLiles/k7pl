@@ -623,6 +623,74 @@ of layer 3), linear logic (uniqueness, linear logic programming, layer 1), and c
 concatenative languages, both behind the trains). The Algol/C lineage, which the author left aside, is only
 listed in the concatenative and process report.
 
+## Answers of the author on the family questions, 31 December 2026 and 1 January 2027
+
+The author answered a questionnaire built from the questions of the six family reports, between 23:53 UTC on
+31 December 2026 and 00:14 UTC on 1 January 2027. Of its 50 questions, 25 are answered. Each answer is quoted as
+given: the option chosen, then the note. Answers are dated preferences until the global lot ratifies them
+(VOC-2026-10-26-002). Nothing in `genealogy-data/` or `spec/` changed with this record.
+
+### A statement of method
+
+The note of F-X3, to which five other answers refer (« Voir la note de F-X3 »):
+
+> « On s'en fiche de justifier chaque trace, ce qui importe c'est que : Par la généalogie nous démontrions comment
+> ces langages ont inspirés K7PL. Tout le reste est irrelevant. »
+
+*Interpretation*, to be confirmed by the author: the genealogy documents how each language inspired K7PL. Whether
+a study left a trace in the materials no longer decides whether a name has a row. The questions of traces above
+(« déclaration-seule », « aucune trace », a trace in deleted history, the « témoin des cent langages ») stop
+blocking the data.
+
+### Answers across the families
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| F-X1 | « only the nodes a designer attests (ISWIM for LCF/ML, combinatory logic for J, Clean's uniqueness for Futhark) » | Recorded: a calculus node enters the data only through an edge its designers attest. |
+| F-X3 | Other: the note above | Recorded as a statement of method. |
+| F-X4 | « all at once, after every family » | Recorded: the proposed rows wait until every family's questions are answered. |
+| F-X5 | « they become proposed sources in theory-sources.md on #356 now; spec/ unchanged » | Recorded. The sources the reports propose for `spec/` go to #356 as proposed rows; not done yet. |
+
+### Lisp
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| F-L1 | No option; note « Voir la note de F-X3 » | Recorded: Le Lisp and PicoLisp are inspirations; their trace does not matter. |
+| F-L2 | « design studies (inspiration) »; note « Voir la note de F-X3 » | Recorded: Guile, CHICKEN, Chez Scheme, Janet, SBCL and Bone Lisp are design studies, not only comparators. |
+| F-L3 | No option; note « All, where they applies » | Recorded: McCarthy 1960 and 1978, Kohlbecker et al. 1986 and Church 1936, each where it applies. |
+| F-L4 | No option; note « Voir la note de F-X3, citer les inspirations là où l'on emprunte des éléments. » | Recorded: inspirations are cited where elements are borrowed. |
+| F-L5 | « yes, a borrowing »; note « Mais on va réviser cela parce que les noms des X- et R- expressions ne conviennent pas tout a fait. Par contre c'etait un emprunt direct du nom mais pas de la syntaxe. » | Recorded: the name of X-expressions comes from Racket, not their syntax. Renaming X- and R-expressions is a question of vocabulary, for the lemma lots of #335. |
+| F-L6 | Note « Voir la note de F-X3, Coalton a servis d'inspiration pour la réflexion de "APL dans un Lisp" » | Recorded: Coalton inspired the idea of « APL dans un Lisp ». The source of « trois degrés d'engagement » stays unknown. |
+| F-L7 | « yes » | Recorded: cite Gabriel and Pitman 1988 for Lisp-1 and Lisp-2 once verified. |
+
+### ML, type theory and category theory
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| F-M1 | No option; note « Yona et Yon langages, Yoneda lemma » | Recorded: « yon » covers the languages Yona and Yon, and the Yoneda lemma. |
+| F-M2 | « Henriksen et al. 2017 (Futhark) and Paszke et al. 2021 (Dex) » | Recorded; under F-X5, proposed rows in #356. |
+| F-M3 | Other; note « L'approche est spécifiquement non retenue mais il est pertinent de l'expliciter dans la spec avec une citation. Il me semble que c'est déjà le cas. » | Recorded. Observed: `spec/` does not state it yet. Main and #352 name Futhark once, in chapter 3, for in-place update by uniqueness, with no key (`spec/Spec/C3/ValueConstraints.lean:34-36` on main, `:48-50` on #352); « union des restrictions » and « toutes les cibles » occur nowhere. Under F-X5, a proposed row in #356. |
+| F-M4 | « both: one witness row and one inspiration row each »; note « Voir la note de F-X3 » | Recorded. |
+| F-M5 | « no, they stay out » | Recorded: Lean 4, Coq/Rocq and Agda stay out of the data. |
+| F-M6 | « I don't remember »; note « À réévaluer. » | Recorded: Halide's place in chapter 6 is to be evaluated again. |
+| F-M7 | « to study now » | Recorded: Accelerate, SaC, Lift, Remora and NESL are to be studied. |
+
+### Arrays
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| F-A1 | « yes » and « yes » | Recorded: combinatory logic is the family's node, with J's hook and fork as the bridge; More 1973 and Mullin 1988 are its roots. |
+| F-A2 | « research it further » | Recorded: the reading of the layers by combinators (S, K, I or κ; BCK; BCI) is to be researched. |
+| F-A3 | « yes, as a proposed source in #356 » | Recorded; a proposed row in #356. |
+| F-A4 | Other; note « All 3 » | Recorded: Bernecky 1988, Hui 1995 and Slepak et al. 2014 as sources of `rank`; under F-X5, proposed rows in #356. |
+| F-A7 | « accept » and « record it as a contrast » | Recorded: the corrected Kap relation is accepted; Kap's atop-by-default train rule is a contrast. |
+| F-A8 | « an alias of BQN (alias.csv) » | Recorded. |
+| F-A9 | « I don't know » | Recorded: « McDonald » stays unidentified. |
+
+Not answered yet: F-X2 (names of the calculus nodes), F-G1 (narrowing) and F-S1 (the state of the SNOBOL
+ambition), all three among the questions asked first; F-A5 and F-A6; the logic questions F-G2 to F-G6; the
+concatenative and process questions F-C1 to F-C10; the SNOBOL questions F-S2 to F-S6.
+
 ## Remaining actions
 
 - DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
@@ -633,17 +701,18 @@ listed in the concatenative and process report.
   A-G4 to A-G18, A-T5 and A-T8 ordering, A-T9), and decide the points left to the author alone in its table.
 - HUMAN ACTION REQUIRED (A-G18): once the traits are ratified, correct the data name by name, starting with
   the Janus relation; until then the data stays as it is.
-- HUMAN ACTION REQUIRED: say whether a trace in the deleted corpus, or in the annex removed from `spec/`,
-  counts as a trace for « déclaré sans trace », and whether the ten names take the status proposed.
-- HUMAN ACTION REQUIRED: identify the « témoin des cent langages », and say whether
-  `OLD/chantier/litterature-grise.org` can be deposited; they are the only leads left for the other 23 names.
+- DONE (F-X3): whether a trace counts no longer matters; the genealogy shows how each language inspired K7PL.
+- FUTURE, no longer blocking after F-X3: identify the « témoin des cent langages », and say whether
+  `OLD/chantier/litterature-grise.org` can be deposited; they were the only leads left for the other 23 names.
 - DONE: the report on the four printed conversations is committed, with the author's agreement.
-- HUMAN ACTION REQUIRED: settle the reading of narrowing between this study and #356.
-- HUMAN ACTION REQUIRED: answer the questions of the six family reports, each in its last section; first, how
-  the calculus nodes are named in the data across families, and what « yon » means. No proposed row is
-  applied before.
-- HUMAN ACTION REQUIRED: say which family reports ask for a change to `spec/` (citation keys for McCarthy,
-  Kohlbecker, Futhark and Dex, the corpus argument on Futhark) and whether to make it; `spec/` is unchanged.
+- HUMAN ACTION REQUIRED (F-G1): settle the reading of narrowing between this study and #356.
+- HUMAN ACTION REQUIRED: answer the 25 family questions left, starting with F-X2, F-G1 and F-S1. Under F-X4,
+  no proposed row is applied before every family is answered.
+- PREPARED, not done (F-X5, F-L3, F-L7, F-M2, F-M3, F-A3, F-A4): the sources the answers retain become proposed
+  rows of `theory-sources.md` on #356; `spec/` is unchanged.
+- FUTURE: study Accelerate, SaC, Lift, Remora and NESL (F-M7), the languages Yona and Yon (F-M1), the reading
+  of the layers by combinators (F-A2), and Halide's place in chapter 6 (F-M6).
+- HUMAN ACTION REQUIRED (F-L5): the new names of X- and R-expressions, in the lemma lots of #335.
 - FUTURE (A-T5): code the comparators absent from the data under the citation rule.
 - FUTURE (A-G2): create `bench/` when the first benchmark is prepared.
 - HUMAN ACTION REQUIRED: A-P1, set aside until the study of copyright for assistant-prepared texts in #360
