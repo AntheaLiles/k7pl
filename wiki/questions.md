@@ -8700,6 +8700,29 @@ Part 3, `yes` and `not`:
 
 - **B — Several operands: `not` is none, `yes` is all.** `(not a b c)` is `(nor a b c)`; `(yes a b c)` is `(and a b c)`.
 
+## Statement of 2027-01-01: choices of theory, provenance, reference and mechanism go to research
+
+**Statement of the author — 2027-01-01 (VOC-2027-01-01-001), given in the conversation, quoted as given.**
+
+> Il y a de nombreuses questions me demandant de faire des choix entre des théories, des provenances, des références
+> et des mécanismes => toutes ces questions doivent faire l'objet d'un travail de recherche et de comparaison et suivre
+> la méthodologie de sédimentation.
+
+- **VOC-2027-01-01-001, reading:** a question that asks the author to choose between theories, provenances, references
+  or mechanisms is not put to the author. It is researched, compared, and settled by the sedimentation method. The
+  working protocol that applies it is on PR 356,
+  [`theoretical-projects/sedimentation-protocol.md`](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md).
+  A result it reaches is a dated position until the global lot ratifies it (VOC-2026-10-26-002), and the author can
+  reopen it with a note. What stays with the author: words and surface forms, values and ambitions, publication and
+  consent, the organisation of the work, where a passage sits, and audiences.
+- **On this page.**
+  - Q-FRM-210 is taken whole: the n-ary meaning of `imply`, `nimply`, `xor`, `xnor`, `yes` and `not` is a question of
+    mechanism.
+  - Q-FRM-201 to Q-FRM-205 and Q-FRM-207 to Q-FRM-209 are split. The mechanism is settled by research; the words
+    (`deftype`, `:kind`, `any`, `equal`, `equiv`, `slice`, `free`, `:budget`, `defactor`) stay with the author.
+  - Q-FRM-206 stays with the author: the product is already the tensor of P1; only its writing is asked.
+  - The results are recorded in [research](research.md) once the research is in.
+
 ## The catalogue, verbatim
 
 

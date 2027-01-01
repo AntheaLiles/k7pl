@@ -872,6 +872,14 @@ contradiction to state, not to resolve in silence.
   - added on 2026-12-31, from notes the author shared that day: a dossier
     on macros, phases and DSLs, a dossier on diagnostics and the dialogue
     with tools, and the three senses of « lemme ».
+- **Statement of 2027-01-01: choices of theory, provenance, reference
+  and mechanism go to research (decided by the author).** Recorded
+  verbatim in [questions](questions.md) as VOC-2027-01-01-001. Such
+  questions are researched, compared and settled by the sedimentation
+  method, under the working protocol of PR 356
+  (`theoretical-projects/sedimentation-protocol.md`). Its results are
+  dated positions until the global lot; the protocol itself is a
+  working document, not a decision.
 - **Statement of 2026-11-14: n-ary logic, layer 3, layer 1, and when
   the specification is written.** Recorded verbatim in
   [questions](questions.md) as VOC-2026-11-14-009 to -013. In short:
