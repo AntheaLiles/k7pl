@@ -8631,6 +8631,76 @@ Dossier 2, on layer 1, written on 2026-11-14 after you confirmed its reading (VO
 
   *For:* each fact where it belongs; the orchestrator already supervises (chapter 4). *Against:* two places to read.
 
+## Dossier 2 asked again on 2027-01-01, with one put-back (Q-FRM-201 to Q-FRM-210)
+
+Asked again on 2027-01-01 at the author's request: « Reprépare aussi le questionnaire pour le lexicon et la #335. Organise
+en onglet les sujets pour que je m'y retrouve plus facilement entre les divers ensembles de QCM. » The open questions of
+this page were moved to the page that gathers every open set of questions, one tab per subject: calculi (#356), language
+families and benchmark (#361), lexicon (#335), then bootstrap, platform, governance, editorial and usability (#358 to
+#363), in the order of work the author set on 2026-12-31 (CF-1). The former page keeps the answers recorded above and
+points to the lexicon tab.
+
+- **Dossier 2, unchanged.** Q-FRM-201 to Q-FRM-209 had no answer; their cards are asked again as written above. Checked
+  on 2027-01-01: every passage the cards quote from `spec/` is found again on `main` (`4e4a401e`) and at the head of #352
+  (`ee7cc707`), and `spec/` on `main` has not changed since 2026-11-13. The delimiters of the forms stay provisional until
+  #356 settles the notation of layer 1.
+- **Linked questions.** Three cards point to a question of #356 on the same page, and back: Q-FRM-204 to CALC-23 (where
+  the static guarantee of reference counting ends), Q-FRM-205 to CALC-17 (graded sessions, and where the grade lives),
+  Q-FRM-209 to CALC-18 (links, monitors, strategies and a fault model for actors).
+- **Added.** Q-FRM-210 below: the put-back of VOC-2026-11-14-009. Its third part, on `yes` and `not`, is added on
+  2027-01-01: the statement names all ten operators, the put-back named four.
+- **Not asked now.** The catalogue below (Q-TERM, Q-TOKEN) waits for the global lot (VOC-2026-10-25-001,
+  VOC-2026-10-26-002). The questions set aside by dossier 1 stay with the dossiers they were given to (Q-DOS-002). Dossier
+  3 (automata and actors), dossier 4 (rules and deduction), macros and phases, and diagnostics are not written yet; each
+  waits on what the programme of #335 names.
+
+### Put back from dossier 1
+
+#### Q-FRM-210 — The n-ary forms of `imply`, `nimply`, `xor` and `xnor`, and what remains for `yes` and `not`
+
+**Fiche.**
+
+- **Your answer to Q-FRM-106:** option B (VOC-2026-11-14-006): in layer 2, `and`, `or`, `nand` and `nor` take any number of operands, `xor` and `xnor` read by parity, `imply` and `nimply` take two.
+- **Your statement of 14 November 2026:** « Logique de couche 2 : tous sont n-air. » (VOC-2026-11-14-009). It corrects that reading for `imply` and `nimply`.
+- **Put back then:** `imply` and `nimply` read as the right fold; `xor` and `xnor` read by parity.
+- **Layer 3 is not asked:** its words are monadic or dyadic (VOC-2026-10-28-033).
+
+**Form.**
+
+```text
+(imply a b c)      ;; part 1
+(xor a b c)        ;; part 2
+(not a b c)        ;; part 3
+```
+
+**Object.** Part 1: the right fold reads `(imply a b c)` as `(imply a (imply b c))`, which is true exactly when `(imply (and a b) c)` is; `(nimply a b c)` is then its negation, `(and a b (not c))`. Part 2: parity makes `(xor a b c)` true when an odd number of operands are, which is what nesting `xor` gives. Nesting does not give `xnor` its negation: `(xnor a (xnor b c))` equals `(xor a b c)`. So under parity the n-ary `xnor` must be defined as the negation of `xor`, true when an even number of operands are. Part 3: `yes` and `not` were written `(op a)` in your table (VOC-2026-11-12-018).
+
+**Facts.**
+
+- Raku reads a junction of several values with `one` as « exactly one value evaluates to True » (Raku, Junction (https://docs.raku.org/type/Junction)), as quoted in Q-FRM-106.
+
+Part 1, `imply` and `nimply`:
+
+- **A — The right fold, as put back.** `(imply a b c)` is `(imply (and a b) c)`; `(nimply a b c)` is `(and a b (not c))`.
+
+- **B — A chain: each operand implies the next.** `(imply a b c)` is `(and (imply a b) (imply b c))`; `nimply` is its negation.
+
+Part 2, `xor` and `xnor`:
+
+- **A — Parity, as put back; `xnor` is its negation.** `(xor a b c)` is true when an odd number are; `(xnor a b c)` when an even number are.
+
+  *Against:* `(xor a b c)` is true when all three are.
+
+- **B — Exactly one, as Raku's `one`; `xnor` is its negation.** `(xor a b c)` is true when exactly one is.
+
+  *Against:* `(xor a b c)` is no longer `(xor a (xor b c))`, and the n-ary word parts from the table.
+
+Part 3, `yes` and `not`:
+
+- **A — They stay of one operand.** « tous sont n-air » is read for the eight operators of two operands.
+
+- **B — Several operands: `not` is none, `yes` is all.** `(not a b c)` is `(nor a b c)`; `(yes a b c)` is `(and a b c)`.
+
 ## The catalogue, verbatim
 
 
