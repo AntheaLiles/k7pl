@@ -187,6 +187,27 @@ then, from 19:04 UTC, four questions of method. Each answer is quoted as given. 
 | F-ARB-07 | « isomorphic micro-variants differing by one trait »; note « That's the true ambition of the "usability" project. It's all about lexicography (hence about lexemes, syntax, sugaring, and so on) » | Recorded: the controls are variants of K7PL that differ by one trait, with no external language as control. The study is one of lexicography: lexemes, syntax and sugar. |
 | F-ARB-11 | « adopt » | Recorded: a probe of constraint awareness, transposed from SAGAT. When it enters depends on F-ARB-05, still open. |
 
+## Questions settled by sedimentation, 1 January 2027
+
+At the author's request of 1 January 2027 (« toutes ces questions doivent faire l'objet d'un travail de recherche
+et de comparaison et suivre la méthodologie de sédimentation »), the questions of this study that choose between theories,
+provenances, references or mechanisms were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md)
+instead of being put to the author. The [research record](sedimentation-results-2027-01-01.md) gives the candidates, their
+sources and the step that decided. Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the
+author can reopen any with a note.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| F-ARB-09 | Settled | Amend the matrix of configurations: complete surface, a micro-variant factor, an assisted or autonomous label, the REPL or language server as a conditional configuration. Decided by the author's answers to F-ARB-01, 02, 07 and 11 | — |
+| F-ARB-10 | Narrowed | The label « original » fails: Ecological Interface Design (1992) already pairs WDA and SRK, and UCEID (2017, 2018) pairs it with user-centred design | (a) validate the combination as an application, not as original; (b) the ISO 9241-11 measures only, WDA and SRK deferred; (c) reject |
+| F-ARB-12 | Narrowed | Spacing is set relative to the declared retention interval, and calibrated in the pilot | (a) a short horizon; (b) short and long; (c) long only |
+| F-ARB-13 | Settled | Amend: the treatment parameters (dose, content, delay) are kept apart from the retention outcome; the content is isomorphic across micro-variants | — (F-ARB-03 stays open) |
+| F-ARB-14 | Settled | Adopt the three transposed propositions (BASIC, COBOL, Lisp); Lisp's threshold follows F-ARB-06 and the timing follows F-ARB-02 | — |
+| F-ARB-15 | Settled | Amend: rank 2 and the gate apply to complete surfaces only, the micro-variant enters rank 1, the constraint-awareness probe is placed, rank 5 becomes a variable, then the ten are re-ranked | — |
+
+F-ARB-03 to F-ARB-06, F-ARB-08, F-ARB-16 and F-P1 stay with the author: the design of the study, its audience and publication.
+
 ## Remaining actions
 
 - HUMAN ACTION REQUIRED: F-P1, set aside until the study of copyright for assistant-prepared texts in #360
