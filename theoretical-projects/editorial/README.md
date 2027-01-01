@@ -143,6 +143,23 @@ quoted as given. Answers are dated preferences until the global lot ratifies the
 | D-P2 | « I don't know so yes please explore the copyright for assistant-prepared texts and prepare a specific AI disclosure in the LICENSE file so we can explain how are used Claude (principal assistant), GPT (scientific reviewing and criticizing, some lean 4 code), Muse (ideation and project overseer), DeepSeek + Kimi + Qwen (independant criticism and review without context aside from open data). » | The study and the draft disclosure are in #360, the governance pull request, because they concern every record. The records stay; their copyright line is unchanged until the author decides. |
 | D-P3 | « no, the disposition is enough » | Nothing changes: [the disposition](verso-interactivity-input-disposition.md) stays, and the DeepSeek note is not committed. |
 
+## Questions settled by sedimentation, 1 January 2027
+
+At the author's request of 1 January 2027 (« toutes ces questions doivent faire l'objet d'un travail de recherche
+et de comparaison et suivre la méthodologie de sédimentation »), the questions of this study that choose between theories,
+provenances, references or mechanisms were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md)
+instead of being put to the author. The [research record](sedimentation-results-2027-01-01.md) gives the candidates, their
+sources and the step that decided. Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the
+author can reopen any with a note.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| D13 | Watch | WCAG 2.2 AA is common to both options; no claim of legal conformance is made either way | Trigger: the publication of RGAA 5, which DINUM still announced on 1 January 2027 as « publication prévue fin 2026 » |
+| D14 | Narrowed | Neither PDF/UA profile can be produced with the current pins (Tectonic, a XeTeX engine; TeX Live 2023 on #350) and the Verso template (memoir, fvextra and ulem are not ready for tagging). PDF/UA-1 is dominated on the evidence found | (a) an untagged PDF now, a PDF/UA-2 pilot after #350; (b) an untagged PDF for good, the website being the accessible path; (c) a PDF/UA-1 pilot |
+
+The twenty other questions of this study stay with the author: conventions, typesetting and order.
+
 ## Remaining actions
 
 - DONE: D-P1 applied: line 11 of the synthesis is reworded without the quotation.
