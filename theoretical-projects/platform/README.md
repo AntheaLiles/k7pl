@@ -136,6 +136,25 @@ then, from 19:10 UTC, four questions of framing. Each answer is quoted as given.
 | E-9 | « protected unconditionally » | Recorded. E-1 decides whether it survives. |
 | E-11 | « association »; note « Selon la loi 1901 en france, tout collectif se proclamant association est ainsi considéré association de fait et est soumis aux même droits et obligations qu'une association déclarée en mairie. » | Recorded: an association under French law. *Check of the note*: under article 2 of the loi du 1er juillet 1901 relative au contrat d'association, an association may form without a declaration, but it has legal capacity only once declared under article 5, with the State's representative in the département, not the town hall. An undeclared association is lawful, but it cannot, for example, hold property or go to court in its own name. E-1 decides part of the question; the country is not answered. |
 
+## Questions settled by sedimentation, 1 January 2027
+
+At the author's request of 1 January 2027 (« toutes ces questions doivent faire l'objet d'un travail de recherche
+et de comparaison et suivre la méthodologie de sédimentation »), the questions of this study that choose between theories,
+provenances, references or mechanisms were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md)
+instead of being put to the author. The [research record](sedimentation-results-2027-01-01.md) gives the candidates, their
+sources and the step that decided. Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the
+author can reopen any with a note.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| E-6 | Settled, conditional on E-1 and E-5 | If a participation token exists, the sequential form (issued against evaluated contribution); under the exclusion of E-1, a non-transferable derived right. Decided by the principle « aucune vérité par le solde » of the intent note (`intent-note-2026-12-28.md:33`), an argued proposal rather than an arbitration of the author: the settlement holds only while the author keeps that principle | — (E-1 and E-5 stay with the author) |
+| E-7 | Narrowed | The option weighting votes by balance is out, by the same principle and on the same condition | (a) contextual reputation alone; (b) reputation and seniority, never seniority alone. The bound values are the author's |
+| E-14 | Narrowed | WebAssembly covers layers 2 and 3; the fibres of layer 1 have no counterpart in the WebAssembly 3.0 core; a verified native target has neither a compiler nor a lowering theorem. Agrees with #352 (« Aucune n'est imposée ici ») | (a) WebAssembly first, for layers 2 and 3; (b) verified native first; (c) no target named in `spec/` until a compiler exists |
+| E-16 | Narrowed, after the pilot gate | Under the exclusion of E-1, settlement has nothing to settle; anchoring sits behind a swappable interface | (a) several RFC 3161 time-stamping authorities; (b) a public chain; (c) both behind one interface |
+
+E-1, E-3, E-5, E-8, E-10, E-12, E-13, E-15 and E-17 stay with the author: they ask about values, ambitions, the order of the work and publication.
+
 ## Remaining actions
 
 - HUMAN ACTION REQUIRED: answer E-1, then the questions it leaves standing; it also decides whether E-9, and
