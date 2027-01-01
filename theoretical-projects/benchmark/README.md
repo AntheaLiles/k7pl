@@ -321,6 +321,34 @@ Findings along the way. They are recorded only; nothing else changed.
   passage reads « La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de
   références » (line 364). Recorded for the author; `spec/` is unchanged.
 
+## Choices of the author on the research, 31 December 2026
+
+From 19:15 UTC on 31 December 2026 the author went through the research recommendations in the arbitration
+questionnaire. Thirteen are chosen with the option « the research's recommendation, as above »; five are set
+aside. A chosen recommendation is a dated preference until the global lot ratifies it (VOC-2026-10-26-002). The
+points the table above leaves « to the author alone » stay open for each of them.
+
+| Id | Answer, as given | What this branch did |
+|---|---|---|
+| A-M5 | « the research's recommendation, as above » | Recorded: separate named series on a common hygiene floor. Nothing runs before the pilot (A-T1). |
+| A-M6 | « the research's recommendation, as above » | Recorded: baseline and peak, the baseline mandatory and the only one to carry a claim. |
+| A-M9 | « the research's recommendation, as above » | Recorded: hierarchical bootstrap and a three-way verdict per metric; every value a placeholder until the pilot. |
+| A-G4 | « the research's recommendation, as above » | Recorded: the 80 constituents as rows. Applied with the proposed rows, after every family (F-X4). |
+| A-G5 | « the research's recommendation, as above » | Recorded: tiered depth of coding. Applied with the rows (F-X4). |
+| A-G6 | « the research's recommendation, as above » | Recorded: a closed core vocabulary of relations, the free text kept, claimant and strength of evidence in their own columns. Applied with the rows (F-X4). |
+| A-G7 | « the research's recommendation, as above » | Recorded: the whole language, the version pinned per cell. Applied with the rows (F-X4). |
+| A-G8 | Set aside for now. | Nothing; asked again in the consolidated questionnaire. |
+| A-G9 | Set aside for now. | Settled by F-X3 on 1 January 2027 (see below). |
+| A-G10 | Set aside for now. | Nothing; asked again in the consolidated questionnaire. |
+| A-G11 | « the research's recommendation, as above » | Recorded: a discriminant that does not hold reopens its decision. |
+| A-G12 | « the research's recommendation, as above » | Recorded: a value « external proof », and calculi allowed as entities; F-X1 limits them to the nodes a designer attests. |
+| A-G13 | Set aside for now. | Settled by F-X3 on 1 January 2027 (see below). |
+| A-G14 | « the research's recommendation, as above » | Recorded: a blocking mechanical check on the register and on `bench/`. FUTURE: written once the register has its form (A-G10). |
+| A-G15 | « the research's recommendation, as above » | Recorded: an ordinal scale; unknown stays unknown. |
+| A-G16 | « the research's recommendation, as above » | Recorded: reading, text and logic languages stay in the register, and enter the benchmark only where a statement with a discriminant exists. |
+| A-G17 | « the research's recommendation, as above » | Recorded: eleven identities stated, among them the concurrent-constraint Janus and ECL of HPCC Systems; Tea and Verilisp stay unestablished. The Janus relation is corrected with the rows (F-X4). |
+| A-G18 | Set aside for now. | Nothing; asked again in the consolidated questionnaire, reworded after F-X3. |
+
 ## Interoperation figures from an outside exchange
 
 On 31 December 2026 the author shared an exchange with a third-party assistant on interoperation by actor in
@@ -637,19 +665,20 @@ The note of F-X3, to which five other answers refer (« Voir la note de F-X3 »)
 > « On s'en fiche de justifier chaque trace, ce qui importe c'est que : Par la généalogie nous démontrions comment
 > ces langages ont inspirés K7PL. Tout le reste est irrelevant. »
 
-*Interpretation*, to be confirmed by the author: the genealogy documents how each language inspired K7PL. Whether
-a study left a trace in the materials no longer decides whether a name has a row. The questions of traces above
-(« déclaration-seule », « aucune trace », a trace in deleted history, the « témoin des cent langages ») stop
-blocking the data.
+*Interpretation*, confirmed by the author on 1 January 2027 (« La lecture est juste. »): the genealogy documents
+how each language inspired K7PL. Whether a study left a trace in the materials no longer decides whether a name has
+a row. The questions of traces above (« déclaration-seule », « aucune trace », a trace in deleted history, the
+« témoin des cent langages ») stop blocking the data. The questions this settles are listed
+[below](#questions-settled-on-1-january-2027).
 
 ### Answers across the families
 
 | Id | Answer, as given | What this branch did |
 |---|---|---|
 | F-X1 | « only the nodes a designer attests (ISWIM for LCF/ML, combinatory logic for J, Clean's uniqueness for Futhark) » | Recorded: a calculus node enters the data only through an edge its designers attest. |
-| F-X3 | Other: the note above | Recorded as a statement of method. |
+| F-X3 | Other: the note above | Recorded as a statement of method; its reading confirmed on 1 January 2027. |
 | F-X4 | « all at once, after every family » | Recorded: the proposed rows wait until every family's questions are answered. |
-| F-X5 | « they become proposed sources in theory-sources.md on #356 now; spec/ unchanged » | Recorded. The sources the reports propose for `spec/` go to #356 as proposed rows; not done yet. |
+| F-X5 | « they become proposed sources in theory-sources.md on #356 now; spec/ unchanged » | Applied on 1 January 2027: twelve proposed rows in `theory-sources.md` on #356, commit `245ec19f`. `spec/` is unchanged. |
 
 ### Lisp
 
@@ -689,7 +718,44 @@ blocking the data.
 
 Not answered yet: F-X2 (names of the calculus nodes), F-G1 (narrowing) and F-S1 (the state of the SNOBOL
 ambition), all three among the questions asked first; F-A5 and F-A6; the logic questions F-G2 to F-G6; the
-concatenative and process questions F-C1 to F-C10; the SNOBOL questions F-S2 to F-S6.
+concatenative and process questions F-C1 to F-C10; the SNOBOL questions F-S2 to F-S6. Three of them, F-G2, F-G4
+and F-C3, were settled on 1 January 2027 without a new answer (see below).
+
+## Questions settled on 1 January 2027
+
+On 1 January 2027 the author confirmed the reading of F-X3 and asked that the questions left in the two
+questionnaires be consolidated, with everything the statement of method covers settled without them:
+
+> « La lecture est juste. Tu peux les ajouter. Ensuite, reconsolide les QCM restant des deux questionnaires
+> publiés en traitant automatiquement tout ce qui relève de la note de methode (F-X3) »
+
+*Rule applied* (an interpretation, open to the author): a question is settled by F-X3 when its only purpose is to
+establish, evidence or justify the study of a language: a trace, a deposit kept as a trace, a reliability measure
+of the coding, a proof attached to each line. A question on which language inspired K7PL, in what, or how the data
+names it stays with the author, because F-X3 makes it the point of the genealogy. Two more questions repeat an
+answer already given and are settled by that answer. The author can reopen any of them.
+
+| Id | Question | Settled by | Settlement |
+|---|---|---|---|
+| A-G9 | Reliability of the coding | F-X3 | Single coding, declared. No second coder is sought and no double coding is prepared. The research found single coding « recevable pour une généalogie déclarée », not for a claim of comparative coverage; F-X3 makes the genealogy a declared account of inspiration. |
+| A-G13 | Who signs the annex | F-X3 | The annex is the author's narrative of how each language inspired K7PL, trait by trait. The data stays a register that names the claimant of each line (A-G6). No line has to carry a trace of study. A language is cited under the citation rule where an element is borrowed (F-L4). |
+| F-G4 | Deposit of the Datalog corpus of 1 August 2026 | F-X3 | Its absence is recorded. The question asked for it only as « the main primary trace » of the study of Datalog; no deposit is needed for the genealogy. |
+| F-G2 | Janus and ECL in the data | A-G17, chosen on 31 December 2026 | The concurrent-constraint Janus: the relation that describes the reversible Janus is corrected with the rows (F-X4). ECL is ECL of HPCC Systems. |
+| F-C3 | Kahn 1974 beside Lee 2006 | F-X5 | Kahn 1974 is already a proposed row of `theory-sources.md` on #356 (Kahn process networks); `spec/` is unchanged. That the project read only its abstract and opening pages no longer bears on the genealogy. Whether the paper supports the sentence of `C4/SystemScale.lean:221` is checked when it is read in full, before a key is written. |
+
+Proposals of the reports that F-X3 drops:
+- The new `statut_trace` values « témoin comparateur du protocole » and « fonds sans lecture » (Lisp report) are
+  not added. A trace status no longer decides whether a name has a row.
+- The « témoin des cent langages », the ordered list of T-57 and `OLD/chantier/litterature-grise.org` are no longer
+  sought as leads for the 23 names without a trace.
+
+Questions reworded, still the author's:
+- A-G18 now asks by which trait each of the 33 names inspired K7PL; « declared without a trace » is gone.
+- F-G3 (second part) and F-C9 ask whether Datafun, Constraint Handling Rules, Mercury and linear logic
+  programming, and Slap, colorForth, occam and Squeak, inspired K7PL, not whether they were studied.
+
+The questions left, 22 from the family questionnaire and the rest of the arbitration questionnaire, are gathered in
+one consolidated questionnaire. The family questionnaire keeps its 25 answers.
 
 ## Remaining actions
 
@@ -697,19 +763,24 @@ concatenative and process questions F-C1 to F-C10; the SNOBOL questions F-S2 to 
   `reuse download`.
 - DONE: A-T3 applied: the falsifications drafted in the protocol fill the `falsification` column of
   `constituant.csv`.
-- HUMAN ACTION REQUIRED: ratify, amend or reject each recommendation of the research (A-M5, A-M6, A-M9,
-  A-G4 to A-G18, A-T5 and A-T8 ordering, A-T9), and decide the points left to the author alone in its table.
-- HUMAN ACTION REQUIRED (A-G18): once the traits are ratified, correct the data name by name, starting with
-  the Janus relation; until then the data stays as it is.
-- DONE (F-X3): whether a trace counts no longer matters; the genealogy shows how each language inspired K7PL.
-- FUTURE, no longer blocking after F-X3: identify the « témoin des cent langages », and say whether
-  `OLD/chantier/litterature-grise.org` can be deposited; they were the only leads left for the other 23 names.
+- DONE (31 December 2026): the research recommendations for A-M5, A-M6, A-M9, A-G4 to A-G7, A-G11, A-G12 and
+  A-G14 to A-G17 are chosen; A-G9 and A-G13 are settled by F-X3.
+- HUMAN ACTION REQUIRED: A-G8 and A-G10, set aside; the ordering of A-T5 and A-T8; A-T9; and the points the
+  research leaves to the author alone for each chosen recommendation.
+- HUMAN ACTION REQUIRED (A-G18): say by which trait each of the 33 names inspired K7PL. The Janus relation
+  follows A-G17 and is corrected with the other rows (F-X4).
+- DONE (F-X3, reading confirmed on 1 January 2027): whether a trace counts no longer matters; the genealogy
+  shows how each language inspired K7PL. Three questions are settled without a new answer (A-G9, A-G13, F-G4),
+  two by an earlier answer (F-G2, F-C3).
+- DONE (F-X3): the « témoin des cent langages », the list of T-57 and `OLD/chantier/litterature-grise.org`
+  are no longer sought.
 - DONE: the report on the four printed conversations is committed, with the author's agreement.
 - HUMAN ACTION REQUIRED (F-G1): settle the reading of narrowing between this study and #356.
-- HUMAN ACTION REQUIRED: answer the 25 family questions left, starting with F-X2, F-G1 and F-S1. Under F-X4,
-  no proposed row is applied before every family is answered.
-- PREPARED, not done (F-X5, F-L3, F-L7, F-M2, F-M3, F-A3, F-A4): the sources the answers retain become proposed
-  rows of `theory-sources.md` on #356; `spec/` is unchanged.
+- HUMAN ACTION REQUIRED: answer the 22 family questions left, in the consolidated questionnaire, starting with
+  F-X2, F-G1 and F-S1. Under F-X4, no proposed row is applied before every family is answered.
+- DONE (F-X5, F-L3, F-L7, F-M2, F-M3, F-A3, F-A4): twelve proposed rows in `theory-sources.md` on #356, commit
+  `245ec19f`; `spec/` is unchanged. For F-M3 the approach K7PL does not retain is traced to a post of the Futhark
+  blog (5 August 2026); it stays to establish under the citation rule until a reference article is found.
 - FUTURE: study Accelerate, SaC, Lift, Remora and NESL (F-M7), the languages Yona and Yon (F-M1), the reading
   of the layers by combinators (F-A2), and Halide's place in chapter 6 (F-M6).
 - HUMAN ACTION REQUIRED (F-L5): the new names of X- and R-expressions, in the lemma lots of #335.
