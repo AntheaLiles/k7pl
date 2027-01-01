@@ -57,7 +57,9 @@ the specification or of Lean. #335 records the three senses (`wiki/research.md` 
 
 The research prepared on 31 December 2026 for the questions the author left open is in seven further
 files, listed in [their own section](#research-on-the-open-questions-31-december-2026), with one more on the
-author's printed conversations.
+author's printed conversations. The research of 1 January 2027 that settles the questions of theory, provenance,
+reference and mechanism is in four more, listed in
+[their own section](#questions-settled-by-sedimentation-1-january-2027).
 
 The notes were written in about this order: the card, the method synthesis, the register, the three
 genealogy notes, a coding campaign whose files are not in the archive, the data, the protocol, then the
@@ -757,6 +759,78 @@ Questions reworded, still the author's:
 The questions left, 22 from the family questionnaire and the rest of the arbitration questionnaire, are gathered in
 one consolidated questionnaire. The family questionnaire keeps its 25 answers.
 
+## Questions settled by sedimentation, 1 January 2027
+
+On 1 January 2027 the author asked that the questions choosing between theories, provenances, references or
+mechanisms be researched and compared instead of being put to them:
+
+> « Il y a de nombreuses questions me demandant de faire des choix entre des théories, des provenances, des
+> références et des mécanismes => toutes ces questions doivent faire l'objet d'un travail de recherche et de
+> comparaison et suivre la méthodologie de sédimentation. »
+
+The 22 family questions and three benchmark questions (A-G8, A-G18, A-T10) were researched under the
+[working protocol of #356](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md).
+Four records keep the candidates, their sources, the step that decided and the sources left unchecked:
+
+- [concatenative, process and actor family](sedimentation-results-concatenative-process-2027-01-01.md);
+- [array and logic families, and the genealogy method](sedimentation-results-array-logic-2027-01-01.md);
+- [SNOBOL and the string-pattern lineage](sedimentation-results-snobol-2027-01-01.md);
+- [references for the families](sedimentation-results-references-2027-01-01.md).
+
+Outcomes are positions until the global lot ratifies them (VOC-2026-10-26-002); the author can reopen any with a
+note. A narrowed question goes back to the author in the narrower form given in the last column.
+
+| Id | Outcome | Position | Back to the author | Source |
+|---|---|---|---|---|
+| F-X2 | Settled | Nodes are named by calculus and founder; the founder is the authors of the node's `reference` source; short forms go in `alias.csv` | — | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| F-A5 | Settled | Yes: More's array theory of 1973, IBM report 320-3016, as Brown 1985 cites it; the strand notation merges into the More 1973 node | — | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| F-A6 | Settled, out of scope | Layer 3 nests by type (`Vec n V`) and has no enclose; a box added later would be grounded. The questionnaire card had the labels inverted: APL2 is floating, SHARP APL and J are grounded (Hui and Kromberg 2020). The array report had them right | Watch: a box or ragged nesting proposed for layer 3 | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| F-G1 | Settled for the mechanism | Several readings, each named where `spec/` uses it: domain narrowing at three places, its type-level case at one, synthesis directed by types and grades at four. Functional-logic narrowing is not K7PL's, against the « likely » row of `theory-sources.md:184` on #356 | The word in `spec/`: (a) one word with two glossed senses; (b) « narrowing » for domain narrowing, « synthèse » for the other; (c) « narrowing » for synthesis, « réduction de domaine » for the other | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| F-G3 | Settled | Merge the two Saraswat entities (« programmation par contraintes concurrentes de Saraswat »); rows for Datafun (layer 3) and linear logic programming (Hodas and Miller, layer 1); none for CHR, Mercury or the ρ comparison | Watch: CHR, if a borrowing is answered | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| A-G8 | Settled | The research's recommendation: a coded claim status (« claimed by the author », « not claimed, recognised by a source », « claimed, then set aside ») | Whether each line is claimed stays the author's | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| A-G18 | Narrowed | Eleven register lines take the research's trait: AWK, Dylan, Elixir, Forsp, Fortran, Gambit, Kap, Prolog, REXX, Scala, sed | For the 22 other names and ed: (a) the research's trait; (b) another trait; (c) no located trait | [record](sedimentation-results-array-logic-2027-01-01.md) |
+| F-C1 | Settled | No « actor » lineage: the actor model stays a calculus node; Pony → Erlang is retyped as a contrast, and Pony → actor model is added | — | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C2 | Settled | CSP is a contrast: synchronous rendezvous, buffering rejected, duality from ⊸ | Changing `C4/ActorScale.lean:26-29` is a `spec/` change, the author's | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C4 | Settled | The κ-calculus (Hasegawa), first-order fragment; Kerby as a comparison for the stack reading | — | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C5, meaning | Settled | A linear static token with no ambient authority, not an object capability in Miller's sense | The gloss in `spec/`: (a) say that it does not designate, and name `EntityRef`; (b) no | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C5, source | Settled | Dennis and Van Horn 1966, with Walker, Crary and Morrisett 2000 for linearity; Miller 2006 only as a genealogy attestation | The source of « autorité ambiante » stays to establish | [record](sedimentation-results-references-2027-01-01.md) |
+| F-C6 | Settled | Validated, located on the call/detach semicoroutine (layer 2); the event list stays partial and quasi-parallelism a contrast | Citing Simula at `C4/LocalScale.lean:193` is a `spec/` change, the author's | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C7 | Settled | The year of first public appearance, with the event named: Pony 2015 (0.1.0), Forsp 2024 (public repository), Joy 2001 (EuroForth paper) | — | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C8 | Settled | Pony → E downgraded to a kinship by mechanism, its weak source labelled; Pony → AmbientTalk removed | — | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C9 | Narrowed | colorForth inspired K7PL; occam and Squeak did not | Slap: (a) an inspiration, a design study; (b) a convergent witness only | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-C10 | Settled | No; Go → Oberon is re-sourced to the Go FAQ, with the family named | — | [record](sedimentation-results-concatenative-process-2027-01-01.md) |
+| F-S1 | Settled | The initial ambition is the Org manuscript (`93468086`). Layer 3 holds both lineages: a string recogniser is a pure array or stack operator, while `case` and flows stay in layer 2. SNOBOL's row is C3, not « C2 lecture » | The word on what layer 3 is for. Reading VOC-2026-11-12-016 as excluding R-expressions from layer 3 would change `spec/` | [record](sedimentation-results-snobol-2027-01-01.md) |
+| F-S2 | Three parts settled, one narrowed | First-class patterns: yes, in layer 3 for static or graded patterns, SNOBOL4 cited. `@backtrack`: yes, in layer 3 when effect-free and bounded, in layer 2 by recourse otherwise; SNOBOL4 for the mechanism and the lesson of its hidden cost, PCRE for back-references. Griswold's syntax lessons: yes, as references with no layer | Success and failure as control: (a) nothing from SNOBOL or Icon; (b) SNOBOL4 for `↯` only; (c) Icon's generators in layer 2 as well | [record](sedimentation-results-snobol-2027-01-01.md) |
+| F-S3 | Settled | SNOBOL4 carries the relation, SNOBOL (1962) is its antecedent; `sed` is one node (POSIX `sed`), with `ed` as its antecedent | — | [record](sedimentation-results-snobol-2027-01-01.md) |
+| F-S4 | Narrowed | `↯`: PCRE, on lexical evidence only (fail, cut, commit). `≈`: not known; Levenshtein and Wu–Manber are cited where `≈` is defined | `↯`: (a) PCRE; (b) SNOBOL4; (c) I don't know. `≈`: (a) agrep; (b) TRE; (c) I don't know | [record](sedimentation-results-snobol-2027-01-01.md) |
+| F-S5 | Watch | No link from string rewriting (Post, Markov, Thue) to COMIT, SNOBOL or TRAC is attested by a designer in the sources read | Trigger: reading Griswold 1978 (HOPL) or Martini 2026 | [record](sedimentation-results-snobol-2027-01-01.md) |
+| F-G5 | Settled | Rows in `theory-sources.md` on #356 only for what `spec/` evokes: anti-unification (Plotkin; Reynolds) and the I/O model of Hodas and Miller 1994; the others serve the genealogy here | The place of CLP follows the word of F-G1 | [record](sedimentation-results-references-2027-01-01.md) |
+| F-G6 | Settled | Formulog and Flix read as neighbours, not filiations; Tantow et al. read: a qualification, no contradiction | Watch: a Lean checker or engine for stratified Datalog | [record](sedimentation-results-references-2027-01-01.md) |
+| F-S6 | Settled | Kleene 1956 and Thompson 1968 as proposed sources at the mentions that exist; Gimpel 1973 and Griswold, Hanson and Korb 1981 for the genealogy, if F-S1 places SNOBOL, which it now does | Griswold, Hanson and Korb 1981 is on Icon's generators; this branch reads it as useful only if F-S2 part c is answered (c) | [record](sedimentation-results-references-2027-01-01.md) |
+| A-T10 | Settled, closed | Identification is complete: 66 of the 66 keys are defined on #352, 65 on `main` | Observed on #352's bibliography, not changed here: three records to complete, two keys not found (`EFFCOST`, `PCPR18AdjointLogic`), the SPIR-V version | [record](sedimentation-results-references-2027-01-01.md) |
+
+*Corrections of the genealogy data the outcomes propose.* None is applied: under F-X4 the rows change all at once,
+after every family is answered, and F-C5, F-C9, F-G1, F-S1, F-S2 and F-S4 still hold a part for the author.
+
+- F-X2: name each node by calculus and founder, with the short forms in `alias.csv`.
+- F-A5: merge More's strand notation into the More 1973 node.
+- F-G3: merge the two Saraswat entities; add Datafun and linear logic programming.
+- F-C1: retype Pony → Erlang as a contrast; add Pony → actor model.
+- F-C7: give Pony, Forsp and Joy the year of their first public appearance, with the event.
+- F-C8: downgrade Pony → E to a kinship by mechanism; remove Pony → AmbientTalk.
+- F-C10: re-source Go → Oberon to the Go FAQ.
+- F-S1 and F-S3: move SNOBOL's row to C3; make SNOBOL4 the node, with SNOBOL (1962) as its antecedent; make `sed` one
+  node, POSIX `sed`, with `ed` as its antecedent.
+- A-G8: code the claim status of every line.
+
+*Corrections found in the early corpus* (`93468086:docs/recherche/corpus.md`, a historical state, not changed): the
+DOI given for Griswold 1974 does not exist in Crossref (the right one is 10.1145/987424.987426), and Griswold 1978
+appeared in *SIGPLAN Notices* 13(8), not in *Computing Surveys*.
+
+*Obligations for `spec/` that the research names* (the author's chapters; nothing changed): a bound on the work of
+`@backtrack` when the subject is unbounded; a complexity class for `↯` and `≈`; the double use of `match` on `main`,
+for R-expressions and for dispatch.
+
 ## Remaining actions
 
 - DONE: A-P2 applied: the genealogy data is under `etalab-2.0`; `LICENSES/etalab-2.0.txt` comes from
@@ -765,19 +839,24 @@ one consolidated questionnaire. The family questionnaire keeps its 25 answers.
   `constituant.csv`.
 - DONE (31 December 2026): the research recommendations for A-M5, A-M6, A-M9, A-G4 to A-G7, A-G11, A-G12 and
   A-G14 to A-G17 are chosen; A-G9 and A-G13 are settled by F-X3.
-- HUMAN ACTION REQUIRED: A-G8 and A-G10, set aside; the ordering of A-T5 and A-T8; A-T9; and the points the
+- HUMAN ACTION REQUIRED: A-G10, set aside (A-G8 is settled by sedimentation on 1 January 2027); the ordering of A-T5 and A-T8; A-T9; and the points the
   research leaves to the author alone for each chosen recommendation.
-- HUMAN ACTION REQUIRED (A-G18): say by which trait each of the 33 names inspired K7PL. The Janus relation
-  follows A-G17 and is corrected with the other rows (F-X4).
+- HUMAN ACTION REQUIRED (A-G18, narrowed on 1 January 2027): eleven lines take the research's trait; for the 22
+  other names and ed, choose the research's trait, another trait or none. The Janus relation follows A-G17 and is
+  corrected with the other rows (F-X4).
 - DONE (F-X3, reading confirmed on 1 January 2027): whether a trace counts no longer matters; the genealogy
   shows how each language inspired K7PL. Three questions are settled without a new answer (A-G9, A-G13, F-G4),
   two by an earlier answer (F-G2, F-C3).
 - DONE (F-X3): the « témoin des cent langages », the list of T-57 and `OLD/chantier/litterature-grise.org`
   are no longer sought.
 - DONE: the report on the four printed conversations is committed, with the author's agreement.
-- HUMAN ACTION REQUIRED (F-G1): settle the reading of narrowing between this study and #356.
-- HUMAN ACTION REQUIRED: answer the 22 family questions left, in the consolidated questionnaire, starting with
-  F-X2, F-G1 and F-S1. Under F-X4, no proposed row is applied before every family is answered.
+- HUMAN ACTION REQUIRED (F-G1): the mechanism is settled by sedimentation (several readings, each named); the word
+  in `spec/` is the author's.
+- DONE (1 January 2027): the 22 family questions are researched by sedimentation: 18 are settled (F-C5,
+  F-G1 and F-S1 leave a word to the author), three are narrowed (F-C9, F-S2, F-S4) and F-S5 is watched.
+- HUMAN ACTION REQUIRED: the narrowed parts, in the consolidated questionnaire: the word of F-G1, the gloss of F-C5,
+  Slap (F-C9), what layer 3 is for (F-S1), success and failure as control (F-S2), `↯` and `≈` (F-S4). Under F-X4, no
+  proposed row is applied before they are answered.
 - DONE (F-X5, F-L3, F-L7, F-M2, F-M3, F-A3, F-A4): twelve proposed rows in `theory-sources.md` on #356, commit
   `245ec19f`; `spec/` is unchanged. For F-M3 the approach K7PL does not retain is traced to a post of the Futhark
   blog (5 August 2026); it stays to establish under the citation rule until a reference article is found.
