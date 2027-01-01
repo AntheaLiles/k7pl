@@ -97,8 +97,8 @@ linear layer `{ }`. Text derived from the notes must keep the two apart.
 ## Questions for the author
 
 E-1 decides whether E-5, E-6, E-8, E-9 and E-10 survive, and parts of E-2, E-4, E-7 and E-11. The author
-answered E-17 and E-18 on 31 December 2026 ([their answers](#answers-of-the-author-31-december-2026));
-the others are open.
+answered E-17 and E-18, then E-2, E-4, E-9 and E-11, on 31 December 2026
+([their answers](#answers-of-the-author-31-december-2026)); the others are open.
 
 | Id | Question | Options in the notes | Raised by |
 |---|---|---|---|
@@ -123,18 +123,26 @@ the others are open.
 
 ## Answers of the author, 31 December 2026
 
-The author answered the two publication questions in the arbitration questionnaire on 31 December 2026.
-Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+The author answered the two publication questions in the arbitration questionnaire on 31 December 2026,
+then, from 19:10 UTC, four questions of framing. Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
 (VOC-2026-10-26-002).
 
 | Id | Answer, as given | What this branch did |
 |---|---|---|
 | E-17 | Set aside for now. | Nothing. The records and their copyright line stay as they are until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
 | E-18 | « a separate repository » | Recorded. The platform project is to live outside K7PL. The repository does not exist yet; only the author can create it. Until then the records stay on this draft branch, which is not to be merged. |
+| E-2 | « free and abundant » | Recorded. E-1, still open, decides part of it. |
+| E-4 | « dual by class of artefact; the existing CeCILL-C policy is not discussed » | Recorded: a dual licence by class of artefact. The option carried a remark: the notes never discuss the existing policy, under which libraries and components written in K7PL are under CeCILL-C (`LICENSE.md:39-42`). How the two meet stays open. E-1 decides part of the question. |
+| E-9 | « protected unconditionally » | Recorded. E-1 decides whether it survives. |
+| E-11 | « association »; note « Selon la loi 1901 en france, tout collectif se proclamant association est ainsi considéré association de fait et est soumis aux même droits et obligations qu'une association déclarée en mairie. » | Recorded: an association under French law. *Check of the note*: under article 2 of the loi du 1er juillet 1901 relative au contrat d'association, an association may form without a declaration, but it has legal capacity only once declared under article 5, with the State's representative in the département, not the town hall. An undeclared association is lawful, but it cannot, for example, hold property or go to court in its own name. E-1 decides part of the question; the country is not answered. |
 
 ## Remaining actions
 
-- HUMAN ACTION REQUIRED: answer E-1, then the questions it leaves standing.
+- HUMAN ACTION REQUIRED: answer E-1, then the questions it leaves standing; it also decides whether E-9, and
+  parts of E-2, E-4 and E-11, survive.
+- HUMAN ACTION REQUIRED (E-11): say in which country the association is formed, and whether it is declared.
+- HUMAN ACTION REQUIRED (E-4): say how the dual licence by class of artefact meets the CeCILL-C policy of
+  `LICENSE.md:39-42`.
 - HUMAN ACTION REQUIRED: create the separate repository E-18 asks for (name, owner, visibility). Then the
   five records and this study move there, and this PR is closed without merging, so the platform
   project leaves `theoretical-projects/`.
