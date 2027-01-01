@@ -148,8 +148,8 @@ The notes give no DOI or URL. None is verified here; an entry already in the pro
 ## Questions for the author
 
 All come from the notes except F-P1 and F-P2; where a note recommends an option, the recommendation is the
-assistant's. The author answered F-P1 and F-P2 on 31 December 2026
-([their answers](#answers-of-the-author-31-december-2026)); the others are open.
+assistant's. The author answered F-P1 and F-P2, then F-ARB-01, F-ARB-02, F-ARB-07 and F-ARB-11, on
+31 December 2026 ([their answers](#answers-of-the-author-31-december-2026)); the others are open.
 
 | Id | Question | Options in the notes | Depends on |
 |---|---|---|---|
@@ -174,19 +174,23 @@ assistant's. The author answered F-P1 and F-P2 on 31 December 2026
 
 ## Answers of the author, 31 December 2026
 
-The author answered the two publication questions in the arbitration questionnaire on 31 December 2026.
-Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
+The author answered the two publication questions in the arbitration questionnaire on 31 December 2026,
+then, from 19:04 UTC, four questions of method. Each answer is quoted as given. Answers are dated preferences until the global lot ratifies them
 (VOC-2026-10-26-002).
 
 | Id | Answer, as given | What this branch did |
 |---|---|---|
 | F-P1 | Set aside for now. | Nothing. The records and their copyright line stay as they are until the author reviews the study of copyright for assistant-prepared texts in #360 (asked under D-P2 of #362). |
 | F-P2 | Other: « If not available, do nothing and move forward, else reword and include them. » | The four reports are not available: the author shared the whole archive and said no other file would come. Nothing is added, and the claims that rest on them stay unchecked, as [the repository facts](#repository-facts-rechecked) say. |
+| F-ARB-01 | « both, measured separately, with no fused score » | Recorded: assisted performance and autonomous understanding are both measured, never merged into one score. It gates F-ARB-08 and F-ARB-15, still open. |
+| F-ARB-02 | « wait for a complete surface » | Recorded: no evaluation before a surface is complete. It matches the FUTURE below: the surfaces are settled in #335 first. |
+| F-ARB-07 | « isomorphic micro-variants differing by one trait »; note « That's the true ambition of the "usability" project. It's all about lexicography (hence about lexemes, syntax, sugaring, and so on) » | Recorded: the controls are variants of K7PL that differ by one trait, with no external language as control. The study is one of lexicography: lexemes, syntax and sugar. |
+| F-ARB-11 | « adopt » | Recorded: a probe of constraint awareness, transposed from SAGAT. When it enters depends on F-ARB-05, still open. |
 
 ## Remaining actions
 
 - HUMAN ACTION REQUIRED: F-P1, set aside until the study of copyright for assistant-prepared texts in #360
-  is reviewed; F-ARB-16 and F-ARB-01 first among the method questions.
+  is reviewed; F-ARB-16 first among the method questions left, then F-ARB-05, on which F-ARB-11 depends.
 - FUTURE: no test with people before the surfaces it uses are settled in #335 and checked with the
   repository's readers; material for participants needs copies of the fixtures without their oracle
   comments.
