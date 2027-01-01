@@ -327,6 +327,29 @@ theory; its fit to the K7PL use stays to be judged.
 | ZX-calculus | `C1/GerminalAxiomatics.lean:892` | excluded | `selingerValironQuantum2006` | [Coecke and Duncan 2011](https://doi.org/10.1088/1367-2630/13/4/043016) | proposed | — |
 | “Grass” (heterogeneous grade algebras per mode) | `C3/GradedSystem.lean:250` | named | — | — | to watch | Not identified from the text. To watch in the literature. |
 
+## Sources retained by the author from the family reports, 1 January 2027
+
+The author answered, on 31 December 2026 and 1 January 2027, the questions of six reports on the families of
+languages K7PL studied (in [#361](https://github.com/AntheaLiles/k7pl/pull/361)). Under F-X5, the sources
+these answers retain for `spec/` become proposed rows here, and `spec/` stays unchanged. Each record was checked
+in Crossref on 1 January 2027. Mentions are located at `main` `4e4a401e` and at #352's head `ee7cc707`, except where a row points to a row
+above, located at `36e0db34`. These rows are outside the counts of the summary.
+
+| Source (checked record) | Mention | Retained by | Status | Note |
+|---|---|---|---|---|
+| [McCarthy 1960](https://doi.org/10.1145/367177.367199), « Recursive functions of symbolic expressions and their computation by machine, Part I », *CACM* | S-expressions: see the row above, located at `36e0db34` | F-L3, « All, where they applies » | proposed, retained | Already proposed in the S-expressions row. |
+| [McCarthy 1978](https://doi.org/10.1145/960118.808387), « History of LISP », *ACM SIGPLAN Notices* | none in `spec/` | F-L3 | proposed, retained, for the genealogy | The edge of the notation: McCarthy took Church's λ-notation, not the calculus. It applies to the genealogy data of #361, where no mention in `spec/` calls for it. |
+| [Kohlbecker, Friedman, Felleisen and Duba 1986](https://doi.org/10.1145/319838.319859), « Hygienic macro expansion » | hygiene: see the row above, located at `36e0db34` | F-L3 | proposed, retained | Already proposed in the hygienic macro row. |
+| [Church 1936](https://doi.org/10.2307/2371045), « An Unsolvable Problem of Elementary Number Theory », *American Journal of Mathematics* | λ-calculus: #352 `C1/GerminalAxiomatics.lean:851-852` | F-L3 | cited on #352 | Key `churchUnsolvableProblem1936` on #352; absent from `main`. |
+| [Gabriel and Pitman 1988](https://doi.org/10.1007/BF01806178), « Endpaper: Technical issues of separation in function cells and value cells », *Lisp and Symbolic Computation* | Lisp-1 and Lisp-2 in chapter 1's table: `main` `C1/GerminalAxiomatics.lean:929-930`; #352 `:1107-1108` | F-L7, « yes », once verified | proposed, retained | The record exists; the paper was not read here. |
+| [Henriksen, Serup, Elsman and Henglein 2017](https://doi.org/10.1145/3062341.3062354), « Futhark: purely functional GPU-programming with nested parallelism and in-place array updates », PLDI | Futhark: `main` `C3/ValueConstraints.lean:34-36`; #352 `:48-50` | F-M2 | proposed, retained | The paper says its uniqueness types are « similar to, but simpler than the one of Clean ». |
+| [Paszke, Johnson, Duvenaud and Vytiniotis 2021](https://doi.org/10.1145/3473593), « Getting to the point: index sets and parallelism-preserving autodiff for pointful array programming », *PACMPL* | Dex: the same sentence | F-M2 | proposed, retained | — |
+| « Finally adding recursive functions to Futhark », [Futhark blog, 5 August 2026](https://futhark-lang.org/blog/2026-08-05-recursion.html) | none: the approach K7PL does not retain, restrictions that add up across targets, is stated nowhere in `spec/` | F-M3 | to establish | The author asks that `spec/` state the approach is not retained, with a citation. The post holds « language restrictions are composed of the union of the restrictions of all supported compiler targets », which the early corpus quotes in French. It has no byline. Under the citation rule a website only dates the state of an implementation, so the reference article above carries the citation; whether it states this approach was not checked. |
+| [Gibbons 2017](https://doi.org/10.1007/978-3-662-54434-1_21), « APLicative Programming with Naperian Functors », ESOP | `eq:yoneda-tableau`: `C2/AdjunctionsAndEnrichment.lean:66` on both | F-A3 | proposed, retained | A Naperian functor is representable: an array is a function from an index. |
+| [Bernecky 1988](https://doi.org/10.1145/55626.55632), « An introduction to function rank », APL88 | the `rank` train modifier: `C5/UniversalSExpressions.lean:242` on both | F-A4, « All 3 » | proposed, retained | — |
+| [Hui 1995](https://doi.org/10.1145/206913.206968), « Rank and uniformity », APL95 | the same | F-A4 | proposed, retained | — |
+| [Slepak, Shivers and Manolios 2014](https://doi.org/10.1007/978-3-642-54833-8_3), « An Array-Oriented Language with Static Rank Polymorphism », ESOP | the same | F-A4 | proposed, retained | Remora. |
+
 ## Names in the text without a key
 
 These authors, works or languages are named in prose at the location given, with no key on the
