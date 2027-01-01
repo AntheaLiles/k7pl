@@ -67,7 +67,7 @@ These are the notes' proposals, summarised. They are not findings of this study.
 | The messages name structure, layer and repair | `lexicon/syntax/codes.k:28-34`; wiki of #335 (VOC-2026-10-26-010) | In part: only the `ERR-TOP` messages name a layer, by the author's choice |
 | The nesting rule of the delimiters | `LayeredText.lean:182-196` at `85bac3e0`; `lexicon/syntax/refusals.k:39-57` | Confirmed: six of the nine pairs are admitted |
 | Its edge cases are still open | `spec/Spec/C5/UniversalSExpressions.lean:89` and `:142` on `main`; `wiki/frontend-parser-contract.md:107-113` on #350; #352 `582c3780` | Superseded: `main` contradicts itself on `( )` inside `[ ]`; #352 settled it on 29 December, after the note |
-| The layer delimiters are the most mature surface | `theoretical-projects/notation-and-theory-coverage.md:15-27` on #356 | Differs: #356 studies replacing the braces of layer 1 by parentheses |
+| The layer delimiters are the most mature surface | the two rows above | Not measured: the two rows above give the state of the nesting rule and of its edge cases |
 | 6 `.k7` files | `git ls-files '*.k7'` | Differs: 21 on `main` and #350, of which 14 layer fixtures and 1 lexical |
 | No `.k7` file defines a function, handler, actor, session, arena or grade | `tests/layers/`, `tests/examples/` | Confirmed |
 | The fixtures' comments give the answer away | `tests/layers/nested.k7:6`; `tools/layer-check/README.md` | Confirmed: they are the oracle of `tools/layer-check`, so material for participants needs a separate copy |
@@ -117,7 +117,7 @@ Not rechecked: the four reports, and the team split the notes report.
 | Matrix of configurations and attribution rules | synthesis, matrix section | Could feed the cards as facts before the global lot; no overlap |
 | Prediction before feedback, then a tool-free isomorphic task (rank 1) | synthesis, rank 1 | Could feed criteria 4 and 5 of Q-METH-001, which #335 calls « des arguments qualitatifs à tester, non des mesures » |
 | Evaluate only the real surfaces (rank 2) | synthesis, F-ARB-02 | Overlaps: « real » should follow the statuses #335 gives each surface, not P3 |
-| Notation tests on the delimiters, micro-variants | synthesis | Could feed the brace and parenthesis comparison of #356 |
+| Notation tests on the delimiters, micro-variants | synthesis | Could feed the isomorphic micro-variants chosen in F-ARB-07 |
 | Readability of glyphs, sigils and trains | synthesis | Against the order: glyphs come after the lemmas |
 | Diagnostic triplet on the seven codes (rank 3) | synthesis | Could feed the diagnostics dossier; it should test Q-ERR-002 D; changing the applied messages reopens an applied choice |
 | Argumentative diagnostic with ranked causes (rank 5) | synthesis | Partly against Q-ERR-002 D and the Denny factors of annex A; only as a variable the author opens |
@@ -154,12 +154,12 @@ assistant's. The author answered F-P1 and F-P2, then F-ARB-01, F-ARB-02, F-ARB-0
 | Id | Question | Options in the notes | Depends on |
 |---|---|---|---|
 | F-ARB-01 | Primary target of the evaluation | assisted performance / autonomous understanding / both, measured separately, with no fused score | gates F-ARB-08 and F-ARB-15 |
-| F-ARB-02 | Which surfaces are evaluated now | only what exists now / wait for a complete surface / two labelled tracks (real use, expert reading) | the statuses of #335; #356 |
+| F-ARB-02 | Which surfaces are evaluated now | only what exists now / wait for a complete surface / two labelled tracks (real use, expert reading) | the statuses of #335 |
 | F-ARB-03 | Training | manipulated (two doses or contents) / fixed and described | F-ARB-13 |
 | F-ARB-04 | Task families | discriminating / representative / both, reported separately | F-ARB-02 |
 | F-ARB-05 | When degraded or unanticipated situations enter | from the expert pilot / after nominal stabilisation | F-ARB-11 |
 | F-ARB-06 | Success criteria written before testing | thresholds by cohort, construct and configuration / descriptive criteria without thresholds | F-ARB-01 to 05 |
-| F-ARB-07 | Comparison controls | an external control (Python, Racket, Scratch) / isomorphic micro-variants differing by one trait / none | F-ARB-01; #356 |
+| F-ARB-07 | Comparison controls | an external control (Python, Racket, Scratch) / isomorphic micro-variants differing by one trait / none | F-ARB-01 |
 | F-ARB-08 | Build a tool for testing | the reader and the existing configurations only / a REPL or language-server mock-up built for the test | F-ARB-01 |
 | F-ARB-09 | The matrix of configurations, in place of the four reports' taxonomies | adopt / amend / reject | — |
 | F-ARB-10 | The combination of WDA, SRK, ISO 9241-210 and ISO 9241-11, an original construction | validate / reject | F-ARB-16 |
