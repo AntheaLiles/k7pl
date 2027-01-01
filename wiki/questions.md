@@ -8721,7 +8721,28 @@ Part 3, `yes` and `not`:
   - Q-FRM-201 to Q-FRM-205 and Q-FRM-207 to Q-FRM-209 are split. The mechanism is settled by research; the words
     (`deftype`, `:kind`, `any`, `equal`, `equiv`, `slice`, `free`, `:budget`, `defactor`) stay with the author.
   - Q-FRM-206 stays with the author: the product is already the tensor of P1; only its writing is asked.
-  - The results are recorded in [research](research.md) once the research is in.
+  - The research is recorded in [research](research.md#dossier-2-researched-by-sedimentation-2027-01-01).
+
+**Outcomes of the research, 2027-01-01.** Positions reached by the protocol, not decisions; each is dated until the
+global lot (VOC-2026-10-26-002), and the author can reopen it with a note. The last column is what goes back to the
+author: the narrower question, then the words. The cards above the outcomes stay as they were asked.
+
+| Id | Outcome | Position | Back to the author |
+|---|---|---|---|
+| Q-FRM-201 | Settled | The kind of a definition is declared by a property of `def`, and an envelope may fill it; reading it from the body contradicts chapter 5's rule that a type appears only after a property announcing it | The words `deftype` and `:kind` |
+| Q-FRM-202 | Settled | The kernel keeps Gen and Inst, produced by elaboration and erased at Phase 8; a hole of no family is an unbounded type variable, instantiated by unification; usage stays on the binding (P2). A kind-based variant contradicts P2 | The word `any`, or a family « all types »; the refusal of a hole that nothing constrains is an obligation for `spec/` |
+| Q-FRM-203 | Narrowed | `equal` decides structural equality of two values of one type; there is no identity comparator; the other four relations of chapter 4 are not comparators; `nequal` means « not all equal » | What `equiv` decides: (a) normalised forms; (b) an equivalence each type declares and proves; (c) both. Then the words |
+| Q-FRM-204 | Settled | Each capability is consumed explicitly, and memory is reclaimed by releasing the arena whole once every capability cut from it is consumed or rejoined. Release at the end of the block needs weakening and is out for layer 1 | The words `slice` and `free`; the arena elimination, the rejoining and H1 stay obligations for `spec/` |
+| Q-FRM-205 | Settled | Every grade component lives on the binding, as the axiom says; a type carries a grade only as `!_r` (`box`/`unbox`). The report left session channels watched on CALC-17; CALC-17 was settled the same day (#356): the grade sits on the binding of the access point, and a grade on the channel is excluded | The writing of grades |
+| Q-FRM-207 | Settled | A foreign interface is a declaration, marked `unsafe`, with its contract; the actor that carries the interoperation is a separate actor that calls it | Whether an envelope generates that actor (a form) |
+| Q-FRM-208 | Narrowed | The origin of a source is bound at execution by the execution profile, not by the text or by compilation | (a) the profile binds every source, and an unbound source is refused; (b) a declaration names a default that the profile overrides |
+| Q-FRM-209 | Settled in part | The restart value goes on the daemon; the strategy goes on the actor that summons it; that actor or the runtime carries out the restart | The restart limit waits on CALC-18 (#356): if links, monitors and strategies are left to the deployment profile, so is the limit; if `spec/` defines them, the limit is part of it. Then the words `:budget` and `defactor` |
+| Q-FRM-210 | Parts 1 and 2 settled, part 3 narrowed | `imply` is the right fold, `nimply` its negation; `xor` reads by parity, `xnor` is its negation. Every n-ary negation (`nand`, `nor`, `xnor`, `nimply`) is the negation of the n-ary positive word: folding the two-operand forms gives another result from three operands on. The card's option `not` = `nor`, `yes` = `and` is out: it breaks `not` = ¬`yes` from two operands on | `yes` and `not`: (a) one operand; (b) all true, not all true; (c) at least one true, none true |
+| Q-FRM-206 | Not taken | The product is already the tensor of P1 | Its writing |
+
+Obligations for `spec/` that the research names, for the author's chapters (nothing changed): the arena elimination
+rule and H1 (Q-FRM-204); a refusal for a hole of no family that nothing constrains (Q-FRM-202); a handler for
+sources (Q-FRM-208).
 
 ## The catalogue, verbatim
 

@@ -2702,6 +2702,819 @@ Joins sit across the third and fourth axes; reactivity across the third.
    chapter 4 still writes `(match ...)`; applying it waits for the author's
    go-ahead.
 
+## Dossier 2 researched by sedimentation (2027-01-01)
+
+On 2027-01-01 the author asked that the questions choosing between theories, provenances, references and mechanisms
+be researched and compared instead of being put to them (VOC-2027-01-01-001 in [questions](questions.md)):
+
+> « Il y a de nombreuses questions me demandant de faire des choix entre des théories, des provenances, des
+> références et des mécanismes => toutes ces questions doivent faire l'objet d'un travail de recherche et de
+> comparaison et suivre la méthodologie de sédimentation. »
+
+This section applies the working protocol of PR 356
+([`theoretical-projects/sedimentation-protocol.md`](https://github.com/AntheaLiles/k7pl/blob/4dc3f279/theoretical-projects/sedimentation-protocol.md))
+to the mechanism part of Q-FRM-201 to Q-FRM-205 and Q-FRM-207 to Q-FRM-209, and to Q-FRM-210 whole. An assistant did
+the research on 2027-01-01, reading only; its report is kept below as written, with its headings moved down one
+level and local paths replaced by the commits they name. The words each card names (`deftype`, `:kind`, `any`,
+`equal`, `equiv`, `slice`, `free`, `:budget`, `defactor`) and Q-FRM-206 stay with the author.
+
+Every outcome is a position reached by the protocol, not a decision: a dated position until the global lot ratifies
+it (VOC-2026-10-26-002), which the author can reopen with a note. A narrowed question goes back to the author in its
+narrower form. Nothing in `spec/` changes; the obligations the report names for `spec/` are the author's.
+
+### Reading conventions
+
+- Commits read. `main` `4e4a401e`; #352 `ee7cc707` (cited as « #352 », read only); #356 `4dc3f279` (the protocol);
+  #335, branch `claude/lemma-lot-1`, head `67aaf413` (the cards and records of `wiki/`). A `path:line` without a prefix is on `main` under `spec/Spec/`;
+  `questions.md` and `research.md` are `wiki/` files on #335 `67aaf413`.
+- Protocol. `theoretical-projects/sedimentation-protocol.md:62-102` on #356. Prevalence: postulates, then axiom, then
+  demonstrations; « An axiom moves only on infeasibility »; « Parameterise, do not add: a preference, not a decided
+  rule » (protocol table, `:24-38`). Citation rule: a standard or a reference article or book first; a website or a
+  repository only dates an implementation (protocol `:36`).
+- Status words. *Fact* is a quoted text or a run check; *argued* is reasoning of this report; *hypothesis* is marked as
+  such. « Formally expressed » is never « proved ».
+- Layers, as the research brief fixes them: layer 1 strictly linear (no weakening, no contraction), layer 2 affine, layer 3 pure
+  and total. Layer 2 logic operators are n-ary (VOC-2026-11-14-009, `questions.md:8311`); layer 3 words are monadic or
+  dyadic (VOC-2026-10-28-033, `questions.md:3268-3273`; `C5/UniversalSExpressions.lean:190-191`).
+- Check script. [The truth-table script](#the-truth-table-script), run with `python3 -I`: exhaustive
+  truth tables for two to five operands. Its results are quoted in Q-FRM-203 and Q-FRM-210.
+- Nothing below touches #350. Any change to `spec/` that a result implies is named as the author's and not made.
+
+---
+
+#### Q-FRM-201 — Is the kind of a definition (type or value) read from its body, or declared?
+
+- **Kind:** mechanism. Split card. Part taken: whether elaboration reads the kind from the body or the definition
+  declares it. Left to the author: the words `deftype` and `:kind`, and whether the envelope, the property or both are
+  offered.
+- **Property (step 1):** for every definition, elaboration knows whether it binds a type or a value before it types the
+  body, without ambiguity, and every definition remains the primitive `def` made more precise by envelopes. Layer 1:
+  « les types se posent en couche 1 seulement » (`C5/UniversalSExpressions.lean:126`); « Une définition s'ouvre donc en
+  couche 1, où se pose son type » (`:128`). Axis: none of resources, effects, concurrency or polarity is engaged. This is
+  a property of elaboration, so the ascent test of step 5 has nothing to test, and the report records that.
+- **Candidates (step 2):**
+  - A, read from the body (`questions.md:8350-8352`).
+  - B, an envelope `deftype` (`questions.md:8354-8360`). Precedent in a standard: « deftype defines a derived type
+    specifier named name. » (Common Lisp HyperSpec, Macro DEFTYPE, Description; page read on 2027-01-01).
+  - C, a property `:kind type` that `deftype` fills (`questions.md:8362-8368`). Precedent in the specification:
+    « `defn`, qui définit une fonction, en est une, c'est-à-dire `def` dont des propriétés sont déjà remplies »
+    (`C5/UniversalSExpressions.lean:183-184`). The author's request for a generic `define` « qui permette de créer des
+    enveloppe guides » (VOC-2026-10-27-027, `questions.md:1281-1288`).
+  - Literature adds no other mechanism. Harper, Mitchell and Moggi, « Higher-order modules and the phase distinction »,
+    POPL 1990, DOI 10.1145/96709.96744: only the metadata was checked in OpenAlex. The title names the separation of
+    compile-time and run-time parts. No claim is drawn from its text, which was not read.
+- **Hypotheses (step 3):**
+  - A needs the body to show its sort. K7PL has a rule that works against this: « Un type s'écrit en minuscules et
+    n'apparaît qu'après une propriété qui l'annonce, `:num` ou `:type` par exemple » (`C5/UniversalSExpressions.lean:221-222`;
+    VOC-2026-10-27-027). The lexicon records the consequence: « A type appears only after a property that announces it
+    (VOC-2026-10-27-027), so a value and a type may share a word » (`questions.md:4596`, about `()` and `{}`). A body
+    such as `{}` can then be read as a value or as a type. Without a property, elaboration could settle the sort only
+    after it typed the body (argued). Dossier 1's `{def dark :type {{…}}}` already showed the misreading
+    (`questions.md:8348`).
+  - B and C use no structural rule and no effect. They are deterministic and ask nothing of the environment.
+- **Deposit and ascent (steps 4 and 5):** all three sit in layer 1 (declaring and typing, VOC-2026-11-14-011,
+  `questions.md:8317`). No axis is engaged, so the ascent is vacuous.
+- **Prevalence (step 6):**
+  - No postulate or axiom is engaged.
+  - A contradicts the chapter 5 rule quoted above. Changing that rule is a change to `spec/`, so it is the author's.
+    A is out.
+  - B and C are one mechanism. An envelope is « `def` dont des propriétés sont déjà remplies », so `deftype` is `def`
+    with the kind property filled. B without C would add a second primitive beside `def`, which is not the single
+    primitive of « Une définition s'écrit avec le mot primitif `def` » (`:182`). Parameterising favours the property,
+    with the envelope as its abbreviation.
+- **Evidence status (step 7):** a definition read from the specification, plus an argued assertion. Nothing is
+  formalised.
+- **Outcome (step 8):** **Settled**, at step 6. The kind is declared by a property of `def`, and an envelope may fill it
+  (C's mechanism, with B as its envelope). Words left to the author: how the property is spelt (`:kind type`), whether
+  the envelope is `deftype`, and whether both are offered. One fact for the author: the word `deftype` already appears
+  in the specification, « Le système de macros en dérive à la compilation le `{deftype}` correspondant »
+  (`C5/WhatAMacroDeclares.lean:210`).
+- **Against #352:** the same sentences stand at `C5/UniversalSExpressions.lean:181,221-222`. The `{deftype}` sentence is
+  at `C5/WhatAMacroDeclares.lean:215`. Nothing in #352 bears on the mechanism, and the result asks nothing of #352.
+
+#### Q-FRM-202 — A hole of no family, and whether the kernel keeps Gen and Inst (∀)
+
+- **Kind:** mechanism (theory). Split card. Part taken: what a hole of no family is mechanically, and whether the kernel
+  keeps Gen and Inst after elaboration. Left to the author: the word `any`, or a declared « all types » family written in
+  its place.
+- **Property (step 1):** a generic that works on values of any type, such as `first`, has these properties:
+  - it is typed once, in its generic form;
+  - it is instantiated at each use to concrete types;
+  - only monomorphic instances execute, with no dictionary at run time;
+  - the kernel keeps the metatheory that chapters 2 to 4 build on it.
+
+  Layers: all three. Axis: resources (does a hole carry a usage?).
+- **Candidates (step 2):**
+  - A: a one-word hole of no family, and the kernel keeps Gen and Inst, produced by elaboration (`questions.md:8387-8389`).
+    The rules are at `C3/TypingRules.lean:1098-1104`. Phase 8 erases them: « La monomorphisation ouvre la Phase 8, une fois
+    que la Phase 7 a borné chaque trou typé » (`C6/CompilationProcess.lean:157`). Instances are named by a hash and
+    nothing is shared at run time: « ni dictionnaire ni table (`ERR-POL-001`) » (`:162-174`).
+  - B: every hole has a family, and « all types » is a declared family (`questions.md:8391-8393`).
+  - C: the kernel loses ∀, because elaboration monomorphises before the kernel (`questions.md:8395-8397`).
+  - D, added from the literature: linearity carried by the kind of a type variable. Mazurak, Zhao and Zdancewic, TLDI
+    2010, DOI 10.1145/1708016.1708027. Abstract read through OpenAlex: « System F°, an extension of System F that uses
+    kinds to distinguish between linear and unrestricted types ».
+  - Literature on the region argument: Fluet and Morrisett, « Monadic regions », JFP 2006, DOI
+    10.1017/S095679680600596X, p. 487: « The essence of the translation is that parametric polymorphism alone provides the
+    power needed to model region effects. » Checked in the PDF.
+- **Hypotheses (step 3):**
+  - A and B share one kernel. A hole stays « une variable d'unification de sa famille, que la Phase 4 ne généralise ni ne
+    ramène à `Unit` » (`C6/CompilationProcess.lean:89-91`). It is instantiated by unification at each use and copied in
+    Phase 8. A hole of no family is a type variable bound by nothing: it takes the concrete type that unification finds
+    at each use. The width rule of `C5/UniversalSExpressions.lean:223-226` is specific to numeric families and does not
+    apply to it (argued).
+  - Usage. P2 states that « la modalité d'usage d'une ressource … est indépendante de sa contrainte de valeur »
+    (`C1/Postulates.lean:77-79`). The grade sits on the binding: « la modalité de chaque liaison est portée par son
+    grade » (`C1/GerminalAxiomatics.lean:151`). So a hole carries no usage. Whether `first` may drop the rest of a vector
+    depends on the binding grades of its layer: layer 1 refuses this, layers 2 and 3 admit it. It does not depend on the
+    hole (argued).
+  - D ties usage to the kind of the type.
+  - C requires every hole to be resolved before the kernel. But the width of a hole is bounded by the Phase 7 solver,
+    which runs after kernel typing (`C6/CompilationProcess.lean:157-160`), and « Aucune copie n'étant faite avant la
+    Phase 8, les phases qui suivent vérifient chaque générique une seule fois, sous sa forme générique » (`:103-106`).
+- **Deposit and ascent (steps 4 and 5):** A, B and C sit in the kernel common to the three layers. Gen needs no
+  structural rule beyond those of its layer. Ascent on the resources axis: a type substitution is neutral on grades, so
+  an instance typed in layer 1 only forgets constraints when it is read in layers 2 and 3.
+- **Prevalence (step 6):**
+  - D contradicts P2, because a kind that splits types into linear and unrestricted makes usage a property of the value's
+    type. D is out on a postulate.
+  - C contradicts no postulate. It rewrites chapter 3's Gen and Inst, and it loses on the first criterion: what the
+    specification argues rests on kernel quantification.
+    - The region as a scope discipline: « Le polymorphisme paramétrique ordinaire suffit à la définir »
+      (`C4/MemoryModels.lean:125-126`). And: « Le noyau portant déjà de la quantification, la portée d'arène est une
+      application du polymorphisme existant et non un dispositif de plus » (`C4/ActorScale.lean:76-77`).
+    - Non-interference is argued by parametricity (`C2/RefinementSystem.lean:189-233`, under review).
+    - The phase order of chapter 6, quoted above.
+
+    C is a change to `spec/` in chapters 3, 4 and 6, so it is the author's, as the card says.
+  - A and B have the same kernel. A family declared to hold all types is the unbounded quantifier written as a bounded
+    one, with the top bound. The difference is only in how it is written.
+  - Obligation found, the author's because it concerns `spec/`. The refusal of an unresolved hole is stated for widths
+    only: « Un trou dont le solveur ne borne aucune valeur n'a pas de largeur à recevoir, et le programme est refusé
+    (`ERR-SMT-003`) » (`C6/CompilationProcess.lean:159-160`). A hole of no family that no use constrains needs its own
+    refusal.
+  - The author's words: « Polymorphisme est interdit en K7PL => tout est monomorphé. » (VOC-2026-10-27-004,
+    `questions.md:746-748`) and « sans forall surtout » (VOC-2026-10-28-027). A and B keep both at the surface, where no
+    ∀ is written (`C5/UniversalSExpressions.lean:222`), and at execution, where only monomorphic instances run. If the
+    author meant that the kernel has no ∀, that is C, and it is the author's.
+- **Evidence status (step 7):** Gen and Inst are definitions in the specification. Regions by polymorphism are a
+  literature result whose hypotheses are not matched: the Fluet–Morrisett calculus is not linear. That stays an
+  obligation. Non-interference by parametricity is argued and under review.
+- **Outcome (step 8):** **Settled**, at step 6.
+  - The kernel keeps Gen and Inst. Elaboration produces them, they are never written, and Phase 8 erases them.
+  - A hole of no family is an unbounded type variable, instantiated by unification at each use.
+  - Its usage stays on the bindings.
+
+  Left to the author: the word `any`, or a declared « all types » family.
+- **Against #352:** #352 justifies Gen and Inst by System F (`C3/TypingRules.lean:1043-1045`, citing Girard et al. 1989
+  §11.1, which was not checked here). It checks the graded example Λα.λx.return (x,x): « Cette demande est compatible avec
+  la borne cartésienne de la couche 3. Une liaison affine ou linéaire de borne supérieure un ne l'admet pas directement. »
+  (`:1054-1055`). That reading places usage on the binding, which agrees with the position above. The graded abstraction
+  theorem stays open there (`research.md:2747`).
+
+#### Q-FRM-203 — What equivalence each comparator decides, and the n-ary reading of the negations
+
+- **Kind:** mechanism. Split card. Part taken: which relation each comparator decides, set against chapter 4's
+  equalities, and what the negated comparators mean with n operands. Left to the author: the words `equal`, `equiv`,
+  `nequal` and `nequiv`, and whether « all different » gets a word.
+- **Property (step 1):**
+  - Each comparator is a total, decidable function on values that returns one truth value.
+  - Its relation is an equivalence, so the n-ary positive form is well defined.
+  - Each negated form is the negation of its positive form at every arity.
+  - No comparator observes identity.
+
+  Layers: declared in layer 1 with the types, n-ary in layer 2, dyadic in layer 3. Axis: resources (a comparator must
+  neither duplicate nor drop a linear operand).
+- **Candidates (step 2):**
+  - A: `equal` is the same type and the same value; `equiv` is the relation the type declares (`questions.md:8423-8425`).
+  - B: `equiv` is equality of normalised forms, the way definitions are identified (`questions.md:8427-8429`;
+    VOC-2026-10-29-013, `questions.md:3936-3938`; `C6/CompilationProcess.lean:164-166`).
+  - C: a graded family of Lisp levels (`questions.md:8431-8433`; CLHS `equal` and `equalp` as quoted by the card, not
+    re-checked).
+  - Chapter 4's comparisons (#352 `C4/UnderlyingProcessCalculus.lean:637-663`):
+    - « Le rejeu … compare deux états finaux pour un historique donné »;
+    - « L'identité de Nerode … compare les réponses à toutes les extensions »;
+    - polymorphic behavioural equivalence, defined over every typed observer by barbed bisimilarity (Pierce and
+      Sangiorgi, JACM 2000, DOI 10.1145/337244.337261, metadata checked);
+    - the session relation, « indexée par le protocole, le niveau et la correspondance des noms »;
+    - bisimulation.
+  - For the n-ary negation, CLHS `=` and `/=`: « The value of = is true if all numbers are the same in value; otherwise it
+    is false. » and « The value of /= is true if no two numbers are the same in value; otherwise it is false. » (CLHS,
+    Function =, /=, <, >, <=, >=, Description; read on 2027-01-01).
+- **Hypotheses (step 3):**
+  - Identity needs sharing to be observable. K7PL rules this out: « le partage n'est pas observable, la déduplication est
+    une propriété de la représentation et rien du langage ne permet de la constater » (`C4/MemoryModels.lean:198-199`).
+    Lisp's identity level (`eq`) therefore has no object. Without it, C reduces to a strict structural equality and a
+    looser equivalence, that is, to A's and B's pair (argued).
+  - Only replay's comparison relates two values, namely two states. The other four relations quantify over every
+    extension, context or observer and relate histories or processes. The text gives none of them a decision procedure
+    that evaluates only two operands (argued). So a comparator decides replay's relation, and the other four are not
+    comparators.
+  - A's declared relation must be reflexive, symmetric and transitive. That is a proof obligation: a refinement,
+    discharged. A tolerance is not transitive in general: with tolerance 1, frames at 0, 0.6 and 1.2 give a~b and b~c but
+    not a~c. « All related » would then depend on which pairs are compared, so a tolerance is excluded unless it is
+    proved transitive. `1` and `1.0` are in two families (`int`, `flo`). Relating them needs a coercion between two types,
+    which is not an equivalence on one type (argued).
+  - B's relation is α-equivalence of normalised trees. It is decidable and already computed. An equal hash decides only
+    up to collision, so a comparator would compare the trees when the hashes match (argued). Its objects are forms:
+    definitions, types and patterns.
+  - Resources. In layer 1 a comparator that receives linear operands consumes them. It must return them, or apply to
+    bindings at grade ω, where « les scalaires et les fonctions pures se copient librement »
+    (`C1/GerminalAxiomatics.lean:152-153`) (argued).
+  - n-ary, positive: « all equal » along a chain equals « all equal » over every pair, by transitivity.
+  - n-ary, negative: « not all equal » keeps the pair complementary; « all different » does not. For `(1 1 2)`, « all
+    equal » and « all different » are both false (script). The author's gate table makes each n-word the negation of
+    its partner (VOC-2026-11-12-018, `questions.md:7826-7848`). Extending this to the comparators is an interpretation.
+    The card's note already proposes it: « `(nequal a b c)` is « not all equal », its negation; « all different » would
+    be another word if needed » (`questions.md:8421`).
+- **Deposit and ascent (steps 4 and 5):**
+  - Dyadic comparators on ω values sit in layer 3, and their n-ary forms in layer 2.
+  - A type-declared relation sits in layer 1, where the type is set.
+  - B's forms sit in layer 1: envelopes and macros are « une macro de couche 1 » (`C5/UniversalSExpressions.lean:184`).
+  - Ascent on the resources axis: a dyadic comparator becomes layer 2's n-ary form by folding along the chain, and nothing
+    is captured.
+- **Prevalence (step 6):**
+  - No postulate or axiom is contradicted by A or B.
+  - C's identity level contradicts chapter 4's choice (`C4/MemoryModels.lean:198-199`), so it is out.
+  - « All different » as the meaning of `nequal` contradicts the negation pairing, so it is out for that word. It stays
+    available as another word.
+  - A and B decide different relations. B reuses a mechanism that exists; A adds a relation per type, with a proof
+    obligation. Parameterising favours B. The author's words « Les comparateurs de valeurs, formes, etc. »
+    (VOC-2026-11-14-006, `questions.md:8184`) match B to the letter for « formes ». « etc. » leaves A possible.
+- **Evidence status (step 7):** definitions and argued assertions. The counterexample to complementarity is a tested
+  property (exhaustive on small cases). CLHS is the text of a standard.
+- **Outcome (step 8):** **Narrowed.** Parts settled at step 6:
+  - There is no identity comparator.
+  - `equal` decides structural equality of two values of one type, which is the relation of replay's comparison.
+  - Chapter 4's other four relations are not comparators.
+  - Any comparator's relation must be a proven equivalence.
+  - The n-ary positive form is « all related ».
+  - Each negated form is the negation of its positive form: `nequal` is « not all equal ».
+
+  Residual question for the author: **what does the second comparator decide?**
+  - (a) Equality of normalised forms (α-equivalence of definitions, types and patterns), the way definitions are already
+    identified.
+  - (b) An equivalence that each type declares, proved reflexive, symmetric and transitive. `1` against `1.0` then needs a
+    declared coercion.
+  - (c) Both, as two comparators.
+- **Against #352:** #352 fixes that the chapter's comparisons « portent sur des objets différents »
+  (`C4/UnderlyingProcessCalculus.lean:637`). The comparator's relation is the first of them. `research.md:2748` asked that
+  `equiv` name the relation it decides and its layer; this section does that.
+
+#### Q-FRM-204 — How capabilities are given back in a strictly linear layer 1
+
+- **Kind:** mechanism. Split card. Part taken: how capabilities and the memory behind them are given back. Left to the
+  author: the words `slice` and `free`, and whether release is written with a word or by the scope of the arena.
+- **Property (step 1):**
+  - On every successful path, each write capability is consumed exactly once.
+  - An arena's memory is reclaimed in O(1), without a garbage collector or reference counting.
+  - Nothing is accessed after it is reclaimed.
+  - Each segment has one write authority (H1).
+
+  Layer 1: « tu touche à la mémoire c'est couche 1 » (VOC-2026-11-14-007, `questions.md:8442`). Axis: resources.
+- **Candidates (step 2):**
+  - A, explicit release (`questions.md:8461-8463`). Austral, whose specification is read as the documentation of an
+    implementation: « A linear type is a type whose values can only be used once. » and « It cannot be used zero times. »
+    Also: « The compiler will complain that `x` is being silently discarded. » (Austral specification, Rationale, Linear
+    Types; read on 2027-01-01.)
+  - B, release at the end of the block (`questions.md:8465-8467`). Austral describes the affine alternative: « at the end
+    of a block, the compiler will look around for unconsumed affine values, and insert calls to their destructors. »
+    (Austral specification, Rationale, Linear Types, Affine Types). The Rust quotation of the card was not re-checked.
+  - C, whole arenas (`questions.md:8469-8471`). Regions: Tofte and Talpin, Information and Computation 132(2):109-176,
+    1997, DOI 10.1006/inco.1996.2613. Metadata checked; the publisher refused the text (HTTP 403). Their construct is
+    described by Fluet and Morrisett, JFP 2006, p. 486 (checked in the PDF): « Regions are introduced and eliminated with a
+    lexically-scoped construct: letregion ρ in e and thus have last-in-first-out (LIFO) lifetimes … after evaluating e to
+    a value, all of the data allocated within the region are reclaimed … The operations for memory management (create
+    region, reclaim region, and allocate object in region) can be implemented in constant time ». The Zig quotation of
+    the card was not re-checked.
+  - Added from the literature: linear capabilities over regions.
+    - Crary, Walker and Morrisett, POPL 1999, DOI 10.1145/292540.292564. Abstract read through OpenAlex: « The central
+      novelty is the use of static capabilities to specify the permissibility of various operations, such as memory
+      access and deallocation. In order to ensure capabilities are relinquished properly, the type system tracks aliasing
+      information using a form of bounded quantification. »
+    - Walker and Watkins, ICFP 2001, DOI 10.1145/507635.507658. Abstract: « we draw upon the literature on linear type
+      systems to help control access to and deallocation of regions ».
+    - Fluet, Morrisett and Ahmed, ESOP 2006, DOI 10.1007/11693024_2, metadata only.
+    - Walker, « Substructural Type Systems », ATTAPL, DOI 10.7551/mitpress/1104.003.0003: Crossref metadata only, pages
+      3-44. The text was not read.
+- **Hypotheses (step 3):**
+  - A. Each capability is consumed by an explicit use: cut, transferred, rejoined or released. {sc}[Slice] already
+    consumes what it cuts: « Les grades des liaisons x et y sont 1 : la capacité reçue est consommée, non copiée »
+    (`C3/TypingRules.lean:1250`). No weakening is needed.
+  - B. The end of a block consumes what is left. That is weakening written into the surface, which Austral names as the
+    affine discipline.
+  - C. The arena is released whole when its scope ends. The specification says so three times:
+    - « la libération à la sortie de portée » (`C3/TypingRules.lean:1225`);
+    - « La libération des ressources, le calcul terminé, est la restitution de l'arène et jamais un ramasse-miettes »
+      (`C4/SystemScale.lean:669-670`);
+    - level 6 of the memory table, « Arènes linéaires contiguës », L1, O(1) (`C4/MemoryModels.lean:179-183`).
+
+    In a strictly linear layer, the end of a scope cannot drop capabilities that are still held. Releasing the arena must
+    therefore require that every capability cut from it has been consumed or rejoined, as deallocation requires the
+    capability in the capability calculus (argued from Crary et al.). C alone says nothing about capabilities.
+  - Failure. The specification already gives abandonment to layer 2: « La défaillance peut survenir à tout moment avant
+    la fin du corps, et elle ne rend pas l'arène : le grade affine de la couche 2 autorise l'abandon de ce que le corps
+    détenait. » (`C4/OperationalSemantics.lean:250-252`; also `C3/TypingRules.lean:1529-1530`). Strict linearity
+    therefore concerns the successful path. Failure descends to layer 2 by the recourse reading.
+- **Deposit and ascent (steps 4 and 5):**
+  - A sits in layer 1.
+  - B needs weakening, which layer 1 refuses. It sits in layer 2, where scoped regions already live (memory level 3, L2
+    and L3, `C4/MemoryModels.lean:164-168`).
+  - C's physical release sits in layer 1 for contiguous linear arenas.
+  - Ascent on the resources axis: going up to layer 2 forgets the duty to consume (weakening is admitted there), and
+    nothing is captured. The inclusion holds.
+- **Prevalence (step 6):**
+  - B is out for layer 1 at step 4.
+  - A and C are not rivals. A governs capabilities, the logical side. C governs memory, the physical side. Both are what
+    the text already states.
+  - Reference counting is excluded: the memory table has no garbage collector or reference counting (`C4/MemoryModels.lean:150-188`),
+    and CALC-23 is excluded.
+  - C's « Against » (a region kept long holds its whole arena) is a visible cost under P3. It is a consequence, not a
+    conflict.
+- **Evidence status (step 7):**
+  - {sc}[Slice] is a kernel rule. Its name is provisional (T-68).
+  - The elimination of the arena is not given: « Ce document ne la donne donc pas ici » (`C3/TypingRules.lean:1228`).
+    H1 depends on it, so H1 is open.
+  - The linear region calculi are literature results whose hypotheses are not matched: they are not K7PL's graded kernel.
+  - These three points are obligations.
+- **Outcome (step 8):** **Settled**, at steps 4 and 6.
+  - Capabilities are given back explicitly, by linear consumption (A's mechanism).
+  - Memory is reclaimed by releasing the arena whole at the end of its scope (C's mechanism).
+  - Releasing an arena requires that every capability cut from it has been consumed or rejoined.
+  - There is no physical release region by region.
+  - B is out for layer 1.
+
+  Under this mechanism, a `free` on a capability gives up a right. It returns no memory before the arena is released.
+  Obligations that stay with chapters 3 and 4, and so are the author's:
+  - the rule that eliminates the arena;
+  - whether a capability comes back by rejoining its slices or by consumption;
+  - H1.
+
+  Words left to the author: `slice` and `free`.
+- **Against #352:** #352 writes « L'élimination de l'arène devrait fournir la capacité initiale » (`C3/TypingRules.lean:1199-1224`)
+  and leaves the rejoining open: « La préservation des droits au découpage puis à la réunion des régions reste ouverte. »
+  (`C4/MemoryModels.lean:116`). It adds one hypothesis: « La récupération d'une arène exige notamment de justifier le sort
+  des références en transit. » (`C4/ActorScale.lean:127-128`). References in transit are capabilities not yet consumed.
+  The release condition above covers them, but their treatment stays an obligation.
+
+#### Q-FRM-205 — Where a grade lives: on the binding, or in the type
+
+- **Kind:** mechanism (placement). Split card. Part taken: where each grade component lives. Left to the author:
+  `:budget`, `:use`, `:level`, and how `box` is written.
+- **Property (step 1):**
+  - Each grade component (usage, monotony, level, budget) is attached where the axiom places it.
+  - The elision rules hold: unwritten components take neutral values, and the budget is always written when a binding
+    allocates (`C1/GerminalAxiomatics.lean:222-238`).
+  - A value that crosses a boundary (a message, a structure) keeps its grade.
+
+  Layers: all three, each with its own grade domain. Axes: resources (usage, budget) and effects (level against
+  integrity).
+- **Candidates (step 2):**
+  - A: on the binding (`questions.md:8490-8492`). Quantitative type theory: Atkey, LICS 2018, DOI
+    10.1145/3209108.3209189, checked in the PDF.
+    - PDF p. 3, §2.1.2: « Precontexts contain usage annotations, ρ, on each of the constituent variables. »
+    - PDF p. 2, §1: « the general idea of marking variable bindings rather than their types was originally called
+      “discharged assumptions” by Terui [33] ».
+    - Also checked, metadata only: McBride 2016, DOI 10.1007/978-3-319-30936-1_12; Petricek, Orchard and Mycroft, ICFP
+      2014, DOI 10.1145/2628136.2628160.
+  - B: in the type, as a graded modality (`questions.md:8494-8496`). Granule: Orchard, Liepelt and Eades, PACMPL 3
+    (ICFP) 2019, DOI 10.1145/3341714.
+    - Abstract read through OpenAlex: « Here, we propose the umbrella notion of graded modal types, encompassing coeffect
+      types and dual notions of type-based effect reasoning via graded monads. »
+    - The promotion and unboxing quotations are those of the earlier dossier (`questions.md:5742`, `:5795`). They were
+      not re-checked: the full text could not be downloaded.
+  - C: the binding for cost, the type for the level (`questions.md:8498-8500`).
+- **Hypotheses (step 3):** what the axiom states.
+  - « _le contexte gradué_, où la modalité de chaque liaison est portée par son grade » (`C1/GerminalAxiomatics.lean:151`).
+  - « une composante de grade étant un coeffet et se projetant donc sur Δ » (`:205-206`).
+  - « 𝒢 gradue la première, ℰ la seconde » (`:527-528`): the first is the modality on the context, the second the one
+    on the computation.
+  - Layer 1: Δ_lin ⊢ with 𝒢 = 𝒢_budget (`:777`).
+  - « la composante de niveau du grade est la modalité de classification » (`C1/Postulates.lean:214-215`).
+  - « La confidentialité contraint ce qu'une flèche peut lire et vit du côté du contexte, l'intégrité contraint ce
+    qu'elle peut écrire et vit du côté des effets » (`C3/OpenStructuresEffectsAndMetatheory.lean:122-123`).
+  - The grammar already has `!_r V` (`C3/TypeGrammar.lean:40`). `box` and `unbox` are recorded (VOC-2026-11-03-021 and
+    -022).
+
+  What follows for B and C (argued):
+  - B, as the only place, makes a binding's grade a property of its type. Eliminating `!_r` puts the grade back on a
+    binding, so B reduces to A plus internalisation.
+  - C puts the classification modality in the type, against the placement the axiom gives the level.
+- **Deposit and ascent (steps 4 and 5):** Δ exists in all three layers. Going up from Lin to Aff to Unr on a binding
+  only forgets a constraint, on the resources axis. Internalisation with `!_r` exists in all three layers.
+- **Prevalence (step 6):**
+  - C, for the level, contradicts the axiom, whose texts are quoted above. So does B as the home of a binding's grades.
+    Either would need a revision of the axiomatics, which is the author's.
+  - A conforms to the axiom.
+  - B survives as what already exists: `!_r`, the internalisation of a grade, for every component and not for the level
+    alone.
+- **Evidence status (step 7):** the axiom's text is a definition. The QTT placement is a literature result whose central
+  hypothesis (annotations on the variables of the context) is matched. K7PL's grade, though, is a product of four
+  components and not a single semiring. That hypothesis is unmatched and stays an obligation. #352 checks exact-count
+  graded substitution.
+- **Outcome (step 8):** **Settled** for bindings, at step 6 (the axiom).
+  - A grade lives on the binding, every component alike, the level included.
+  - A type carries a grade only as the graded modality `!_r` (`box`/`unbox`), which lets a value travel with its grade.
+
+  Not settled here: where the grade of a session channel lives, in the session type or in Δ. It stays with CALC-17,
+  which is open, as `research.md:2750` asks. **Watch** for that part: the next trigger is the comparison, in Phase 3 of
+  #356, of leftover typing with graded channel sharing. Words left to the author: `:budget`, `:use`, `:level`, `box`.
+- **Against #352:** the same statements stand in #352 (`C1/GerminalAxiomatics.lean:151, 207-208, 225-238, 538-554`).
+  CALC-17 is « open » there.
+
+#### Q-FRM-207 — A foreign interface: a declaration, an actor, or both
+
+- **Kind:** mechanism. Split card. Part taken: whether a foreign interface is a declaration, an actor or both, set
+  against chapters 4 and 5. Left to the author: `defactor`, the names of the contract properties (`:foreign`,
+  `:fails`), how `+unsafe` is written, and whether an actor envelope is generated.
+- **Property (step 1):**
+  - Every foreign boundary is declared and marked `unsafe`, and it is refused without the mark.
+  - Its contract states the values, the effects, and the conditions of return and of failure.
+  - What crosses it has low integrity.
+  - Nondeterministic results are journaled for replay (P4).
+  - A deterministic foreign function adds no new source of interleaving.
+  - The outside world reaches a program as a message to the actor that carries the foreign interoperation.
+
+  Layers: 1, and 2 by the recourse reading.
+  - Layer 1 touches the outside world. Memory level 7, « Interfaçage physique brut (FFI, DMA) », is L1
+    (`C4/MemoryModels.lean:184-188`).
+  - Fibres for asynchronous FFI are confined to layer 1 (`C4/LocalScale.lean:186-188`).
+
+  Axes: effects and concurrency.
+- **Candidates (step 2):**
+  - A (`questions.md:8558-8560`), B (`questions.md:8562-8564`) and C (`questions.md:8566-8568`).
+  - Precedents from implementations, which only date an implementation under the citation rule. Erlang/OTP,
+    Interoperability Tutorial, Overview, read on 2027-01-01:
+    - ports: « The ports provide a byte-oriented interface to an external program. » and « The external program resides
+      in another OS process than the Erlang runtime system. »
+    - NIFs: « NIFs make it possible to provide C implementation of normal Erlang functions » and « A faulty NIFs causes
+      the entire Erlang runtime system to leak memory, hang, crash, or leak sensitive information. »
+
+    Erlang thus offers both a function form and a process form. The Rust quotation of the card was not re-checked.
+- **Hypotheses (step 3):**
+  - A. A declaration that carries `unsafe` and its contract: « La déclaration de cette interface porte un attribut
+    explicite `unsafe` … rejeter une déclaration étrangère qui ne le porte pas » (`C4/SystemScale.lean:46-50`).
+    - A call is an effect of the caller, typed by the contract.
+    - Nondeterministic results are replayed as calls: « substituer, dans l'ordre, les valeurs journalisées aux appels non
+      déterministes d'origine » (`C1/Postulates.lean:227-228`).
+    - A deterministic foreign function adds no interleaving.
+    - Chapter 5's actor, « l'acteur qui porte l'interopérabilité étrangère » (`C5/InPractice.lean:127`), is a separate
+      ordinary actor that calls the declaration.
+  - B. Each foreign call becomes a message exchange with an actor. Every call is then asynchronous, and the actor's
+    interleaving is a layer 2 source, resolved by the journal (« déterministe *modulo le journal* »,
+    `C1/Postulates.lean:166-167`). Its declaration can carry `unsafe`, so there is no conflict with chapter 4 on that
+    point.
+  - C. A, plus an actor generated from A by an envelope. Envelopes are layer 1 macros
+    (`C5/UniversalSExpressions.lean:184-185`), so C adds no mechanism beyond A.
+- **Deposit and ascent (steps 4 and 5):**
+  - Foreign code is not proved total. It therefore enters no termination door and descends to layer 2 as an effect or a
+    process (`C1/GerminalAxiomatics.lean:866-867`). When it touches memory or a foreign stack, it sits in layer 1.
+  - Ascent on the effects axis, where the inclusion is inverted (`C1/ReadingGuide.lean:178-183`): a foreign call never
+    reaches layer 3. Drawing purity out of an `unsafe` contract would be a retraction, which step 5 forbids. A checksum
+    written in C therefore stays an effect, whose contract says it has no other effect (argued).
+- **Prevalence (step 6):**
+  - Neither A nor B contradicts a postulate.
+  - P4 itself states a preference: « Une source retirée par construction vaut mieux qu'une source consignée »
+    (`C1/Postulates.lean:187`). B adds a journaled interleaving for every foreign function, deterministic ones included,
+    where A adds none. B loses on that preference.
+  - A matches P4's wording of replay as calls.
+  - Under parameterisation, C is A.
+  - Chapter 5's sentence holds with A plus a separate actor.
+- **Evidence status (step 7):** requirements of the specification, plus argued assertions. The Erlang facts are facts of
+  an implementation.
+- **Outcome (step 8):** **Settled**, at step 6.
+  - A foreign interface is a declaration, marked `unsafe`, with its contract in it.
+  - The actor that carries the foreign interoperation is a separate actor that calls the declaration.
+
+  Whether that actor is written by hand or generated by an envelope is a question of form, left to the author.
+- **Against #352:** the same passages stand (`C4/SystemScale.lean:46`, `76-80`; `C5/InPractice.lean:144`). #352 has no
+  calculus on this (`research.md:2752`). Annex A keeps `ERR-FFI-001` for a descriptor leak « à travers la passerelle
+  FFI » (`AnnexA.lean:49`).
+
+#### Q-FRM-208 — How a source is simulated: in the declaration, in a compilation profile, or both
+
+- **Kind:** mechanism. Split card. Part taken: where the origin of a source is bound, and so how it is simulated. Left
+  to the author: `:source`, how origins are named, and how a profile is written.
+- **Property (step 1):** replacing the origin of a source (a device by a file, a recorded journal or a value) must
+  meet three conditions:
+  - the observers do not change (the space decoupling of publish and subscribe);
+  - the artefact tested is the artefact deployed;
+  - it follows P4, where sources are resources injected into the execution context and journaled, and replay
+    substitutes the logged values.
+
+  Layers: 2, where event sources start programs (`C4/SystemScale.lean:76-80`), and 1, for the outside world. Axis:
+  effects.
+- **Candidates (step 2):**
+  - A (`questions.md:8587-8589`), B (`questions.md:8591-8593`) and C (`questions.md:8595-8597`).
+  - Publish and subscribe: Eugster et al., ACM Computing Surveys 35(2), 2003, DOI 10.1145/857076.857078, p. 116, checked
+    in the PDF: « Space decoupling: The interacting parties do not need to know each other. »
+  - D, added from the literature: the origin is bound at execution by a handler. Plotkin and Pretnar, LMCS 9(4:23), 2013,
+    DOI 10.2168/LMCS-9(4:23)2013, §3.6, PDF p. 18, checked: « A similar redirection p < in reads the file in and passes
+    its contents to the process p. This redirection can be represented using a handler that now replaces the standard
+    input with a given file in all read operations. »
+- **Hypotheses (step 3):**
+  - A. The origin is in the text, so simulating edits the text. That yields another definition, since definitions are
+    identified by the hash of their normalised tree (VOC-2026-10-29-013), and another binary, since instances are named
+    by hash (`C6/CompilationProcess.lean:164-166`). The artefact tested is not the one deployed (argued).
+  - B. The text is unchanged but the binary changes with the compilation profile. It has the same defect for the
+    artefact, and the origin is fixed before execution.
+  - D. The text and the binary are unchanged. The execution profile binds each source to an origin when the program
+    starts. It rests on what P4 already says:
+    - « Les sources de non-déterminisme pertinentes … sont des ressources injectées dans le contexte d'exécution et
+      doivent être journalisées lorsqu'elles conditionnent le rejeu » (`C1/Postulates.lean:169-172`);
+    - replay substitutes logged values for the calls (`:227-228`);
+    - the profile Π includes « les hypothèses sur les sources de non-déterminisme » (`C4/MemoryModels.lean:213-214`);
+    - the deployment profile states the hypotheses of progress (`C4/SystemScale.lean:237-238`).
+
+    Simulating from a recorded journal is then the replay that P4 already requires (argued).
+  - C is A plus an override. If the override is made at execution, C is D plus a default origin written in the text.
+- **Deposit and ascent (steps 4 and 5):** all of them sit in layer 2. Ascent on the effects axis: with D, the program's
+  effect signature is unchanged and the profile interprets it, so nothing is purified.
+- **Prevalence (step 6):**
+  - No postulate is contradicted outright.
+  - P4 places sources as injected into the execution context. A and B fix the origin inside the artefact. D matches P4
+    and reuses the replay substitution. D wins on the first criterion (transcribed from P4) and on the third (it
+    parameterises). A and B lose.
+  - C survives only as « a default in the text, overridden at execution ».
+- **Evidence status (step 7):** argued from P4. The handler is a literature result whose hypotheses are not matched: no
+  construct of K7PL is yet given as the handler of a source. That stays an obligation.
+- **Outcome (step 8):** **Narrowed.** Settled at step 6: the origin of a source is bound at execution, by the execution
+  profile (D), and not by the text (A) or by compilation (B).
+
+  Residual question for the author:
+  - (a) The execution profile binds every source, and a source it leaves unbound is refused when the program starts.
+  - (b) A declaration may name a default origin, which the execution profile can override.
+
+  What a source may deliver to the program (its environment contract) comes from the comparison in Phase 3 of #356 of
+  mailbox drainage with journal handoff (`research.md:2753`).
+- **Against #352:** #352 keeps P4 unchanged at these lines (`C1/Postulates.lean:170-171, 187, 227`). It also writes
+  « Les envois externes restent hors du rejeu » (`C4/ActorScale.lean:117`). Outputs to the world therefore raise the same
+  binding problem as sources.
+
+#### Q-FRM-209 — Where supervision policy lives: on the daemon, in a supervisor, or both
+
+- **Kind:** mechanism. Split card. Part taken: where the restart value, the group strategy and the restart limit live.
+  Left to the author: `defactor`, `:kind daemon`, `:restart`, `:at-most`, and the names of the restart values.
+- **Property (step 1):**
+  - After a failure, the entity that restarts an actor is still alive.
+  - The restart value of each daemon has one place, and so do the group relation and the restart limit.
+  - The restarted actor rebuilds its state from the journal: « un acteur redémarre à son dernier état connu »
+    (`questions.md:8605`, quoting chapter 5).
+
+  Layer 1: the effects of layer 1 are « Tous, supervisés » (`C1/GerminalAxiomatics.lean:912-913`), and « la supervision
+  du chapitre 4 en devient la politique » (`C3/TypingRules.lean:1530`). Axes: concurrency, and effects for failure.
+- **Candidates (step 2):**
+  - A (`questions.md:8622-8624`), B (`questions.md:8626-8628`) and C (`questions.md:8630-8632`).
+  - Erlang/OTP, System Documentation, Supervisor Behaviour, read on 2027-01-01. This is the documentation of an
+    implementation. Armstrong's 2003 thesis was checked only for its metadata.
+    - « The basic idea of a supervisor is that it is to keep its child processes alive by restarting them when
+      necessary. »
+    - « The restart strategy is specified by the `strategy` key in the supervisor flags map »
+    - « `restart` defines when a terminated child process is to be restarted. » (child specification)
+    - « A `permanent` child process is always restarted. »
+    - « The supervisors have a built-in mechanism to limit the number of restarts which can occur in a given time
+      interval. » and « This is specified by the two keys `intensity` and `period` in the supervisor flags map »
+    - « If more than `MaxR` number of restarts occur in the last `MaxT` seconds, » … « the supervisor terminates all the
+      child processes and then itself. »
+- **Hypotheses (step 3):**
+  - Execution. A failed actor runs nothing. The author's definition reads « self-healing (auto recovery on its own
+    failure, eg. for the main orchestrator) » (VOC-2026-11-04-006, `questions.md:6432`). Recovery must therefore be
+    carried out by an entity still alive, such as the runtime or the actor that summoned the daemon, applying the policy
+    the daemon declares (argued). In OTP too, the restart value is per child. B's « Against », that a daemon no longer
+    heals itself, then falls away.
+  - Group strategy. It is a relation among several actors, so it needs an entity that holds the group: the actor that
+    summons them. The orchestrator « supervise une constellation d'acteurs » (`C4/Introduction.lean:58-59`). Its state
+    is « composé des états de tous les acteurs qu'il supervise » (`C4/SystemScale.lean:24-25`). A has nowhere to write
+    this.
+  - Limit. OTP places it on each supervisor, with escalation upwards. A limit on each daemon is a different mechanism: it
+    bounds one actor and then escalates to the actor that holds it. Which one K7PL needs depends on its fault model,
+    which is not yet defined: « Les hypothèses de progrès requises doivent être explicitées dans le profil de
+    déploiement » (`C4/SystemScale.lean:237-238`).
+- **Deposit and ascent (steps 4 and 5):** everything sits in layer 1. A supervisor distinct from the orchestrator is an
+  actor that summons and does nothing else, so it is no new mechanism. The inclusion inverts on the concurrency axis
+  (`C1/ReadingGuide.lean:178-183`), and supervision exists only in layer 1, so there is nothing to carry up.
+- **Prevalence (step 6):**
+  - No postulate is contradicted.
+  - A fails on a hypothesis left unmatched: the group relation has no place.
+  - B and C agree that the strategy belongs to the actor that holds the group.
+  - They differ in where each daemon's restart value is written: in the holder's list, as OTP child specifications are,
+    or on the daemon. It is the same datum for each child. The author's word makes self-healing a property of the daemon,
+    so the value goes with the daemon, as C places it.
+  - Where the limit goes is a hypothesis that no source matches yet.
+- **Evidence status (step 7):** documentation of an implementation, whose hypotheses are not matched to K7PL's fault
+  model, plus argued assertions. The limit stays an obligation.
+- **Outcome (step 8):** **Settled in part**, at step 6: C's division.
+  - The restart value goes on the daemon.
+  - The strategy goes on the actor that summons it.
+  - That actor, or the runtime, carries out the restart.
+
+  **Watch** for the limit (on each daemon, on each holder with escalation, or both): « à surveiller dans la
+  littérature ». Next trigger: K7PL's fault model (CALC-18; Phase 3 of #356 on failure and persistence).
+- **Against #352:** #352 cites OTP and states: « Le postulat P4 exige cette reconstruction à partir du journal, sous les
+  hypothèses du profil. Le choix des notifications, de la stratégie et du seuil de reprise reste à relier au modèle de
+  panne de K7PL. » It adds: « Le profil à deux clauses exclut les liens, moniteurs, arbres, stratégies et seuils de
+  supervision. » (`C4/ActorScale.lean:109-116`). CALC-18 is « excluded for the two-clause profile ». The position above
+  lies outside that profile and asks nothing of it.
+
+#### Q-FRM-210 — n-ary `imply`/`nimply` (right fold or chain), `xor`/`xnor` (parity or exactly one), and `yes`/`not`
+
+- **Kind:** mechanism, taken whole.
+- **Property (step 1):** each n-ary logic word of layer 2 must satisfy three conditions:
+  - (i) with two operands (one for `yes` and `not`) it gives the author's truth table;
+  - (ii) each n-word stays the negation of its partner at every arity (table VOC-2026-11-12-018,
+    `questions.md:7830-7848`, where NOR, NAND, XNOR, NIMPLY and NOT negate OR, AND, XOR, IMPLY and YES);
+  - (iii) it returns one truth value.
+
+  Layer 2, and dyadic cases in layer 3. Axis: none is engaged. The operands are truth values, scalars copied freely at
+  grade ω (`C1/GerminalAxiomatics.lean:152-153`), so no structural rule is engaged. The report records that.
+- **Candidates (step 2):**
+  - Part 1.
+    - A, the right fold (`questions.md:8683`).
+    - B, the chain (`questions.md:8685`). Precedent in a standard: « The value of <= is true if the numbers are in
+      monotonically nondecreasing order; otherwise it is false. » (CLHS, Function =, /=, <, >, <=, >=). On F < T,
+      `(imply a b)` is a ≤ b, so B is `<=` with n operands on truth values.
+    - The left fold, as a control.
+    - The Heyting identity a→(b→c) ≅ (a∧b)→c is not checked here in a primary source. Only the Boolean case is needed by
+      a two-valued table, and that case is checked exhaustively below.
+    - Horn, JSL 16(1), 1951, DOI 10.2307/2268661: metadata only.
+  - Part 2.
+    - A, parity (`questions.md:8689-8691`).
+    - B, « exactly one » (`questions.md:8693-8695`; the Raku quotation was not re-checked).
+    - `xor` as addition in Z/2, which is associative and commutative: an elementary fact, whose primary source was not
+      checked. It is checked below.
+  - Part 3.
+    - A, one operand (`questions.md:8699`).
+    - B, `not` = `nor` and `yes` = `and` (`questions.md:8701`).
+    - Added: B1, `yes` = `and` and `not` = `nand`.
+    - Added: B2, `yes` = `or` and `not` = `nor`.
+    - Added: B3, pointwise (one result per operand).
+- **Hypotheses (step 3):** checked by script, every row, two to five operands.
+  - Right fold of `imply` = `(imply (and a1 … a(n-1)) an)`: true for n = 2 to 5. It does not change when the hypotheses
+    are permuted: true. The negated right fold equals `(and a b (not c))`: true.
+  - The chain equals the right fold only for n = 2. For three operands they differ at (T,F,T), (T,F,F) and (F,T,F). The
+    left fold also differs from n = 3.
+  - `xor`: the right fold and the left fold both equal parity, for n = 2 to 5. « Exactly one » differs from parity from
+    n = 3, at (T,T,T).
+  - `xnor`: the fold of binary `xnor` equals the negation of parity only for even n. For odd n it equals parity, and
+    `xnor(a, xnor(b, c)) = xor(a, b, c)`: true. So the n-ary `xnor` must be defined as the negation of `xor`.
+  - `nand`: the fold of binary `nand` differs from `not (and …)` from n = 3. So the n-ary negations (`nand`, `nor`,
+    `xnor`, `nimply`) are defined as negations of the n-ary positive word, not as folds of their binary forms.
+  - Part 3, B: `nor` is not the negation of `and` for any n ≥ 2. For example, at (T,F), `nor` is F and `nand` is T.
+  - B3 returns several values, which breaks (iii).
+- **Deposit and ascent (steps 4 and 5):** all candidates are total Boolean functions. The n-ary forms sit in layer 2
+  and the dyadic cases in layer 3. The ascent is trivial, since no effect is captured.
+- **Prevalence (step 6):** no postulate or axiom is engaged. The constraints are the author's:
+  - n-ary forms (VOC-2026-11-14-009);
+  - the negation pairing (VOC-2026-11-12-018);
+  - parity, chosen in Q-FRM-106 B, over « exactly one » (VOC-2026-11-14-006, `questions.md:8179-8186`). The card for
+    « exactly one » read: « `(xor a b c)` is no longer `(xor a (xor b c))`: the n-ary word and the table part ways »
+    (`questions.md:8176`).
+
+  Part 1.
+  - A is demonstrated equal to `(imply (and hyps) concl)`. It reuses the n-ary `and`, so it adds nothing.
+  - A is a nesting of the table's `imply`, as the n-ary `and`, `or` and `xor` are nestings of theirs. That principle is
+    an interpretation of the Q-FRM-106 choice.
+  - A has a single failure row, which gives the author's LSP its success condition in one line (« Un LSP devrait
+    indiquer au développeur les conditions de succes des opérateurs », `questions.md:8184`).
+  - B is not a nesting of `imply`. It is an order comparison on truth values, a reading that no other logic word uses.
+
+  Part 2.
+  - Parity is what every nesting gives: demonstrated by associativity and checked exhaustively.
+  - « Exactly one » is no nesting, and the author's earlier choice was parity.
+
+  Part 3.
+  - B is out: it breaks the negation pairing from two operands on.
+  - A, B1 and B2 survive. A holds if « tous » reads the eight operators of two operands, which is the card's reading.
+    B1 and B2 hold if it reads all ten, which is the record's reading: « in layer 2 all ten logical operators are n-ary »
+    (`questions.md:8315`).
+  - B1 and B2 make `yes` and `not` synonyms of existing pairs. Parameterising disfavours that, but a preference cannot
+    overrule the author's reading of the author's own statement.
+- **Evidence status (step 7):** proved property (elementary proof by associativity and induction on folds; argued, not
+  mechanised). Tested property (exhaustive truth tables for n ≤ 5). The Heyting identity is not checked in a primary
+  source and is not used.
+- **Outcome (step 8):**
+  - Part 1: **Settled**, A, the right fold, at step 6. `(imply a b c)` is `(imply (and a b) c)`, and `(nimply a b c)` is
+    its negation, `(and a b (not c))`.
+  - Part 2: **Settled**, A, parity, at step 6. `(xnor …)` is the negation of `(xor …)`: true when an even number of
+    operands are true.
+  - Consequence for every arity: `nand`, `nor`, `xnor` and `nimply` are the negations of the n-ary positive words, not
+    folds of their binary forms.
+  - Part 3: **Narrowed.** Card B is excluded, because it breaks `not` = ¬`yes` from two operands on. Residual question
+    for the author:
+    - (a) `yes` and `not` keep one operand, and « tous sont n-air » covers the eight operators of two operands.
+    - (b) `yes` is « all true » (as `and`) and `not` is « not all true » (as `nand`).
+    - (c) `yes` is « at least one true » (as `or`) and `not` is « none true » (as `nor`).
+- **Against #352:** #352 brings nothing on this card (`research.md:2858-2860`).
+
+---
+
+### Summary
+
+| ID | outcome | option or position | deciding step | residual question |
+|---|---|---|---|---|
+| Q-FRM-201 | Settled | The kind is declared by a property of `def`; an envelope may fill it (C's mechanism, B as its envelope); A out | 6 (A contradicts chapter 5's rule, `C5/UniversalSExpressions.lean:221-222`) | — (words `deftype`, `:kind` to the author) |
+| Q-FRM-202 | Settled | Kernel keeps Gen and Inst, produced by elaboration and erased at Phase 8; a hole of no family is an unbounded type variable, instantiated by unification; usage on bindings (P2); C is the author's; D out | 6 (C loses to what is argued on ∀; D contradicts P2) | — (word `any` or an « all types » family to the author; `spec/` obligation: refusal of an unconstrained hole) |
+| Q-FRM-203 | Narrowed | No identity comparator; `equal` = structural equality of one type (replay's relation); chapter 4's other four relations are not comparators; proven equivalences only; `nequal` = « not all equal » | 6 | What does `equiv` decide: (a) normalised forms; (b) an equivalence each type declares and proves; (c) both |
+| Q-FRM-204 | Settled | Capabilities consumed explicitly (A); memory reclaimed by releasing the arena whole (C), once every capability cut from it is consumed or rejoined; B out for layer 1 | 4 (B needs weakening), 6 | — (arena elimination, rejoining and H1 stay `spec/` obligations; words `slice`, `free` to the author) |
+| Q-FRM-205 | Settled (bindings), Watch (channels) | Every grade component lives on the binding (A); a type carries a grade only as `!_r` (`box`/`unbox`); B or C as places would revise the axiom (the author's) | 6 (axiom) | — ; channels: CALC-17, trigger Phase 3 of #356 |
+| Q-FRM-207 | Settled | A foreign interface is a declaration (`unsafe` plus contract); the actor carrying the interoperation is a separate actor that calls it; B loses on P4's stated preference; C = A | 6 | — (whether the actor is generated by an envelope: form, to the author) |
+| Q-FRM-208 | Narrowed | Origin bound at execution by the execution profile (D, from P4 and handlers); A and B out | 6 | (a) the profile binds every source and an unbound source is refused; (b) the declaration names a default that the profile overrides |
+| Q-FRM-209 | Settled in part, Watch | Restart value on the daemon; strategy on the actor that summons it; restart carried out by that actor or the runtime (C's division) | 6 | Restart limit: Watch, trigger K7PL's fault model (CALC-18, Phase 3 of #356) |
+| Q-FRM-210 | Settled (parts 1, 2), Narrowed (part 3) | Right fold for `imply`; `nimply` its negation; parity for `xor`; `xnor` = ¬`xor`; every n-ary negation is the negation of the positive word | 6 | `yes`/`not`: (a) one operand; (b) all true / not all true; (c) at least one / none |
+
+### Sources: what was checked, and how
+
+Checked against the text:
+
+- Atkey 2018, PDF pp. 2-3.
+- Fluet and Morrisett 2006, pp. 486-487, in the PDF.
+- Eugster et al. 2003, p. 116, in the PDF.
+- Plotkin and Pretnar 2013, abstract and §3.6, PDF p. 18.
+- Common Lisp HyperSpec: DEFTYPE, and `=`, `/=`, `<=`.
+- Austral specification: Rationale, Linear Types.
+- Erlang/OTP: Supervisor Behaviour, and the Interoperability Tutorial Overview.
+
+Checked by abstract through OpenAlex:
+
+- Crary, Walker and Morrisett 1999;
+- Walker and Watkins 2001;
+- Mazurak, Zhao and Zdancewic 2010;
+- Orchard, Liepelt and Eades 2019.
+
+Checked by metadata only, text not read:
+
+- Tofte and Talpin 1997 (the publisher refused the text, HTTP 403);
+- Fluet, Morrisett and Ahmed 2006;
+- Walker, ATTAPL chapter (Crossref, pp. 3-44);
+- McBride 2016;
+- Petricek, Orchard and Mycroft 2014;
+- Harper, Mitchell and Moggi 1990;
+- Horn 1951;
+- Pierce and Sangiorgi 2000;
+- Armstrong 2003.
+
+Not checked:
+
+- The Granule full text. Downloads failed, and a retry with a different client header was refused by this session's
+  permission system. The promotion and unboxing quotations come from the earlier dossier.
+- Girard et al. 1989 and Reynolds 1983, cited only through #352.
+- The Rust, Zig and Raku quotations, as given by the cards.
+- A primary source for the Heyting exportation law and for Z/2 associativity. The Boolean cases used are checked by the
+  script and by elementary proof.
+
+### The truth-table script
+
+The script the report cites, as it was run on 2027-01-01 (`python3 -I truth.py`). It checks the Boolean cases
+only; it is a check of the truth tables, not a proof about K7PL.
+
+```python
+# Exhaustive Boolean checks for Q-FRM-210 and the n-ary negations of Q-FRM-203.
+from itertools import product, permutations
+from functools import reduce
+imp = lambda a, b: (not a) or b
+xor2 = lambda a, b: a != b
+xnor2 = lambda a, b: a == b
+nand2 = lambda a, b: not (a and b)
+def rfold(op, xs): return reduce(lambda acc, x: op(x, acc), reversed(xs[:-1]), xs[-1])
+def lfold(op, xs): return reduce(op, xs[1:], xs[0])
+res = {}
+for n in (2, 3, 4, 5):
+    rows = list(product([True, False], repeat=n))
+    # imply: right fold equals (and hyps) -> last
+    res[f'rfold_imply_eq_and_hyps_n{n}'] = all(rfold(imp, list(r)) == imp(all(r[:-1]), r[-1]) for r in rows)
+    # right fold invariant under permutation of hypotheses
+    res[f'rfold_imply_perm_hyps_n{n}'] = all(rfold(imp, list(p) + [r[-1]]) == rfold(imp, list(r)) for r in rows for p in permutations(r[:-1]))
+    chain = lambda r: all(imp(r[i], r[i+1]) for i in range(len(r)-1))
+    res[f'chain_eq_rfold_n{n}'] = all(chain(r) == rfold(imp, list(r)) for r in rows)
+    res[f'lfold_eq_rfold_n{n}'] = all(lfold(imp, list(r)) == rfold(imp, list(r)) for r in rows)
+    # each reduces to the binary table at n=2
+    # xor: parity, associativity of nesting
+    par = lambda r: sum(r) % 2 == 1
+    res[f'xor_rfold_eq_parity_n{n}'] = all(rfold(xor2, list(r)) == par(r) for r in rows)
+    res[f'xor_lfold_eq_parity_n{n}'] = all(lfold(xor2, list(r)) == par(r) for r in rows)
+    one = lambda r: sum(r) == 1
+    res[f'exactly_one_eq_parity_n{n}'] = all(one(r) == par(r) for r in rows)
+    res[f'exactly_one_eq_rfold_xor_n{n}'] = all(one(r) == rfold(xor2, list(r)) for r in rows)
+    # xnor nesting vs negation of parity
+    res[f'xnor_rfold_eq_not_parity_n{n}'] = all(rfold(xnor2, list(r)) == (not par(r)) for r in rows)
+    # nand: negation of n-ary and vs fold of binary nand
+    res[f'nand_rfold_eq_not_and_n{n}'] = all(rfold(nand2, list(r)) == (not all(r)) for r in rows)
+    # card Q-FRM-210 part 3 B: not = nor, yes = and; is not the negation of yes?
+    res[f'partB_not_is_neg_yes_n{n}'] = all((not any(r)) == (not all(r)) for r in rows)
+# rows where chain and right fold differ, n=3
+rows3 = list(product([True, False], repeat=3))
+diff = [r for r in rows3 if all(imp(r[i], r[i+1]) for i in range(2)) != rfold(imp, list(r))]
+print('chain vs rfold differ on (a,b,c):', diff)
+print('nimply rfold = a and b and not c:', all((not rfold(imp, list(r))) == (r[0] and r[1] and not r[2]) for r in rows3))
+print('exactly one vs parity differ on:', [r for r in rows3 if (sum(r) == 1) != (sum(r) % 2 == 1)])
+print('xnor(a, xnor(b, c)) == xor(a, b, c):', all(xnor2(a, xnor2(b, c)) == (sum((a, b, c)) % 2 == 1) for a, b, c in rows3))
+for k, v in res.items(): print(k, v)
+# comparators: complementarity of "all equal" and "all different" (Common Lisp = and /=)
+xs = (1, 1, 2)
+alleq = len(set(xs)) == 1; alldiff = len(set(xs)) == len(xs)
+print('(1,1,2): all equal', alleq, '| all different', alldiff, '| complementary', alleq != alldiff)
+```
+
 ## Programme of the dossiers, realigned on 2026-12-30
 
 On 2026-12-30 the author asked to realign the programme of this PR with
