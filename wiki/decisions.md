@@ -866,7 +866,6 @@ contradiction to state, not to resolve in silence.
   dossier 2 and the next dossiers with the work of PR 352 and with
   PR 356 and PR 357:
   - each card of dossier 2 with what PR 352 brings and what waits;
-  - the examples rewritten once PR 356 decides the notation of layer 1;
   - dossier 3 after the phase 3 comparisons of PR 356, dossier 4 with
     its Datalog trade-offs;
   - Q-FRM-104 and Q-FRM-105 moved to dossier 3;

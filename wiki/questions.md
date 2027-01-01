@@ -8642,8 +8642,7 @@ points to the lexicon tab.
 
 - **Dossier 2, unchanged.** Q-FRM-201 to Q-FRM-209 had no answer; their cards are asked again as written above. Checked
   on 2027-01-01: every passage the cards quote from `spec/` is found again on `main` (`4e4a401e`) and at the head of #352
-  (`ee7cc707`), and `spec/` on `main` has not changed since 2026-11-13. The delimiters of the forms stay provisional until
-  #356 settles the notation of layer 1.
+  (`ee7cc707`), and `spec/` on `main` has not changed since 2026-11-13.
 - **Linked questions.** Three cards point to a question of #356 on the same page, and back: Q-FRM-204 to CALC-23 (where
   the static guarantee of reference counting ends), Q-FRM-205 to CALC-17 (graded sessions, and where the grade lives),
   Q-FRM-209 to CALC-18 (links, monitors, strategies and a fault model for actors).

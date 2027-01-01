@@ -2728,10 +2728,9 @@ Observed facts.
   notions of pattern, CSP, restriction and hiding, ambient, authority
   and arena, divergence, rate and duration, choreography and
   orchestration.
-- **PR 356** now carries the notation study, the theory inventory
-  consolidated on 2026-12-30, the phase 3 comparisons and the Datalog
-  study merged from PR 353. Its first objective is to study replacing
-  the braces of layer 1 with parentheses, layer 3 keeping its brackets.
+- **PR 356** now carries the theory inventory consolidated on
+  2026-12-30, the phase 3 comparisons and the Datalog study merged from
+  PR 353.
 - **PR 357** lists the transfers of published guarantees to K7PL.
 - The script that checked the examples of the cards against the nesting
   rule was a transcription kept outside the repository. It was lost with
@@ -2744,7 +2743,7 @@ Observed facts in the first two columns; the third is a proposal.
 
 | Card | What PR 352 and the next PRs bring | Proposal |
 |---|---|---|
-| Q-FRM-201, declaring and naming a type | No calculus bears on the word. The delimiters of the examples depend on the notation study of PR 356 | Answer on the form; delimiters provisional |
+| Q-FRM-201, declaring and naming a type | No calculus bears on the word | Answerable now |
 | Q-FRM-202, typed holes and ∀ | Chapter 3 relates Gen and Inst to System F. Chapter 2 uses parametricity in a proposed non-interference argument. PR 352 checks a graded diagonal example; a graded abstraction theorem stays open | Say in the card that a ∀ kept in the kernel carries that argument, whatever the surface forbids |
 | Q-FRM-203, comparators | Chapter 4 reconciles five equalities: replay, graded Nerode identity, polymorphic behavioural equivalence, session logical relation, bisimilarity. At the proposed observer of layer 3, identity and tag exchange separate. Phase 3 of PR 356 fixes the observers | `equiv` names which relation it decides, and on which layer; the relation is decided apart from the word |
 | Q-FRM-204, arena, `slice`, `free` | Reclamation without GC or reference counting is restored as the aim of chapters 4 and 6. A partitioned fork derives cell exclusivity for one arena. The initial arena and unique write authority (H1), and the rules of `Slice` and `Par`, wait for the kernel. Destinations are compared with Bagrel and Spiwack | Answer the form; its semantics follows the kernel premise |
@@ -2758,11 +2757,6 @@ Observed facts in the first two columns; the third is a proposal.
 
 Proposals.
 
-- **Notation first.** Every example of the dossiers writes layer 1 with
-  `{ }`. If PR 356 moves layer 1 to parentheses, the examples change,
-  not the forms the author chose. The answers to dossier 2 can bear on
-  the forms now, and the examples are rewritten once the notation is
-  decided.
 - **Dossier 3, automata and actors.** PR 352 brings the join-calculus
   (matching cost, coverage), the pattern calculus (selection on tuples,
   three notions of pattern), the actor model (two unary clauses and
@@ -2895,14 +2889,13 @@ Proposals.
 
 Proposals.
 
-1. Answers to dossier 2, on the forms; delimiters provisional.
-2. The notation decision of PR 356; the examples are rewritten.
-3. PR 352 merged; chapter 1's table read again.
-4. Phase 3 of PR 356 on End, sharing and drainage; then dossier 3.
-5. The Datalog trade-offs of PR 356; then dossier 4.
-6. The dossier on macros, phases and DSLs; the dossier on diagnostics,
+1. Answers to dossier 2, on the forms.
+2. PR 352 merged; chapter 1's table read again.
+3. Phase 3 of PR 356 on End, sharing and drainage; then dossier 3.
+4. The Datalog trade-offs of PR 356; then dossier 4.
+5. The dossier on macros, phases and DSLs; the dossier on diagnostics,
    which depends on no other and can move earlier.
-7. The global lot, glyphs and the writing of the specification, as
+6. The global lot, glyphs and the writing of the specification, as
    decided (VOC-2026-10-26-002, VOC-2026-11-03-018,
    VOC-2026-11-14-013).
 
