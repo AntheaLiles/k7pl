@@ -11,8 +11,9 @@ useDefault = true
 # Bibliography. The generic-api-key rule takes "Key: <citation key>" for a credential. Only that
 # rule is relaxed, every other rule still applies to these files:
 # - the bibliography files are ignored;
-# - elsewhere in Lean and Markdown files, letters and hyphens, with at most one number among them,
-#   followed by a year form a citation key (smith-jonesSomeTitle2024a). Keys need no declaration.
+# - in the proofs, "Key: <citation key>" is a citation when the value is made of letters and hyphens,
+#   with at most one number among them, followed by a year (smith-jonesSomeTitle2024a). The whole
+#   match is compared, so "password: <same value>" is still reported.
 # Checked by tools/ci-controller/tests/secret_scan_test.ts.
 [[rules]]
 id = "generic-api-key"
@@ -26,10 +27,11 @@ paths = [
 ]
 
 [[rules.allowlists]]
-description = "Citation keys in Lean and Markdown files"
+description = "Citation keys in the proofs"
 condition = "AND"
-paths = ['''\.(lean|md)$''']
-regexes = ['''^[a-z][A-Za-z-]+([0-9]{1,4}[A-Za-z-]*)?(1[89]|20)[0-9]{2}[a-z]?\.?$''']
+paths = ['''^proofs/.*\.lean$''']
+regexTarget = "match"
+regexes = ['''^[Kk]ey: [a-z][A-Za-z-]+([0-9]{1,4}[A-Za-z-]*)?(1[89]|20)[0-9]{2}[a-z]?[.,]?\s*$''']
 
 [allowlist]
 description = "Archived Org tooling (paths and bibliography keys, no secrets) and one fake test fixture"

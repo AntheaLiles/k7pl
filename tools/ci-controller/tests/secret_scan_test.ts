@@ -24,19 +24,21 @@ Deno.test("the citation keys of the bibliography that carry a year are recognise
   );
   const keys = Object.keys(entries).filter((key) => /^[a-z].*\d{4}$/.test(key));
   assert(keys.length > 0, "no citation key found in wiki/references.json");
-  assertEquals(keys.filter((key) => !pattern.test(key)), []);
+  assertEquals(keys.filter((key) => !pattern.test(`Key: ${key}.`)), []);
 });
 
-Deno.test("a random value, or a key with something after the year, is not a citation key", async () => {
+Deno.test("a random value, or a citation-like value that Key does not introduce, is reported", async () => {
   const pattern = await citationKeyPattern();
   for (
     const value of [
-      "zq8RtV2mLx94KpWn7BcD",
-      "tarskiLatticeFixpoint1955x9Q",
-      "tarski7Lattice2Fixpoint1955",
-      "0123456789abcdef2024",
+      "Key: zq8RtV2mLx94KpWn7BcD",
+      "Key: tarskiLatticeFixpoint1955x9Q",
+      "Key: tarski7Lattice2Fixpoint1955",
+      "Key: 0123456789abcdef2024",
+      "password: correcthorsebattery2024",
+      "api_key: correcthorsebattery2024",
     ]
-  ) assert(!pattern.test(value), `${value} is taken for a citation key`);
+  ) assert(!pattern.test(value), `${value} is taken for a citation`);
 });
 
 Deno.test("the scan reads the whole history, including what merge commits introduce", async () => {
