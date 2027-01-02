@@ -1,0 +1,10 @@
+label,definition
+arena,arènes comme zones d'allocation
+autre précisé,autre organisation précisée en justification
+heap,"tas, allocations à durée de vie libre"
+inconnu,"modèle non établi, raison en justification"
+mémoire linéaire,espace linéaire adressable unique
+espace d'adressage partitionné,"locales ou partitions, PGAS"
+par acteur,tas privé par acteur
+par processus,tas et collecte par processus isolé
+stack,pile d'allocation et cadres

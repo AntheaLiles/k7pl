@@ -35,6 +35,19 @@ checked model is not a proof of correspondence with the
 complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
+## benchmark
+
+`benchmark/` keeps the notes of 2026-12-27 that prepare a
+benchmark of K7PL's three original axes and a genealogy of its
+inspirations, shared by the author on 2026-12-31: a protocol
+with discriminants and falsifications written before any
+measure, a method synthesis, a register of the languages the
+specification invokes, three notes on a genealogy annex, and
+the base tables of the genealogy data, which
+`scripts/check_genealogy_data.py` checks for consistency. No
+measure is taken, no threshold or comparator is chosen, and
+the questions (A-M, A-T, A-G, A-P) are open.
+
 
 ## K7PL TLA+ work programme
 

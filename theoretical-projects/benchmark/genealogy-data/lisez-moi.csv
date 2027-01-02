@@ -1,0 +1,12 @@
+Rubrique,Contenu
+Objet,"Présenter d'où viennent quelles inspirations de K7PL, architecture arrêtée par Cyprien le 2026-12-27, version 4.1"
+Architecture,"Arbre généalogique sur language seule via language_origin. Graphe d'influence sur language plus jonction language_constituant. Matrice sur la jonction, lemme de constituant en lignes, name de language en colonnes."
+constituant,"lemme, description, discriminant, falsification, spec_anchor, note. Aucune FK, aucune famille, couche, nature ni validation."
+language_constituant,"language, constituant, code, code_initial, relation, preuve, ecart, source_citee, raison_inconnu, perimetre. Unicité language, constituant, périmètre."
+Codes,"version 4.1, purge des codes d'identifiants : lemmes et noms en clair seulement dans les vues et le tableur, clés internes en base seulement, jamais présentées."
+Matrice pivot,"80 lemmes en lignes, 77 languages codés en colonnes. Deux paires présentes dans deux périmètres affichent les deux codes avec leur périmètre, aucun code écrasé."
+Comptes,language 194; language_origin 254; constituant 80; language_constituant 1655; ref 74; source 341; relation_k7pl 83; alias 3; arbitrage 12; memorymng 11; memorymodel 9; runtime 9; datamodel 12; paradigm 9; language_memorymng 97; language_memorymodel 129; language_runtime 133; language_datamodel 142; language_paradigm 192
+Codes,couvert 31; partiel 855; absent vérifié 409; inconnu 209; non applicable 151
+Onglets,"un onglet par table, jonctions de sélection, source, alias et meta masqués, base sqlite complète, synthèses dérivées"
+Règle de citation,"norme ou article/livre de référence, jamais dépôt ou site seul"
+Limites,"falsification rédigée par l'assistant dans le protocole du 27 décembre 2026 et retenue par l'auteur le 31 décembre 2026 (A-T3), neuf lemmes sans falsification écrivable ; double codage non réalisé ; antécédents externes sans dimensions recherchées"

@@ -1,0 +1,10 @@
+label,definition
+autre précisé,"autre régime précisé en justification, par exemple représentation intermédiaire non exécutée"
+bytecode et machine virtuelle,bytecode exécuté par une machine virtuelle
+compilé natif,compilation vers code machine
+déductif,"évaluation déductive, résolution ou point fixe"
+inconnu,"runtime non établi, raison en justification"
+interprété,évaluation directe par un interpréteur
+JIT,compilation à la volée pendant l'exécution
+moteur de requête,évaluation par un moteur de requête
+transpilation,traduction vers un autre langage source ou cible intermédiaire

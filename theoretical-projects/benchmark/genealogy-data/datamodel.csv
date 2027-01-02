@@ -1,0 +1,13 @@
+label,definition
+array,"tableaux entiers, opérations rang par rang"
+autre précisé,autre modèle précisé en justification
+char,caractères et flux de caractères
+graphe,"graphes, triplets, chemins"
+list,listes et structures arborescentes
+notation,notation ou représentation comme donnée première
+numeric,valeurs numériques et tableaux denses
+object,"objets, classes, messages"
+relationnel,"relations, tuples, datasets"
+stack,"pile de données, quotations"
+string,chaînes comme valeur première
+text,"texte, motifs, gabarits, documents"
