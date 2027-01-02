@@ -1467,7 +1467,19 @@ congruence, even when the derivation unfolds replication. The scoped proofs belo
   retains a private path to a translated class. Without a private step this path must be empty.
   A further reduction must then allow private completion by Lemma 8. Zero allows no private move.
   Thus no finite path from a translation ends at this entire process, even up to congruence.
-  This local consequence leaves subterms and the paper's metavariable conventions open.
+* [All subterms](../proofs/Metatheory/HandshakeSorts.lean). A separate local invariant uses
+  the three sends in the Boudol clauses. A source channel carries a request name, a request
+  channel a reply name and a reply channel a source name. Inputs bind the expected role.
+  Substitution pulls the assignment back along the name map, even for a non-injective map.
+  Restriction chooses a role existentially, so exchange swaps the two witnesses and extrusion
+  leaves the outer assignment unchanged. Every output has different subject and payload roles.
+  `no_self_subterm` checks this recursively, including below input and replication, for every
+  representative congruent to any finite derivative, including the initial translation.
+  Even an unrestricted source sending x on x satisfies the result after translation.
+  The negative control fails the role test. Arbitrary target contexts, the paper's metavariable
+  conventions and K7PL aliasing remain outside this result. Reproduce with Lean 4.34.0 from
+  `proofs` using `lake build Metatheory.HandshakeSorts && lake env leanchecker --fresh Metatheory.HandshakeSorts`.
+  Expect `Quot.sound` for the map and translation, plus `propext` for congruence, reduction and exclusion.
 * [Theorems 1–3](../proofs/Metatheory/ReferencePaths.lean). `complete_paths` translates finite paths.
   `sound_classes` gives completion on classes and `sound_modulo` permits final congruence on terms.
   `reflect_divergence` and `reachable_success` use the scoped translation without a recognition premise.
@@ -1976,7 +1988,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 | Local evidence | Expected observation | Remaining obligation |
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
-| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | [Source recovery](../proofs/Metatheory/SourceRecognition.lean) and [class completion](../proofs/Metatheory/ReferencePaths.lean) hold. The closed self-payload control is unreachable as a whole. Justify the comparison for K7PL and investigate subterms |
+| [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | [Source recovery](../proofs/Metatheory/SourceRecognition.lean) and [class completion](../proofs/Metatheory/ReferencePaths.lean) hold. [Self-payload outputs](../proofs/Metatheory/HandshakeSorts.lean) are excluded throughout reachable terms. Justify the comparison for K7PL |
 | [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |

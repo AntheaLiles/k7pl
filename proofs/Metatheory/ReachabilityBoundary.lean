@@ -11,7 +11,7 @@ Van Glabbeek, proof of Theorem 1, §4.3,
 https://trustworthy.systems/publications/full_text/vanGlabbeek_18.pdf#page=6.
 Keep the inert tail of the induction on classes. The local negative
 control concerns the entire closed derivative up to congruence.
-It does not exclude arbitrary subterms or solve aliasing for K7PL.
+HandshakeSorts treats subterms independently. Aliasing for K7PL remains open.
 -/
 
 namespace K7PL.Proofs.Metatheory.Boudol
