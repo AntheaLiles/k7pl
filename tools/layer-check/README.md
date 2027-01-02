@@ -6,15 +6,17 @@ SPDX-License-Identifier: CC-BY-4.0
 # `tools/layer-check/`
 
 Checks the K7PL texts of the repository with the two K readers of
-[`lexicon/syntax/`](../../lexicon/syntax/), which are the only judges.
+[`lexicon/syntax/`](../../lexicon/syntax/) and compares their observations with the Lean
+[migration oracle](../../tests/MigrationOracle.lean).
 
 - **Texts.** The code blocks without a language inside the `listing` directives of `spec/`, and the
   `.k7` files of the repository, except the inputs of the non-normative K7OS model
   (`tests/examples/native-boundary/`).
 - **Readers.** The balance reader (`balance.k`) reads every text as a stream of delimiters and
   reports, with the line of the delimiter at fault, the delimiters that do not pair (`ERR-DLM-001`
-  to `ERR-DLM-003`) and the refused inclusions (`ERR-TOP-001` to `ERR-TOP-003`). The tree reader
-  (`refusals.k`) reads a text as a tree of expressions, along the grammar of the layers.
+  to `ERR-DLM-003`), open strings (`ERR-DLM-004`) and refused inclusions (`ERR-TOP-001` to
+  `ERR-TOP-003`). The tree reader (`refusals.k`) reads a text as a tree of expressions, along the
+  grammar of the layers.
 - **Verdict.** A text passes when the balance reader emits exactly the codes it declares, with a
   comment `;; rejeté : ERR-…` (specification) or `;; refused: ERR-…` (tests); a test may add the
   expected line, `ERR-DLM-001 at line 6`. A text that declares nothing must emit nothing. A declared
@@ -22,9 +24,10 @@ Checks the K7PL texts of the repository with the two K readers of
 - **Agreement.** When the balance reader finds no delimiter fault, the tree reader must read the
   text and emit the same `ERR-TOP` codes in the same order; when it finds one, the tree reader must
   fail specifically during parsing. A process or runtime failure is not accepted as a parse refusal.
-  Repeated refusal codes are compared with multiplicity, not collapsed into a set. The listing
-  collector also fails closed on unterminated or nested listing structures, and an integration test
-  reconciles every `listing` directive in the real Verso corpus with one collected unit.
+  Each declared refusal must match its position in the sequence, including the line when given. The
+  Lean comparison also checks the related opener on a mismatched closer. The listing collector also
+  fails closed on unterminated or nested listing structures, and an integration test reconciles
+  every `listing` directive in the real Verso corpus with one collected unit.
 - **Lexical probes.** The `.k7` files of [`tests/lexical/`](../../tests/lexical/) give, after
   `;; expect:`, the class (`Symbol`, `Train`, `Number`, `String`) the tree reader must give each
   atom of the line; `kast --output json` reads them.
@@ -35,7 +38,7 @@ Checks the K7PL texts of the repository with the two K readers of
   emitted by at least one text ([`tests/layers/`](../../tests/layers/) holds probes for every code).
 
 Run it from the repository root with `make -C src/k layers-check` (it compiles both readers first),
-or directly:
+or directly after compiling both K definitions and running `lake build migrationOracle`:
 
 ```sh
 deno run --allow-read --allow-write --allow-run tools/layer-check/src/main.ts check \

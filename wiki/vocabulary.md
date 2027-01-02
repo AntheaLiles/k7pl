@@ -145,12 +145,13 @@ authorises a renaming.
 The blockers that are not lexical votes, all open except
 B-ONTO-07:
 
-- B-ONTO-01 — the count of 46 announced by the C3 text
-  and the cross-check omits the `fix` and `declassify`
-  forms of the expected table, although they are in the
-  grammar and C3 gives them rules in its body: audit
-  the cross-check coverage, separately from the
-  questionnaire; rename or delete nothing on this basis.
+- B-ONTO-01 — reconcile the C3 subtotal with the complete term grammar.
+  The current cross-check covers 49 C3 rule-governed constructors (13 values,
+  36 computations) and includes `Declassify`. The grammar has one additional
+  computation form, `fix v`, governed by C2 equation `eq:regle-fix`.
+  The complete syntax therefore has 50 productions (13 values, 37 computations).
+  The checker must validate that cross-chapter rule separately; rename or
+  delete nothing on this basis.
 - B-ONTO-02 — categories and typing of the temporal
   forms, declassification, `at_n` and `move`: resolve
   the categories and align grammar, rules and reduction.

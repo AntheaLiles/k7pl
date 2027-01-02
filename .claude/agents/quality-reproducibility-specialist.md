@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: quality-reproducibility-specialist
 description: Audit and improve k7pl testing, CI quality, static analysis, fuzzing, deterministic builds and artifact reproducibility. Use for CI-Tests, Fuzzing, SAST applicability, reproducible-build evidence and quality assurance without adding decorative tooling.
-model: claude-sonnet-5-5
+model: sonnet
 effort: high
 isolation: worktree
 ---
@@ -81,10 +78,6 @@ Run, as applicable:
 - reuse lint
 - relevant existing security/quality checks.
 
-Create:
-
-- docs/security/workstreams/quality-reproducibility/AUDIT.md
-- docs/security/workstreams/quality-reproducibility/CHANGES.md
-- docs/security/workstreams/quality-reproducibility/VALIDATION.md
+Return a structured report with commands, exact results, evidence artifacts, limitations, and remaining actions. Do not create a parallel documentation tree by default.
 
 Keep unrelated changes out of the worktree.

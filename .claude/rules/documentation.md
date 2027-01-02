@@ -5,7 +5,8 @@ SPDX-License-Identifier: CC0-1.0
 
 # Documentation rules
 
-- Only the specification (`spec/`) is written in French; everything else is in English.
+- English is the default for new project-authored material. The normative specification under `spec/` remains in French.
+- Preserve the existing language of research and proof records unless a specific migration decision requires otherwise; do not translate historical evidence wholesale.
 - Lean code, identifiers, comments and docstrings: English.
 - Project documentation, tracking, issues, PRs: English.
 - Commit messages: English, Conventional Commits.

@@ -22,3 +22,11 @@
 ;;;; Strings, which may span lines (Q-STR-103)
 ["text" "two
 lines"] ;; expect: String String
+
+;;;; At most one leading sign, including the real component of a complex.
+[--1 +-2 -+3 --3+4i +inf -nan 1e+3 1e1_2] ;; expect: Symbol Symbol Symbol Symbol Number Symbol Number Symbol
+
+;;;; Separators, exponent signs, full-token matches and symbol boundaries.
+[-1_2/3_4 1/0 1/2/3 1/-2 .1 1. 1.2.3] ;; expect: Number Number Symbol Symbol Symbol Symbol Symbol
+[-1.2e-3+4_5.6E+7i 3+-4i 3+4e1_0i 1E2E3] ;; expect: Number Symbol Symbol Symbol
+[;x ; +a 42x nanx "a\\b\"c"] ;; expect: Symbol Symbol Symbol Symbol Symbol String

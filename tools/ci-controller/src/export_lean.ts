@@ -19,7 +19,7 @@
  * writes real newlines; the file list, the toolchain content
  * and the set of recorded files are unchanged. Klean's
  * published template currently defaults to Lean 4.30.0 while
- * K7PL pins 4.34.0; overwriting the generated toolchain is
+ * K7PL pins 4.36.0; overwriting the generated toolchain is
  * kept as the same explicit compatibility probe, then build.
  */
 

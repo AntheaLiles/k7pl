@@ -31,11 +31,8 @@
  * probes are injection points (ValidatorTool), stubbed in tests.
  * The default tool is fail-closed on the version: getVersion()
  * returns null (=> SPDX-VALIDATOR-MISSING) unless a wiring
- * supplies a probe. createPythonImportlibTool() is such a probe:
- * it asks a Python interpreter for importlib.metadata's
- * spdx-tools version; it is a bridge to the pinned Python tool,
- * not a new validator, and it is not the default, so the
- * controller never shells out to Python unannounced.
+ * supplies a probe. The CLI uses installedTool to inspect the installed
+ * distribution with pip before invoking the pinned external validator.
  * findExecutable() by default is a PATH scan (the shutil.which
  * port); run() by default is Deno.Command over the exact
  * command above.
@@ -54,6 +51,9 @@
  *   layout (compact, ", " / ": " separators, sorted keys); see
  *   formatReportJson().
  */
+
+import { sha256File } from "./file_digest.ts";
+export { sha256File };
 
 export const EXPECTED_VALIDATOR_VERSION = "0.8.5";
 export const REPORT_SCHEMA = "k7pl.spdx-validation/v1";
@@ -300,14 +300,6 @@ function roundMs(ms: number): number {
   return Math.round(ms * 1000) / 1000;
 }
 
-/** Hexadecimal SHA-256 of a file's bytes (the file_digest.py port). */
-export async function sha256File(path: string): Promise<string> {
-  const bytes = await Deno.readFile(path);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
 async function readTextStrict(path: string): Promise<string> {
   const bytes = await Deno.readFile(path);
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
@@ -349,35 +341,20 @@ function defaultTool(
   };
 }
 
-/**
- * A ValidatorTool whose version probe asks Python's
- * importlib.metadata for spdx-tools (the Python check, bridged).
- * Any failure to run Python or to find the package is null, i.e.
- * SPDX-VALIDATOR-MISSING, exactly as in Python.
- */
-export function createPythonImportlibTool(
-  env: Record<string, string | undefined> | undefined = undefined,
+/** Inspect the installed distribution without executing inline code. */
+export function installedTool(
+  env?: Record<string, string | undefined>,
 ): ValidatorTool {
-  const base = defaultTool(env);
   return {
-    ...base,
+    ...defaultTool(env),
     getVersion: async () => {
-      try {
-        const cmd = new Deno.Command("python3", {
-          args: [
-            "-c",
-            "from importlib.metadata import version\nprint(version('spdx-tools'))",
-          ],
-          stdout: "piped",
-          stderr: "piped",
-        });
-        const { code, stdout } = await cmd.output();
-        if (code !== 0) return null;
-        const text = new TextDecoder().decode(stdout).trim();
-        return text === "" ? null : text;
-      } catch {
-        return null;
-      }
+      const probe = new Deno.Command("pip", {
+        args: ["--disable-pip-version-check", "show", "spdx-tools"],
+      });
+      const { code, stdout } = await probe.output();
+      if (code !== 0) return null;
+      const text = new TextDecoder().decode(stdout);
+      return /^Version: (\S+)$/m.exec(text)?.[1] ?? null;
     },
   };
 }
@@ -604,7 +581,7 @@ export async function validateSpdxMain(
     const path = argv.length > 1 ? argv[1] : "spdx.json";
     const report = buildReport(path, "ERROR", null, null, [{
       ruleId: "USAGE",
-      message: "Usage: validate_spdx.py <spdx-2.3.json>",
+      message: "Usage: validate_spdx.ts <spdx-2.3.json>",
       artifact: "arguments",
     }], { env: options.env });
     report.elapsedMs = roundMs(performance.now() - started);
@@ -613,4 +590,11 @@ export async function validateSpdxMain(
   const { report, exitCode } = await validate(argv[1], options);
   report.elapsedMs = roundMs(performance.now() - started);
   return { exitCode, report };
+}
+
+if (import.meta.main) {
+  const argv = ["validate_spdx.ts", ...Deno.args];
+  const result = await validateSpdxMain(argv, { tool: installedTool() });
+  console.log(formatReportJson(result.report));
+  Deno.exit(result.exitCode);
 }

@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: consistency-auditor
 description: Auditeur transversal k7pl de la cohérence entre spécification, définition Lean, preuves, tests, outils et documentation.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---

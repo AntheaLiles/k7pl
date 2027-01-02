@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: formal-reviewer
 description: Reviewer antagoniste de la spécification k7pl. Cherche hypothèses manquantes, contre-exemples, glissements de niveau et théorèmes surdimensionnés.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---

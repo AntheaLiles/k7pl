@@ -58,7 +58,7 @@ lake exe spec --output _out/spec --with-tex
 python3 scripts/check_spec.py
 ```
 
-If tracking is affected, also run `python3 scripts/suivi.py all`.
+The former `scripts/suivi.py` tracking generator has been removed. Do not recreate or invoke it; update only current, explicitly maintained evidence or documentation.
 
 
 ## Vocabulary invariant

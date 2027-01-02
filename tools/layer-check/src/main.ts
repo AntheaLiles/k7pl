@@ -20,6 +20,7 @@
 
 import { annexRows, declaredKCodes } from "./annex.ts";
 import { associationProblems, formatVerdict, judge, type Verdict } from "./check.ts";
+import { compare, lexemes, observations, reports } from "./differential.ts";
 import { readWithK } from "./kast.ts";
 import {
   expectedClasses,
@@ -47,6 +48,10 @@ async function lexicalProbes(root: string, kast: string, definition: string): Pr
   probes.sort();
   for (const probe of probes) {
     const reading = await kastTokens(kast, definition, `${root}/${probe}`);
+    if ("tokens" in reading) {
+      const [lean] = await observations([`${root}/${probe}`]);
+      compare(probe, lean.atoms, reading.tokens.map((t) => [t.sort, t.token]));
+    }
     const problem = "detail" in reading ? `not readable: ${reading.detail}` : lexicalProblem(
       expectedClasses(await Deno.readTextFile(`${root}/${probe}`)),
       reading.tokens,
@@ -91,16 +96,20 @@ export async function check(args: string[]): Promise<number> {
   const scratch = await Deno.makeTempDir({ prefix: "layer-check-" });
   const verdicts: Verdict[] = [];
   try {
+    const paths: string[] = [];
     for (const [i, unit] of units.entries()) {
       const path = `${scratch}/unit-${i}.k7`;
       await Deno.writeTextFile(path, unit.code.endsWith("\n") ? unit.code : `${unit.code}\n`);
-      const verdict = judge(
-        unit,
-        await readWithK(krun, balance, path),
-        await readWithK(krun, definition, path),
-        new Set(kCodes),
-        annex,
-      );
+      paths.push(path);
+    }
+    const lean = await observations(paths);
+    for (const [i, unit] of units.entries()) {
+      const stream = await readWithK(krun, balance, paths[i], "reports");
+      const tree = await readWithK(krun, definition, paths[i], "refusals");
+      const label = `${unit.file}:${unit.line}`;
+      compare(`${label} stream`, lean[i].stream, reports(stream, true));
+      compare(`${label} tree`, lean[i].tree, reports(tree, false));
+      const verdict = judge(unit, stream, tree, new Set(kCodes), annex);
       verdicts.push(verdict);
       console.log(formatVerdict(verdict));
     }
@@ -127,6 +136,15 @@ export async function check(args: string[]): Promise<number> {
 
 if (import.meta.main) {
   const [command, ...rest] = Deno.args;
+  if (command === "examples") {
+    const scratch = await Deno.makeTempDir({ prefix: "lexemes-" });
+    try {
+      await lexemes(option(rest, "--root", "."), option(rest, "--krun", "krun"), scratch);
+    } finally {
+      await Deno.remove(scratch, { recursive: true });
+    }
+    Deno.exit(0);
+  }
   if (command !== "check") {
     console.error(
       "usage: main.ts check --definition <kompiled> --balance <kompiled> [--krun <krun>] [--kast <kast>] [--root <dir>]",

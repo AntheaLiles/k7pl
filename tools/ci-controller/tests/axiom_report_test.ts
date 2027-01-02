@@ -73,7 +73,7 @@ Deno.test("exact contract and empty axiom sets are preserved", () => {
   const report = parseReport(makeLog(), CONTRACT, {
     sourceCommit: COMMIT,
     workflowRunId: "12345",
-    leanVersion: "Lean version 4.34.0",
+    leanVersion: "Lean version 4.36.0",
   });
   assertEquals(report.status, "passed");
   assertEquals(report.sourceCommit, COMMIT);
@@ -182,7 +182,7 @@ Deno.test("evidence is verification-only and schema-valid, never proof", () => {
   const report = parseReport(makeLog(), CONTRACT, {
     sourceCommit: COMMIT,
     workflowRunId: "12345",
-    leanVersion: "Lean version 4.34.0",
+    leanVersion: "Lean version 4.36.0",
   });
   const evidence = axiomReportToEvidence(report, {
     commit: COMMIT,

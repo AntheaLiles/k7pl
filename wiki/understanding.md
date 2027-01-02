@@ -86,7 +86,7 @@ this project.
 | K definitions | `lexicon/` | Every `.k` file of the project: the lemmas (`lexemes/`), the structure rules and syntactic sugar (`syntax/`), the non-normative K7OS model (`models/`); the `K` blocks of `spec/` display them |
 | Experimental K → Lean proofs | `proofs/` | Separate Lake package for the experimental K → Lean chain; KLean-generated modules are built in CI and are not tracked |
 | Tests | `tests/` | Executable behavioural checks |
-| Specification tooling | `tools/` | Verso generator and extensions; the isolated Paperproof extraction workspace (`tools/paperproof-export/`); the non-normative B/C/D annex prototypes (`tools/prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`tools/layer-check/`) |
+| Specification tooling | `tools/` | Verso generator and extensions; the non-normative B/C/D annex prototypes (`tools/prototypes-bcd/`); the checker of K7PL texts against the grammar of the layers (`tools/layer-check/`) |
 | Auxiliary tooling | `scripts/` | Maintenance, analysis, CI support |
 | Example library | `lib/` | Example K7PL library file (`lib-example.k7`) |
 | Scientific documentation | `wiki/` (this folder) | Consolidated project documentation, replacing `docs/` lot by lot |
@@ -154,39 +154,23 @@ validated in CI: 12 figures declared, with links to the Verso
 declaration, the TikZ source, the SVG and PDF renders, the renderer
 and the workflow, and GitHub links pinned to the build revision.
 
-### Proof visualisation
+### Retired proof visualisation prototype
 
-Proof visualisation follows a four-level architecture: source
-verified by the kernel; extracted observations; rendered view;
-editorial explanations identified as such. Two rules follow: a
-missing or unsupported view must never be read as a missing or
-unverified proof, and no relation between a normative statement and
-a declaration is inferred from similar names or file proximity.
-The validated corpus, at its last state (Paperproof extraction
-under Lean 4.34.0, five declarations, with 2, 2, 5, 17 and 8 tactic
-observations respectively), carries its own limit: one validated
-example per tactic family is not validation of all variants, and an
-extractor's output does not prove the semantic interpretation of
-each branch link. A successful extraction and rendering prove that
-the artefacts were produced and compiled, not that the
-visualisation is faithful, readable or useful.
+The Paperproof-based proof-visualisation experiment was retired in P2 on 2026-12-25. Its extracted observations and Verso renderer are not maintained and must not be used as evidence about proof semantics. The Lean proof workspace `proofs/` remains maintained and is unrelated to that prototype.
 
 ### Still open, carried by the roadmap sections
 
 The following gates are not closed by this section, and their work
 is carried by the roadmap sections named in [roadmap](roadmap.md)
 ("Build the interactive exploration envelope", "Validate the
-navigation prototype with users", "Complete the proof
-visualisation"), after the tracking files that once carried them
+navigation prototype with users"), after the tracking files that once carried them
 were deleted in the complete tracking, review and method closing
 of 2026-10-25: the preregistered user
 comparison (8 readers, one task, published raw times and failures,
 with decision thresholds on accuracy and time); the human review of
 the 12 TikZ figures; PDF/UA validation; the remaining user stories
 and the final phase. Only the comparison's result will authorise
-extending the graph; until then, the navigation and proof
-visualisation files kept are a backlog and a proof dossier, not
-consolidated knowledge.
+extending the graph; until then, the navigation files kept are a backlog, not consolidated knowledge.
 
 ## What was dropped or corrected in consolidation
 

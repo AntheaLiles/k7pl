@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: theorem-prover
 description: Agent de preuve Lean 4 pour k7pl. Transforme un objectif formel déjà validé en preuve compilable, sans redéfinir la théorie.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---

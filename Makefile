@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Cyprien PIERRE
 # SPDX-License-Identifier: CC0-1.0
 
+DENO ?= deno
 PYTHON ?= python3
 KLEAN_PACKAGE := src/k/.build/klean-output/k7pl2lean
 
@@ -23,8 +24,8 @@ k-layers-check:
 
 export-lean:
 	$(MAKE) -C src/k export-lean
-	$(PYTHON) -m unittest discover -s scripts/ci -p test_patch_klean_prelude.py
-	$(PYTHON) scripts/ci/patch_klean_prelude.py "$(KLEAN_PACKAGE)/K7PL2Lean/Prelude.lean"
+	$(DENO) test --allow-read --allow-write tools/ci-controller/tests/klean_prelude_test.ts
+	$(DENO) run --allow-read --allow-write tools/ci-controller/src/klean_prelude.ts "$(KLEAN_PACKAGE)/K7PL2Lean/Prelude.lean"
 	rm -rf proofs/K7PL2Lean proofs/K7PL2Lean.lean
 	cp -a "$(KLEAN_PACKAGE)/K7PL2Lean" proofs/K7PL2Lean
 	cp "$(KLEAN_PACKAGE)/K7PL2Lean.lean" proofs/K7PL2Lean.lean

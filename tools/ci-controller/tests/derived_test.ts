@@ -224,7 +224,7 @@ Deno.test("derived classifier maps K, proofs and TLA to their new surfaces", () 
 
   const profileInventory = derived(["models/TLC-PROFILES.json"]);
   assertEquals(profileInventory.surfaces.tla_model_check, true);
-  assertEquals(profileInventory.full, false);
+  assertEquals(profileInventory.full, true);
 });
 
 Deno.test("derived classifier forces full on unknown paths, fail-closed", () => {

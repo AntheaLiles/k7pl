@@ -9,7 +9,7 @@
  * (the form chapter 5 uses) or `;; refused: ERR-TOP-001` (test files); a test may also give the
  * line where a code is expected, `ERR-DLM-001 at line 2`, the first line of the unit being 1. Of
  * the declared codes, those that the K readers can emit must be exactly the codes the balance
- * reader emits; a declared code out of their reach (a typing error, say) is reported as not
+ * reader emits, in order; a declared code out of their reach (a typing error, say) is reported as not
  * checked here, and the unit must then emit no refusal. A unit that declares nothing must emit
  * no refusal.
  *
@@ -59,9 +59,6 @@ export interface Verdict {
   reason?: string;
 }
 
-const sameMultiset = (a: string[], b: string[]) =>
-  JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
-
 const isDelimiterFault = (r: Refusal) => r.code.startsWith("ERR-DLM-");
 
 /** Why the two readers disagree on a text, or undefined when they agree. */
@@ -101,22 +98,21 @@ export function judge(
     };
   }
   const declared = declarations(unit.code);
-  const declaredSet = declaredCodes(unit.code);
-  const checkable = declaredSet.filter((c) => kCodes.has(c));
-  const unchecked = [...new Set(declaredSet.filter((c) => !kCodes.has(c)))]
+  const expected = declared.filter((d) => kCodes.has(d.code));
+  const checkable = expected.map((d) => d.code);
+  const unchecked = [...new Set(declared.map((d) => d.code).filter((c) => !kCodes.has(c)))]
     .sort();
   const emitted = balance.refusals.map((r) => r.code);
   const verdict: Verdict = { unit, ok: true, refusals: balance.refusals, unchecked };
   const fail = (reason: string): Verdict => ({ ...verdict, ok: false, reason });
-  if (!sameMultiset(emitted, checkable)) {
+  if (emitted.length !== checkable.length || emitted.some((code, i) => code !== checkable[i])) {
     return fail(`declared [${checkable.join(", ")}], K emits [${emitted.join(", ")}]`);
   }
-  for (const d of declared) {
-    if (d.line === undefined || !kCodes.has(d.code)) continue;
-    const lines = balance.refusals.filter((r) => r.code === d.code).map((r) => r.line);
-    if (!lines.includes(d.line)) {
+  for (const [i, d] of expected.entries()) {
+    const line = balance.refusals[i].line;
+    if (d.line !== undefined && d.line !== line) {
       return fail(
-        `declared ${d.code} at line ${d.line}, K emits it at lines [${lines.join(", ")}]`,
+        `declared ${d.code} at line ${d.line}, K emits it at line ${line} (refusal ${i + 1})`,
       );
     }
   }

@@ -2,6 +2,8 @@
 --
 -- SPDX-License-Identifier: CC-BY-4.0
 
+-- Proof-visualisation support was retired; only maintained specification modules are imported.
+
 -- Converted from the Org-mode manuscript by scripts/org2verso/convert.py. From the commit that
 -- introduces this file on, the Verso source is the source of truth: edit it directly.
 
@@ -17,7 +19,6 @@ import Spec.C7
 import Spec.Conclusion
 import Spec.Refs
 import Spec.AnnexA
-import Spec.ProofVisualizations
 import Spec.CodeArtifacts
 
 open Verso.Genre Manual
@@ -90,7 +91,6 @@ codes d'erreur (annexe {num "sec:annexe-a-codes"}[]), tenus distincts des justif
 
 {include 0 Spec.AnnexA}
 
-{include 0 Spec.ProofVisualizations}
 
 {include 0 Spec.CodeArtifacts}
 

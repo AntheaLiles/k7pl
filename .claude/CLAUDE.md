@@ -19,7 +19,7 @@ k7pl is a programming language implemented in Lean 4 with Mathlib and CSLib. Its
 - `.claude/skills/`: reusable procedures.
 - `.claude/agents/`: specialised roles and model settings.
 
-Only the specification (`spec/`) is written in French. Everything else is in English: code, identifiers, comments, docstrings, documentation, tracking, agent, rule and skill files, issues, PRs and commit messages. Strings that are rendered into the specification follow it and stay in French. File names are in English. Historical and evidence records that remain in the repository are not translated. Analyse and arbitrate each before moving or deleting it, and record the destination or reason for removal.
+English is the default for new code, identifiers, comments, docstrings, project documentation, agent/rule/skill files, issues, PRs and commit messages. The normative specification under `spec/` remains in French. Preserve the existing language of research and proof records unless a specific migration decision requires otherwise; do not translate historical evidence wholesale. Strings rendered into the specification follow it and stay in French. File names are in English. Before moving or retiring a record, preserve any unique scientific result, decision or evidence and record its disposition.
 
 ## Non-negotiable invariants
 
@@ -43,6 +43,10 @@ Never silently adapt the specification to the implementation, nor the implementa
 
 The following statuses are distinct: intuition, definition, argued assertion, formalised property, proved property, tested property.
 
+## Migration state
+
+The Lean/Veil migration is planned in draft PR #350; it is not yet implemented. Until the migration is merged, inspect and respect the actual repository state: K/KLean, TLC, the existing Lean workspaces and Paperproof may still be present. Do not describe the target architecture as current, do not delete legacy verification components, and do not infer semantic equivalence from the plan. `lexicon/` is explicitly retained. The migration plan and its baseline report are planning/audit documents, not proof of implementation.
+
 ## Agent routing
 
 Agents are roles; skills are procedures. The main session remains the architect and the integrator.
@@ -65,11 +69,9 @@ Agents are roles; skills are procedures. The main session remains the architect 
 
 The agents `scorecard-specialist`, `cii-specialist`, `github-governance-specialist`, `supply-chain-release-specialist`, `security-assurance-specialist` and `quality-reproducibility-specialist` form an independent OpenSSF/security assurance layer.
 
-## Models
+## Agent configuration
 
-The `model`, `effort` and `isolation` settings of the subagents are defined in their files. Do not duplicate them in an ad hoc instruction, and do not override them arbitrarily.
-
-For architecture, theory, security, governance or integration tasks, the main session prefers Opus 5.5 with effort `high`. Operational roles use Sonnet 5.5 with effort `high` when their definition says so.
+The `model`, `effort` and `isolation` settings of subagents are defined in their frontmatter. Model aliases such as `opus` and `sonnet` are preferred over hard-coded version identifiers so that model routing does not become stale. Do not duplicate or override agent settings arbitrarily.
 
 ## Orchestration
 

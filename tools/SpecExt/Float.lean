@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 import SpecExt.Render
 import SpecExt.Slots
@@ -22,7 +23,6 @@ All three are numbered, labelled, captioned objects:
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -87,29 +87,29 @@ block_extension Block.float (info : FloatInfo) where
       let st ← HtmlT.state
       let n := info.number.getD 0
       let (slots, others) := splitSlots contents
-      let descH : Output.Html ← match findSlot slots "desc" with
+      let descH : Html ← match findSlot slots "desc" with
         | some s => do
           let descId := "k7-desc-" ++ info.arg
-          pure {{<div id={{descId}} class="k7-desc">{{← s.content.mapM goB}}</div>}}
+          pure html%{<div id={descId} class="k7-desc">{← s.content.mapM goB}</div>}
         | none => pure .empty
-      let noteH : Output.Html ← match findSlot slots "note" with
-        | some s => do pure {{<div class="k7-note">{{← s.content.mapM goB}}</div>}}
+      let noteH : Html ← match findSlot slots "note" with
+        | some s => do pure html%{<div class="k7-note">{← s.content.mapM goB}</div>}
         | none => pure .empty
-      let srcH : Output.Html ← match findSlot slots "source" with
-        | some s => do pure {{<div class="k7-source">{{← s.content.mapM goB}}</div>}}
+      let srcH : Html ← match findSlot slots "source" with
+        | some s => do pure html%{<div class="k7-source">{← s.content.mapM goB}</div>}
         | none => pure .empty
-      let cap : Output.Html ← match findSlot slots "caption" with
-        | some s => pure {{<span class="k7-capno">{{s!"{floatName info.kind} {n}"}}</span>{{" : "}}{{← s.content.mapM goB}}}}
-        | none => pure {{<span class="k7-capno">{{s!"{floatName info.kind} {n}"}}</span>}}
+      let cap : Html ← match findSlot slots "caption" with
+        | some s => pure html%{<span class="k7-capno">{s!"{floatName info.kind} {n}"}</span>{" : "}{← s.content.mapM goB}}
+        | none => pure html%{<span class="k7-capno">{s!"{floatName info.kind} {n}"}</span>}
       -- The provenance catalog is generated from canonical figure declarations and source mappings.
       -- Keep this link generic: the catalog, not this renderer, determines each figure's source.
-      let provenanceLink : Output.Html :=
-        {{<a href={{"navigation/figures.html#" ++ info.arg}}>{{"Sources et rendus"}}</a>}}
-      let provenanceH : Output.Html :=
-        if info.kind == "figure" then {{<div class="k7-provenance">{{provenanceLink}}</div>}} else .empty
-      let caption : Output.Html :=
-        {{<div class="k7-caption">{{cap}}{{descH}}{{noteH}}{{srcH}}{{provenanceH}}</div>}}
-      let body : Output.Html ←
+      let provenanceLink : Html :=
+        html%{<a href={"navigation/figures.html#" ++ info.arg}>{"Sources et rendus"}</a>}
+      let provenanceH : Html :=
+        if info.kind == "figure" then html%{<div class="k7-provenance">{provenanceLink}</div>} else .empty
+      let caption : Html :=
+        html%{<div class="k7-caption">{cap}{descH}{noteH}{srcH}{provenanceH}</div>}
+      let body : Html ←
         if info.kind == "figure" then
           -- Verso's generated pages have a <base href> pointing at the site root.
           -- Keep this URL site-root-relative; prepending the page-depth prefix here applies
@@ -117,15 +117,15 @@ block_extension Block.float (info : FloatInfo) where
           let style := s!"max-width: {info.width}%"
           match findSlot slots "desc" with
           | some _ =>
-            pure {{<img class="k7-img" src={{"figures/" ++ info.arg ++ ".svg"}} alt={{info.alt}} aria-describedby={{"k7-desc-" ++ info.arg}} style={{style}}/>}}
+            pure html%{<img class="k7-img" src={"figures/" ++ info.arg ++ ".svg"} alt={info.alt} aria-describedby={"k7-desc-" ++ info.arg} style={style}/>}
           | none =>
-            pure {{<img class="k7-img" src={{"figures/" ++ info.arg ++ ".svg"}} alt={{info.alt}} style={{style}}/>}}
+            pure html%{<img class="k7-img" src={"figures/" ++ info.arg ++ ".svg"} alt={info.alt} style={style}/>}
         else
-          pure (Output.Html.seq (← others.mapM goB))
+          pure (Html.ofArray (← others.mapM goB))
       -- tables and listings put their caption above, figures below
-      let inner : Output.Html :=
-        if info.kind == "figure" then Output.Html.seq #[body, caption] else Output.Html.seq #[caption, body]
-      pure {{<div class={{"k7-float k7-" ++ info.kind}} {{st.htmlId id}}>{{inner}}</div>}}
+      let inner : Html :=
+        if info.kind == "figure" then Html.ofArray #[body, caption] else Html.ofArray #[caption, body]
+      pure html%{<div class={"k7-float k7-" ++ info.kind} {...st.htmlId id}>{inner}</div>}
   toTeX := some fun _ goB id data contents => do
     match fromJson? (α := FloatInfo) data with
     | .error e => reportError e; pure .empty
@@ -181,7 +181,10 @@ block_extension Block.float (info : FloatInfo) where
               let mut cells : Array Verso.Output.TeX := #[]
               for c in row do
                 let t : Verso.Output.TeX := .seq (← c.mapM goB)
-                cells := cells.push (if hdr && i == 0 then .seq #[.raw "\\textbf{", t, .raw "}"] else t)
+                -- A declaration survives paragraph nodes emitted by block-level table cells.
+                -- \\textbf{...} is an argument-taking command and fails when the cell
+                -- renderer inserts a paragraph break before its closing brace.
+                cells := cells.push (if hdr && i == 0 then .seq #[.raw "{\\bfseries ", t, .raw "}"] else t)
               let sep : Array Verso.Output.TeX := (List.intersperse (Verso.Output.TeX.raw " & ") cells.toList).toArray
               out := out.push (.seq sep)
               out := out.push (.raw (if hdr && i == 0 then " \\\\\n\\hline\n" else " \\\\\n"))

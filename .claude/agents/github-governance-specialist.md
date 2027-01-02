@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: github-governance-specialist
-description: Analyze and harden GitHub governance for k7pl: rulesets, branch protection, pull-request review, CODEOWNERS, status checks, administrator enforcement, merge policy, tags and release governance. Use when Scorecard/CII depend on GitHub-side controls.
-model: claude-opus-5-5
+description: "Analyze and harden GitHub governance for k7pl: rulesets, branch protection, pull-request review, CODEOWNERS, status checks, administrator enforcement, merge policy, tags and release governance. Use when Scorecard/CII depend on GitHub-side controls."
+model: opus
 effort: high
 isolation: worktree
 ---
@@ -61,11 +58,7 @@ Do not alter unrelated project behavior.
 
 For GitHub settings unavailable through repository files, provide exact instructions rather than pretending the setting was changed.
 
-Create:
-
-- docs/security/workstreams/github-governance/AUDIT.md
-- docs/security/workstreams/github-governance/CHANGES.md
-- docs/security/workstreams/github-governance/VALIDATION.md
+Return a structured report with the setting or file inspected, observed state, evidence, gap, required human action, and validation status. Do not create a parallel documentation tree by default.
 
 ## Validation
 

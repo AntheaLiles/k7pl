@@ -28,8 +28,8 @@ async function fixture(
   return { tmp, ws, cleanup: () => Deno.remove(tmp, { recursive: true }) };
 }
 
-Deno.test("stage_klean replaces the staged copy and accepts v4.34.0 (trailing newline stripped)", async () => {
-  const { tmp, ws, cleanup } = await fixture("leanprover/lean4:v4.34.0\n");
+Deno.test("stage_klean replaces the staged copy and accepts v4.36.0 (trailing newline stripped)", async () => {
+  const { tmp, ws, cleanup } = await fixture("leanprover/lean4:v4.36.0\n");
   try {
     const lines: string[] = [];
     const result = await stageKlean({
@@ -37,7 +37,7 @@ Deno.test("stage_klean replaces the staged copy and accepts v4.34.0 (trailing ne
       workspace: ws,
       log: (l) => lines.push(l),
     });
-    assertEquals(result.toolchain, "leanprover/lean4:v4.34.0");
+    assertEquals(result.toolchain, "leanprover/lean4:v4.36.0");
     assertEquals(lines, [
       "Staged generated Klean sources into proofs/ (ignored by Git).",
     ]);
@@ -70,7 +70,7 @@ Deno.test("stage_klean fails on a wrong toolchain, after staging (order preserve
     } catch (error) {
       message = error instanceof Error ? error.message : String(error);
     }
-    assertStringIncludes(message, "leanprover/lean4:v4.34.0");
+    assertStringIncludes(message, "leanprover/lean4:v4.36.0");
     // The copy happened before the check, as in the shell script.
     assertEquals(
       await Deno.readTextFile(`${ws}/proofs/K7PL2Lean/A.lean`),

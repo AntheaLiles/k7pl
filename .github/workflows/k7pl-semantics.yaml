@@ -140,6 +140,10 @@ jobs:
         uses: ./.github/actions/setup-deno
 
       # Formerly run with Deno inside k-smoke; the binary has no test runner.
+      - name: Test the Verso and K extraction contract
+        working-directory: tools/ci-controller
+        run: deno test --allow-read tests/code_artifacts_test.ts
+
       - name: Test the Klean/Lean compatibility shim
         working-directory: tools/ci-controller
         run: deno test --allow-read --allow-write tests/klean_prelude_test.ts
@@ -185,9 +189,9 @@ jobs:
 
   k-smoke:
     needs: [d01-tlc, controller-binary]
-    # Cutover C2: always() disables the implicit success() gate so a skipped
+    # Cutover C2: !cancelled() disables the implicit success() gate so a skipped
     # d01 (TLA+ unchanged) does not skip k-smoke; a failed d01 still does.
-    if: ${{ always() && (github.event_name == 'workflow_dispatch' || inputs.k_compile || inputs.k_examples || inputs.klean_export || inputs.axiom_audit) && (needs.d01-tlc.result == 'success' || needs.d01-tlc.result == 'skipped') && needs.controller-binary.result == 'success' }}
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || inputs.k_compile || inputs.k_examples || inputs.klean_export || inputs.axiom_audit) && (needs.d01-tlc.result == 'success' || needs.d01-tlc.result == 'skipped') && needs.controller-binary.result == 'success' }}
     name: Compile K semantics, execute examples, export to Lean
     runs-on: ubuntu-22.04
     timeout-minutes: 45
@@ -233,11 +237,8 @@ jobs:
       - name: Record K toolchain
         run: k7pl-ci record-toolchain
 
-      - name: Test Verso executable-code extraction contract
-        run: python3 scripts/ci/test_code_artifact_contract.py
-
       - name: Compile K definition and run examples
-        run: make -C src/k check
+        run: make -C src/k check LAYER_CHECK="k7pl-layer-check"
 
       - name: Compile and exercise the separate K7OS native-boundary profile model
         run: make -C src/k boundary-check OS_BOUNDARY_CHECK="k7pl-ci os-boundary-check"
@@ -291,6 +292,12 @@ jobs:
           path: ${{ runner.temp }}/k7pl-axiom-audit.json
           retention-days: 14
           if-no-files-found: error
+
+      # spec/formal-chain/ is a separate Lake workspace; its own cache must be
+      # populated or the Blueprint build recompiles Mathlib from source.
+      - name: Fetch the Mathlib cache for the formal-chain workspace
+        working-directory: spec/formal-chain
+        run: lake exe cache get
 
       - name: Render Verso Blueprint documentation
         id: blueprint

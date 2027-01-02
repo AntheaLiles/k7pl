@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 
 /-!
@@ -15,7 +16,6 @@ of their children and place them where they belong.
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -25,7 +25,7 @@ block_extension Block.slot (name : String) (titled : Bool) where
   traverse _ _ _ := pure none
   toHtml := some fun _ goB _ data bs => do
     let name := (fromJson? (α := String × Bool) data).toOption.map (·.1) |>.getD ""
-    pure {{<div class={{"k7-slot k7-" ++ name}}>{{← bs.mapM goB}}</div>}}
+    pure html%{<div class={"k7-slot k7-" ++ name}>{← bs.mapM goB}</div>}
   toTeX := some fun _ goB _ _ bs => do
     pure (.seq (← bs.mapM goB))
 

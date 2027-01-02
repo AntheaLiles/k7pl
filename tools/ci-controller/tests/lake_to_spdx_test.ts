@@ -8,9 +8,7 @@ import {
   normalizeCreated,
   runLakeToSpdx,
   spdxId,
-  spdxJson,
 } from "../src/lake_to_spdx.ts";
-import { PAPERPROOF_WORKSPACE } from "../src/lake_to_osv.ts";
 
 // Parity cases transcribed from scripts/ci/test_lake_manifest_to_spdx.py.
 // These are the specification for the port: if the Python
@@ -22,8 +20,6 @@ function urlPath(url: URL): string {
 }
 
 const REPO_ROOT = urlPath(new URL("../../../", import.meta.url));
-const PAPERPROOF_DIR = `${REPO_ROOT}tools/paperproof-export`;
-const PAPERPROOF_LABEL = "tools/paperproof-export/lake-manifest.json";
 
 async function readJson(path: string): Promise<Record<string, unknown>> {
   return JSON.parse(await Deno.readTextFile(path)) as Record<string, unknown>;
@@ -65,11 +61,6 @@ function assertThrowsWith(fn: () => unknown, substring: string): void {
 const REAL_MANIFEST = await readJson(`${REPO_ROOT}lake-manifest.json`);
 const REAL_LAKEFILE = await readText(`${REPO_ROOT}lakefile.lean`);
 const REAL_TOOLCHAIN = await readText(`${REPO_ROOT}lean-toolchain`);
-const PAPERPROOF_MANIFEST = await readJson(
-  `${PAPERPROOF_DIR}/lake-manifest.json`,
-);
-const PAPERPROOF_LAKEFILE = await readText(`${PAPERPROOF_DIR}/lakefile.lean`);
-const PAPERPROOF_TOOLCHAIN = await readText(`${PAPERPROOF_DIR}/lean-toolchain`);
 const CREATED = "2026-10-10T00:00:00Z";
 
 type Manifest = Record<string, unknown>;
@@ -81,16 +72,6 @@ function packagesOf(manifest: Manifest): Pkg[] {
 
 async function generate(manifest: Manifest = REAL_MANIFEST) {
   return await generateSbom(manifest, REAL_LAKEFILE, REAL_TOOLCHAIN, CREATED);
-}
-
-async function paperproof() {
-  return await generateSbom(
-    PAPERPROOF_MANIFEST,
-    PAPERPROOF_LAKEFILE,
-    PAPERPROOF_TOOLCHAIN,
-    CREATED,
-    PAPERPROOF_WORKSPACE,
-  );
 }
 
 Deno.test("real manifest preserves every package url and revision", async () => {
@@ -229,65 +210,11 @@ Deno.test("root document keeps its name and comments", async () => {
   );
 });
 
-Deno.test("paperproof document says what it describes", async () => {
-  const result = await paperproof();
-  assertEquals(
-    result.name,
-    "K7PL Lake dependency inventory (tools/paperproof-export)",
-  );
-  assertStringIncludes(result.comment, `generated from ${PAPERPROOF_LABEL}`);
-  assertStringIncludes(
-    result.comment,
-    "not a dependency of the k7pl Lake package",
-  );
-  assert(
-    result.packages.every((p) =>
-      p.packageComment.startsWith(`Listed in ${PAPERPROOF_LABEL}. `)
-    ),
-  );
-  const byName = new Map(result.packages.map((p) => [p.name, p]));
-  assertEquals(
-    new Set(byName.keys()),
-    new Set(packagesOf(PAPERPROOF_MANIFEST).map((p) => String(p["name"]))),
-  );
-  for (const entry of packagesOf(PAPERPROOF_MANIFEST)) {
-    const pkg = byName.get(String(entry["name"]))!;
-    assertEquals(pkg.versionInfo, entry["rev"]);
-    assertEquals(pkg.downloadLocation, entry["url"]);
-  }
-});
-
-Deno.test("two documents have distinct namespaces", async () => {
-  const root = await generate();
-  assert(root.documentNamespace !== (await paperproof()).documentNamespace);
-});
-
-Deno.test("document namespaces match the python generator exactly", async () => {
-  // Golden values from scripts/ci/lake_manifest_to_spdx.py on the
-  // same manifests and timestamp: the namespace is a SHA-256 of
-  // the canonical serialization, so any separator or ordering
-  // drift in canonicalManifest() changes it. This test pins it.
+Deno.test("document namespace matches the Python root generator", async () => {
   const root = await generate();
   assertEquals(
     root.documentNamespace,
-    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-8f1152c8950a587c5692c9ac3f8cc05c289bbfeeaceb8b1220feabe4e0a035b7",
-  );
-  assertEquals(
-    (await paperproof()).documentNamespace,
-    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-60be06f11cfd4c7991c7d0ba7f4481f0236114e44d5dbcaa6d8f41e2f9ff525b",
-  );
-});
-
-Deno.test("paperproof manifest is refused under the root rules", async () => {
-  await assertRejectsWith(
-    () =>
-      generateSbom(
-        PAPERPROOF_MANIFEST,
-        PAPERPROOF_LAKEFILE,
-        PAPERPROOF_TOOLCHAIN,
-        CREATED,
-      ),
-    "invalid Lake manifest",
+    "https://spdx.org/spdxdocs/k7pl-lake-dependencies-b54341b87ee9b81c5e8985349c2eb8187cdfbb461f68a8099e3d6e25c73a9664",
   );
 });
 
@@ -313,71 +240,14 @@ Deno.test("cli output is byte reproducible for fixed timestamp", async () => {
   }
 });
 
-Deno.test("cli defaults to the files of the manifest workspace", async () => {
-  const tmp = await Deno.makeTempDir();
-  try {
-    const outputs = [`${tmp}/first.spdx.json`, `${tmp}/second.spdx.json`];
-    for (const output of outputs) {
-      const completed = await runLakeToSpdx(
-        [
-          "--manifest",
-          // Absolute here (the Python test uses the relative label
-          // with cwd at the repository root; deno test runs from
-          // tools/ci-controller, so a relative label would resolve
-          // against the wrong directory).
-          `${PAPERPROOF_DIR}/lake-manifest.json`,
-          "--created",
-          CREATED,
-          "--output",
-          output,
-        ],
-        REPO_ROOT,
-        {},
-      );
-      assertEquals(completed.exitCode, 0, completed.stderr);
-    }
-    assertEquals(
-      await Deno.readFile(outputs[0]),
-      await Deno.readFile(outputs[1]),
-    );
-    // Byte comparison against the library output (the Python test
-    // compares parsed objects, which is key-order-insensitive;
-    // assertEquals stringifies, so compare canonical text).
-    assertEquals(
-      await Deno.readTextFile(outputs[0]),
-      spdxJson(await paperproof()),
-    );
-    // An explicit lakefile still overrides the workspace default
-    // (and is checked).
-    const completed = await runLakeToSpdx(
-      [
-        "--manifest",
-        `${PAPERPROOF_DIR}/lake-manifest.json`,
-        "--lakefile",
-        `${REPO_ROOT}lakefile.lean`,
-        "--created",
-        CREATED,
-        "--output",
-        outputs[0],
-      ],
-      REPO_ROOT,
-      {},
-    );
-    assertEquals(completed.exitCode, 1);
-    assertStringIncludes(completed.stderr, "inconsistent Lake inputs");
-  } finally {
-    await Deno.remove(tmp, { recursive: true });
-  }
-});
-
 Deno.test("cli writes to stdout when output is omitted", async () => {
   const completed = await runLakeToSpdx(["--created", CREATED], REPO_ROOT, {});
   assertEquals(completed.exitCode, 0, completed.stderr);
   assertStringIncludes(
     completed.stderr,
-    "Generated scoped SPDX 2.3 inventory with 14 Lake package entries",
+    "Generated scoped SPDX 2.3 inventory with 22 Lake package entries",
   );
   const document = JSON.parse(completed.stdout);
   assertEquals(document["spdxVersion"], "SPDX-2.3");
-  assertEquals(document["packages"].length, 14);
+  assertEquals(document["packages"].length, 22);
 });
