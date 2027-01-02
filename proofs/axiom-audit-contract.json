@@ -3470,6 +3470,24 @@
         "Quot.sound"
       ],
       "role": "Exclude self-payload outputs in every subterm of every reachable representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.step_scoped",
+      "axioms": [],
+      "role": "Preserve both scope indices for every delayed-shift reduction rule"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.source_closed",
+      "axioms": [],
+      "role": "Check closedness of the erased simply typed witness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.closed_failure",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Refute strong normalisation even on the subtype of closed explicit terms"
     }
   ]
 }

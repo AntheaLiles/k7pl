@@ -311,7 +311,14 @@ Le témoin de Melliès se note, avec le premier indice égal à un et $`I=\lambd
 Le terme source simplement typé est fortement normalisant pour β. Sa traduction à substitutions explicites
 admet une suite infinie. La transcription Lean vérifie les deux propriétés sur le même terme.
 La composition propage une substitution avant de simplifier le décalage. Un nouveau rédex apparaît
-alors sous les clôtures. Le choix de l'indice laisse cette réduction possible.
+alors sous les clôtures.
+
+On peut imposer la portée à chaque étape. Une substitution de $`n` vers $`m` fournit
+$`n` images à $`m` variables disponibles. Le décalage passe de $`n` à $`n+1`.
+Lean vérifie que chaque règle de la réduction transcrite préserve les indices de portée.
+Le terme initial est fermé et la réduction infinie subsiste dans le sous-type des termes fermés.
+La portée seule ne peut donc expliquer la terminaison de l'expansion de K7PL.
+Il reste à établir cette propriété pour ses règles propres.
 
 Pour $`\lambda_{\mathrm{ex}}`, Kesner établit cette préservation pour les termes du λ-calcul
 {cite "kesnerSafeComposition2009"}[]. Changer les règles de composition change donc le problème.

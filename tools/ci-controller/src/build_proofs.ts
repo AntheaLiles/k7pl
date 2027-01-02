@@ -529,6 +529,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_congr",
   "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_step",
   "K7PL.Proofs.Metatheory.Boudol.Handshake.no_self_subterm",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.step_scoped",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.source_closed",
+  "K7PL.Proofs.Metatheory.ExplicitLoop.closed_failure",
 ] as const;
 
 /**
