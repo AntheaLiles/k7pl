@@ -8,7 +8,8 @@ SPDX-License-Identifier: CC-BY-4.0
 The 25 December 2026 review *K7PL et les fondations des calculi, calcul par calcul* defines the scope of
 [PR #352](https://github.com/AntheaLiles/k7pl/pull/352). This is the live inventory for all seven chapters,
 the conclusion and Annex A. The [execution plan](calculi-foundations-execution-plan.md) orders the work.
-The specification remains the authority for language claims.
+The [chapter and source matrix](calculi-specification-evidence.md#chapter-and-source-matrix)
+links every entry to a use site and its evidence. The specification remains the authority for language claims.
 
 ## Reading the review
 
