@@ -3591,6 +3591,49 @@
         "Quot.sound"
       ],
       "role": "Theorem 3.1, reproduce a coordinatewise continuous stream function on every input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.sound",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Parrow et al. Theorem 6 under nominal laws and induction on alpha classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.distinguish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Parrow et al. Lemma 8 via the pointwise stabilizer orbit"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Parrow et al. Theorem 9 for bounded finitely supported conjunctions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.support_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Transpositions preserve the name family but no finite set fixes each member"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Control.empty_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "A two-state model with static agreement and an empty matching image"
     }
   ]
 }

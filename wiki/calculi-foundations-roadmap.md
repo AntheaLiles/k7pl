@@ -152,7 +152,8 @@ The minimum fragment needed by K7PL remains open. The [scheduler comparison](cal
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both
-alternation options. Nominal quantification is a separate target and spatial isolation a separate study.
+alternation options. [Nominal modal equivalence](calculi-specification-evidence.md#nominal-observations-and-bisimulation)
+uses bounded, finitely supported conjunctions. The K7PL instance and spatial isolation remain separate studies.
 The selection item remains open. The demonstration below covers the service queries and the scheduler model.
 [Both recurrence formulas](../proofs/Metatheory/CarreiroRecurrence.lean) agree on arbitrary structures.
 [Separation](../proofs/Metatheory/AlternationFree.lean) rules out a uniform alternation-free equivalent
