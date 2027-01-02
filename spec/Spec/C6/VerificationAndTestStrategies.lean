@@ -223,8 +223,18 @@ $$`WF(a)=(GF\,T_a\lor GF\,\neg E_a),\qquad SF(a)=(GF\,T_a\lor FG\,\neg E_a).`
 Ces schémas reprennent les formules 17 et 18 de Lamport {cite "lamportTemporalLogicActions1994"}[].
 _Obligation de transfert._ L'action de la transcription est une relation entre états.
 Si deux étiquettes relient les mêmes états et qu'une seule appartient à la classe, le couple perd cette distinction.
-Chaque profil doit justifier que le couple détermine l'appartenance ou expliciter la mémorisation de l'action.
-Il reste à vérifier que cette représentation préserve l'activation et la réalisation sur les chemins du profil.
+Lean vérifie deux représentations des classes de pas.
+Si on oublie l'étiquette par quantification existentielle, l'activation se conserve.
+La réalisation se conserve et se reflète à chaque pas légal si et seulement si les transitions
+de mêmes extrémités qui changent la projection s'accordent sur l'appartenance à la classe.
+
+On peut aussi ajouter à chaque état l'étiquette du pas qui y conduit, avec une marque vide à l'état initial.
+La projection continue de lire uniquement la configuration. Un changement d'étiquette seul reste invisible.
+La relation sur les couples lit l'étiquette dans l'état d'arrivée.
+À chaque position, Lean retrouve exactement la réalisation et l'activation de la classe étiquetée,
+donc les deux conditions d'équité, dans les deux sens.
+Cette construction conserve tous les pas. Elle ne justifie ni la suppression des pas internes
+ni la correspondance avec les exécutions du chapitre 4.
 
 Considérons deux états qui alternent. Dans chaque sens, deux transitions portent les étiquettes
 `serve` et `skip`. La projection est l'identité et la classe observée contient les seuls pas `serve`.

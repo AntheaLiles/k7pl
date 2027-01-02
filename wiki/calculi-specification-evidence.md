@@ -1842,6 +1842,30 @@ both fail. Existentially forgetting labels now counts every `skip` as `serve` an
 A constant projection also makes both pass by disabling every counted step.
 These controls use periodic runs. They do not instantiate an actor scheduler or prove fair-path transport.
 
+### Representing labelled fairness by state pairs
+
+[LabelledFairness](../proofs/Metatheory/LabelledFairness.lean) connects the triples in C6 to
+[Lamport §5.3, equations 17–18](../proofs/Metatheory/ActionFairness.lean). Fix the edge relation,
+action class and projection. Erasing labels existentially preserves enabledness. For occurrence
+on every legal edge, `erase_iff` gives the precise additional condition. Parallel edges that change
+the projection must agree on membership. This characterises pointwise occurrence, a stronger
+requirement than equal fairness verdicts on one path. The skip cycle above violates it.
+
+Alternatively store the incoming label, initially absent, and inspect the destination's label.
+Keep the original projection. Every enabled labelled edge supplies a successor with that label,
+and every counted pair supplies a labelled edge. The recorded trace has exactly the original
+occurrences. Thus `weak_record` and `strong_record` preserve and reflect both tests even on
+aperiodic paths. No step is deleted or inserted. This representation costs at most n(k+1)
+states for n original states and k labels. It does not derive the C4 transition relation,
+justify collapsing silent steps or turn step counts into elapsed time.
+
+Run `cd proofs && lake build Metatheory.LabelledFairness && lake env leanchecker --fresh Metatheory.LabelledFairness`
+with Lean 4.34.0. Expect no axioms for `erase_iff` and exactly `propext` and `Quot.sound` for the
+five other declarations. From the root run `deno test tools/ci-controller/tests/modal_profiles_test.ts`.
+The [finite control](../tools/ci-controller/tests/modal_profiles_test.ts) compares both verdicts
+on every two-edge cycle of all 256 two-state graphs over serve and skip, including self-loops.
+On a repeating cycle the previous edge supplies the initial label. Its value has no effect on enabledness.
+
 ## Scheduler profile and differential replay
 
 The [scheduler](../models/K7PLScheduler.tla) and [fair profile](../models/TLA03-FairScheduler.cfg)
@@ -2020,6 +2044,15 @@ set -e
 (cd tools/ci-controller && deno test tests/asynchronous_election_test.ts tests/transformer_quotient_test.ts \
   tests/pattern_selection_test.ts tests/case_study_iii_test.ts)
 ```
+
+### Integration check at 096d431e
+
+[Impact analysis](https://github.com/AntheaLiles/k7pl/actions/runs/52948715496/job/163941193468),
+[formal semantics](https://github.com/AntheaLiles/k7pl/actions/runs/52948715496/job/163941635882)
+and [wiki validation](https://github.com/AntheaLiles/k7pl/actions/runs/52948714658/job/163932698091)
+all checked out merge `b18d111be8fbce218286cb09e0a67cbbd48768e0`, head `096d431e` on
+`4e4a401e`. CI passed, including K export and the exact audit of 428 declarations.
+Wiki publication was skipped. Later proof additions require their own run.
 
 ### Earlier evidence by job
 

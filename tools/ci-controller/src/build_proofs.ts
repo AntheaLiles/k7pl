@@ -532,6 +532,12 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.ExplicitLoop.step_scoped",
   "K7PL.Proofs.Metatheory.ExplicitLoop.source_closed",
   "K7PL.Proofs.Metatheory.ExplicitLoop.closed_failure",
+  "K7PL.Proofs.Metatheory.LabelledFairness.taken_record",
+  "K7PL.Proofs.Metatheory.LabelledFairness.disabled_record",
+  "K7PL.Proofs.Metatheory.LabelledFairness.weak_record",
+  "K7PL.Proofs.Metatheory.LabelledFairness.strong_record",
+  "K7PL.Proofs.Metatheory.LabelledFairness.erase_iff",
+  "K7PL.Proofs.Metatheory.LabelledFairness.disabled_endpoints",
 ] as const;
 
 /**

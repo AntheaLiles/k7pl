@@ -107,3 +107,4 @@ import Metatheory.ReferenceCorrespondence
 import Metatheory.ReachabilityBoundary
 import Metatheory.HandshakeSorts
 import Metatheory.ExplicitScope
+import Metatheory.LabelledFairness
