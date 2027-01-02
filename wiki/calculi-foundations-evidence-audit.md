@@ -105,6 +105,11 @@ The 1932 postulates added on the branch concerned a different question and have 
 
 ## 3. Lot-by-lot actual work
 
+This section preserves the initial gap analysis. “Still required” describes that review.
+For current ownership use the [handoff](calculi-foundations-execution-plan.md#review-rows-by-destination).
+The [chapter matrix](calculi-specification-evidence.md#chapter-and-source-matrix) records later evidence.
+The remaining local source check concerns the fit of each citation to the actual statement.
+
 ### L1 — Transition semantics and property logic
 
 Base: sequential and concurrent configuration forms in C4. The explicit triad and temporal changes are branch work.
@@ -181,7 +186,7 @@ Compare the output with `python3 scripts/check_spec.py`. The readers in
 [statement ontology](../scripts/spec_checks/statement_ontology.py) match exactly four colons.
 They miss the five-colon proposition `thm:echange_contraction` in
 [graded typing](../spec/Spec/C3/GradedSystem.lean), including its nested four-colon slots.
-The discrepancy remains open. This diagnostic changes neither the pinned inventory nor the proposition's
+The discrepancy is tracked in [#350](https://github.com/AntheaLiles/k7pl/pull/350). This diagnostic changes neither the pinned inventory nor the proposition's
 `under-review` state and `none` evidence.
 
 To reproduce from the repository root, count live sources once and check the generated bibliography.
@@ -222,7 +227,8 @@ for (const field of ["kind","evidence"]) {
   console.log(field, Object.fromEntries(Object.keys(counts).sort().map(k => [k, counts[k].length])));
 }
 console.log({calculi: [...map.matchAll(/^### /gm)].length, entries: marks.length,
-  checked, open: marks.length - checked, actions: [...plan.matchAll(/^\d+\. /gm)].length,
+  checked, open: marks.length - checked,
+  transferred: [...map.matchAll(/^- \[Review \d+, transferred/gm)].length, actions: [...plan.matchAll(/^\d+\. /gm)].length,
   references: Object.keys(JSON.parse(read("references.json")).entries).length});
 '
 python3 -m unittest scripts.ci.test_specbib_fresh
@@ -235,3 +241,22 @@ Every claim must identify its exact source passage, the primary publication resu
 ## 6. Follow-up against the specification
 
 The [claim matrix](calculi-specification-evidence.md) supersedes the baseline for the passages revised in C1, C2, C3, C4, C6 and C7. Gorla (2010) and Bancilhon and Ramakrishnan (1986) are now cited and the generated bibliography follows the canonical JSON. The positive call-graph case has synthetic operation counts, without runtime claims for K7PL. C6 retains interpreter fidelity as a target. Its conditional forward argument does not establish that target.
+
+### Attribution checks retained in #352
+
+Review 22 concerns the statements already made in this branch. Start with the
+[edition questions recorded in #356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/calculi-foundations/README.md#questions-settled-by-sedimentation-1-january-2027).
+These are leads for checking the [catalogue](references.json). A metadata difference alone
+does not establish an error.
+
+- [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) cites `selingerGraphical2011`.
+  Distinguish the volume year from online publication and check Theorem 3.1 and Caveat 3.2
+  in the edition used.
+- The same passage cites `delpeuchVicaryPlanar2022` as an arXiv version. Check the scalar
+  example against the LMCS version before adding its DOI or switching editions.
+- [C2](../spec/Spec/C2/AlgebrasCoalgebrasAndFixedPoints.lean) cites `plotkinAdequacyLecture2001`.
+  Check the claim against the cited lecture and distinguish the FoSSaCS paper.
+
+The independent check of the review package's 17 notices stays in #356. Attach findings
+to the affected entries and record any remaining gap at the passage. Regenerate SpecBib
+through the repository generator if the catalogue changes.

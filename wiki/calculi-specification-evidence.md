@@ -81,7 +81,11 @@ Outstanding transfers remain in the [literature watch](#transfer-questions-under
 
 ## Published results and Lean transcriptions
 
-The result numbers refer to the cited editions. “Open” means the source proof still needs transcription.
+The result numbers refer to the cited editions. [#356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#source-transcriptions-from-352)
+takes the eight open entries and the remaining portions of partial transcriptions.
+[#357](https://github.com/AntheaLiles/k7pl/blob/043b4ff1f571e4e77f35193ab935d7aa2c981deb/theoretical-projects/theory-transfer-obligations.md#conditions-for-discharging-shared-rows) tracks the K7PL guarantees.
+The [local dossier](calculi-foundations-execution-plan.md#remaining-checks-in-352) covers the evidence delivered in #352.
+“Open” means the source proof still needs transcription.
 The names in the last column are the only Lean transcriptions claimed by this table.
 Earlier K7PL examples, counterexamples and conditional lemmas have separate evidence above.
 

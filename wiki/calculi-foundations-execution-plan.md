@@ -6,14 +6,15 @@ SPDX-License-Identifier: CC-BY-4.0
 # K7PL — Calculi foundations execution plan
 
 Planning baseline: 2026-12-25
-Current status: L1.1 and independent checks across L1–L7 are in progress. No full lot is closed.
+The [handoff](#review-rows-by-destination) separates three local checks from work in #356 and #357.
+The seven work packages span several PRs. Their scientific acceptance criteria still apply.
 Detailed inventory: [calculi-foundations-roadmap.md](calculi-foundations-roadmap.md).
 Evidence audit: [calculi-foundations-evidence-audit.md](calculi-foundations-evidence-audit.md).
 L1.1 work record: [calculi-l1-1-transition-system.md](calculi-l1-1-transition-system.md).
 
 ## 1. Governance
 
-This plan orders the remaining work by potential impact on the normative specification. The roadmap is the live inventory. Its [historical reconciliation](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) distinguishes review snapshots. The lots below group them by semantic dependency, deliverable and acceptance condition.
+This plan orders work across #352, #356 and #357 by potential impact on the normative specification. The roadmap is the live inventory. Its [historical reconciliation](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) distinguishes review snapshots. The lots below group them by semantic dependency, deliverable and acceptance condition.
 
 No lot is closed by a literature citation, a prose explanation, a sketch, or a bounded model check alone. Every claim must be matched to the evidence class that supports it: Lean proof, mathematical proof, bounded model checking, runtime experiment, or documentary comparison. No result established for a source calculus transfers automatically to K7PL.
 
@@ -211,18 +212,20 @@ Independent work is authorized while L1.1 is open. The [inventory](calculi-found
 
 ### Work carried forward from PR #352
 
-The author approved merging the reviewed changes with the unfinished work still open.
-This changes the merge condition only. Every demonstration in the [inventory](calculi-foundations-roadmap.md)
-remains required. The [PR checklists](https://github.com/AntheaLiles/k7pl/pull/352) record the review snapshot.
-Do not add the overlapping rows together to estimate scientific progress.
+The author accepted carrying unfinished demonstrations forward. The PR checklists now
+track work at its destination. A transfer changes responsibility only. All hypotheses,
+negative controls, limitations and scientific acceptance criteria remain in force.
 
-After #352, [PR #356](https://github.com/AntheaLiles/k7pl/pull/356) compares the competing contracts in phase 3.
-It also carries the [Datalog study](https://github.com/AntheaLiles/k7pl/blob/bc7bfa1728f4f5ed874f56564dff1fbe5204e31a/theoretical-projects/datalog-layer-integration.md)
-from [the closed PR #353](https://github.com/AntheaLiles/k7pl/pull/353).
-[Phase 5](https://github.com/AntheaLiles/k7pl/pull/357) tracks transfers to the language and kernel premises.
-A comparison does not imply adoption. A published result still needs its own hypotheses checked for each layer.
-The [reproduction table](calculi-specification-evidence.md#evidence-added-after-the-integration-review)
-distinguishes local verification from historical workflows.
+- [#356 source work](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#source-transcriptions-from-352) starts from the eight untranscribed
+  entries and the partial results in the [ledger](calculi-specification-evidence.md#published-results-and-lean-transcriptions).
+  Keep the literature watch, phase 3 comparisons and Datalog study from closed #353 there.
+  [Decisions](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#final-decisions) are the last stage of #356, after the evidence and comparisons.
+- [#357](https://github.com/AntheaLiles/k7pl/blob/043b4ff1f571e4e77f35193ab935d7aa2c981deb/theoretical-projects/theory-transfer-obligations.md#obligations-received-from-352) owns the phase 5 guarantees on actual K7PL rules.
+  Use the four inputs in §6 independently. For a mixed question, #356 compares the alternatives
+  and records the decision. #357 establishes or refutes its consequences on K7PL.
+- [#352](#remaining-checks-in-352) retains verification of what it already reports.
+  The [reproduction table](calculi-specification-evidence.md#evidence-added-after-the-integration-review)
+  distinguishes local verification from historical workflows.
 
 Resume at the affected artifact below. Use the original action in §2 and the corresponding ledger entry above
 for its full scope. Update the statement, proof or profile with the disposition and limits before updating
@@ -258,3 +261,108 @@ These source-level demonstrations remain required for the corresponding K7PL cla
 | Faithful operational projection | Executable or inductive primitive rules for the relevant source fragment, including stores and permission changes | Prove primitive erasure, preserve same-value writes in the log, and justify the discipline under allocation, release and transfer. Then instantiate the macro projection and interpreter correspondence on that fragment. |
 
 Independent work can continue on trace composition, explicit communication edges, frame identity, completion policies and their counterexamples. A conditional result does not clear a deferred item.
+
+## Remaining checks in 352
+
+Three checklist rows remain. Complete them for evidence delivered in this PR. Each later PR
+must add its own verification to the corresponding artifact when it supplies new work.
+
+| Review | What to verify | Starting point |
+|---|---|---|
+| 22 | Check attributions in the remaining passages against the original editions. Qualify, exclude or flag any unsupported statement. Separate metadata corrections from the missing transcriptions. | [Source audit](calculi-foundations-evidence-audit.md#3-lot-by-lot-actual-work) and [bibliographic observations](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/calculi-foundations/README.md#questions-settled-by-sedimentation-1-january-2027) |
+| 41 | Supply source, assumptions, artifact and revision, command, expected and observed result, negative control, limits, status and CI for each demonstration. | [Evidence by artifact](calculi-specification-evidence.md#verification-by-artifact) |
+| 77 | Reconcile those records with the 39 inventory entries and all seven chapters. Check each evidence class and link to a run covering the relevant revision. | [Chapter matrix](calculi-specification-evidence.md#chapter-and-source-matrix) and [reproduction](calculi-specification-evidence.md#reproduction) |
+
+Two checks occur outside the three checkbox labels.
+
+- The [bounded fork study](calculi-l1-1-fork-join-design.md#bounded-model-obligations)
+  calls for cases beyond the [TLA-08 profiles](../models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension).
+  Record the uncovered cases and their limits in the dossier. Keep the unbounded correspondence in #357.
+- For the revision under review, check the CI aggregate, the formal job including exact axiom sets,
+  the profile verdicts and the export validation separately. The [local replay](calculi-specification-evidence.md#local-checks-at-e2c9401b)
+  covered 410 of 494 declarations. The [proposal for a separate domain audit](../proofs/FORMALIZATION-PLAN.md#priorité-dassurance-ci--indépendance-du-domaine)
+  is a CI improvement, separate from the current integration check.
+
+## Review rows by destination
+
+This is the wording of the 49 open rows at `b7fba5ac` with links made relative to this file.
+The numbers identify rows in the 30 December review. They carry no priority or proof status.
+Each row has one primary destination. A comparison and its later implementation proof can share
+an example. The 231 checked rows remain unchanged. The five migration actions in #350 are excluded.
+
+| Original list | Still in #352 | To #356 | To #357 | Total open at handoff |
+|---|---:|---:|---:|---:|
+| Thematic and verification | 1 | 8 | 14 | 23 |
+| Calculi | 1 | 2 | 0 | 3 |
+| Work packages | 1 | 10 | 12 | 23 |
+| Total | 3 | 20 | 26 | 49 |
+
+### Attribution and evidence in #352
+
+[Working checklist](#remaining-checks-in-352)
+
+| Review | Original action |
+|---|---|
+| 22 | Complete primary-source checks for the remaining calculi and replace each unsupported attribution with a scoped statement, a justified exclusion or an open obligation. |
+| 41 | For each demonstration: verified primary reference, assumptions, artefact/version, reproduction command, expected result, proof/test/counterexample, limits, status and CI link. |
+| 77 | Produce the calculus × chapter × status × evidence matrix and the reproducibility dossier. |
+
+### Source results and choices in #356
+
+[Working checklist](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#source-transcriptions-from-352)
+
+| Review | Original action |
+|---|---|
+| 3 | Determine the fragment needed on reachable profiles and justify transport of fair paths from C4. Preserve the difference between step count and elapsed time. |
+| 4 | Keep ordinary substitution sort-preserving. Compare a specialised cut with a typed relay. Establish typing, confinement and progress for each. Compare synchronised delivery against separate durable commitment. Preserve the complete journal goal and handle cross-level causality and recovery. |
+| 5 | Retain both readings and the [structural congruence target](../spec/Spec/C4/OperationalSemantics.lean). Account for the time channel, unused outputs, capture and grades in each. No Gorla criterion follows from this result projection. |
+| 12 | Keep both delegation variants under study. Compare exclusion through nested payloads with linear transfer through messages, cancellation and recovery. The [name relation](../spec/Spec/C4/MetalanguageSortSystem.lean), locality proof and dynamic wait graph simulation remain open. No typing rule or proof status changed in this review. |
+| 14 | Verify image-finiteness or justify nominal observations for the actual K7PL profiles. Check whether silent transitions preserve the chosen observations, including divergence and fairness. |
+| 15 | Complete the [published proof transcriptions](calculi-specification-evidence.md#published-results-and-lean-transcriptions) and maintain the [literature watch](calculi-specification-evidence.md#transfer-questions-under-literature-review) for unsupported transfers. Work on published results first. Keep original K7PL proof obligations deferred. |
+| 17 | Review any proposed demotion of neighbours and contrasts at its own entry. The separate Table 3 question and arbitrary ring sizes remain open. Petri and PEPA have scoped profiles. No demotions. |
+| 28 | Define the administrative frame, environment, residual-mailbox and global finality policies. |
+| 34 | Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case. |
+| 37 | Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides. |
+| 46 | Define observations, barbs if needed, traces, contexts, strong/weak bisimulation and congruence. |
+| 47 | Select the property-logic fragment actually required by K7PL: syntax, interpretation, positivity, μ/ν fixed points and modalities. |
+| 48 | Decide whether alternation, name quantification, data operators or spatial operators are required by a concrete property. |
+| 50 | Establish decidability bounds for the chosen logic and transition-system class; construct witness models, counterexamples and reproducible checks. |
+| 51 | Fix each source λ fragment actually used: pure, linear/affine, polymorphic, control and evaluation strategy. |
+| 52 | Fix the π target: synchronous/asynchronous communication, restriction, names, replication, structural congruence and observations. |
+| 59 | Decide whether leftover typing and graded channel sharing are adopted, adapted or excluded. |
+| 62 | Specify the exact λ fragments used by K7PL, including grammar, typing, reduction and evaluation strategy. |
+| 66 | Verify algebraic-effect and handler signatures/laws, including scoped effects. |
+| 67 | Prove transformer-monoid laws and normal-form claims; give counterexamples outside assumptions. |
+
+### K7PL guarantees in #357
+
+[Working checklist](https://github.com/AntheaLiles/k7pl/blob/043b4ff1f571e4e77f35193ab935d7aa2c981deb/theoretical-projects/theory-transfer-obligations.md#obligations-received-from-352)
+
+| Review | Original action |
+|---|---|
+| 2 | Prove scope and linear usage across binders. LinearNames covers the reference fragment. Graded, many-sorted transfer remains open. General congruence, fair simulation and durable replay stay open. |
+| 7 | Resolve collisions on linear fields. Prove fusion, erasure, Wasm preservation and constant-time publication with replay. |
+| 8 | Establish safe reclamation across replay. Prove scheduling determinism and compiler correctness. Keep empty inputs and rounding order open. |
+| 9 | Resolve unbounded repetition, Sc admission and handler costs. Prove graded hygiene, strong normalisation of expansion and full journal preservation. No control extension or phase policy adopted. |
+| 10 | Prove transfer through partial contexts, graded adjunction laws, K7PL consistency and L2 sharing. Preserve both closure and delegation studies. |
+| 11 | Prove the graded transfer, client parametricity and the link from causal order to complete journal replay. Keep the per-resource comparison separate. |
+| 16 | Establish the runtime observation map, fair-path interpretation, needed alternation and the five Gorla criteria. Keep property logic, encoding and session research active independently of fork/join and H1–H3. |
+| 25 | Establish or refute each of the five translation criteria on a declared source/target pair. Complete the instance and inheritance obligations for psi and the preservation proof for sessions. |
+| 26 | Prove completeness of dependency recording, fresh process allocation, retirement, and composition with the single-frame model. |
+| 27 | Relate nested traces to the composite effect and the interpreter's actual time channel. |
+| 29 | Derive initial root issuance and write authority uniqueness (H1) from the arena rules. |
+| 30 | Derive admissibility, context composition, binding-to-cell mapping and read permissions. |
+| 31 | Justify `vmap` closure sharing under the actual capture and forcing rules. |
+| 32 | Prove primitive erasure and faithful recording of writes and permission changes. Instantiate the macro correspondence and interpreter proofs on the relevant source fragment. |
+| 42 | Define the complete state space: sequential and concurrent configurations, process/mailbox state, arena state, event trace and initial-state contract. |
+| 43 | Define a labelled transition system, its action alphabet and erasure to the current unlabelled reduction. |
+| 44 | Decompose the current big-step `parallel`/`vmap` rules into elementary interleaving transitions. |
+| 53 | Define adequacy over complete configurations (term, arena state and trace). |
+| 55 | Give a constructor-by-constructor encoding, proofs and counterexamples. |
+| 56 | Prove type preservation for K7PL's session encoding. |
+| 58 | Prove the simulation between the static dependency graph and dynamic wait-for graph, rule by rule; retain cyclic counterexamples outside the hypotheses. |
+| 60 | Construct and verify the proposed psi-calculus instance: equivariance, sorts, compatibility predicates and subsort relation. |
+| 61 | Prove join-pattern coverage and determinism; measure matching cost on a declared workload. |
+| 63 | Instantiate relevant C2 metatheory schemas: substitution commutation, translation preservation, induction/coinduction, termination/productivity, coherence and refinement. |
+| 64 | Separate coeffects, grades, modes, effects and time costs; verify composition laws on actual K7PL operations. |
+| 65 | Establish the CBPV/F ⊣ U correspondence and its thunkability conditions. |

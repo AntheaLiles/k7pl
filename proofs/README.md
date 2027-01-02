@@ -22,6 +22,12 @@ in [Lamport, §5.3](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf).
 The definitions exclude stuttering relative to the same projection. Scheduler fairness remains open.
 Run `lake build Metatheory.ActionFairness` and `lake env leanchecker Metatheory.ActionFairness` here.
 
+[Reference correspondence](Metatheory/ReferenceCorrespondence.lean) covers the asynchronous
+translation up to final congruence. [Session duality](Metatheory/SessionDuality.lean) checks a
+binary fragment. See the [source ledger](../wiki/calculi-specification-evidence.md#published-results-and-lean-transcriptions)
+for directions and hypotheses. [Remaining work](../wiki/calculi-foundations-execution-plan.md#review-rows-by-destination)
+separates published results and final choices in #356 from kernel guarantees in #357.
+
 The [specification comparison](../wiki/calculi-specification-evidence.md) records the value substitution, finite path, communication, sort and reachability results with their assumptions.
 
 The root modules `Grades.lean`, `Structural.lean`, `Memory.lean` and

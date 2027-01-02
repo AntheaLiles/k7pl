@@ -20,7 +20,9 @@ transcribed in Lean establishes its source result. Transfer to K7PL requires the
 [claim matrix](calculi-specification-evidence.md). An open question records where to look next.
 
 The [recount](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction) reads these boxes.
-The PR mirrors them. Work packages overlap and their actions are counted separately.
+The PR mirrors the active boxes. Reviews 34 and 37 are tracked in #356. Their entries retain
+the original wording without a completion mark. Review 41 remains here. Work packages overlap
+and their actions are counted separately.
 Keep results and decisions with the affected statement, proof or model. The entries below point back to them.
 [Work carried forward](calculi-foundations-execution-plan.md#work-carried-forward-from-pr-352) associates the open
 checks with their artifacts. The merge decision does not waive demonstrations or settle language choices.
@@ -162,7 +164,7 @@ using infinite binary trees. Necessity on reachable profiles and the C4 projecti
 - [x] Add the λ/π/μ triad anchor and distinguish modal μ, μF and Parigot's control μ.
 - [x] Explicitly distinguish protocol-recursion μ and situate it relative to the other uses.
 - [x] Relate delay to “next”, permanence to νZ.φ and eventuality to μZ.φ; situate LTL, CTL/CTL*, alternation, parity games and automata.
-- [ ] Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
+- [Review 34, transferred to the final decisions in #356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#final-decisions). Define safety, liveness, starvation and weak/strong fairness over transitions; decide name quantification, alternation and spatiality; state decidability bounds and the finite-state case.
 - [x] **Required demonstration:** express representative K7PL properties in μ-calculus (and LTL fragments), produce a transition model, model-checking result and counterexamples; exhibit a property requiring higher alternation.
 
 ## Functional and control calculi
@@ -396,7 +398,7 @@ separate borrowing, shared single actions, replication and residual contexts.
 use paired natural multiplicities. Four filters distinguish resource balance, identity and order.
 The choice of grade placement and adoption remains open. The checked box compares published signatures.
 
-- [ ] Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.
+- [Review 37, transferred to the final decisions in #356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#final-decisions). Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.
 - [x] **Required demonstration:** protocol with a shared channel and bounded replication, compared with Granule.
 
 ### Multiparty sessions and choreographies — useful contrast
