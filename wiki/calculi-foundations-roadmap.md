@@ -111,7 +111,9 @@ The [private step construction](../proofs/Metatheory/PrivateSteps.lean) gives a 
 [Private commutation](../proofs/Metatheory/PrivateCommutation.lean) holds for the scoped pair and yields Corollaries 1–3.
 [Class paths](../proofs/Metatheory/AsyncPaths.lean) preserve asynchrony without discarding target transitions.
 [Sending the subject itself](../proofs/Metatheory/PrivateFreshness.lean) separates the local rule from the freshness test alone.
-[The closed control](../proofs/Metatheory/ReachabilityBoundary.lean) cannot be a whole derivative. Subterms remain open.
+[The closed control](../proofs/Metatheory/ReachabilityBoundary.lean) cannot be a whole derivative.
+[Handshake roles](../proofs/Metatheory/HandshakeSorts.lean) exclude self-payload outputs in every
+subterm of every congruent representative reached from a translation.
 [Theorems 1–3](../proofs/Metatheory/ReferencePaths.lean) give class completion, success equivalence and divergence reflection.
 [Weak correspondence](../proofs/Metatheory/ReferenceCorrespondence.lean) uses final congruence on representatives.
 [Literal completion](calculi-specification-evidence.md#literal-completion-and-final-congruence)
@@ -144,8 +146,7 @@ on positive bodies. [Entry priorities](../proofs/Metatheory/WilkePriority.lean) 
 [The two extremal laws](../proofs/Metatheory/WilkeExtrema.lean) select the least for μ and greatest for ν.
 The [structural compiler](../proofs/Metatheory/WilkeCompiler.lean) connects nested positive formulas,
 flat finite automata, return segments and parity games on the same pointed structure.
-The Lean separation argument and the minimum fragment
-needed by K7PL remain open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
+The minimum fragment needed by K7PL remains open. The [scheduler comparison](calculi-specification-evidence.md#scheduler-profile-and-differential-replay)
 checks the two-fibre graph against TLC with and without fairness. It does not establish actor correspondence.
 The general lower bound comes from Carreiro et al. It is not inferred from that graph.
 The [scope decisions](calculi-specification-evidence.md#scope-of-the-property-logic) retain both

@@ -119,7 +119,15 @@ Ce processus fermé ne termine aucun chemin fini issu d'une traduction, même à
 En effet, depuis toute classe atteinte, des pas inertes permettent de rejoindre une classe traduite.
 En l'absence de pas inerte, la classe atteinte est donc déjà celle d'une traduction.
 Toute réduction qui en part admet alors deux échanges privés à sa suite, alors que zéro n'en admet aucun.
-Ce contrôle local laisse ouverte la présence du processus comme sous-terme.
+Une vérification indépendante exclut aussi cet envoi dans tout sous-terme atteint.
+Pour les clauses de Boudol, on distingue trois rôles de noms.
+Le canal source transmet le premier nom privé, celui-ci transmet le second, puis le second transmet la donnée source.
+À chaque échange, la valeur reçue a le rôle attendu par la continuation.
+Une restriction choisit le rôle du nom lié. Permuter deux restrictions permute ces choix.
+Lean vérifie que la réduction et la congruence structurelle préservent cette attribution,
+y compris sous les gardes et la réplication pour la congruence.
+Aucun rôle ne se transmet lui-même, même si la source envoie un nom sur lui-même.
+Cet invariant local ne règle ni les conventions de la définition 5 ni les alias de K7PL.
 
 Sur un chemin fini, permuter un pas inerte avec les réductions suivantes n'allonge pas le chemin restant.
 Pour tout premier pas issu d'une traduction, Lean retrouve un pas source (lemme 8 et observation 4).

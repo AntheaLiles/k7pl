@@ -524,6 +524,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Boudol.after_stationary",
   "K7PL.Proofs.Metatheory.Boudol.self_payload_unreachable",
   "K7PL.Proofs.Metatheory.Boudol.no_self_endpoint",
+  "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_map",
+  "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_encode",
+  "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_congr",
+  "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_step",
+  "K7PL.Proofs.Metatheory.Boudol.Handshake.no_self_subterm",
 ] as const;
 
 /**

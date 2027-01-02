@@ -3432,6 +3432,44 @@
         "Quot.sound"
       ],
       "role": "No finite translated run ends at the closed control or a structurally congruent representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_map",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Pull back channel roles along arbitrary name maps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_encode",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Assign the three message roles to every Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_congr",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve roles in both directions of target structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_step",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve roles through asynchronous communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.no_self_subterm",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Exclude self-payload outputs in every subterm of every reachable representative"
     }
   ]
 }
