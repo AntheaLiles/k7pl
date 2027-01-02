@@ -845,6 +845,26 @@ contradiction to state, not to resolve in silence.
 
 ### Decided
 
+- **Citation rule of 2026-12-27: standard, norm or reference
+  article (decided, as reported).** Reported by the resynthesis
+  of the benchmark preparation dated 27 December 2026, which the
+  author shared on 31 December. That document is not in the
+  repository, and the author's own wording is not recorded here.
+  In short:
+  - A claim about a language or a system cites its standard or
+    norm where one exists, otherwise its reference scientific
+    article or book.
+  - A repository or a website only dates the state of an
+    implementation.
+  - Without a normative or scientific reference, the mention
+    stays to establish, with no invented reference.
+  - The levels, in order: standard or norm, reference article or
+    book, versioned official manual, labelled community or author
+    specification, to establish.
+  Applied in the
+  [theory sources](../theoretical-projects/theory-sources.md#names-in-the-text-without-a-key)
+  of PR 356. Bibliography changes still wait for the writing
+  phase (VOC-2026-11-14-013).
 - **Reading lot, eleventh part: answers of 2026-10-29
   (Q-SPEC-601 to Q-ACT-010).** Recorded verbatim in
   [questions](questions.md) as VOC-2026-10-29-013 to

@@ -39,3 +39,17 @@ simulation remains open (see `wiki/semantics.md`).
 ## K7PL TLA+ work programme
 
 The non-normative K7PL TLA+ programme, including its sixteen work packages, chapter coverage, formal architecture, toolchain plan and open semantic gates, is maintained directly under repository-root [`models/`](../models/README.md). It is part of this K7PL repository and therefore does not use a redundant `k7pl/` subdirectory.
+
+## Datalog
+
+[Integration across the three layers](datalog-layer-integration.md) studies terminating queries,
+productive updates and linear execution against a common example. Language adoption remains open.
+
+## Foundations of the calculi
+
+[`calculi-foundations/`](calculi-foundations/README.md) keeps the notes of 2026-12-25 that situate K7PL
+against about thirty-five calculi, among them the study #352 takes as its scope, kept byte for byte so that
+its roadmap's line pointers resolve, and the reviews of #352 of 2026-12-27, with the status of each fix at
+the revision examined. The [record](calculi-foundations/README.md#remaining-actions) identifies the
+withdrawn and narrowed questions. The [working list](notation-and-theory-coverage.md#source-transcriptions-from-352)
+now takes the remaining source proofs, with [decisions](notation-and-theory-coverage.md#final-decisions) last.
