@@ -25,7 +25,7 @@ Il n'existe pas de branche `dev` servant de zone « moins vérifiée ». Les bra
 | `zenodo.yaml` | Release `spec-v*` publiée | Archivage sur Zenodo des octets de la release publiée, après vérification (voir « Publication Zenodo ») |
 | `reuse.yaml` | Appelé par `ci.yaml`, manuel | Conformité REUSE |
 | `commitlint.yaml` | Appelé par `ci.yaml`, manuel | Conventional Commits |
-| `security.yaml` | Appelé par `ci.yaml`, manuel | actionlint + Gitleaks |
+| `security.yaml` | Appelé par `ci.yaml`, hebdomadaire, manuel | actionlint, zizmor, Gitleaks, OSV-Scanner ; chaque envoi à Code Scanning porte une catégorie fixe, identique quel que soit le workflow appelant |
 | `scorecard.yaml` | Planifié, push sur `main`, manuel | OpenSSF Scorecard |
 | `bump-lean.yaml` | Planifié, manuel | Détection des mises à jour Lean/Mathlib/CSLib/Verso : un job construit sans secret, un second ouvre la PR |
 
