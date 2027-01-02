@@ -205,7 +205,7 @@ invent a connecting theorem or impose a new restriction merely to make a source 
 | L6 — quantum contrast | [Classical resource discipline](calculi-specification-evidence.md#classical-resource-discipline) | Existing exclusion documented. No quantum demonstration. |
 | L6 — case study III | [Stratification and path counts](calculi-specification-evidence.md#strata-and-provenance) | Finite signed graph theorem and bounded comparison. Native conversion, recovery and hardware costs remain open. |
 | L7 — adoption | [Criteria and roles](../spec/Spec/Conclusion.lean) | Congruence, distributed cost and resource use. Distinct from the five encoding criteria. No new adoption. |
-| L7 — editorial evidence | In progress | [Claim and verification matrix](calculi-specification-evidence.md), [shared notation](calculi-specification-evidence.md#reading-shared-notation), canonical notices and generated SpecBib checked separately. |
+| L7 — editorial evidence | In progress | [All 39 use sites](calculi-specification-evidence.md#chapter-and-source-matrix), [shared notation](calculi-specification-evidence.md#reading-shared-notation), canonical notices and generated SpecBib checked separately. |
 
 Independent work is authorized while L1.1 is open. The [inventory](calculi-foundations-roadmap.md) tracks remaining tasks, including conditions on exclusions.
 
@@ -239,13 +239,12 @@ the inventory. The missing kernel premises in §6 block only the transfers that 
 | [Transformers](calculi-specification-evidence.md#scoped-transformers-and-their-limits) and [scope](calculi-specification-evidence.md#scope-transport-and-strong-normalisation) | Extend the finite ordered quotient to the full laws, normal forms, decidability and both temporal projections. Test expansion, hygiene and erased steps against the explicit-substitution counterexample. A scope index alone cannot discharge termination. |
 | [Silent steps](calculi-specification-evidence.md#silent-steps-and-deadlines), [names](calculi-specification-evidence.md#freshness-and-use) and [election](calculi-specification-evidence.md#transition-groups-and-election) | Transfer finite hiding to timed contexts and linear opening to sorted syntax. Resolve the Table 3 discrepancy and election beyond the checked rings. Keep probabilistic and deterministic guarantees distinct. |
 | [Destinations](calculi-specification-evidence.md#destination-obligations) and [columnar arenas](calculi-specification-evidence.md#read-windows-and-locality) | Check collisions, reclamation, erasure, native publication and recovery. Transfer the measured permission protocol to typed K7PL operations. Logical traffic cannot settle hardware costs. |
-| [Exchange proposition](../spec/Spec/C3/GradedSystem.lean) and [statement reader](../scripts/spec_checks/statement_ontology.py) | Reconcile delimiter handling and the pinned inventory under review. Inclusion in a count cannot establish the proposition. |
 | [Verification dossier](calculi-specification-evidence.md#verification-by-artifact) and [source audit](calculi-foundations-evidence-audit.md) | Finish each source check and matrix row with hypotheses, reproduction, failures and exact CI scope. No demotion by omission. Keep unresolved links on literature watch. |
 
-[PR #350](https://github.com/AntheaLiles/k7pl/pull/350) takes the toolchain port, pure Lean layer checks,
-inventory reconciliation and [TLC profile comparison](../models/README.md) after integration.
-Replay the exact axiom sets and compare each profile's bounds, assumptions, result and negative witness.
-TLC remains the differential oracle until measured parity. Leave the K grammar unchanged.
+[PR #350](https://github.com/AntheaLiles/k7pl/pull/350) owns the [C3 reader discrepancy](calculi-foundations-evidence-audit.md#4-initial-bibliography-and-ci-correction),
+integration, the Lean 4.36 port, profile reconciliation and differential verification against TLC.
+These five actions are outside the #352 checklist and do not block it. The exchange proposition retains
+its current status and evidence.
 
 ## 6. Deferred until the initial kernel is available
 

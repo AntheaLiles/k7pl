@@ -8,7 +8,7 @@ const read = (file: string) => Deno.readTextFileSync(new URL(file, root));
 
 // Follow the manuscript's actual include graph, not every Lean file in the tree.
 // This source check covers the current literal roles, not arbitrary Verso macros.
-function citations(load: (file: string) => string) {
+function citations(load: (file: string) => string, entry = "Spec") {
   const keys = new Set<string>();
   const seen = new Set<string>();
   function visit(name: string) {
@@ -36,7 +36,7 @@ function citations(load: (file: string) => string) {
       }
     }
   }
-  visit("Spec");
+  visit(entry);
   return keys;
 }
 
@@ -75,4 +75,53 @@ Deno.test("every current bibliography exception is necessary, dated and explaine
     cited: cited.size,
     exceptions: Object.keys(decisions).length,
   });
+});
+
+Deno.test("the calculus matrix links every inventory entry to evidence and a cited chapter source", () => {
+  const roadmap = read("wiki/calculi-foundations-roadmap.md");
+  const inventory = [...roadmap.matchAll(/^### (.+?) — /gm)].map((m) => m[1]);
+  const evidence = read("wiki/calculi-specification-evidence.md");
+  const matrix =
+    evidence.split("## Chapter and source matrix\n")[1].split("\n## ")[0];
+  const anchors = new Set([...evidence.matchAll(/^##+ (.+)$/gm)].map(
+    (m) => m[1].toLowerCase().replaceAll(",", "").replaceAll(" ", "-"),
+  ));
+  const manuscript = new Set<string>();
+  citations((file) => {
+    manuscript.add(file);
+    return read(file);
+  });
+  const chapters = new Set<string>();
+  const entries = [];
+  for (
+    const row of matrix.split("\n").filter((line) => line.startsWith("| ["))
+  ) {
+    const match = row.match(
+      /^\| \[(.+?)\]\(#([^)]+)\) \| \[(C\d)\]\(\.\.\/(spec\/Spec\/(C\d)\/\w+\.lean)\) \| `([^`]+)` \| (.+) \|$/,
+    );
+    assert(match, row);
+    const [, name, anchor, chapter, file, directory, key] = match;
+    entries.push(name);
+    assert(anchors.has(anchor), anchor);
+    assertEquals(chapter, directory, name);
+    assert(manuscript.has(file), file);
+    const module = file.slice("spec/".length, -".lean".length).replaceAll(
+      "/",
+      ".",
+    );
+    assert(citations(read, module).has(key), name + " missing citation " + key);
+    chapters.add(chapter);
+  }
+  assertEquals(entries, inventory);
+  assertEquals([...chapters].sort(), [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+  ]);
+  assert(roadmap.includes("## Limits of the exclusions\n"));
+  assert(anchors.has("reading-shared-notation"));
 });

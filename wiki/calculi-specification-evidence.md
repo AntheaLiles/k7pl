@@ -18,6 +18,67 @@ The [audit](calculi-foundations-evidence-audit.md) starts at the parent of the b
 | λ to π. [Milner 1992](https://www.pure.ed.ac.uk/ws/files/15366259/Functions_as_processes.pdf), [Gorla 2010](https://doi.org/10.1016/j.ic.2010.05.002) | C4 and [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean). A reference interpreter must preserve relevant observations. | Documentary correction. Type preservation and one-way finite simulation have different conclusions. A target that can also diverge or produce a different observation can still match every source path. | The finite forward step remains conditional. Full interpreter fidelity and full abstraction are separate targets. Its finite-path statement requires composition modulo target congruence and preservation of the specified terminal observations. |
 | Positive Datalog. [Bancilhon and Ramakrishnan 1986](https://pages.cs.wisc.edu/~anhai/courses/784-sp16/amateurRecursion.pdf) | C4 and [C7](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean). Bound the space and convergence of one call-graph query. | [CallGraph](../proofs/Metatheory/CallGraph.lean) proves saturation, exact nonempty reachability and equality of one-step results with delta processing under the processed-facts invariant. | This is a descriptive case study. No new language construct, compiler support, stratified negation or provenance guarantee follows. |
 
+## Chapter and source matrix
+
+The rows follow the [39 inventory entries](calculi-foundations-roadmap.md) in order.
+Each chapter link identifies a use site. The key names an entry in the [canonical bibliography](references.json)
+cited there. The first column leads to the evidence, including separate sources for the experiments.
+The [citation test](../tools/ci-controller/tests/bibliography_usage_test.ts) checks the inventory order,
+evidence anchors and citation keys in the linked chapters. Only the stated proof or experiment supports
+each result.
+For open transcriptions see the [source ledger](#published-results-and-lean-transcriptions).
+[Commands](#reproduction) and [checks by revision](#verification-by-artifact) have separate scopes.
+
+| Calculus and evidence | Use site | Citation key | Result and boundary |
+|---|---|---|---|
+| [λ-calculus](#lambda-observations-and-evaluation-order) | [C1](../spec/Spec/C1/GerminalAxiomatics.lean) | `loaderNotes1998` | Lean proves arrow normalisation. The graded L3 observer is open. |
+| [π-calculus](#reference-translation-into-asynchronous-π) | [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | `vanGlabbeekValidity2018` | Lean proves class correspondence. Literal completion fails on representatives. |
+| [Modal μ-calculus](#structural-compilation) | [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) | `wilkeAlternatingTreeAutomata` | Lean compiles positive formulas. [Labelled fairness](#representing-labelled-fairness-by-state-pairs) is separate. Runtime projection is open. |
+| [Simply typed λ-calculus and System F](#polymorphism-grades-and-observations) | [C2](../spec/Spec/C2/RefinementSystem.lean) | `algehedSimpleNoninterferenceParametricity2019` | Lean checks the module conditional on client parametricity. |
+| [Linear logic and linear λ-calculus](#linear-channels-as-functions) | [C2](../spec/Spec/C2/ExponentialComonadAndFragments.lean) | `girardLinearLogic1987` | Seven local typings in the Jacobs target. No session preservation transfer. |
+| [Graded λ-calculus, coeffects and modes](#graded-substitution-and-modes) | [C3](../spec/Spec/C3/GradedSystem.lean) | `orchardQuantitativeProgramReasoning2019` | Lean checks exact GrMini substitution. Partial transport is open. |
+| [Call-by-push-value (CBPV)](#suspension-demand-and-sharing) | [C3](../spec/Spec/C3/TypingRules.lean) | `levyCallByPushValue1999` | Nine capture cases separate forcing from sharing. Graded triangles are open. |
+| [Algebraic effects and handlers](#scoped-transformers-and-their-limits) | [C3](../spec/Spec/C3/TypingRules.lean) | `matacheScopedEffectsScoped2025` | Scoped forwarding has a counterexample. Finite tables lose multiplicity. |
+| [λμ and control calculi](#graded-resumptions-and-control) | [C1](../spec/Spec/C1/GerminalAxiomatics.lean) | `parigotLambdaMuCalculus1992` | A sequential counter tests aliases. Multiple resumptions remain excluded. |
+| [Explicit substitutions, λσ](#scope-transport-and-strong-normalisation) | [C5](../spec/Spec/C5/SpecialisedNotations.lean) | `melliesTypedExplicitSubstitutions1995` | Lean refutes preservation of strong normalisation on closed terms. K7PL expansion needs another measure. |
+| [Resource λ-calculus and differential λ-calculus](#resources-and-differentiation) | [C3](../spec/Spec/C3/GradedSystem.lean) | `ehrhardDifferentialLambda2003` | Two Lean examples and a scalar probe distinguish multiplicity from sensitivity. |
+| [Pattern calculus](#pattern-matching-and-occurrence-selection) | [C5](../spec/Spec/C5/UniversalSExpressions.lean) | `jayPurePattern2006` | Conditional matching and a waiting case. Tuple coverage leaves occurrence conflicts. |
+| [κ-calculus](#contextual-calculus-and-trains) | [C5](../spec/Spec/C5/SpecialisedNotations.lean) | `hasegawaDecomposing1995` | Lean checks product equations. The bounded train parser excludes general modifiers. |
+| [Combinatory logic](#categorical-machine) | [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) | `curienSemanticsSyntax2022` | Six product transitions and a bounded compiler. No general Wasm result. |
+| [ς object calculus](#fields-and-receivers) | [C5](../spec/Spec/C5/SpecialisedNotations.lean) | `abadiPrimitiveObjects1996` | Object calculus excluded. Lens laws on existing sources do not bind receivers. |
+| [Dependent Π-types and π-calculus](#indexed-traversal) | [C3](../spec/Spec/C3/ValueConstraints.lean) | `xiPractical1999` | Lengths 0–32 test indexed costs. General effectful substitution is open. |
+| [Destinations and ownership calculus](#destination-obligations) | [C3](../spec/Spec/C3/GradedSystem.lean) | `bagrelDestinationCalculusLinear2025` | Age and two-hole checks. Reclamation and durable publication are open. |
+| [Datalog and deductive fixed-point calculus](#strata-and-provenance) | [C7](../spec/Spec/C7/CaseStudyIIIDeductiveEngineOnColumnarArenas.lean) | `bancilhonRamakrishnan1986` | Finite stratification and measured reachability. Language adoption is separate. |
+| [Refinement calculus](#fair-refinement) | [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean) | `abadiRefinement1991` | WF2 uses a tail premise. A phase change alone can lose service. |
+| [Chord diagrams and graphical calculus](#ordered-join-and-cut) | [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | `delpeuchVicaryPlanar2022` | A planar wiring equation leaves the order of the complete journal unresolved. |
+| [Quantum calculi](#classical-resource-discipline) | [C1](../spec/Spec/C1/GerminalAxiomatics.lean) | `selingerValironQuantum2006` | Quantum computation excluded. The resource rules have no measurement semantics. |
+| [Join-calculus](#join-search-and-receive) | [C4](../spec/Spec/C4/SystemScale.lean) | `maAlgebraicPatternMatching2008` | Snapshot search on 4,681 queues. Concurrent cancellation remains open. |
+| [Psi-calculi](#sort-obligations) | [C4](../spec/Spec/C4/MetalanguageSortSystem.lean) | `borgstromSortedSemanticFramework2016` | Sorted substitution in a binary fragment. No inherited congruence. |
+| [Session calculi](#binary-cut-and-fifo) | [C3](../spec/Spec/C3/ValueConstraints.lean) | `cairesSessionTypesIntuitionistic2010` | A single cut and 13 FIFO pairs. A three-party cycle defeats unrestricted progress. |
+| [Graded sessions](#leftovers-and-protocol-order) | [C3](../spec/Spec/C3/GradedSystem.lean) | `zalakainLeftovers2021` | Lean proves natural-pair framing. Four filters distinguish identity and order. |
+| [Multiparty sessions and choreographies](#role-projection-and-recovery) | [C4](../spec/Spec/C4/SystemScale.lean) | `hondaMultiparty2008` | Static projection rejects a lost notice. Recovery remains open. |
+| [CCS](#published-results-and-lean-transcriptions) | [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | `hennessyAlgebraicLaws1985` | Lean checks modal characterisation under finite images. Silent prefix fails under choice. |
+| [CSP](#traces-refusals-and-divergence) | [C4](../spec/Spec/C4/ActorScale.lean) | `brookesTheory1984` | Refusals distinguish equal traces. Hiding retries can add divergence. |
+| [Ambient calculi](#spatial-boundaries) | [C4](../spec/Spec/C4/ActorScale.lean) | `cardelliMobileAmbients2000` | TLC detects two boundary mutations on fixed regions. Mobility remains open. |
+| [Fusion calculus](#name-fusion) | [C4](../spec/Spec/C4/MetalanguageSortSystem.lean) | `parrowFusion1998` | A catalyst and a guard distinguish identifications from permutations. Rights can collide. |
+| [ρ-calculi](#four-uses-of-rho) | [C4](../spec/Spec/C4/LocalScale.lean) | `cirsteaRewritingCalculus2001` | Four uses distinguished. Reopen the rewriting demonstration if abstraction becomes normative. |
+| [τ](#silent-steps-and-deadlines) | [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | `milnerObservationalCongruence1989` | Lean checks closed prefix and choice laws. Hiding a tick differs from removing its update. |
+| [Bigraphs](#places-links-and-reaction-labels) | [C4](../spec/Spec/C4/SystemScale.lean) | `leiferReactiveCongruences2000` | An additive relative pushout supplies a label. General matching is open. |
+| [Chemical Abstract Machine (CHAM)](#membranes-and-local-consumption) | [C4](../spec/Spec/C4/UnderlyingProcessCalculus.lean) | `berryChemicalAbstractMachine1992` | Moving a deadline changes local matching cost. Exposure supplies no permission. |
+| [Actor model](#actor-reception-and-replay) | [C4](../spec/Spec/C4/ActorScale.lean) | `aghaFoundationActorComputation1997` | Two unary clauses permit starvation of one occurrence. Delivery after restart is open. |
+| [Nominal calculus](#freshness-and-use) | [C5](../spec/Spec/C5/SpecialisedNotations.lean) | `pittsLocallyNameless2023` | Lean checks opening and linear usage. Graded branching is open. |
+| [Petri nets](#unfolding-a-join) | [C4](../spec/Spec/C4/SystemScale.lean) | `nielsenPetriNets1981` | Finite cuts retain histories lost by markings. No name creation. |
+| [Timed and stochastic calculi](#deadline-and-rate) | [C4](../spec/Spec/C4/SystemScale.lean) | `hillstonCompositionalApproachPerformance` | A timed bound and illustrative rates answer different questions. No calibration. |
+| [Probabilistic process calculi](#almost-sure-election-without-scheduler-fairness) | [C4](../spec/Spec/C4/SystemScale.lean) | `herescuProbabilistic2001` | Rank certificates cover rings of size 3–5. Table 3 and general size remain open. |
+
+The [conclusion](../spec/Spec/Conclusion.lean) asks about congruence, distributed cost and linear
+resources for each proposed adoption. [Annex A.5](../spec/Spec/AnnexA/ProtocolsSessionsAndDistributedTopology.lean)
+lists diagnostics such as a missing offer branch. Neither establishes the corresponding session theorem.
+[Shared notation](#reading-shared-notation) separates the symbols by use site. The
+[exclusions](calculi-foundations-roadmap.md#limits-of-the-exclusions) keep the combinatory and fusion
+demonstrations mandatory. Stream representation is a [separate C2 source result](#continuous-stream-functions).
+Outstanding transfers remain in the [literature watch](#transfer-questions-under-literature-review).
+
 ## Published results and Lean transcriptions
 
 The result numbers refer to the cited editions. “Open” means the source proof still needs transcription.
