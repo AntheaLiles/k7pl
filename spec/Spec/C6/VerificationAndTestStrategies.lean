@@ -347,6 +347,13 @@ justifiée sur la classe des profils. Le choix reste ouvert.
 La quantification sur les noms créés en cours d'exécution constitue une cible nominale distincte.
 Parrow et ses coauteurs distinguent le quantificateur universel du quantificateur de nom frais
 {cite "parrowModalNominal2015"}[].
+Leurs théorèmes 6 et 9 relient la bisimilarité forte à l’accord sur toutes les formules.
+Le lemme 8 construit une formule qui distingue deux états en utilisant pour support celui du premier.
+La conjonction peut être infinie. La borne porte sur le nombre de conjoints et le support fini
+sur leur ensemble. Exiger que chaque conjoint ne mentionne que des noms pris dans un même ensemble
+fini exclurait par exemple la famille de tous les tests indexés par un nom.
+Pour simuler un pas, les noms liés de son étiquette doivent être frais pour l’état qui répond.
+Cette caractérisation suppose la conversion alpha des résidus et un renommage cohérent des observations.
 Un profil qui suit une occurrence donnée ne couvre pas toutes les créations ultérieures.
 La cible demande une action des permutations sur les états et les pas, la fraîcheur des noms liés
 et la substitution sans capture. Le renommage doit préserver les observations et les classes d'équité.

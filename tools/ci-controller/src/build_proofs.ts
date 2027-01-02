@@ -546,6 +546,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.StreamProcessors.skipped_symbol",
   "K7PL.Proofs.Metatheory.StreamProcessors.fast_forward",
   "K7PL.Proofs.Metatheory.StreamProcessors.complete",
+  "K7PL.Proofs.Metatheory.NominalModal.Frame.sound",
+  "K7PL.Proofs.Metatheory.NominalModal.Frame.distinguish",
+  "K7PL.Proofs.Metatheory.NominalModal.Frame.complete",
+  "K7PL.Proofs.Metatheory.NominalModal.support_control",
+  "K7PL.Proofs.Metatheory.NominalModal.Control.empty_image",
 ] as const;
 
 /**

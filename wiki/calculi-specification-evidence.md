@@ -149,7 +149,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Jacobs, §3 Fig. 1 and §4, pp. 23:9–10](https://julesjacobs.com/pdf/lambdabar.pdf#page=9) | Linear target typing of the channel abbreviations. The helper views_dual factors out the existing proof. No configuration semantics. | [SessionDuality.Macros](../proofs/Metatheory/SessionMacros.lean), fork_typed, send_typed, tellL_typed, tellR_typed, receive_typed, ask_typed, close_typed. |
 | [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12 | Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler. | Open |
 | [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10 | Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence. | Open |
-| [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9 | Logical equivalence and bisimilarity for nominal transition systems. Finitely supported conjunctions may be infinite. | Open |
+| [Parrow et al., CONCUR 2015](https://doi.org/10.4230/LIPIcs.CONCUR.2015.198), Thms 6 and 9, Lemma 8 | [Nominal laws](#nominal-observations-and-bisimulation), bounded conjunctions with finite support and induction on alpha classes. | [NominalModal.Frame.sound, distinguish and complete](../proofs/Metatheory/NominalModal.lean) |
 | [Wilke, Example 1](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), formulas 0, 1 and 2 | Absence of an infinite path, finite reachability and infinitely many visits on one path. Arbitrary binary relation. | [Wilke.Paths](../proofs/Metatheory/WilkePaths.lean) |
 | [Wilke](https://lat.inf.tu-dresden.de/teaching/ws2007-2008/seminar/wilke.pdf), Thm 1, equations (38)–(42), free atoms only | Constants, positive and negative atoms, conjunction, disjunction, box and diamond. Decidable equality on atoms. No branching bound. | [Wilke.Basic.accepts_iff_sat and wins_iff_sat](../proofs/Metatheory/WilkeBasic.lean) |
 | Same theorem, bound case of (40), (43) and Lemmas 4–5 | Positive recursion at arbitrary depth. [Return segments](#recursive-run-segments) separate well-founded from cyclic returns. | [Wilke.Segments.runs_iff](../proofs/Metatheory/WilkeSegments.lean). [Flat acceptance agrees](#structural-compilation). |
@@ -1771,6 +1771,7 @@ for resuming the search. These links support comparisons, not a proof of transfe
 | C4 `thm:determinisme_rejeu`, partial orders and SPSC | [Replay with partial-order dependencies](https://www.pnnl.gov/publications/scalable-replay-partial-order-dependencies-message-logging-fault-tolerance) and [SPSC queues](https://arxiv.org/abs/1012.1824) address different mechanisms. | Combine admissible tuple selection, atomic removal across rings, memory visibility and a bound on search. |
 | C3 `Slice`/`Par` and C4 `thm:surete_spatiale`, fractional permissions and splitting | [Bornat et al.](https://www.eis.mdx.ac.uk/staffpages/r_bornat/papers/fractional_permissions.pdf) separate concurrent reads from exclusive mutation. | Relate unique root issuance, permission composition and historical write supports. Existing snapshots are experiments. |
 | C4 labels and C6 modal tests | Hennessy and Milner require finite images per observation. | Check this for each observation, particularly if it hides fresh names or groups internal steps. A finite set of rules does not bound the number of distinct successors. Watch for a nominal treatment compatible with occurrence identity. |
+| C4 residuals and C6 nominal observations | [Parrow et al., §3](#nominal-observations-and-bisimulation) require alpha-conversion and equivariant satisfaction. | Establish joint renaming of residuals, observations, traces and fairness classes under allocation, retirement and replay. |
 | C6 modal transport, alternation and fairness | Wilke and Lamport above treat different models. | A transition-to-state interpretation that preserves the selected properties, action identity and fair paths despite silent steps. |
 | C2 `thm:terminaison_strates` and C7 stratification experiment | [Apt, Blair and Walker](https://ir.cwi.nl/pub/10404/10404D.pdf) treat stratified programs. | Connect their model to layer 3 finite height, layer 2 requests and layer 1 disjoint column access. |
 
@@ -1891,6 +1892,45 @@ def inspect (p : Formula Unit) :=
 LEAN
 )
 ```
+
+## Nominal observations and bisimulation
+
+[Parrow et al., CONCUR 2015, §3, pp. 201–203](https://drops.dagstuhl.de/storage/00lipics/lipics-vol042-concur2015/LIPIcs.CONCUR.2015.198/LIPIcs.CONCUR.2015.198.pdf#page=4)
+compare logical equivalence with strong bisimilarity including static predicates.
+[NominalModal](../proofs/Metatheory/NominalModal.lean) checks the arguments under a nominal
+interface. The premises are explicit in `Frame.Laws`. The paper uses countably many names,
+finite permutations, finite supports and an infinite cardinal bounding states, actions and
+predicates. The proof uses injections of states and permutations into the index bound.
+The permutation bound follows in the paper's setting by coding finite lists of swaps.
+The Lean interface takes these injections as data and requires conjunction only for the
+bounded families used here, stable under permutations fixing a state's support.
+
+* Theorem 6 (`sound`) uses structural induction on generated formulas. A diamond opens at
+  a representative fresh for **both** states. Symmetry supplies the reverse match. The
+  induction hypothesis applies to the renamed body.
+* Lemma 8 (`distinguish`) orients a separating formula by negation. Conjoin its orbit
+  under permutations fixing the first state's support pointwise. Equivariance keeps
+  every conjunct true there and the identity preserves failure at the other state.
+  Closure follows by composition. The meet law supplies a formula supported by that
+  same finite set, independently of the second state.
+* Theorem 9 (`complete`) takes logical equivalence as the relation. If no successor
+  matches, choose one separator per candidate using Lemma 8. This second family has
+  a common support. Conjoining it and taking the diamond contradicts agreement.
+  Definition 2 requires freshness for the responding state alone. On the initiating
+  side `convert` must rename the residual and formula together before using Definition 4.
+
+Two controls delimit the premises. In `support_control`, swapping two names preserves the
+family of all name indices. For every finite list a swap outside it still moves a member.
+Requiring a common finite pointwise support in the first conjunction loses this example.
+In `Control.empty_image`, both states pass every static test. Only true can move to false.
+The diamond of truth distinguishes the pair even with an empty set of possible matches.
+This instance uses trivial permutations and no binders.
+
+From `proofs` run `lake build Metatheory.NominalModal && lake env leanchecker --fresh Metatheory.NominalModal`
+with Lean 4.34.0. Expect only `propext` for `sound`. The four other audited results also
+use `Classical.choice` and `Quot.sound`. The construction of nominal alpha classes, their
+induction principle and residual conversion remain interface obligations. No finite
+decision procedure, weak congruence, or equivariant K7PL transition system follows.
 
 ## Scope of the property logic
 
