@@ -35,6 +35,17 @@ checked model is not a proof of correspondence with the
 complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
+## editorial
+
+`editorial/` keeps the notes of 2026-12-27 that prepare an
+editorial work stream on the specification, its website and
+its PDF, shared by the author on 2026-12-31: the brief, a
+synthesis of three reports (labels, style, accessibility and
+DOI provenance), and the disposition of an outside input on
+interactive rendering. Every lot that would write `spec/`
+waits for the end of the thematic dossiers, and the questions
+(D0 to D21, D-P1 to D-P3) are open.
+
 
 ## K7PL TLA+ work programme
 
