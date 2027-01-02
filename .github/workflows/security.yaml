@@ -128,10 +128,28 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan for secrets
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+      # gitleaks-action is not used: on a pull request it scans only the first 30 commits. The
+      # release binary is checked against the digest recorded here.
+      - name: Install gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: 8.24.3
+          SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP" gitleaks
+      # HEAD is the merge commit of a pull request, so its history holds every commit of the pull
+      # request and of main. The weekly and manual runs of this workflow scan every branch and tag.
+      # --diff-merges: without it, git shows nothing of what a merge commit itself introduces.
+      - name: Scan every commit for secrets
+        env:
+          COMMITS: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && 'HEAD' || '--all' }}
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --verbose \
+            --log-opts="--diff-merges=first-parent $COMMITS" .
 
   lake-osv-manifest:
     name: Prepare Lake dependencies for OSV-Scanner
