@@ -22,7 +22,9 @@ as the three objectives. Require checked evidence at the claimed scope before ch
 
 The numbers on the existing tasks identify 26 rows from the 30 December review still open at
 `b7fba5ac`. Two other tasks on silent steps and names concern transfer of reference results
-already checked in #352. Reuse the [evidence matrix](https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#chapter-and-source-matrix)
+already checked in #352. On 2 January 2027 one check #352 had kept outside its checkboxes joined them: the
+bounded fork cases beyond TLA-08. The three rows #352 still held went to
+[#356](https://github.com/AntheaLiles/k7pl/blob/f1c67f9e/theoretical-projects/notation-and-theory-coverage.md#checks-of-352s-evidence). Reuse the [evidence matrix](https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#chapter-and-source-matrix)
 and distinguish each required rule from the four missing [kernel premises](https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available).
 Work can resume independently as those premises become available. #356 owns the source proofs,
 comparisons and final choices. In mixed rows check the concrete consequences here.
@@ -37,6 +39,7 @@ comparisons and final choices. In mixed rows check the concrete consequences her
 - [ ] **26** Prove completeness of dependency recording, fresh process allocation, retirement, and composition with the single-frame model.
 - [ ] **27** Relate nested traces to the composite effect and the interpreter's actual time channel.
 - [ ] **16** Establish the runtime observation map, fair-path interpretation, the selected logic on reachable profiles and the five Gorla criteria. Keep property logic, encoding and session research active independently of fork/join and H1–H3.
+- [ ] From #352, received on 2 January 2027 before its merge, at the author's request. The [bounded fork study](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-l1-1-fork-join-design.md#bounded-model-obligations) calls for cases beyond the [TLA-08 profiles](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/models/CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension): a silent branch beside an emitting sibling, nested forks, message edges with globally fresh occurrences across frames, failure or cancellation during the fork, and blocking under both environment policies. Record each uncovered case and its limits in the evidence dossier, beside the unbounded correspondence of 42–44. A bounded run covers its finite instances only. A new bounded profile, if one is written, uses the model checker in force after #350.
 
 ## Binding, elaboration and executable observations
 
