@@ -538,6 +538,9 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.LabelledFairness.strong_record",
   "K7PL.Proofs.Metatheory.LabelledFairness.erase_iff",
   "K7PL.Proofs.Metatheory.LabelledFairness.disabled_endpoints",
+  "K7PL.Proofs.Metatheory.Leftovers.framing",
+  "K7PL.Proofs.Metatheory.Leftovers.swap",
+  "K7PL.Proofs.Metatheory.Leftovers.two_clients",
 ] as const;
 
 /**

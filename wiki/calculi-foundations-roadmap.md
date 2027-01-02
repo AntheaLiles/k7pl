@@ -390,6 +390,8 @@ a bounded two-way correspondence. The general graph invariant, closure and sessi
 _Review, lines 347–359._ [C3](../spec/Spec/C3/GradedSystem.lean) and [the graded comparison](calculi-specification-evidence.md#graded-session-uses)
 separate borrowing, shared single actions, replication and residual contexts.
 [Typed signatures](../proofs/Metatheory/GradedFork.lean) include the multicast payload and both client vectors.
+[Framing and parallel swap](calculi-specification-evidence.md#leftovers-and-protocol-order)
+use paired natural multiplicities. Four filters distinguish resource balance, identity and order.
 The choice of grade placement and adoption remains open. The checked box compares published signatures.
 
 - [ ] Situate Marshall–Orchard and leftover typing; decide whether graded sharing is adopted, adapted or excluded, and where the grade resides.

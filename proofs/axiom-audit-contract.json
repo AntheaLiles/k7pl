@@ -3533,6 +3533,29 @@
         "Quot.sound"
       ],
       "role": "Show that erasing labels existentially preserves disabledness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.framing",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Zalakain and Dardha Theorem 1 for pairs of natural multiplicities"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.swap",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Parallel commutation case of subject congruence for the graded instance"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.two_clients",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Type two parallel request and reply clients with one shared capability pair"
     }
   ]
 }

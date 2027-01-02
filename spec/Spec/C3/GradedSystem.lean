@@ -505,14 +505,23 @@ Une réponse sur le même canal sort du fragment de diffusion.
 Pour une requête suivie d'une réponse, emprunter le préfixe d'envoi laisse la réception au propriétaire.
 Il ne peut la commencer avant la fin de l'emprunt. Aucune seconde session n'est créée.
 Zalakain et Dardha {cite "zalakainLeftovers2021"}[] transmettent le contexte résiduel d'une dérivation à la suivante.
-Ce mode de vérification laisse à préciser la ressource soustraite.
-Deux envois épuisent deux unités de compte mais ne respectent pas l'alternance sur une même session.
+Leur théorème 1 permet de remplacer le reste à consommation fixée.
+Dans la transcription Lean, chaque nom porte deux entiers naturels, pour les entrées et les sorties.
+Si le processus consomme un contexte donné, on peut lui ajouter un autre reste en entrée et retrouver ce reste en sortie.
+La restriction et la réception doivent épuiser les droits du nom qu'elles introduisent.
+La commutation des deux branches parallèles préserve alors les contextes extérieurs.
+Elle ne fixe aucun ordre d'exécution.
 
 Dans la comparaison propre à K7PL, deux clients effectuent chacun un envoi suivi d'une réception.
-Les six entrelacements respectent les deux ordres locaux.
-Un unique protocole qui répète deux fois la séquence n'en admet que deux, les passages successifs des clients.
-Avec deux continuations indépendantes, les six respectent les types locaux.
-Ce test porte sur l'ordre des actions. Il ne prouve ni disponibilité du serveur ni absence de famine.
+Lean vérifie leur typage par restes sur un canal partagé, avec une donnée unité sans droit à transmettre.
+La consommation totale est de deux entrées et deux sorties.
+
+Comparons les mêmes 256 mots de quatre actions, chacune désignant un client et une direction.
+Le bilan commun accepte 96 mots, dont deux échanges successifs attribués au seul premier client.
+Un bilan par client en garde 24. Il permet encore de recevoir avant d'envoyer.
+Exiger de chaque client un envoi suivi d'une réception laisse six entrelacements.
+Un unique protocole qui répète deux fois cette séquence n'en admet que deux, les passages successifs des clients.
+Ces filtres comparent des mots candidats. Ils ne décrivent ni les exécutions du serveur ni son équité.
 
 Garder le grade sur la liaison au canal demande une condition de partage préservant l'état du protocole.
 Graduer la liaison au serveur demande de borner les activations et d'isoler leurs continuations.
