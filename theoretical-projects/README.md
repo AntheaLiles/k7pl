@@ -50,4 +50,6 @@ productive updates and linear execution against a common example. Language adopt
 [`calculi-foundations/`](calculi-foundations/README.md) keeps the notes of 2026-12-25 that situate K7PL
 against about thirty-five calculi, among them the study #352 takes as its scope, kept byte for byte so that
 its roadmap's line pointers resolve, and the reviews of #352 of 2026-12-27, with the status of each fix at
-#352's head. Its questions (CALC, H-A, CF) are open.
+the revision examined. The [record](calculi-foundations/README.md#remaining-actions) identifies the
+withdrawn and narrowed questions. The [working list](notation-and-theory-coverage.md#source-transcriptions-from-352)
+now takes the remaining source proofs, with [decisions](notation-and-theory-coverage.md#final-decisions) last.

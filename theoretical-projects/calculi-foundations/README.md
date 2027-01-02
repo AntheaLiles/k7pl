@@ -292,6 +292,11 @@ set aside.
 
 ## Remaining actions
 
+Follow the [working list](../notation-and-theory-coverage.md#source-transcriptions-from-352) for
+the outstanding source results handed over from #352. All author choices below come at the
+[very end of #356](../notation-and-theory-coverage.md#final-decisions). The dated observations
+above refer to the revisions examined.
+
 - DONE (1 January 2027): the CALC questions of theory, provenance, reference and mechanism, and X-2 and X-3, are
   researched by sedimentation ([outcomes](#questions-settled-by-sedimentation-1-january-2027)).
 - HUMAN ACTION REQUIRED: the narrowed CALC-15, CALC-18 and CALC-19, and CALC-06, CALC-07 and CALC-11, in the

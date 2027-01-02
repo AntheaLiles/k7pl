@@ -9,6 +9,8 @@ This list holds the residual theory coverage and, since 30 December 2026,
 the [Datalog study](datalog-layer-integration.md) merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353).
 The three active programmes are [#335](https://github.com/AntheaLiles/k7pl/pull/335),
 [#350](https://github.com/AntheaLiles/k7pl/pull/350) and [#352](https://github.com/AntheaLiles/k7pl/pull/352).
+This checklist takes outstanding [source transcriptions](#source-transcriptions-from-352) and comparisons from
+#352. Reserve [decisions](#final-decisions) for the very end of #356, after all research and comparisons.
 Transfers to K7PL belong to [#357](https://github.com/AntheaLiles/k7pl/pull/357).
 Nothing here changes the specification, the readers, a language decision or a proof status.
 
@@ -19,7 +21,7 @@ Nothing here changes the specification, the readers, a language decision or a pr
   Count open commitments in those PRs as covered. Record outstanding questions by statement and model.
 - [ ] Keep lexical dossiers and trains in [#335](https://github.com/AntheaLiles/k7pl/pull/335),
   the Lean and Veil migration in [#350](https://github.com/AntheaLiles/k7pl/pull/350),
-  and the calculi and their demonstrations in [#352](https://github.com/AntheaLiles/k7pl/pull/352).
+  and the completed work on the calculi in [#352](https://github.com/AntheaLiles/k7pl/pull/352).
   Datalog integration, merged from [#353](https://github.com/AntheaLiles/k7pl/pull/353), is tracked below.
   Recheck scope at each revision. Retain only distinct residual questions below.
 
@@ -27,15 +29,16 @@ Nothing here changes the specification, the readers, a language decision or a pr
 
 Consolidated on 30 December 2026 from the [calculi inventory][roadmap], the [execution plan][plan] and the
 [carried-forward work][carried] of #352 at `1df65424`, and from the [model registry][models] of #350 at `f33cf131`.
-Refresh it when one of these heads moves. #352 keeps its own demonstrations and open commitments.
-They are listed here for coverage only and count as covered by #352.
+The table below is a historical snapshot. For the handoff use the [chapter matrix][current] at
+`b7fba5ac`. The open source proofs and the choices now belong here. #352 retains verification of
+its own attributions and evidence. #357 owns the proof of applicability on actual K7PL rules.
 
 The role is the one #352 assigns. A source-side check establishes a published result under its own
 hypotheses, or a bounded comparison. It never establishes the K7PL property. The last column proposes
 where to check a transfer first. It decides nothing about the language.
 
 - [x] Gather the 39 theories treated in #352 with their role, source-side evidence, open items and a first layer.
-- [ ] Confirm each row against the [evidence matrix][evidence] once #352 merges: primary statement, hypotheses,
+- [ ] Confirm each row against the [updated matrix][current] once #352 merges: primary statement, hypotheses,
   model, proof and limits.
 - [x] Map the cited entries of the bibliography to these rows. Add a row for each theory that has none.
   The 391 entries are mapped in [the theory sources](theory-sources.md#theories-with-cited-sources).
@@ -44,9 +47,6 @@ where to check a transfer first. It decides nothing about the language.
   theories with an uncited mention, a primary source proposed for 127 of them, and 3 items to watch.
 - [x] Refresh the theory sources at the head `36e0db34` of #352, and apply the citation rule of
   27 December 2026 to the [names without a key](theory-sources.md#names-in-the-text-without-a-key).
-- [ ] The author judges the fit of each proposed source and answers the
-  [citations to check](theory-sources.md#citations-to-check-for-the-author). Bibliography changes wait for
-  the writing phase.
 - [ ] Add a row for each area of the next section once its primary result is located.
 - [ ] Confirm the proposed pairing of model families after the same-run comparison in #350.
 
@@ -168,13 +168,42 @@ the transfer of results across layers remain open.
 
 - [x] Locate the existing decision, C2 proof sketch, C4 boundary, C7 example and Annex A rejection.
 - [x] Specify expected observations for a diamond graph, an isolated vertex, insertion, deletion and a negative cycle. Execution is pending.
-- [ ] Compare library, embedded rules and common representation. Return trade-offs for author review.
+- [ ] Compare library, embedded rules and common representation. Record trade-offs for the final review.
 - [ ] L3. Define the universe, stratification algorithm, rejection witness, semantics and termination hypotheses.
 - [ ] L2. Define effects, productivity, completion of an input version, retractions, failure and replay.
 - [ ] L1. Measure partitioning, joins, ownership, reclamation and capacity limits on native workloads.
 - [ ] Relate the three executions to the same committed answer, including negative controls.
 - [ ] Map primary results to Lean 4 transcriptions and document missing transfer theorems at each boundary.
-- [ ] Reconcile the affected specification statements following author review.
+List affected statements for reconciliation after the final review.
+
+## Source transcriptions from #352
+
+Review numbers refer to the 30 December list and preserve overlaps. The [published results][ledger]
+have eight rows marked open at the handoff. For each statement below record its canonical key,
+edition, locator, direction, hypotheses, Lean 4 declaration, exact axioms, fresh kernel check,
+negative control, limits and tested revision. Use the [protocol](sedimentation-protocol.md) and
+the [literature watch][watch] for gaps. Record an unsupported connection as
+« à surveiller dans la littérature » with its next trigger. Do not infer a K7PL result.
+
+- [ ] **15** [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2). Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee.
+- [ ] **15** [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14. Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda.
+- [ ] **15** [Kurz et al.](https://doi.org/10.4230/LIPIcs.CALCO.2015.205), Cor. 4, Prop. 10, Ex. 11 and Thm 15. Coalgebraic pairing and canonical truncations. Convergence alone permits holes.
+- [ ] **15** [Torczon et al.](https://cassiatorczon.github.io/Archivos/OOPSLA2024_CBPV.pdf), Thms 2.1, 3.1 and 4.3. Separate effects, general coeffects and resource semantics. Match each assumption before combining.
+- [ ] **15** [Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf), Thms 5.3, 5.6 and 5.8. Subject reduction follows from the process step simulation. Progress requires closed contexts, a live process and result type 1.
+- [ ] **15** [Caires and Pérez, Thms 3.2 and 3.3](https://ir.cwi.nl/pub/25748/25748.pdf). Preservation and progress have different premises. Progress needs an empty linear context and an exposed action. Compare abort with timeout and controlled transfer only after specifying the mailbox steps.
+- [ ] **15** [Jacobs](https://julesjacobs.com/pdf/lambdabar.pdf), Thms 2 and 12. Global progress and the stronger configuration invariant have distinct conclusions. Neither selects a fair scheduler.
+- [ ] **15** [Lindley and Morris](https://homepages.inf.ed.ac.uk/slindley/papers/talking-bananas.pdf), Thms 2 and 10. Structural sessions and CPS simulation in their calculus. Reactive productivity in layer 2 needs its own correspondence.
+
+Other source work and limits of existing examples
+
+- [ ] **15** Check partial statements in the ledger as well. In particular reconcile literal completion and the final congruence counterexample in the [asynchronous translation][async].
+- [ ] **17** Reconstruct the transition groups and notification rule of [Table 3][election]. Check the scheduler and tail bound for arbitrary ring sizes independently of the alternate finite protocol on rings 3–5.
+- [ ] **50** Establish decidability and complexity bounds per candidate logic and system class. Retain the witness models, counterexamples and replay commands for the final choice.
+- [ ] **66** Check signatures and laws for algebraic and scoped handlers including forwarding, multiplicity and delimited effects. Record exact assumptions for each law.
+- [ ] **67** Verify unit, composition, associativity, normal forms, decidability and the two temporal projections for the transformer monoid. Keep examples outside the ordered finite quotient.
+
+Attach the costs and failure cases to each comparison. The following review numbers also cover the
+corresponding work packages. #357 checks transfer to concrete rules once the relevant premises exist.
 
 ## Phase 3 comparisons after #352
 
@@ -184,15 +213,15 @@ Document the primary source, applicable hypotheses, falsifying case, integration
 each option.
 
 - [ ] Compare the exact λ source fragments and their evaluation strategies against synchronous and asynchronous π targets. Fix the observers, contexts, barbs and congruences used by each comparison.
-- [ ] Compare direct substitution with private communication on an identity return, including binding, grades and time. Retain the structural congruence target.
-- [ ] Compare a specialised cut with a typed relay. Keep ordinary substitution sort-preserving.
+- [ ] Compare direct substitution with private communication on an identity return, including capture, unused outputs, grades and time. Retain the structural congruence target.
+- [ ] Compare a specialised cut with a typed relay on typing, confinement, progress, cross-level causality and recovery. Separate delivery from durable commitment. Keep substitution sort-preserving.
 - [ ] Test result-before-log, final log equality, each prefix, causal reordering of two independent outputs and recovery. Keep full journal equality as the target.
 - [ ] Compare conditional End and closure-sensitive End when only one endpoint closes. Test excluded and transferred endpoints inside nested payloads, cancellation and recovery.
 - [ ] Compare leftover typing with graded channel sharing on the same clients. Record the grade location and the cost of adoption, adaptation or exclusion.
 - [ ] Distinguish mailbox drainage from journal handoff on loss and residual messages. Specify the environment and administrative steps in both profiles.
 - [ ] Compare alternation-free and unrestricted fixed points on one-path recurrence. Keep fresh names and spatial isolation as separate extensions. Assess data, freshness, renaming, composition and decidability independently.
 - [ ] Compare silent and visible actions with a deadline, divergence and fairness. Justify image-finiteness or nominal observation for each candidate profile.
-- [ ] Require a reason at the relevant model before any demotion of an outstanding contrast. Preserve every demonstration still due under #352.
+- [ ] Require a reason at the relevant model before any demotion of an outstanding contrast. Retain the original demonstration, loss, cost and reopening condition for final review.
 
 ## Complete the theoretical coverage and its models
 
@@ -230,7 +259,7 @@ each option.
 - [ ] Test the connections between indexed resources and erasure, productivity and scheduling,
   memory order and persistence, confidentiality and replay, and abstract cost and machine time.
 - [ ] Compare competing models on shared examples and separating counterexamples. Record assumptions,
-  cost and excluded behaviours for each option. Seek an explicit decision where alternatives diverge.
+  cost and excluded behaviours for each option. List remaining choices for the final review.
 - [ ] Reconcile the resulting coverage against all chapters and the three original project goals.
   Defer language transfers, new K7PL proofs and normative changes to separately reviewed work.
 
@@ -243,8 +272,32 @@ each option.
 - [ ] Identify remaining work on diagnostics, source navigation, interactive explanations of obligations
   and validation with developers. Keep implementation and user studies outside this inventory.
 
+## Final decisions
+
+This is the last stage of #356, after the source work, all comparisons, Datalog, the coverage
+review and the inventory of later projects. Apply the [recorded outcomes](calculi-foundations/README.md#questions-settled-by-sedimentation-1-january-2027).
+Preserve settled findings. Submit only residual choices with their hypotheses, differences in
+behaviour, costs, cited evidence and conditions for reopening. Record the disposition at the
+affected artifact. Each adoption still needs its own transfer proof in #357.
+
+- [ ] **3, 34, 47, 48, 50** Resolve CALC-15 on reachable profiles. Compare full, depth-at-most-two and alternation-free recursion with external fairness. Fix syntax, positivity, semantics and the role of nominal, data and spatial extensions separately. Distinguish step counts from elapsed time.
+- [ ] **14, 46** Choose immediate observations, silent steps, divergence, barbs, traces, contexts, strong and weak bisimulation and congruence. Record finite images or nominal conditions.
+- [ ] **4, 5, 51, 52, 62** Fix the λ grammar, typing, reduction and evaluation strategy for pure, affine, linear, polymorphic and control fragments. Select the π target including synchrony, names, restriction, replication and structural congruence. Resolve cut versus relay and substitution versus private communication.
+- [ ] **12, 37, 59** Resolve CALC-19 on deep exclusion versus linear delegation. Decide the End policy and adopt, adapt or exclude leftover typing and graded sharing. Specify where the grade resides.
+- [ ] **28** Fix the administrative frame, environment, termination, mailbox residuals and drainage versus journal handoff. Resolve CALC-18 on supervision in the specification or deployment profile. Record the fault model and replay conditions.
+- [ ] **17** Record any reclassification individually with its justification and author disposition. Preserve exclusions and unresolved demonstrations if no change is approved.
+- [ ] Review the Datalog integration alternatives and record the statements to reconcile afterwards. Keep the existing stratification decision.
+- [ ] Review the [six citation questions](theory-sources.md#citations-to-check-for-the-author), source fit and bibliography choices for writing. Keep CALC-13 on watch pending the printed end page.
+- [ ] Return wording and placement (CALC-06, CALC-07, CALC-11) and organisation (X-1) to the author. Retain the X-2 and X-3 results and verify the numbering after #352. Preserve the separate publication deferral in #360.
+
 [roadmap]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-roadmap.md
 [plan]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-execution-plan.md
 [carried]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-foundations-execution-plan.md#work-carried-forward-from-pr-352
 [evidence]: https://github.com/AntheaLiles/k7pl/blob/1df654241e22e23d30c4bbd211ef82e0321629d4/wiki/calculi-specification-evidence.md
 [models]: https://github.com/AntheaLiles/k7pl/blob/f33cf13111e27bf92303f2a45b3c8a60a45c4a52/models/TLC-PROFILES.json
+
+[current]: https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#chapter-and-source-matrix
+[ledger]: https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#published-results-and-lean-transcriptions
+[watch]: https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#transfer-questions-under-literature-review
+[async]: https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#reference-translation-into-asynchronous-π
+[election]: https://github.com/AntheaLiles/k7pl/blob/b7fba5ac5ba58655b886a64fa0be42d3e3d6650d/wiki/calculi-specification-evidence.md#transition-groups-and-election
