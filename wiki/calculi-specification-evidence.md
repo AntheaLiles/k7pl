@@ -1087,7 +1087,18 @@ first and delaying cancellation of the shift embeds the next redex inside the su
 Induction on the previous delays proves that this can be repeated after any finite number of stages.
 Accessibility for the explicit reduction would contradict this progress invariant. Only the contextual
 rules needed to witness the failure are included. No bound on reduction length is used.
-Run `cd proofs && lake build Metatheory.ExplicitLoop && lake env leanchecker --fresh Metatheory.ExplicitLoop`.
+[Scope check](../proofs/Metatheory/ExplicitScope.lean). Does checking every intermediate scope remove
+the witness? A substitution from n to m supplies n images in m variables. Shift maps n to n+1.
+All twelve reduction rules above preserve the indices, including composition under a closure.
+The erased term is closed. If the closed subtype admitted an accessibility proof at that term,
+each successor could be lifted back to the subtype by preservation, proving accessibility of
+the original witness. This contradicts `fails_preservation`. Thus even checking closedness after
+every step leaves the failure intact. This refutes the proposed explanation by scope alone.
+K7PL would need its own termination argument for expansion.
+
+Run `cd proofs && lake build Metatheory.ExplicitScope && lake env leanchecker --fresh Metatheory.ExplicitScope`
+with Lean 4.34.0. Expect no axioms for `step_scoped` or `source_closed`, and exactly
+`propext` and `Quot.sound` for `closed_failure`.
 
 [Kesner, Theorem 3.6](https://arxiv.org/pdf/0905.2539#page=8) proves preservation for λex on pure λ inputs.
 Neither reduction system is specified as K7PL's. A future explicit calculus must identify the rules and prove
@@ -1989,7 +2000,7 @@ The links below give the assumptions, primary sources, limits and negative contr
 |---|---|---|
 | [Recursive segments](#recursive-run-segments) | Wilke.Segments.runs_iff handles nested positive binders | [Flat compilation](#structural-compilation) checked separately. [General separation](../proofs/Metatheory/AlternationFree.lean) uses infinite trees. Profile transfer stays open. |
 | [Private moves](#reference-translation-into-asynchronous-π) | Lemmas 4–6, Observation 2 and private delivery after any first target step. [Final swap](#literal-completion-and-final-congruence) excludes a literal endpoint from one derivative | [Source recovery](../proofs/Metatheory/SourceRecognition.lean) and [class completion](../proofs/Metatheory/ReferencePaths.lean) hold. [Self-payload outputs](../proofs/Metatheory/HandshakeSorts.lean) are excluded throughout reachable terms. Justify the comparison for K7PL |
-| [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.fails_preservation replays the typed counterexample | Justify the actual expansion rules independently of scope |
+| [Scopes](#scope-transport-and-strong-normalisation) | ExplicitLoop.closed_failure retains the typed counterexample even on closed terms | Justify the actual expansion rules independently of scope |
 | [Opening](#freshness-and-use) | LinearNames.fresh_use checks one fresh occurrence under binders | Relate the representation to graded and sorted substitution |
 | [Silent actions](#silent-steps-and-deadlines) | SilentProjection.laws checks both projections | Validate the observation policy for deadlines and replay |
 | [Scoped choice](#handling-and-delimitation) | Figures 7 and 8 yield two answers and one respectively | Check row typing and cost transport |

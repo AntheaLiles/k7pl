@@ -241,7 +241,8 @@ _Review, lines 135–147._ [C5](../spec/Spec/C5/WhatAMacroDeclares.lean) indexes
 separate capture from scope and structural traversal from strong normalisation of a rewrite system.
 [The same typed witness in Lean](../proofs/Metatheory/ExplicitLoop.lean) normalises for ordinary β
 and fails strong normalisation after explicit substitution. The proposed explanation by index alone
-fails. Keep the claim open until the actual expansion rules admit a separate argument.
+fails [even when every reduct must remain closed](../proofs/Metatheory/ExplicitScope.lean).
+The index explanation is refuted. Termination of actual K7PL expansion remains open.
 The example uses a specific injection, with a decreasing measure for pending renamings only.
 [Expansion order and demand](calculi-specification-evidence.md#expansion-order-and-demand)
 separate the body prefix, occurrence order and per-path usage.
@@ -249,7 +250,7 @@ separate the body prefix, occurrence order and per-path usage.
 compare confinement and recorded dependencies without changing the language policy.
 Full hygiene, the graded law, recursive expansion and surface binding are separate obligations.
 
-- [ ] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς.
+- [x] Cite λσ and Melliès' normalisation counterexample; explain why K7PL's scope index avoids this defect; disambiguate σ, Σ and ς. **Premise refuted** by `closed_failure`. [C5](../spec/Spec/C5/SpecialisedNotations.lean) distinguishes all three symbols. Expansion termination remains a separate obligation.
 - [x] **Required demonstration:** a substitution/macro example where capture is impossible by index, accompanied by a relevant normalisation invariant.
 
 ### Resource λ-calculus and differential λ-calculus — direct neighbour
