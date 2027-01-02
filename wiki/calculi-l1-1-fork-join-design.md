@@ -90,6 +90,9 @@ The [single-arena derivation](calculi-l1-1-transition-system.md#58-from-c3-usage
 
 ### Formal obligations
 
+[#357](https://github.com/AntheaLiles/k7pl/blob/043b4ff1f571e4e77f35193ab935d7aa2c981deb/theoretical-projects/theory-transfer-obligations.md#conditions-for-discharging-shared-rows) owns these proof obligations.
+[#356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#final-decisions) decides between candidate policies at its final stage.
+
 - Connect H1/H2/H3 and the typing rules to the initial permissions and local step law required by `separation_of_fork`. In particular, account for allocation and any transfer of permissions.
 - Prove that the overlay merge preserves the macro rule's arena result and all untouched locations.
 - Relate the checked single-frame frontier and linear extensions to source effects. Extend the proof to message dependencies and nested forks.
@@ -106,6 +109,14 @@ TLA-08 now includes a single frame with indexed results, overlays and causal fro
 - `vmap` at `n = 0`, `n = 1`, and `n = 2`, with result order independent of completion order;
 - message send/receive causal edges and globally fresh event identities;
 - branch failure/cancellation and a blocked branch under closed versus open environment assumptions.
+
+The current snapshot model fixes one frame. A zero-length vector has no branches.
+It does not exercise a silent branch beside an emitting sibling. The bounded suite still lacks
+that case, nested forks, message edges with globally fresh occurrences across frames,
+failure or cancellation during the fork, and blocking under both environment policies.
+[Prefix proofs](../proofs/Metatheory/ForkPrefix.lean) and [dependency histories](../proofs/Metatheory/CausalHistory.lean)
+supply separate evidence. The [dossier](calculi-foundations-execution-plan.md#remaining-checks-in-352)
+keeps the distinction visible.
 
 Bounded model checking is evidence for these finite instances only. It does not prove the unbounded refinement or the general capability theorem.
 

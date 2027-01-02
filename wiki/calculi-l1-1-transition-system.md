@@ -227,6 +227,11 @@ A valid entry cites only earlier identifiers. Its causal past consists exactly o
 
 ## 6. Open obligations — L1.1 is not closed
 
+These sixteen obligations refine the work packages. Compare execution policies and observations
+in [#356](https://github.com/AntheaLiles/k7pl/blob/123afc2a4ce0ab1acb5886e2450d08abe581f0dd/theoretical-projects/notation-and-theory-coverage.md#phase-3-comparisons-after-352) and settle them at its end.
+Check the operational guarantees in [#357](https://github.com/AntheaLiles/k7pl/blob/043b4ff1f571e4e77f35193ab935d7aa2c981deb/theoretical-projects/theory-transfer-obligations.md#conditions-for-discharging-shared-rows).
+The [handoff](calculi-foundations-execution-plan.md#review-rows-by-destination) preserves the original rows.
+
 - Define actor/process identifiers and message/event identity, including globally fresh occurrence identifiers distinct from event payloads; require disjoint occurrence sets before composing forked branch traces.
 - Define a branch result exposing both local post-state `mu_i` and write delta `Delta_i`; specify the write footprint (including same-value writes), branch-local read view, delta application and disjoint merge.
 - [Deferred to the initial kernel](calculi-foundations-execution-plan.md#6-deferred-until-the-initial-kernel-is-available). Discharge H1 (unique `WriteCap` introduction) and derive read/write non-interference, or adopt fork-time snapshots/overlays; do not treat the current `thm:surete_spatiale` proof sketch as a theorem.
