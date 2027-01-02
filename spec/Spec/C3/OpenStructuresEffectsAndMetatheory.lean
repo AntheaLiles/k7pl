@@ -50,30 +50,36 @@ section traite des trois façons dont un type s'ouvre sur autre chose que lui-m�
 encore, sur un type qu'il choisit de ne pas révéler, sur un monde extérieur qu'il ne peut qu'observer par effet. Elle
 referme ensuite le chapitre par les garanties qui font de cet ensemble un système plutôt qu'un empilement.
 
-Un enregistrement s'ouvre par une variable de rangée : ses champs, chacun annoté d'un grade de présence (`Absent[G]` ou
-`Present T[G]`), forment un monoïde sous la concaténation biaisée
-`r // s`, d'élément neutre `Absent[]`. Ce grade de présence n'emprunte pas la notation
-$`\mathcal{G}` par commodité : c'est le même objet, et la raison en est immédiate. Un champ est absent ou présent une
-fois (jamais deux), de sorte que le grade de présence prend ses valeurs dans $`\{0,1\} \subset \mathcal{R}`,
-c'est-à-dire exactement le sous-ensemble dont le chapitre 2 (§{num "sec:c2-la-comonade-exponentielle-et"}[]) fait le
-fragment _affine_. L'affaiblissement y est disponible au grade $`0`, la contraction ne s'y instancie pas, la somme
-sortant de l'ensemble. La concaténation biaisée `r // s` est alors la restriction à ce fragment de la somme du
-semi-anneau, et
-`Absent[]` son élément neutre $`0`. Un champ optionnel est donc une ressource affine, non une notion
-parallèle qui lui ressemblerait.
+La rangée graduée est une construction de K7PL. Une variable de rangée laisse ouverts les autres champs.
+Pour chaque étiquette, `Absent[G]` et `Present T[G]` distinguent les présences $`0` et $`1`.
+La cible relie la concaténation biaisée `r // s` à la somme du fragment affine
+(§{num "sec:c2-la-comonade-exponentielle-et"}[]).
+
+Sur des domaines disjoints, les présences s'ajoutent et `Absent[]` joue le rôle de neutre.
+Sur une étiquette commune, $`1+1` sort du fragment. Chacun des deux biais garde pourtant un champ.
+La fusion disjointe écarte le conflit au prix d'une opération partielle {cite "morrisRows2019"}[].
+Un biais fixe donne une opération associative sur les champs de même type avec absence pour neutre.
+Les deux biais peuvent retenir des valeurs différentes. Leur présence commune ne détermine pas laquelle survit.
+Les étiquettes à portée de Leijen permettent de conserver plusieurs occurrences {cite "leijenScopedLabels2005"}[].
+
+Le choix reste ouvert. Restaurer la correspondance sur les collisions demande une loi de résolution typée.
+En couche 2, écarter un champ suppose que son contenu admette l'affaiblissement.
+En couche 1, la fusion doit rendre ou consommer toute ressource linéaire évincée.
 
 L'inférence des rangées ne produit que des contraintes résiduelles simples, résolues par union-find. Lorsqu'une
 collection hétérogène exige un type commun, c'est le joint $`\sqcup` du treillis de précision du chapitre 2
-(§{num "sec:c2-adjonctions-et-enrichissement"}[]) qui en calcule la plus petite généralisation. La forme générale de cet
+(§{num "sec:c2-adjonctions-et-enrichissement"}[]) qui en calcule la plus petite généralisation. La cible pour cet
 enregistrement est la _paire additive dépendante_ $`(x : A)\,\&\,B`, généralisation de la conjonction additive de la
 logique linéaire déjà rencontrée au chapitre 2 (§{num "sec:c2-la-comonade-exponentielle-et"}[]) : elle décrit
 simultanément la substructuralité et la dépendance, ce dont K7PL possède les deux ingrédients sans les avoir jusqu'ici
-réunis {cite "seflProgrammingDependentAdditive2025"}[]. Un enregistrement à champs gradués dont le type d'un champ
-dépend de la valeur d'un autre est cette paire, et rien n'a besoin d'être ajouté pour l'accueillir.
+réunis {cite "seflProgrammingDependentAdditive2025"}[].
+Pour identifier une rangée dépendante à cette paire, la traduction doit préserver dépendance et choix de projection.
 
-L'accès à un champ d'un enregistrement ouvert est une lentille : un couple lecture/écriture qui compose et respecte les
-lois catégoriques attendues d'un foncteur, ce qui autorise leur fusion à la compilation sans jamais matérialiser de
-structure intermédiaire.
+Sur un champ présent, lire puis réécrire la valeur lue doit restituer la source.
+Relire après écriture doit donner la valeur écrite. Ces deux lois se composent
+{cite "fosterLensCombinators2007"}[].
+Lire une valeur par défaut puis l'insérer dans un champ absent ne restitue pas la source.
+Une vue optionnelle peut conserver l'absence. La fusion sans allocation intermédiaire reste une cible de compilation.
 
 Un type s'ouvre différemment lorsqu'il choisit de ne pas révéler l'un de ses paramètres : $`\exists a.\, \tau` empaquète
 une valeur d'un type réel mais dissimulé. L'introduction s'annote au site de définition ; l'élimination, une simple

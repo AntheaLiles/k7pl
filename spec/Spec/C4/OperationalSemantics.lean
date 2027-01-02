@@ -22,16 +22,159 @@ tag := "g-semantique"
 {label "sec:g-semantique"}
 
 Cette section et les deux suivantes portent la sémantique sur laquelle les énoncés des chapitres 2 à 4 se raisonnent,
-après la grammaire et les règles de typage du chapitre 3 (§{num "sec:g-regles"}[]). La relation de réduction est donnée
-schéma par schéma, une réduction par forme d'élimination. La préservation et le progrès sont démontrés, le second sous
-deux hypothèses nommées, sur les constructeurs que la relation réduit, et le lemme de substitution l'est également au
-chapitre 3.
+après la grammaire et les règles de typage du chapitre 3 (§{num "sec:g-regles"}[]).
+La relation de réduction est donnée par schémas.
+La préservation, le progrès et le lemme de substitution du chapitre 3 restent à démontrer dans leur portée annoncée.
+Les esquisses précisent les constructeurs traités et les hypothèses nécessaires.
 
 Le cadre est fixé, et la relation doit être définie sur les configurations complètes. Une configuration est un triplet
 ⟨c | μ | τ⟩ où c est un calcul, μ un état d'arène (une application des régions vers leur contenu) et τ la trace d'effets
 d'exécution. Dans le fragment séquentiel, cette trace est un mot ; sous concurrence, les obligations de préservation
 lisent son ordre comme un ordre partiel étiqueté le long de chaque chaîne, sans imposer de séquencement entre événements
-indépendants. La relation de réduction est définie par les schémas suivants, donnés en style à petits pas.
+indépendants.
+
+::::definition (label := "def:lts-k7pl") (level := "langage") (state := "not-applicable") (evidence := "none") (scope := "operational-semantics")
+:::title
+système de transitions étiqueté de K7PL
+:::
+
+:::statement +titled
+Contrat de transition sur les configurations complètes
+
+Deux composantes décrivent les configurations source. La troisième est réservée aux états administratifs.
+
+$$`\mathsf{Conf}=\mathsf{Conf}_{\mathrm{seq}}\uplus\mathsf{Conf}_{\mathrm{conc}}\uplus\mathsf{Conf}_{\mathrm{admin}}.`
+
+Une configuration séquentielle est de la forme $`\langle c\mid\mu\mid\tau\rangle` ;
+une configuration concurrente est de la forme
+$`\langle\mathcal P\mid\mu\mid\mathcal M\mid\tau\rangle`, où $`\mathcal P` est le multi-ensemble des processus
+actifs et $`\mathcal M` l'application des localisations à leurs boîtes aux lettres.
+$`\mathsf{Conf}_{\mathrm{admin}}` désigne les états de fourche et de jointure. Ses champs et sa projection
+vers les configurations source restent à définir. La trace $`\tau` est un mot dans le fragment séquentiel et un ordre
+partiel étiqueté dans le fragment concurrent.
+
+Un système de transitions étiqueté est le triplet
+$`\mathcal L=(\mathsf{Conf},\mathsf{Act},(\xrightarrow{\alpha})_{\alpha\in\mathsf{Act}})`,
+où, pour chaque $`\alpha\in\mathsf{Act}`,
+$`\xrightarrow{\alpha}\subseteq\mathsf{Conf}\times\mathsf{Conf}`. Ses étiquettes sont des actions typées.
+Un événement distingue son occurrence de son contenu :
+
+$$`\mathsf{Event}=\mathsf{Occ}\times\mathsf{Payload}.`
+
+Un identifiant d'occurrence est frais et unique globalement dans l'exécution ; le payload est
+l'événement de trace porté par cette occurrence. Les règles existantes n'explicitent pas encore cette séparation,
+qui reste une obligation de réalisation.
+
+- $`\mathsf{int}` : réduction interne, sans événement externe ajouté à la trace ;
+- $`\mathsf{effect}(e)` : événement d'effet $`e` effectivement ajouté à la trace ;
+- $`\mathsf{send}(\iota,m,e)` : émission du message $`m` dans la localisation $`\iota`, avec l'occurrence $`e`
+  ajoutée à la trace ;
+- $`\mathsf{receive}(\iota,S)` : consommation atomique, dans $`\iota`, d'un multi-ensemble fini non vide $`S`
+  de couples message/occurrence $`(m,e)`. Le cas à un message est le singleton ; la garde conjonctive conserve
+  toutes les occurrences consommées ;
+- $`\mathsf{spawn}(p,q,e)` : création par le processus parent $`p` du processus frais $`q`, avec l'occurrence
+  d'événement de création $`e` ;
+- $`\mathsf{new}(\iota)` et $`\mathsf{free}(\iota)` : création et libération d'une localisation ; les règles
+  actuelles n'ajoutent pas d'événement de trace pour ces deux transitions ;
+- $`\mathsf{environment}(e)` : transition provenant de l'environnement, notamment la défaillance qui déclenche
+  une portée de récupération et ajoute l'occurrence $`e` à la trace ;
+- $`\mathsf{declassify}(\ell,\ell')` : opération de politique qui abaisse un niveau de classification, sans
+  événement de trace dans la règle actuelle.
+
+Le contrat d'effacement distingue les règles primitives des règles macro. Pour chaque règle primitive, l'effacement
+de l'étiquette doit retrouver le pas source correspondant. Les règles de $`\parallel` et $`\mathsf{vmap}` sont
+actuellement macro : leur décomposition introduira des états administratifs absents de la configuration source
+actuelle. Leur correspondance doit donc être formulée par une projection des états LTS vers les configurations source
+et par un chemin fini. Les états intermédiaires devront être explicitement reconnus comme
+administratifs ; les étiquettes des branches devront reconstruire la trace partiellement ordonnée du pas macro.
+Cette projection et cette relation faible restent à définir. Les champs de
+$`\mathsf{Conf}_{\mathrm{admin}}` et sa projection doivent être spécifiés avant que cette correspondance puisse être
+instanciée. Aucune équivalence globale
+à un pas n'est revendiquée ici.
+Une instance de model checking ajoute son ensemble de configurations initiales ; celui-ci n'est pas fixé par le seul
+triplet et dépend du programme, de son état initial et du contrat d'environnement.
+
+La terminalité d'un terme dans le théorème de progrès concerne le calcul séquentiel.
+Elle ne décide pas de la terminaison du système concurrent. On distingue donc la quiescence
+$$`\mathsf{Quiescent}(\Sigma)\;\Longleftrightarrow\;
+\neg\exists\alpha,\Sigma',\;\Sigma\xrightarrow{\alpha}\Sigma'`
+de la terminaison globale. Une configuration quiescente peut être un système inactif attendu, un blocage ou un état
+dont l'environnement n'a pas encore fourni d'entrée ; ces cas ne sont pas équivalents.
+
+Aucun prédicat générique de terminaison globale n'est fixé ici : chaque instance doit préciser le cycle de vie des
+processus, le sort des messages résiduels et la fermeture de l'environnement. Dans les règles actuelles,
+$`\mathsf{environment}(e)` ne couvre que la défaillance de $`\mathsf{try}` ; aucune transition d'arrivée de message
+externe n'est définie.
+
+_Comparaison de profils fermés._ On suppose un lot fini sans entrée externe ni opération de reprise en attente.
+Le prédicat $`D` exige la fin de tous les processus et l'absence de continuation suspendue.
+Le prédicat $`V` exige des boîtes vides et l'absence de message en transit.
+Le prédicat $`J` exige que chaque occurrence résiduelle soit conservée avec son identité et sa destination
+dans un journal durable dont la reprise est confiée à un autre lot.
+
+Avec $`Q` pour la quiescence, on compare $`F_v=Q\land D\land V` et $`F_j=Q\land D\land(V\lor J)`.
+Une boîte non vide entièrement journalisée sépare les deux fins.
+La première impose le drainage. La seconde impose de justifier le transfert et la reprise sans double livraison.
+Une occurrence perdue avant journalisation exige un invariant de conservation distinct dans les deux profils.
+
+Pour une fin $`F` donnée, $`Q\land\neg F` caractérise un arrêt bloqué du lot fermé.
+Un _blocage mutuel_ concerne un groupe non vide de processus en attente.
+Aucune continuation admise ne peut y débloquer le premier participant par un pas extérieur au groupe.
+Chacun dépend d'au moins un autre membre pour avancer.
+Un groupe bloqué peut coexister avec un acteur indépendant qui avance indéfiniment.
+Un arrêt sur message résiduel après la fin de tous les processus ne comporte au contraire aucun cycle d'attente.
+Ces critères laissent ouverts le choix de fin et la caractérisation des dépendances des gardes.
+
+Une exécution infinie est une suite $`\Sigma_0,\alpha_0,\Sigma_1,\alpha_1,\ldots` telle que
+$`\Sigma_i\xrightarrow{\alpha_i}\Sigma_{i+1}` pour tout $`i`. On note $`\mathsf{Div}(\Sigma)` l'existence
+d'une telle exécution depuis $`\Sigma`. La divergence silencieuse
+$`\mathsf{SilentDiv}(\Sigma)` est le cas où une telle exécution existe avec $`\alpha_i=\mathsf{int}` à chaque
+étape. Un chemin avec une infinité d'émissions visibles diffère donc d'un chemin entièrement interne.
+Un même état peut admettre les deux chemins.
+
+La fonction d'observation dépend de l'observateur. Elle
+sera définie avec les relations d'observation. L'étiquette $`\mathsf{int}` est interne par construction ; les autres
+étiquettes identifient la nature de l'action, sans présumer qu'elle est visible par tout observateur.
+:::
+::::
+
+Le contrat précise l'interface dans laquelle les règles de réduction devront être
+représentées. Les réductions pures, les éliminations de $`\mathsf{at}`, $`\mathsf{when}`, $`\mathsf{at}_n`, la
+découpe $`\mathsf{slice}`, le succès de $`\mathsf{try}` et les réductions structurelles relèvent de
+$`\mathsf{int}`. Les contextes d'évaluation préservent l'étiquette du pas qu'ils relèvent ; les étapes sous
+$`\mathsf{scoped}_f` héritent de l'étiquette du sous-calcul, tandis que la clôture du gestionnaire est interne si
+elle n'ajoute aucun événement. Une opération qui ajoute un événement à $`\tau`, y compris $`\mathbf{tick}` et
+$`\mathsf{move}`, porte une étiquette $`\mathsf{effect}(e)` ; le coût de $`\mathbf{tick}` n'est pas, à lui
+seul, un temps physique écoulé. Les règles $`\mathsf{send}` et $`\mathsf{guard}` portent les étiquettes de
+communication, tandis que $`\mathsf{spawn}`, $`\mathsf{new}` et $`\mathsf{free}` portent les étiquettes de
+cycle de vie ou de ressource. La défaillance de $`\mathsf{try}` est une action de l'environnement ; la
+déclassification conserve sa propre étiquette même si la règle actuelle n'ajoute pas d'événement à la trace.
+$`\mathsf{wait}(\mathsf{next}\;u)` reste une réduction interne dans la sémantique source : le texte précise que
+la durée d'attente est comptée dans la traduction, non par cette relation.
+
+Le silence $`\tau` du calcul de processus désigne une action. Dans une configuration source, $`\tau` désigne la trace.
+Comparons deux projections. L'une masque les pas $`\mathsf{int}`. L'autre masque aussi l'effet de $`\mathbf{tick}`.
+Toutes deux conservent les transitions et la mise à jour de la trace.
+
+Prenons un profil d'essai où une requête admet un résultat avant le premier $`\mathbf{tick}`, une échéance après.
+Un pas interne d'élaboration sans effet décale la disponibilité du résultat d'un pas.
+L'observation faible après la requête retrouve ce résultat. Le test du pas suivant distingue les deux états.
+Un $`\mathbf{tick}` masqué laisse au contraire l'échéance accessible. Supprimer ce pas rétablit le résultat.
+Ce seuil porte sur le journal et ne mesure aucune durée physique.
+
+Une suite infinie de $`\mathbf{tick}` reste productive pour le premier observateur.
+Le second ne voit que des silences. Cette divergence après projection ne satisfait pas $`\mathsf{SilentDiv}`
+sur la suite source. Le masquage ne dispense donc pas de vérifier les préfixes du journal et le journal complet.
+
+Deux réserves sont substantielles. Premièrement, les règles de $`\parallel` et $`\mathsf{vmap}` emploient
+actuellement des prémisses $`\longrightarrow^{*}` et décrivent une fourche/jointure en un seul schéma. Elles ne
+décrivent pas des pas élémentaires. Leur décomposition exige des configurations intermédiaires
+où les branches peuvent progresser indépendamment. Deuxièmement, la forme exacte des événements, les identifiants
+d'acteurs et de messages, le contrat de l'environnement et la fonction d'observation restent à préciser. En
+particulier, la quiescence ne doit pas être assimilée au blocage mutuel, et une exécution infinie ne doit pas être
+assimilée à une divergence silencieuse.
+
+La relation de réduction est définie par les schémas suivants, donnés en style à petits pas.
 
 La latence d'attente environnementale de When reste observable séparément du coût d'exécution de l'automate déclenché :
 elle ne s'ajoute ni à son effet ε ni à $`\mathrm{Cost}_{\mathrm{Budget}}`. La représentation et le type exacts de cette
@@ -74,7 +217,14 @@ Les réductions pures : une par forme d'élimination, chacune consommant l'intro
 :::
 ::::
 
-Deux d'entre elles appellent un mot. Le parcours d'un vecteur non vide se déplie en une étape et une suite,
+La réduction de l'application substitue une valeur en évitant la capture. Dans le fragment des
+variables, de l'unité et des paires, aucun lieur n'est traversé. Un renommage injectif commute
+avec cette substitution ({num "thm:schema_commutation"}[]). Si le renommage identifie $`x` et $`y`
+distincts, substituer l'unité à $`x` dans $`y` puis renommer rend une variable. Renommer d'abord
+puis substituer rend l'unité. La preuve pour les corps sous lieur exige en plus un traitement de la
+fraîcheur.
+
+Deux autres réductions appellent un mot. Le parcours d'un vecteur non vide se déplie en une étape et une suite,
 $`\mathsf{iter}_{V}\;[v_0,\ldots,v_{n-1}]\;c \longrightarrow \mathsf{let}\;\_ \leftarrow
 c[v_0/x]\;\mathsf{in}\;\mathsf{iter}_{V}\;[v_1,\ldots,v_{n-1}]\;c`, ce qui est la lecture opérationnelle du produit
 $`\prod_{i<n}\varepsilon(i)` que {sc}[VecE] synthétise : l'effet du parcours se compose donc pas à pas, et non d'un
@@ -106,9 +256,14 @@ Les réductions à effet : la trace s'étend du grade que l'opération déclare
 :::
 ::::
 
-L'opération à portée est la seule dont la réduction ait deux règles, et c'est la contrepartie exacte de ce que {sc}[Sc]
-annonce. Son effet étant une _fonction_ de celui de son argument, elle doit voir cet argument s'exécuter avant de
-conclure. Elle est donc un contexte d'évaluation, et non un pas.
+Le premier schéma de portée propage un pas du corps avec sa trace, le second traite son retour.
+Aucun des deux ne consulte le nombre de répétitions.
+Si {sc}[Sc] admet $`n=0` sur un corps réduit à $`\mathbf{tick}`, la borne annoncée vaut zéro.
+Le pas propagé dépense pourtant une unité au niveau courant.
+Ce témoin dépend de l'admission de cette instance par la signature.
+Il exige soit une règle qui saute le corps avec une valeur de sortie justifiée,
+soit une condition qui exclut cette instance et distingue le coût obligatoire du reste.
+Pour $`n=2`, exécuter le corps une fois peut respecter une borne sans réaliser le rejeu demandé.
 
 Ces blocs ne réduisaient pas tous les constructeurs de la grammaire des termes (§{num "sec:g-grammaire-termes"}[]). Ce
 qui suit écrit les schémas que le texte des chapitres 2 à 4 détermine déjà ; puis cinq autres, que le texte ne détermine
@@ -242,13 +397,30 @@ Fourche et jointure, découpe sans contenu, garde à motif conjonctif, défailla
 :::
 ::::
 
-Les lectures sont les suivantes. Les deux écritures $`\mu_1` et $`\mu_2` ont des supports disjoints, ce que l'addition
-des contextes de {sc}[Par] garantit par la linéarité des capacités d'écriture, de sorte que $`\mu_1 \uplus \mu_2` est
-l'arène $`\mu` mise à jour des deux. Le jeton $`\kappa` est une valeur d'exécution comme les localisations de la couche
+Pour lire la trace avant sa réduction à un effet composé, considérons des branches séquentielles
+indépendantes. Si toutes sont silencieuses, y compris pour un vecteur vide, le parent conserve sa
+frontière causale. Sinon, celle-ci contient le dernier événement de chaque branche émettrice.
+Une branche silencieuse conserve localement la frontière d'entrée, mais ses éléments ont des
+successeurs dans toute branche émettrice. On ne garde donc que les éléments maximaux de
+l'union. Une dépendance de message entre branches peut encore rendre un dernier événement non
+maximal. Le passage de cet ordre à l'effet unique de {num "eq:reductions-orientees"}[] reste à justifier.
+
+La jointure suppose que les écritures des branches ont des supports disjoints. La dérivation de cette condition
+à partir de {sc}[Par] reste ouverte sous les hypothèses du théorème {num "thm:surete_spatiale"}[]. Dans les
+prémisses, $`\mu_i` occupe la place de l'état final de la branche. L'union disjointe doit toutefois porter sur les
+écritures, puisque deux états complets peuvent partager des cellules inchangées. Une écriture de la valeur initiale
+ne se déduit pas de la différence entre les états. Il reste donc à préciser comment chaque branche conserve son
+support d'écriture et comment la jointure applique les mises à jour à $`\mu`, y compris pour un vecteur vide.
+La disjonction des écritures seule ne garantit pas qu'une branche ne lise pas une écriture de l'autre.
+
+Le jeton $`\kappa` est une valeur d'exécution comme les localisations de la couche
 2 : close, sans contenu, typée $`\mathsf{Cap}\;\rho` pour tout segment $`\rho`, et elle n'apparaît que par la réduction
-d'une découpe ; elle est effacée avec les grades. Quand plusieurs messages conviennent au motif de la garde, celui que
-l'on retient est le premier dans l'ordre fixe des émetteurs, que la structure de la boîte du
-§{num "sec:c4-echelle-du-systeme"}[] impose ; seul le choix de la fibrille qui avance reste libre. La défaillance peut
+d'une découpe ; elle est effacée avec les grades. Pour une position du motif, l'ordre fixe des émetteurs du
+§{num "sec:c4-echelle-du-systeme"}[] donne une priorité entre anneaux. Pour un motif conjonctif,
+il reste à ordonner les tuples admissibles, à traiter les ex æquo et à interdire l'emploi d'une
+même occurrence à deux positions. La garde ajoute comme prédécesseurs les identifiants des émissions
+consommées, sans créer une émission de réception. Deux charges identiques peuvent avoir des passés
+distincts. La défaillance peut
 survenir à tout moment avant la fin du corps, et elle ne rend pas l'arène : le grade affine de la couche 2 autorise
 l'abandon de ce que le corps détenait. Cette orientation n'est pas la plus fidèle pour la mise en parallèle :
 l'entrelacement avec une trace par branche, ordre partiel dès la couche 3, la prolongerait, et c'est elle que la fourche
@@ -394,17 +566,19 @@ $`\tau'\cdot\varepsilon' = (\tau\cdot\varepsilon)\cdot\mathbf{1} = \tau\cdot\var
 de l'annotation vers la trace, non consommé. Le cas de $`\mathbf{tick}` en est l'instance où $`\varepsilon = \langle
 \mathbf{1}, \delta_\ell\rangle`.
 
-_Opérations à portée._ Le premier schéma est une congruence et relève du cas suivant. Le second termine sur
-$`\mathsf{return}` : l'hypothèse de {sc}[Sc] donne $`f(\varepsilon_c)` et le contractum est pur, d'effet $`\mathbf{1}` ;
-l'inégalité $`\tau \cdot \mathbf{1} \sqsubseteq \tau \cdot f(\varepsilon_c)` tient puisque $`\mathbf{1}` est le neutre
-et l'ordre compatible avec le produit. _C'est le seul endroit où l'inégalité est stricte_, et c'est correct : un
-gestionnaire qui intercepte un effet le retire, donc le potentiel provisionné n'est pas dépensé.
+_Opérations à portée._ À la fermeture, obtenir
+$`\tau \cdot \mathbf{1} \sqsubseteq \tau \cdot f(\varepsilon_c)`
+demande une comparaison entre l'unité et l'effet transformé.
+La neutralité seule ne garantit pas cette comparaison {cite "gordonPolymorphicIterableSequential2021"}[].
+Une borne temporelle positive admet zéro, mais un langage de traces peut exclure le mot vide.
 
-_Congruence._ Par hypothèse de récurrence sur le sous-calcul, plus la monotonie du produit de la quantale : si
-$`\varepsilon_1' \sqsubseteq \varepsilon_1` alors $`\varepsilon_1'\cdot\varepsilon_2 \sqsubseteq
-\varepsilon_1\cdot\varepsilon_2`, ce qui est la loi de quantale du §{num "sec:c1-axiomatique-germinale"}[]. Pour le
-contexte $`\mathsf{scoped}_f(v,E)`, $`f` est de plus monotone : elle l'est, tout élément de $`\mathcal{M}` étant de la
-forme normale $`\varphi_n \circ \pi_S` dont les deux facteurs le sont.
+_Congruence._ La monotonie du produit relève l'inégalité dans un contexte séquentiel sur son domaine.
+Sous une portée, un pas de trace $`d` doit en outre satisfaire
+$`d\cdot f(\varepsilon')\sqsubseteq f(\varepsilon)` si ce pas ressort inchangé.
+Appliquer une fonction monotone à $`d\cdot\varepsilon'\sqsubseteq\varepsilon`
+donne seulement $`f(d\cdot\varepsilon')\sqsubseteq f(\varepsilon)`.
+Le témoin à multiplicité nulle sépare ces obligations.
+Une interception qui transforme le pas doit également préciser la trace émise.
 
 _Schémas ajoutés_ ({num "eq:reductions-pures-suite"}[] et {num "eq:reductions-couche2"}[]). Le point fixe se déplie en
 une suite de `let` dont chaque liaison est de grade $`\mathbf{1}` et d'effet neutre : le contractum se dérive par
@@ -442,11 +616,10 @@ un lemme que ce document n'écrit pas. $`\mathsf{wait}\,(\mathsf{next}\;u)` : le
 et le contractum dans $`\Delta`, puisque l'attente a fait avancer l'horloge ; la préservation y est énoncée _au contexte
 avancé près_, ce que la lecture séquentielle ne trace pas. $`\mathsf{move}` : le sujet se type dans $`@_n\Delta` et le
 contractum dans $`@_m\Delta` ; les deux coïncident parce que le contexte d'une valeur sérialisable est de grades nuls,
-$`\mathsf{Ser}(V)` excluant les ressources, ce qui est un lemme à établir. $`\mathbf{declassify}` : la boîte rendue
-porte le niveau abaissé et son contexte se dérive avec des niveaux abaissés ; _c'est le seul cas où la préservation
-graduée est fausse en l'état, et elle doit l'être_ : une déclassification divulgue, et le théorème de divulgation
-délimitée ({num "thm:divulgation_delimitee"}[]) est ce qui la borne. La préservation de ce cas s'entend donc à
-l'abaissement près.
+$`\mathsf{Ser}(V)` excluant les ressources, ce qui est un lemme à établir.
+Pour $`\mathbf{declassify}`, la boîte rendue et son contexte portent des niveaux abaissés.
+La préservation s'entend à cet abaissement près.
+La preuve doit borner la divulgation selon {num "thm:divulgation_delimitee"}[].
 :::
 
 :::note
@@ -461,11 +634,13 @@ La quantité que cet énoncé fait décroître décide d'une question qu'on croi
 
 ::::theorem (label := "thm:progres") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "operational-semantics")
 :::title
-progrès
+progrès local d'un calcul clos
 :::
 
 :::statement +titled
-Un calcul bien typé qui n'est pas terminal avance, et le pool avec lui
+Un calcul clos bien typé et non terminal avance sous les hypothèses suivantes
+
+On suppose chaque opération à effet totale sur ses arguments bien typés et l'arène conforme à l'abaissement.
 
 Soit $`\vdash c : C \mid \varepsilon` dans le contexte vide. Alors $`c` est terminal : de la forme
 $`\mathsf{return}\;v`, $`\lambda x. c_0`, $`\Lambda\alpha. c_0`, $`\langle c_i\rangle_{i\in I}`, $`\langle\!\langle j
@@ -475,11 +650,11 @@ ce pour tout $`\mu` et tout $`\tau`.
 :::
 
 :::proofsketch
-_La forme globale de l'énoncé, d'abord._ Sous concurrence, le progrès ne porte pas sur un calcul mais sur le
-multi-ensemble $`\mathcal{P}` : celui-ci avance s'il contient au moins un membre réductible. Un membre bloqué sur
-{sc}[Guard] ne contredit donc pas le progrès tant qu'un autre peut avancer, et le cas où _tous_ sont bloqués est
-exactement le blocage mutuel, que l'acyclicité du graphe de dépendances exclut (chapitre 3). Le progrès global est ainsi
-la conjonction du progrès local, ci-dessous, et de cette exclusion.
+Le progrès global vise un pas du multi-ensemble $`\mathcal P` hors des états finaux du profil fermé.
+Une garde bloquée laisse à un autre membre la possibilité d'avancer.
+Si toutes les gardes attendent, la quiescence peut provenir d'une entrée externe absente.
+Le théorème {num "thm:deadlock_acyclique"}[] demande de relier les attentes aux dépendances statiques.
+Il reste à distinguer le blocage mutuel de la fin normale et de l'attente de l'environnement.
 
 _Le progrès local_, par récurrence sur la dérivation de typage, à l'aide du lemme des formes canoniques. Ce lemme donne
 la forme de toute valeur close : $`()` au type $`\mathbf{1}`, une paire au type $`V_1 \otimes V_2`, un
@@ -492,9 +667,9 @@ d'introduction, qui sont dirigées par la syntaxe et dont aucune n'est admissibl
 Les cas d'introduction donnent des termes terminaux. Chaque cas d'élimination examine son sujet : s'il est déjà une
 valeur, la forme canonique fournit le rédex correspondant et le schéma de ({num "eq:reductions-pures"}[]) s'applique ;
 sinon, l'hypothèse de récurrence donne un pas et la congruence le relève, le sujet étant en position d'évaluation dans
-les contextes $`E`. Les opérations à effet avancent inconditionnellement, comme le point fixe, qui se déplie toujours.
-Sous concurrence, une garde dont la boîte ne contient aucun message attendu est bloquée : c'est le cas que la forme
-globale ci-dessus renvoie à l'acyclicité du graphe de dépendances.
+les contextes $`E`. Une opération à effet demande la totalité de sa réalisation.
+Le dépliage d'un point fixe fournit un pas dans les cas couverts par sa règle.
+Une garde ne peut consommer que les occurrences présentes qui satisfont son motif.
 
 L'induction ne porte que sur les formes que les blocs ({num "eq:reductions-pures"}[]),
 ({num "eq:reductions-pures-suite"}[]), ({num "eq:reductions-effets"}[]) et ({num "eq:reductions-couche2"}[]) réduisent,
@@ -516,7 +691,8 @@ donc ces deux points comme hypothèses de module, et non comme lemmes.
 :::note
 _Obligation ouverte._ L'énoncé porte sur le progrès local d'un calcul clos. Le progrès global d'un pool en est
 distinct : il demande en outre la configuration du pool, le critère « au moins un membre avance » et la prémisse
-d'acyclicité qui exclut le blocage mutuel, et le progrès local ne suffit pas à l'établir. Les deux hypothèses nommées
+d'acyclicité avec (Sim), ainsi qu'un argument de disponibilité des transitions.
+Les deux hypothèses nommées
 dans l'esquisse (totalité de chaque opération à effet sur ses arguments bien typés, conformité de l'arène à
 l'abaissement) sont des prémisses de l'énoncé et non des détails de réalisation.
 :::
@@ -829,10 +1005,11 @@ temps qu'elles ont consommé. Employer $`\pi^{\dagger}` laisserait un observateu
 et ouvrirait dans la preuve le canal que la preuve ferme. La distinction posée au §{num "sec:g-regles"}[] n'était donc
 pas une précaution : c'est ici qu'elle sert, et elle y est indispensable.
 
-_La clause coalgébrique est déjà justifiée._ Pour $`\nu\alpha. C`, la relation est la bisimilarité, et le chapitre 1 en
-tire la conséquence dont on a besoin : la terminalité fait que deux états au même comportement observable sont
-indiscernables, l'environnement n'atteignant un acteur que par messages. La clause ne postule donc pas
-l'indiscernabilité, elle la reçoit de la définition même de l'acteur.
+La clause pour $`\nu\alpha. C` prend la bisimilarité au niveau $`\ell` comme relation.
+L'unicité du morphisme vers une coalgèbre terminale suppose le foncteur de comportement fixé.
+Pour les acteurs, il reste à relier le comportement ainsi obtenu aux transitions observées
+et à prouver que les contextes admis préservent cette relation.
+La restriction des interactions aux messages ne fixe ni l'observation du temps ni celle du blocage.
 
 # Le lemme fondamental, et ce qu'il coûte
 %%%
@@ -1052,10 +1229,10 @@ c[v/x] \rrbracket_z \;\equiv\; (\nu x)\bigl(\llbracket c \rrbracket_z \;\mid\; \
 :::proofsketch
 Instance du schéma de commutation (chapitre 2, théorème {num "thm:schema_commutation"}[]), la transformation étant la
 traduction. Par induction sur $`c`, en parallèle avec la dérivation que le théorème {num "thm:substitution"}[] fournit.
-Le cas de la variable emploie ses deux sous-cas : si $`c = x`, la coupure se réduit et rend $`\llbracket v \rrbracket` ;
-sinon $`x` n'est pas libre et la restriction s'élimine par la loi de portée. Les cas de composition emploient
-l'extrusion de portée, licite puisque le lemme de substitution garantit que $`x` n'apparaît que dans la prémisse où son
-grade est non nul.
+Le cas de la variable doit distinguer une réduction de coupure d'une loi de congruence structurelle.
+Si le corps ignore la variable, déplacer la restriction laisse encore à traiter l'émission privée.
+Si plusieurs prémisses utilisent la variable, l'induction doit répartir ses usages selon le grade.
+L'extrusion de portée exige dans chaque cas que le déplacement ne capture aucun nom.
 :::
 
 :::note
@@ -1067,8 +1244,20 @@ constructions à effet. Le schéma de commutation cité garde ses propres obliga
 pas.
 :::
 ::::
-Cette commutation est ce que le cas de l'application réclamait, et elle rend mécaniques les trois premiers des quatre
-groupes de l'induction.
+L'égalité par congruence structurelle reste la cible. Deux lectures de la traduction restent à l'étude.
+Pour les comparer, prenons $`\mathsf{let}\;x\leftarrow\mathsf{return}\;v\;\mathsf{in}\;\mathsf{return}\;x`.
+On projette ici sur le résultat en laissant à part le transfert du fil de temps.
+
+Dans la lecture directe, remplacer $`x` par la valeur reçue demande une substitution sans capture
+dans la traduction du corps. Le retour pur donne alors une émission du résultat sur $`z`.
+Dans la lecture par communication, un canal privé frais $`a` porte le résultat intermédiaire.
+Pour une valeur représentée par le nom $`b`, le processus
+$`(\nu a)(\overline a\langle b\rangle\mid a(y).\overline z\langle y\rangle)`
+doit communiquer avant de rendre disponible l'émission sur $`z`.
+
+L'accord après ce pas interne ne donne pas l'égalité structurelle des deux expressions initiales.
+L'obligation porte sur les lois de la cible et sur la traduction des variables.
+Le cas de l'application dépend de cette commutation.
 
 Le _premier groupe_, les cas de couche 3, se traite par la seconde voie que l'instruction avait désignée. Le fragment
 séquentiel déterministe de la cible étant le lambda-calcul en style à passage de continuations, et K7PL retenant l'appel

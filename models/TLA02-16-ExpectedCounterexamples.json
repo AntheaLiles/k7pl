@@ -140,6 +140,76 @@
       "gate": ""
     },
     {
+      "id": "TLA-08",
+      "module": "K7PLForkJoinSnapshot",
+      "configuration": "TLA08-SharedReadControl.cfg",
+      "expectedInvariant": "SnapshotIsolation",
+      "witness": [
+        "Init",
+        "Fork",
+        "Write(Left)",
+        "Write(Right)",
+        "Read(Left)"
+      ],
+      "meaning": "The left branch reads the shared update to y instead of the fork snapshot.",
+      "gate": ""
+    },
+    {
+      "id": "TLA-08",
+      "module": "K7PLForkJoinSnapshot",
+      "configuration": "TLA08-WriteOverlapControl.cfg",
+      "expectedInvariant": "NoWriteOverlap",
+      "witness": [
+        "Init",
+        "Fork",
+        "Write(Left)",
+        "Write(Right)"
+      ],
+      "meaning": "Both branches write x, even though the stored values agree.",
+      "gate": ""
+    },
+    {
+      "id": "TLA-08",
+      "module": "K7PLForkJoinSnapshot",
+      "configuration": "TLA08-EarlyJoinSnapshotControl.cfg",
+      "expectedInvariant": "JoinRequiresAllBranches",
+      "witness": [
+        "Init",
+        "Fork",
+        "Join"
+      ],
+      "meaning": "An empty completion set cannot justify resuming a two-branch parent.",
+      "gate": ""
+    },
+    {
+      "id": "TLA-08",
+      "module": "K7PLForkJoinSnapshot",
+      "configuration": "TLA08-TotalOrderControl.cfg",
+      "expectedInvariant": "NoCrossBranchOrder",
+      "witness": [
+        "Init",
+        "Fork",
+        "Write(Left)",
+        "Write(Right)"
+      ],
+      "meaning": "The scheduler inserts a spurious edge between independent writes.",
+      "gate": ""
+    },
+    {
+      "id": "TLA-08",
+      "module": "K7PLForkJoinSnapshot",
+      "configuration": "TLA08-LinearCaptureControl.cfg",
+      "expectedInvariant": "NoLinearCaptureDuplication",
+      "witness": [
+        "Init",
+        "Fork",
+        "Write(Left)",
+        "Write(Right)"
+      ],
+      "meaning": "Two branches use one linear capture.",
+      "gate": ""
+    },
+    {
       "id": "TLA-09",
       "module": "K7PLResourceAccounting",
       "configuration": "TLA09-GradeOveruseControl.cfg",

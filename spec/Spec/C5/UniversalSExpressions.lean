@@ -77,21 +77,18 @@ La grammaire des couches, en K
 ```
 ::::
 
-Un délimiteur, cependant, ne s'écrit qu'au point précis où le fragment change, jamais à chaque expression, jamais
-seulement à l'ouverture d'une définition entière. Tant qu'un appel demeure dans le fragment ambiant, l'écriture
-ordinaire (des parenthèses) suffit. Une fonction pure, en particulier, étant compatible par construction avec n'importe
-quel fragment ambiant puisqu'elle ne requiert que $`\Delta_{\omega}`, un appel vers elle ne réclame aucun marquage tant
-qu'il reste par ailleurs dans le fragment de son appelant. Le délimiteur du fragment appelé n'apparaît qu'au site d'un
-appel qui franchit effectivement la frontière vers un fragment strictement plus contraint que l'ambiant : une couche 2
-qui invoque une fonction dont la vérification exige le fragment cartésien strict, par exemple. La frontière est ainsi
-aussi visible dans le texte qu'elle l'est dans le graphe de dépendances que le principe de Flat-Wiring entend exposer.
+En position de calcul, chaque expression composée porte le délimiteur de sa couche, même si le fragment ne change pas.
+La couche 3 admet les atomes et les formes entre crochets. Un appel pur imbriqué conserve ses crochets.
+Ainsi, `[f [g x]]` respecte la grammaire et `[f (g x)]` déclenche `ERR-TOP-001`, même si `g` est pure.
+Le lecteur rejette cette imbrication avant la résolution des noms.
 
-Cette granularité décide de ce que sanctionne `ERR-TOP-001`. Ce n'est pas la présence syntaxique d'une parenthèse
-ordinaire à l'intérieur d'un bloc `[ ]` : une telle parenthèse peut légitimement y figurer, du moment qu'elle n'exprime
-qu'une opération déjà compatible avec le fragment cartésien. C'est l'inverse : une expression dont la vérification exige
-une composante que le jugement ambiant ne porte pas, un `HandlerResult` par exemple, qui suppose $`\mathcal{E}` et
-$`\Delta_{\text{aff}}`, l'un et l'autre absents du jugement de couche 3. Le §{num "sec:c5-mise-en-pratique"}[] en donne
-un exemple complet.
+En couche 3, seuls des caractères échappés dans un texte peuvent représenter des parenthèses.
+Dans un motif d'expression régulière, ces caractères appartiennent aux données. Ils n'ouvrent aucune couche.
+L'échappement du texte source et l'interprétation du motif relèvent de deux lectures distinctes.
+Dans un texte brut, les séquences `%28` et `%29` représentent ces deux caractères après décodage.
+Les règles lexicales actuelles acceptent aussi des parenthèses non échappées dans une chaîne.
+Le contrôle des exemples dans `tools/layer-check` vérifie séparément cette restriction de couche 3.
+Son intégration aux lecteurs eux-mêmes reste ouverte.
 
 Des neuf manières de placer une paire de délimiteurs dans une autre, cette grammaire en admet six. Les trois autres s'y
 ajoutent comme les productions qui lui manquent ({num "lst:inclusions-refusees"}[]) : tout texte bien parenthésé se lit
@@ -127,24 +124,12 @@ rôle : les types se posent en couche 1 seulement, la couche 2 orchestre et prod
 types servent entre autres à construire la pile, où opère la couche 3, et le tas, où opère la couche 2 ; en définir dans
 l'une ou l'autre serait incohérent. Une définition s'ouvre donc en couche 1, où se pose son type, et ses paramètres et
 son corps s'écrivent dans le délimiteur de leur couche ; une déclaration qui porte un type s'écrit de même entre
-accolades (§{num "sec:c5-mise-en-pratique"}[]). Il n'existe donc pas de parenthèse ordinaire, neutre vis-à-vis des
-couches : `( )` est toujours le délimiteur de la couche 2, et toute expression composée porte le délimiteur de son
-fragment. Le délimiteur ne _change_, en revanche, qu'au point précis où le fragment change. Tant qu'un appel demeure
-dans le fragment ambiant, il reprend le délimiteur du bloc qui l'entoure : `[ ]` dans un bloc de couche 3, `( )` dans un
-bloc de couche 2. Une fonction pure, en particulier, étant compatible par construction avec n'importe quel fragment
-ambiant puisqu'elle ne requiert que $`\Delta_{\omega}`, peut être appelée depuis chacune des trois couches ; dans un
-bloc de couche 3, son appel s'écrit entre crochets comme le reste du bloc. Un délimiteur autre que celui du bloc
-n'apparaît qu'au site d'un appel qui franchit effectivement la frontière vers un fragment strictement plus contraint que
-l'ambiant : une couche 2 qui invoque une fonction dont la vérification exige le fragment cartésien strict, par exemple.
-La frontière est ainsi aussi visible dans le texte qu'elle l'est dans le graphe de dépendances que le principe de
-Flat-Wiring entend exposer.
+accolades (§{num "sec:c5-mise-en-pratique"}[]).
 
-Cette granularité décide de ce que sanctionne `ERR-TOP-001`. Une parenthèse à l'intérieur d'un bloc `[ ]` n'y est jamais
-légitime : elle annonce la couche 2 dans un bloc qui n'en dispose pas, et une opération déjà compatible avec le fragment
-cartésien s'y écrit entre crochets. Ce que le code nomme est une expression dont la vérification exige une composante
-que le jugement ambiant ne porte pas, un `HandlerResult` par exemple, qui suppose $`\mathcal{E}` et
-$`\Delta_{\text{aff}}`, l'un et l'autre absents du jugement de couche 3. Le §{num "sec:c5-mise-en-pratique"}[] en donne
-un exemple complet.
+Une fonction pure peut être appelée depuis les trois couches puisqu'elle ne requiert que $`\Delta_{\omega}`.
+Le délimiteur change au franchissement de la frontière, par exemple pour un calcul cartésien appelé depuis la couche 2.
+La frontière reste visible dans le texte comme dans le graphe de dépendances que le principe de Flat-Wiring expose.
+Le §{num "sec:c5-mise-en-pratique"}[] distingue le refus de lecture du cas où un appel exige un effet absent.
 
 Le contrôle des délimiteurs rend la règle de portée explicite, mais il ne suffit pas à établir la propriété H3 de sûreté
 mémoire. H3 exige qu'aucune valeur cartésienne, fermeture duplicable, tuple, substitution ou conversion ne puisse
@@ -172,21 +157,35 @@ elle, une étiquette inconnue est une erreur, parce qu'une étiquette n'est jama
 
 Le reste de la grammaire commune tient en quelques règles. Les identifiants s'écrivent en anglais, en kebab-case, et les
 marques de contrat `?` et `!` se placent devant le nom (`?increment-bounded`). Quatre caractères sont des sigils, lus en
-tête d'un atome : `#`, `:`, `?` et `!` ; la Phase 0 en fait des attributs. `@` appartient aux motifs, et tout est motif
-(un type, une construction, une trace, un effet algébrique) : `@` placé devant une construction capture ce motif et en
-hérite toute la construction, précisée (ce qu'il capture reçoit un type raffiné de cette construction, comme ceux
-qu'écrit `{{ … }}`), de sorte qu'un motif filtre directement un flux de données ou le réseau. Les quatre annotations des
-R-expressions du chapitre 4 (`@linear`, `@polynomial`, `@stack`, `@backtrack`) en sont des propriétés, et PCRE ou PEG
-n'y sont pas des langages étrangers : K7PL les compile en automates, mis en production comme opérateurs atomiques par un
-orchestrateur ou un acteur (§{num "sec:c4-echelle-locale"}[]). Seul, `@` est un caractère ordinaire, et `nom@domaine`
-n'est pas un motif mais un texte, comme une adresse électronique. Une définition s'écrit avec le mot primitif `def` ;
+tête d'un atome. La phase de lecture transforme `#`, `:`, `?` et `!` en attributs.
+Le signe `@` appartient aux motifs.
+Un _motif de données_ filtre une charge et lie ses composantes en cas de succès.
+Une _jonction_ exige des occurrences de messages disponibles ensemble (§{num "sec:c4-echelle-du-systeme"}[]).
+Une _capture_ par `@` conserve la construction entière avec le type raffiné par le motif.
+La cible couvre les types, les constructions, les traces et les effets algébriques.
+Conserver le tout et l'une de ses parties impose de vérifier leurs usages communs.
+Par exemple, la capture d'un message et la liaison de sa charge ne donnent pas deux droits de la consommer.
+
+Jay et Kesner situent le filtrage par structure chez Jay en 2004 {cite "jayFirstClassPatterns2009"}[].
+Leur calcul pur permet de construire et d'évaluer des motifs {cite "jayPurePattern2006"}[].
+L'appariement donne une substitution, un échec ou une attente.
+Dans leur conditionnelle, l'échec du test sur le constructeur vrai rend le cas identité qui reçoit l'autre branche.
+Une variable encore indéterminée peut suspendre le test. La traiter comme un échec choisirait trop tôt.
+Leur théorème de confluence concerne leur réduction. Une boîte de messages exige aussi un choix d'occurrences.
+
+Les quatre annotations `@linear`, `@polynomial`, `@stack` et `@backtrack` qualifient les R-expressions.
+K7PL vise la compilation de PCRE et de PEG en automates. La preuve doit préciser leur domaine et préserver les captures.
+Le déploiement comme opérateur atomique relève de l'orchestrateur ou de l'acteur (§{num "sec:c4-echelle-locale"}[]).
+Seul, `@` est un caractère ordinaire. Le texte `nom@domaine` peut ainsi désigner une adresse électronique.
+
+Une définition s'écrit avec le mot primitif `def` ;
 `defmacro` se définit avec lui (`{def defmacro …}`) et fournit les enveloppes, et `defn`, qui définit une fonction, en
 est une, c'est-à-dire `def` dont des propriétés sont déjà remplies. Une enveloppe est une macro de couche 1, développée
 à la compilation et ouverte à tout programme sous l'hygiène de `ERR-MAC-001` ; une enveloppe peut en préciser une autre
 en lui ajoutant des propriétés (en K7PL rien ne s'étend, tout se précise), chaque étape raffinant le type des
 définitions qu'elle produit sans modifier celle qu'elle précise. Un train est une expression de couche 3 : il s'écrit
 entre crochets, en texte, ses mots séparés par des espaces, de gauche à droite et selon la logique des S-expressions :
-`[add fold div length]` est la moyenne d'un tableau. Il est l'écriture concaténative de la couche 3 : à arité fixe, il
+`[add fold div length]` vise la moyenne d'un tableau non vide. À arité fixe, le train
 s'exécute de droite à gauche sur la pile, où toute exécution de couche 3 a lieu. Chaque mot y porte une arité typée
 (monadique ou dyadique, jamais triadique ni n-aire, les opérateurs n-aires étant ceux de la couche 2, dont les
 délimiteurs bornent l'action), et c'est elle qui permet à l'élaboration de distinguer un train d'une application ; un
@@ -200,7 +199,8 @@ Les opérandes qui manquent viennent des arguments du train : un mot monadique s
 l'argument du train, et un mot dyadique suivi d'un seul opérande le prend pour argument droit, l'argument gauche du
 train, ou son seul argument, étant son argument gauche. Un modifieur d'un opérande suit cet opérande, un modifieur de
 deux se place entre eux, et les modifieurs se prennent avant l'assemblage du train : `[add fold div length]` se lit
-`[[add fold] div length]`, la somme de chaque élément divisé par la longueur, c'est-à-dire la moyenne. Une valeur peut
+`[[add fold] div length]`. On divise chaque élément par la longueur avant de sommer les quotients.
+Le §{num "sec:c5-mise-en-pratique"}[] compare les ordres d'évaluation et le cas vide. Une valeur peut
 terminer un train : `[sub 1]` est la fonction $`x - 1`, la valeur étant l'argument droit de `sub` et l'argument du train
 son argument gauche. Un crochet n'est une application que lorsque sa tête y reçoit tous ses arguments (`[add 1 2]`).
 L'écart-type s'écrit ainsi avec un seul groupe intérieur,

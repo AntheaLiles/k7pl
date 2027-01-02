@@ -21,18 +21,136 @@ tag := "c4-echelle-de-l-acteur"
 
 {label "sec:c4-echelle-de-l-acteur"}
 
-Trois filiations se rejoignent ici. Le modèle d'acteurs de Hewitt, Bishop et Steiger donne la brique : une entité dont
-le comportement se définit par la réaction à un message plutôt que par un état partagé : ce que le chapitre 2 reformule
-en coalgèbre terminale. Le calcul de processus communicants de Hoare complète l'intuition côté communication, un canal
-typé dont l'alternance stricte d'émission et de réception fonde la dualité des protocoles du chapitre 3 et la
-synchronisation par anneaux verrou-libres du §{num "sec:c4-echelle-du-systeme"}[]. Pony montre enfin, plus près de K7PL,
-qu'un modèle d'acteurs zéro-copie et sans ramasse-miettes peut reposer sur des capacités de référence prouvées à la
-compilation plutôt que sur un arbitrage à l'exécution : la lecture graduée que ce chapitre hérite du
-§{num "sec:c3-le-systeme-gradue"}[].
+Hewitt, Bishop et Steiger décrivent l'envoi d'un message à un acteur {cite "hewittUniversalModularActor1973"}[].
+L'envoi n'engage pas le destinataire à répondre.
+Agha, Mason, Smith et Talcott distinguent les acteurs d'une configuration de son interface avec l'environnement
+{cite "aghaFoundationActorComputation1997"}[].
+K7PL reprend la réaction à un message. La productivité des réponses dépend des entrées que le profil garantit.
+La configuration d'Agha et de ses coauteurs sépare la table des acteurs et le multiensemble des messages en transit.
+Les noms des acteurs accessibles de l'extérieur forment les points d'entrée.
+Les noms externes désignent les acteurs situés hors de la configuration.
+Identifier les messages en transit aux dépôts d'une boîte suppose ici un transport sans perte ni duplication.
+L'ordre de réception et les données de reprise enrichissent cette représentation.
 
-La coalgèbre terminale qui définit un acteur (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[]) a besoin d'un
-lieu où loger son espace d'état ; cette section décrit ce lieu et les opérations qui le maintiennent cohérent d'un pas
-de transition au suivant.
+_Un acteur à deux clauses._ Dans ce profil original, une écriture mémorise le nom de son occurrence.
+Une lecture renvoie le nom mémorisé avec celui de la demande. Le registre vaut initialement $`z`.
+Les deux clauses acceptent chacune un seul message. Chaque retrait choisit une occurrence de la boîte.
+Le profil compare ce choix libre à la première occurrence admissible dans l'ordre des dépôts.
+
+Thati, Ziaei et Agha étudient une discipline des noms dans le calcul π asynchrone
+{cite "thatiMayTesting2002"}[]. Nous reprenons l'unicité du récepteur, la fraîcheur des créations et la persistance.
+Le nom $`a` désigne le seul point d'entrée de cet acteur. Seul l'acteur y reçoit.
+Le nom externe $`o` reçoit les réponses. Les noms $`a,o,z` et les deux étiquettes $`e,l` sont distincts.
+Chaque dépôt introduit un nom frais $`i`. Il se traduit par $`\overline a\langle i,t\rangle` avec $`t\in\{e,l\}`.
+Pour une mémoire $`s`, la récursion gardée suivante décrit le récepteur.
+
+$$`A(a,s)=a(i,t).\,[t=e]\big(A(a,i),\ A(a,s)\mid\overline o\langle i,s\rangle\big).`
+
+Le test choisit le premier terme pour une écriture et le second pour une lecture.
+Le récepteur initial $`A(a,z)` et les dépôts sont en parallèle. Chaque branche restitue un seul récepteur.
+La réponse est disponible en sortie. Sa livraison peut encore attendre.
+Deux récepteurs à la même adresse permettent de lire l'ancienne valeur après une écriture.
+Omettre la continuation de l'écriture bloque la lecture suivante.
+Confondre les canaux de réponse et de demande permet au récepteur de reprendre sa propre sortie.
+
+Déposons une écriture puis une lecture. La file sert d'abord l'écriture.
+Le choix libre permet aussi de lire $`z`. Les deux ordres donnent la même mémoire finale.
+Comparer les mémoires seules perd donc une différence observable.
+Pour les jonctions de plusieurs messages, la correspondance doit aussi préserver l'atomicité du retrait.
+Restent à établir la simulation dans les deux sens, le transport de l'équité et la pleine abstraction.
+
+_Équité du retrait._ Au chapitre 6, prenons pour projection la boîte avec les identités de ses occurrences.
+La classe de l'acteur réunit tous ses retraits. Celle de la lecture réunit les retraits étiquetés par cette clause.
+La classe de $`i` retient ceux qui consomment cette occurrence.
+Gardons une lecture en attente. Déposons puis servons une nouvelle lecture à chaque tour.
+L'acteur et la clause progressent. La première lecture reste activée sans jamais être servie.
+L'équité faible du retrait de cette lecture exclut ce chemin, tout comme le choix du premier message admissible.
+La garantie de livraison chez Agha et ses coauteurs ne décide pas de la sélection après dépôt.
+
+Dans les processus séquentiels communicants de Hoare (CSP), entrée et sortie se synchronisent
+{cite "hoareCommunicatingProcesses1978"}[].
+Le sigle désigne ici un calcul de processus, à distinguer des problèmes de satisfaction de contraintes.
+En K7PL, le dépôt en boîte et le retrait peuvent survenir à des instants distincts.
+Le rendez-vous ne justifie donc ni la dualité des sessions ni le transport par anneaux sans verrou.
+
+Dans le parallélisme alphabétisé de CSP, l'alphabet indique les événements auxquels participe chaque processus.
+Une occurrence partagée exige l'accord des participants concernés {cite "fdrManual2010"}[].
+Un type de session prescrit aussi les continuations d'une extrémité. Un alphabet seul ne les détermine pas.
+
+_Refus après une trace._ Une trace énumère les événements visibles d'une exécution finie.
+Un état stable ne permet aucun pas interne. Il refuse un ensemble si aucun événement de cet ensemble n'est possible.
+Un échec stable associe une trace à un ensemble refusé dans un état stable accessible après cette trace.
+Le refus peut donc exister même si une autre exécution accepte l'événement.
+
+Reprenons les exemples 3 et 4 de Brookes, Hoare et Roscoe {cite "brookesTheory1984"}[].
+Sur l'alphabet $`\{a,b\}`, le choix externe offre les deux événements puis s'arrête.
+Le choix interne sélectionne en silence une seule offre avant l'échange.
+Les deux admettent la trace vide et les deux traces à un événement.
+Seul le second peut refuser $`\{b\}` initialement, en retenant $`a`.
+Dans un profil de boîte, réserver une branche avant l'arrivée du message peut donc changer les refus.
+Ici, `STOP` bloque. La fin réussie signalée par `SKIP` reste en dehors du profil.
+
+Le raffinement de CSP compare les observations de la réalisation à celles de la spécification par inclusion
+{cite "fdrManual2010"}[]. Ajouter des refus peut invalider un raffinement admis sur les traces.
+Le modèle avec divergences enregistre aussi les traces après lesquelles une infinité de pas internes devient possible.
+Après une divergence admise, il ne contraint plus la suite. Cette convention affecte le sens du contrôle.
+Une réduction infinie du calcul fonctionnel ne détermine pas à elle seule une divergence interne du profil.
+
+Supposons qu'un acteur puisse répéter $`h` ou rejoindre en silence une offre de $`a`.
+Masquer $`h` transforme la boucle en divergence. L'offre stable reste accessible.
+Face à l'offre directe de $`a`, les traces et les échecs stables coïncident, les divergences diffèrent.
+Cette comparaison éclaire le troisième raffinement du §{num "sec:c2-le-systeme-de-raffinement"}[].
+Elle ne fournit ni foncteur des dérivations typées ni preuve que la traduction peut oublier les grades.
+
+Erlang sélectionne avec `receive` le premier message de la file qui satisfait une clause
+{cite "erlangExpressions"}[]. Une jonction de K7PL peut demander plusieurs occurrences à la fois.
+Un lien Erlang est bidirectionnel. Un moniteur notifie la fin d'un processus à un observateur
+{cite "erlangProcesses"}[].
+Dans un arbre de supervision OTP, la stratégie fixe quels enfants redémarrer.
+Le superviseur limite aussi la fréquence des redémarrages {cite "erlangSupervisorBehaviour"}[].
+Relancer un processus laisse ouverte la reconstruction de son état logique.
+Le postulat P4 exige cette reconstruction à partir du journal, sous les hypothèses du profil.
+Le choix des notifications, de la stratégie et du seuil de reprise reste à relier au modèle de panne de K7PL.
+
+Le profil à deux clauses exclut les liens, moniteurs, arbres, stratégies et seuils de supervision.
+La réception sélective sert de comparaison. Le profil de reprise suppose une panne locale entre deux retraits.
+Le lot initial et la suite ordonnée des identités retirées survivent. Les envois externes restent hors du rejeu.
+À chaque coupure, la dernière écriture du préfixe donne la mémoire, ou $`z` en son absence.
+Retirer du lot les identités du préfixe restitue la boîte. Chaque lecture dépend des écritures qui la précèdent.
+La persistance du récepteur en calcul π ne fournit pas ce journal.
+Garantir le journal complet et la reprise à chaque préfixe demande encore de traiter la panne pendant une émission.
+
+Pony emploie des capacités de référence pour restreindre les accès concurrents
+{cite "clebschDenyCapabilities2015"}[].
+Son collecteur Orca associe le transfert sans copie au suivi des références entre acteurs
+{cite "clebschOrca2017"}[].
+K7PL vise le transfert sans copie et la sûreté sans ramasse-miettes ni comptage de références.
+La récupération d'une arène exige notamment de justifier le sort des références en transit.
+Contrôler les alias à la manière de Pony ne garantit pas le remplissage d'une destination.
+Un message en transit peut encore porter l'obligation de remplir un trou avant publication.
+
+Une arène délimite des allocations. L'autorité ambiante concerne les droits disponibles sans transfert explicite.
+Les _ambients_ mobiles de Cardelli et Gordon {cite "cardelliMobileAmbients2000"}[] délimitent des processus.
+Les capacités `in` et `out` règlent le franchissement d'une frontière, `open` sa dissolution.
+Chez Levi et Sangiorgi {cite "leviControllingInterference2000"}[], l'entrée engage aussi la frontière d'accueil.
+Dans ce calcul, à la demande d'entrée répond une _co-capacité_ offerte par le lieu visé.
+Le profil de transfert de K7PL change le titulaire du droit sans tester le consentement du destinataire.
+La sorte d'un canal contraint son usage. Elle ne tient pas lieu d'accord à chaque franchissement.
+Exiger cet accord permettrait un refus et demanderait une condition de progrès en l'absence de réponse.
+
+Une trace d'actions peut oublier le lieu.
+Les configurations inertes `n[m[0]]` et `m[0] | n[0]` ont la même trace vide en isolation.
+La formule spatiale `n[m[0]]` distingue la première par l'imbrication des deux lieux
+{cite "cardelliAnytimeAnywhere2000"}[].
+L'étude d'une logique spatiale pour l'isolation garde ouvertes la composition et la décidabilité.
+
+Ce modèle d'acteur ne donne aucune règle pour déplacer ou ouvrir une frontière contenant des processus.
+Le transfert d'une référence d'arène ne décrit aucune de ces deux opérations.
+
+Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) décrit le comportement par une coalgèbre.
+L'espace d'état de l'acteur fournit le porteur de cette coalgèbre.
+La sémantique visée relie chaque état à son comportement dans la coalgèbre terminale.
+L'implantation demande un lieu où loger cet état et des opérations qui le maintiennent cohérent.
 
 Ce lieu est privé, et il vaut la peine de dire ce que cette privauté rapporte. K7PL ne se passe pas d'état global par
 hygiène : dans une sémantique par objets, l'état n'est pas caché par convention, il est partie de la structure interne
@@ -60,12 +178,12 @@ trou documenté dans lequel ce langage se place exactement : les descriptions ma
 construisent indépendamment et il n'existe aucune abstraction pour _composer_ leurs garanties
 {cite "zagieboyloUsingInformationFlow2019"}[]. Un unikernel est la jonction des deux.
 
-Le second tient au pont entre les deux vocabulaires que ce chapitre emploie sans les relier. Il pose que l'espace d'état
-d'un acteur est une instance de coalgèbre terminale, et le chapitre 3 pose les types de session ; le pont entre les deux
-est affirmé et non construit. Il l'a été ailleurs, et littéralement : les types de session _sont_ des états de
-coalgèbres, et la dualité des protocoles, que le chapitre 3 pose comme définition, s'y obtient comme conséquence
-{cite "keizerSessionCoalgebrasCoalgebraic2021"}[]. C'est l'unification que ce chapitre annonce en ouverture, appliquée à
-l'endroit précis où il ne l'a pas faite.
+Le second concerne le lien entre le comportement de l'acteur et le protocole de chaque canal.
+Dans les coalgèbres de session, les états décrivent les protocoles.
+Keizer et ses coauteurs définissent leur dualité par le plus grand point fixe d'un opérateur sur les relations
+{cite "keizerSessionCoalgebrasCoalgebraic2021"}[].
+Un état d'acteur peut porter plusieurs sessions. Sa projection sur chaque extrémité doit suivre le protocole
+résiduel malgré les messages en attente. L'accord avec la traduction du chapitre 3 reste à établir.
 
 Un mot de vocabulaire s'impose avant d'y venir, car ce chapitre nomme une chose et en emploie deux. Une _arène_ est une
 *disposition* : un bloc contigu, des composants rangés par famille, des références qui sont des décalages. Une _région_
@@ -128,7 +246,9 @@ d'injectivité : deux structures distinctes peuvent avoir le même condensat. Le
 déduplication exacte doit confirmer l'égalité structurelle lorsque les condensats correspondent.
 
 La transition $`\text{out} : \nu G \to G(\nu G)` du chapitre 2 est réalisée ici par le commit et le calcul du condensat.
-Les objets canoniques devenus orphelins sont purgés lors de la rotation du journal plutôt que par un ramasse-miettes.
+K7PL vise la libération des objets canoniques orphelins lors de la rotation du journal.
+Pour établir qu'un objet est orphelin, la preuve doit exclure tout accès encore autorisé, y compris après reprise.
+La fin des lectures de l'acteur local laisse ouverte la question des messages en transit.
 Pour les structures continues de grande taille, une projection optionnelle sur le réseau de Leech accélère l'indexation
 vectorielle approchée, mais ne remplace pas une comparaison structurelle exacte.
 

@@ -40,13 +40,42 @@ La même source signale que la difficulté technique n'est pas la sélection de 
 blocs imbriqués (remarque qui vise une syntaxe à expressions symboliques plus que toute autre, et qui est donc à porter
 au compte de ce chapitre plutôt qu'à celui d'un outillage futur).
 
-Les trains composent ces primitifs sans nommer leurs arguments, selon l'arité de leurs mots
-(§{num "sec:c5-s-expressions-universelles"}[]), en notation préfixe : un train $`(f\;g)` de deux mots monadiques dénote
-$`\lambda x.\, f(g(x))`, un train $`(g\;h)` dont $`g` est dyadique et $`h` monadique dénote
-$`\lambda x.\, x\; g\; (h\,x)`, l'argument du train donnant à $`g` son argument gauche, tandis que les modifieurs `´`
-(pli), `¨` (chacun), `↢` (liaison gauche) transforment une fonction en une autre. Le train est lui-même l'écriture
-concaténative de la couche 3 : à arité fixe, il s'exécute de droite à gauche sur la pile
-(§{num "sec:c5-s-expressions-universelles"}[]).
+Les trains composent les primitives sans nommer leurs arguments (§{num "sec:c5-s-expressions-universelles"}[]).
+Avec deux mots monadiques, `[f g]` dénote $`x\mapsto f(g(x))`.
+Avec un premier mot dyadique et un second monadique, `[g h]` dénote $`x\mapsto g(x,h(x))`.
+Le second assemblage emploie deux fois la même entrée. Son arité seule ne donne aucun droit de copie.
+À arité fixée, la pile évalue les opérandes de droite à gauche.
+
+_Le premier ordre._ Lambek étudie la complétude fonctionnelle des catégories cartésiennes
+{cite "lambekFunctionalCompleteness1974"}[].
+Hasegawa distingue le calcul contextuel κ et le calcul fonctionnel ζ {cite "hasegawaDecomposing1995"}[].
+Dans κ, abstraire un paramètre $`x:C` d'une flèche $`f:A\to B` donne une flèche $`C\times A\to B`.
+La projection $`C\times 1\to C` doit être inversible pour tout $`C` pour que le produit soit cartésien
+au sens de sa proposition 3. Le modèle des fonctions satisfait cette condition.
+On y pose $`\mathrm{lift}_A(c)(a)=(c,a)` et $`(\kappa x.f)(c,a)=f[c/x](a)`.
+Le paramètre fait partie des données d'entrée. Le calcul ζ traite la dimension fonctionnelle de la décomposition.
+
+_Compilation expérimentale._ Prenons les entiers sans débordement et un contexte $`X=\mathbb Z`.
+Dans `[sub neg]`, le mot `neg` agit de $`X` vers $`X` et `sub` de $`X\times X` vers $`X`.
+Le train dénote $`\mathrm{sub}\circ\langle\mathrm{id},\mathrm{neg}\rangle`.
+Sur une pile initiale $`S`, avec le sommet à droite, lire $`x` donne $`S,x`.
+Prendre l'opposé puis relire l'entrée donne $`S,-x,x`. La soustraction dépile la gauche en premier et rend $`S,2x`.
+Dans `[sub 1]`, la même convention donne $`S,1,x` puis $`S,x-1`. Inverser les opérandes conserve les types.
+Pour $`x=5`, le résultat devient $`-4` au lieu de $`4`.
+
+L'égalité testée conserve la valeur et le reste de la pile. Elle laisse ouverts le coût et la taille maximale de pile.
+Les deux lectures de $`x` utilisent la structure cartésienne de la couche 3.
+Le même schéma ne peut recopier une capture affine de couche 2 ni une ressource linéaire de couche 1.
+
+_Un mot comme donnée._ Les modifieurs `´`, `¨` et `↢` désignent le pli, l'application à chacun et la liaison gauche.
+Le pli d'une opération connue peut se spécialiser en code du premier ordre.
+Si l'opération est fournie à l'exécution, le pli reçoit une fonction comme donnée.
+Pour un ensemble fermé d'opérations, un choix par étiquette offre une autre compilation de premier ordre.
+Le chapitre 6 prévoit la spécialisation dans la limite de son budget, puis le passage aux étiquettes
+{cite "brandonBetterDefunctionalizationLambda2023"}[].
+Le premier chemin consomme du budget de spécialisation. Le second demande un ensemble complet de cas.
+Pour une fermeture, il doit aussi transporter les captures et leurs droits.
+Le calcul κ seul ne justifie ni cet abaissement ni la terminaison de l'ensemble de la couche 3.
 
 Le nombre d'opérations qu'une telle bibliothèque peut porter est la seule grandeur non bornée de tout le nommage de ce
 langage, et il se dit tout de suite qu'aucun seuil ne se cite. La littérature ne rend pas de nombre au-delà duquel le
@@ -78,16 +107,14 @@ un seul automate `K7PL.FSM`, sans conversion intermédiaire en chaîne de caract
 calcul de couche 2 destiné à y figurer doit d'abord être matérialisé par un `let` avant d'être injecté, sous peine de la
 même erreur `ERR-TOP-001` rencontrée au §{num "sec:c5-s-expressions-universelles"}[].
 
-La métaprogrammation exploite l'homoiconicité. Une macro transforme un AST en un autre AST en Phase 0, avant la
-vérification ; cette signature décrit l'entrée et la sortie de l'expansion, non les effets autorisés pendant son
-exécution. L'évaluation `comptime`, marquée par le sigil `#`, évalue une expression de couche 2 ou 3 pour produire une
+La métaprogrammation exploite l'homoiconicité. L'expansion transforme un AST en un autre avant le typage du programme.
+Cette signature décrit l'entrée et la sortie. Les effets de la transformation relèvent du contrat de la macro.
+L'évaluation `comptime`, marquée par le sigil `#`, évalue une expression de couche 2 ou 3 pour produire une
 constante dans la section binaire `.rodata`. Cette phase ne change pas les invariants de la couche de l'expression : un
 calcul de couche 3 reste pur ($`\mathcal{E}=\emptyset`), terminant selon les schémas admis et doté d'un coût de pile
 gradué statiquement. Une expression de couche 2 conserve son contrat de productivité et ses effets ; elle n'hérite pas
 de la terminaison ni de la pureté de couche 3. La façon dont une telle expression fournit une constante doit être
-définie par le contrat de `comptime`. Le régime d'effets général des macros et des opérations accessibles en Phase 0
-reste distinct et dépend du contrat du macro-système et du profil de réalisation : l'ordre des phases ne suffit pas à le
-déterminer.
+définie par le contrat de `comptime`. Les effets autorisés pendant l'expansion restent une question distincte.
 
 Terra illustre la génération de code bas niveau à la compilation à partir d'un langage de métaprogrammation de haut
 niveau. Racket fournit des mécanismes de séparation des phases et d'hygiène. Ces modèles éclairent des aspects distincts
@@ -103,19 +130,12 @@ pour toutes les opérations introduites par macro et n'établit donc ni leur ré
 l'élaboration. Un confinement peut limiter leurs capacités, sans suffire à établir cette modularité. Une interface
 propre aux opérations d'ordre supérieur permettrait de traiter séparément ces obligations.
 
-Reste à dire de quel type est cet AST, faute de quoi l'hygiène resterait une discipline d'implémentation plutôt qu'une
-propriété. L'AST de K7PL est l'algèbre initiale d'une signature à opérateurs liants, intrinsèquement indexée par la
-portée : soit une instance directe du $`\mu F` construit au chapitre 2
-(§{num "sec:c2-algebres-coalgebres-et-points"}[]), et non un mécanisme supplémentaire. Cette formulation n'est pas un
-raffinement théorique : c'est elle qui rend génériques, une fois pour toutes et preuves comprises, les parcours que le
-compilateur répète autrement pour chaque opération : renommage, substitution, désucrage, impression
-{cite "allaisTypeScopeSafe2018"}[]. Elle fournit en outre au système de macros l'objet formel qu'il manipule sans le
-nommer : la métavariable, et l'opération de métasubstitution qui l'accompagne, dont découle un raisonnement équationnel
-du second ordre sur les expansions. Le lemme de substitution s'y obtient par construction plutôt que par preuve séparée
+L'AST visé est l'algèbre initiale d'une signature à opérateurs liants, indexée par la portée et le type.
+La construction de $`\mu F` (§{num "sec:c2-algebres-coalgebres-et-points"}[]) demande ici un foncteur sur les contextes.
+Allais et ses coauteurs donnent des parcours respectant types et portées {cite "allaisTypeScopeSafe2018"}[].
+Fiore et Szamozvancev distinguent renommage, substitution et métasubstitution
 {cite "fioreFormalMetatheorySecondorder2022"}[].
-
-Une seconde propriété suit de la même construction, et elle décide de ce que le compilateur peut faire plutôt que de ce
-que le programmeur peut écrire.
+Le transfert exige de donner la signature de K7PL, puis de vérifier ces opérations sur chaque constructeur.
 
 ::::corollary (label := "thm:staticite_syntaxe") (level := "langage") (role := "corollary") (state := "under-review") (evidence := "proofsketch") (scope := "syntax")
 :::title
@@ -132,9 +152,8 @@ de la Phase 1, et aucune exécution ne la modifie.
 
 :::proofsketch
 Par inspection de la grammaire, en quatre points. La seule construction qui produit un arbre est la _macro_, qui
-transforme un AST en AST. Elle s'exécute en Phase 0, avant la vérification et l'exécution du programme. Cette phase ne
-suffit pas à déterminer les effets accessibles à la macro : ils dépendent du contrat du macro-système. Son type porte la
-portée, de sorte qu'elle ne peut produire d'occurrence hors de l'index qu'elle reçoit : c'est l'hygiène ci-dessus.
+transforme un AST en AST. L'expansion précède la vérification du programme et dépend du contrat du macro-système.
+L'index borne les occurrences permises. La conservation de leur liaison demande un argument supplémentaire.
 Aucune règle du jugement germinal ne construit un nom à partir d'une valeur : les noms sont des données de la
 dérivation, non de l'évaluation.
 
@@ -150,8 +169,8 @@ portée et la paramétricité de niveau méta à des règles formelles plutôt q
 :::
 ::::
 Ce théorème porte sur la staticité de la syntaxe ; il ne fixe pas, à lui seul, la politique d'effets du macro-système.
-Un confinement de la Phase 0 peut limiter les capacités des macros et contribuer à la sûreté, mais ce mécanisme reste
-une option de réalisation à spécifier, non une conséquence du théorème. La comparaison avec APL reste pertinente : la
+Un confinement de l'expansion peut limiter les capacités des macros et contribuer à la sûreté.
+La comparaison avec APL reste pertinente : la
 syntaxe d'une instruction après exécution peut différer de sa forme antérieure
 {cite "saalConsiderationsDesignCompiler1978"}[]. Pour K7PL, la staticité revendiquée doit découler de la relation
 formelle entre syntaxe, expansion et élaboration, non d'un mécanisme de confinement non spécifié.
@@ -164,18 +183,17 @@ propriété, non de la clôture, que se tire la fermeture de l'univers des somme
 dans le modèle formel ; elle ne peut être attribuée au confinement tant que celui-ci n'est pas une exigence de
 réalisation.
 
-L'hygiène des macros cesse alors d'être un dispositif pour devenir un théorème : une macro bien typée reçoit un AST
-indexé par une portée et ne peut produire d'occurrence hors de cet index, de sorte qu'une capture accidentelle n'est pas
-évitée mais inexprimable. C'est la garantie par inexpressibilité du chapitre 1
-(§{num "sec:c1-axiomatique-germinale"}[]), appliquée ici à la capture de nom. La seconde occurrence est ailleurs et de
-même forme : un terme qui franchit une frontière de couche n'est pas rejeté par une règle ; aucune dérivation ne le
-produit, faute de la ressource que le jugement ambiant ne porte pas. Ce que ces deux cas ajoutent au critère du chapitre
-1 est le lieu où la structure porte l'interdit : l'index d'un préfaisceau ici, la ressource d'un contexte là.
+_L'hygiène visée_ rend la capture accidentelle inexprimable par construction.
+L'index de portée écarte les occurrences hors contexte. Deux variables du même type peuvent appartenir à ce contexte.
+Numérotons les variables à partir de zéro, de la plus récente à la plus ancienne.
+Sous $`\lambda y`, la variable libre $`x` d'indice zéro devient la variable d'indice un.
+Insérer zéro conserve la portée et capture $`x`. Le type du résultat seul accepte ces deux indices.
 
-Et le revers s'en écrit, qui se paie exactement où le gain se prend. Un cas inexprimable ne dispose pas d'un diagnostic
-dédié : aucune règle spécifique n'en signale la cause ; le lecteur reçoit un échec de dérivation là où une règle de
-rejet aurait produit un message. C'est ce que la stratification des diagnostics de l'annexe des codes d'erreur doit
-compenser, et c'est pourquoi elle n'est pas un ornement.
+Dans l'exemple de Fiore et Szamozvancev, le schéma $`b(m)=c(m+x)` passe sous le lieur de $`y`.
+Le transport décale $`x` et fixe le paramètre $`m`. L'instanciation donne alors $`b(y)=c(y+x)`.
+L'image de l'injection $`i\mapsto i+1` exclut zéro. Cette exclusion porte sur les variables libres transportées.
+K7PL demande que tout passage sous un lieur respecte cette injection ou son équivalent par renommage.
+Le diagnostic doit distinguer un indice hors contexte d'un transport qui change la liaison.
 
 K7PL conserve néanmoins l'anaphore délibérée : la macro qui introduit intentionnellement une liaison destinée au corps
 de son site d'appel, tradition Lisp dont ce chapitre se réclame. Elle passe par une extension explicite de l'index de
@@ -185,14 +203,12 @@ rendre coûteux et lisible plutôt qu'interdire. En interne, chaque variable por
 nom préserve la lisibilité des messages d'erreur, l'indice résout le masquage sans renommage coûteux, et il ne s'affiche
 que lorsqu'il est non nul : une variable jamais masquée reste, à l'écran, un nom nu.
 
-Que `binds` figure dans le _type_ plutôt que dans la mise en œuvre a une conséquence que ce chapitre gagnerait à
-revendiquer, car elle dissout un défaut de composition documenté. Les techniques d'hygiène qui traitent l'anaphore par
-extraction obligent toutes les macros liant un même identifiant à être définies _avec connaissance les unes des autres_.
-Deux macros anaphoriques écrites indépendamment ne se composent pas, et le défaut est reconnu dans la tradition même
-dont ce chapitre se réclame {cite "clingerHygienicMacroTechnology"}[]. Mettre la portée dans le type l'élimine plutôt
-que le contourne : deux macros dont les signatures déclarent chacune ce qu'elles lient se composent parce que leurs
-index de portée se composent, sans qu'aucune ait à connaître l'autre. Ce n'est pas une amélioration ergonomique, c'est
-un défaut de modularité qui cesse d'exister.
+Clinger et Wand retracent les techniques d'hygiène des macros {cite "clingerHygienicMacroTechnology"}[].
+L'anaphore par extraction pose ici une question de composition.
+Quand deux macros lient le même nom, l'extraction doit retrouver le lieur attendu.
+K7PL vise leur composition par les extensions déclarées, sans coordination entre bibliothèques.
+Pour deux extensions successives, l'ancien indice zéro devient deux. Les lieurs récents occupent zéro et un.
+La preuve doit conserver ce transport lors de la composition et identifier chaque anaphore par sa déclaration.
 
 Un précédent industriel existe sur le dispositif voisin : le délimiteur qui annonce un régime plutôt qu'une
 construction. F# a introduit `async { … }` comme une réinterprétation _localisée_ des constructions de contrôle
@@ -218,16 +234,24 @@ dans le résultat.
 :::
 
 :::proofsketch
-L'AST étant l'algèbre initiale d'une signature à opérateurs liants, intrinsèquement indexée par la portée, un terme est
-un élément d'un préfaisceau sur les contextes et la substitution en est l'action fonctorielle. L'égalité ci-dessus est
-alors la naturalité de cette action, et se démontre par récurrence sur $`M` : les cas des opérateurs sont donnés par la
-fonctorialité, celui d'une métavariable par sa définition, et celui d'un lieur par le décalage d'indice que l'indexation
-par la portée impose.
+L'induction visée compare les deux parcours de chaque constructeur.
+Sous un lieur, relever la substitution et transporter les images de la métasubstitution doivent commuter.
+Sur une métavariable, comparer les deux actions sur ses paramètres et ses variables libres.
+L'action du renommage sur un préfaisceau ne fournit pas à elle seule une substitution de termes.
 :::
 
 :::note
-_Obligation ouverte._ Restent à préciser la convention de fraîcheur et de renommage que recouvre « $`\sigma` ne touche
-aucune variable liée par $`M` », et l'α-équivalence modulo laquelle le cas du lieur établit l'égalité.
+_Obligation ouverte._ Fixer la fraîcheur, le renommage, l'égalité modulo $`\alpha` et le contexte des images.
+Prenons une métavariable sans paramètre $`X`, avec $`\theta(X)=x` dans un contexte où $`x,y` ont le même type.
+Si $`X[\sigma]=X` et si $`\sigma` échange $`x` et $`y`, aucun lieur n'intervient.
+Le membre gauche donne $`y` et le membre droit $`x`. La condition sur les lieurs laisse passer ce cas.
+
+Pour garder les images fixes, on peut fixer leurs variables libres ou ne laisser que les paramètres déclarés.
+Elle limite les schémas ouverts. Reste à prouver la commutation sous cette hypothèse.
+La lecture contextuelle transporte aussi les images par $`\sigma` en préservant les paramètres locaux.
+Elle conserve les schémas ouverts et exige une loi de composition du transport.
+Le membre droit devient alors $`(M[\sigma])\,(\theta[\sigma])` dans cet exemple.
+La cible affichée reste à justifier avec une convention explicite.
 :::
 ::::
 ::::conjecture (label := "thm:hygiene_graduee") (level := "langage") (role := "conjecture") (state := "proposed") (evidence := "proofsketch") (scope := "syntax")
@@ -244,8 +268,9 @@ l'effet près.
 :::
 
 :::proofsketch
-Le théorème {num "thm:expansion_macro"}[] la referme par le lemme de substitution et la loi de compatibilité de l'action
-; l'énoncé n'était simplement pas étendu. Non démontré ici.
+La dérivation visée s'appuie sur {num "thm:expansion_macro"}[].
+Deux variables de demande un peuvent avoir la même image. La demande jointe atteint alors deux.
+La preuve doit suivre cette identification, le transport des budgets et l'ordre des effets.
 :::
 
 :::note
@@ -270,41 +295,95 @@ _Obligation ouverte._ L'exigence reste séparée tant qu'aucune algèbre de liai
 compositionnel ne sont fournis ; l'hygiène sur l'AST du noyau ne l'établit pas.
 :::
 ::::
-Ce que cet énoncé rend inexprimable importe plus que ce qu'il évite. La conclusion n'est pas qu'une capture est évitée
-par un renommage. Mais qu'elle est inécrivable : produire une occurrence hors de l'index de portée reçu demanderait un
-terme qui n'est pas dans le préfaisceau. Le macro-système n'a donc pas de discipline d'hygiène à appliquer.
+_Substitution et normalisation._ Le $`\sigma` de la substitution se distingue de la somme dépendante $`\Sigma`.
+Dans le calcul d'objets d'Abadi et Cardelli, $`\varsigma` lie le récepteur d'une méthode
+{cite "abadiPrimitiveObjects1996"}[].
 
-Deux limites le bornent, et toutes deux sont délibérées. La première est qu'il porte sur l'AST non gradué, c'est-à-dire
-sur l'image du foncteur d'effacement du chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]). Une macro qui emploie
-deux fois son argument le duplique, ce qui est une contraction et n'est licite qu'au grade $`\omega`. L'énoncé gradué
-suppose donc de savoir ce qu'une macro déclare de ses arguments, question que ce document laisse ouverte. La seconde
-touche à ce que le mot _hygiène_ promet d'ordinaire : l'énoncé porte sur la métasubstitution dans l'AST du noyau, quand
-le but usuel est la préservation de l'$`\alpha`-équivalence de surface : qu'un programme et son renommage aient la même
-expansion telle que le programmeur la lit. Celle-ci ne s'en déduit pas sans une algèbre de liaison de la surface, que ce
-document n'a pas construite. La difficulté est connue sous le nom de _resucrage_ : reconduire une propriété établie au
-noyau jusqu'à la forme de surface demande que le désucrage soit lui-même compositionnel, et cette exigence ne va pas de
-soi {cite "pombrioHygienicResugaringCompositional"}[].
+K7PL n'implémente pas ce calcul d'objets. L'invocation y substitue l'objet au récepteur lié.
+Le remplacement y change une méthode. Une lentille de K7PL lit et réécrit un champ sans lier de récepteur.
 
-Une inquiétude s'écarte en revanche, et elle porterait sur la fondation plutôt que sur la surface. Manipuler des noms
-frais (ce que fait toute construction qui choisit un nom) pourrait sembler exiger une forme d'axiome du choix. Il n'en
-est rien : dans les ensembles nominaux, tout élément a un support fini et l'ensemble des noms est infini, de sorte qu'un
-nom frais existe toujours, et c'est le quantificateur de fraîcheur qui dispense du choix
-{cite "pittsNominalSetsNames2013"}[]. Le coût de la fraîcheur est donc nul du côté de la fondation, et entier du côté de
-la mécanisation : ce que le chapitre 6 discute.
+Le calcul $`\lambda\sigma` représente les substitutions dans la syntaxe {cite "abadiExplicitSubstitutions1991"}[].
+Melliès y exhibe une réduction infinie d'un terme simplement typé {cite "melliesTypedExplicitSubstitutions1995"}[].
+La préservation de la normalisation forte exige que toutes les réductions terminent pour chaque terme source
+fortement normalisant. Le succès d'une stratégie particulière laisse les autres réductions à examiner.
 
-S'il tient, le macro-système hérite de l'hygiène sans avoir à la faire respecter, et une bibliothèque tierce ne peut pas
-capturer un nom du programme qui l'appelle. S'il tombe, un mécanisme de renommage se réintroduit à l'expansion,
-c'est-à-dire une discipline à vérifier plutôt qu'une propriété du type.
+Le témoin de Melliès se note, avec le premier indice égal à un et $`I=\lambda 1`, $`\lambda((\lambda(I(I\,1)))(I\,1))`.
+Le terme source simplement typé est fortement normalisant pour β. Sa traduction à substitutions explicites
+admet une suite infinie. La transcription Lean vérifie les deux propriétés sur le même terme.
+La composition propage une substitution avant de simplifier le décalage. Un nouveau rédex apparaît
+alors sous les clôtures.
+
+On peut imposer la portée à chaque étape. Une substitution de $`n` vers $`m` fournit
+$`n` images à $`m` variables disponibles. Le décalage passe de $`n` à $`n+1`.
+Lean vérifie que chaque règle de la réduction transcrite préserve les indices de portée.
+Le terme initial est fermé et la réduction infinie subsiste dans le sous-type des termes fermés.
+La portée seule ne peut donc expliquer la terminaison de l'expansion de K7PL.
+Il reste à établir cette propriété pour ses règles propres.
+
+Pour $`\lambda_{\mathrm{ex}}`, Kesner établit cette préservation pour les termes du λ-calcul
+{cite "kesnerSafeComposition2009"}[]. Changer les règles de composition change donc le problème.
+
+Dans une traversée directe, le renommage descend sur les sous-arbres stricts.
+On peut aussi suspendre ce travail en associant une pile de tâches à des sous-arbres.
+Pour un renommage sans composition, remplacer une tâche par celles des fils retire un nœud de la somme des tailles.
+Les deux stratégies terminent sur cet exemple. L'index de portée ne fournit pas cette mesure.
+Réifier des substitutions composables demande de vérifier la simulation, la confluence et la normalisation forte.
+La création de nouvelles expansions demande aussi une mesure sur les appels de macros.
+
+L'hygiène graduée exige de confronter la demande cumulée au grade déclaré et au mode de chaque capture.
+La conservation de l'α-équivalence de surface demande en outre une algèbre de liaison et un désucrage compositionnel
+{cite "pombrioHygienicResugaringCompositional"}[].
+
+_Fraîcheur et usage._ Dans le cadre nominal de Pitts {cite "pittsNominalSetsNames2013"}[],
+les permutations à support fini agissent sur les noms et sur les termes.
+Un support fini d'un terme est un ensemble fini de noms dont la fixation point par point laisse le terme inchangé.
+Un nom est frais pour le terme s'il est hors de son plus petit support. Le réservoir de noms est infini.
+Une opération équivariante commute avec ces permutations, sur tous ses arguments.
+
+L'existence d'un nom frais ne fournit pas un sélecteur équivariant de noms.
+Sur l'ensemble vide, une permutation qui échange le nom retenu et un autre fixe l'entrée et change la réponse.
+Une construction peut en revanche produire une classe d'abstraction indépendante du représentant frais.
+L'abstraction $`[a]t` identifie la liaison de $`a` dans $`t` à celle de $`b` dans le terme obtenu
+en échangeant $`a` et $`b`, pour $`b` frais pour $`t`.
+Nominal Isabelle fournit des types de données modulo ce renommage et des principes d'induction
+{cite "urbanNominal2013"}[]. Leur emploi demande de justifier que les opérations respectent cette identification.
+
+La représentation localement sans noms de Pitts {cite "pittsLocallyNameless2023"}[] garde les noms libres.
+Elle représente une occurrence liée par un indice. L'indice zéro désigne ici le lieur le plus proche.
+Ouvrir remplace l'indice visé par un nom. Fermer lie les occurrences de ce nom.
+Le passage sous un lieur change la profondeur à laquelle ces opérations interviennent.
+Les indices de portée de l'expansion doivent aussi décrire les dépendances des trous.
+
+_Les deux inverses._ Sur les termes λ de l'exemple 2.11 de Pitts {cite "pittsLocallyNameless2023"}[],
+les corollaires 2.5 et 2.8 distinguent deux hypothèses. La transcription en Lean traite les lieurs imbriqués.
+Ouvrir à l'indice $`i` avec un nom frais puis refermer à cet indice restitue le terme.
+Sans fraîcheur, refermer lie aussi les occurrences déjà libres de ce nom.
+Dans l'autre sens, supposons que chaque indice libre à la racine soit strictement inférieur à $`i`.
+Sous chaque lieur, la borne augmente de un. Fermer puis rouvrir restitue alors le terme.
+Sans cette borne, une occurrence préexistante de l'indice $`i` peut devenir libre sous le nom introduit.
+Ces égalités valent aussi pour un corps qui duplique son argument. La linéarité exige un contrôle supplémentaire.
+
+_Exemple de couche 1._ Considérons un corps qui consomme le nom lié $`a` puis le nom libre $`x`.
+Substituer $`a` à $`x` demande de renommer d'abord le lieur en un nom frais $`b`.
+Le corps consomme alors $`b` puis le nom libre $`a`. Par indices, seule la seconde position change.
+Sans renommage, les deux positions visent le lieur. La ressource libre disparaît et la demande liée double.
+Un nom frais peut aussi être omis ou utilisé deux fois sans capture.
+Sur ce fragment séquentiel, la couche 1 exige une consommation unique de la ressource liée.
+Le transport des usages à travers les portées et les branches reste à démontrer pour l'expansion complète.
+
+La cible forte couvre les bibliothèques tierces.
+Une interface qui impose le transport des indices doit interdire de le contourner lors de la construction d'un arbre.
+Un renommage à l'expansion demande pour sa part une preuve de fraîcheur et de préservation des liaisons.
 
 Cet énoncé est une instance du schéma de commutation (chapitre 2, §{num "sec:c2-six-schemas-de-metatheorie"}[], théorème
 {num "thm:schema_commutation"}[]), la transformation étant ici l'expansion et les deux niveaux le méta et l'objet. Un
 langage à trois strates produit des énoncés de cette forme parce que chacune doit traverser l'autre sans la déformer, et
 c'est le schéma qui porte cette raison une fois pour toutes.
 
-La Phase 0 sépare l'expansion de macro de l'exécution du programme, mais ne fixe pas à elle seule les effets disponibles
-pendant l'expansion. Un profil peut retenir un confinement où $`\mathcal{E} = \emptyset` ; dans ce cas, la preuve
-d'hygiène n'a pas à traiter d'effets d'expansion. Ce profil n'est toutefois pas imposé ici. La sûreté de la frontière et
-la propriété d'hygiène doivent être justifiées par des arguments distincts, quel que soit le régime d'effets retenu.
+L'expansion précède l'exécution du programme.
+Un profil confiné doit montrer que la macro respecte ses capacités, même avant le typage du programme.
+Un profil à lectures déclarées doit aussi garantir que ces lectures préservent les liaisons promises.
+Dans les deux cas, sûreté de la frontière et hygiène demandent des arguments distincts.
 
 Reste à dire de quoi la visibilité de l'anaphore est faite, faute de quoi `binds` resterait un mot. Une macro y déclare,
 dans son type, l'_extension_ de l'index de portée qu'elle opère : là où une

@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Current specification baseline:** `main@2fbf609f6f3e67ffe011a3f28fd247526684155a`, reviewed 2026-11-01. Current chapter/file mapping is in `CHAPTER-COVERAGE.md`; theorem assurance status is in `wiki/assurance.md`.
 
-**Status:** all model items remain `model-drafted` pending current-head evidence. The latest inspected complete TLC artefact is run 41308633862 on `dafbc608f8c94a97644f336286cc228e94d3d975`: 33/39 profiles reached their expected outcomes (16/18 positive and 17/21 negative). Six failed before verdict: both TLA-02 profiles failed to parse their `.cfg` tuple assignment, and all four TLA-07 profiles failed parsing in `ValidCapabilitiesMatchGeneration`. Later commits corrected these source expressions; they have not yet been checked by TLC. The current manifest has 40 profiles (18 positive, 22 negative) after adding a TLA-12 revocation control; no 40-profile run has completed. TLA-14 and TLA-15 remain conditional profiles, and TLA-16 is abstract-only.  
+**Status:** On 2026-12-27 the local Deno 2.9.8 runner matched all 48 profiles (21 positive, 27 negative) with the CI-pinned TLC jar. See [the TLA-08 results](CHAPTER-COVERAGE.md#472-tla-08-snapshotoverlay-extension) for the bounds and controls. The CI verdict is tracked separately on [PR #352](https://github.com/AntheaLiles/k7pl/pull/352). Model status remains `model-drafted` pending independent review. TLA-14 and TLA-15 remain conditional profiles, and TLA-16 is abstract-only.
 **Model-family grouping:** the following sections group foundational, runtime/resource and conditional scenario models. They are not P0/P1/P2 urgency labels. The single P0–P4 remediation scale is defined in [REMEDIATION-ROADMAP-P0-P4.md](REMEDIATION-ROADMAP-P0-P4.md).
 
 Each item is an independently reviewable work package. Its model scope is a candidate abstraction, not a ratified definition. Before coding, resolve the relevant gates in [OPEN-GATES.md](OPEN-GATES.md).
@@ -119,22 +119,22 @@ The two negative traces are recorded in `TLA01-CircularWait-ExpectedCounterexamp
 ### TLA-08 — Fork/join, `parallel`, `vmap` and partial-order traces
 
 
-**Implementation status:** `model-drafted`. `K7PLParallelExecution.tla`; two branches, two events per branch, predecessor relation and an explicit early-join control. Profiles: `TLA08-PartialOrderJoin.cfg`, `TLA08-EarlyJoinControl.cfg`. No global trace order is inferred.
+**Implementation status:** `model-drafted`. `K7PLParallelExecution.tla` retains the two-branch partial-order baseline. `K7PLForkJoinSnapshot.tla` adds an explicit fork token, branch-local write overlays, a shared-read negative control, branch-qualified event identities, causal frontiers, an indexed result vector and a post-join continuation. New profiles: `TLA08-SnapshotOverlay.cfg`, `TLA08-VmapZero.cfg`, `TLA08-VmapOne.cfg`, plus negative controls for shared reads, overlapping writes, early join, total-order leakage and linear closure capture. All eight matched locally. Their scope is the finite candidate model.
 **Specification:** C2 parallel effect action; C3 `GrammaireDesTermes` and `ReglesDeTypage`; C4 `SemantiqueOperationnelle` reductions for `parallel` and `vmap`; C4 `CalculDeProcessusSousJacent`.
 
 **Question.** Do concurrent branches preserve local order and causal dependencies without imposing a false total order on independent events?
 
 **Candidate module:** `K7PLParallelExecution.tla`.
 
-**State to represent:** finite fibres; branch-local state; branch-local event histories; causal predecessor relation; shared abstract memory; fork token; join status; result vector for `vmap`.
+**State represented by the bounded candidate:** finite branch set; common base memory; branch-local write overlays; shared-memory control; branch-local event identities and causal frontiers; fork token; join status; indexed result vector; parent continuation. Nested forks, general process identities, environment failure and the proof of `U_ε` closure sharing remain open.
 
-**Actions:** fork; take one enabled branch step; emit event; establish a causal edge; terminate branch; join; publish vector result.
+**Actions:** fork; branch write/read steps; emit uniquely identified events; establish causal edges; terminate branch; join; publish the indexed vector result; continue the parent after the union of branch frontiers.
 
 **Safety properties:** each branch preserves its own event order; causally dependent events are ordered; independent events remain unordered in the abstract trace; each `vmap` input contributes exactly one corresponding output; a join publishes only after its required branches complete; no branch resource or result is lost or duplicated.
 
 **Tools:** TLA+ native relations, sequences/sets and actions; TLC required to explore interleavings; Apalache optional for bounded branch/vector domains; Lean for the general algebraic/effect and typing-preservation statements.
 
-**Deliverables:** partial-order trace representation; at least two independent-branch interleavings; a negative model that incorrectly imposes a total order; finite `vmap` test configurations.
+**Deliverables:** partial-order trace representation; fork/join and post-join frontier checks; snapshot/overlay and shared-read controls; write-overlap, early-join, total-order and linear-capture negative controls; finite `vmap` configurations for `n = 0, 1, 2`.
 
 **Dependencies:** TLA-03 scheduler; TLA-07 resource semantics where shared capabilities are involved.
 
@@ -243,7 +243,15 @@ The two negative traces are recorded in `TLA01-CircularWait-ExpectedCounterexamp
 ### TLA-07 — Capabilities, regions and entity lifetime
 
 
-**Implementation status:** `model-drafted`. `K7PLMemoryCapabilities.tla`; finite slots, two generation values, capability-to-region ranges, revocation and restore. Profiles: `TLA07-CapabilityLifetime.cfg`, `TLA07-GenerationWrapControl.cfg`, `TLA07-StaleAccessControl.cfg`, `TLA07-RevocationRestoreControl.cfg`. The 41308633862 run failed parsing all four profiles in `ValidCapabilitiesMatchGeneration`; subsequent LET-binding corrections in commits `39924233` and `70a15318` await TLC validation. The fixed `CapCells` ranges are disjoint constants; no grant/split/merge/transfer operation changes the ownership/permission set. The current model does not prove rights preservation. The two-value generation domain is a counterexample device, not a production-width argument; G7 remains open.
+**Implementation status:** `model-drafted`. The finite profile uses one slot and two generations.
+`TransferCapability` changes the owner while `CapCells` fixes two disjoint ranges.
+`NoUnauthorizedAccess` checks the stale-access counter. `AuthorizedWrite` separately checks each
+enabled write against the current owner, range, active slot, generation and revocation history.
+The [differential check](../tools/modal/capability_transfer.ts) uses copies of the lifetime profile.
+It admits a write by a new owner and detects two guard mutations, one retaining the initial owner
+and one widening the range. The three negative profiles still target wrap, stale access and revival.
+Splitting, merging, concurrent aliases and production-width reuse remain open under G7.
+
 **Specification:** C3 `LeSystemeGradue`; C4 `EchelleDeLActeur` (arenas, regions, partitioned ranges, EntityRef); C4 `ModelesDeMemoire`; C2 capacity lemma.
 
 **Question.** Do allocation, transfer, revocation, deletion, slot reuse and restore preserve capability ownership and entity identity? First define who owns each region/range, how rights change, and how ReadCap/WriteCap ownership is represented. Constant disjoint cell sets alone cannot test preservation.

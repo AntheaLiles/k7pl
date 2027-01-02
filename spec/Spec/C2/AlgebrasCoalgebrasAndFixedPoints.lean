@@ -94,23 +94,20 @@ est l'erreur que la clause doit écarter.
 
 $$`\mathbb{S}_\mu \;=\; \mathbb{N}_\infty \setminus \{\omega\} \qquad\qquad \mathbb{S}_\nu \;=\; \mathbb{N}_\infty`
 
-La _taille inductive_ $`\mathbb{S}_\mu` exclut $`\omega`, et la raison tient en une ligne : un ordre strict bien fondé
-est irréflexif, de sorte que $`\omega < \omega` est faux, quand un plus grand élément employé comme taille inductive
-demanderait précisément qu'il soit vrai. Elle gouverne le pli, le dépli et la hauteur des treillis finis.
+La _taille inductive_ $`\mathbb{S}_\mu` de K7PL mesure une structure finie.
+Le pli descend strictement vers ses sous-structures dans un ordre bien fondé.
+Le choix des entiers naturels porte sur cette mesure. Un ordre bien fondé peut avoir un plus grand élément.
 
-La _taille coinductive_ $`\mathbb{S}_\nu` retient $`\omega`, et c'est ce qui la rend utile. Le côté coinductif ne
-demande pas une bien-fondation mais sa duale : un plus grand élément absorbant le décrément, $`\omega \ominus 1 =
-\omega`. Un flux qui ne s'arrête jamais porte la taille $`\omega`, en rend une observation à chaque pas, et reste de
-taille $`\omega` après. Les rationnels sont exclus des deux sortes, leur ordre strict n'étant bien fondé dans aucun
-sens.
+La _taille coinductive_ $`\mathbb{S}_\nu` mesure une profondeur d'observation.
+L'indice $`\omega` exprime la disponibilité visée à toute profondeur finie.
+L'identité $`\omega \ominus 1 = \omega` permet de conserver cet indice après une émission.
+Elle ne garantit aucune émission.
 
-La clause qui importe n'est donc pas l'exclusion de $`\omega`, c'est la _disjonction_ : *aucun type ne porte les deux
-sortes*. C'est exactement la leçon de la source qui motive la prudence : un assistant de preuve majeur partage une seule
-sorte de taille entre les deux polarités, et l'on y construit depuis dix ans un type à la fois inductif et coinductif
-dont se tire une preuve du type vide {cite "agdadevelopersAgdaSizedTypes2026"}[]. Le défaut y est le partage, non
-l'infini. Un grade quelconque n'est pas une taille recevable, et c'est cette clause (non l'appartenance à
-$`\mathcal{R}`) que le théorème de progression invoque, dans chacune de ses deux instances et selon la sorte qui lui
-revient. Le paramorphisme linéaire (pli donnant accès à la fois au résultat récursif et à la sous-structure d'origine
+K7PL distingue les sortes de taille inductive et coinductive pour séparer leurs règles d'emploi.
+Un même type ne porte jamais les deux sortes. Aucune des deux ne prend les rationnels pour indices.
+La difficulté des usages mixtes est documentée {cite "agdadevelopersAgdaSizedTypes2026"}[].
+La séparation est un choix de K7PL dont la correction reste à établir.
+Le paramorphisme linéaire (pli donnant accès à la fois au résultat récursif et à la sous-structure d'origine
 {cite "seflProgrammingDependentAdditive2025"}[]) entre sous le même critère, sa taille décroissant identiquement.
 
 ::::corollary (label := "thm:terminaison_couche_3") (level := "langage") (role := "corollary") (state := "under-review") (evidence := "proofsketch") (scope := "fixed-points")
@@ -184,18 +181,21 @@ induit par $`\alpha`, caractérisé par
 Pour $`F(X) = A \otimes X`, $`\nu F` est le type des flux infinis de $`A` et $`\text{ana}(\alpha)` engendre le flux
 élément par élément depuis un état initial.
 
-Le théorème qui précède porte sur une couche prise isolément. Or la thèse du chapitre 1 n'est pas que les couches
-existent séparément, c'est qu'elles s'emboîtent : du fini pur à l'intérieur de l'infini productif. Cet emboîtement
-demande son propre énoncé, et il n'est pas gratuit : sur des points fixes imbriqués, approcher l'objet en itérant sur
-l'un des deux seulement ne converge pas, et l'itération porte sur les deux simultanément
-{cite "kurzApproximationNestedFixpoints2015"}[]. Deux propriétés y pourvoient. Les conteneurs préservent les plus petits
-et les plus grands points fixes (§{num "sec:c2-adjonctions-et-enrichissement"}[])
-{cite "damatoFormalisingInductiveCoinductive2024,altenkirchIndexedContainers2015"}[], de sorte que l'emboîtement ne sort
-pas de la classe où le théorème précédent a été établi. Et une version coalgébrique du lemme de Bekič réduit le système
-simultané à un point fixe unique, dont l'objet visé est la coalgèbre finale
-{cite "kurzApproximationNestedFixpoints2015"}[].
+La sédimentation place un calcul fini de couche 3 dans le déroulement productif d'un processus de couche 2.
+Dans le modèle des flux, Ghani, Hancock et Pattinson emboîtent un arbre de lectures dans un producteur.
+Chaque chemin dans cet arbre atteint une sortie après un nombre fini de lectures.
+Le théorème 2.1 représente chaque observation discrète continue par un arbre de lectures
+{cite "ghaniStreamProcessors2009"}[]. La construction emploie le choix classique.
+Pour produire la suite, il faut tenir compte des entrées que cet arbre a déjà lues.
+Sur le flux des entiers à partir de zéro, lire le premier élément puis prendre la queue du reste
+fait perdre le nombre un si on voulait reproduire le flux à l'identique.
+Le théorème 3.1 conserve le préfixe lu dans la fonction qui détermine la suite.
+La transcription Lean représente le producteur par une coalgèbre et son état initial.
+Elle retrouve chaque sortie de la fonction continue, sans borne uniforme sur le nombre de lectures.
+Le flux fournit toujours la prochaine entrée. Un acteur attendant un message externe demande
+en plus un contrat d'environnement.
 
-::::literature (label := "thm:sedimentation") (level := "langage") (state := "not-applicable") (evidence := "literature") (scope := "literature") (source := "unresolved: Kurz et al.; source bibliographique du résultat non gradué de points fixes imbriqués à relier au point 4 (traçabilité bibliographique)")
+::::literature (label := "thm:sedimentation") (level := "langage") (state := "not-applicable") (evidence := "literature") (scope := "literature") (source := "unresolved: extension des troncatures au cas mixte général. Voir Damato et al. 13-14 et Kurz et al. 10, 15.")
 :::title
 bonne définition de la sédimentation
 :::
@@ -203,20 +203,24 @@ bonne définition de la sédimentation
 :::statement +titled
 Convergence des points fixes imbriqués
 
-Soient $`F` et $`G` des conteneurs, $`F` engendrant les structures finies de couche 3 et $`G` l'état des générateurs de
-couche 2. Alors l'objet $`\nu Y.\, G(\mu X.\, F(X,Y))` est bien défini, et la suite de ses approximations finies
-converge vers lui. Cet énoncé vaut pour des conteneurs _non gradués_ : c'est un résultat de la littérature, repris ici.
-Le cas des conteneurs gradués fait l'objet de l'exigence qui suit.
+Pour un conteneur paramétré, les théorèmes 13 et 14 de Damato, Altenkirch et Ljungström donnent respectivement
+une représentation par conteneur de l'algèbre initiale et de la coalgèbre terminale
+{cite "damatoFormalisingInductiveCoinductive2025"}[].
+Le premier construit les arbres bien fondés. Le second admet aussi les arbres infinis.
+L'objet visé ici est $`\nu Y.\,G(\mu X.\,F(X,Y))`.
+Son approximation demande de préciser la représentation du foncteur composé et la notion de limite.
 :::
 :::proofsketch
-Les conteneurs préservant les deux points fixes, $`\mu X.\, F(X,Y)` est encore un conteneur en $`Y`, et $`\nu Y.\, G(-)`
-appliqué à celui-ci reste dans la classe. Reste la convergence, qui ne se déduit pas de l'itération sur un seul des deux
-points fixes : elle s'obtient en traitant le système comme simultané, sa réduction à un point fixe unique donnant
-l'objet visé pour coalgèbre finale, limite de ses approximations finies.
+La clôture permet d'étudier le conteneur intérieur en gardant $`Y` comme paramètre.
+La composition avec $`G` doit encore satisfaire les hypothèses de la construction extérieure.
+Pour les foncteurs polynomiaux multisortes de Kurz et ses coauteurs, la proposition 10 établit
+la convergence des troncatures canoniques {cite "kurzApproximationNestedFixpoints2015"}[].
+L'exemple 11 montre qu'une suite convergente peut garder des trous. Le théorème 15 caractérise la productivité.
 :::
 :::note
-_Obligation ouverte._ La source exacte du résultat cité et ses hypothèses précises restent à relier (provenance encore
-non résolue). Le résultat ne se transfère pas de lui-même au cas gradué.
+Le corollaire 4 de Kurz et ses coauteurs traite le regroupement coalgébrique des points fixes.
+Son emploi pour des points fixes terminaux imbriqués ne justifie pas une permutation de $`\mu` et $`\nu`.
+Le passage aux troncatures du composé mixte général reste à relier à un résultat publié.
 :::
 ::::
 
@@ -228,45 +232,32 @@ extension graduée de la sédimentation
 :::statement +titled
 Extension graduée
 
-Pour des conteneurs _gradués_, c'est une exigence ouverte, dont la route est une démonstration et dont la contrainte
-d'outil est nommée (note ci-dessous).
+La sédimentation graduée exige que les changements de mode respectent la construction des deux points fixes.
+La projection d'une observation finie doit aussi respecter les usages de chaque ressource.
 :::
 :::note
-_Obligation ouverte._ Restent à énoncer la préservation des points fixes et la convergence attendues pour des conteneurs
-gradués, puis la route de preuve envisagée. La contrainte d'outil est celle que nomme la note de bas de page ci-après.
+_À surveiller dans la littérature._ Le résultat recherché doit relier composition des conteneurs, transport
+des grades et convergence des observations finies. La clôture non graduée couvre une partie de cette exigence.
 :::
 ::::
 
-S'il tient, c'est lui (et non la juxtaposition des énoncés par couche) qui autorise le chapitre 1 à parler de
-sédimentation : l'emboîtement est un objet, pas une figure de style. S'il tombe, les deux couches restent l'une et
-l'autre bien fondées, mais rien ne garantit plus que leur emboîtement le soit, et la sédimentation redevient une thèse à
-établir cas par cas.
+Les conteneurs indexés donnent des formes normales aux familles strictement positives
+{cite "altenkirchIndexedContainers2015"}[].
+La formalisation des deux clôtures par Damato et ses coauteurs emploie Agda cubique.
+Sa transcription en Lean 4 demande de préciser la notion d'égalité utilisée à chaque étape.
+Ce travail porte d'abord sur les hypothèses publiées. Le raccord aux grades reste ouvert.
 
-La préservation invoquée ici a été établie deux fois, et les deux cadres ne se recouvrent pas. Le résultat existe ; sa
-version graduée n'existe pas encore, et c'est là que ce document met sa demande. Le second l'obtient dans la catégorie
-sauvage des types, c'est-à-dire sans supposer l'unicité des preuves d'identité
-{cite "altenkirchIndexedContainers2015"}[], de sorte que la réserve qu'on pourrait opposer (celle d'une extensionnalité
-postulée) tombe. Ce qui ne tombe pas est que ces résultats valent sur des types et non sur des types gradués. La
-transposition à la gradation reste à faire, et c'est ce que ce document demande.[^fn1]
+Un gestionnaire de couche 2 traite une suite de messages potentiellement infinie.
+Un _hylomorphisme_ compose un dépli et un pli {cite "yangFantasticMorphismsWhere2022"}[].
+L'interprétation par ce schéma demande de préciser la portion finie du flux traitée par activation.
+Le grade $`r` borne le nombre d'activations par tour (§{num "sec:c4-echelle-locale"}[]).
+La borne de coût visée par P3 demande aussi de borner chaque activation.
+Un gestionnaire qui boucle sur le premier message respecte une borne d'une activation sans produire de réponse.
 
-[^fn1]: La technique qui rend la preuve possible est le type de chemin d'une théorie cubique, que l'assistant visé au
-chapitre 6 n'offre pas.
-
-Un schéma manque encore, et il est celui que la couche 2 exécute le plus souvent. Un gestionnaire d'acteur consomme un
-flux de messages et le replie en un état fini : c'est un anamorphisme suivi d'un catamorphisme, autrement dit un
-_hylomorphisme_ (la généralisation commune des deux, dont les formes simples ne sont que des cas particuliers)
-{cite "yangFantasticMorphismsWhere2022"}[]. Sa terminaison ne découle ni du premier théorème, dont l'entrée n'est pas
-bien fondée, ni du second, dont la sortie n'est pas un flux. Elle vient d'ailleurs, et K7PL en dispose déjà : un
-gestionnaire traite un message par activation, et le nombre d'activations par tour d'ordonnancement est borné par un
-grade $`r` (chapitre 4, §{num "sec:c4-echelle-locale"}[]). L'hylomorphisme de couche 2 est donc borné par un grade : ce
-qui est exactement P3, appliqué au schéma de récursion plutôt qu'à l'allocation.
-
-La productivité coinductive qu'exige la couche 2 des flux et des acteurs (produire une valeur observable en temps fini,
-même si le calcul dans son entier ne termine jamais) est la garantie duale de la terminaison : à chaque étape,
-$`\text{out}` expose un élément de $`F(\nu F)` sans qu'il soit nécessaire d'avoir épuisé $`\alpha`. C'est cette
-construction que le chapitre 1 anticipait en définissant un acteur distribué comme une coalgèbre terminale $`\nu G` sur
-son espace d'état. L'espace d'état joue le rôle de $`A`, et $`G` décrit, pour chaque état, l'observation immédiate qu'il
-produit et l'état suivant qu'il détermine.
+La productivité exige chaque observation attendue en temps fini, même si le processus reste actif indéfiniment.
+Pour un acteur, la coalgèbre décrit l'état, l'observation et la transition qui suit une entrée.
+Le morphisme vers la coalgèbre terminale donne le comportement abstrait.
+Son adéquation à l'exécution dépend du traitement des messages et des hypothèses d'entrée et d'ordonnancement.
 
 Les flux infinis de couche 2 sont modélisés par $`\nu G`, le plus grand point fixe du conteneur $`G`, pris dans
 $`\mathcal{C}` et non dans une catégorie cartésienne : ce qui n'est pas un détail, puisque les flux de K7PL transportent
@@ -274,15 +265,10 @@ des ressources et non des valeurs pures, un message consommé ne pouvant l'être
 monoïdaux, au sens où les flux ordinaires donnent une sémantique au flot de données avec fonctions pures quand leur
 généralisation monoïdale la donne pour des théories de processus {cite "dilavoreMonoidalStreamsDataflow2022"}[].
 
-Le critère de progression y est le dual exact de celui de la terminaison, et pour la même raison : un gardiennage
-purement syntaxique (exiger que l'appel corécursif soit précédé d'un `yield`) n'est pas compositionnel, puisqu'il
-interdit à une occurrence corécursive d'apparaître sous une opération définie antérieurement
-{cite "xieConaturalNumbersForm2025"}[], c'est-à-dire sous n'importe quel combinateur défini par l'utilisateur. Or la
-couche 2 est d'ordre supérieur et composable, et la restriction y mordrait sur le cas courant plutôt que sur
-l'exception. K7PL retient donc un critère porté par les types : le type du flux est indexé par une taille, et le `yield`
-fait décroître cet indice au sens dual, chaque observation consommant une unité de profondeur d'approximation. C'est la
-formulation par types dimensionnés, sur laquelle repose le traitement coinductif usuel des automates et des langages
-formels, et qui s'accompagne du filtrage par copatrons comme forme définitionnelle naturelle du `yield`
+Une garde syntaxique exigeant un `yield` directement avant la reprise peut refuser un combinateur productif
+{cite "xieConaturalNumbersForm2025"}[].
+K7PL vise un critère compositionnel porté par le type du flux.
+La profondeur décrit combien d'observations on peut demander, les copatrons décrivent leur forme
 {cite "ABEL-COALG"}[].
 
 ::::corollary (label := "thm:productivite_couche_2") (level := "langage") (role := "corollary") (state := "under-review") (evidence := "proofsketch") (scope := "fixed-points")
@@ -299,10 +285,10 @@ produit une valeur observable en un nombre fini d'étapes.
 :::
 
 :::proofsketch
-Instance en $`p = \nu` du théorème {num "thm:progression_polarisee"}[], l'argument étant le même lu dans
-$`\mathcal{C}^{\text{op}}`. Ce qui est propre à cette instance est la conclusion : le type de $`s` est indexé par une
-taille, chaque `yield` en fait décroître l'indice au sens dual, et déplier $`\nu G` produit donc au moins un élément de
-$`G(\nu G)` avant tout appel récursif ultérieur. C'est une observation en temps fini, non un épuisement.
+L'instance $`p = \nu` de {num "thm:progression_polarisee"}[] porte sur une demande de profondeur finie.
+Pour passer d'une profondeur $`n+1` à $`n`, le calcul doit exposer le premier élément en temps fini
+et fournir une continuation qui satisfait la demande résiduelle.
+La garde typée doit justifier ce pas pour chaque combinateur admis.
 :::
 :::note
 _Obligation ouverte._ L'égalité $`\omega \ominus 1 = \omega` ne suffit pas : une mesure infinie peut rester inchangée
@@ -311,28 +297,16 @@ et que chaque observation finie est atteinte en temps fini.
 :::
 ::::
 
-S'il tient, les deux volets de la Phase 6 de la compilation (§{num "sec:c6-le-processus-de-compilation"}[]) cessent
-d'être deux vérifications distinctes. La décroissance d'un pli de couche 3 et la progression d'un flux de couche 2 sont
-deux lectures d'un même jugement de typage, sous deux polarités.[^fn2] S'il tombe, la couche 2 doit revenir au
-gardiennage syntaxique. Elle perd avec lui la composition des combinateurs définis par l'utilisateur, c'est-à-dire
-l'essentiel de ce qui fait d'elle une couche d'ordre supérieur.
+La phase 6 de compilation (§{num "sec:c6-le-processus-de-compilation"}[]) vise un contrôle commun par les types.
+Sa portée dépend de la composition des indices à travers les combinateurs. La phase 5 contrôle la pureté.
+Une vérification limitée à la garde syntaxique perdrait les cas où seul le type expose la progression.
 
-[^fn2]: La Phase 5, qui établit la pureté, n'est pas concernée.
-
-Ce que ce choix évite ne se voit pas sur l'énoncé, et mérite donc d'être dit : le critère se compose parce qu'il est un
-jugement, non parce qu'on aurait vérifié qu'il se compose. Les deux assistants de preuve les plus employés achoppent
-l'un et l'autre à cet endroit, pour des raisons différentes : chez le premier la coinduction est réputée cassée, la
-règle de garde n'étant pas compatible avec la conversion. Chez le second, l'inductif et le coinductif ne se mêlent pas
-de façon compositionnelle. Un critère porté par les types, et non par une analyse syntaxique de garde, échappe aux deux
-{cite "abelWellfoundedRecursionCopatterns2016"}[]. Ce n'est pas un raffinement de confort, c'est la raison pour laquelle
-ce document peut mêler ses deux polarités sans clause supplémentaire.
-
-Les deux énoncés qui précèdent ne sont pas deux théorèmes, et ils ont été écrits comme les deux
-instances qu'ils sont. Leurs hypothèses sont la même (un indice de taille décroissant porté par le
-type), leur bien-fondation est la même, et ce qui les distingue n'est pas l'argument mais le côté où on le lit. Voici
-cet argument, écrit une fois, la couche étant le paramètre. Le procédé est celui d'Abel et Pientka, qui obtiennent un
-traitement unifié de la récursion et de la corécursion en faisant de la productivité une _instance_ de la terminaison
-plutôt qu'un critère parallèle {cite "abelWellfoundedRecursionCopatterns2016"}[].
+Abel et Pientka traitent ensemble récursion et corécursion dans un calcul à types dimensionnés et copatrons
+{cite "abelWellfoundedRecursionCopatterns2016"}[].
+Le corollaire 41, point 2, établit la normalisation forte du terme bien typé dans la signature du programme.
+Pour une donnée infinie, le terme peut demander une observation finie.
+Le résultat ne traite ni la livraison des messages ni la sélection équitable des acteurs.
+Le schéma de K7PL vise à réunir les contrôles en conservant les deux conclusions.
 
 ::::theorem (label := "thm:progression_polarisee") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "fixed-points")
 :::title
@@ -358,11 +332,10 @@ tort, l'ordre opposé de $`\mathbb{N}` n'étant pas bien fondé.
 En $`p = \mu`, la mesure est prise dans $`\mathbb{S}_\mu` et _décroît_ strictement dans un ordre bien fondé : toute
 chaîne décroissante y est finie, donc l'évaluation atteint une forme normale.
 
-En $`p = \nu`, la mesure est prise dans $`\mathbb{S}_\nu` et la conclusion est duale : chaque observation consomme une
-unité, et l'on ne demande pas que la suite des tailles s'épuise mais que _chaque pas soit atteint en temps fini_. Pour
-une taille finie, c'est la décroissance elle-même ; pour $`\omega`, c'est l'absorption $`\omega \ominus 1 = \omega`, qui
-garantit qu'une observation reste toujours disponible. Un flux non terminé est ainsi typable, et c'est ce que la couche
-2 demande.
+En $`p = \nu`, on fixe une profondeur finie demandée, y compris pour un flux de taille $`\omega`.
+La profondeur décroît après chaque observation. Ce décompte laisse à établir que le calcul atteint
+l'observation suivante en temps fini. Une suite infinie de pas internes avant le premier `yield`
+conserverait la taille sans satisfaire la demande.
 
 Ce qui est commun aux deux instances, et qui fait le schéma, est que la mesure est portée par le _type_ et non inspectée
 sur la syntaxe du terme : l'argument ne dépend donc pas de la forme du terme. Ce qui les sépare est la sorte, et elle
@@ -380,36 +353,16 @@ structurel fini pour $`\mu`, production en temps fini de chaque observation pour
 terminaison, et les deux mesures ne partagent pas le même argument de bonne fondation.
 :::
 ::::
-S'il tient, les deux théorèmes précédents cessent d'être deux théorèmes : ils se retrouvent en spécialisant $`\ell` (le
-théorème {num "thm:terminaison_couche_3"}[] pour $`\ell = 3`, le théorème {num "thm:productivite_couche_2"}[] pour
-$`\ell = 2`) et rien de ce qu'ils établissent n'est perdu, le traitement des types imbriqués d'un côté et la
-non-compositionnalité du gardiennage syntaxique de l'autre restant les difficultés propres à chaque instance. S'il
-tombe, le langage garde ses deux garanties mais perd le fait qu'elles n'en font qu'une, et avec lui l'économie que la
-condition de clôture réclame.
+Le schéma vise {num "thm:terminaison_couche_3"}[] en couche 3 et {num "thm:productivite_couche_2"}[] en couche 2.
+La couche 1 relève du contrôle linéaire des ressources et ne reçoit aucune de ces deux polarités.
+Le progrès opérationnel du §{num "sec:g-semantique"}[] pose une autre question, celle du prochain pas.
 
-Trois remarques sur cet énoncé, dont deux fixent sa portée. La première est que le mot _progression_ y est choisi et non
-trouvé : les deux conclusions d'origine (l'évaluation termine, une valeur observable est produite) ne sont pas
-littéralement duales, et un terme commun était requis, dont elles soient les deux lectures. Le théorème de progrès du
-§{num "sec:g-semantique"}[] porte un nom voisin et un autre objet.
-
-La deuxième est que le paramètre court sur les _deux couches polarisées_ et non sur les trois. La couche 1 n'est ni
-$`\mu` ni $`\nu` : ses ressources sont uniques et ne sont pas parcourues, de sorte qu'elle n'a pas de théorème de
-progression de cette famille et n'en a pas besoin. Le chapitre 4 (§{num "sec:c4-echelle-locale"}[]) en tire une
-conséquence de vocabulaire qui n'est pas cosmétique. Le régime d'exécution des couches 2 et 3 porte un seul nom,
-puisqu'un seul théorème les gouverne, tandis que la couche 1 en porte un autre.
-
-La troisième est que la distinction entre les deux instances _se voit dans la machine_, ce qui interdit d'y voir une
-abstraction gratuite. L'instance $`\mu` est bornée par un indice décroissant porté par le type et n'a besoin d'aucun
-objet à l'exécution. L'instance $`\nu` est bornée par une taille maximale de pile que le compilateur calcule à l'avance
-et loge dans un contexte fixe. Un paramètre dont les deux valeurs diffèrent matériellement n'est pas une commodité de
-présentation.
-
-Cette dualité n'est pas une analogie mais une identité catégorique : une $`F`-algèbre dans _C_ est une
-$`F^{\text{op}}`-coalgèbre dans $`\mathcal{C}^{\text{op}}` (la même paire $`(A, \alpha)`, la flèche $`\alpha` étant
-simplement lue dans l'autre sens) et l'initialité dans _C_ correspond à la terminalité dans $`\mathcal{C}^{\text{op}}`.
-Terminaison et productivité ne sont donc pas deux propriétés à établir séparément pour chaque couche : ce sont la même
-propriété (existence et unicité d'un morphisme vers ou depuis un point fixe) énoncée dans deux catégories duales l'une
-de l'autre.
+Une $`F`-algèbre dans $`\mathcal C` devient une $`F^{\mathrm{op}}`-coalgèbre dans $`\mathcal C^{\mathrm{op}}`.
+L'initialité devient la terminalité dans la catégorie opposée.
+Cette dualité porte sur les morphismes universels. Elle ne donne aucune borne sur le nombre de pas d'exécution.
+En couche 3, le compilateur doit pouvoir effacer l'indice de décroissance.
+En couche 2, il vise une borne de pile calculée avant l'exécution pour loger le flux dans un contexte fixe.
+Cette garantie demande aussi une analyse du coût de chaque reprise.
 
 ::::figure (label := "fig:dualite-algebre-coalgebre") (src := "co-algebra-duality") (alt := "Deux catégories en vis-à-vis. Dans C, mu F est l'algèbre initiale, de structure in : F(mu F) ≅ mu F. Dans C^op, le même objet mu F est la coalgèbre terminale de F^op, de structure in^op : mu F ≅ F^op(mu F). La double flèche en pointillés indique que l'algèbre devient une coalgèbre dans la catégorie opposée ; elle ne relie pas mu F à nu F dans C.") (width := "90")
 :::caption
@@ -594,21 +547,37 @@ pile de l'automate à pile (chapitre 4) et la taille de pile précalculée du
 P3 sa forme générale : toute fenêtre est un grade, tout grade est connu à la compilation. Les trois énoncés lui seront
 ramenés ; le lemme n'est pas encore écrit à part.
 
-Les effets algébriques de la couche 2 sont un cas particulier de cette même construction. Pour une signature
-d'opérations $`\Sigma`, la syntaxe d'un calcul effectueux de type de retour $`A` est l'algèbre initiale $`\mu F` pour
-$`F(X) = A \oplus \Sigma(X)` : un arbre dont les feuilles sont des valeurs de type $`A` et les nœuds internes des
-opérations de $`\Sigma` à poursuivre. Un gestionnaire (_handler_) pour $`\Sigma`, ciblant un type de résultat $`R`,
-n'est rien d'autre qu'une $`F`-algèbre sur $`R` : une interprétation du retour ($`A \to R`) et une interprétation de
-chaque opération ($`\Sigma(R) \to R`), assemblées par la propriété universelle du coproduit. Exécuter un calcul avec ce
-gestionnaire est alors exactement le catamorphisme induit par cette algèbre : Plotkin et Power en donnent la formulation
-qui fonde cette lecture.
+Pour les arbres finis de la couche 2, posons $`F(X) = A \oplus \Sigma(X)`.
+Les feuilles portent un résultat de type $`A`, les nœuds une opération avec ses continuations.
+Dans sa conférence à ETAPS, Plotkin pose la question de l'adéquation pour une signature algébrique
+{cite "plotkinAdequacyLecture2001"}[].
+Plotkin et Power relient opérations algébriques et effets génériques {cite "plotkinAlgebraicOperations2003"}[].
 
-Cette lecture a un domaine : les gestionnaires de K7PL sont bornés par les délimiteurs du chapitre 5, donc par une
-portée, et une portée n'est pas une opération algébrique. Ils relèvent à ce titre des effets _à portée_, dont la
-caractérisation passe par des théories algébriques paramétrées mêlant opérations à portée et opérations algébriques
-{cite "matacheScopedEffectsScoped2025"}[] : la correspondance entre monades et théories algébriques que cette notion
-suppose faisant elle-même l'objet d'un traitement général, par monades à arités et théorèmes de nerf
-{cite "bergerMonadsAritiesTheir2012"}[]. La lecture par $`F`-algèbre n'en est pas invalidée : elle est paramétrée.
+Sur la syntaxe libre, les clauses $`A \to R` et $`\Sigma(R) \to R` donnent une algèbre de cible.
+Le traitement est le morphisme unique depuis l'algèbre initiale.
+Chez Plotkin et Pretnar, la cible doit aussi satisfaire les équations de la théorie
+{cite "plotkinHandlersAlgebraicEffects2009"}[].
+Pour les exceptions de type $`E`, une clause de retour et une clause de levée déterminent
+$`h : A \oplus E \to R` par les deux injections.
+Ce cas ne traite ni récursion ni flux infini.
 
-C'est ce même schéma qui, au chapitre 6, permet l'_inlining_ statique des gestionnaires : un catamorphisme dont
-l'algèbre est connue à la compilation se spécialise sans reste, sans jamais recourir à une table de dispatch dynamique.
+Eff donne aux gestionnaires le statut de valeurs {cite "bauerProgrammingEffects2015"}[].
+Koka décrit les effets par des rangées polymorphes à étiquettes répétées {cite "leijenKoka2014"}[].
+Hillerström et Lindley associent rangées et gestionnaires dans $`\lambda_{\mathrm{eff}}^\rho`
+{cite "hillerstromLiberatingEffects2016"}[].
+Une rangée qui admet les mêmes opérations dans deux ordres ne suffit pas à reconstruire le journal de K7PL.
+
+Piróg et ses coauteurs séparent choix et délimitation {cite "pirogSyntaxScopes2018"}[].
+Sur les listes finies ordonnées, le choix concatène les résultats et commute avec le séquencement.
+L'opération $`\mathsf{once}` retient le premier succès.
+Partons du choix entre un et cinq et poursuivons chaque résultat par le choix entre lui et son successeur.
+Délimiter le choix initial laisse un et deux. Délimiter le calcul entier ne laisse que le premier résultat.
+
+Dans $`\lambda_{\mathrm{sc}}`, une clause distingue le corps et la suite extérieure.
+La transmission d'une opération inconnue demande une clause de relais {cite "bosmanCalculusScoped2024"}[].
+Les théories paramétrées donnent une autre représentation des portées {cite "matacheScopedEffectsScoped2025"}[].
+Le cadre des monades à arités {cite "bergerMonadsAritiesTheir2012"}[] demande de préciser la signature.
+Pour K7PL, le transformateur du §{num "sec:g-scoped"}[] agit sur l'annotation.
+Son action ne détermine pas les deux continuations.
+Le chapitre 6 vise la spécialisation statique sans répartition dynamique.
+Cette cible demande une preuve d'élimination des appels résiduels pour les gestionnaires admis.

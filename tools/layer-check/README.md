@@ -25,6 +25,10 @@ Checks the K7PL texts of the repository with the two K readers of
   Repeated refusal codes are compared with multiplicity, not collapsed into a set. The listing
   collector also fails closed on unterminated or nested listing structures, and an integration test
   reconciles every `listing` directive in the real Verso corpus with one collected unit.
+- **L3 text.** After reader agreement, the checker independently rejects unescaped parentheses in
+  text inside square brackets. Backslash escapes in ordinary text and percent escapes in raw text
+  belong to the source language. A regex engine may apply a second interpretation. This check adds
+  no K refusal code. It does not validate the full escape vocabulary.
 - **Lexical probes.** The `.k7` files of [`tests/lexical/`](../../tests/lexical/) give, after
   `;; expect:`, the class (`Symbol`, `Train`, `Number`, `String`) the tree reader must give each
   atom of the line; `kast --output json` reads them.

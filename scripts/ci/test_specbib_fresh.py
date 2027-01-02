@@ -66,6 +66,14 @@ class SpecBibFreshnessTests(unittest.TestCase):
             f"reference: {extra}). Regenerate it with:\n  {REGENERATE}",
         )
 
+    def test_public_array_assembles_all_blocks_in_order(self):
+        names = re.findall(r"^private def (SpecBib\.part\d+) ", self.generated, re.MULTILINE)
+        self.assertTrue(names)
+        self.assertIn(f"def SpecBib.entries : Array SpecBib.Entry := #[{', '.join(names)}].flatten",
+                      self.generated)
+        references = json.loads(REFERENCES.read_text(encoding="utf-8"))["entries"]
+        self.assertEqual(ENTRY_KEY.findall(self.generated), sorted(references))
+
     def test_committed_file_is_the_generator_output(self):
         if self.committed == self.generated:
             return

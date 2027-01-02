@@ -263,6 +263,59 @@
       "module": "K7PLReactivePipeline",
       "label": "tla12-apply-after-revocation",
       "expectedInvariant": "NoApplyAfterRevocation"
+    },
+    {
+      "kind": "positive",
+      "config": "TLA08-SnapshotOverlay.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-snapshot-overlay"
+    },
+    {
+      "kind": "positive",
+      "config": "TLA08-VmapZero.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-vmap-zero"
+    },
+    {
+      "kind": "positive",
+      "config": "TLA08-VmapOne.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-vmap-one"
+    },
+    {
+      "kind": "negative",
+      "config": "TLA08-SharedReadControl.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-shared-read-control",
+      "expectedInvariant": "SnapshotIsolation"
+    },
+    {
+      "kind": "negative",
+      "config": "TLA08-WriteOverlapControl.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-write-overlap-control",
+      "expectedInvariant": "NoWriteOverlap"
+    },
+    {
+      "kind": "negative",
+      "config": "TLA08-EarlyJoinSnapshotControl.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-early-join-snapshot",
+      "expectedInvariant": "JoinRequiresAllBranches"
+    },
+    {
+      "kind": "negative",
+      "config": "TLA08-TotalOrderControl.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-total-order-control",
+      "expectedInvariant": "NoCrossBranchOrder"
+    },
+    {
+      "kind": "negative",
+      "config": "TLA08-LinearCaptureControl.cfg",
+      "module": "K7PLForkJoinSnapshot",
+      "label": "tla08-linear-capture-control",
+      "expectedInvariant": "NoLinearCaptureDuplication"
     }
   ]
 }

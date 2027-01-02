@@ -245,14 +245,20 @@ Ces trois familles de travaux sont de nature différente : H1–H3 sont d'abord 
 ### 4.7 Property sensitivity and observed bounded evidence
 
 The following table distinguishes source-level reasoning from actual TLC
-observations. The only complete archive inspected in this snapshot is run
+observations. This table preserves detailed per-profile observations from run
 [41308633862](https://github.com/AntheaLiles/k7pl/actions/runs/41308633862),
-on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`. It ran the previous
-39-profile inventory (18 positive, 21 negative), not the current 40-profile
-inventory. Its results are historical evidence for that exact SHA only.
-The run did not validate the later TLA-02/TLA-07 parser corrections or the
-TLA-12 revocation extension. No result below is promoted to a current-head
-verdict.
+on source head \`dafbc608f8c94a97644f336286cc228e94d3d975\`, using the historical
+39-profile inventory (18 positive, 21 negative). A later aggregate run
+[41310176908](https://github.com/AntheaLiles/k7pl/actions/runs/41310176908)
+on the historical 40-profile manifest reached 37/40 expected outcomes
+(17/18 positive, 20/22 negative). The TLA job in run
+[51865595612](https://github.com/AntheaLiles/k7pl/actions/runs/51865595612)
+later reported that all 40 registered profiles matched their expected
+outcomes on predecessor head \`0f0bb06...\`. The workflow failed only at
+commitlint; K semantics compilation, Lean, Verso, PDF and the other
+verification jobs succeeded. The offending commit subject has since been
+corrected. None of these runs validates the current 48-profile manifest
+(21 positive, 27 negative), and no result is promoted to a current-head verdict.
 
 | Invariant / property | Transition that actually challenges it | Positive assumptions | Negative control | Observed TLC result | Vacuity / limit | Claim currently authorised |
 |---|---|---|---|---|---|---|
@@ -270,8 +276,8 @@ For positive profiles the queue is empty at successful completion. For negative
 profiles TLC stops at the first expected invariant violation; a non-empty
 remaining queue is expected and must not be misreported as exhausted. State
 counts and depths are evidence about only the exact finite configurations.
-The artifact's 39 results must not be projected onto the current 40-profile
-manifest or onto a later source SHA.
+The artifact's 39 results must not be projected onto the historical 40-profile
+manifest, the current 48-profile manifest, or a later source SHA.
 
 All current model configurations set \`CHECK_DEADLOCK FALSE\`; TLC's built-in
 deadlock detector is therefore disabled. Explicit wait-cycle invariants remain
@@ -358,28 +364,56 @@ changes are not validated by this 40-profile run. The source-head CI run for
 \`a173e227...\` is [41311344952](https://github.com/AntheaLiles/k7pl/actions/runs/41311344952),
 pending at last observation.
 
+### 4.7.2 TLA-08 snapshot/overlay extension
+
+Local execution on 2026-12-27 with Deno 2.9.8 and TLC 2.19 (release 1.7.4, one worker) matched the 48 declared outcomes. The positive rows show generated / distinct states and depth. Negative rows report the first invariant violation and search depth, with exploration stopped at that point.
+
+| Profile | Kind | Intended bounded check | Local result |
+|---|---|---|---|
+| `tla08-snapshot-overlay` | positive | Two branches read from a common snapshot, write disjoint overlays, merge without lost updates, preserve branch-local causal order, and resume the parent after the union frontier | 72 / 58, depth 10 |
+| `tla08-vmap-zero` | positive | Empty branch vector joins with an empty result vector and no closure use | 4 / 4, depth 4 |
+| `tla08-vmap-one` | positive | Single branch produces one indexed result; a linear capture is used at most once | 7 / 7, depth 7 |
+| `tla08-shared-read-control` | negative | `SnapshotIsolation` must be violated when a branch reads the sibling's write through shared mutable memory | Named violation, depth 5 |
+| `tla08-write-overlap-control` | negative | `NoWriteOverlap` must be violated when both branches write the same location | Named violation, depth 4 |
+| `tla08-early-join-snapshot` | negative | `JoinRequiresAllBranches` must be violated when the parent resumes before all branches complete | Named violation, depth 3 |
+| `tla08-total-order-control` | negative | `NoCrossBranchOrder` must be violated when scheduler order is incorrectly inserted as cross-branch causality | Named violation, depth 4 |
+| `tla08-linear-capture-control` | negative | `NoLinearCaptureDuplication` must be violated when a linear closure capture is used by two branches | Named violation, depth 4 |
+
+[Run 52032016349](https://github.com/AntheaLiles/k7pl/actions/runs/52032016349) failed before exploration because a conjunct was missing in `ForkTokenConsumedOnce`. The repaired positive profiles also check `LocalView` at both locations and `NoPrematureStop` before the parent continuation. The latter requires an enabled action, without excluding infinite stuttering. Three local mutations of the two-branch profile independently confirmed sensitivity. Reading the base instead of an own write broke `LocalView`, disabling join broke `NoPrematureStop`, and reversing the two result slots broke `ResultOrder`.
+
+Reproduce from the repository root with the verified jar from the CI workflow and an absolute jar path.
+
+```sh
+deno run --allow-read --allow-write --allow-run=java,sha256sum tools/ci-controller/src/tla_model_check.ts --model-dir models --tlc-jar "$PWD/tla2tools.jar" --evidence tla-model-check-evidence
+```
+
+The positive two-branch profile uses a shareable closure assumption; the zero- and one-branch profiles permit a linear capture because it is used zero or one times. The model represents each branch-local view as the common base plus a separate write overlay; the overlay is the candidate `Delta_i`, while the computed view is the branch-local post-state. It does not resolve the source's current overloading of `mu_i` between the judgement's state slot and the commentary's write description. These profiles test only the finite candidate model. They do not prove the `U_ε` typing rule, H1–H3, the general memory algebra, arbitrary vector lengths, nested forks, or source-to-LTS correspondence. The `UnsafeSharedRead`, `UnsafeWriteOverlap`, `UnsafeEarlyJoin`, `UnsafeTotalOrder` and `LinearCapture` switches are deliberate negative controls, not source-language features.
+
 ### 4.8 Order of further modelling work
 
 Do not assign TLA-17+ identifiers merely to expand the directory. The
 highest-value next work is to strengthen the contracts and observable
 transitions already present:
 
-1. The candidate TLA-12 interleaving between event handling, revocation and
-   patch application is now represented. Obtain the owner decision on whether
-   a prepared patch is discarded, recomputed/retried or governed by a bounded
+1. Reconcile the bounded candidate with the C4 macro rules,
+   H1–H3 and `U_ε` closure-sharing proof. A TLC result is not source-level
+   correspondence evidence.
+2. The candidate TLA-12 interleaving between event handling, revocation and
+   patch application is represented. Obtain the owner decision on whether a
+   prepared patch is discarded, recomputed/retried or governed by a bounded
    lease before adding lifecycle behaviour.
-2. Extend TLA-07 only after the ownership algebra is fixed: multiple
+3. Extend TLA-07 only after the ownership algebra is fixed: multiple
    `ReadCap`, exclusive `WriteCap`, borrow/split/merge, region destruction,
    actor incarnation and stale references. Keep H1–H3 as Lean obligations.
-3. Extend TLA-06/D01 around asynchronous FFI completion, callbacks,
+4. Extend TLA-06/D01 around asynchronous FFI completion, callbacks,
    reentrancy and quiescence. Logical revocation alone is not evidence of
    physical alias or DMA invalidation.
-4. Define a single physical-page lifetime/ownership invariant (M3) before
+5. Define a single physical-page lifetime/ownership invariant (M3) before
    building the separate CPU/MMU (M1) and IOMMU/DMA (M2) protocols. Their
    translation caches and agents differ, but safe page reuse couples them.
-5. Reconcile R9/TLA-05 and TLA-01/TLA-02/TLA-16 with explicit typed interface
+6. Reconcile R9/TLA-05 and TLA-01/TLA-02/TLA-16 with explicit typed interface
    relations before attempting a composed transition system.
-6. Only then select target-specific weak-memory, device and runtime refinement
+7. Only then select target-specific weak-memory, device and runtime refinement
    tools. TLA+ does not verify CPU/device implementation assumptions itself.
 
 These priorities are proposed research sequencing, not owner-ratified

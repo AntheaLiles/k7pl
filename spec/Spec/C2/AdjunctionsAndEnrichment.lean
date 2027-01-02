@@ -55,7 +55,7 @@ Ensuite les familles indexées que le chapitre 3 emploie ($`\mathsf{Vector}(n, T
 $`\mathsf{Incomplete}\;A\;B` dont la forme change à chaque remplissage) sont admises d'office, sans qu'aucune primitive
 ne soit ajoutée pour les accueillir. Enfin, et c'est ce dont le §{num "sec:c2-algebres-coalgebres-et-points"}[] a
 besoin, *les conteneurs préservent les plus petits et les plus grands points fixes*
-{cite "damatoFormalisingInductiveCoinductive2024"}[] : $`\mu F` et $`\nu G` restent l'un et l'autre dans la classe, et
+{cite "damatoFormalisingInductiveCoinductive2025"}[] : $`\mu F` et $`\nu G` restent l'un et l'autre dans la classe, et
 leur emboîtement aussi.
 
 Cela posé, un tableau de taille $`n` sur $`T` n'est pas un conteneur distinct des fonctions : c'est un élément de
@@ -250,8 +250,9 @@ fondamental (théorème {num "thm:lemme_fondamental"}[]) ne couvre que le fragme
 ordinaires, mais pas le cas de divulgation. Il reste à établir une clause de relation logique qui traite explicitement
 ce cas, en conservant la clause de clôture des échappatoires posée plus haut (chaque $`e \in \mathcal{X}` est close),
 faute de quoi la substitution ouvrirait le contournement par blanchiment. Le théorème de non-interférence
-{num "thm:non_interference"}[] couvre les cas séquentiels où aucune déclassification n'est employée ; le traitement de
-la communication demeure hors de sa portée. Cette extension n'est pas démontrée ici.
+{num "thm:non_interference"}[] vise le fragment séquentiel.
+Sa note signale que l'exclusion des échappatoires reste à inscrire dans les hypothèses.
+La communication demande une preuve distincte.
 :::
 
 :::note
@@ -313,6 +314,11 @@ la monotonie dans une chaîne discrète, le niveau dans $`\mathcal{L}` et le bud
 Le porteur complet $`\mathcal{G}=\mathcal{R}\times\mathcal{M}\times\mathcal{L}\times\mathcal{B}` est donc un produit
 hétérogène. L'ordre produit est défini composante par composante, mais les opérations et l'action d'un scalaire doivent
 être spécifiées séparément pour chaque facteur.
+
+Bianchini et ses coauteurs {cite "bianchiniMultiGradedFeatherweightJava2023"}[] combinent des grades hétérogènes
+au moyen d'homomorphismes entre algèbres de grades.
+Dans K7PL, la donnée du produit ne fournit pas de transport de l'usage rationnel vers le budget entier.
+La comparaison demande de préciser les opérations et l'ordre que chaque transport doit préserver.
 
 Cette précision devient indispensable pour la mise à l'échelle. Les règles du chapitre 3 écrivent $`r\cdot\Delta` comme
 si un grade complet était un scalaire. Or une action globale $`\mathcal{R}\times\mathcal{G}\to\mathcal{G}` n'est pas
@@ -387,28 +393,24 @@ fonction de l'indice que porte $`S`.
 :::
 
 :::proofsketch
-La croissance s'obtient par récurrence : $`x_0 = \bot \sqsubseteq x_1` puisque $`\bot` est minimal, et si $`x_n
-\sqsubseteq x_{n+1}` alors $`f(x_n) \sqsubseteq f(x_{n+1})` par monotonie de $`f` : c'est ici, et seulement ici, que la
-marque du grade sert : elle dispense de vérifier la monotonie sur le terme, puisque le typage l'a déjà exigée. Une
-chaîne strictement croissante dans un ordre de hauteur $`h` ne peut compter plus de $`h` pas ; la suite est donc
-stationnaire au plus tard au rang $`h`, et l'égalité décidable de $`S` détecte ce rang. La valeur atteinte est un point
-fixe par stationnarité, et le plus petit par le théorème de Knaster et Tarski, tout point fixe majorant la chaîne issue
-de $`\bot`.
+Le minimum vérifie $`x_0 \sqsubseteq x_1`. La monotonie propage cette inégalité d'un rang au suivant.
+Si $`h` compte les hausses strictes maximales, la suite se stabilise au plus tard au rang $`h`.
+Un point fixe $`y` majore $`x_0`. Par monotonie, il majore donc chaque $`x_n`.
+La valeur stationnaire est elle-même fixe et minorante de tous les points fixes.
 :::
 
 :::note
-_Obligation ouverte._ Restent à citer la définition exacte de $`\mathsf{Trellis}_{\text{fin}}` et de son ordre, les
-propriétés de support fini, de minimum, de borne supérieure et de hauteur qu'emploie l'esquisse, à vérifier la
-convention « au plus $`h` étapes » et à nommer le résultat de complétude qui donne le plus petit point fixe. La
-monotonie de $`f` reste une prémisse ; les constructions non monotones demeurent exclues.
+_Obligation ouverte._ Le théorème 1 de Tarski {cite "tarskiLatticeFixpoint1955"}[] donne les points fixes
+extrêmes d'une application monotone d'un treillis complet dans lui-même.
+La borne d'itération demande de préciser l'ordre, la hauteur et le support de $`\mathsf{Trellis}_{\text{fin}}`.
+Constater $`x_h = x_{h+1}` par comparaison peut demander une évaluation supplémentaire.
+Le coût de cette comparaison relève de P3. La monotonie reste une prémisse à garantir par le typage.
 :::
 ::::
-C'est le troisième critère de terminaison de ce document, et les trois sont de même nature. Le pli dépendamment typé
-termine parce que son type porte un indice décroissant, la coinduction produit parce que son type porte une taille, et
-`fix` termine parce que son type est de hauteur finie. Aucun des trois n'inspecte la syntaxe du terme, ce qui est la
-position que P3 énonce. S'il tient, l'opérateur n'affaiblit pas la garantie de terminaison de la couche 3 mais l'étend à
-un schéma qu'elle n'atteignait pas ; s'il tombe, le point fixe déductif doit sortir du langage, et l'extension déductive
-du chapitre 4 avec lui.
+La couche 3 vise la terminaison du pli par décroissance et celle du point fixe déductif par hauteur finie.
+Ce dernier étend la classe des calculs admis sans autoriser la récursion générale.
+En couche 2, la profondeur d'observation porte une exigence distincte de productivité.
+Les trois contrôles reposent sur des informations de type dont la suffisance reste à établir.
 
 Deux réserves bornent l'énoncé. La borne $`h` est celle du type et non du calcul : une itération peut converger bien
 plus tôt, et rien n'est dit du nombre d'itérations effectif : une borne serrée relèverait de la strate des obligations,
@@ -416,6 +418,12 @@ comme toute proposition sur un résultat. Et l'hypothèse de monotonie porte plu
 de l'absence d'un fait (la négation stratifiée du chapitre 7 (§{num "sec:c7-etude-de-cas-iii"}[])) n'est pas monotone,
 et le point fixe qui la contiendrait ne relèverait pas de cet énoncé. Elle est nommée ici, où elle borne le théorème,
 plutôt que cinq chapitres plus loin, où elle ne ferait que le constater.
+
+Apt, Blair et Walker orientent les dépendances du prédicat défini vers chaque prédicat lu
+{cite "aptDeclarative1988"}[].
+Sur un graphe fini, une stratification existe exactement quand aucun cycle ne comporte d'arête négative.
+Une dépendance positive autorise le même niveau. Une négative exige un niveau strictement inférieur.
+Le critère porte sur le graphe fourni. Extraire toutes les dépendances des règles reste une obligation de compilation.
 
 Le remède connu est la stratification, que la littérature des bases de données décrit comme la clôture par composition
 des programmes qui ne nient que des relations données en entrée {cite "abiteboulFoundationsDatabases1995"}[]. Une

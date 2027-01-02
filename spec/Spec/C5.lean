@@ -32,9 +32,8 @@ symbolique préfixée exprime les distinctions déjà établies. Ses délimiteur
 expression et les frontières auxquelles ce fragment change. Ce choix privilégie une syntaxe fixe et une compilation
 homogène, au prix d'une extension du noyau plus limitée et d'un risque de verbosité.
 
-La surface définie dans ce chapitre est implémentée avec le Framework K ; les définitions exécutables du dépôt
-(`src/k/`) portent la grammaire, la lecture des couches et les codes de refus que l'annexe {num "sec:annexe-a-codes"}[]
-définit normativement.
+Les définitions K de `lexicon/syntax/` décrivent la lecture des couches et les refus d'imbrication
+de l'annexe {num "sec:annexe-a-codes"}[].
 
 La délimitation par régions répond au problème identifié dans les systèmes substructurels dont les contraintes d'usage
 sont définies globalement : une discipline unique s'adapte mal à des domaines aux besoins hétérogènes
@@ -42,13 +41,12 @@ sont définies globalement : une discipline unique s'adapte mal à des domaines 
 littérature explore la personnalisation des contraintes ; les usages mixtes restent donc hors de portée. La seconde
 limite est ergonomique : dans l'étude du typage quantitatif des circuits, les auteurs constatent que la linéarité peut
 imposer une verbosité excessive, au point d'envisager de l'assouplir {cite "demuijnck-hughesWiringCircuitsEasy2023"}[].
-K7PL assume ce risque en faisant l'hypothèse que les changements de fragment sont suffisamment rares pour justifier un
-marquage aux frontières plutôt qu'à chaque expression.
+Chaque calcul composé reprend la paire de signes de sa couche. La paire change avec le fragment.
 
-Ce choix a une conséquence sur la compilation. La nécessité d'un délimiteur ne peut pas toujours être vérifiée par la
-syntaxe locale ou par simple comptage : elle dépend du fragment auquel appartient la fonction appelée. Le contrôle doit
-donc intervenir en Phase 1.5, après résolution des noms, plutôt qu'en Phase 1. Un fichier isolé ne suffit pas à vérifier
-ce marquage ; c'est le coût assumé de cette stratégie.
+La phase 0 contrôle l'imbrication des délimiteurs sans résoudre les noms.
+Après résolution du nom, le contrôle du fragment vérifie sa compatibilité avec la fonction appelée.
+Ce contrôle se distingue du tri du graphe de câblage.
+Une imbrication admise à la lecture peut donc encore conduire à un refus.
 
 Le deuxième arbitrage concerne les glyphes. Ils ne constituent pas des primitives syntaxiques, mais des macros de la
 bibliothèque standard qui s'expansent en constructions du noyau et en annotations. Un alias textuel vaut la même macro :

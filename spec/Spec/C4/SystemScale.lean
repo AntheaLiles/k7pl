@@ -242,31 +242,30 @@ partition si les mises à jour finissent par leur parvenir et si elles appliquen
 garantit pas à lui seul la livraison des mises à jour ; les hypothèses de communication et de reprise restent à préciser
 pour le profil concerné.
 
-Cette population d'acteurs ne s'assemble pas librement. Le compilateur construit, en amont de toute exécution, le graphe
-de dépendances entre gabarits d'acteurs et le prouve acyclique. Cette construction suppose une condition restée
-implicite et qui s'écrit : *le type d'état est unique par gabarit d'acteur*. Cette acyclicité n'est pas ajoutée par
-K7PL : elle est ce que produit toute composition fondée sur la logique linéaire, dont il est établi que les réseaux
-d'interconnexion engendrés sont strictement moins expressifs que ceux d'un calcul de sessions multipartites, et qu'ils
-excluent les interconnexions circulaires entre trois participants ou plus
-{cite "toninhoInterconnectabilitySessionBasedLogical2018"}[].
+K7PL exige un graphe statique acyclique des dépendances entre gabarits d'acteurs.
+Le type d'état est unique par gabarit pour identifier le nœud et rechercher son gestionnaire
+(§{num "sec:c5-mise-en-pratique"}[]).
+Toninho et Yoshida comparent les réseaux de leur interprétation classique de la logique linéaire
+à ceux d'un calcul de sessions multipartites {cite "toninhoInterconnectabilitySessionBasedLogical2018"}[].
+La restriction d'interconnexion dépend de la discipline de composition étudiée.
 
-C'est cette unicité qui identifie un nœud du graphe, et c'est elle qui rend aboutissante la recherche du gestionnaire
-décrite au chapitre 5 (§{num "sec:c5-mise-en-pratique"}[]). La preuve d'acyclicité est portée par un paramètre fantôme
-sur le type de l'acteur : chaque instance dynamique hérite de l'acyclicité de son gabarit, sans qu'aucune vérification
-circulaire ne soit recalculée à l'exécution.
+Le paramètre fantôme du type de l'acteur doit porter le certificat statique.
+Pour l'appliquer à une instance dynamique, il reste à relier chaque attente aux arêtes de son gabarit.
+Cette simulation conditionne la garantie visée sans nouveau contrôle de cycles à l'exécution.
 
-Un point de vocabulaire doit être fixé ici, car ce document a employé les deux et ce ne sont pas deux façons de dire la
-même chose. La composition _est_ la coupure, et la coupure est l'endroit où la logique linéaire classique et
-l'intuitionniste diffèrent : un canal à droite, ou plusieurs. La classique est strictement plus expressive ; mais la
-_localité des noms partagés_ est imposée par l'intuitionniste et non par la classique, celle-ci interdisant en outre les
-envois vides sur canaux reçus, et les deux contraintes découlent de la même exigence d'exactement un canal à droite
-{cite "heuvelComparingSessionType2024"}[]. Or ce chapitre revendique la localité comme une propriété _structurelle_ et
-non comme une discipline maintenue. Elle vient donc du typage _intuitionniste_, et c'est celui-ci que K7PL retient
-partout : au chapitre 3 pour les types de session, et ici pour le métalangage. Ce qui se paie en retour est
-l'expressivité que la classique aurait donnée, et ce prix est le même que celui de l'acyclicité : il est payé une fois,
-pour deux bénéfices.
+La composition des processus par coupure suit la lecture intuitionniste retenue au chapitre 3.
+Van den Heuvel et Pérez {cite "heuvelComparingSessionType2024"}[] comparent deux systèmes de types.
+Dans leur système intuitionniste, le jugement offre exactement un canal à droite.
+Il exclut la réception répliquée et l'envoi vide sur un canal reçu.
+Le système classique étudié admet des processus supplémentaires qui emploient ces opérations.
 
-Son coût est triple. Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
+K7PL vise une localité des noms partagés garantie par le typage.
+L'argument doit porter sur les règles de réception et la création de services dans la traduction.
+Sa portée reste ouverte tant que les variantes avec et sans délégation sont à l'étude.
+Une preuve pour les seules charges de données laisserait à traiter le cas d'une extrémité en transit.
+
+L'acyclicité impose une autre restriction. Son coût est triple.
+Elle exclut les boucles de rétroaction, construction centrale du flot de données, que les flux
 monoïdaux interprètent en formant une catégorie à rétroaction {cite "dilavoreMonoidalStreamsDataflow2022"}[]. Elle prive
 le langage d'une _trace_, donc de la voie canonique vers une partie compacte close : la construction Int, qui plonge
 toute catégorie tracée dans une catégorie tortile {cite "HASEGAWA-TRACED"}[]. Et elle exclut les topologies circulaires
@@ -278,8 +277,10 @@ mutuellement) exigerait des interconnexions circulaires et mettrait donc l'acycl
 récursion d'un tel moteur n'est pas un cycle de communication mais le plus petit point fixe d'une fonction monotone,
 calculé par itération locale depuis le plus petit élément d'un semi-treillis (chapitre 2,
 §{num "sec:c2-adjonctions-et-enrichissement"}[]). Un ensemble de règles se compile en un terme de point fixe porté par
-un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique, sous les
-seules propriétés que l'évaluation semi-naïve incrémentale réclame {cite "sahebolamriBringYourOwn2023"}[]. Le graphe de
+un gabarit unique, dont les relations sont des arènes de couche 1 : la représentation restant paramétrique
+{cite "sahebolamriBringYourOwn2023"}[]. Le moteur déductif reste une cible de la sédimentation.
+Le cas III étudie la fermeture transitive en Datalog positif. Il laisse ouverte la forme de surface des règles.
+Le graphe de
 gabarits reste acyclique sans qu'aucune concession lui soit faite, et la clôture du chapitre 1 n'est pas mise à
 l'épreuve : le point fixe se projette sur $`\Delta` et $`\mathcal{G}` comme n'importe quel pli.
 
@@ -293,53 +294,90 @@ $`\mathbf{fix}\,f`. Sa terminaison dépend des propriétés du domaine des relat
 terminaison de couche 3 demeure un invariant du langage : les calculs admis doivent respecter le schéma récursif à
 indice décroissant défini par C1/C2. Le constructeur supplémentaire de point fixe n'est admissible que si son typage
 impose les hypothèses de son théorème ({num "thm:terminaison_lfp"}[]) : minimum, hauteur finie du domaine et monotonie
-de $`f`. Cet énoncé reste en revue. Un univers de constantes fini ne suffit pas à prouver que le domaine des relations a
-une hauteur finie ; cette correspondance doit encore être établie.
+de $`f`. Cet énoncé reste en revue. Dans l'étude de cas III, le domaine est l'ensemble des parties du carré
+d'un ensemble fini de sommets. La cardinalité des relations y borne le nombre de croissances strictes.
+Ce raisonnement demande une nouvelle justification si les faits portent des annotations.
 
-Deux précisions achèvent le tableau. L'itération naïve recalcule à chaque tour ce qu'elle savait déjà ; l'évaluation
-_semi-naïve_ ne considère que les faits nouveaux du tour précédent, et c'est elle qui rend le dispositif praticable.
-Elle n'est pas une optimisation extérieure au cadre : elle exploite la différence entre deux éléments consécutifs de la
-chaîne croissante, différence que l'ordre fournit. Et le semi-anneau sur lequel cette évaluation se fait n'est pas
-$`\mathcal{R}` (le §{num "sec:c2-la-comonade-exponentielle-et"}[] l'a noté) mais un semi-anneau propre à l'extension, le
-booléen pour des règles ordinaires : une structure supplémentaire, non un réemploi.
+Pour une règle positive qui prolonge chaque chemin par une arête, l'évaluation semi-naïve
+{cite "bancilhonRamakrishnan1986"}[] joint les découvertes du dernier tour à la relation des arêtes.
+La différence est ici une différence ensembliste. Un ordre quelconque ne fournit pas une opération
+de différence. L'appartenance est booléenne et se distingue du semi-anneau d'usage $`\mathcal{R}`.
 
-Cette restriction répond en outre à une question que le chapitre 6 aurait rencontrée sans elle : comment un compilateur
-constate-t-il qu'une obligation est indécidable _avant_ de tenter de la décharger. Il ne le constate pas, et il ne le
-peut pas : décider si une obligation est décidable est lui-même indécidable en général. Ce qui vaut est ce que fait
-cette section : restreindre le _langage des obligations_, de sorte qu'une obligation indécidable ne soit pas rejetée
-mais _inexprimable_. C'est la garantie par inexpressibilité du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]),
-appliquée ici au langage des obligations, et elle a le bénéfice qui lui est propre : rendre inexprimable plutôt
-qu'interdire retire une liste de cas à tenir à jour.
+Dans le cas III, le choix du domaine fini et des règles positives donne un critère d'admission vérifiable.
+Une négation sur un résultat stabilisé demande en outre une dépendance stricte entre les strates.
+Les prédicats numériques sur des entiers non bornés changent le problème.
 
-Une frontière doit en revanche être fixée, et elle est stricte. Un tel moteur augmenté d'arithmétique entière et de
-négation stratifiée serait _indécidable_. La décidabilité ne revient qu'en restreignant les prédicats numériques à des
-bornes maximales ou minimales et sous une condition de linéarité limitant la multiplication, et la complexité ne retombe
-aux bornes usuelles (polynomiale en la taille des données) que sous une exigence supplémentaire de stabilité
-{cite "kaminskiComplexityExpressivePower2022"}[]. Une extension déductive de K7PL se tiendrait donc sous ces trois
-restrictions, ou renoncerait à l'arithmétique : hors d'elles, ce n'est pas la prédictibilité que le langage perdrait,
-c'est la décidabilité.
+Kaminski et ses coauteurs établissent l'indécidabilité de la déduction d'un fait pour un fragment positif
+avec addition sur les entiers (théorème 2.2) {cite "kaminskiComplexityExpressivePower2022"}[].
+Leur théorème 6.12 donne pour les programmes _limit-linear_ stables une complexité complète pour P
+en fonction des données et complète pour EXP quand le programme varie aussi.
+Ces hypothèses donnent une voie à étudier. Elles ne caractérisent pas tous les fragments décidables.
+K7PL peut aussi comparer un domaine numérique fini, qui exige de préciser le traitement des dépassements.
 
-L'acyclicité est enfin _levable_, et le prix en est mieux connu qu'il n'y paraît. Il n'exige pas de type global : la
-compatibilité multipartite s'établit sans qu'aucun type ne chorégraphie les processus, et l'on peut même vérifier des
-protocoles pour lesquels aucun type global n'existe {cite "horneSessionSubtypingMultiparty2020"}[]. Ce qui remplace
-l'acyclicité est une condition supplémentaire, vérifiable statiquement : liberté de course, formulée comme un problème
-d'inférence de types, ou annotations de priorité sur les canaux dont le typage est décidable et la décidabilité
-mécanisée {cite "saffrichBorrowingSessionTypes2025"}[]. L'extension reste hors périmètre ici ; mais elle ne coûterait
-pas ce que ce document annonçait, et la localité de l'architecture n'y serait pas engagée.
+Deux résultats éclairent le coût de la restriction aux graphes acycliques.
+Horne établit l'absence de blocage pour les réseaux compatibles au sens multipartite et exempts de courses
+{cite "horneSessionSubtypingMultiparty2020"}[] (théorème 12).
+Il formule l'absence de courses comme un problème d'inférence de type.
+Son analyse se passe de type global. Une entrée peut encore attendre indéfiniment pendant que le réseau progresse.
 
-Reste à dire pourquoi ce document ne l'emprunte pas, et la raison n'est pas la prudence : elle suit de choix déjà
-arrêtés ailleurs. Depuis que la couche 2 se lit comme un calcul de processus (§{num "sec:c4-le-calcul-de-processus"}[]),
-l'acyclicité n'est plus une hypothèse mais une conséquence : un terme y est un arbre de coupures, et un arbre n'a pas de
-cycle. Admettre des interconnexions circulaires produirait des termes qui ne sont pas des arbres, donc hors de l'image
-de la traduction, donc hors de portée de l'énoncé de fidélité que le chapitre 6 en tire. Et la localité, qui est l'une
-des deux modifications définissant le calcul cible et ce qui le rend distribuable, cesserait d'être acquise par
-construction pour redevenir une discipline à maintenir. Le cadre qui lève l'acyclicité est en outre non commutatif, ce
-qui rouvrirait la question du produit ordonné que l'encodage des protocoles dans $`\multimap` (chapitre 3) a précisément
-permis d'éviter.
+Dans BGV, les priorités ordonnent les communications pour prévenir les blocages liés aux emprunts (§3.3).
+La décidabilité mécanisée en Agda porte sur le typage sans priorités (§4.4)
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La preuve de correction de cet algorithme laisse ouverte la vérification des contraintes de priorité.
 
-Les trois coûts recensés plus haut changent donc de statut. Ils ne sont pas des concessions que K7PL ferait faute de
-mieux, mais les conséquences d'une architecture dont l'acyclicité, la localité et la commutativité limitée sont trois
-faces. Les lever demanderait de défaire ces trois choix ensemble, et non d'ajouter une règle de composition.
+K7PL conserve l'exigence d'acyclicité du graphe des gabarits.
+L'arbre des coupures de la traduction (§{num "sec:c4-le-calcul-de-processus"}[]) est acyclique par construction.
+Pour exclure une attente circulaire à l'exécution, la simulation doit relier les attentes aux dépendances
+statiques ({num "thm:deadlock_acyclique"}[]), y compris après une jonction ou une reprise.
+
+Une extension aux topologies circulaires demanderait de préciser les réseaux admis et leur traduction.
+La fidélité visée au chapitre 6 devrait couvrir ces réseaux.
+Le chapitre 3 encode la séquence du protocole par $`\multimap`. Un ordre entre sessions demande un argument distinct.
+La localité des réceptions et les restrictions de l'échange au chapitre 3 ont chacune leurs propres obligations.
+Leur lien avec l'ordre des communications reste à établir pour les deux variantes de délégation.
+
+_Du protocole global aux rôles._ Une chorégraphie décrit les échanges du point de vue de leurs participants.
+Une orchestration confie à un coordinateur la conduite des interactions.
+Le type global prescrit les échanges admis. L'état global décrit les processus, leurs boîtes et leurs données.
+La récursion d'un protocole décrit sa suite. Le point fixe modal porte sur un ensemble d'états.
+
+La projection d'un type global donne le type local d'un rôle.
+La projection d'un programme chorégraphique produit le code des participants.
+La projection observationnelle retient les événements visibles d'une exécution.
+Ces opérations se distinguent aussi de l'extraction d'une composante d'un produit.
+Chez Cruz-Filipe et Montesi {cite "cruzFilipeCore2018"}[], le théorème 3 relie les pas d'une chorégraphie projetable
+à ceux du réseau produit. Projeter des types ne construit pas cette correspondance.
+
+Prenons la définition 4.1 de Honda, Yoshida et Carbone {cite "hondaMultiparty2008"}[] sur un type global linéaire.
+L'émetteur choisit ou envoie. Le destinataire offre les branches ou reçoit.
+Pour un rôle extérieur au choix, les projections de toutes les branches doivent coïncider.
+Cette condition permet de déterminer sa suite sans lui annoncer la branche choisie.
+Le théorème 5.12 demande en outre un programme simple et bien lié pour le progrès.
+
+_Exemple de comparaison._ Ajoutons un journal au protocole {num "lst:protocole-oauth"}[] du chapitre 3.
+Le client transmet les justificatifs au serveur. Le serveur annonce au client le succès ou le refus.
+En cas de succès, il lui envoie le jeton. Dans les deux branches, il envoie ensuite un avis au journal.
+Chaque transmission utilise un canal distinct, avec le même canal d'avis dans les deux branches.
+
+Le client retrouve son envoi puis son offre, avec une réception du jeton limitée au succès.
+Le serveur reçoit puis choisit, envoie éventuellement le jeton et termine par l'avis.
+Le journal reçoit un unique avis de même type dans les deux cas.
+Supprimer l'avis de refus oppose une réception à une fin. La projection du journal devient indéfinie.
+Ces projections ne certifient ni le graphe des gabarits ni la persistance du journal.
+Même après l'envoi du jeton, l'avis peut être lu avant que le client reçoive le jeton.
+
+_Reprise._ Après le dépôt de l'avis, remplaçons le journal par une instance dont la boîte est vide.
+L'ancienne instance conserve le message. La nouvelle attend un avis que le serveur a déjà envoyé.
+Achever la lecture avant le remplacement demande que l'ancienne instance puisse encore avancer.
+Transférer le message et l'état de réception exige de conserver leur accord et d'écarter une seconde livraison.
+Barwell et ses coauteurs {cite "barwellCrashStop2025"}[] traitent les arrêts définitifs avec des branches de panne.
+Remplacer une instance en cours de session et rétablir son journal pose une obligation supplémentaire.
+
+L'avis de cet exemple ne contient aucune extrémité.
+Exclure la délégation demande de vérifier aussi les composantes d'une charge imbriquée.
+Sous transfert contrôlé, le droit passe de l'émetteur au message puis au destinataire.
+Restaurer séparément l'état antérieur de l'émetteur après acceptation réintroduirait un second droit.
+La localité et le traitement de l'annulation restent à justifier dans chaque variante.
 
 Deux propriétés de progrès expliquent pourquoi la vivacité intervient dans cette architecture. En couche 2, la
 productivité coinductive exige qu'un acteur ou un flux bien typé produise chaque observation en temps fini, sans exiger
@@ -351,10 +389,17 @@ notamment la garde productive.
 messages deviennent observables. Le cas d'une file interrogée sous modèle mémoire faible donne une raison concrète
 d'invoquer l'équité mémoire : sans propagation équitable des écritures, un consommateur peut continuer à sonder sans
 observer la publication d'un producteur {cite "lahavMakingWeakMemory2021"}[]. L'absence de blocage est une autre
-propriété, établie seulement sous la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
+propriété, qui requiert la simulation du graphe d'attente ({num "thm:deadlock_acyclique"}[]) ; elle n'implique
 ni le progrès global ni la terminaison équitable {cite "jacobsSelfDualDistillationSession2022"}[] {cite "PADOVANI"}[].
-Ces dernières propriétés dépendent aussi du profil d'ordonnancement et des hypothèses de communication ; elles ne sont
-pas déduites du seul typage.
+La dualité associe deux actions complémentaires du protocole. Elle ne les planifie pas.
+Le progrès local ({num "thm:progres"}[]) concerne un calcul clos sous ses hypothèses de disponibilité.
+Le progrès global exige un pas depuis tout état accessible non final du profil fermé.
+Ici, l'absence de blocage mutuel vise les groupes en attente réciproque.
+Une session dont la requête reste sans réponse peut subir une famine pendant que le groupe avance.
+Inversement, servir chaque requête d'un flux infini laisse le service actif.
+La terminaison équitable exige que toute exécution maximale admise par l'hypothèse d'équité se termine.
+Sa portée demande de préciser la fin attendue et les chemins exclus, puis de justifier ces exclusions.
+Elle ne constitue pas le contrat de productivité d'un acteur persistant.
 
 Le modèle abstrait ne fixe pas le mécanisme d'isolation entre acteurs. Les garanties de typage peuvent établir des
 propriétés logiques d'accès dans le modèle ; elles ne démontrent pas, à elles seules, l'absence de canaux cachés ni
@@ -372,14 +417,14 @@ ordre d'initialisation par DAG topologique
 :::statement +titled
 Ordre compatible avec les dépendances
 
-Si le graphe de dépendances $`G` des acteurs et canaux est acyclique (vérifié en Phase 1.5 (chapitre 6,
-§{num "sec:c6-le-processus-de-compilation"}[])), il existe un tri topologique $`T` dans lequel chaque dépendance précède
+Si le graphe de dépendances $`G` des acteurs et canaux est acyclique, comme l'exige l'analyse de configuration
+(§{num "sec:c6-le-processus-de-compilation"}[]), il existe un tri topologique $`T` dans lequel chaque dépendance précède
 le nœud qui en dépend. Cet ordre exclut une dépendance circulaire ; il ne garantit pas, à lui seul, que chaque
 initialiseur termine ni que l'ordonnanceur fait progresser toutes les initialisations.
 :::
 
 :::proofsketch
-La Phase 1.5 calcule le tri topologique et échoue la compilation si un cycle est détecté (`ERR-ARC-001`). Pour un graphe
+L'analyse de configuration calcule le tri et refuse les cycles (`ERR-ARC-001`). Pour un graphe
 acyclique, l'existence de cet ordre découle du théorème {num "thm:tri_topologique"}[] (chapitre 2,
 §{num "sec:c2-six-schemas-de-metatheorie"}[]). L'argument établit l'ordre des dépendances, non la terminaison des
 opérations d'initialisation ni le progrès du runtime.
@@ -456,19 +501,160 @@ l'analyse de couverture, ni la définition sémantique du motif, ni la preuve de
 
 ::::listing (label := "lst:motif-jonction")
 :::caption
-Un motif de jonction, dont la couverture des combinaisons de messages se vérifie statiquement
+Deux clauses alternatives dont la couverture reste à vérifier sur le domaine déclaré
 :::
 
 ```
 (define-join-pattern traite-resultat
   ((msg-fini id resultat) (traite-succes resultat))
-  ((msg-tic delai)        (traite-abandon id)))
+  ((msg-tic id delai)        (traite-abandon id)))
 ```
 ::::
 
-Un acteur peut exprimer l'attente simultanée d'un résultat et d'une échéance par deux clauses d'un même motif. Dans le
-profil qui adopte la couverture exhaustive, les combinaisons admissibles non couvertes sont à rejeter en compilation ;
-l'analyse exacte dépend du prédicat d'appariement qui reste à formaliser.
+_Estimer le temps du service._ Pour la demande du chapitre 6, comparons deux activités successives en PEPA
+{cite "hillstonCompositionalApproachPerformance"}[]. Le composant reprend la préparation après chaque service.
+
+$$`P=(preparer,r).Q,\qquad Q=(servir,r).P.`
+
+Depuis $`P`, on observe le premier service achevé. Les deux durées sont indépendantes et exponentielles de taux $`r`.
+Au temps $`d`, la préparation est encore en cours avec probabilité $`e^{-rd}`.
+La probabilité d'avoir quitté la préparation sans finir le service vaut
+$`\int_0^d r e^{-rt}e^{-r(d-t)}\,dt=rd e^{-rd}`.
+La somme donne le risque de dépasser $`d`. La durée moyenne vaut $`2/r`.
+Avec un taux hypothétique de un par unité de temps, la moyenne vaut deux.
+La probabilité de dépasser quatre vaut encore $`5e^{-4}`, soit environ 9,16 pour cent.
+Ce calcul sert à comparer des performances. Une garantie d'échéance exige des bornes sur les durées.
+La calibration par des mesures, les files d'attente et la concurrence pour le matériel restent à étudier.
+
+Ces deux clauses proposent des alternatives. Chacune lie son propre identifiant. Pour exiger
+simultanément le résultat et l'échéance, il faudrait une seule clause conjonctive, avec une condition
+sur les identifiants si les deux messages doivent concerner la même demande. La couverture d'un
+domaine de charges et l'unicité d'un choix dans une boîte sont des questions distinctes. Elles
+dépendent du prédicat d'appariement et de la politique de sélection.
+
+_Appariement d'une clause._ Pour chaque position $`s` de la clause, fixons un canal $`a_s` et un motif typé $`p_s`.
+Soit $`F(p,v)` la relation des substitutions admises par le filtrage de la valeur $`v` contre $`p`.
+Un choix est une injection des positions vers les identités présentes dans la boîte.
+Il respecte les canaux et les types si chaque occurrence choisie vient de $`a_s` et porte une charge $`v_s`
+du type attendu à cette position.
+Sous ces conditions, la clause accepte le choix avec la substitution $`\sigma` si et seulement si
+$`\sigma=\biguplus_s\sigma_s` pour des $`\sigma_s\in F(p_s,v_s)` et si sa garde vaut vrai sous $`\sigma`.
+Cette formulation suppose des lieurs disjoints et une garde pure totale.
+Comparer deux clés par une garde conserve cette restriction. Répéter un lieur exigerait une règle d'égalité.
+La définition est paramétrée par le filtrage. Elle ne décide pas la sélection entre les choix admis.
+
+_Prédicat d'appariement sur un fragment fermé._ La comparaison suivante est propre à K7PL.
+Une occurrence a une identité unique dans la boîte $`B`, un canal, une clé de demande et une charge typée.
+Prenons $`r=(i,R,k,b)` et $`t=(j,T,l,d)` sur les canaux résultat et échéance, avec deux charges booléennes.
+La clause $`c` attend le résultat $`b=c` et porte une garde pure totale $`g_c`.
+Pour ces formes, définissons le prédicat
+$`M_c(B,r,t)\iff r\in B\land t\in B\land i\ne j\land k=l\land b=c\land g_c(k,b,d)`.
+Toute autre forme échoue. Le succès lie le message entier à $`r`, la clé à $`k` et le retard à $`d`.
+Ces trois variables sont distinctes. Le corps reçoit cette substitution après sélection du couple.
+L'échec laisse la boîte intacte. Une absence de couple aujourd'hui peut cesser après une arrivée.
+
+Avec les deux clauses booléennes et leurs gardes toujours vraies, chaque couple de même clé a une unique clause.
+Supprimer le cas faux laisse un trou. Ajouter un cas vrai sans retard recouvre une partie du cas vrai.
+À clé égale, deux résultats vrais et une échéance donnent deux couples, même avec la partition initiale.
+Le premier couple rencontré dépend du parcours. Le minimum des paires $`(i,j)` requiert un ordre total stable.
+Cette seconde voie doit justifier le coût de sélection et la stabilité des identités après reprise.
+Aucune des deux ne garantit l'absence de famine.
+
+La réaction visée retire ensemble les deux identités choisies. Deux retraits disjoints laissent le même résidu
+dans les deux ordres, à contenu initial fixé et sans réinsertion.
+Si chacun inscrit sa clé, les journaux $`01` et $`10` restent distincts.
+Le déterminisme du journal complet exige donc davantage que le déterminisme du filtrage.
+
+_Lieu et connexion._ Un bigraphe décrit les mêmes nœuds par un graphe de lieux et un graphe de liens
+{cite "milnerBigraphicalStructure2009"}[]. Le premier donne l'imbrication, le second relie les ports.
+Plaçons un résultat et une échéance dans une même boîte, leurs ports reliés au même nom public.
+Pour comparer ces structures à la jonction de K7PL, exigeons ce lieu et ce lien dans la règle de réaction.
+Déplacer l'échéance seule conserve le lien. Changer son lien seul conserve le lieu.
+Chaque changement empêche la réaction immédiate.
+
+Leifer et Milner {cite "leiferReactiveCongruences2000"}[] dérivent les étiquettes des contextes de réaction.
+Une _somme amalgamée relative_ (RPO) factorise un carré commutatif donné.
+Vers toute autre factorisation de ce carré passe un unique médiateur qui respecte les deux côtés et la borne.
+Quand le dernier facteur est l'identité, le carré est dit _idem_ (IPO).
+Le contexte qui complète l'agent dans ce carré sert d'étiquette à la transition.
+Le théorème 1 exige les RPO de tous les carrés de réaction pour conclure à la congruence de la bisimilarité.
+
+À lieux et liens fixes, les contextes de comparaison ajoutent des occurrences par somme de multiensembles.
+Notons $`r,t` les deux offres de la première boîte et $`s,u` celles de la seconde.
+La seule règle active consomme $`r+t`. À $`r` comme à $`r+s`, il manque $`t`.
+Sous cette étiquette, le premier donne le multiensemble vide et le second donne $`s`.
+Ces résidus demandent tous deux $`r+t` et se retrouvent inchangés. Les deux états initiaux sont donc bisimilaires.
+Si une seconde règle consomme $`s+u`, seul $`r+s` peut réagir à l'apport de $`u`.
+
+La comparaison oublie les identités des occurrences et l'ordre du journal.
+Deux choix de même clé peuvent ainsi donner le même résidu abstrait et consommer des identités différentes.
+Milner {cite "milnerBigraphicalSystems2001"}[] distingue la construction concrète et le passage au quotient.
+Le contrôle sur ces multiensembles ne justifie ni ce passage pour K7PL ni une congruence pour toutes ses boîtes.
+
+_Coût de la couverture._ Ma et Maranget {cite "maAlgebraicPatternMatching2008"}[] admettent des filtrages partiels.
+Pour le fragment de comparaison de K7PL, les deux clés et les deux charges booléennes donnent huit tuples à clé égale.
+Tester les deux clauses sur chacun demande seize évaluations de clause et décide ici la partition.
+Une clause qui attend seulement un succès laisse les échecs en attente.
+Exiger la couverture sur ce domaine oblige à traiter aussi l'échec ou à justifier un domaine plus étroit.
+Consommer l'échec par défaut change le résidu. La décision pour des gardes générales reste à établir.
+
+_Coût de la recherche._ Fixons les clauses dans l'ordre vrai puis faux.
+Pour chacune, parcourons la boîte par résultat potentiel puis par échéance potentielle, sans index.
+Chaque appel au prédicat compte, même sur deux positions identiques ou des canaux incompatibles.
+Sur $`n` messages, la recherche complète fait $`2n^2` appels. Le premier succès peut arrêter le parcours.
+Prenons dans l'ordre deux résultats vrais d'identités 2 et 1 puis une échéance d'identité 3, tous de même clé.
+Le premier succès prend $`(2,3)` au troisième appel. Le minimum prend $`(1,3)` après dix-huit appels et une comparaison.
+Valider les deux présences depuis le début visite quatre positions dans le premier cas et cinq dans le second.
+Reconstruire le résidu en visite trois dans les deux cas. Ces comptes concernent un instantané immuable.
+Ils ne mesurent ni la latence native ni le coût d'un retrait atomique concurrent.
+
+_Frontière de réaction._ Reprenons ces trois messages et les deux clauses dans une machine chimique
+{cite "berryChemicalAbstractMachine1992"}[]. La solution plate admet les couples $`(2,3)` et $`(1,3)`.
+Plaçons les résultats dans une boîte et l'échéance dans une autre, sous deux membranes sans règle de passage.
+Aucun couple local ne subsiste. Parcourir les deux boîtes séparément coûte dix appels au prédicat.
+Ce compte suppose un récepteur autorisé dans chaque boîte et mesure notre parcours des deux clauses.
+
+Déplacer l'échéance vers les résultats rétablit les deux couples pour dix-huit appels.
+Déplacer le seul résultat 1 vers l'échéance donne le couple $`(1,3)` pour dix appels.
+Déplacer les deux résultats y rétablit les deux couples pour dix-huit appels, au prix de deux transferts.
+Ces variantes supposent un déplacement autorisé qui conserve chaque identité sans la copier.
+Même réunies, les trois occurrences restent inutilisables si seul le récepteur de la boîte vide peut agir.
+La représentation chimique ne décide ni de cette autorité ni du coût du transfert.
+
+_Déplier la jonction._ Reprenons les deux résultats et l'échéance, à clé et charge fixées.
+Le profil de comparaison autorise les trois dépôts dans tout ordre. Chacun consomme son propre jeton de départ.
+Une place par identité reçoit au plus un jeton. L'échéance peut participer à une seule jonction.
+La jonction $`J_i` consomme le résultat $`i` et l'échéance, puis dépose un accusé sur une place commune.
+Pour comparer les fins, ajoutons une collecte qui consomme l'accusé et le résultat restant et produit un jeton final.
+Cette collecte appartient à l'exemple. Elle ne prescrit aucune politique d'abandon des résultats.
+
+Dans le dépliage, les deux productions possibles de l'accusé ont chacune leur propre condition.
+Les deux jonctions sont en conflit car elles demandent le même jeton d'échéance.
+Chaque collecte hérite du conflit de sa jonction. Le dépôt de l'autre résultat est indépendant de cette jonction.
+Une structure d'événements conserve l'ordre causal et le conflit entre les possibilités
+{cite "nielsenPetriNets1981"}[]. Une configuration finie réunit des événements sans conflit avec tout leur passé.
+Son ordre partiel étiqueté, à isomorphisme près, donne un _pomset_. Il décrit une histoire parmi ces possibilités.
+La coupe garde les conditions encore disponibles. Leur projection sur les places restitue un marquage
+{cite "esparzaImprovement1996"}[].
+
+Le profil donne treize marquages et quatorze configurations. Les deux fins ont le même jeton final.
+Le passé de $`J_1` contient le premier résultat et celui de $`J_2` le second.
+Ces histoires se distinguent tant que les étiquettes conservent les identités des résultats.
+Les oublier rend les deux ordres finaux isomorphes. Le marquage final seul ne détermine donc pas le journal.
+
+Pour $`n` résultats, la collecte attend les $`n-1` autres résultats.
+Avant la jonction, les dépôts indépendants donnent $`2^{n+1}` configurations.
+Après la jonction et avant la collecte, chaque gagnant laisse $`2^{n-1}` sous-ensembles de dépôts restants.
+La collecte ajoute $`n` configurations pour un seul marquage supplémentaire.
+Le dépliage décrit ces possibilités avec $`3n+1` événements. Les entrées des collectes occupent un espace quadratique.
+L'énumération des configurations reste exponentielle. Le contrôle exhaustif du profil va de deux à six résultats.
+Dans ce réseau ordinaire, les places sont fixées à l'avance. Aucun lieur ne crée de nom frais.
+
+_Séparer les réceptions._ Prenons deux résultats de clés 0 puis 1 et une échéance de clé 1.
+Une jonction sur les seuls noms offre deux couples. La garde d'égalité des clés conserve uniquement le second.
+Deux réceptions sélectives successives, au sens de `receive` {cite "erlangExpressions"}[], changent la transition.
+La première prend le premier résultat. La seconde attend une échéance de clé 0.
+Sans nouvelle arrivée, elle reste bloquée alors que la paire de clé 1 est disponible.
 
 Une réalisation qui utilise une file en mémoire partagée doit respecter le modèle mémoire choisi. Les tailles des lignes
 de cache et les mesures prises pour limiter le faux partage dépendent de la cible ; séparer les curseurs de production
@@ -515,7 +701,7 @@ preuve de raffinement.
 :::
 
 :::note
-_Obligation ouverte._ Formaliser le prédicat d'appariement (types, motifs, charges et gardes), la sélection des messages
+_Obligation ouverte._ Étendre le prédicat aux types, motifs, charges et gardes du langage, puis formaliser la sélection
 et la transition qui les consomme ensemble sans double consommation. La propriété sémantique ne démontre ni l'atomicité
 d'une réalisation ni son absence de verrou.
 :::
@@ -533,22 +719,24 @@ fini est le service répliqué $`n` fois sur un canal de la boîte ; la traducti
 grade $`\omega`. La reprise formelle de leurs énoncés sur cette définition unique reste à faire : c'est une réécriture,
 non une découverte.
 
-La structure physique de cette boîte tient en une phrase : _un anneau SPSC par couple (émetteur, boîte), et une file de
-jonction par acteur_. La capacité d'écriture d'un canal est linéaire, de sorte qu'un anneau n'a qu'un producteur, et la
-boîte n'a qu'un consommateur, l'acteur qui la détient ; l'indexation de $`\mathsf{Mailbox}` par canal est cette même
-partition. Aucune des deux extrémités n'a besoin de comparer-et-échanger, et les deux barrières de ce chapitre
-(libération à la publication, acquisition à la consommation) suffisent. La file de jonction est l'état que l'acteur
-tient pour ses motifs en attente, au sens du calcul de jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[] : pour
-chaque motif, l'ensemble des anneaux non vides dont il a besoin, lisible par masquage binaire. L'appariement atomique
-n'est alors pas un protocole entre pairs : l'acteur étant l'unique consommateur de ses anneaux, consommer deux messages
-revient à avancer deux curseurs de consommation que lui seul écrit, et les producteurs, qui ne lisent ce curseur que
-pour savoir s'il reste de la place, tolèrent de le voir en retard. Quand plusieurs anneaux portent un message qui
-convient au motif, l'acteur les examine dans l'ordre fixe des identifiants d'émetteur : le choix est une fonction de
-l'état de la boîte, que le journal restitue, et non une source de non-déterminisme de plus. Deux coûts se nomment. Une
-file à plusieurs producteurs simplifierait la topologie, mais au prix d'un comparer-et-échanger que P3 refuse ; et le
-nombre d'anneaux croît avec celui des émetteurs. Cette borne mémoire est connue à la compilation : le graphe de câblage
-est donné en entier, et chaque anneau a une capacité qui est un grade ; une boîte créée à l'exécution par {sc}[New]
-porte le sien.
+La bibliothèque d'anneaux de DPDK {cite "DPDK-RING"}[] décrit une file de capacité fixe en ordre d'arrivée.
+Elle distingue les modes à un ou plusieurs producteurs et consommateurs.
+Un retrait groupé dans une file ne garantit pas une jonction atomique entre plusieurs files.
+
+Le profil natif privilégie un anneau SPSC par couple (émetteur, boîte) et une file de jonction par acteur.
+L'unicité du producteur et du consommateur par anneau vise à éviter la concurrence sur chaque curseur.
+L'objectif est un retrait sans verrou ni comparaison et échange sur les extrémités.
+La publication et l'acquisition doivent rendre les charges visibles avant leur consommation.
+La justification dépend du modèle mémoire matériel et du protocole de réemploi des cases.
+Pour chaque motif de
+jonction {cite "fournetReflexiveCHAMJoincalculus1996"}[], un masque peut indiquer les anneaux non vides.
+Il ne vérifie ni les charges ni la disponibilité de plusieurs occurrences distinctes exigées dans un
+même anneau. L'ordre des identifiants d'émetteur offre une priorité entre anneaux pour une position.
+La sélection d'un tuple complet, le point de prise d'effet du retrait groupé et la visibilité
+des mises à jour des curseurs restent à justifier. Le nombre d'anneaux croît avec le nombre d'émetteurs.
+Pour un câblage statique, le nombre d'anneaux et leurs capacités déterminent la place réservée aux messages.
+La borne totale doit aussi inclure les métadonnées et les boîtes vivantes créées par {sc}[New].
+Le coût de sélection doit distinguer l'inspection des anneaux, le filtrage des charges et le retrait groupé.
 
 L'énoncé est _local_ : il porte sur une jonction prise isolément. L'atomicité locale est esquissée ; la localité ne
 l'est pas, et les deux mots ne disent pas la même chose. La propriété dont l'architecture a besoin est distincte et ne
@@ -709,8 +897,41 @@ La terminaison, ensuite : sur un calcul randomisé, un type utile atteste une pr
 valeur, éventuellement strictement inférieure à $`1` {cite "antonelliCurryHowardMeet2022"}[]. La journalisation de P4
 rend le rejeu déterministe ; elle ne fournit aucun raisonnement sur la distribution.
 
-Ces deux notions sont déclarées hors périmètre, au même titre que l'extension Datalog envisagée au chapitre 4. Hors
-périmètre, et non hors d'atteinte : les cônes mesurables modélisent la logique linéaire intuitionniste, et la théorie de
+Ces deux notions restent hors du périmètre probabiliste étudié ici.
+
+_Élection et choix de l'ordonnanceur._ Les propriétés de sûreté de K7PL restent exigées pour chaque exécution.
+Un événement de probabilité nulle peut encore contenir une exécution. L'élection fournit un contraste de vivacité.
+Chez Herescu et Palamidessi {cite "herescuProbabilistic2001"}[], l'ordonnanceur choisit un groupe de transitions
+d'après le passé de l'exécution. Le tirage interne choisit une transition selon la distribution du groupe.
+L'ordonnanceur connaît les résultats passés. Il ne dispose pas du résultat du prochain tirage.
+
+Dans le réseau symétrique à deux processus du rapport, chaque canal privé porte une offre.
+Chaque processus tire à parts égales le premier canal avant d'en connaître la disponibilité.
+Après une première prise, le groupe mixte permet la seconde avec probabilité $`1-\varepsilon`.
+Le repli restitue la première offre et recommence, avec $`0<\varepsilon<1`.
+Avec deux prises, le gagnant annonce son identité et notifie l'autre processus sur le premier canal choisi.
+
+_Lecture à vérifier._ La proposition 3 du rapport borne la probabilité d'au moins $`n` tirages initiaux
+par $`((1+\varepsilon)/2)^{n-2}` pour $`n\geq 2`, sous tout ordonnanceur.
+Cette borne tend vers zéro. Son application demande de justifier les groupes admis à la seconde prise.
+Dans l'exemple 2 du rapport, la composition parallèle puis la restriction peuvent laisser le seul repli.
+La normalisation lui attribue alors la probabilité un, même en présence d'une offre pour le groupe mixte.
+
+Dans notre modèle fini, autoriser ce groupe isolé permet un cycle depuis l'état initial.
+L'ordonnanceur active un processus, le laisse tirer puis prendre la première offre et impose le repli isolé.
+Chaque branche revient au départ. Répéter cette politique empêche toute élection avec probabilité un.
+Cette lecture des règles et son raccord au protocole complet restent à confronter au résultat publié.
+
+_Contrats en comparaison._ Imposons le groupe mixte à la seconde prise quand l'autre offre est disponible.
+Le contrôle qualitatif de l'accessibilité minimale {cite "parkerReachability2011"}[] donne alors un gagnant
+presque sûrement dans le modèle fini. L'accord demande aussi que les deux annonces deviennent disponibles.
+Si le gagnant prend les deux offres avant le tirage de son pair, celui-ci peut choisir le canal sans avis.
+Notifier sur les deux canaux rend les deux annonces accessibles presque sûrement, mais laisse un avis sans lecteur.
+La variante exige donc de justifier la consommation ou la restitution du résidu.
+La cible sous tout ordonnanceur reste ouverte. Ni la priorité de communication ni la double notification
+ne font partie des règles de K7PL. Le rejeu d'un tirage enregistré ne donne aucune de ces garanties.
+
+Les cônes mesurables modélisent la logique linéaire intuitionniste. La théorie de
 l'intégration qui leur manquait (l'ingrédient qui interprète les primitives d'échantillonnage, pour l'appel par valeur
 comme pour l'appel par poussée de valeur) a été développée {cite "ehrhardIntegrationCones2025"}[]. K7PL ayant retenu le
 CBPV (§{num "sec:c1-axiomatique-germinale"}[]), c'est son propre régime d'évaluation qui rend cette extension

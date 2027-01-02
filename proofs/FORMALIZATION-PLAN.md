@@ -30,22 +30,41 @@ La classification distingue :
 | Mémoire | `Memory/CapabilityOwnership` | Préservation de l'unicité après allocation, exclusion de deux écrivains dans un état parallèle globalement unique, bornes de comptage | Modèle abstrait de comptage ; pas de simulation des règles K |
 | Mémoire | `Memory/EntityRef` | Invalidation après incrément de génération | Génération `Nat` non bornée ; pas de concurrence |
 | Métathéorie | `Metatheory/MultiStep` | Fermeture réflexive-transitive et préservation d'invariant | Pas de propriété temporelle ni de simulation |
+| Métathéorie | `Metatheory/ForkTrace`, `ForkLinearization`, `ForkPrefix` | Frontière maximale, extensions linéaires et préfixes | Une fourche finie, branches séquentielles indépendantes |
+| Métathéorie | `Metatheory/Interleaving` | Projection et construction de chemins finis à positions fixes | Branches indépendantes, sans rendez-vous |
+| Mémoire | `Memory/SnapshotJoin` | Fusion extensionnelle, stabilité par permutation, écritures de même valeur et correspondance des chemins avec jointure | Séparation dérivée sous droits initiaux exclusifs et discipline locale, sans typage ni trace causale de C4 |
+| Mémoire | `Memory/SnapshotWitness` | Transfert de droit après écriture avec chevauchement des supports | Un chemin sur deux branches et une cellule |
+| Structures | `Structural/ArenaPartition` | Couverture et séparation des feuilles après découpes successives | Une seule racine déjà attribuée |
+| Mémoire | `Memory/PartitionedFork`, `Memory/PartitionedForkExamples` | De la somme bornée des usages à la fusion des écritures, avec témoins de limites | Autorisation unitaire, index de feuille unique, journal local sans acquisition |
 
 ## Composition du périmètre d'assurance
 
-Le contrat d'axiomes suit 30 déclarations. Leur présence dans ce périmètre ne
-signifie pas que les 30 preuves sont nouvelles dans cette tranche :
+À la révision `b7fba5ac`, le [contrat](axiom-audit-contract.json) contient 494 déclarations,
+dont 479 de domaine recensées par [le contrôleur](../tools/ci-controller/src/build_proofs.ts).
+Le [rejeu local](../wiki/calculi-specification-evidence.md#local-checks-at-e2c9401b) en couvre 410.
+Les [obligations de transfert](https://github.com/AntheaLiles/k7pl/pull/357) restent à établir.
+
+Le tableau ci-dessous décrit la révision historique `915c6d6c`, avec 92 déclarations de domaine
+sur 107 au total. Les quatorze modules alors ajoutés apportaient soixante-deux résultats.
 
 | Nature | Déclarations exposées | Nombre | Portée |
 |---|---|---:|---|
 | Réutilisation / ré-exposition | 5 morphismes de modes, 4 résultats budgétaires, 2 résultats de propriété des capacités, 1 lemme de séparation des plages | 12 | Théorèmes déjà établis dans les modules canoniques de l'implémentation, désormais audités dans le paquet de preuves |
 | Correspondance définitionnelle | Conversions des grades, projection d'usage et commutation du scaling | 4 | Garde-fous de cohérence entre deux représentations champ-à-champ identiques ; les preuves sont définitionnelles (`rfl`) |
 | Contenu de preuve nouveau | 6 relations d'intervalles, 2 lois de disjonction, 2 bornes de comptage, 2 bornes budgétaires, 1 invalidation par génération, 1 préservation multi-pas | 14 | Résultats nouvellement formalisés dans ce paquet, dans les modèles et limites décrits ci-dessous |
+| Fourche et jointure | 3 résultats sur les chemins, 5 sur les instantanés, 2 sur les droits et 1 contre-exemple | 11 | Modèle indépendant paramétré par une relation locale |
+| Découpe et autorisation | 3 résultats sur les plages, 6 sur les usages et les écritures, 2 témoins | 11 | Arène abstraite et projection des usages de C3 |
+| Traces causales | 5 résultats sur l’ordre et la frontière, 4 sur les extensions linéaires, 3 sur les préfixes | 12 | Identités locales à une fourche sans communication |
+| Historique causal | `Metatheory/CausalHistory` | 10 | Journal conservé, prédécesseurs explicites |
+| Jonctions et sortes | `Metatheory/ProcessBoundaries` | 4 | Deux contre-exemples et deux propriétés locales |
+| Substitution | `Grades/ValueSubstitution` | 5 | Valeurs sans lieur de C3 et cas conditionnel de retour |
+| Accessibilité | `Metatheory/CallGraph` | 5 | Relations booléennes finies, règle positive linéaire |
+| Modalités | `Metatheory/FiniteModal` | 4 | Chemins finis, état terminal explicite |
 
-Le total `12 + 4 + 14 = 30` décrit le périmètre d'audit, pas un décompte
+Le total `12 + 4 + 14 + 11 + 11 + 12 + 10 + 4 + 5 + 5 + 4 = 92` décrit ce périmètre historique, pas un décompte
 de théorèmes de sûreté K7PL établis. Les ré-expositions augmentent la
 traçabilité de l'assurance ; les quatre résultats définitionnels ne sont pas
-des preuves de raffinement ; les quatorze autres restent limités à leurs
+des preuves de raffinement ; les soixante-seize autres restent limités à leurs
 modèles et hypothèses explicites.
 
 ## Dépendances théoriques
@@ -124,6 +143,12 @@ relation à petits pas. Le théorème de préservation transfère tout invariant
 préservé par un pas à toute trace finie. Il s'agit d'un principe de preuve,
 pas d'un théorème de terminaison ou de progression.
 
+La trace d’une fourche conserve sa frontière initiale si toutes les branches
+sont silencieuses. Sinon, sa frontière contient le dernier événement de
+chaque branche émettrice. Les [preuves sur les traces](../wiki/calculi-l1-1-transition-system.md#59-causality-and-linear-extensions-of-a-single-fork)
+établissent cette propriété pour tout préfixe avant et après une émission.
+Le lien avec les pas de l’interpréteur reste à démontrer.
+
 ## Dépendances de compilation et invalidation de l'assurance
 
 Les modules de domaine dépendent des définitions de `src/K7pl/` et du noyau
@@ -158,24 +183,24 @@ dépendance du modèle Lean.
 La prochaine tranche CI devrait fournir deux niveaux d'assurance distincts :
 
 1. **Contrôle de domaine autonome :** compiler `K7PLProofs` seul, extraire les
-   30 déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
+   déclarations de `DOMAIN_THEOREMS`, puis auditer leurs ensembles
    `#print axioms` en matching exact. La sélection doit être dérivée du
    contrat maître `axiom-audit-contract.json` et échouer si un nom manque ou
    apparaît en double ; elle ne doit ni dupliquer la politique d'axiomes ni
    l'assouplir. L'évidence publiée doit porter explicitement le scope
    « domaine » et ne pas être présentée comme l'audit complet du paquet.
 2. **Contrôle d'intégration complet :** conserver le pipeline K → KLean,
-   compiler les trois bibliothèques, puis exécuter l'audit exact des 45
+   compiler les trois bibliothèques, puis exécuter l'audit exact de toutes les
    déclarations et le packaging de la formal-chain/Blueprint. C'est ce niveau
    qui autorise une affirmation globale sur le paquet de preuves historiques
    et de domaine.
 
 Critères d'acceptation : une panne injectée dans l'export KLean ne doit pas
-empêcher le build et l'audit autonome des 30 théorèmes de domaine ; une
+empêcher le build et l'audit autonome de toutes les déclarations de domaine ; une
 déclaration absente, un axiome supplémentaire ou `sorryAx` doit faire
 échouer ce contrôle ; le rapport partiel ne doit jamais satisfaire le contrat
-global de 45 déclarations ; le contrôle d'intégration doit toujours exiger
-les trois bibliothèques et les 45 ensembles exacts. La séparation des jobs
+global ; le contrôle d'intégration doit toujours exiger
+les trois bibliothèques et tous les ensembles exacts du contrat. La séparation des jobs
 n'établit aucune propriété K7PL supplémentaire : elle améliore l'observabilité
 et l'isolation des défaillances de l'assurance.
 

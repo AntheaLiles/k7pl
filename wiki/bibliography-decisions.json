@@ -1,6 +1,8 @@
 {
   "_schema": "Cles maintenues en bibliographie alors qu'elles ne sont pas citees au corps. Toute entree ici est une DECISION, datee et motivee. Le controle de passe signale ces cles sans echouer ; il echoue en revanche sur toute cle non citee qui ne figure pas dans cette liste. C'est la difference entre une decision et un silence, et c'est ce qui manquait quand la reference ATKEY-PTIME a traverse vingt-cinq versions sans emploi.",
-  "maintenues_sans_citation": {
+  "maintenues_sans_citation": {},
+  "_historique": "Décisions antérieures à la réconciliation des citations de la PR 352. Les motifs et les dates restent intacts. Une notice citée ou extérieure au catalogue ne requiert aucune dérogation active.",
+  "historique_maintenues_sans_citation": {
     "DATAFUN": {
       "depuis": "2026-08-04",
       "motif": "Doublon Zotero : meme oeuvre que DATAFUN, sous un second DOI. Les deux entrees coexistent depuis la synchronisation. A FUSIONNER DANS ZOTERO, en gardant celle dont le DOI est celui de l'editeur.",
@@ -415,11 +417,6 @@
       "depuis": "2026-08-10",
       "motif": "T-68 : lue le 10 aout (ref/Q3 p.1196). PART II — reseaux de preuve et ludique ; les regles d'introduction et d'elimination sont dans le part I, ABSENT du fonds. Retenue pour deux points : MLL ne porte que tenseur et par, ce qui situe K7PL dans MALL/ILL ; et un reseau de preuve abstrait de l'ordre non pertinent d'application des regles, a verser a R-2. Non citee : rien n'entre encore au manuscrit.",
       "revoir_a": "quand le part I sera source, ou a la redaction des regles (R-3)"
-    },
-    "wadlerPropositionsSessions2012": {
-      "depuis": "2026-08-10",
-      "motif": "T-68 : identifiee comme la source FONDATRICE de R-18 (propositions comme sessions) et ABSENTE du corpus fusionne — elle n'y figure que dans des bibliographies. A SOURCER EXTERNELLEMENT, en tete de la liste des recherches complementaires.",
-      "revoir_a": "des que la source est obtenue — recherche complementaire n°1"
     },
     "cervesatoLogicalMeetingPoint2004": {
       "depuis": "2026-08-10",

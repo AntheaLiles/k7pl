@@ -171,14 +171,16 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   mais la même ressource à un grade admettant la contraction, et son image dans le métalangage est le service répliqué
   $`!x(y).P` : celui-là même par lequel une capacité de lecture se traduit. Le partage d'un canal et le partage d'une
   région relèvent donc du même geste, ce que le chapitre 3 obtient pour la mémoire par l'image cartésienne de la région.
-  Il n'y avait pas deux questions, il y en avait une, posée deux fois. Un motif de jonction
-  $`x(u) \mid y(v) \triangleright P` n'est ainsi rien d'autre qu'un produit tensoriel $`x \otimes y` consommé atomiquement
-  dans $`\Delta` (c'est-à-dire, dans le vocabulaire de la concurrence vraie dont procède cette lecture
-  {cite "prattTransitionCancellationConcurrency2003"}[], une transition de réseau de Petri, dont plusieurs places d'entrée
-  sont consommées d'un seul tenant). Le rapprochement n'est pas ornemental : c'est dans ce cadre, étendu aux réseaux
-  colorés, qu'un langage concurrent d'ordre supérieur à état partagé reçoit une interprétation compositionnelle adéquate
-  {cite "castellanGeometryCausalityMultitoken2023"}[]. Sa réalisation par anneaux verrou-libres fait l'objet du chapitre
-  4, Théorie des automates (§{num "sec:c4-echelle-du-systeme"}[]).
+  Un motif de jonction $`x(u) \mid y(v) \triangleright P` requiert deux occurrences disponibles ensemble.
+  La cible de typage représente leur consommation atomique par le produit tensoriel $`x \otimes y` dans $`\Delta`.
+  Un marquage de réseau de Petri compte des jetons par place. Un tir retire ensemble les jetons requis
+  et dépose ceux de la sortie {cite "nielsenPetriNets1981"}[]. Les places subsistent.
+  Compter les messages par canal oublie leurs identités. Le tenseur seul ne décide ni de la sélection ni du tir.
+  Établir la correspondance demande de préserver le retrait, les liaisons et les dépendances causales.
+  Cette lecture rejoint l'étude de la concurrence vraie {cite "prattTransitionCancellationConcurrency2003"}[].
+  Sur des réseaux colorés, un langage concurrent d'ordre supérieur à état partagé reçoit une interprétation
+  compositionnelle adéquate {cite "castellanGeometryCausalityMultitoken2023"}[].
+  Le chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) examine le cas de K7PL et la cible par anneaux sans verrou.
 
 : $`\mathcal{G}`
 
@@ -262,45 +264,63 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
 
 : $`\mathcal{E}`
 
-  _les effets algébriques_ : Chaque opération observable est une algèbre initiale, chaque
-  gestionnaire (_handler_) un morphisme d'algèbres (chapitre 2,
-  §{num "sec:c2-algebres-coalgebres-et-points"}[]). Les effets de K7PL ne forment pas un simple
-  ensemble. L'ordre dans lequel ils surviennent porte de l'information, ce qu'un demi-treillis (la
-  structure des systèmes d'effets commutatifs) ne saurait retenir. $`\mathcal{E}` est donc muni
-  d'une _quantale d'effets_ {cite "gordonPolymorphicIterableSequential2021"}[]. Un monoïde ordonné
-  complet dont le produit, non commutatif, dénote le séquencement, et dont l'unité est l'absence
-  d'effet. Son ordre est celui du treillis de précision du chapitre 2
-  (§{num "sec:c2-adjonctions-et-enrichissement"}[]), de sorte que la structure exploite l'appareil
-  existant au lieu de s'y ajouter.
+  _Les effets._ Une opération donne un nœud du calcul.
+  Pour la syntaxe libre finie, l'algèbre initiale porte les arbres entiers.
+  Le gestionnaire fournit une interprétation, le traitement induit le morphisme
+  (§{num "sec:c2-algebres-coalgebres-et-points"}[]).
 
-  Les opérations que cette quantale ordonne ne sont pas des opérations algébriques ordinaires. Les
-  traits qui dépendent d'une portée délimitée ou d'une ressource allouée dynamiquement (ce que fait
-  constamment la couche 2, avec ses blocs et son `StreamContext`) sortent du cadre des effets
-  algébriques et relèvent des _effets à portée_, dont la théorie s'obtient par traduction dans des
-  théories algébriques paramétrées {cite "matacheScopedEffectsScoped2025"}[]. L'itération induite
-  s'applique donc à des blocs et non à des occurrences isolées. Cette sortie du cadre algébrique a
-  un prix : ce qui se perd est la _modularité_ elle-même, sur les programmes comme sur les preuves,
-  un raffinement d'implantation cessant d'être transparent. Le remède connu est la surcharge
-  syntaxique, donc un dispositif de résolution de nom : prix à examiner avant d'être payé, pour un
-  langage qui compte déjà dix espaces de noms {cite "vanderrestHeftyAlgebrasModular2025"}[]. Et la
-  portée doit être _réifiée_ : les théories algébriques paramétrées l'encodent comme une ressource
-  munie d'opérations d'ouverture et de fermeture {cite "lindleyScopedEffectsParameterized2024"}[],
-  la sédimentation ne faisant que dire où cette ressource vit.
+  K7PL veut distinguer deux journaux qui diffèrent par l'ordre des événements.
+  Une _quantale d'effets_ au sens de Gordon admet des jointures et des produits partiels
+  {cite "gordonPolymorphicIterableSequential2021"}[].
+  K7PL vise une structure complète pour les suprema employés dans l'itération infinie.
+  Cette exigence supplémentaire demande une construction sur les effets retenus.
+  L'absence d'effet donne l'unité du séquencement. Sa position dans l'ordre reste à justifier.
 
-  Les continuations _multiples_ sont exclues, et rien ne le disait jusqu'ici : le mot _continuation_
-  ne paraît nulle part aux trois premiers chapitres. Le motif attendu (le coût de copier des
-  segments de pile) n'est pas le bon, et la littérature l'écarte explicitement. La raison est
-  qu'une continuation invoquée plus d'une fois brise des lois fondamentales du raisonnement : un
-  bloc de code peut alors être entré une fois et quitté deux fois, et la règle de cadre n'y survit
-  pas {cite "devilhenaSeparationLogicEffect2021"}[].
+  Une opération à portée sépare le calcul délimité de sa suite.
+  Les théories algébriques paramétrées représentent les portées par des ressources
+  {cite "lindleyScopedEffectsParameterized2024"}[], {cite "matacheScopedEffectsScoped2025"}[].
+  Une élaboration directe peut lier le client à l'implantation de l'opération.
+  Les _hefty algebras_ séparent la signature d'ordre supérieur des clauses de son élaboration
+  {cite "vanderrestHeftyAlgebrasModular2025"}[].
+  Leur transfert à la couche 2 exige de suivre la portée des captures et le coût de chaque clause.
+  La résolution des noms ne fournit pas cette interface.
 
-  La même contrainte se lit du côté de la propriété. Le corps d'un gestionnaire pouvant être appelé
-  plusieurs fois, il ne peut déplacer aucune valeur de son environnement, sans quoi un programme
-  emploierait deux fois la même valeur déplacée {cite "jakefecherAlgebraicEffectsOwnership2024"}[]. Cette
-  seconde formulation vient d'un billet de conception et non d'un travail évalué : elle vaut pour la
-  mise en forme du problème, non comme autorité. Les deux disent que la question des continuations
-  et celle de la mutation n'en font qu'une. Ce qui est perdu n'est pas de l'expressivité gratuite :
-  c'est le prix d'un raisonnement qui tient.
+  _Capturer et reprendre._ Le μ de Parigot lie un nom de continuation {cite "parigotLambdaMuCalculus1992"}[].
+  Dans le calcul $`\bar\lambda\mu\tilde\mu`, une commande confronte un terme à un contexte.
+  Les deux orientations de la paire critique entre $`\mu` et $`\tilde\mu` distinguent appel par nom et par valeur
+  {cite "curienDualityComputation2000"}[].
+  Cette priorité de réduction laisse ouverte la question du nombre de reprises.
+
+  Avec _shift_ et _reset_, la capture s'arrête au délimiteur le plus proche {cite "danvyAbstractingControl1990"}[].
+  Reprendre le contexte capturé rétablit une délimitation {cite "biernackaOperationalFoundation2005"}[].
+  Dans $`\mathrm{reset}(1+\mathrm{shift}\ k.\,(k\,2+k\,3))`, les deux appels donnent trois et quatre.
+  Le contexte extérieur à _reset_ reçoit sept une seule fois.
+  Ces présentations classiques ne portent pas de compteur résiduel par capture.
+
+  K7PL exclut les reprises multiples d'une même continuation.
+  Deux exécutions du bloc de {sc}[Sc] peuvent en revanche créer deux captures distinctes.
+  Chaque exécution demande alors de justifier la provenance des ressources qu'elle consomme.
+  Partager une cellule initialement nulle entre deux reprises qui l'incrémentent donne un puis deux.
+  Recréer la cellule à chaque exécution donne deux fois un.
+
+  Le premier cas met en défaut la conservation sans condition d'une assertion exclusive sur la cellule
+  {cite "devilhenaSeparationLogicEffect2021"}[].
+  Une restriction aux assertions persistantes demanderait de délimiter le fragment où la copie est valide.
+  La linéarité du contrôle relie les usages de la continuation à ceux des ressources capturées
+  {cite "tangSoundlyHandlingLinearity2024"}[].
+  Le billet de conception {cite "jakefecherAlgebraicEffectsOwnership2024"}[] illustre le risque de double déplacement.
+
+  _Comparaison propre à K7PL._ Soit $`q` le nombre de reprises encore disponibles pour une capture.
+  Une demande à zéro échoue. Chaque reprise décrémente $`q` avant de rendre le contrôle au calcul.
+  Une borne autorise une sortie avec un reste positif. Un compte exact impose un reste nul.
+  Au grade deux, les deux lectures admettent les deux appels de l'exemple sur les entiers.
+  Seule la borne autorise de s'arrêter après le premier. Au grade un, le second échoue dans les deux lectures.
+
+  Ce gestionnaire expérimental dépasse la frontière retenue dès qu'il reprend deux fois la même capture.
+  En couche 1, abandonner la suite exige de rendre compte de toute ressource linéaire en suspens.
+  En couche 2, une capture affine tolère zéro ou une reprise. La productivité reste à établir séparément.
+  La couche 3 reste pure et terminante. Le typage de la capture et la préservation du compte restent à établir.
+  Le compteur local ne détermine ni le coût de la reprise ni la fidélité du journal après une panne.
 
   Reste à dire comment cette algèbre communique avec celle du contexte. La structure qui en décide
   est une _loi distributive graduée_ {cite "gaboardiCombiningEffectsCoeffects2016"}[],
@@ -314,8 +334,7 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   gouverne ce passage est connue et caractérisée : la fonction de transition d'un automate valué
   s'étend aux mots si et seulement si la multiplication distribue sur les bornes supérieures
   _finies_, c'est-à-dire si la structure est un monoïde ordonné par treillis {cite "liFuzzyFiniteAutomata2005"}[].
-  La quantale a donc plus qu'il n'en faut pour ce que les règles en font, et savoir laquelle de ses
-  propriétés porte l'extension est ce qui permettra, le moment venu, de ne mécaniser que celle-là.
+  Le cas fini ne justifie donc pas le passage au supremum de toutes les puissances.
 
 : $`\varphi`
 
@@ -330,11 +349,11 @@ croire qu'une équivalence de types autorise un changement de disposition, ce qu
   Le multiplicateur demande d'être nommé pour ce qu'il est, car deux grandeurs se confondaient ici
   et ne sont pas la même. Le _grade d'usage_ $`u` d'une liaison dit combien de fois une ressource
   est employée ; la _multiplicité d'exécution_ $`n` d'un calcul dit combien de fois ce calcul est
-  lancé. La signature de $`\varphi` en découle : le grade $`r` ne détermine pas la multiplicité d'exécution, qui est fournie par le combinateur de contrôle de la règle en jeu (séquencement, parcours de vecteur, opération à portée), de sorte que $`\varphi` est une fonction _indexée_ par ce combinateur, $`\varphi_n : \mathcal{E} \to \mathcal{E}`, et non une fonction de $`\mathcal{R} \times \mathcal{E}` seule. La seconde entraîne la première (un bloc exécuté $`n` fois emploie $`n` fois chacune de
-  ses ressources) mais la réciproque est fausse, et c'est la seconde qui gouverne l'itération de
-  l'effet. La distinction paraît fine et elle décide de ce qu'un gestionnaire peut faire
-  (§{num "sec:g-regles"}[]) : ce qui borne une réexécution n'est pas la
-  discipline de ressource de la couche, mais le budget, qui la tarife. La composante de niveau agit
+  lancé. Le combinateur de contrôle détermine $`n`.
+  Une répétition effective multiplie les demandes de chaque exécution identique.
+  Un coût admissible ne donne aucun droit de recopier une capture linéaire.
+  Une nouvelle exécution peut recevoir une ressource fraîche, à charge de justifier son origine.
+  La composante de niveau agit
   d'une autre manière : elle n'itère pas l'effet, elle l'_étiquette_. Un calcul de niveau $`\ell`
   produit un effet observable au niveau $`\ell`, ce qui est le versant d'intégrité de la dualité du
   chapitre 2 (§{num "sec:c2-adjonctions-et-enrichissement"}[]) : la confidentialité contraignant ce
@@ -516,12 +535,10 @@ tandis que les transformations d'effet sont traitées séparément. La loi gén�
 fondamental acquis ; elle constitue l'interface de compatibilité à vérifier pour les constructions qui ré-invoquent
 effectivement un calcul.
 
-Ce partage n'est pas propre au coût : c'est celui qui organise le jugement tout entier, énoncé ici une fois pour toutes.
-La littérature distingue une lecture _comonadique_ des ressources (ce que le terme exige de son contexte pour
-s'exécuter, qu'on nomme un coeffet) et une lecture _monadique_ (ce que son exécution produit dans le monde, qu'on nomme
-un effet {cite "ghicaBoundedLinearTypes2014"}[]. Ces deux lectures ne sont pas juxtaposées : elles sont les deux côtés
-d'une même adjonction, que le régime d'évaluation retenu ci-après rend explicite, et sur lesquels les modalités graduées
-du chapitre 2 se posent respectivement {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Un _coeffet_ décrit les exigences du terme envers son contexte {cite "petricekCoeffects2014"}[].
+Un _effet_ décrit ce que l'exécution peut produire {cite "moggiNotionsComputationMonads1991"}[].
+Une comonade graduée peut modéliser les premières et une monade graduée les seconds.
+Les identifier aux structures induites par la même adjonction demande deux constructions et leurs lois.
 
 Il en résulte une organisation à trois strates, qui remplace la lecture par composantes indépendantes. La _forme_ est
 l'adjonction entre valeurs et calculs. La _structure_ est faite de deux modalités graduées, l'une sur le contexte et
@@ -558,19 +575,30 @@ Une borne de coût n'a de valeur qu'à stratégie d'évaluation donnée. Le rég
 cadre dans lequel la sémantique des coûts effectueux se formule uniformément {cite "EFFCOST"}[] et où la strictesse
 s'exprime comme un attribut de type de nature coeffectuelle {cite "sainatiTypingStrictness2026"}[].
 
-Ce régime rend possible l'organisation ci-dessus plutôt que seulement souhaitable. Il sépare les valeurs des calculs et
-rend explicites la monade et la comonade ambiantes : graduer la suspension par les effets latents donne la modalité de
-$`\mathcal{E}`, graduer le retour par les coeffets latents celle de $`\mathcal{G}`. Un seul geste pour les deux côtés,
-dont la correction conjointe est établie et mécanisée {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Chez Levy, $`F \dashv U` relie valeurs et piles dans un modèle indexé par le contexte
+{cite "levyAdjunctionModels2005"}[].
+En contexte $`X`, une pile de $`F A` vers $`B` correspond à un calcul de type $`B` en contexte $`X \times A`.
+Ce calcul correspond à son tour à une valeur de type $`U B` dans ce dernier contexte.
+L'unité envoie $`x` sur $`\mathsf{thunk}(\mathsf{return}\;x)`.
+La counité reçoit une suspension par le retour puis la force.
+La sédimentation de cette adjonction requiert naturalité et identités triangulaires sur les contextes admis.
 
-Sa vertu propre à l'architecture en trois couches va plus loin. Les deux couches polarisées ont des stratégies optimales
-_opposées_ : l'appel par nom rend la récursion plus efficace, un récurseur pouvant terminer tôt ; l'appel par valeur
-rend la corécursion plus efficace, un processus corécursif pouvant s'arrêter tôt. L'écart est asymptotique et non
-constant {cite "downenClassicalCorecursionMechanics2023"}[]. La couche 3, récursive, favoriserait donc l'appel par nom,
-et la couche 2, corécursive, l'appel par valeur. L'appel par poussée de valeur subsumant les deux, une architecture
-stratifiée peut n'en sacrifier aucune.
+Torczon et ses coauteurs graduent le retour par la demande sur le résultat
+{cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+Dans les règles du §{num "sec:g-regles"}[], l'indice de $`F_\varepsilon` est un effet.
+La règle {sc}[Ret] porte l'effet neutre et {sc}[Let] lie le résultat à usage un.
+La règle {sc}[Th] conserve le contexte et place l'effet latent sur $`U_\varepsilon`.
+La règle {sc}[Fo] réactive cet effet, tandis que {sc}[Box] met les usages à l'échelle.
+Transférer la correction conjointe publiée exige donc de relier deux disciplines de retour distinctes.
 
-Cette subsomption oblige en retour à dire _sous quelle stratégie_ les énoncés d'usage valent. La propriété du pointeur
+Downen et Ariola comparent des combinateurs de récursion et de corécursion primitives
+{cite "downenClassicalCorecursionMechanics2023"}[].
+L'appel par nom peut avantager la première, l'appel par valeur la seconde.
+Ces écarts motivent une comparaison de coûts à stratégie fixée.
+La couche 3 vise la terminaison et la couche 2 la productivité des flux.
+
+Les énoncés d'usage dépendent eux aussi de la stratégie.
+La propriété du pointeur
 unique, tirée de la correction de ressource, est jugée raisonnable pour l'appel par nom et _moins raisonnable_ pour
 l'appel par nécessité {cite "chirimarReferenceCountingComputational1996"}[]. L'analyse de cardinalité qui en est le
 pendant moderne est prouvée correcte au regard d'une sémantique par nécessité {cite "sergeyModularHigherOrder2017"}[].
@@ -582,46 +610,43 @@ Deux conséquences suivent. La suspension coinductive de la couche 2 devient un 
 borne de coût se lit relativement à la polarité sous laquelle l'expression est compilée : la même expression n'a pas la
 même borne dans les deux régimes.
 
-Ce choix a une troisième vertu, et c'est la plus forte des trois. Elle est restée implicite dans tout ce qui précède
-alors qu'elle est l'argument de fondation le mieux établi dont ce document dispose.
+Prenons $`\mathsf{thunk}(\mathsf{return}\;x)`, avec une seule capture.
+Pour zéro, une et deux demandes sans partage, les usages de $`x` valent respectivement zéro, un et deux.
+Le fragment linéaire admet seulement un, l'affine admet zéro et un, le cartésien admet les trois.
+Ce filtre porte sur l'usage cumulé et laisse à vérifier le typage du client.
+Former la suspension conserve la capture, même si le client ne la force jamais.
+La réduction de $`\mathsf{force}(\mathsf{thunk}\;c)` à $`c` ne décrit aucune mise en mémoire du résultat.
+En couche 2, justifier le partage impose de suivre la cellule, ses accès et les effets de la première demande.
 
-Trois propriétés sont incompatibles deux à deux dès qu'on les veut ensemble : des effets observables, l'élimination
-dépendante, et un lemme de substitution. Une théorie des types qui possède les trois est _inconsistante_, et le résultat
-est démontré {cite "pedrotFireTriangleHow2020"}[]. Il est possible d'en avoir deux, jamais trois. Or K7PL a les trois
-ingrédients apparents : une trace d'effets, des types qui dépendent de valeurs, et un lemme de substitution esquissé au
-§{num "sec:g-regles"}[]. Rien dans ce document ne dit pourquoi il n'est pas visé.
+Pédrot et Tabareau démontrent l'incompatibilité conjointe de trois hypothèses
+{cite "pedrotFireTriangleHow2020"}[].
+La substitution porte sur tout terme et l'élimination dépendante sur les booléens.
+L'effet observable exige un contexte qui convertit les deux constantes en vrai et un autre terme booléen en faux.
+La seule inscription d'un événement au journal ne fournit pas ce contexte.
 
-Il y échappe, et il y échappe structurellement plutôt que par une clause ajoutée. Son lemme de substitution ne substitue
-que des _valeurs_ : sa seconde hypothèse est un jugement de valeur et jamais un jugement de calcul. C'est la
-_thunkabilité_ que la démonstration désigne comme la sortie du triangle, et K7PL n'a pas eu à l'ajouter, puisqu'elle
-_est_ la séparation des valeurs et des calculs qu'il tient de son régime d'évaluation.
+La _thunkabilité_ d'un calcul $`t` exige pour toute fonction admissible $`f` l'égalité de conversion
+$`\mathsf{let}\;x \leftarrow t\;\mathsf{in}\;f(\mathsf{thunk}(\mathsf{return}\;x)) \equiv f(\mathsf{thunk}\;t)`.
+Fixer $`f` et quantifier sur les calculs donne leur notion de linéarité de la fonction.
+Un grade un compte les usages sans établir cette égalité.
+La substitution de valeurs de K7PL restreint la première hypothèse du théorème.
+La cohérence reste à démontrer en contrôlant indices, motifs dépendants et conversions sous suspension.
 
-Une seconde économie, plus concrète, suit du même choix. La voie des _effets comme capacités_ (où un gestionnaire est
-une capacité passée plutôt qu'une portée dynamique) obtient la sûreté d'effet au prix d'une restriction majeure. La
-restriction sépare les fonctions des valeurs et traite toutes les fonctions comme de _seconde classe_
-{cite "brachthauserEffectsCapabilitiesEffect2020"}[]. C'est ce que l'appel par poussée de valeur donne, et sans le
-demander : un calcul n'y est pas une valeur, une suspension en est une. Cette voie s'emprunte donc sans en payer le prix
-de la restriction, non celui de l'allocation ou de l'indirection que les suspensions réintroduisent si l'_inlining_ ne
-les élimine pas systématiquement, avec l'abaissement qui l'accompagne : style à passage de capacités et continuations
-itérées, avec un sous-ensemble à _coût nul_ caractérisé par un système de types plus restrictif et une preuve qu'aucune
-abstraction de gestionnaire ne subsiste dans le code produit {cite "schusterCompilingEffectHandlers2020"}[]. Conception
-et abaissement des effets ne sont pas deux questions, et le chapitre 6 (§{num "sec:c6-le-processus-de-compilation"}[])
-hérite ici du travail du chapitre 1.
+Dans Effekt, les fonctions de seconde classe limitent l'échappement des capacités
+{cite "brachthauserEffectsCapabilitiesEffect2020"}[].
+Une suspension est une valeur et peut contenir une capacité.
+La sûreté d'effet visée impose de contrôler la portée de cette capture jusqu'au dernier forçage.
+Le passage explicite de capacités et l'élimination des abstractions de gestionnaires sur un fragment restreint
+{cite "schusterCompilingEffectHandlers2020"}[] donnent deux points de comparaison pour l'abaissement
+du §{num "sec:c6-le-processus-de-compilation"}[].
+L'absence de surcoût reste à établir pour chaque fragment retenu.
 
-Le choix de l'appel par poussée de valeur n'est donc pas une discipline d'effets commode : c'est le seul cadre connu où
-les trois propriétés coexistent sans inconsistance. Un lecteur qui demanderait pourquoi le manuscrit ne construit pas
-plus directement sur une théorie des types à effets ordinaire trouve ici la réponse, et elle est de nature et non de
-goût.
-
-Reste à dire _quelle_ forme de ce cadre est retenue : il en existe deux, et le prix les sépare. La forme simple, sans
-extension de Kleisli pour les fonctions dépendantes, ne suffit pas à encoder l'appel par valeur dépendant ni
-l'élimination _forte_ des connecteurs positifs~; elle suffit pour l'élimination _faible_
-{cite "vakarFrameworkDependentTypes2015"}[]. Or la règle de filtrage de ce document porte le même type de conclusion
-dans toutes ses branches, et ce type ne mentionne pas l'indice examiné : K7PL n'a donc que l'élimination faible, et se
-tient du côté qui ne paie pas. Le jour (et seulement le jour) où un motif devra dépendre du sujet examiné, la variante
-enrichie deviendra nécessaire, et son prix est connu : perte de l'unicité du typage, donc besoin de règles de
-coercition. La frontière est ainsi localisée avant d'être franchie, ce qui est tout ce qu'on peut demander à un document
-qui ne la franchit pas.
+Vákár distingue deux extensions dépendantes de CBPV {cite "vakarFrameworkDependentTypes2015"}[].
+La forme simple couvre l'élimination faible des connecteurs positifs.
+C'est le cas du filtrage à résultat commun indépendant du sujet examiné.
+L'élimination forte en appel par nom et la traduction dépendante en appel par valeur motivent une extension
+de Kleisli dépendante dans la seconde forme.
+Selon les effets, l'exécution peut alors préciser le type du calcul et compromettre l'unicité du typage.
+Un transfert à K7PL exige de comparer les conversions et le sous-typage dans les deux régimes.
 
 Un dernier trait traverse le jugement tout entier et gagne à être énoncé une fois plutôt que redécouvert à chaque
 chapitre. K7PL distingue deux _phases_ : celle de la compilation, où vivent les preuves, les indices, les paramètres
@@ -694,48 +719,197 @@ Sur une composante, la clôture est en outre acquise comme résultat : les types
 (chapitre 2, §{num "sec:c2-adjonctions-et-enrichissement"}[]), un nombre fixe de constructeurs suffit à toute famille
 strictement positive {cite "altenkirchIndexedContainers2009"}[].
 
-Cette unification a une seconde lecture, purement calculatoire. Le fragment $`\Delta_{\omega} \vdash \cdot`, où tout est
-de grade non contraint, est un $`\lambda`-calcul linéaire pur : c'est le micro-modèle d'exécution d'une fibrille. Le
-fragment où des grades contraints apparaissent relève, lui, de la traduction vers un $`\pi`-calcul enrichi de motifs de
-jonction : celle de la couche 2 séquentielle est un fragment d'un tel calcul, acteurs, boîtes aux lettres et jonctions
-étant des objets de la cible et de l'abaissement : c'est le macro-modèle des acteurs et des clusters. K7PL se résume
-ainsi à l'équation fondamentale $`K7PL = (\lambda\text{-linéaire}) \subset (\pi\text{-calcul} + \text{Join Patterns})`.
+La sédimentation organise la convergence des théories dont procède K7PL.
+Son _équation fondamentale_ exprime deux engagements de conception.
 
-Cette équation n'est pas une devise : elle nomme une traduction, et chacun de ses termes a un correspondant construit
-dans les chapitres qui suivent. Un processus est un acteur, coalgèbre terminale d'un foncteur de comportement (chapitre
-2, §{num "sec:c2-algebres-coalgebres-et-points"}[]). Un canal est une session typée, dont la dualité se déduit du
-retournement des arguments de l'implication linéaire (chapitre 3, §{num "sec:c3-les-contraintes-de-valeur"}[]). Une
-réception jointe est un motif de jonction, c'est-à-dire une transition de réseau de Petri dont plusieurs places d'entrée
-sont consommées d'un seul tenant. Le séquencement des actions est le produit non commutatif de la quantale d'effets, et
-son itération l'opération induite. La couche 2 n'est donc pas définie par soustraction (ni pure, ni linéaire stricte)
-mais par cette liste positive : c'est un calcul de processus dont ce document construit chaque constituant avant de les
-nommer ensemble. La frontière est déclarée ici, faute de quoi « couche 2 » désignerait deux objets : (a) le fragment
-affine du $`\lambda`-calcul gradué, dont les règles sont écrites au §{num "sec:g-regles"}[], et (b) le calcul de
-processus (acteurs, canaux, boîtes aux lettres, jonctions, arènes, supervision) que les chapitres 4 et 7 décrivent et
-que la traduction construit dans la cible. Le noyau formel contient (a) et les règles de la couche 2 concurrente écrites
-au §{num "sec:g-couche2"}[] ; (b) est l'image de (a) sous la traduction, non une identification du langage source à un
-langage concurrent. Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) construit ce métalangage, donne la
-traduction et en tire trois conséquences : le foncteur d'effacement, celui de l'échelle du système, et la voie vers la
-fidélité de l'interpréteur de référence (chapitre 6, §{num "sec:c6-strategies-de-verification-et"}[]).
+$$`\mathrm{K7PL}\overset{\mathrm{cible}}{=}\mathrm{Sed}_{3,2,1}(\lambda_{\mathrm{lin,grad}}^{\mathrm{CBPV}})
+\ \overset{\mathrm{cible}}{\hookrightarrow}\ \pi_{\mathrm{sessions}}+\mathrm{Join}`
 
-L'équation se projette directement sur la sédimentation triadique introduite ci-après (emboîtement dont le chapitre 2
-(§{num "sec:c2-algebres-coalgebres-et-points"}[]) établit qu'il est bien défini sur des types non gradués, la
-transposition à la gradation restant à faire), par un théorème propre et non par la juxtaposition de ceux qui régissent
-chaque couche.
+$$`\mathcal T_S(P),s\models_{\mu}\varphi
+\quad\overset{\mathrm{cible}}{\Longleftrightarrow}\quad
+\mathcal T_C(\llbracket P\rrbracket),t\models_{\mu}\varphi`
+
+La notation $`\mathrm{Sed}` désigne ici les trois restrictions du jugement germinal décrites ci-dessous.
+L'appel par poussée de valeur distingue valeurs et calculs {cite "levyCallByPushValue1999"}[].
+Les modes règlent les opérations structurelles. Les grades quantifient notamment la demande de ressources.
+Les coeffets décrivent les exigences envers le contexte, les effets algébriques les opérations du calcul.
+Leur articulation dans ce régime d'évaluation a un précédent {cite "torczonEffectsCoeffectsCallbypushvalue2024"}[].
+
+La couche 3 cartésienne exige la pureté et la terminaison.
+La couche 2 affine accueille les effets et exige la productivité des processus sous leurs hypothèses d'entrée.
+La couche 1 linéaire stricte impose l'usage des ressources physiques selon leurs capacités.
+La sédimentation demande de justifier le passage entre ces régimes et la conservation des garanties annoncées.
+
+L'égalité vise la reconstruction de K7PL par sédimentation. La flèche précise l'inclusion visée.
+Les deux demandent une justification pour chaque couche.
+Le plongement doit respecter la composition et distinguer les comportements que distingue la source.
+Le signe $`+` associe au calcul de processus les motifs de jonction. Il ne désigne pas le choix entre processus.
+Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) examine les précédents et les conditions du plongement.
+
+La seconde ligne concerne les systèmes de transitions source et cible, pour des états reliés $`s` et $`t`.
+Elle vise la conservation et la réflexion des propriétés du fragment modal commun aux deux observations.
+Le programme $`P`, sa traduction et les deux systèmes doivent partager une interprétation des actions observables.
+Les pas internes peuvent invalider une formule qui compte les pas. Le choix du fragment est donc substantiel.
+L'équation est une formulation propre à K7PL. Ces deux engagements restent à établir.
+
+Le grade $`\omega` autorise la réutilisation. La pureté dépend aussi du domaine des effets.
+L'application $`(\lambda x.c)\,v \longrightarrow c[v/x]` prend une valeur pour argument ({num "eq:reductions-pures"}[]).
+Dans le fragment monomorphe réduit aux variables, à l'unité, aux paires, au retour, à l'abstraction et à
+l'application, le calcul simplement typé à produits fournit un point de comparaison après effacement des usages.
+L'étendre à la quantification de la grammaire {num "eq:grammaire-types"}[] demanderait un argument distinct.
+Ni la normalisation ni la confluence du langage entier ne découlent de cette comparaison.
+
+_Liaison et réduction._ Dans le calcul de référence, $`(\lambda x.M)\,N\to_\beta M[N/x]`.
+La substitution remplace les occurrences libres de $`x`. Elle s'arrête sous un lieur de $`x`.
+Sous $`\lambda y`, avec $`y\ne x` libre dans $`N`, on renomme d'abord le lieur en un nom frais.
+Ainsi $`(\lambda x.\lambda y.x)\,y` donne $`\lambda z.y`, où $`y` reste libre.
+La réduction complète passe sous les abstractions et dans les deux positions de l'application.
+
+Pour les types simples à flèches, Loader {cite "loaderNotes1998"}[] distingue trois résultats.
+Deux suites finies issues du même terme peuvent se rejoindre à renommage près (théorème 1.18 et §2.1).
+Le typage se conserve par substitution puis par réduction (lemmes 2.7 et 2.9).
+Toute suite de réductions d'un terme bien typé est finie (théorèmes 3.8 et 3.12).
+La confluence seule laisse ouverte la possibilité d'une suite infinie.
+
+La transcription en Lean sépare les deux arguments sur le fragment à flèches.
+Pour la confluence, la réduction parallèle du chapitre _Confluence_ de {cite "wadlerPLFA2022"}[]
+peut contracter ensemble plusieurs rédex d'un même terme.
+Deux pas parallèles de même origine rejoignent le développement complet des rédex initiaux.
+Le raisonnement s'étend aux suites finies et donne l'unicité de la forme normale si elle existe.
+Ce parallélisme de preuve ne règle pas l'ordonnancement des branches de K7PL.
+
+Pour la normalisation forte, on suit Girard {cite "girardProofsTypes1989"}[], chapitre 6.
+Au type de base, un terme est réductible si toute suite de réductions est finie.
+À la flèche $`A\to B`, il doit envoyer tout argument réductible en $`A` sur un terme réductible en $`B`.
+La substitution de termes réductibles aux variables d'un terme bien typé donne un terme réductible.
+Les variables le sont elles-mêmes. La substitution identité donne donc la réductibilité du terme initial.
+Comme la réductibilité entraîne la normalisation forte à chaque type, ce terme admet une forme normale.
+La seconde preuve de Loader, au théorème 3.12, suit un autre argument.
+
+Le transfert à la couche 3 demande de justifier les produits, les grades et les constructions de calcul.
+Une suite infinie de pas effacés échapperait à la normalisation du terme traduit.
+Une preuve par traduction doit exclure cette possibilité en plus de simuler les pas visibles.
+
+L'évaluation faible par valeur évalue la fonction puis l'argument et ne descend pas sous une abstraction.
+Dans le fragment à flèches de {cite "wadlerPLFA2022"}[], chapitres _DeBruijn_ et _Properties_,
+un terme clos bien typé est une valeur ou peut avancer. Chaque pas conserve son type.
+Ce progrès et cette préservation excluent un blocage de typage.
+Dans K7PL, {sc}[App] reçoit déjà une valeur. Une liaison séquence le calcul qui la produit.
+La substitution doit multiplier les usages de l'argument par le grade du lieur.
+L'effacement seul ne reflète ni les pas administratifs ni le partage entre deux branches.
+La terminaison de la couche 3, la productivité de la couche 2 et le progrès du pool restent distincts.
+
+_Trois observations du terme pur._ Sangiorgi et Xu {cite "sangiorgiTrees2018"}[], définition 2.1,
+partent de la forme normale de tête $`\lambda \vec x.y\,M_1\ldots M_k`.
+Les arbres de Böhm et de Lévy–Longo gardent cette tête et reprennent chaque argument comme sous-arbre.
+On compare les arbres à renommage des lieurs près.
+Sans forme normale de tête, l'arbre de Böhm vaut $`\bot`.
+Celui de Lévy–Longo garde le nombre maximal d'abstractions de tête devant $`\bot`.
+Si ce nombre est sans borne, il vaut $`\top`.
+
+La bisimilarité de Lassen {cite "lassenEager2005"}[] observe les formes normales en appel par valeur.
+On retient ici la définition 3 de Durier, Hirschkoff et Sangiorgi {cite "durierEager2022"}[], sans règle $`\eta`.
+C'est la plus grande relation dont chaque paire satisfait l'un des cas suivants après évaluation faible.
+Les deux termes divergent, rendent la même variable, ou rendent des abstractions de corps reliés à lieur commun.
+Le dernier cas confronte $`E[x\,V]` et $`E'[x\,V']`, bloqués sur la même variable.
+Il demande que $`V` et $`V'` soient reliées et que $`E[z]` et $`E'[z]` le soient pour $`z` frais.
+
+Posons $`I=\lambda u.u`, $`D=\lambda x.x\,x` et $`\Omega=D\,D`.
+Böhm identifie $`\Omega` et $`\lambda x.\Omega`. Lévy–Longo conserve le lieur et Lassen voit une valeur.
+Les deux arbres identifient $`(\lambda z.I)\,\Omega` et $`I`.
+Lassen rapproche le premier de $`\Omega`, car l'argument diverge.
+Ces exemples non typés ne sont pas des programmes de couche 3.
+
+Même sans divergence, comparons $`\lambda f.(\lambda z.I)(f\,I)` et $`\lambda f.I`.
+Pour $`A=o\to o`, on prend $`I:A`, $`z:A` et $`f:A\to A`.
+Les deux arbres coïncident. À l'ouverture des corps, Lassen distingue l'appel bloqué sur $`f` de la valeur $`I`.
+Le corps ouvert ne décrit pas l'exécution d'un programme clos.
+
+_Observation proposée pour la couche 3._ La terminaison seule ne sépare aucun programme de cette couche.
+Pour le fragment pur à sommes binaires, posons $`B=\mathbf{1}\oplus\mathbf{1}`.
+Deux calculs clos de même type sont reliés si, dans tout contexte pur à un trou qui les clôt au type
+$`F_{\mathbf{1}}B` avec les mêmes budgets admis, ils ont le même ensemble d'étiquettes de résultat.
+On observe $`i` quand l'évaluation atteint $`\mathsf{return}\;(\mathsf{inj}_i\,())`.
+Cette observation propre à K7PL ne compare ni les coûts ni les journaux.
+
+Comparons l'identité $`\lambda x.\mathsf{return}\;x` à la permutation des deux étiquettes.
+La permutation analyse $`x` par {sc}[Case] et retourne dans la branche $`i` la valeur
+$`\mathsf{inj}_{1-i}\,y`, où $`y` est la charge reçue. Les deux fonctions utilisent leur argument une fois.
+Le contexte $`[\,]\;(\mathsf{inj}_1\,())` rend respectivement les étiquettes $`1` et $`0`.
+Le test mobilise {sc}[Inj], {sc}[Case], {sc}[Ret], {sc}[Lam] et {sc}[App] avec effet neutre.
+La compatibilité de cette observation avec l'effacement et la traduction concurrente reste à démontrer.
+
+Le passage aux processus est une traduction à justifier. Les règles du §{num "sec:g-regles"}[] décrivent
+l'usage des ressources, celles du §{num "sec:g-couche2"}[] ajoutent les opérations concurrentes de la source.
+Le chapitre 4 (§{num "sec:c4-le-calcul-de-processus"}[]) propose pour cible un calcul de processus à sessions,
+motifs de jonction et canaux d'effet. Une jonction y consomme ensemble plusieurs occurrences de messages.
+L'analogie avec le tir d'une transition de réseau de Petri porte sur cette consommation, sans expliquer la
+liaison des noms ni leur création.
+La préservation du typage et la simulation restent ouvertes.
+Les énoncés {num "thm:traduction_metalangage"}[] et {num "thm:simulation"}[] en précisent la portée.
+
+L'ancrage du $`\lambda`-calcul retient la définissabilité effective étudiée par Church en 1936.
+Cette filiation concerne le calcul des fonctions {cite "churchUnsolvableProblem1936"}[].
+La mobilité des noms vient du $`\pi`-calcul de Milner, Parrow et Walker
+{cite "milnerCalculusMobileProcessesI1992"}[] {cite "milnerCalculusMobileProcessesII1992"}[].
+Les jonctions suivent Fournet et Gonthier {cite "fournetReflexiveCHAMJoincalculus1996"}[].
+Le $`\mu`-calcul propositionnel de Kozen donne la logique des propriétés {cite "kozenPropositionalMuCalculus1983"}[].
+
+Le fragment sans points fixes du μ-calcul comprend la logique modale de Hennessy-Milner. Sur des systèmes
+image-finis, l'équivalence logique caractérise la bisimilarité forte pour les actions de Hennessy et Milner
+{cite "hennessyAlgebraicLaws1985"}[]. Janin et Walukiewicz établissent que toute propriété définissable en logique
+monadique du second ordre et invariante par bisimulation sur les systèmes de transition est exprimable en
+μ-calcul propositionnel {cite "janinExpressiveCompleteness1996"}[]. Ce résultat borne l'expressivité du calcul ;
+il ne démontre pas que la logique K7PL atteint cette expressivité.
+Les logiques pour π-calcul font l'objet de systèmes de preuve spécifiques,
+notamment chez Dam
+{cite "damProofSystemsPiCalculus2003"}[]. Ce précédent ne fixe pas le fragment retenu au chapitre 6.
+
+La lettre μ change de sens selon son domaine. Le $`\mu F` des algèbres initiales et le $`\nu G` des
+coalgèbres terminales sont des points fixes de foncteurs sur les types. Les $`\mu Z.\varphi` et
+$`\nu Z.\varphi` du μ-calcul sont des points fixes de formules interprétées sur les états d'un système de
+transition. Le μ du λμ-calcul de Parigot désigne un constructeur de contrôle lié aux continuations
+{cite "parigotLambdaMuCalculus1992"}[] ; K7PL n'introduit pas ce constructeur comme syntaxe. Il ne désigne
+ni l'un ni l'autre de ces points fixes. Enfin, dans la notation de protocole $`\mu X.S`, $`X` désigne la
+reprise d'une session récursive. La production des sessions de {num "eq:grammaire-types"}[] ne comporte
+pas ce lieur. La récursion de protocole demande donc une représentation et une condition de garde explicites.
+Le $`\mu` des configurations du chapitre 4 désigne quant à lui un état d'arène.
+
+Le produit dépendant $`\Pi` des types et le $`\pi`-calcul des processus ne partagent que leur lettre.
+La dépendance pragmatique de K7PL porte sur des indices et des contraintes sous contexte d'usage annulé ; elle ne fait
+pas du langage un calcul général $`\lambda\Pi`.
+Dans le cube de Barendregt, $`\lambda P` permet aux types de dépendre de termes {cite "barendregtGeneralized1991"}[].
+La seule présence d'indices de taille ne situe pas K7PL à ce sommet du cube.
+
+:::note
+La linéarité exprime ici une discipline classique des ressources {cite "girardLinearLogic1987"}[].
+L'interdiction de copier une capacité ne confère au langage aucune sémantique quantique.
+
+Selinger et Valiron {cite "selingerValironQuantum2006"}[] associent un contrôle classique à des données quantiques.
+Leur typage affine encadre les usages de qubits dont la sémantique décrit les transformations unitaires et la mesure.
+En couche 1, une capacité linéaire exige un usage. En couche 2, une capacité affine peut rester inutilisée.
+Le refus de la contraction dans les deux cas motive l'analogie avec le non-clonage.
+Il ne définit ni état quantique, ni porte, ni mesure. Le calcul ZX reste hors du périmètre de cette comparaison.
+:::
 
 Reste à dire ce qui fait qu'une couche est _correcte_ : question distincte de la bonne définition de leur emboîtement.
 Une couche l'est lorsque sa composition avec la couche inférieure implémente l'interface qu'elle expose à la couche
 supérieure. C'est le critère des architectures à couches d'abstraction certifiées, où une interface est une signature
-d'objet plus une stratégie. La condition que les modèles antérieurs peinaient à satisfaire (l'encapsulation de l'état)
-est ici acquise, les acteurs de K7PL n'exposant que leur comportement observable (chapitre 4,
-§{num "sec:c4-echelle-de-l-acteur"}[]) {cite "oliveiravaleLayeredObjectbasedGame2022"}[]. Ce critère est ici acquis
-plutôt que supposé : il suit de la terminalité de la coalgèbre qui définit un acteur, comme le chapitre 1
-(§{num "sec:c1-axiomatique-germinale"}[]) l'établit. La projection est alors la suivante. Le $`\lambda`-calcul linéaire
-correspond aux fragments cartésien et affine : couche 3 pour la pureté, couche 2 pour la productivité. Ce sont deux
-restrictions structurelles l'une de l'autre, où les ressources sont respectivement partagées ou abandonnées. Le
-$`\pi`-calcul et les motifs de jonction correspondent aux synchronisations de $`\Delta` en couche 1 (linéarité stricte)
-et couche 2 (affaiblissement), garantissant respectivement l'absence de _data race_ non supervisée (P3) et le
-déterminisme distribué (P4).
+d'objet plus une stratégie. Le modèle d'acteur (§{num "sec:c4-echelle-de-l-acteur"}[])
+motive l'encapsulation de l'état {cite "oliveiravaleLayeredObjectbasedGame2022"}[]. La terminalité d'une
+coalgèbre ne prouve pas qu'une implantation interdit l'accès direct à cet état. Cette isolation relève
+de la représentation des ressources et des opérations autorisées.
+
+L'encapsulation impose que les opérations autorisées soient les seules voies d'accès à l'état privé.
+La distribution doit préserver cette isolation lors des transferts et des reprises après défaillance.
+La maîtrise des coûts exige de borner la recherche des jonctions, les transferts et la mémoire des boîtes.
+La sûreté parallèle exige de séparer les accès incompatibles sans ramasse-miettes ni comptage de références.
+
+Le déterminisme distribué et la fidélité du rejeu ont des quantifications différentes.
+Le premier compare les exécutions admissibles à entrées fixées pour les observations du profil.
+Le second compare une exécution et sa reconstruction à partir du journal.
+Consigner un choix permet de le reproduire même si deux choix admissibles ont des effets différents.
+Une jonction atomique peut encore choisir entre deux couples d'occurrences.
 
 Spécialisation par couche. Le jugement germinal n'est jamais employé sous sa forme la plus générale : chaque couche de
 K7PL en est une instance, obtenue en restreignant la forme admissible de $`\Delta`, l'algèbre $`\mathcal{G}` où ses
@@ -796,16 +970,14 @@ $`\mathcal{G}_{\text{pile}}` et $`\mathcal{G}_{\text{budget}}` sont deux sous-do
 valeurs : par projection du produit,
 $`\mathcal{G}_{\text{pile}} = \mathbb{N}_\infty \times \{\mathrm{d}\} \times \mathcal{L} \times \{0\}` (budget nul) et
 $`\mathcal{G}_{\text{budget}} = \mathbb{N}_\infty \times \{\mathrm{d},\mathrm{m}\} \times \mathcal{L} \times \mathbb{N}_\infty`.
-P3 gouverne la borne synthétisée et l'admission à la bibliothèque ; il ne gouverne ni le coût de compilation ni
-l'amortissement interne d'un régime de mémoire, à la condition que la borne synthétisée soit sûre. La preuve que cette
-restriction est conservative (qu'elle ajoute des contraintes d'usage sans altérer la sémantique dénotationnelle
-sous-jacente) repose sur l'existence de foncteurs d'inclusion fidèles
+P3 gouverne la borne synthétisée et l'admission à la bibliothèque.
+Si la borne est sûre, le coût de compilation et l'amortissement interne d'un régime de mémoire lui échappent.
+Justifier la conservation de la sémantique sur le domaine commun demande de construire les inclusions fidèles visées
 $`F_{1 \to 2} : \text{Linéaire} \hookrightarrow \text{Affine}` et
-$`F_{2 \to 3} : \text{Affine} \hookrightarrow \text{Cartésien}`. La construction de ces foncteurs est différée au
-chapitre 2 (§{num "sec:c2-la-comonade-exponentielle-et"}[]), mais leur existence est déjà ce qui légitime, dans tout ce
-document, l'emploi du terme de _sédimentation_ plutôt que de simple juxtaposition. Cette légitimité a une réserve : le
-théorème de bonne définition de la sédimentation ({num "thm:sedimentation"}[]) vaut pour des conteneurs non gradués, et
-sa transposition à la gradation reste à faire.
+$`F_{2 \to 3} : \text{Affine} \hookrightarrow \text{Cartésien}`. Leur construction relève du chapitre 2.
+La fidélité distingue les morphismes. La conservation des garanties entre modes exige aussi des lois de transport.
+La sédimentation demande que ces transports et le plongement donnent des comportements équivalents sur leur domaine.
+Le cas des conteneurs ({num "thm:sedimentation"}[]) distingue clôture, convergence et extension graduée.
 
 Le _sens_ de cette sédimentation est un arbitrage et non une commodité d'exposition. Elle va du plus _contraint_ vers le
 plus _libre_, et l'autre lecture existe : on sait recouvrer la pureté à l'intérieur d'un langage impur, en la capturant
@@ -817,12 +989,17 @@ rend cette exigence tenable est le traitement _algébrique_ des effets. Un effet
 calcul pur, avec sa théorie équationnelle ; il n'est pas une propriété ambiante à défaire. La pureté n'a donc rien à
 recouvrer, puisqu'elle n'a rien perdu.
 
-Deux conséquences suivent de ce choix, et elles se lisent partout dans la suite. La première est que les trois foncteurs
-sont des _inclusions_ et non des rétractions : on monte vers le libre en oubliant une contrainte, on ne descend pas vers
-le pur en capturant quelque chose. La seconde est que la charge de la preuve change de camp. Dans la lecture inverse, la
-démonstration porterait sur la modalité : qu'elle capture bien _toute_ la pureté. Ici, la démonstration porte sur un
-point : ajouter une opération ne détruit rien de ce qui était acquis, ce que la théorie des effets algébriques établit,
-et ce que ce document n'a donc pas à refaire.
+Les inclusions visées portent sur les règles structurelles.
+Le passage du linéaire à l'affine admet l'affaiblissement, celui de l'affine au cartésien ajoute la contraction.
+L'ordre change pour les effets. La couche 3 ne porte ni les opérations de la couche 2 ni ses entrelacements.
+La flèche vers le calcul de processus concerne la traduction de chaque fragment.
+
+Une extension conservative doit préserver et refléter les égalités sur le fragment initial.
+Chez Hyland, Plotkin et Power, les injections canoniques dans une somme de théories de Lawvere
+peuvent identifier des morphismes distincts (§3, après le théorème 3) {cite "hylandCombiningEffects2006"}[].
+Si les équations d'une théorie identifient tous les termes de même sorte, la somme peut perdre les distinctions
+de l'autre théorie. Ce contre-exemple porte sur la somme, sans préjuger de la construction graduée.
+Pour chaque extension de K7PL, la fidélité des transports et leur compatibilité avec les effets restent à établir.
 
 ::::k7table (label := "tab:sedimentation") (align := "lZ{1.05}lZ{0.87}Z{1.08}")
 :::caption
@@ -861,32 +1038,33 @@ $`\pi_{\mathbb{U}}^{-1}(\{1\})`, images réciproques de singletons de $`\mathbb{
 ci-dessus ; les modalités de type du chapitre 3 sont, elles, des intervalles, que la table ne liste pas et dont ces
 trois fragments sont des cas particuliers.
 
-Deux lectures s'y ajoutent, qui ne se voient pas au premier passage et dont le reste du document se sert. La première
-est que la sédimentation ne fait pas qu'_ordonner_ des garanties : elle _accueille_ ce que la couche supérieure refuse.
-Ce qui n'entre par aucune des trois portes de terminaison ne disparaît pas du langage, il descend en couche 2 comme
-effet ou comme processus. C'est cette lecture de recours qui rend la stratification utile au programmeur, et non
-seulement au métathéoricien : la couche inférieure n'est pas un fragment dégradé, c'est le lieu où va ce qui ne se
-prouve pas plus haut.
+La sédimentation offre un recours au programmeur.
+Un calcul dont la terminaison reste hors de portée en couche 3 peut être reformulé en effet ou en processus
+de couche 2. Il doit alors satisfaire les obligations de productivité propres aux observations attendues.
+Une boucle silencieuse ne les satisfait pas par simple changement de couche.
 
-La seconde tient dans la quatrième colonne, et elle porte plus loin qu'une correspondance. Les algèbres initiales
-$`\mu F` sont en couche 3, les coalgèbres terminales $`\nu F` en couche 2 : _l'axe de sédimentation est l'axe de
-polarité_. La couche ne dit donc pas seulement quelles règles structurelles sont admises, elle dit si l'on est du côté
-inductif ou du côté coinductif, et par conséquent laquelle des deux garanties duales, terminaison ou productivité, est
-celle qu'on doit établir. Le chapitre 2 (§{num "sec:c2-algebres-coalgebres-et-points"}[]) en fait le paramètre d'un
-théorème unique plutôt que d'en écrire deux, et le chapitre 4 (§{num "sec:c4-echelle-locale"}[]) en tire son vocabulaire
-d'exécution. Une limite s'y lit du même coup : la couche 1 n'est ni $`\mu` ni $`\nu`, et l'axe de polarité ne court donc
-que sur deux des trois couches.
+La polarité concerne deux couches.
+Les algèbres initiales $`\mu F` éclairent la terminaison en couche 3.
+Les coalgèbres terminales $`\nu F` éclairent la productivité en couche 2.
+Le schéma {num "thm:progression_polarisee"}[] vise une présentation commune des deux garanties.
+La couche 1 impose ses propres contraintes d'usage linéaire.
 
-Une voie reste ouverte du côté de la construction. Cette table présente la sédimentation comme une _lecture_ : trois
-fragments d'une même catégorie, reliés par des inclusions fidèles. Elle pourrait recevoir une _construction_ : la
-littérature des automates catégoriques bâtit des classes obtenues en _recollant_ plusieurs régimes en une catégorie
-unique, avec la minimisation acquise par conception plutôt que démontrée après coup
-{cite "colcombetAutomataCategoryGlued2017b"}[]. La construction n'exige pas la structure linéaire de son exemple
-principal (elle est énoncée pour un couple quelconque d'une catégorie et d'une sous-catégorie) et ce qu'elle demande à
-la place est un _système de factorisation à travers_ cette sous-catégorie. Le motif de cette notion généralisée est
-celui-là même qui intéresserait ce document : elle existe pour les sous-catégories closes par quotients mais non par
-sous-objets, ce qu'un fragment substructurel est plausiblement. L'obligation est donc concrète, et elle n'est pas
-remplie ici.
+Le recollement fournit une piste pour construire un modèle commun aux trois restrictions.
+Chez Colcombet et Petrişan {cite "colcombetAutomataCategoryGlued2017b"}[], deux résultats interviennent.
+Pour un langage reconnu dans la sous-catégorie, la définition 3.8 factorise le morphisme de l'automate initial
+vers l'automate final de la catégorie ambiante à travers la sous-catégorie des automates admis.
+Cela suppose les deux automates et un système de factorisation approprié, avec entrée et sortie dans la sous-catégorie.
+Le théorème 3.9 identifie à isomorphisme près le minimum obtenu dans les deux ordres, accessibilité et observation.
+
+Le passage aux recollements finis a ses propres hypothèses.
+Le théorème 4.5 requiert intersections et produits fibrés dans la catégorie ambiante
+et les conditions des lemmes 3.12 et 3.13 sur la sous-catégorie.
+Le corollaire 4.6 applique ces résultats aux automates hybrides sur des espaces vectoriels recollés.
+
+Pour K7PL, le choix des objets et morphismes doit rendre compte des usages autorisés par chaque couche.
+La stabilité des fragments par quotient et la factorisation à travers chacun d'eux restent à vérifier.
+Même une minimisation pour un langage observable fixé laisserait à établir la fidélité des inclusions
+et la conservation des garanties de ressources, d'isolation et de rejeu.
 
 La table se prolonge enfin par la table {num "tab:dimensions"}[], qui décline cette même stratification sur les axes
 d'ingénierie du langage :

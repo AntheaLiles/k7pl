@@ -347,6 +347,3293 @@
       "name": "K7PL.Proofs.Metatheory.preservesInvariant",
       "axioms": [],
       "role": "finite multi-step invariant preservation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.project_branches",
+      "axioms": [],
+      "role": "projection of finite interleavings to independent paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.schedule_branches",
+      "axioms": [],
+      "role": "witness schedule for independent finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.join_reachable_iff",
+      "axioms": [],
+      "role": "join predicate reachability for independent slots"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.fold_merged",
+      "axioms": [
+        "propext"
+      ],
+      "role": "disjoint fold preserves writes and untouched locations"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.merged_eq_fold",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "uniqueness of the pointwise merged arena"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.merge_perm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "permutation independence of a separated merge"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.same_value_write",
+      "axioms": [],
+      "role": "equal post-states can conceal conflicting writes"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.snapshot_join_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "finite independent paths with a separated snapshot join"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.write_origin",
+      "axioms": [],
+      "role": "changed delta entries require permission at fork under nonexpanding grants"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.separation_of_fork",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive initial grants and local write discipline imply separated deltas"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Snapshot.Witness.handoff_overlap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "exclusive ownership along one hand-off path permits overlapping write histories"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.covers",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "recursive closed-range cuts cover exactly the initial cells"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.disjoint_leaves",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf ranges of a single cut tree are pairwise disjoint"
+    },
+    {
+      "name": "K7PL.Proofs.Structural.Arena.unique_index",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a covered cell has only one leaf index"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_keys",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded summed C3 usage excludes two full grants per key"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.repeated_variable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "C3 value typing records repeated demand without enforcing the unit bound"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.support",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a local delta is absent exactly on cells missing from the write log"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.discipline",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "logged stores and grant release satisfy the local write discipline"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.exclusive_cells",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "leaf-indexed bounded grants give exclusive access per cell"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.separated_join",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "partitioned fork derives the merge guard and preserves written and untouched cells"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.vmap_capture_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "projected Vmap usage can fit a bound that duplicated closure grants violate"
+    },
+    {
+      "name": "K7PL.Proofs.Memory.Partitioned.Examples.alias_witness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "bounded distinct keys alone can grant writes to the same abstract cell"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.strict_order",
+      "axioms": [
+        "propext"
+      ],
+      "role": "frame-local causality is irreflexive and transitive"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.normalize",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "maximal terminal contributions give the normalized fork frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.frontier_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the normalized frontier contains exactly the maximal live occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.covers_live",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the causal past of the frontier including itself is exactly the live carrier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.mixed_witness",
+      "axioms": [
+        "propext"
+      ],
+      "role": "a silent slot and an emitting slot can leave a dominated input in the raw union"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.block_extension",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "both branch block schedules linearly extend frame-local causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.two_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the intersection of the two block orders recovers strict causality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.forced_iff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the live pairs ordered in every linear extension are exactly the causal pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.sibling_orders",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "distinct sibling occurrences exchange order across the two schedules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_live",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "advancing one local counter inserts exactly its next occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.advance_frontier",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "one emission retires only its predecessors from the frontier"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ForkTrace.prefix_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "cuts around any emission in a linear extension differ by one counter increment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.child_identity",
+      "axioms": [
+        "propext"
+      ],
+      "role": "child lane equality requires matching parent, invocation and slot"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.fresh",
+      "axioms": [
+        "propext"
+      ],
+      "role": "lane counters do not reissue any recorded occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.unique_ids",
+      "axioms": [
+        "propext"
+      ],
+      "role": "all recorded occurrence identifiers are pairwise distinct"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.endpoints",
+      "axioms": [
+        "propext"
+      ],
+      "role": "causal edges in a valid history have recorded endpoints"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.stable",
+      "axioms": [
+        "propext"
+      ],
+      "role": "appending an entry preserves the past of old occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.incoming",
+      "axioms": [
+        "propext"
+      ],
+      "role": "the new past consists exactly of supplied dependencies and their histories"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.acyclic",
+      "axioms": [
+        "propext"
+      ],
+      "role": "no occurrence belongs to its own causal past"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.transitive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "causal histories are transitively closed"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.receive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "known send identifiers become predecessors of the continuation emission"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CausalHistory.nested_witness",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a message orders otherwise independent nested and sibling emissions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.role_collision",
+      "axioms": [
+        "propext"
+      ],
+      "role": "distinct operation sorts can agree on all send and receive roles"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.guard_sorts",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "equal sorts preserve the componentwise input checks of a guard"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.partitioned",
+      "axioms": [],
+      "role": "each candidate tuple has exactly one Boolean clause"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ProcessBoundaries.competing",
+      "axioms": [],
+      "role": "one clause can select two tuples leaving distinct residual mailboxes"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.rename_subst",
+      "axioms": [
+        "propext"
+      ],
+      "role": "injective renaming commutes with substitution of C3 values"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.collision",
+      "axioms": [],
+      "role": "a noninjective name map can invalidate substitution commutation"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.replace_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "replacement demand distributes over the pointwise pair context"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.typed_subst",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "substitution preserves C3 value typing with exact projected demand"
+    },
+    {
+      "name": "K7PL.Proofs.Grades.ValueSubstitution.return_beta",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a returning beta redex and its contractum share projected indices under explicit laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.monotone_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "positive one-edge extension is monotone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.delta_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "previously processed facts can be omitted from right extension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.delta_round",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "successive call graph rounds can use the latest delta alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.saturation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "finite call graphs reach the least closed superset within the pair capacity bound"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CallGraph.exact_paths",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "the stable relation consists exactly of nonempty paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.fixed_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "a fixed terminal convention determines a unique finite path solution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.always_weak",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "weak next yields all-state truth on finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.eventually_strong",
+      "axioms": [
+        "propext"
+      ],
+      "role": "strong next yields a witness on finite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FiniteModal.wrong_boundary",
+      "axioms": [
+        "propext"
+      ],
+      "role": "swapping terminal conventions degenerates the two temporal tests"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ActionFairness.eventuallyAlways_infinitelyOften",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Lamport (1994), §5.3 after (18): eventual permanence implies recurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ActionFairness.strong_implies_weak",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Lamport (1994), §5.3 (17)-(18): strong implies weak fairness of the same projected action"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.greatest",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (1)-(4): the join of postfixed points is the greatest fixed point"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.least",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (5): the meet of prefixed points is the least fixed point"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.fixedJoin",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, pp. 287-288: arbitrary joins in the fixed point order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Tarski.complete",
+      "axioms": [],
+      "role": "Tarski (1955), Theorem 1, (6): nonemptiness and completeness in the inherited order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.weak_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 3.14: weak operational correspondence and the mixed preorder"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.3: weak operational correspondence with reachability of success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.OperationalCorrespondence.success_divergence_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), weak variant following Lemma 4.4: success and divergence on the mixed relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.graph",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: weak correspondence and reflection on literal translations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DivergenceWitness.no_reflecting_simulation",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 1: a required mixed pair violates divergence reflection"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.full_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 3.8: full abstraction for fixed preorders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.combined_iff",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.6: transitive bisimulation with fixed restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.source_bisim",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Lemma 4.7: transfer of bisimulation under full abstraction and operational correspondence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FullAbstraction.FigureTwo.separates",
+      "axioms": [],
+      "role": "Peters and van Glabbeek (2015), Figure 2: full abstraction without operational correspondence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Lemma 1: Boudol preserves free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_rename",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek (2018), Lemma 1 and consequence: Boudol commutes with name substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.immediate_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Lemma 10: unguarded success before reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.may_iff_of_operational",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek (2018), Theorem 3: conditional on Lemmas 3 and 11 and Theorem 1"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_comp",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Lemma 1 name map composition under binders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_async",
+      "axioms": [],
+      "role": "van Glabbeek 2018, section 3 image in the asynchronous grammar"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_congr",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Lemma 2 structural congruence preservation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.immediate_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek 2018, section 4.5 congruence invariance of unguarded success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.immediate_persists",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek 2018, Lemma 11 persistence of unguarded success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.three_steps",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Lemma 3 three-step witness for every reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.operational_completeness",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Lemma 3 operational completeness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.may_preserved",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 3 preservation of reachable success"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.may_iff_of_soundness",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 3 conditional on Theorem 1"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 1, one inert step under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.many",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 2, inert sequence under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 1, relational part on classes under Observations 3-4 and Lemmas 8-9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.infinite_after",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Corollary 3, infinite path under Lemma 9"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.reflects",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek 2018, Theorem 2, relational part on classes under Lemmas 8-9 with Observation 4"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.rename_typed",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn rename, extrinsic typing"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.weakening",
+      "axioms": [],
+      "role": "Loader Lemma 2.3, one new last variable"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.simultaneous",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn subst, arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.substitution",
+      "axioms": [],
+      "role": "Loader Lemma 2.7, substitution at the last variable"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.preservation",
+      "axioms": [],
+      "role": "Loader Lemma 2.9, one compatible beta step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.subjectReduction",
+      "axioms": [],
+      "role": "Loader Lemma 2.9, finite full beta reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.progress",
+      "axioms": [],
+      "role": "PLFA 22.08 DeBruijn progress, closed arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.eval_preservation",
+      "axioms": [],
+      "role": "PLFA 22.08 Properties preserve, weak call by value via full beta"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.subst_identity",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Substitution, identity on terms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.open_lift",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Substitution, opening an extended map"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.subst_contract",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, substitution through contraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, simultaneous parallel substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.triangle",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, complete development triangle"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_diamond",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "PLFA 22.08 Confluence, diamond of parallel contraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.parallel_steps",
+      "axioms": [],
+      "role": "PLFA 22.08 Confluence, expansion into finite beta steps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.confluence",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Loader Theorem 1.18 on annotated preterms via PLFA 22.08 Confluence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.normal_unique",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Loader Corollary 1.19, uniqueness up to alpha"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.reducibility_criteria",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Girard 1989 sections 6.2.1 and 6.2.3, CR1 to CR3 for arrows and atoms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.abstraction",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.2, reducibility of abstraction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.fundamental",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3, reducible substitutions in typed terms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.reducible",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3, reducibility for the arrow fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.strong_normalization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Girard 1989 section 6.3.3 corollary, strong normalization for arrows"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.STLC.normal_exists",
+      "axioms": [],
+      "role": "Loader Exercise 1.10, strong implies weak normalization"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_return",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, return relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_bind",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, bind relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.related_up",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, up relation using transitivity"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ParametricSecurity.noninterference_of_parametricity",
+      "axioms": [],
+      "role": "Algehed and Bernardy 2019 section 4, Theorem 2 closing implication under its Lemma 1 instance"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GrMini.linear_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Orchard et al. 2019 Lemma 7.1, GrMini with exact natural uses and fresh binders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GrMini.graded_substitution",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Orchard et al. 2019 Lemma 7.2, GrMini with exact natural uses and graded replacement context"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FireTriangle.inconsistent",
+      "axioms": [],
+      "role": "Pédrot and Tabareau 2020 Theorem 1, boolean argument under explicit judgement and formation hypotheses"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.handle_unique",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Plotkin and Pretnar 2009 section 2, unique homomorphism for the exception model"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.choice_bind",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Piróg et al. 2018 equation (1), ordered finite choice distributes through bind"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.once_choice",
+      "axioms": [],
+      "role": "Piróg et al. 2018 section 1, first successful choice in the list model"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Handlers.once_not_algebraic",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Piróg et al. 2018 counterexample after equation (1), once does not distribute through bind"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Metasubstitution.weakened_body",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Fiore and Szamozvancev (2022), section 3.6, step 1, weakening an open template under one binder."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Metasubstitution.worked_example",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Fiore and Szamozvancev (2022), section 3.6, steps 1 to 5, the natural-number example only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearSubstitution.two_positions",
+      "axioms": [],
+      "role": "Dominici et al. (2012), Figure 2 and the two-occurrence example, singleton linear bags only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearSubstitution.self_composition",
+      "axioms": [],
+      "role": "Ehrhard and Regnier (2003), introductory differential example on x (x y), application fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.PatternBranch.true_case",
+      "axioms": [],
+      "role": "Jay and Kesner (2009), Example 3.2, constant branch on True."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.PatternBranch.false_case",
+      "axioms": [],
+      "role": "Jay and Kesner (2009), Example 3.2, identity on failed match against False."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.PatternBranch.waiting_match",
+      "axioms": [],
+      "role": "Jay and Kesner (2009), sections 2 and 3.1, waiting on a free variable against True."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.substitute",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, kappa plus, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.contract",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, kappa minus, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.lift_identity",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, lift, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.independent",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, weakening, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.compose",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, contextual composition, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ContextualCalculus.compose_independent",
+      "axioms": [],
+      "role": "Hasegawa (1995), section 3, Proposition 4, closed outer arrow, function model only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.skip",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.cdr",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.car",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.push",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.swap",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.CartesianMachine.cons",
+      "axioms": [],
+      "role": "Curien (2022), p. 10, one CAM transition on products, no compiler theorem."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.getPut",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LensComposition.putGet",
+      "axioms": [],
+      "role": "Foster et al. (2007), section 4, Lemmas 4.3 and 4.4, total lenses on existing sources only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.done",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.advance",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.IndexedCost.no_uniform_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Kura et al. (2026), p. 5, arithmetic of loop_cost on integers, no K7PL typing result."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.same_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.distinct_scopes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.enter_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.DestinationModes.insensitive",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bagrel and Spiwack (2025), Figure 4 and section 5.1, mode operations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Stratification.criterion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Apt, Blair and Walker (1988), Lemma 1, finite signed graph criterion only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FairRefinement.wf2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lamport (1994), Figure 5 and p. 18, unbarred WF2 argument on one trace with settling supplied."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StringDiagrams.scalar_exchange",
+      "axioms": [],
+      "role": "Delpeuch and Vicary (2022), p. 10:4, equations (1.1) to (1.10), unit scalars only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SortedNames.substitution",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Borgstrom et al. (2016), Theorem 2.11(1), exact-sort substitution in the name-only binary fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.BinaryCut.preservation",
+      "axioms": [],
+      "role": "Caires and Pfenning (2010), Theorems 5.6 and 5.8, one closed cut over unit and sums only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.BinaryCut.progress",
+      "axioms": [],
+      "role": "Caires and Pfenning (2010), Theorems 5.6 and 5.8, one closed cut over unit and sums only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.RoleProjection.conflicting_branches",
+      "axioms": [],
+      "role": "Honda, Yoshida and Carbone (2008), Definition 4.1 and the coherence examples following Theorem 4.3."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.RoleProjection.equal_branches",
+      "axioms": [],
+      "role": "Honda, Yoshida and Carbone (2008), Definition 4.1 and the coherence examples following Theorem 4.3."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InitialRefusals.figure_two",
+      "axioms": [],
+      "role": "Brookes, Hoare and Roscoe (1984), Examples 2 to 4, Figure 2, initial observations only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.FusionCatalyst.catalyst",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Laneve and Victor (2003), section 2.2, Table 1 and catalyst example, substitution on free occurrences only."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.views_dual",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, duality as a swap in the simultaneous encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.fork_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of fork"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.send_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of send with two free inputs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.tellL_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of tellL"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.tellR_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of tellR"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.receive_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of receive"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.ask_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of ask"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.Macros.close_typed",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs 2022 section 4, linear target typing of close"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SessionDuality.encode_dual_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Jacobs (2022), section 4, p. 23:10: finite binary GV duality reverses the encoded arrow"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.greatest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Theorem 2.1: greatest solution of the matching equation under image-finiteness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.bounded",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Appendix A, Theorem 2.2: agreement at each finite modal depth"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.HennessyMilner.characterization",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "role": "Hennessy and Milner (1985), Theorem 2.2: observational equivalence iff agreement on all finitary formulas under image-finiteness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentChoice.silent_prefix",
+      "axioms": [],
+      "role": "Milner (1989), p. 230: a silent prefix preserves weak equivalence in the closed prefix and choice fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentChoice.choice_separates",
+      "axioms": [],
+      "role": "Milner (1989), p. 230: adding b.0 as an alternative separates a.0 and tau.a.0"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T1",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T1, rooted matching in the closed prefix and choice fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T2",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T2, rooted matching in the closed prefix and choice fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentLaws.T3",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), Table 1, T3, rooted matching in the closed prefix and choice fragment."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LocalNames.close_open",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Pitts (2023), Example 2.11, Corollary 2.5: closing after opening with a fresh atom."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LocalNames.open_close",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Pitts (2023), Example 2.11, Corollary 2.8: opening after closing at a scoped index."
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.distinct",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (6): strong bisimilarity for distinct subjects with unused input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NameIdentification.identified",
+      "axioms": [],
+      "role": "Milner, Parrow and Walker (1992), II, equation (7): identifying subjects enables an unmatched communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.step_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), equation (69), the nine transition conditions give the local game obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.accepts_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 3, acceptance on a pointed Kripke structure iff Player 0 has a winning strategy"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Basic.accepts_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 1 restricted to fixed-point-free formulas, equations (38)-(42) with only free atoms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Basic.wins_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorems 1 and 3 composed for the fixed-point-free fragment"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.termination_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Example 1, formula 0: absence of infinite paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.eventually_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Example 1, formula 1: a finite path of possibly zero length reaches the predicate"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Paths.recurring_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Wilke (2001), Example 1, formula 2: one infinite path with infinitely many visits"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.odd_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 odd returns in decomposed runs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.even_iff",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 even returns in decomposed runs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.return_parity",
+      "axioms": [],
+      "role": "Wilke (2001), Lemma 5 priority of infinite returns"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.positive",
+      "axioms": [],
+      "role": "Wilke (2001), Theorem 1 positive environment extension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Segments.runs_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke (2001), Theorem 1 on nested return segments before flattening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.residual",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Lemma 4, surviving slots retain their types"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.uses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Lemma 5, input availability equals use plus residual"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.in_scope",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Figure 4, finite context scope check"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.binders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "de Groote and Tourneur, Proposition 3, binder clause"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LinearNames.fresh_use",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Representation check combining their Lemma 5 with Pitts (2023), Corollary 2.5 for one fresh opening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.typed",
+      "axioms": [],
+      "role": "Melliès (1995), simply typed source witness as presented by Schack-Nielsen and Schürmann (2011)"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.fails_preservation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Melliès (1995), a strongly normalising source has a non-accessible image under explicit substitutions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentProjection.edges",
+      "axioms": [],
+      "role": "Closed prefix and choice transitions under the two-output observation for the Mendler and Lüttgen example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.SilentProjection.laws",
+      "axioms": [],
+      "role": "Mendler and Lüttgen (2010), T1 to T3 instantiated with hidden elaboration and tick"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sendFresh",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Lemma 3: send a restricted name by scope extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.move_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek structural rule: reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.hidden_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "van Glabbeek Definition 5: private reduction on classes and representatives"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: chosen handshake on congruence classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_paths",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Theorems 1-2 on process classes assuming first completion and commutation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.inert_step",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek Observation 3 for weakened private communication with distinct payload"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "van Glabbeek after Observation 3: two private steps for a selected source reduction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.scoped_seq",
+      "axioms": [],
+      "role": "Bosman et al. section 3.1: sequencing a scoped operation preserves its body"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.answers_seq",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Bosman et al. section 3.1: scoped sequencing in the ordered list interpretation of choose and once"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.delimitation",
+      "axioms": [],
+      "role": "Bosman et al. sections 2.2 and 3.1: two choices with and without a delimited continuation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.bind_escape",
+      "axioms": [],
+      "role": "Bosman et al. Figure 7: bind lets a choice escape the state suspension"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ScopedForwarding.forwarded",
+      "axioms": [],
+      "role": "Bosman et al. Figure 8: generalized forwarding prunes the inner choice"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.sendVec",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.1: natural-grade channel signature of the vector example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.addServer",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.2: offered service and distinct exact or optional client slots"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.broadcaster",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Marshall and Orchard section 5.3: multicast grade on the payload of the integer example"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.GradedFork.aggregateRecv",
+      "axioms": [],
+      "role": "Marshall and Orchard section 5.3: sum conditional on three deliveries, no communication theorem"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.legal_edge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke section 2.3.3: legal moves project to the transition graph"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.reaches_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Wilke equations 54-55: finite component test uses nonempty paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.dominates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: installed entry priority has the binder parity and dominates its component"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.recurrent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: infinitely many entries on a legal branch"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.suffix",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemmas 4-5: parity ignores any finite prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Priority.finite_returns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5 after equation 63: after the last entry the original priorities suffice"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.run_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke section 2.2.3: extra children preserve local transition obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Graph.unroll",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 representation: unroll an accepting occurrence graph from any vertex"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.graph_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 representation: equivalence with run trees including parity below each occurrence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.negative_boundary",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Local control for Wilke Lemma 4: rejection of an unsupported negative hole breaks unrestricted substitution"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.cut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 forward direction: restrict the run to each component and interpret successful calls"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.graft",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 4 converse: attach accepting runs at positive calls and verify every infinite path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Composition.substitution",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equation 53 for positive substitution of finite alternating automata on arbitrary Kripke structures"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.reindex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: reindex states preserving all transitions and priorities"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.jump_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: add or remove a single entry jump"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.unfold_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 58-59: fold the disjoint body copy onto the recursive machine"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.fixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke equations 57-62: recursive acceptance is a fixed point of the positive body"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Unfold.sandwich",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5: extremal bounds from the fixed point equation alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Extrema.least_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5, equation 56: least fixed point for the odd entry by exclusion of a recurring bad return"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Extrema.greatest_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemma 5, equation 56: greatest fixed point for the even entry by repeated grafting"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.recurrence_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Example 1 Formula 2: the compiled nested automaton recognises infinite visits on one path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.identity_boundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1 boundary: the compiled identity bodies separate least and greatest solutions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.at_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Lemmas 2-3: re-root accepting graphs at local Boolean and modal obligations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.negative_origin",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: the compiler only negates original atoms and preserves positive binder holes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1 by Lemmas 2, 3 and 5 for indexed positive formulas and arbitrary valuations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: finite alternating automaton acceptance iff modal satisfaction on arbitrary pointed models"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.accepts_iff_segments",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorem 1: flat acceptance and the return-segment presentation recognise the same worlds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Wilke.Compiler.wins_iff_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke Theorems 1 and 3: winning strategies of the compiled game iff satisfaction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.exists_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Baire space: countable union of projections of closed pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.forall_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Baire space: countable intersection via interleaved witnesses"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.codes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Prefix coding of projections of sequentially closed relations on Baire space"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.diagonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "The complement of the universal diagonal is not a closed projection"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.test_both",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Both polarities of each diagonal prefix test admit closed projections"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.marked_both",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Closed projections for both readings of a binary vertex label"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.recurrence_diagonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Wilke existential path recurrence on the binary coding iff the diagonal holds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.upward",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Ascending chain law for least-compatible bodies on the binary tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.downward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Descending chain law for greatest-compatible bodies on the binary tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.least_stages",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Least fixed point as a union of finite stages on binary trees under the scope condition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.greatest_stages",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Greatest fixed point as an intersection of finite stages under the dual scope condition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.both_sat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Both polarities of alternation-free satisfaction admit closed projections on coded trees"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No alternation-free equivalent of Wilke recurrence on all diagonal trees"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Diagonal.no_uniform_recurrence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No single alternation-free formula for existential recurrence over all models on the vertex type"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Carreiro.recurrence_iff",
+      "axioms": [],
+      "role": "Carreiro et al. p. 15:15 and Wilke Example 1: equivalence of the two recurrence formulas"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Carreiro.visits_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Carreiro et al. p. 15:15: infinitely many observations on a single path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_path_iff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Finite quotient paths lift to a congruence or an actual reduction path"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.class_infinite_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ],
+      "role": "Infinite quotient paths lift with the chosen initial process"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 1 up to final target congruence under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 2 on concrete processes under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.conditional_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Theorem 3 on concrete processes under First and Commutes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_step",
+      "axioms": [],
+      "role": "Asynchronous target steps expose a single communication in a static context"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_inert",
+      "axioms": [],
+      "role": "Inert steps expose a single isolated private pair in a static context"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.separate_square",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 9: commuting square for separately exposed communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commutes_of_alignment",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 on classes under joint alignment of congruent exposures"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_of_recovery",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8 with Observation 4 on classes under recovery of exposed pairs"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.same_holes",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Boudol context translation preserves the ordered list of typed hole occurrences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.fill_translation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Filling translated argument contexts commutes with the scoped Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Contexts.compositional",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Definition 2(1) and section 4.1: one scoped asynchronous context for all arguments"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Frame.collect",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 4: collect restrictions on the path to the hole uniformly for all fillings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_step",
+      "axioms": [],
+      "role": "Target reduction iff a communicating pair is exposed with a shared residual under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.collected_inert",
+      "axioms": [],
+      "role": "Inert reduction iff an isolated pair is exposed with a shared residual under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.async_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Async syntax is invariant under target structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.async_step",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Asynchronous target steps preserve the asynchronous grammar"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.plain_form",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4: a residual is congruent to a plain term under restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.factor_names",
+      "axioms": [],
+      "role": "Factor a scoped process through any name map whose image covers its free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.trim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4: remove vacuous restrictions by a shared injection for all supported fillings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_after",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Opening the input binder after communication commutes with any outer name map"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.invert_before",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Injective renaming reflects the communicating pair and its substitution result"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.normal_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 4 for scoped asynchronous terms: plain residual and no unused restrictions on entry"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.unmap_expansion",
+      "axioms": [],
+      "role": "A single replication expansion lifts through arbitrary scoped renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansion",
+      "axioms": [],
+      "role": "Each replication expansion of an encoding has a source expansion with the exact translated result"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_expansions",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 6: reflection of finite replication expansion sequences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lower_neighbour",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Reflect a neighbouring reduction across a fresh restriction even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_fresh",
+      "axioms": [],
+      "role": "Weakening a process into a fresh scope leaves its private index unused"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Observation 2: structural congruence preserves free names in either syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_step",
+      "axioms": [
+        "propext"
+      ],
+      "role": "A communication introduces no new free names, including under extrusion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Pick.compare",
+      "axioms": [],
+      "role": "Two selected parallel occurrences coincide or can be removed in either order"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.same",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 1 with shared presentation: private subject forces identical choices"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Select.distinct",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Van Glabbeek Lemma 9 case 2 with shared presentation: distinct subjects leave one common residual"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_peak",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 with two choices in one scoped tree: same derivative or disjoint square"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_outcome",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport both outcomes of a shared private peak across endpoint congruences"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commute_shared",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 9 on classes assuming existence of shared prefix presentations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.chosen_endpoint",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: a chosen path reaches the literal image and the swapped term has the same class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.representative",
+      "axioms": [],
+      "role": "Scoped control: swapping the terminal output components preserves structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.reachable",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: Step.via can return the swapped representative after three communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.terminal",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Scoped control: the swapped output admits no target step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.outside",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Scoped control: no process translates to the swapped output as literal syntax"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Literal.literal_fails",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Negative control: literal completion from every target derivative fails for scoped Step.via and encode"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_pair_at",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "A selected first communication reaches the explicit pending state with two private moves left"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recognise_pair",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "The pending sender and receiver under any translated static context satisfy the recognition premise"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_recognised",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8: recognised prefixes yield a source step and two exact private communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recover_first",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 8 and Observation 4 under preparation and prefix recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_on_classes",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the first-step premise on structural classes under preparation and recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expansion_join",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5, replication case: finite forward expansions join including nested duplication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_replay",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: replay one expansion in either direction across rigid structural rules"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.replay_many",
+      "axioms": [],
+      "role": "Transport finite expansion paths through a rigid structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.factor_congruence",
+      "axioms": [],
+      "role": "Van Glabbeek Lemma 5: factor target congruence into expansions, rigid laws and folds"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.congr",
+      "axioms": [],
+      "role": "Every rigid rearrangement is a target congruence without using replication expansion"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.outside",
+      "axioms": [],
+      "role": "Move a parallel component through a restriction stack without replication unfolding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_plain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Expose a plain parallel body using only rigid structural laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.rigid_trim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Remove unused restrictions by rigid laws for all fillings in the retained scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.postpone_folds",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Postpone all replication folds of the exposed pair until after communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Restore a plain residual and live restrictions on both sides using rigid laws only"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.preparation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 5: prepare any asynchronous reduction by forward expansions and rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "First target move on classes now requires only source-prefix recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.count_rigid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Observation 1: exposed prefix multiplicities of a fixed name survive rigid laws"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.bound_payload",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 7: an exposed first payload is bound, outside the initial name scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.roles_rigid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Van Glabbeek Lemma 7, local name roles and receiver shapes are invariant under rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.roles_encode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Boudol translations satisfy the active prefix roles with only source names in the outer scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.open_roles",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Recover active auxiliary balances under a stack of restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Pick.rigid",
+      "axioms": [],
+      "role": "Expose a selected prefix without unfolding a replication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.prefix_origins",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Recover receiver and private wait shapes with their freshness constraints, before source reconstruction"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rebind_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Isolate an internal name below other restrictions when its lifted slot is fresh"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Complete any first target step by two private moves in a shared target context, without source recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expand_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Keep an isolated private communication available through finite asynchronous expansions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expands_async_congr",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Interpret a sequence of expansions of an asynchronous process as structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rigid_peak",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Remove replication rules between competing redex presentations, without assuming shared positions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Normalise a private pair while trimming the same outer binders before and after the step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.plain_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Give both sides of an asynchronous private peak live scopes and plain residuals, before matching positions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.rigid",
+      "axioms": [],
+      "role": "Interpret the parallel matching laws as rigid structural rearrangements"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.select",
+      "axioms": [],
+      "role": "Transport both selected occurrences and match their residuals"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_before",
+      "axioms": [],
+      "role": "Select both prefixes in an explicit pair with a parallel neighbour"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.project",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover a matching choice and the congruent result of its communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.shared_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive a shared presentation for asynchronous peaks given scoped matching of plain forms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.outcome_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive the two alternatives of Lemma 9 on asynchronous terms conditional on scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lift_completion",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Lift a class completion to syntax allowing final congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.lift_success",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transfer reachable success given completion on classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.asynchronous_move",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Every target transition preserves the asynchronous class predicate"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reachable_async",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Every target class reachable from an encoding is asynchronous"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.restrict_private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Restrict private paths to asynchronous classes without losing any such path from an asynchronous class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_async",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lift source recognition to the restricted private relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.commute_async",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive commutation for the restricted private relation under scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.paths_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive finite path completion and divergence reflection under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional operational soundness up to final target congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.divergence_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional divergence reflection on representatives under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.success_of_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional reachable success equivalence on representatives under recognition and scoped matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.embed_injective",
+      "axioms": [],
+      "role": "Distinct outer names remain distinct under nested restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.transport",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport every body across an injective scope map that fixes the outer names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.map",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport rigid laws through arbitrary renamings"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.plain_iff",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Opening a plain body only renames its free names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.mapped",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Compose renamings before opening the active restrictions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.tracks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport a disjoint allocation of names through rigid rearrangements up to parallel matching"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.free_image",
+      "axioms": [],
+      "role": "Free occurrences survive renaming even for non-injective maps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.canonical",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Open a restricted plain body with its own internal names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.read_scope",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Recover the partial assignment of binder names from an opening"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.live_injection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every live binder receives a genuine distinct name that preserves the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.vacuous_scope",
+      "axioms": [],
+      "role": "Vacuous binders can defeat the injection despite rigid congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.rename_injective",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Renaming along an injection reflects exact equality"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Match.reflect_some",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Reflect parallel matching across weakening, including an empty outer scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_bijection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Observation 1 on scoped terms with a bijection of live names fixing the outer interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.scope_matching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Establish the scoped matching premise for arbitrary name types"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 9 for an isolated private pair with noncongruent derivatives in the asynchronous calculus"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.private_commutes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Derive the commuting square on classes for the asynchronous private relation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.one_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 1, keep the same path bound across one private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.many_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 2, keep the same path bound across a finite private chain"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Corollary 3, retain an infinite target path after a private step"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.infinite_private_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lift retention of an infinite path to the specified target representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.consequences_of_recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Conditional soundness up to congruence, divergence reflection and reachable success given source recognition"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary",
+      "axioms": [
+        "propext"
+      ],
+      "role": "The post-substitution freshness test alone permits an ordinary self-payload step excluded by the local private rule"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.peel",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Split outer restrictions from any remaining active binders"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.source",
+      "axioms": [],
+      "role": "Interpret rigid rearrangement in the source structural theory"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Rigid.encoded",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Lift source rigid laws through the Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Restrictions.encode_wrap",
+      "axioms": [],
+      "role": "Translation commutes with the outer restriction stack"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Opening.free",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Keep every free occurrence when opening the active names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.source_allocation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 7, recover a source scope and disjoint auxiliary supply for a matched target form"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_offer",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Decompose a translated output as a restriction on a message and its wait"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.encode_reply",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Identify the reply of a translated input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.expose_offer",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Identify the exact two components after opening the private binder"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.layout_of_opening",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Associate exposed target components with a plain source and disjoint auxiliary names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.avoid",
+      "axioms": [],
+      "role": "An exposed component uses no name outside its source image and auxiliary supply"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.reclose",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Reclose the translated outputs of an exposed source while retaining a fresh neighbour"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Layout.restore",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the translation of the residual in the same outer scope as a neighbour over source names"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_output",
+      "axioms": [],
+      "role": "Recover the source output and its own private wait while retaining unrelated components"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_input",
+      "axioms": [],
+      "role": "Recover a source input on the original subject and exclude auxiliary waits"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.select_source_pair",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Recover both source occurrences with one residual and a private name absent from it"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.regroup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Isolate the pending handshake from a fresh neighbour in the exposed target scope"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.map_pending",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Transport pending handshakes by renaming the interface"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.source_context",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 7, recover both source prefixes and the translated neighbour of the supplied derivative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.recognition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Discharge the scoped source recognition premise for all prepared communications"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.first_reaction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Lemma 8 and Observation 4, every initial derivative admits two private steps to the exact source translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_paths",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Iterate operational completeness over all finite reference paths"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Complete arbitrary target paths to the translated source class"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.finish_or_congruent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Distinguish a congruent endpoint from a path to the exact translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.sound_modulo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Operational soundness modulo final structural congruence for the scoped reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reflect_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 2, reflect infinite reduction paths to the reference source"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reachable_success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 3, equivalence of reachable success in the scoped reference calculi"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_representatives",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with target structural congruence for the reference encoding"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.weak_classes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate weak operational correspondence with equality on reference classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_correspondence",
+      "axioms": [],
+      "role": "Target structural congruence is a reduction correspondence simulation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.target_observations",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Target structural congruence respects reachable success and reflects divergence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.reference_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Instantiate the Peters and van Glabbeek weak witness with the scoped Boudol graph and observations"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.InertPaths.private_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Retain the private path in the class induction for van Glabbeek Theorem 1"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_boundary_at",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Check the closed self-payload term over any ambient name type"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.zero_no_inert",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Zero has no private move even after structural rearrangement"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.complete_privately",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Every reachable reference class can reach an encoded source class by private moves alone"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.after_stationary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "An endpoint without private moves can only reduce to a state admitting a private move"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.self_payload_unreachable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Exclude the entire self-payload class from translated reachability"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.no_self_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "No finite translated run ends at the closed control or a structurally congruent representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_map",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Pull back channel roles along arbitrary name maps"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_encode",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Assign the three message roles to every Boudol translation"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_congr",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve roles in both directions of target structural congruence"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.sorted_step",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve roles through asynchronous communication"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Boudol.Handshake.no_self_subterm",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Exclude self-payload outputs in every subterm of every reachable representative"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.step_scoped",
+      "axioms": [],
+      "role": "Preserve both scope indices for every delayed-shift reduction rule"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.source_closed",
+      "axioms": [],
+      "role": "Check closedness of the erased simply typed witness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.ExplicitLoop.closed_failure",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Refute strong normalisation even on the subtype of closed explicit terms"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.taken_record",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Recover the exact labelled occurrence from the incoming label"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.disabled_record",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Equate disabledness on the labelled and augmented states"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.weak_record",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve and reflect weak fairness with incoming labels"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.strong_record",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Preserve and reflect strong fairness with incoming labels"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.erase_iff",
+      "axioms": [],
+      "role": "Characterise exact occurrence erasure by agreement on changing parallel edges"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.LabelledFairness.disabled_endpoints",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Show that erasing labels existentially preserves disabledness"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.framing",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Zalakain and Dardha Theorem 1 for pairs of natural multiplicities"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.swap",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "role": "Parallel commutation case of subject congruence for the graded instance"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.Leftovers.two_clients",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Type two parallel request and reply clients with one shared capability pair"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.discrete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 2.1, represent every continuous discrete observation by a well-founded input tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.continuous_run",
+      "axioms": [],
+      "role": "Each output of the unfolded coalgebra is determined by a finite input prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.skipped_symbol",
+      "axioms": [],
+      "role": "Applying the unadjusted tail to the unread input skips an element"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.fast_forward",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Section 3.2, preserve the current output and advance the continuation through the input prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 3.1, reproduce a coordinatewise continuous stream function on every input"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.sound",
+      "axioms": [
+        "propext"
+      ],
+      "role": "Parrow et al. Theorem 6 under nominal laws and induction on alpha classes"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.distinguish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Parrow et al. Lemma 8 via the pointwise stabilizer orbit"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Frame.complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Parrow et al. Theorem 9 for bounded finitely supported conjunctions"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.support_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Transpositions preserve the name family but no finite set fixes each member"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.NominalModal.Control.empty_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "A two-state model with static agreement and an empty matching image"
     }
   ]
 }

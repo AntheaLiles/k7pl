@@ -143,10 +143,14 @@ ne sont pas des canaux d'effet mais les continuations de l'un d'eux (§{num "sec
 ligne (on ne transmet qu'un nom de programme, ou son propre maillon suivant), un terme traduit ne peut ni _créer_ ni
 _recevoir_ un nom d'effet : il ne peut donc en mentionner aucun qu'il n'ait reçu de la traduction elle-même.
 
-_La substitution_ est prise discrète, et ce n'est pas une paresse : c'est ce qui rend le seul théorème à redémontrer
-immédiat. Le cadre emprunté dérive en général deux préordres d'usage et n'exige de la substitution qu'elle _raffine_ la
-sorte ; en prenant $`\#` égal à l'égalité, ces préordres deviennent l'identité et la clôture se lit sans induction. Le
-typage est déjà fait par les types de session, et les sortes n'ont pas à le refaire.
+_La substitution_ conserve ici la sorte du nom remplacé. Les préordres d'usage des termes et des motifs
+se calculent séparément, à partir des compatibilités d'émission et de réception
+{cite "borgstromSortedSemanticFramework2016"}[] (définitions 2.3 et 2.4). Deux opérations distinctes
+$`a` et $`b` à un même niveau en donnent un test. Leurs sortes ont les mêmes possibilités comme canaux
+et comme objets des deux prédicats du tableau {num "tab:capacites"}[]. Elles sont donc mutuellement
+comparables pour les deux préordres. Pourtant $`\#` interdit de substituer l'une à l'autre. La preuve
+de clôture doit utiliser l'égalité des sortes effectivement substituées, sans supposer que les préordres
+se réduisent à l'identité.
 
 # Le bon sortage
 %%%
@@ -183,11 +187,32 @@ traduction emploie pour passer un fil sans événement.
 :::
 ::::
 
-La quatrième clause est l'endroit où l'on sort du cadre emprunté, et cela se dit. Ce cadre est un cadre de communication
-_binaire_ ; ses auteurs signalent qu'ils héritent du $`\pi`-calcul l'encodage du join-calculus plutôt que d'en traiter
-les primitives. Or K7PL tient l'atomicité d'un motif de jonction pour primitive : c'est une transition de réseau de
-Petri consommant plusieurs places d'un seul tenant, et c'est P1 qui le veut. On ajoute donc la clause, _qui est une
-conjonction de la deuxième_, et l'on redémontre ci-dessous ce que l'on n'hérite plus.
+La quatrième clause étend le cadre binaire de Borgström et de ses coauteurs.
+Ce cadre hérite du calcul π un encodage du calcul de jonction.
+K7PL retient comme primitive la consommation atomique des occurrences d'un motif de jonction, au titre de P1.
+Un tir de réseau de Petri consomme lui aussi les jetons requis en un seul pas {cite "nielsenPetriNets1981"}[].
+La quatrième clause combine les contrôles de la deuxième. Examinons la clôture du jugement de sortes.
+Cette conjonction ne définit ni un appariement atomique ni une bisimulation.
+
+_Un test de la condition d'appariement._ Borgström et ses coauteurs {cite "borgstromSortedSemanticFramework2016"}[]
+exigent à la définition 2.5 que tout succès fournisse une substitution admissible.
+Leur exemple 2.6 lie une seule variable et refuse les messages incompatibles avec elle.
+
+Prenons deux niveaux $`L\sqsubset H` et trois noms de programme.
+Le canal $`c` et le lieur $`x` ont le niveau $`H`, la charge $`v` le niveau $`L`.
+Les deux préfixes $`\overline c\langle v\rangle.P` et $`c(x).Q` passent chacun le contrôle des capacités.
+Pourtant $`[x:=v]` change la sorte de $`x`.
+Un appariement fondé sur les deux capacités seules enfreindrait donc la définition 2.5.
+Avec la substitution stricte, le filtre refuse ce couple. Un lieur de niveau $`L` l'accepterait.
+Prouver que la traduction exclut les couples incompatibles reste une obligation de progrès.
+
+_Lieurs et restriction._ Dans $`(\nu y)c(x).\overline x\langle z\rangle.0`, prenons des noms distincts de même sorte
+de programme et substituons $`y` à $`z`. Renommer d'abord le nom restreint en un nom frais conserve $`y` libre.
+Le remplacement textuel le capture sans changer aucune sorte.
+Le théorème 2.11, première partie, se spécialise à des noms libres de sorte fixe et à des lieurs codés par indices.
+Cette spécialisation traite entrée, sortie, restriction, parallèle et inaction.
+Elle laisse ouvertes la préservation par transition et la traduction des jonctions et des transferts.
+Le théorème 3.19 sur la congruence structurelle suppose une instance du cadre.
 
 ::::lemma (label := "thm:cloture_sortage") (level := "langage") (role := "lemma") (state := "under-review") (evidence := "proofsketch") (scope := "graded-typing")
 :::title
@@ -317,8 +342,15 @@ seul niveau pour {sc}[Tick] et pour l'opération ; $`\mathcal{L}` est supposé f
 :::
 ::::
 
-Pour un seul niveau, la formule ({num "eq:traduction-fils"}[]) redonne celles de ({num "eq:traduction-temps"}[]),
-l'événement de {sc}[Tick] étant le fil lui-même. Une opération dont la famille $`\kappa` n'est pas concentrée en un
+Le passage à une famille de fils conserve la question de liaison du résultat.
+Dans $`x(x').\llbracket c_2\rrbracket`, la réception lie $`x'`.
+La traduction doit encore relier cette liaison aux usages de la variable source $`x`
+({num "thm:commutation_traduction"}[]). La séparation des niveaux ne règle pas cette substitution.
+
+À un seul niveau, le fil identifie le niveau du {sc}[Tick].
+La comparaison avec {num "eq:traduction-temps"}[] demande de décoder la charge unité sur ce fil
+comme l'étiquette de son niveau. Les deux écritures diffèrent sur la charge transmise.
+Une opération dont la famille $`\kappa` n'est pas concentrée en un
 niveau n'a pas de clause : elle demande de choisir sur quels fils son événement s'écrit, et le texte ne le dit pas. Les
 sortes sont celles du tableau {num "tab:capacites"}[] : $`t_k` est de sorte $`\langle \mathsf{temps}, k\rangle` ou
 $`\langle \mathsf{maillon}, k\rangle`, $`t'_k` et $`t''_k` de sorte $`\langle \mathsf{maillon}, k\rangle`. Les
@@ -329,8 +361,24 @@ Ce que le gestionnaire reçoit se lit alors sur les sortes. Le gestionnaire du n
 $`J_k(P)` le mot des événements qu'il reçoit au long d'une exécution de $`P`, et $`J(P) = (J_k(P))_{k \in \mathcal{L}}`
 le _journal_. La projection observationnelle du §{num "sec:g-regles"}[], définie plus haut comme la suppression des
 événements dont le nom est de niveau $`\not\sqsubseteq \ell`, est ici la restriction du journal aux niveaux $`k
-\sqsubseteq \ell` : $`\pi^{\flat}_{\ell}(J) = (J_k)_{k \sqsubseteq \ell}`. Le mot de chaque fil est bien défini parce
-que la chaîne est linéaire, ce que l'énoncé suivant précise.
+\sqsubseteq \ell` : $`\pi^{\flat}_{\ell}(J) = (J_k)_{k \sqsubseteq \ell}`. Le mot dépend de l'exécution considérée.
+
+La clause de transfert de {num "eq:bon-sortage"}[] accepte un canal ambiant $`t` et un maillon
+$`u` de même niveau. Leurs sortes diffèrent. La substitution de $`t` à $`u` sort donc des hypothèses
+de {num "thm:cloture_sortage"}[]. L'égalité des sortes reste exigée pour la substitution ordinaire.
+
+Deux mécanismes restent à comparer. Dans CP, la règle AxCut de Wadler
+{cite "wadlerPropositionsSessions2012"}[] élimine le lien sous une coupure par substitution.
+Pour K7PL, une règle spécialisée pourrait raccorder l'émission sur le maillon privé au canal ambiant.
+Elle devrait préserver le niveau, la linéarité et le confinement sans autoriser la transmission
+du nom ambiant comme charge. Un lien libre exige encore un contexte qui ferme la coupure.
+
+Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[] construisent, à la proposition 4.2,
+un médiateur synchrone qui suit le protocole dans les deux sens.
+La seconde piste de K7PL est un relais typé explicite qui reçoit l'événement et son maillon
+puis les réémet vers le gestionnaire. Ce relais demande un jugement propre.
+La capacité de réception du programme traduit n'autorise pas la réception d'un maillon.
+Restent à vérifier le progrès, les pas internes, leur coût et l'absence de divergence supplémentaire.
 
 ::::thm (label := "thm:chaine_fils") (status := "proposition")
 :::title
@@ -360,18 +408,32 @@ restreignable, produit une fois et consommé une fois. Les éliminations pures t
 et ne touche aucun fil, puis passent $`\vec t` et $`\vec t'` à leur corps ; quand plusieurs corps existent, un seul
 s'exécute, et l'usage est linéaire dans chacun.
 
-L'ordre se lit sur le {sc}[Let] : $`\vec t''` n'est connu du gestionnaire qu'une fois que $`c_1` l'a émis, donc après
-tout événement de $`c_1`, et $`c_2` n'émet que sur ce maillon. La chaîne reproduit ainsi l'ordre de séquencement, que la
-composition parallèle du métalangage, commutative, ne donnait pas. _Cette proposition est établie sur le fragment
-qu'elle nomme et seulement sur lui_ : la traduction n'a pas de clause pour l'application, pour l'opération à portée ni
-pour la couche 2, et l'énoncé y reste à étendre. Pour $`\mathsf{spawn}` il ne s'étend pas tel quel : une fibrille
-engendrée ouvre une chaîne de plus, et d'où vient son canal ambiant est une question que le texte ne tranche pas.
+Dans le cas du {sc}[Let], le gestionnaire d'un niveau suit le maillon reçu au niveau considéré.
+Quand le premier calcul n'y émet rien, la continuité dépend du transfert.
+L'induction doit montrer qu'aucun autre chemin ne donne accès au maillon suivant.
+La linéarité des occurrences dans la traduction ne garantit pas la réception de chaque événement.
+:::
+
+:::note
+_Obligation ouverte._ L'égalité du journal complet reste la cible sur le fragment de l'énoncé.
+Sur chaque préfixe, on compare les réceptions de chaque niveau à un préfixe des événements
+source de ce niveau. À la fin, on demande l'égalité de chacun des mots.
+Le pas qui livre le résultat et celui qui achève le journal peuvent différer.
+
+Considérons un {sc}[Tick] isolé. Dans la lecture asynchrone, le résultat peut arriver alors
+que le journal est encore vide. Avec deux {sc}[Tick] successifs de niveaux distincts,
+le second gestionnaire peut recevoir avant le premier. La famille des mots ne détermine
+donc pas à elle seule l'ordre causal entre niveaux.
+
+Deux contrats restent à comparer. Exiger l'égalité dès la remise du résultat demande
+de synchroniser cette remise avec le journal. Séparer remise et validation demande de préciser
+les écritures en attente et la reprise après une panne entre ces deux instants.
+La réception par le gestionnaire ne prouve pas la persistance de l'écriture.
 :::
 ::::
 
-Trois conséquences se lisent sur cet énoncé, et aucune n'est démontrée au-delà de ce fragment. La première est que la
-restriction aux maillons ne laisse pas un programme cacher ses événements : un maillon créé qui ne serait ni transmis
-sur un fil ni cible d'un transfert serait un événement émis hors de toute chaîne, et l'énoncé l'exclut sur le fragment.
+La première conséquence visée est que le programme ne peut cacher ses événements par restriction.
+Elle dépend du raccord des transferts et du progrès des gestionnaires.
 La deuxième est que la projection observationnelle est _définissable dans la cible_ : c'est une restriction du journal,
 non une opération sur la trace source. La troisième est que le niveau d'un fil vient de l'effet et non du grade, comme
 celui des autres sortes : l'oubli des grades n'a pas à en tenir compte.
@@ -431,6 +493,16 @@ comparaison des fils : deux processus sont $`\ell`-_comparables_ lorsque, pour c
 journaux $`J_k` de l'un et de l'autre sont comparables pour le préfixe (§{num "sec:g-sortes-fil"}[]) ; ils sont _égaux_
 quand les deux ont terminé.
 
+Une fusion de noms {cite "parrowFusion1998"}[] éprouve la bijection.
+Supposons deux paires $`(a,a')` et $`(b,b')` de noms distincts de part et d'autre.
+Identifier les noms à gauche seulement donnerait deux images à un nom. À droite seulement, on perdrait l'injectivité.
+Identifier les noms des deux côtés donne une bijection entre classes, sans étendre la bijection initiale.
+Même à niveau égal, un maillon et un canal de temps ambiant n'ont pas la même sorte.
+Même à sorte égale, deux usages indépendants peuvent alors réclamer deux fois le même droit linéaire.
+Le remplacement peut aussi rendre un canal accessible à une continuation qui ne le connaissait pas.
+Conserver les noms distincts protège ces séparations mais exclut le test par identification.
+Passer aux classes demande de justifier la portée, les droits et la relation des continuations, puis le rejeu.
+
 ::::formula (label := "eq:relation-sessions-mondes") (kind := "formule")
 ```
 \begin{align*}
@@ -454,6 +526,23 @@ $`\alpha` sur $`z`.
 :::
 ::::
 
+Pour un canal visible, les deux écritures de $`\mathbf{End}` demandent une comparaison.
+La première exige les deux fermetures. Dans {num "eq:relation-sessions-mondes"}[],
+l'implication compare les journaux si les deux côtés peuvent fermer.
+Si un seul peut fermer, son antécédent est faux.
+
+Gardons cette lecture conditionnelle et étudions séparément une lecture sensible à la fermeture.
+Cette dernière demande aussi que la possibilité de fermer de chaque côté entraîne celle de l'autre.
+Deux côtés bloqués satisfont encore cet accord. La cible forte de fermeture effective des deux côtés
+demande donc un argument de progrès. La même question se pose pour l'émission et la sélection.
+
+La comparabilité des préfixes ne donne pas une équivalence.
+Pour deux événements visibles distincts $`a` et $`b`, les mots $`a` et $`b` sont chacun comparables
+au mot vide d'une exécution encore en attente. Ils sont incomparables entre eux.
+Avec deux exécutions closes aux mots distincts et une troisième bloquée au mot vide,
+la clause conditionnelle de fin perd elle aussi la transitivité.
+Ces tests portent sur les prédicats. Leur réalisation par des sessions bien typées reste à établir.
+
 Pour les noms échangés, $`(y,y') \in \mathcal{R}^{\theta}_\ell\llbracket V \rrbracket` se lit sur la relation des
 valeurs (formule {num "eq:relation-logique"}[]) par la traduction : $`y` et $`y'` sont les images de deux valeurs
 apparentées ; pour une localisation ou un canal dont le niveau est $`\sqsubseteq \ell`, $`y' = \theta(y)` ; au-dessus de
@@ -463,9 +552,12 @@ ce qui se vérifie clause par clause. La définition est par récurrence sur $`S
 relevant de la formule ({num "eq:relation-logique"}[]) pour leurs points fixes ; $`\mathsf{Chan}\;S` ne contenant $`S`
 que comme sous-terme, la récurrence sur la paire $`(V, S)` est bien fondée.
 
-Trois choses n'y sont pas écrites, et elles se disent. La _délégation_, l'échange d'un canal de session comme valeur
-($`V = \mathsf{Chan}\;S'`), demande de relier aussi le processus qui tient l'autre extrémité ; la clause ne traite que
-les données et les localisations. Le contenu des trois modalités temporelles (ce que « après un délai » ou « à tout
+La clause compare les données et les localisations. Le choix concernant la délégation reste ouvert.
+Sans délégation, il reste à relier la restriction sur les charges au typage des messages.
+Avec délégation, pour $`V = \mathsf{Chan}\;S'`, la relation doit suivre le détenteur de chaque extrémité,
+la correspondance des noms et l'état du protocole pendant le transfert.
+
+Le contenu des trois modalités temporelles (ce que « après un délai » ou « à tout
 instant » veut dire à l'exécution) suppose une horloge que la relation → n'a pas : la clause se borne à y comparer les
 fils, et la lecture de $`\bigcirc`, $`\Box`, $`\Diamond` suit la lecture séquentielle retenue pour les formes
 temporelles, où la durée d'attente n'est pas un pas de la relation (§{num "sec:g-semantique"}[]). Et la comparaison est
@@ -512,10 +604,9 @@ précède plutôt qu'à l'abandonner.
    par l'effet, et la jointure des niveaux de lecture, bornée par {sc}[Op] et {sc}[Case], est la
    règle de propagation. Il ne reste rien à vérifier ici.
 
-4. _La mécanisation ne s'appuiera sur rien._ La métathéorie du cadre emprunté n'est vérifiée par
-   machine que pour une unique sorte de noms. Le cas d'un sortage arbitraire y est établi à la main,
-   et ses auteurs signalent qu'un traitement mécanisé passant à l'échelle reste à faire. La
-conception retenue ici a de nombreuses sortes. C'est une charge, non un obstacle.
+4. _Portée de la mécanisation._ Borgström et ses coauteurs {cite "borgstromSortedSemanticFramework2016"}[]
+   distinguent le cas à une sorte de noms traité avec Nominal Isabelle et le passage manuel aux sortes multiples.
+   Le contrôle de substitution sur le fragment binaire ne couvre pas ce passage.
 
 5. _Les conditions de bonne formation du cadre emprunté n'ont pas été revérifiées pour le prédicat
    d'émission étendu._ La capacité qui transmet un maillon le long d'un fil, et la clause du
@@ -523,7 +614,7 @@ conception retenue ici a de nombreuses sortes. C'est une charge, non un obstacle
    respectent l'équivariance sur les noms que le cadre exige ; la vérification n'est pas faite, et
    la clôture par substitution (théorème {num "thm:cloture_sortage"}[]) ne la remplace pas.
 
-6. _L'énoncé du fil de temps ne couvre que le fragment qu'il nomme._ L'application, l'opération à
+6. _La preuve sur le fragment à fils reste ouverte._ L'application, l'opération à
    portée et la couche 2 n'ont pas de clause de traduction du fil. Pour $`\mathsf{spawn}`, la question
    est de fond : le canal ambiant d'une fibrille engendrée ne peut venir ni du programme, qui n'en crée
    pas, ni de la mère, qui n'en transmet pas ; il vient du gestionnaire, par un protocole que le texte

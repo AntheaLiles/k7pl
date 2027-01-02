@@ -21,12 +21,15 @@ tag := "c2-la-comonade-exponentielle-et"
 
 {label "sec:c2-la-comonade-exponentielle-et"}
 
-L'exponentielle vient de Girard, qui distingue les fragments cartésien, affine et linéaire comme restrictions
-successives de la contraction et de l'affaiblissement, et isole $`!` comme l'opérateur les restituant à la demande. Sa
-traduction de l'implication intuitionniste en $`!A \multimap B` établit que rien ne se perd à descendre au fragment
-linéaire : résultat dont la complétude pleine a depuis été démontrée
-{cite "toninhoInterconnectabilitySessionBasedLogical2018"}[], et sur lequel repose la sédimentation triadique tout
-entière. La formalisation catégorique exacte s'est révélée plus délicate que l'énoncé logique : les premières
+L'exponentielle de Girard autorise affaiblissement et contraction {cite "girardLinearLogic1987"}[].
+La traduction de l'implication intuitionniste en $`!A \multimap B` localise ces permissions sur l'argument.
+Hasegawa établit la complétude pleine de la traduction du λ-calcul simplement typé vers le λ-calcul linéaire
+{cite "hasegawaGirardTranslationLogical2000"}[].
+Aux types traduits, chaque terme cible provient, à égalité du calcul près, d'un terme source.
+K7PL retient cette direction pour étudier le passage du fragment cartésien au fragment linéaire.
+Les grades, les effets et l'observation des sessions exigent leur propre argument de pleine abstraction.
+
+La formalisation catégorique exacte s'est révélée plus délicate que l'énoncé logique : les premières
 propositions, identifiant $`!` à un foncteur muni des isomorphismes $`!(A \& B) \cong \, !A \otimes \, !B` et
 $`! \top \cong I`, laissaient sous-déterminée la compatibilité entre la comultiplication et le comonoïde induit sur
 chaque $`!A` : compatibilité pourtant nécessaire à la cartésianité de la catégorie de co-Kleisli. La correction est due
@@ -629,11 +632,12 @@ disponible puisque $`0 \le \omega`) et de produits binaires ($`\otimes` restrein
 $`c_{\omega,\omega}`, la somme y étant absorbante). La formalisation corrigée rappelée ci-dessus établit précisément que
 cette structure satisfait les lois d'une catégorie cartésienne.
 
-Deux statuts se distinguent ici, et les confondre serait se dénigrer. Que les foncteurs d'inclusion entre fragments
-soient fidèles est immédiat, vérifiable sur la construction. Que la catégorie de co-Kleisli du grade absorbant soit
-authentiquement cartésienne n'est pas assumé non plus : cela suit de la définition de catégorie linéaire retenue
-ci-dessus, dont la preuve est publiée et dont des formulations équivalentes sont établies {cite "SCHALK"}[],
-{cite "biermanWhatCategoricalModel1995"}[].
+La fidélité des inclusions entre fragments exige l'injectivité sur chaque ensemble de morphismes.
+Les inclusions de règles décrites ci-dessous en motivent la construction sur les dérivations.
+Elles laissent à établir la préservation des identités, de la composition et de la dénotation.
+La structure cartésienne au grade absorbant pose une question distincte.
+Les modèles de logique linéaire fournissent le cadre de comparaison {cite "SCHALK"}[]
+{cite "biermanWhatCategoricalModel1995"}[]. Son application au grade absorbant dépend des lois de l'exponentielle.
 
 Ce que ce document assume est le théorème de cohérence proprement dit (celui qui garantit que les diagrammes construits
 à partir des isomorphismes naturels commutent), et il l'assume comme le fait la littérature primaire dont il reprend les

@@ -29,9 +29,23 @@ d'annotations supplémentaires, certaines existentielles se délégueraient au s
 gouverné par P3 : reste au narrowing ce dont le coût de vérification est prévisible sans recherche, part au solveur ce
 qui exige une exploration dont la durée ne se borne pas syntaxiquement.
 
-Les types dépendants pragmatiques de Xi et Pfenning montrent qu'une fraction utile de la dépendance (tailles, indices)
-se vérifie sans les coûts d'annotation de la dépendance générale. C'est cette fraction, et non le calcul des
-constructions, que ce chapitre adopte. Deux langages récents confirment que l'économie n'est pas propre à K7PL : Futhark
+Xi et Pfenning séparent variables d'indice et variables de programme {cite "xiPractical1999"}[].
+Pour K7PL, le contexte $`0\cdot\Delta` annule les usages tout en gardant les noms et leurs types
+{cite "atkeySyntaxSemanticsQuantitative2018"}[]. Les indices autorisés restent disponibles pour former les types.
+Une liaison au grade nul ne donne aucun droit de lire sa valeur à l'exécution.
+
+Prenons un parcours de $`\mathsf{Vec}\;n\;A` qui conserve la longueur et compte une unité de travail par élément.
+L'indice $`n` vient du type. La famille de grades de travail est $`w(i)=i`.
+Pour $`n=3`, l'application indexée substitue $`3` dans le type du résultat et dans le grade
+({num "eq:regle-app-indexee"}[]). La fonction reçoit le vecteur une fois, même pour $`n=0`.
+Calculer l'indice en consommant le vecteur sous $`0\cdot\Delta` contredirait cette discipline.
+
+La couche 3 permet un corps pur terminant. Une capture affine utilisée à chaque tour exige $`n\leq 1` en couche 2.
+En couche 1, une capture strictement linéaire exige alors $`n=1`.
+Transmettre puis rendre un jeton unique autorise aussi le cas vide, mais impose de chaîner les étapes.
+Cette comparaison porte sur la consommation par tour. La règle {sc}[Vmap] demande sa propre justification du partage.
+
+Deux langages récents confirment que l'économie n'est pas propre à K7PL : Futhark
 obtient la mise à jour en place d'un tableau immuable par une simple analyse d'unicité, Dex élimine les vérifications de
 bornes par des indices typés sans recourir à la dépendance complète.
 
@@ -111,8 +125,8 @@ _Obligation ouverte._ La règle est ici une discipline vérifiée cas par cas, s
 _synthétique_ ferait mieux : la phase y étant une proposition du contexte, la discrimination ne serait pas interdite
 mais _inexprimable_, et la conservativité dans les deux phases s'en déduirait au lieu d'être vérifiée
 {cite "THEOCHARIS"}[]. Opérer cette transformation ferait de la règle une conséquence de l'encodage plutôt qu'une
-condition de bord, comme le document l'a fait ailleurs pour l'hygiène : passer d'une discipline appliquée à une
-propriété du type. Le contenu de la règle ne changerait pas.
+condition de bord, comme le vise aussi l'hygiène des expansions {num "thm:hygiene"}[].
+Le contenu de la règle ne changerait pas.
 :::
 
 Une troisième famille de contraintes ne porte pas sur une valeur figée mais sur son évolution. Le typestate est un
@@ -141,12 +155,10 @@ L'automate représenté est celui du protocole $`\mathsf{Send}(\mathsf{Int}, \ma
 :::
 ::::
 
-Chaque extrémité d'un canal de session est une ressource linéaire de $`\Delta` (chapitre 2,
-§{num "sec:c2-la-comonade-exponentielle-et"}[]), et le protocole qu'elle porte s'accompagne de son dual : à un
-$`\mathsf{Send}(T, P)` correspond nécessairement un $`\mathsf{Recv}(T, P^{\perp})` du côté opposé. Cette dualité n'est
-ni une hypothèse ni même une définition : elle est une _conséquence_, et c'est ce qui permet à ce chapitre de n'ajouter
-aucun constructeur de type. La figure {num "fig:session-dualite"}[] montre le même échange du point de vue des deux
-extrémités.
+Chaque extrémité de session est une ressource linéaire de $`\Delta`.
+À $`\mathsf{Send}(T,P)` doit correspondre $`\mathsf{Recv}(T,P^{\perp})` à l'autre extrémité.
+Le protocole change de polarité. La charge utile garde son type.
+La figure {num "fig:session-dualite"}[] donne les deux lectures de cet échange.
 
 ::::figure (label := "fig:session-dualite") (src := "session-protocol-as-dual-exchange") (alt := "Le même protocole vu comme un échange entre deux extrémités, en diagramme de séquence à deux lignes de vie. L'extrémité A, à gauche, porte Send de Int puis Recv de Bool puis End ; l'extrémité B, à droite, porte Recv de Int puis Send de Bool puis End. Deux flèches horizontales se succèdent de haut en bas : Send(Int) va de A vers B, puis Send(Bool) va de B vers A. Une note couvrant les deux lignes de vie indique End : les deux extrémités se terminent ensemble.") (width := "75")
 :::caption
@@ -158,58 +170,108 @@ Le protocole précédent vu depuis ses deux bouts, pour montrer que la dualité 
 :::
 ::::
 
-La grammaire ci-dessus ($`\mathsf{Send}`, $`\mathsf{Recv}`, $`\mathsf{select}`, $`\mathsf{offer}`, $`\mathsf{End}`) est
-une _syntaxe de surface_. L'élaboration la traduit en emboîtements d'implications linéaires, seule construction que le
-chapitre 2 ait eu à fournir (§{num "sec:c2-la-categorie-ambiante"}[]). La dualité tombe alors du retournement des
-arguments : $`\tau_1 \multimap \tau_2` est dual de $`\tau_2 \multimap \tau_1`, *le constructeur de fonction linéaire
-étant dual de lui-même*. Émettre et recevoir sont les deux lectures d'une même flèche, selon le côté où l'on se tient.
-Il n'y a pas d'involution à définir, pas de squelette à munir de duaux, pas de théorème d'adéquation à démontrer entre
-une involution syntaxique et une négation catégorique. C'est la démarche minimale attestée pour ajouter des sessions à
-un $`\lambda`-calcul linéaire, où l'on obtient absence de blocage et progrès global du seul système de types linéaire,
-par des preuves plus courtes que celles des systèmes à constructeurs dédiés
-{cite "jacobsSelfDualDistillationSession2022"}[]. Un bénéfice second, et il n'est pas mince : l'ambiante _C_ n'a besoin
+K7PL vise une élaboration des protocoles de surface dans l'implication linéaire.
+Le mécanisme se lit chez Jacobs, §4 {cite "jacobsSelfDualDistillationSession2022"}[].
+Il définit le dual des sessions finies de GV en échangeant envoi et réception, sélection et offre.
+La fin est son propre dual. Le lemme employé pour typer `fork` établit
+
+$$`\llbracket S\rrbracket = A\multimap B
+\quad\Longleftrightarrow\quad
+\llbracket\operatorname{dual}(S)\rrbracket = B\multimap A.`
+
+Par exemple, une réception attend une unité et livre la continuation avec la charge utile.
+L'envoi dual accepte cette paire et rend l'unité.
+Les choix binaires utilisent une somme et les messages un produit.
+La cible exprime ainsi la dualité des extrémités sans constructeur primitif de dualité.
+Le lemme compare les types. La simulation de l'échange exige aussi une traduction des termes.
+
+Considérons le protocole de GV $`S = {!}\mathbf{1}.(\mathbf{End}\oplus {!}\mathbf{1}.\mathbf{End})`.
+Le signe d'envoi de GV se distingue ici de l'exponentielle de Girard {cite "girardLinearLogic1987"}[].
+L'émetteur envoie l'unité, choisit la gauche et ferme, ou choisit la droite et envoie encore une unité avant de fermer.
+Le destinataire consomme la première unité dans les deux cas et la seconde dans la seule branche droite.
+
+Appliquons les définitions de Jacobs {cite "jacobsSelfDualDistillationSession2022"}[].
+Pour envoyer $`v` sur $`c`, le terme $`\mathsf{fork}(\lambda d.\,c\,(d,v))` remet au pair la continuation duale.
+Pour choisir à gauche sur $`k`, il devient $`\mathsf{fork}(\lambda e.\,k\,(\mathsf{inL}\;e))`.
+À droite, l'injection change et la continuation impose le second envoi.
+Réception, offre et fermeture appliquent chacune une barrière à l'unité.
+Le type du résultat distingue la paire, la somme et l'unité.
+
+Dans la lecture graduée de cet exemple, chaque extrémité a une demande de un.
+Deux envois successifs à droite consomment des extrémités distinctes obtenues par continuation.
+Additionner les demandes des deux branches compterait deux fois un choix exclusif.
+La règle {sc}[Send] de {num "eq:regles-couche2"}[] concerne une boîte aux lettres.
+Passer du terme de GV au jugement effectif sur les canaux exige des règles pour ces continuations.
+
+Honda introduit les types de session {cite "hondaTypesDyadicInteraction1993"}[].
+Honda, Vasconcelos et Kubo {cite "hondaLanguagePrimitives1998"}[] distinguent quatre réductions.
+`Link` ouvre une session sur un canal privé, `Com` transmet des données et `Label` choisit une branche.
+`Pass` transmet un canal de session à un autre processus. Cette opération définit la délégation dans leur calcul.
+Leur règle de communication met les deux partenaires en présence.
+Dans le profil asynchrone de K7PL, le dépôt et la consommation forment deux pas distincts.
+
+Caires et Pfenning en donnent une lecture intuitionniste {cite "cairesSessionTypesIntuitionistic2010"}[].
+Wadler développe le rapprochement avec la logique linéaire classique {cite "wadlerPropositionsSessions2012"}[].
+K7PL vise la préservation des types et de la dualité par élaboration dans l'implication linéaire.
+Chez Caires et Pfenning, le théorème 5.3 relie un pas du processus à la transformation de sa dérivation.
+La préservation du typage en découle au théorème 5.6.
+Le théorème 5.8 exige deux contextes vides, un canal offert de type unité et un processus actif.
+Cette activité requiert un préfixe non répliqué exposé à restriction et composition parallèle près.
+Le passage aux ressources graduées, aux gardes conjointes et aux délais demande une correspondance explicite.
+
+Chez Jacobs, le progrès global du théorème 2 dépend d'un invariant de configuration
+{cite "jacobsSelfDualDistillationSession2022"}[].
+Pour K7PL, l'absence de blocage demande de relier le graphe statique aux attentes après chaque transition.
+Le progrès d'un processus quelconque ne garantit pas celui d'une session donnée.
+
+Un bénéfice second, et il n'est pas mince : l'ambiante _C_ n'a besoin
 d'aucune négation. Elle reste une catégorie monoïdale symétrique close, cadre dans lequel les exponentielles du
 §{num "sec:c2-la-comonade-exponentielle-et"}[] sont parfaitement définies : la structure sans négation de la logique
 linéaire multiplicative supporte $`!` et $`?`, la relation de De Morgan y étant remplacée par la force tensorielle
 {cite "bluteStorageTensorialStrength1996"}[].
 
-Le motif est celui que la condition de clôture du chapitre 1 (§{num "sec:c1-axiomatique-germinale"}[]) impose : toute
-extension doit se projeter sur les composantes existantes plutôt que d'en ajouter. Faire des cinq formes de protocole
-autant de constructeurs primitifs y contreviendrait : cinq primitives, une définition de dualité, une
-structure catégorique et un théorème là où $`\multimap`, présent depuis le
-§{num "sec:c2-la-categorie-ambiante"}[], suffit.
-
-La préservation des types par cet encodage est revendiquée sans démonstration, comme le consigne l'obligation qui suit.
+La condition de clôture du chapitre 1 motive l'emploi des constructions déjà disponibles.
+L'objectif est d'élaborer `Send`, `Recv`, `select`, `offer` et `End` sans ajouter cinq primitives.
+L'encodage doit expliciter les produits, les sommes et l'unité employés avec l'implication.
 
 :::note
-_Obligation ouverte._ La préservation des types par l'encodage des sessions en implications linéaires est établie dans
-la littérature pour la grammaire de GV, non pour celle de K7PL. Elle reste à démontrer pour cette dernière.
+_Obligation ouverte._ Le résultat binaire de Jacobs sert de référence pour le fragment fini.
+La grammaire {num "eq:grammaire-types"}[] admet aussi les familles étiquetées et trois modalités temporelles.
+Il reste à relier la représentation des étiquettes, les indices d'usage et la disponibilité des continuations
+aux règles de chaque extrémité, puis à vérifier la préservation des types et de la dualité.
 :::
 
 :::note
 _Hypothèses abandonnées._ Deux formulations antérieures n'ont plus d'objet. La première voulait que _C_, restreinte aux
 objets utilisés dans les protocoles, fût $`\ast`-autonome : formulation dont le quantificateur portait au surplus sur
-les charges utiles, que la dualité ne touche pas, K7PL n'ayant pas de délégation de session. La seconde, qui l'avait
+les charges utiles, que la dualité laisse inchangées dans le fragment sans délégation. La seconde, qui l'avait
 remplacée, munissait un squelette fini de duaux choisis. Il n'y a pas de squelette, seulement des flèches.
 :::
 
-Cette absence de délégation situe par ailleurs K7PL sur le clivage qui sépare les interprétations de la logique linéaire
-en types de session. Les présentations classique et intuitionniste ont engendré des courants distincts, dont la
-comparaison formelle est récente, et le trait qui les départage est le _principe de localité_ (imposé par les
-interprétations intuitionnistes, non par les classiques) {cite "VAN-DEN-HEUVEL"}[]. Aucun message de K7PL ne
-transportant d'extrémité de canal, la localité y est satisfaite par construction : le langage se range du côté
-intuitionniste, où la dualité n'a pas besoin de la forme classique la plus forte.
+Le choix entre exclusion de la délégation et transfert linéaire contrôlé reste ouvert.
+Le fragment étudié ici se limite aux échanges de données sans extrémité de session.
+La grammaire {num "eq:motifs-boite"}[] range $`\mathsf{Chan}\;S` parmi les valeurs.
+La prémisse de {sc}[Send] dans {num "eq:regles-couche2"}[] compare le motif du message au type de la boîte.
+Elle n'écarte pas explicitement une extrémité de session de la charge, y compris dans une paire.
+La première variante demande un critère d'admissibilité des charges préservé par réduction.
+La seconde doit décrire le transfert de l'usage, y compris pendant le transit du message,
+et établir que l'émetteur ne conserve aucun droit concurrent sur l'extrémité transférée.
 
-Reste un comportement que le chapitre 4 pratique et que ce chapitre ne type pas. Une session peut être abandonnée (le
-`Timeout` et le _circuit breaker_ du §{num "sec:c4-echelle-du-systeme"}[] le font), et la grammaire ci-dessus décrit des
-protocoles qui ne peuvent pas échouer. L'écart se comble sans quitter le cadre : la logique linéaire classique s'étend
-conservativement de deux modalités duales capturant une (co)monade additive, ce qui accueille non-déterminisme et
-abandon en garantissant globalement progrès et fidélité {cite "cairesLinearityControlEffects2017"}[]. Le résultat est
-cité pour la _forme_ de l'extension, non pour son cadre : K7PL travaille en logique linéaire _intuitionniste_, et le
-chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) dit pourquoi : c'est de là que vient la localité des noms partagés,
-qu'il revendique comme structurelle. Transporter l'extension au cadre intuitionniste est donc une obligation et non un
-acquis, et elle est consignée comme telle. K7PL ne conduit pas cette extension ; il la nomme, et son encodage dans
-$`\multimap` ne s'y oppose pas.
+La localité des noms partagés pose une question distincte.
+Dans le calcul intuitionniste de van den Heuvel et Pérez {cite "VAN-DEN-HEUVEL"}[],
+un processus ne peut pas installer une réception répliquée sur un canal reçu.
+Ce résultat laisse possibles certaines réceptions simples sur des canaux reçus.
+La preuve de localité visée pour K7PL doit donc préciser les usages que la traduction autorise.
+
+Le chapitre 4 (§{num "sec:c4-echelle-du-systeme"}[]) prévoit l'abandon par `Timeout` ou par le _circuit breaker_.
+La grammaire des protocoles ci-dessus ne décrit pas cet échec.
+Caires et Pérez {cite "cairesLinearityControlEffects2017"}[] traitent le non-déterminisme et l'abandon
+dans une extension classique par deux modalités duales.
+Leur théorème 3.2 établit la préservation des types. Le théorème 3.3 donne un pas pour un processus
+bien typé dont le contexte linéaire est vide et qui expose une action au sens de leur prédicat `live`.
+Le progrès et la fidélité des protocoles restent les objectifs de la comparaison.
+K7PL retient la lecture intuitionniste pour viser la localité structurelle des noms partagés.
+Le transfert de ces modalités et de leurs garanties à cette lecture reste à établir.
 
 Une limite du régime asynchrone doit être connue avant d'être rencontrée. Le sous-typage de K7PL est _modal_ : il relie
 les trois fragments d'usage (chapitre 1) et ne porte pas sur les protocoles. S'il devait un jour s'y étendre, il
@@ -224,8 +286,10 @@ une boîte vide, non sur l'absence d'un correspondant prêt. Ce régime est celu
 anneaux verrou-libres (§{num "sec:c4-echelle-du-systeme"}[]), et le déclarer ici évite que le chapitre 3 raisonne en
 rendez-vous pendant que le chapitre 4 transporte par messages. L'écart entre les deux régimes n'est pas une nuance
 d'implémentation : c'est un écart sémantique, dont le franchissement demande un encodage explicite par protocoles
-d'appel-retour {cite "castellanTwoSidesSame2019"}[]. Le graphe des sessions ainsi obtenu doit être acyclique ; c'est
-cette même construction, réalisée matériellement, qu'un runtime L1 vérifie par comparaison d'un simple tag d'état à
+d'appel-retour {cite "castellanTwoSidesSame2019"}[].
+Le graphe des sessions doit être acyclique.
+Le contrôle d'une étiquette d'état en couche 1 porte sur la transition locale du protocole.
+L'absence de cycle d'attente dépend du lien entre le graphe statique et les attentes observées pendant
 l'exécution (chapitre 4).
 
 Un protocole se déclare en couche 1 comme un arbre de transitions, dont le compilateur dérive automatiquement la dualité
@@ -244,26 +308,55 @@ Un protocole de couche 1, dont le compilateur dérive la dualité client/serveur
 ```
 ::::
 
-Un raccourci est à écarter avant l'énoncé, car il commande la forme que celui-ci prend. Les sessions étant asynchrones
-(§{num "sec:c3-les-contraintes-de-valeur"}[]), un `Recv` ne bloque pas sur l'absence d'un `Send` correspondant mais sur
-une boîte aux lettres vide. La dualité garantit qu'un
-`Send` est typé de l'autre côté, elle ne garantit pas qu'il ait été émis, l'émetteur pouvant être
-lui-même bloqué sur un troisième canal. Un contre-exemple d'une ligne suffit à le montrer, et explique du même coup
-pourquoi l'acyclicité est nécessaire : trois participants deux à deux duaux, chacun attendant du suivant avant d'émettre
-vers le précédent, forment un cycle qui bloque {cite "horneSessionSubtypingMultiparty2020"}[]. La dualité établit la
-bonne formation des protocoles, jamais la progression, et c'est pourquoi elle assure la fidélité de session et la sûreté
-de communication mais non l'absence de blocage mutuel {cite "thiemannLabeldependentSessionTypes"}[]. L'hypothèse
-d'acyclicité fait ici tout le travail, et figure à ce titre dans l'énoncé plutôt que dans la preuve.
+Une extrémité duale peut porter le bon type d'envoi sans que l'émetteur ait encore produit le message.
+Trois participants de types deux à deux duaux attendent chacun le suivant avant d'émettre vers le précédent.
+Si les boîtes sont vides et qu'aucun autre pas n'est possible, ces attentes forment un cycle qui bloque.
+La définition 11 de Horne {cite "horneSessionSubtypingMultiparty2020"}[] exige la fin réussie ou un pas
+dans chaque état accessible. Son théorème 12 suppose la compatibilité multipartite et l'absence de course.
 
-Deux appuis techniques valent d'être nommés avant la preuve, puisqu'ils bornent ce qu'elle suppose. Le premier est que
-l'élimination des coupures y porte sur le seul fragment multiplicatif de la logique linéaire (celui qu'engendrent les
-types de session) et non sur la logique linéaire intuitionniste entière, dont la recherche de preuve certifiée est un
-problème à part entière {cite "ALLAIS-MCBRIDE"}[]. Son admissibilité n'a d'ailleurs pas à être supposée, puisqu'elle
-s'obtient indépendamment de la théorie des modes dans les cadres qui paramètrent produits et implications (ordonnés,
-linéaires, affines, cartésiens) par une telle théorie {cite "licataFibrationalFrameworkSubstructural2017"}[]. Le second
-est que la preuve procède par coinduction sur le dépliage plutôt que par induction sur la structure, un graphe se
-laissant mieux traiter comme structure coinductive dès le départ, les algorithmes de graphes n'étant pas
-structurellement récursifs dans leurs présentations usuelles {cite "kidneyFormalisingGraphAlgorithms2025"}[].
+La fidélité de session et la sûreté de communication demandent de préserver les types au fil des échanges
+{cite "thiemannLabeldependentSessionTypes"}[].
+L'exclusion d'un tel cycle ne suffit pas à caractériser tout état sans transition.
+Le transfert du critère de Horne exige de relier son alternative au cycle de vie des acteurs et aux entrées externes.
+
+L'élimination des coupures fournit une voie pour les communications du fragment multiplicatif.
+Les choix de protocole exigent aussi les cas additifs.
+La recherche de preuve en logique linéaire intuitionniste {cite "ALLAIS-MCBRIDE"}[] et l'admissibilité de la
+coupure paramétrée par les modes {cite "licataFibrationalFrameworkSubstructural2017"}[] ont des objets distincts.
+L'étude des dépliages de graphes {cite "kidneyFormalisingGraphAlgorithms2025"}[] motive l'examen des exécutions.
+Le lien entre le graphe statique et les transitions observées demeure à construire.
+
+_Un fragment de comparaison._ Gardons une seule coupure, des choix binaires finis et la fin sans échange.
+Le fournisseur choisit un chemin dans $`A ::= 1 \mid A\oplus A`. Le client offre les deux suites à chaque choix.
+Leur composition offre un résultat de type unité en contexte vide.
+Les règles de choix de Caires et Pfenning {cite "cairesSessionTypesIntuitionistic2010"}[] réduisent la coupure
+à celle de la branche choisie. Le type résiduel est le sous-arbre correspondant.
+Dans ce fragment, hors du couple inactif, les préfixes exposés sont toujours complémentaires.
+La préservation et le progrès des théorèmes 5.6 et 5.8 se spécialisent à ces deux réductions.
+
+Pour comparer ce témoin aux boîtes, séparons dépôt et lecture dans une file fiable en ordre d'arrivée.
+La relation remet les étiquettes en file devant les choix encore à émettre et garde l'offre résiduelle du client.
+Le dépôt conserve cette vue. La lecture effectue un pas synchrone.
+En sens inverse, une étiquette déjà présente permet la lecture immédiate.
+Si la file est vide, une place disponible permet le dépôt puis la lecture.
+Le contrôle couvre les arbres de hauteur au plus deux et les capacités un et deux.
+À capacité nulle sans rendez-vous, le premier dépôt échoue. Le témoin synchrone peut pourtant avancer.
+Le passage aux règles de boîte du langage, à la fermeture observable et aux délais reste ouvert.
+
+_Obligations de simulation._ Construire le graphe statique à partir des producteurs déclarés de chaque garde.
+Dans un état atteint, relever indépendamment les occurrences manquantes après filtrage de la boîte.
+Pour une jonction, distinguer les besoins simultanés des alternatives entre producteurs.
+Une entrée externe suspend une réaction sans désigner nécessairement un acteur du réseau.
+Une expiration activée ouvre un pas. Une échéance future exige encore une hypothèse sur l'horloge.
+L'invariant doit couvrir les attentes initiales puis se conserver après chaque dépôt, retrait, sélection et expiration.
+Pour conclure, relier tout blocage mutuel visé à une marche fermée non vide parmi ces attentes.
+
+Une émission bloquée par manque de place attend un retrait. Cette attente inverse sort de la prémisse sur les messages.
+Pour deux choix successifs et une seule place, le client attend d'abord le fournisseur.
+Après le premier dépôt, le fournisseur attend le client. Leurs attentes ne sont jamais simultanées dans cet exemple.
+Réunir les deux arêtes dans un graphe fixe rejette ce cas qui progresse.
+Un graphe par phase demanderait de prouver la cohérence des changements de phase.
+Un graphe fixe limité aux réceptions demanderait une preuve séparée de disponibilité des places.
 
 ::::theorem (label := "thm:deadlock_acyclique") (level := "langage") (role := "theorem") (state := "under-review") (evidence := "proofsketch") (scope := "concurrency")
 :::title
@@ -281,58 +374,49 @@ jamais d'état de blocage mutuel.
 :::
 
 :::proofsketch
-Le jeton linéaire $`\mathrm{Lin}(\mathsf{SessionEndpoint})` force la progression : une session ne peut être abandonnée,
-elle doit atteindre `end` ou traiter un `Timeout`. Le graphe de dépendances est acyclique par vérification en Phase 2,
-un cycle produisant `ERR-ARC-001`. Par tri topologique de ce graphe (chapitre 2, théorème {num "thm:tri_topologique"}[])
-et élimination des coupures sur le fragment multiplicatif, il existe toujours une communication réductible : une
-progression possible plutôt qu'une attente circulaire. L'énoncé porte sur les états atteignables et se prouve donc par
-coinduction sur le dépliage, l'acyclicité du câblage étant l'invariant qui l'amorce : aucun état atteignable ne présente
-de cycle dans la relation « attend un message de ». L'étape de préservation se réduit à un énoncé unique, la simulation
-du graphe d'attente, que l'énoncé pose en prémisse (Sim) : sous cette simulation, tout cycle d'attente serait un cycle
-de câblage, et l'acyclicité vérifiée en Phase 1.5 conclut.
+Le jeton $`\mathrm{Lin}(\mathsf{SessionEndpoint})` impose un usage linéaire de l'extrémité.
+Cette contrainte laisse à établir que la communication ou le traitement d'un `Timeout` peut avancer.
 
-_Cette simulation n'est plus un emprunt._ Depuis que la couche 2 a ses règles (§{num "sec:g-regles"}[],
-§{num "sec:g-couche2"}[]), le graphe de câblage n'est plus un objet posé au-dehors : il est celui des dépendances entre
-boîtes aux lettres, que le jugement porte. Une attente est une instance de {sc}[Guard] sur une boîte, et la boîte y est
-une liaison du contexte ; l'arête d'attente est donc une arête de dépendance par construction du typage, et non par une
-hypothèse que l'exécution aurait à honorer. Ce qui était la prémisse manquante de cet énoncé est devenu une lecture de
-ses règles ; tant que cette lecture n'est pas conduite règle par règle, elle figure dans l'énoncé comme prémisse (Sim).
+Le tri topologique ({num "thm:tri_topologique"}[]) porte sur le graphe statique.
+Sous la prémisse (Sim), un cycle d'attente dynamique y induirait une marche fermée non vide.
+L'acyclicité exclut donc ce cas. L'absence de blocage mutuel reste l'objectif.
+Pour conclure, il manque la caractérisation des blocages visés par de tels cycles.
+Une garde conjonctive peut attendre plusieurs occurrences et une entrée externe peut manquer.
+Le typage de la boîte ne décrit pas à lui seul ces attentes.
 :::
 
 :::note
-_Obligation ouverte._ La simulation du graphe d'attente, prémisse (Sim) de l'énoncé, est reportée sur le typage, sans
-être encore démontrée ; jusque-là, l'énoncé ne vaut que sous elle. Restent à définir indépendamment la relation de
-dépendance statique et la relation d'attente dynamique, puis à prouver l'invariant qui les relie sur tous les états
-atteignables, avec un cas pour {sc}[Guard], l'émission et la consommation de message, les types résiduels de boîte et
-`Timeout`. Restent aussi à séparer explicitement les états terminaux et la progression par
-expiration du blocage mutuel proprement dit.
+_Obligation ouverte._ La prémisse (Sim) reste à établir pour les règles effectives de {sc}[Guard] et de {sc}[Send],
+les retraits, les types résiduels de boîte et `Timeout`.
+La correspondance sur les choix finis ne couvre ni le cycle à trois participants ni les attentes de place en général.
 :::
 ::::
-Deux graphes sont en jeu, et les confondre serait l'erreur à ne pas commettre. Le graphe de câblage du
-§{num "sec:c4-echelle-de-l-acteur"}[] est donné en entier à la compilation : fini, statique, il se traite inductivement,
-et le tri topologique de la Phase 2 en établit l'acyclicité une fois pour toutes. Le graphe d'attente à l'exécution se
-déplie au fil des activations et n'est jamais donné. L'acyclicité du premier n'implique donc pas mécaniquement celle du
-second, et c'est pourquoi l'énoncé porte sur les états atteignables et non sur le câblage.
-
-Sous (Sim), l'absence de blocage mutuel serait donc une propriété de compilation : le tri topologique de la Phase 1.5 la
-déciderait, et aucun mécanisme d'exécution (détection de cycle, temporisation globale) n'aurait à la surveiller. Tant
-que (Sim) n'est pas démontrée, la Phase 1.5 n'établit que l'acyclicité du graphe statique de dépendances, et l'absence
-de blocage mutuel reste une garantie conditionnelle. Si l'énoncé tombe, la garantie retombe sur le `Timeout`,
-c'est-à-dire sur une détection à l'exécution, ce qui la ferait sortir du système de types et rentrer dans le coût.
+La vérification du câblage statique vise une garantie de compilation sans détection dynamique de cycles.
+Le diagnostic `ERR-ARC-001` concerne ce câblage.
+Le graphe d'attente évolue avec les activations. Un contrôle des étiquettes locales ne remplace pas (Sim).
+Une temporisation ajoute une transition dont le déclenchement et le coût doivent être justifiés.
+Elle ne démontre pas à elle seule l'absence de blocage.
 
 Quand une contrainte de valeur échoue, K7PL distingue trois régimes plutôt qu'un seul. Un état illégal ne satisfait pas
 un invariant ; le système de types doit rejeter ce cas avant même la génération de code : l'accès hors bornes prouvé
 impossible en est un cas. Un état indésirable atteint l'exécution mais reste un échec ordinaire, représenté par un
 `Result`. Un état transitoire, enfin, n'est l'échec de rien : une condition temporaire (un tampon plein) résorbable par
 un gestionnaire, modélisée comme un effet algébrique (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[])
-plutôt que confondue avec une erreur définitive. La théorie des roues instancie ce premier régime pour l'arithmétique :
-une opération invalide ($`0/0`) ne lève pas d'exception mais produit une singularité : $`\bot`, $`\infty`, $`\circ`,
-$`\delta`, constructeurs d'un type algébrique $`\mathsf{Wheel}(T)` distinct du flottant IEEE 754 sous-jacent, dont la
-conversion reste explicite dans les deux sens. Les deux premières viennent de la théorie des roues
-{cite "carlstromWheelsDivisionZero2004"}[] ; les deux dernières, et leur combinaison $`\circ\delta`, sont une extension
-de K7PL, définie plus bas. Ces singularités se propagent algébriquement à travers les opérations vectorielles, sans
-jamais introduire de branchement ; si $`\bot` atteint la sortie d'une fonction, le résultat est simplement l'absence de
-donnée : un échec prouvé plutôt que silencieux.
+plutôt que confondue avec une erreur définitive.
+
+En arithmétique, une opération partielle peut devenir totale par extension de son domaine.
+Dans les _common meadows_ de Bergstra et Ponse {cite "bergstraDivisionZeroCommon2015"}[],
+toute division par zéro produit une même valeur supplémentaire qui se propage à travers les opérations.
+La roue de fractions retenue ici distingue $`0/0 = \bot` et $`1/0 = \infty` {cite "carlstromWheelsDivisionZero2004"}[].
+Une valeur singulière admise dans le calcul se distingue donc d'un état rejeté au typage.
+
+K7PL ajoute $`\circ`, $`\delta` et leur combinaison $`\circ\delta`.
+Le type $`\mathsf{Wheel}(T)` et le format flottant sous-jacent ont des opérations distinctes.
+La conversion reste explicite dans les deux sens.
+La cible est une propagation vectorielle sans branchement, avec absence de donnée en sortie pour $`\bot`.
+La proposition suivante porte sur les quatre singularités simples.
+Si leur combinaison possède un code propre, son traitement exige aussi de vérifier la séparation de ce code.
+Si elle se réduit à une singularité simple, la table de propagation doit préciser laquelle.
 
 ::::proposition (label := "thm:homomorphisme_roues") (level := "representation") (role := "proposition") (state := "under-review") (evidence := "proofsketch") (scope := "representation")
 :::title
@@ -348,11 +432,12 @@ injective sur ces quatre singularités ; (ii) $`\text{select}(m, i(x), y) = i(x)
 :::
 
 :::proofsketch
-La norme IEEE 754 laisse libres les bits de charge utile d'un NaN silencieux ; K7PL y encode chaque singularité de façon
-déterministe, d'où l'injectivité (i). L'égalité de couche 3 est l'identité bit à bit sur les valeurs finies et l'égalité
-de classe sur les singularités, plutôt que l'égalité IEEE 754 standard, défectueuse pour `NaN`. L'opérateur `select`
-s'abaisse en masquage vectoriel sans branchement ; la nature binaire du masque garantit que la charge utile de la
-branche inactive est annihilée plutôt que corrompue, d'où (ii).
+IEEE 754 définit les formats et opérations flottantes {cite "ieeeIEEEStandardFloatingPoint2019"}[].
+La convention d'encodage appartient à K7PL. Le déterminisme seul permettrait d'attribuer le même motif aux quatre cas.
+L'injectivité demande de distinguer les motifs deux à deux dans la charge utile d'un NaN silencieux.
+L'égalité de couche 3 compare les valeurs finies bit à bit et les singularités par classe.
+Pour un masque de bits uniforme, la sélection garde tous les bits de la branche choisie et écarte les autres.
+La conservation de ce comportement lors de l'abaissement reste à vérifier sur chaque cible.
 :::
 :::note
 _Obligation ouverte._ Les clauses (i) et (ii) sont des propriétés de représentation ; la propagation des singularités
@@ -370,18 +455,15 @@ réalisation de l'arithmétique des roues
 Réalisation de l'arithmétique de couche 3
 
 L'arithmétique de couche 3 sur les valeurs encodées est _spécifiée par K7PL_, par la table de propagation des
-singularités, et non déléguée à IEEE 754. La réalisation de (iii) est une exigence, vérifiée par test différentiel
+singularités. La vérification de cette réalisation demande un test différentiel
 (§{num "sec:c6-le-processus-de-compilation"}[]).
 :::
 
 :::note
-Ce que l'énoncé _ne dit pas_ : l'encodage n'est pas un homomorphisme de la théorie des roues vers les flottants. En
-roues, $`0/0 = \bot` et $`1/0 = \infty`, un seul infini non signé ; IEEE 754 a deux infinis, $`1/{+0} = +\infty` et
-$`1/{-0} = -\infty`, que l'encodage doit distinguer ou identifier explicitement ; et la propagation de la charge utile
-d'un NaN à travers $`+` est seulement recommandée par la norme, non exigée, les opérations invalides produisant le NaN
-par défaut. Les lois de la théorie des roues, par exemple $`\bot + y = \bot`, ne tiennent donc sur les valeurs encodées
-que parce que la table de propagation de (iii) les impose : c'est K7PL qui les spécifie, aucun effet ne dépendant de la
-machine.
+La représentation ne fournit pas un homomorphisme arithmétique.
+La roue retient un seul infini non signé. La conversion doit expliciter le sort des deux infinis signés.
+La propagation de la charge utile à travers une addition reste à contrôler pour chaque profil.
+La table de K7PL doit imposer les lois visées, dont $`\bot + y = \bot`, indépendamment de la machine.
 :::
 ::::
 ::::requirement (label := "thm:representation_inobservable") (level := "representation") (state := "not-applicable") (evidence := "none") (scope := "representation")

@@ -23,14 +23,27 @@ tag := "c5-mise-en-pratique"
 
 Écrire du K7PL, c'est choisir, à chaque expression, le fragment le moins permissif que la tâche autorise, et laisser les
 délimiteurs en porter la trace. Avant de composer les trois couches sur un exemple complet, un mot sur ce que la
-notation tacite du §{num "sec:c5-notations-specialisees"}[] donne à voir une fois débarrassée de ses noms. La moyenne
-d'un tableau s'écrit
-`[add fold div length]` : diviser chaque élément par la longueur, puis plier par addition ;
-l'éditeur l'affiche `[+´÷≠]`, chaque mot remplacé par son glyphe à sa place. Son écart-type s'écrit
-`[sqrt [add fold div length] square sub add fold div length]`, affiché `[√[+´÷≠]²-+´÷≠]` : la
-moyenne soustraite à chaque élément, l'écart élevé au carré, la même moyenne prise de ces carrés, puis passée à la
-racine. Aucun argument n'y est nommé ; le train se lit comme une composition de fonctions plutôt que comme une suite
-d'instructions, ce que le §{num "sec:c5-notations-specialisees"}[] annonçait.
+notation tacite du §{num "sec:c5-notations-specialisees"}[] donne à voir une fois débarrassée de ses noms. Le train
+`[add fold div length]` divise chaque élément par la longueur puis additionne les quotients.
+L'éditeur l'affiche `[+´÷≠]`.
+Sur un tableau non vide de rationnels, la distributivité donne aussi la somme divisée par la longueur.
+
+Pour six unités en binaire64, en arrondissant chaque opération au plus proche avec départage au pair,
+le pli séquentiel des six quotients donne $`1-2^{-53}`, affiché $`0{,}9999999999999999`.
+Additionner deux sommes de trois quotients donne un. Diviser la somme à la fin donne aussi un dans ce cas.
+Pour deux copies du plus grand nombre fini, la somme déborde alors que les deux moitiés se recomposent exactement.
+L'égalité sur les rationnels ne justifie donc pas la réassociation sur cette représentation.
+Fixer l'arbre de réduction contraint l'ordonnancement des additions, tout en laissant ses sous-arbres indépendants.
+Admettre plusieurs arbres demande de préciser l'observation numérique et de préserver le rejeu du journal.
+
+À longueur nulle, aucun quotient élémentaire ne s'évalue.
+Un pli avec neutre peut rendre zéro, alors que la somme divisée par la longueur rencontre un diviseur nul.
+Exiger une longueur positive reporte la preuve sur l'appel. Un résultat optionnel distingue le vide d'une moyenne nulle.
+La convention zéro les confond. Le choix reste ouvert, y compris pour l'écart-type.
+
+Le train `[sqrt [add fold div length] square sub add fold div length]`, affiché `[√[+´÷≠]²-+´÷≠]`,
+soustrait la moyenne à chaque élément, élève l'écart au carré et prend la racine de la moyenne des carrés.
+Les mêmes conditions de domaine et d'arrondi s'appliquent aux deux moyennes.
 
 Cette section construit maintenant un exemple unique (un compteur borné, répliqué en acteur) en remontant des trois
 couches jusqu'à leur composition, puis en examinant l'erreur la plus commune à leur frontière.
@@ -92,6 +105,10 @@ corps, qui ne quitte jamais la couche 2, s'écrit entre parenthèses, le délimi
 jour de l'état par la lentille `set`, qui préserve le champ `bound` inchangé sans qu'aucun `HandlerResult` n'ait besoin
 de le répéter).
 
+Préserver `bound` est une obligation distincte des deux lois de lentille.
+Sur deux entiers, écrire $`v` dans `value` et ajouter à `bound` la différence entre nouvelle et ancienne valeur
+respecte ces lois mais change la borne. La mise à jour du compteur doit laisser les autres champs intacts.
+
 L'acteur lui-même n'est qu'une déclaration : aucune logique n'y figure directement, seulement ses champs et, pour chaque
 message, la transition pure qui lui répond ({num "lst:acteur"}[]).
 
@@ -141,15 +158,13 @@ deux, à partir de 8 bits, qui contient toutes les valeurs que le solveur sait b
 solveur n'en borne aucune (`ERR-SMT-003`) : le développeur précise alors son intention dans le code. Ces trois
 déclarations respectent la forme descendante `{ ... ( ... [ ... ] ... ) ... }` du
 §{num "sec:c5-s-expressions-universelles"}[] : la clause `:on` relie un message de l'acteur au calcul pur, que le
-gestionnaire implicite appelle : chaque frontière franchie porte le délimiteur du fragment vers lequel elle mène, et pas
-une de plus.
+gestionnaire implicite appelle. Les appels imbriqués dans ce calcul conservent leurs crochets.
 
-L'erreur la plus commune consiste à faire remonter, dans l'autre sens, une construction qui suppose un effet à
-l'intérieur d'un bloc `[ ]` ({num "lst:erreur-remontee"}[]) :
+L'exemple {num "lst:erreur-remontee"}[] cumule une imbrication interdite et une incompatibilité de couche.
 
 ::::listing (label := "lst:erreur-remontee")
 :::caption
-L'erreur la plus commune : une construction à effet remontée dans un bloc pur, rejetée par ERR-TOP-001
+La forme entre parenthèses dans un bloc de couche 3 déclenche ERR-TOP-001
 :::
 
 ```
@@ -159,12 +174,11 @@ L'erreur la plus commune : une construction à effet remontée dans un bloc pur,
 ```
 ::::
 
-La parenthèse n'est pas ici en cause comme simple notation : dans ce même bloc, un emploi de `choose` ou un appel à
-`view` s'écrit entre crochets sans rien enfreindre, et la parenthèse ne s'y trouve que parce que `HandlerResult` est une
-construction de couche 2. Ce qui est rejeté, c'est que `HandlerResult` suppose un état d'acteur et un effet de couche 2
-($`\mathcal{E}` et $`\Delta_{\text{aff}}`) dont le jugement de couche 3 ne dispose pas ($`\Delta = \Delta_{\omega}`,
-chapitre 1, §{num "sec:c1-axiomatique-germinale"}[]). Aucun délimiteur ne pourrait rendre cet appel légitime,
-puisqu'aucune transition vers la couche 2 n'est permise depuis la couche 3. Ce n'est pas une erreur de notation que le
-bon crochet aurait évitée, c'est une impossibilité structurelle que la notation ne fait que rendre visible.
+La lecture échoue dès l'ouverture de la forme de couche 2 dans le bloc de couche 3.
+Écrire les deux appels entre crochets supprimerait cette faute d'imbrication.
+L'appel à `HandlerResult` resterait incompatible avec la couche 3.
+Il suppose un état d'acteur et un effet de couche 2 ($`\mathcal{E}` et $`\Delta_{\text{aff}}`).
+Le jugement cartésien ne dispose que de $`\Delta_{\omega}` (§{num "sec:c1-axiomatique-germinale"}[]).
+Un appel pur à `view`, lui, se lit entre crochets dans ce bloc.
 
 {bibliography}

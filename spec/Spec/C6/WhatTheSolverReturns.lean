@@ -37,6 +37,14 @@ du solveur) est en revanche un grade : déterministe, additif, décrémentable. 
 rien y ajouter, aux côtés du budget de spécialisation. _Le budget du solveur est un compte de ressource, jamais un
 délai._
 
+Les effets dépendants de Kura et ses coauteurs bornent le nombre de pas facturés pour passer de $`x` à $`n`
+par $`\max(0,n-x)` {cite "kuraCategoryTheoreticFrameworkDependent2026"}[].
+Pour le parcours de longueur $`n`, le raffinement $`0\leq n\leq B` entraîne $`w(n)\leq B` si $`w(n)=n`.
+Cette borne vise le programme. Le budget du solveur borne la recherche du certificat.
+L'effacement de l'indice suppose que le code trouve ailleurs la longueur nécessaire au parcours.
+Un indice requis pour contrôler la boucle doit rester disponible ou être reconstruit.
+Une réponse externe sans justification vérifiée laisse la contrainte ouverte.
+
 Ce que le solveur reçoit ainsi, les autres phases le recevaient déjà, et cela s'énonce une fois pour les quatre.
 
 > *Exigence de compilation bornée.* Tout travail de compilation est borné par un grade porté par
@@ -111,7 +119,7 @@ définition y est identifiée par le condensat de son arbre normalisé, comme le
 (§{num "sec:c6-le-processus-de-compilation"}[]) : elle n'est typée qu'une fois, et ses résultats se gardent sans jamais
 s'invalider, puisqu'un changement réel change son condensat. Un fichier n'est qu'un périmètre lexical : il borne la
 portée de ses noms et ne délimite ni un module ni une unité. Ce qui se distribue, se versionne et se certifie est le
-_paquet_, et la frontière de paquet est celle où un certificat est exigé
+_paquet_. Le certificat qui accompagne une obligation exportée doit permettre de refaire le contrôle
 (§{num "sec:c6-le-processus-de-compilation"}[]).
 
 Une conséquence pratique en découle, et elle n'est pas confortable : si le grade est dans l'interface, alors le changer
@@ -343,15 +351,21 @@ fonctionnel distinct connu à la compilation, et chaque copie décrémente le m�
 instances de types. Au-delà du budget, ses arguments fonctionnels sont défonctionnalisés en étiquettes, et la fonction
 choisit par un `case` sur cet ensemble clos, fixé à la compilation.
 
-Deux mécanismes de cette phase ont un compte rendu attesté. Les opérations d'effet et leurs gestionnaires compilent par
-le style à _passage de capacités_ combiné au passage de continuations itéré, l'idiome que ce document possède déjà : une
-capacité de couche 1 étant un canal linéaire. La technique est générale : elle engendre du code dans tout langage à
-fonctions de première classe, sans hypothèse sur la cible, avec des accélérations mesurées sur les langages existants à
-gestionnaires ou à opérateurs de contrôle {cite "xieGeneralizedEvidencePassing2021"}[]. Le comptage de références, que
-la couche 1 emploie là où le partage est gradué, n'est pas davantage un expédient d'implantation à côté de la théorie.
-La relation entre la correction du typage linéaire et celle d'une interprétation par comptage de références est établie
-au niveau d'abstraction exact dont un abaissement a besoin : assez bas pour exprimer le partage et la copie, assez haut
-pour ne rien dire de la disposition mémoire {cite "reinkingPerceusGarbageFree2021"}[].
+K7PL vise la compilation des gestionnaires par passage de capacités et passage de continuations itéré.
+La cible de portabilité couvre les langages à fonctions de première classe.
+Xie et Leijen passent par le contrôle délimité, le passage de témoins et une traduction monadique
+{cite "xieGeneralizedEvidencePassing2021"}[].
+Leurs mesures comparent des implantations précises. Le transfert à K7PL demande de relier les témoins aux capacités,
+de préserver les usages linéaires et l'ordre des effets, puis de mesurer les coûts sur chaque cible.
+
+Perceus formalise le comptage de références dans un calcul de ressources linéaire
+{cite "reinkingPerceusGarbageFree2021"}[].
+La linéarité du calcul de référence est donc compatible avec un mécanisme que K7PL exclut.
+La couche 1 doit assurer le partage gradué sans ramasse-miettes ni comptage de références.
+Un grade borne des usages. Il ne recense pas les pointeurs encore vivants.
+L'abaissement doit justifier la fin de chaque emprunt et le transfert des droits avant toute réutilisation.
+Un message en transit ou un état restaurable peut maintenir un accès après la dernière lecture locale.
+La preuve doit donc couvrir aussi la défaillance du destinataire et la reprise.
 
 Une difficulté propre à ce document doit être ajoutée ici, et elle vient de son choix de fondation plutôt que de sa mise
 en œuvre. La théorie quantitative des types marque le jugement d'un indicateur binaire (effacé ou présent) de sorte que
@@ -413,7 +427,8 @@ programmes de même sens dont les arbres normalisés diffèrent reçoivent deux 
 pas décidable.
 
 Un mode `+dev` n'exécute que les phases 0 à 5 (de l'analyse syntaxique à la vérification de pureté, points de contrôle
-compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9. Ce cache, comme
+compris), plus une version allégée de la Phase 6, quand un mode `+release` seul engage les phases 7 à 9.
+L'édition de liens correspond à la phase 10. Ce cache, comme
 le reste du pipeline, s'appuie sur ce même hachage pour ne recompiler que ce qui a changé. En production, le
 remplacement d'un acteur ne repasse jamais par ce pipeline : l'orchestrateur substitue directement l'image compilée par
 échange de pointeur, draine l'ancien acteur, et rejoue le journal Cap'n Proto pour reconstituer l'état exact : le JIT,
@@ -428,6 +443,15 @@ abandonner sa discipline pour atteindre une cible portable, et la visée déclar
 la passerelle du chapitre 4 : faire coexister du code sûr et du code étranger sans que le premier perde ses garanties.
 La même famille de travaux porte les gestionnaires d'effets jusqu'à cette cible
 {cite "phipps-costinContinuingWebAssemblyEffect2023"}[], ce qui referme le second bout du même trajet.
+
+À la frontière avec le code étranger, deux garanties se distinguent.
+Sammler et ses coauteurs {cite "sammlerHighlevelBenefitsLowlevel2020"}[] étudient la sûreté du code de confiance
+en présence de code non fiable dans un compartiment isolé.
+Van Strydonck, Piessens et Devriese {cite "vanstrydonckLinearCapabilitiesFully2019"}[] établissent la pleine abstraction
+pour une source vérifiée en logique de séparation et une cible qui interdit de copier les capacités linéaires.
+Pour K7PL, préserver la sûreté demande de justifier le confinement des accès à l'arène.
+Préserver et refléter les équivalences contextuelles exige aussi de comparer les observations des deux langages.
+Une cible sans contrôle matériel de la copie demande de justifier autrement cette hypothèse.
 
 La seconde est une réserve sur le choix d'infrastructure, et elle vise ce document plutôt qu'un tiers. Écrire un
 dialecte de types linéaires pour une infrastructure dont le système de types est faible coûte cher, et ce n'est pas la

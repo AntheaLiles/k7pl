@@ -21,8 +21,54 @@ tag := "c3-le-systeme-gradue"
 
 {label "sec:c3-le-systeme-gradue"}
 
-Traiter la modalité comme un _grade_ plutôt que comme trois cases disjointes vient de Granule, qui généralise linéarité
-et affinité à un système modal gradué par un semi-anneau quelconque {cite "orchardQuantitativeProgramReasoning2019"}[].
+Dans la logique linéaire de Girard, l'exponentielle autorise affaiblissement et contraction
+{cite "girardLinearLogic1987"}[].
+Ghica et Smith quantifient la demande dans un semi-anneau {cite "ghicaBoundedLinearTypes2014"}[].
+L'application multiplie les demandes de l'argument et la contraction additionne celles des copies.
+
+_Ressources et différentiation._ Dès 1993, Boudol associe aux arguments une multiplicité explicite
+{cite "boudolMultiplicities1993"}[].
+Ehrhard et Regnier introduisent en 2003 une dérivation qui produit des sommes formelles de termes
+{cite "ehrhardDifferentialLambda2003"}[].
+Dans la présentation de Dominici et ses coauteurs, un argument est un multiensemble de ressources
+{cite "dominiciStandardization2012"}[].
+Les multiensembles $`[2,5]` et $`[2,2]` ont le même cardinal et offrent des valeurs différentes.
+Remplacer une seule occurrence de $`x` dans $`y[x][x]` par $`u` donne $`y[u][x]+y[x][u]`.
+La somme garde les deux positions, même si les termes coïncident et que les coefficients sont naturels.
+Un grade de demande deux oublie ces positions. Une jointure de branches exclusives peut même valoir un.
+
+Dans l'exemple différentiel d'Ehrhard et Regnier, $`x,u:A\to A` et $`y:A` donnent deux contributions.
+La dérivée de $`x(x(y))` par rapport à $`x` dans la direction $`u` est
+$`u(x(y))+(D_1 x\cdot u(y))(x(y))`.
+Le second terme distingue la direction linéaire de l'argument ordinaire conservé au point de base.
+
+_Comparaison propre à K7PL._ Sur les réels, prenons $`x(z)=az` et $`u(z)=hz`.
+La valeur est $`a^2y` et la variation au premier ordre vaut $`2ahy`.
+La variation exacte ajoute $`h^2y`. Pour $`a=0` et $`h=y=1`, la première est nulle et la seconde vaut un.
+Si $`|a|` et $`|a+h|` sont majorés par $`R`, la variation absolue est majorée par $`2R|y||h|`.
+La borne résulte de la factorisation de la différence des carrés. Elle dépend du domaine.
+
+Comptons une unité par addition ou multiplication, sur un niveau, sans coût de lecture.
+Le calcul initial demande deux unités. Les deux contributions évaluées séparément puis additionnées en demandent cinq.
+Le produit $`2ahy` en demande trois. Un budget de trois sépare les deux réalisations de la même valeur.
+Cette égalité sur les réels demande un nouvel examen en arithmétique flottante.
+La couche 3 permet de comparer ces calculs purs. En couche 2, répéter un effet peut changer le journal.
+En couche 1, deux utilisations exigent des ressources distinctes ou un transfert explicite.
+Déduire une borne de sensibilité ou de coût du jugement gradué reste à établir.
+
+Un _coeffet_ décrit ce que le terme exige de son contexte.
+Brunel et ses coauteurs en donnent une lecture comonadique graduée {cite "brunelCoreQuantitativeCoeffect2014"}[].
+Petricek, Orchard et Mycroft distinguent deux portées {cite "petricekCoeffects2014"}[].
+Un coeffet global qualifie le contexte entier, un coeffet structurel distingue les demandes par variable.
+La projection d'usage de K7PL relève de la seconde lecture.
+
+Dans le noyau de Granule, les domaines linéaires des prémisses sont disjoints.
+Pour une même variable graduée de même type, les demandes s'ajoutent.
+La promotion multiplie un contexte entièrement gradué {cite "orchardQuantitativeProgramReasoning2019"}[].
+Cette dernière condition distingue les deux lemmes de substitution.
+Une variable linéaire reçoit un terme dont les ressources linéaires restent séparées de celles du corps.
+Une variable graduée reçoit un terme en contexte gradué, mis à l'échelle par sa demande.
+
 K7PL adopte cette gradation en fixant le semi-anneau : $`\mathcal{R}` est celui du
 §{num "sec:c2-la-comonade-exponentielle-et"}[], et la restriction porte non sur le porteur mais sur le _langage de
 contraintes_ soumis au solveur. La prévisibilité du temps de compilation vient de cette restriction, non d'un nombre de
@@ -109,13 +155,15 @@ et $`U_{\mathrm{Aff}}` et $`U_{\mathrm{Rel}}` sont incomparables. Ces inclusions
 annotations d'usage. Elles ne sont ni la relation de sous-typage $`\preccurlyeq`, ni l'ordre de précision
 $`\sqsubseteq`.
 
-Pour raisonner sur les permissions structurelles, la définition de Hanukaev et Eades doit être utilisée explicitement
-{cite "hanukaevUnificationGradedSubstructural2026"}[] : un mode est un triplet (Rₘ, Cont(m), Weak(m)), où Rₘ est une
-algèbre de grades, Cont(m) un idéal de grades contractables et Weak(m) le prédicat d'affaiblissement.
+Chez Hanukaev et Eades, un mode réunit une algèbre de grades, un idéal bilatère de grades contractables
+et un booléen d'affaiblissement {cite "hanukaevUnificationGradedSubstructural2026"}[].
+La contraction exige que les deux grades appartiennent à l'idéal.
+Un morphisme préserve zéro, unité, addition, multiplication et ordre.
+Il envoie l'idéal source dans l'idéal cible et préserve l'autorisation d'affaiblir.
 
 Le périmètre normatif actuel retient les trois modes structurels de référence :
 $`M_{\mathrm{Lin}} = (\mathcal{R}, \{0\}, \mathrm{false})` , $`M_{\mathrm{Aff}} = (\mathcal{R}, \{0\}, \mathrm{true})` ,
-$`M_{\mathrm{Unr}} = (\mathcal{R}, \mathcal{R}, \mathrm{true})` . Le quadruplet
+$`M_{\mathrm{Unr}} = (\mathcal{R}, \mathcal{R}, \mathrm{true})` . Le triplet
 $`M_{\mathrm{Rel}} = (\mathcal{R}, \mathcal{R}, \mathrm{false})` reste une possibilité théorique documentée séparément,
 mais n'est pas un mode normatif de la grammaire courante. Cela n'efface pas
 $`U_{\mathrm{Rel}} = [1..\omega]`, qui demeure un intervalle d'usage syntaxique et ne doit pas être confondu avec un
@@ -138,10 +186,12 @@ Chaque identité conserve le porteur et son ordre. Le passage $`\mathrm{Lin} \to
 :::
 
 :::note
-_Obligation ouverte._ Restent à énoncer les conditions de morphisme de modes avec leur sens (inclusion des grades
-contractables, implication d'affaiblissement), à vérifier que $`\{0\}` et $`\mathcal{R}` sont des idéaux de l'algèbre de
-grades, puis à contrôler chaque flèche contre ces conditions. La proposition reste conditionnelle aux triplets candidats
-; elle ne s'identifie ni aux inclusions d'intervalles d'usage ni au sous-typage.
+Le modèle Lean à porteur fixé représente l'affaiblissement par un prédicat constant dans ces trois cas.
+Il vérifie l'inclusion des idéaux et l'implication entre permissions, grade par grade.
+Les idéaux nul et total sont bilatères, y compris pour un produit non commutatif.
+L'identité préserve les opérations et l'ordre dès que les deux modes partagent la même algèbre ordonnée.
+_Obligation ouverte._ Relier ce modèle à l'algèbre effective et transporter les dérivations et leur dénotation.
+La conservation des permissions ne démontre ni ce transport ni un sous-typage.
 :::
 ::::
 La structure des intervalles d'usage ne doit donc pas être traitée comme une algèbre de modes. Les règles structurelles
@@ -166,21 +216,24 @@ Haskell, Idris et Granule, selon deux lignées distinctes : celle où l'annotati
 de fonctions, et celle où elle passe par une modalité graduée {cite "liepeltSameCoeffectDifferent2026"}[]. Ce document
 appartient à la seconde.
 
-Trois différences le séparent de ces voisins, et aucune n'est un mérite en soi. Ses modes ne sont pas trois axes d'une
-même dimension mais trois _couches_ d'un même calcul, chacune avec son algèbre de grades. Ils ne sont pas inférés mais
-_déclarés_, par un délimiteur (choix dont le chapitre 5 dit le prix). Et ils ne s'ajoutent pas à un langage existant :
-ils le constituent. La première différence est structurelle, les deux autres sont des arbitrages, et un lecteur venu
-d'un de ces langages a le droit de demander pourquoi ils ont été rendus dans ce sens.
+Dans K7PL, le délimiteur déclare le fragment ambiant.
+Les trois modes partagent $`\mathcal R` et diffèrent par les permissions structurelles.
+Le passage de Lin à Aff ouvre l'affaiblissement, celui de Aff à Unr la contraction à grade non nul.
+Deux occurrences de grade un donnent une demande de deux, irrecevable dans les deux premiers fragments.
+Un changement de région lexicale ne duplique pas une capacité d'écriture sur une région mémoire.
 
-Un mode étant la donnée d'une algèbre de grades, d'un idéal de contraction et d'un booléen d'affaiblissement, une
-question se pose que ce document a rencontrée trois fois sans la reconnaître comme une seule : celle de l'_échange_, la
-quatrième règle structurelle, que rien ici ne restreint. Trois besoins indépendants la réclament. Lever l'acyclicité du
-graphe d'acteurs par le sous-typage multipartite demande un cadre non commutatif, ce que le chapitre 4
-(§{num "sec:c4-echelle-du-systeme"}[]) note comme une objection locale {cite "horneSessionSubtypingMultiparty2020"}[].
-Emprunter une session sans la consommer repose sur un typage linéaire _ordonné_
-{cite "saffrichBorrowingSessionTypes2025"}[]. Et rendre déductible, plutôt que déclarée, l'annotation de classe
-d'automate du chapitre 4 passe par une caractérisation qui demande la logique affine non commutative
-{cite "pradicImplicitAutomataLcalculi"}[]. Trois arcs de recherche distincts, un même prix.
+L'_échange_ reste libre dans les trois triplets.
+Permuter deux hypothèses distinctes ne change donc pas leur usage.
+Dans la zone ordonnée étudiée ci-dessous, inverser deux envois successifs, d'un entier puis d'un booléen,
+conserverait ces comptes et romprait le protocole.
+L'ordre des actions exige une donnée supplémentaire, distincte du mode de contraction.
+
+Horne emploie une logique non commutative pour exprimer l'ordre des messages
+{cite "horneSessionSubtypingMultiparty2020"}[] (§{num "sec:c4-echelle-du-systeme"}[]).
+Dans BGV, Saffrich et ses coauteurs ordonnent les usages d'un canal emprunté
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La caractérisation des automates par la logique affine non commutative
+{cite "pradicImplicitAutomataLcalculi"}[] motive l'étude d'une annotation de classe déductible au chapitre 4.
 
 La voie évidente est le _contexte ordonné_, et son prix est chiffré : l'extension est conservative (rien de ce qui est
 énoncé ici ne serait perdu), mais elle coûte un troisième contexte et quatre implications au lieu d'une, dont deux
@@ -424,12 +477,57 @@ atteignent par la mesure. L'algorithme idéal y est celui où un seul fil détie
 les autres n'en lisant que les résultats {cite "thompsonDisruptorHighPerformance2011"}[]. Les deux voies convergent pour
 la même raison : c'est la contention en écriture qui coûte, non la lecture.
 
-Ce que ce paragraphe établit vaut de la mémoire, et de la mémoire seule. Le partage d'un _canal_ n'est traité nulle part
-dans ce document, alors que la question se pose dans les mêmes termes et qu'elle a reçu une réponse. Un système de types
-linéaire ordonné, muni d'une opération explicite de partage de la propriété d'un canal, dont le typage est décidable et
-la décidabilité mécanisée {cite "saffrichBorrowingSessionTypes2025"}[]. Reste à savoir si l'emprunt d'un canal
-relèverait du même geste (une image par le foncteur de l'adjonction) ou d'un ordre sur le contexte ; ce document ne
-tranche pas.
+L'argument précédent porte sur la mémoire. Pour un canal, le nombre d'usages autorisés et leur ordre
+posent deux questions distinctes. Dans BGV, l'opération `split` sépare un préfixe emprunté du suffixe
+de la session. La paire ordonnée impose de consommer le préfixe avant d'utiliser le suffixe
+{cite "saffrichBorrowingSessionTypes2025"}[].
+La comparaison avec K7PL doit distinguer l'emprunt temporaire, le partage gradué et la réplication d'un service.
+Le choix entre une interprétation par le foncteur de l'adjonction et un ordre sur le contexte reste ouvert.
+
+_Où compter un usage de session ?_ Chez Marshall et Orchard {cite "marshallReplicate2022"}[],
+la modalité de `forkNonLinear` porte sur le canal et exige `SingleAction`.
+Pour envoyer une valeur puis finir, deux usages exacts se répartissent en un usage par client.
+Après le premier envoi et la fin correspondante, un droit reste disponible.
+Ajouter la réception d'une réponse avant la fin sort du domaine de cette primitive.
+
+La réplication borne plutôt les activations d'un serveur qui commence par recevoir ou offrir un choix.
+Avec `forkReplicate` et une borne de deux, chaque client reçoit une extrémité distincte utilisable au plus une fois.
+Un seul client peut donc participer. Avec `forkReplicateExactly`, deux clients doivent participer.
+Dans les deux cas, le droit de la seconde extrémité ne permet pas de réutiliser la première.
+Le premier usage engagé doit encore respecter la suite de son protocole.
+
+La diffusion de Marshall et Orchard {cite "marshallReplicate2022"}[] place le grade sur la valeur transmise.
+Avec `forkMulticast`, le protocole de diffusion autorise la fin, l'envoi et la sélection entre deux suites admises.
+Trois destinataires reçoivent chacun une extrémité distincte pour lire l'entier 42.
+La somme vaut 126 si les trois lectures aboutissent. La signature ne garantit pas cette livraison.
+Une réponse sur le même canal sort du fragment de diffusion.
+
+Pour une requête suivie d'une réponse, emprunter le préfixe d'envoi laisse la réception au propriétaire.
+Il ne peut la commencer avant la fin de l'emprunt. Aucune seconde session n'est créée.
+Zalakain et Dardha {cite "zalakainLeftovers2021"}[] transmettent le contexte résiduel d'une dérivation à la suivante.
+Leur théorème 1 permet de remplacer le reste à consommation fixée.
+Dans la transcription Lean, chaque nom porte deux entiers naturels, pour les entrées et les sorties.
+Si le processus consomme un contexte donné, on peut lui ajouter un autre reste en entrée et retrouver ce reste en sortie.
+La restriction et la réception doivent épuiser les droits du nom qu'elles introduisent.
+La commutation des deux branches parallèles préserve alors les contextes extérieurs.
+Elle ne fixe aucun ordre d'exécution.
+
+Dans la comparaison propre à K7PL, deux clients effectuent chacun un envoi suivi d'une réception.
+Lean vérifie leur typage par restes sur un canal partagé, avec une donnée unité sans droit à transmettre.
+La consommation totale est de deux entrées et deux sorties.
+
+Comparons les mêmes 256 mots de quatre actions, chacune désignant un client et une direction.
+Le bilan commun accepte 96 mots, dont deux échanges successifs attribués au seul premier client.
+Un bilan par client en garde 24. Il permet encore de recevoir avant d'envoyer.
+Exiger de chaque client un envoi suivi d'une réception laisse six entrelacements.
+Un unique protocole qui répète deux fois cette séquence n'en admet que deux, les passages successifs des clients.
+Ces filtres comparent des mots candidats. Ils ne décrivent ni les exécutions du serveur ni son équité.
+
+Garder le grade sur la liaison au canal demande une condition de partage préservant l'état du protocole.
+Graduer la liaison au serveur demande de borner les activations et d'isoler leurs continuations.
+Graduer la valeur diffusée demande de justifier sa disponibilité pour chaque destinataire.
+Conserver uniquement l'emprunt ordonné interdit les usages simultanés d'une même extrémité.
+Aucune de ces lectures ne fixe à elle seule le coût mémoire, le délai ou le comportement après reprise.
 
 Ce déplacement corrige une confusion que le §{num "sec:c2-la-comonade-exponentielle-et"}[], tant qu'il restait vague,
 autorisait : la multiplicité d'usage et l'aliasement sont deux propriétés distinctes, que les systèmes de modes séparent
@@ -452,29 +550,34 @@ virtuelle, un flux statique) sans toucher au corps de la fonction elle-même. Un
 par grade se teste donc en isolation aussi naturellement qu'un calcul pur, sans infrastructure ni double de test
 construit à la main.
 
-Une destination pousse cette logique un cran plus loin : c'est une `WriteCap` non plus sur une valeur existante, mais
-sur un emplacement qui n'existe pas encore. Le type $`\mathsf{Dest}\;T` est cette capacité d'écriture unique vers un
-trou ; $`\mathsf{Incomplete}\;A\;B` décrit une structure de type $`A` dont $`B` (un produit tensoriel de destinations)
-reste à remplir. Les primitives `hollow_alloc`, `fill`, `fillLeaf`, `fillComp` et `finalize` manipulent ce grade
-exactement comme une `WriteCap` ordinaire ; la finalisation, qui clôt la structure, n'est qu'un changement d'offset en
-$`O(1)`. Remplir une destination par une valeur qui contiendrait elle-même une destination non résolue créerait un cycle
-de dépendance. K7PL l'exclut par un paramètre d'âge $`k` sur les types linéaires, $`\mathrm{Lin}_k\,T`, garantissant
-qu'une destination ne se remplit que par une valeur dont les destinations propres portent un âge strictement inférieur.
-C'est, au niveau des types, une instance du même principe que la mesure strictement décroissante qui fonde la
-terminaison des catamorphismes (chapitre 2, §{num "sec:c2-algebres-coalgebres-et-points"}[]) : construire une structure
-par destinations est un cas particulier de construction bien fondée, et les âges en sont la preuve.
+Une destination $`\mathsf{Dest}\;T` associe à un trou réservé le droit et l'obligation de le remplir une fois.
+Le type $`\mathsf{Incomplete}\;A\;B` décrit une structure de type $`A` dont $`B` rassemble les destinations restantes.
+Une `WriteCap` borne l'autorité d'écriture. Cette borne seule admet zéro écriture.
 
-Une contrainte doit être posée ici, et c'est une contrainte de _sûreté_ et non de discipline. Une destination est
-_proprement linéaire_ : elle ne peut pas être affine, et elle ne peut donc pas se relever le long de la chaîne
-$`\text{Lin} \subseteq \text{Aff} \subseteq \text{Unr}` posée ci-dessus. Le motif est direct : le mode affine admet
-l'affaiblissement, donc l'abandon ; une destination abandonnée est un trou jamais rempli ; et lire la structure
-finalisée reviendrait à lire de la mémoire non initialisée. La distinction entre une multiplicité proprement linéaire et
-un mode affine est celle que le calcul de destinations retient, et pour cette raison
-{cite "bagrelDestinationCalculusLinear2025"}[]. Le point s'écrit plutôt qu'il ne se suppose, la chaîne de sous-typage de
-ce chapitre _monte_ vers l'affine : sans exclusion explicite, la règle générale autoriserait ce que la sûreté interdit.
+Chez Bagrel et Spiwack, le mode associe une multiplicité linéaire ou illimitée à un âge de portée
+{cite "bagrelDestinationCalculusLinear2025"}[].
+Les âges finis distincts sont incomparables. Entrer dans une portée augmente les profondeurs déjà présentes.
+Pour remplir une feuille, la destination relève de la nouvelle portée et la valeur de la portée parente.
+Les auteurs ont formalisé en Coq la préservation et le progrès de leur calcul
+{cite "bagrelDestinationCoq2025"}[].
+
+K7PL vise une construction bien fondée (§{num "sec:c2-algebres-coalgebres-et-points"}[]).
+L'âge $`k` de $`\mathrm{Lin}_k\,T` sert ici de rang. Chaque dépendance doit viser un rang strictement inférieur.
+Une chaîne de rangs $`2,1,0` peut comporter un trou ouvert sans cycle.
+Une boucle sur un seul trou interdit déjà tout rang strictement décroissant.
+Relier le rang aux portées demande une traduction qui préserve les dépendances lors du remplissage.
+
+En couche 1, `hollow_alloc` ouvre les obligations que `fill`, `fillLeaf` et `fillComp` doivent transformer.
+Pour deux trous distincts, un remplissage du premier laisse une obligation sur le second.
+La couche 2 admet l'abandon d'une valeur affine. Étendre cette permission au trou perdrait cette obligation.
+K7PL maintient donc les destinations hors de la montée de $`\text{Lin}` vers $`\text{Aff}`.
 $`\mathsf{Dest}\;T` et $`\mathsf{Incomplete}\;A\;B` sont donc hors de la portée de {sc}[SubBox] sur la composante
 d'usage (§{num "sec:g-regles"}[], où la relation ≼ de cette règle est définie comme produit mixte), et `finalize` est la
 seule sortie de leur linéarité.
+
+Publier la valeur achevée en couche 3 demande de justifier chaque initialisation et la fin des écritures.
+La cible pour `finalize` reste un changement de décalage en $`O(1)`.
+Elle exige un témoin de complétude disponible sans parcourir la structure et une justification du coût après effacement.
 
 Un même exemple traverse les trois modalités et rend visible ce qu'elles coûtent et ce qu'elles garantissent. Une
 `String` est une valeur immuable, `Unr`, dont la validité UTF-8 est garantie une fois pour toutes : elle se copie
@@ -558,11 +661,11 @@ _Obligation ouverte._ Exigence d'implémentation, distincte de l'énoncé logiqu
 la mesure ou par la dérivation du vérificateur à partir des règles.
 :::
 ::::
-Cet énoncé est ce qui donne son statut à `ERR-TOP-001` (chapitre~5, §{num "sec:c5-s-expressions-universelles"}[]) : le
-refus d'une imbrication de délimiteurs n'est pas une règle de plus, c'est le nom d'un échec de dérivation. Le chapitre 5
-l'affirme déjà (la contrainte « découle directement des spécialisations du jugement germinal »), et c'est ici que
-l'affirmation devient vérifiable. C'est aussi ce qui la rend transportable dans un assistant de preuve, où une condition
-de bord vérifiée à côté du système ne se mécanise pas avec lui.
+Le raccord de `ERR-TOP-001` à cet énoncé reste à établir (§{num "sec:c5-s-expressions-universelles"}[]).
+La lecture refuse une forme de couche 2 dans un bloc de couche 3 avant de connaître le type de la fonction.
+Ce refus vaut aussi pour un appel pur écrit entre parenthèses dans un bloc de couche 3.
+Pour rattacher ce code à un échec de dérivation, la table doit identifier la prémisse qui relie forme et couche.
+La seule absence d'effet ne rend pas cette imbrication admissible.
 
 Ces trois lois valent des instances plates énumérées ci-dessus ; elles ne se propagent pas gratuitement à leurs
 compositions. La commutativité de la fusion d'un `GSet` de `LWWRegister` ne se déduit pas de celle du $`\sqcup` de
