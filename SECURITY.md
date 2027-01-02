@@ -75,7 +75,7 @@ couvre pas ce qu'elles téléchargent ensuite.
 - Le bundle TeX de Tectonic est téléchargé à l'exécution et n'est pas épinglé. La somme SHA-256 de
   l'archive de Tectonic, enregistrée dans ce dépôt, détecte une dérive mais n'authentifie pas
   l'archive.
-- D'autres actions téléchargent des binaires (`actionlint` en `latest`, gitleaks, lychee) ou
+- D'autres actions téléchargent des binaires (`actionlint` en `latest`, lychee) ou
   construisent des images Docker par tag (`fsfe/reuse`, `node`, `scorecard-action`), sans empreinte.
 - Le cache binaire de Mathlib (`lake exe cache get`) n'est pas revérifié par le noyau à l'import.
 - Le hook de session des agents installe elan par version et par somme enregistrée : cette somme est
