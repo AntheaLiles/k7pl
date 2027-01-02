@@ -2218,6 +2218,56 @@ set -e
   tests/pattern_selection_test.ts tests/case_study_iii_test.ts)
 ```
 
+### Local checks at e2c9401b
+
+The [tested revision](https://github.com/AntheaLiles/k7pl/commit/e2c9401bffa9b704c44b33817800fd8162168cc0)
+adds 27 audited declarations in six modules since `f5ce679c`. Each link gives the source,
+assumptions, reproduction details and limits. In a checkout with the proof dependencies,
+run the following from the root with Lean 4.34.0.
+
+```sh
+set -e
+cd proofs
+for name in HandshakeSorts ExplicitScope LabelledFairness Leftovers StreamProcessors NominalModal
+do
+  lake build "Metatheory.$name"
+  lake env leanchecker --fresh "Metatheory.$name"
+done
+```
+
+| Module | Declarations | Result and control |
+|---|---:|---|
+| [HandshakeSorts](#reference-translation-into-asynchronous-π) | 5 | No self-payload output even below a guard. The separate final swap still obstructs literal completion. |
+| [ExplicitScope](#scope-transport-and-strong-normalisation) | 3 | The infinite reduction stays closed. Scoping alone cannot supply the termination measure. |
+| [LabelledFairness](#representing-labelled-fairness-by-state-pairs) | 6 | Remembering the incoming edge preserves the two fairness tests. Erasing labels can change both. |
+| [Leftovers](#leftovers-and-protocol-order) | 3 | Framing and exchange for natural pairs. A pooled budget accepts words rejected by each client's protocol. |
+| [StreamProcessors](#continuous-stream-functions) | 5 | Finite observations of a pointed producer. Skipping input separates reuse from advancing the stream. |
+| [NominalModal](#nominal-observations-and-bisimulation) | 5 | Strong equivalence under nominal laws. A family supported by the empty set need not have uniformly supported members. |
+
+The local Lake project used the repository sources, the proof library's strict options and no external
+dependencies. All six modules passed fresh kernel checks. For the larger local comparison take the imports
+of `proofs/Metatheory.lean` except Tarski, CallGraph, Stratification, AnalyticDiagonal, BranchCoding,
+ModalChains and AlternationFree, then add Memory.SnapshotJoin and Memory.SnapshotWitness.
+The [log parser](../tools/ci-controller/src/axiom_report.ts) returned 410 distinct records.
+Each set matched its [contract entry](../proofs/axiom-audit-contract.json). This leaves 84 entries
+unchecked locally, including the K export and the Mathlib-dependent proofs.
+The complete CI audit must still check all 494 entries.
+
+The controller suite passed 522 tests with Deno 2.9.10. The Python suite passed 146 tests,
+the bibliography freshness suite passed eight and `python3 scripts/check_spec.py` succeeded.
+The [chapter test](../tools/ci-controller/tests/bibliography_usage_test.ts) checks literal references.
+For the finite models, use the [CI-pinned TLC jar](../.github/workflows/k7pl-semantics.yaml)
+with Java 21 and a new evidence directory.
+
+```sh
+deno run --allow-read --allow-run=sha256sum,java --allow-write --allow-env \
+  tools/ci-controller/src/tla_model_check.ts --tlc-jar "$TLC_JAR" --evidence "$EVIDENCE_DIR"
+```
+
+All 21 positive profiles completed exploration. The 27 negative profiles each violated the
+invariant named in the [registry](../models/TLC-PROFILES.json). These results cover the finite
+configurations at the linked revision. They establish neither runtime refinement nor Veil parity.
+
 ### Integration check at 096d431e
 
 [Impact analysis](https://github.com/AntheaLiles/k7pl/actions/runs/52948715496/job/163941193468),
