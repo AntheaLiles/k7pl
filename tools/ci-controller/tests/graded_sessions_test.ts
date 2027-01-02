@@ -89,3 +89,56 @@ Deno.test("borrowed prefix must be consumed before the original suffix", () => {
   assertEquals(debit(["send", "receive"]), 0);
   assert(debit(["send", "receive", "send"]) < 0);
 });
+
+// Compare filters on the *same* proposed words. These are resource
+// debits and cursors, not operational traces of the source calculi.
+// The payload is unit with zero usage as in Leftovers.two_clients.
+type Event = { slot: number; action: Action };
+function consumesPairs(word: Event[], separate: boolean) {
+  const count = separate
+    ? [{ send: 1, receive: 1 }, { send: 1, receive: 1 }]
+    : [{ send: 2, receive: 2 }];
+  for (const { slot, action } of word) {
+    if (--count[separate ? slot : 0][action] < 0) return false;
+  }
+  return count.every((x) => x.send === 0 && x.receive === 0);
+}
+
+function orderedClients(word: Event[]) {
+  return [0, 1].every((id) => {
+    const local = word.filter((e) => e.slot === id);
+    return local.length === requestReply.length &&
+      local.every((e, i) => e.action === requestReply[i]);
+  });
+}
+
+Deno.test("paired leftovers, endpoint identity and order on 256 common client words", () => {
+  const counts = [0, 0, 0, 0];
+  for (let code = 0; code < 256; code++) {
+    const word: Event[] = Array.from({ length: 4 }, (_, i) => {
+      const digit = (code >> (2 * i)) & 3;
+      return { slot: digit >> 1, action: requestReply[digit & 1] };
+    });
+    const pooled = consumesPairs(word, false);
+    const separate = consumesPairs(word, true);
+    const clients = orderedClients(word);
+    const serial = clients && accepted(word.map((e) => e.slot), false);
+    assert(!separate || pooled);
+    assert(!clients || separate);
+    for (const [i, pass] of [pooled, separate, clients, serial].entries()) {
+      if (pass) counts[i]++;
+    }
+  }
+  // Choose two sends, then either slot independently at each position.
+  // Distinct per-slot debits require a permutation of four distinct events.
+  assertEquals(counts, [6 * 16, 24, 6, 2]);
+  const first: Event[] = requestReply.map((action) => ({ slot: 0, action }));
+  const reused = [...first, ...first];
+  assert(consumesPairs(reused, false));
+  assert(!consumesPairs(reused, true));
+  const backwards = [...first].reverse().concat(
+    requestReply.map((action) => ({ slot: 1, action })),
+  );
+  assert(consumesPairs(backwards, true));
+  assert(!orderedClients(backwards));
+});

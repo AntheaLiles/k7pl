@@ -35,6 +35,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | Loader, Exercise 1.10, Theorems 3.8 and 3.12 | Strong normalisation implies existence of a normal form by induction on accessibility. Theorem 3.8 has the same normalisation conclusion as the Girard fragment. The second proof (3.12) is not transcribed. | [STLC.normal_exists](../proofs/Metatheory/LambdaNormalization.lean) covers the forward implication of the exercise. |
 | [Algehed and Bernardy, §4, pp. 89:10–11](https://research.chalmers.se/publication/527412/file/527412_Fulltext.pdf#page=10) | For the identity representation, prove the return, bind and up clauses and the final implication of Theorem 2 conditional on the client instance of Lemma 1. Prop-valued relations. No proof of the abstraction theorem or DCC translation. | [ParametricSecurity.related_return, related_bind, related_up and noninterference_of_parametricity](../proofs/Metatheory/ParametricSecurity.lean) |
 | [Orchard, Liepelt and Eades, §3 and Lemmas 7.1–2](https://www.cs.kent.ac.uk/people/staff/dao7/publ/granule-icfp19.pdf) | GrMini, exact natural uses, fixed types and tags per name, binders chosen apart. Linear replacement requires a disjoint linear remainder. Graded replacement requires a graded context. | [GrMini.linear_substitution and graded_substitution](../proofs/Metatheory/GradedSubstitution.lean) |
+| [Zalakain and Dardha, Definitions 6 and 8–11, Theorems 1 and 4](https://eprints.gla.ac.uk/248913/1/248913.pdf) | Pairs of natural multiplicities. Replace the remainder at fixed demand, then commute parallel branches. Only this case of Theorem 4. | [Leftovers.framing and swap](../proofs/Metatheory/Leftovers.lean) |
 | [Plotkin and Pretnar, §2](https://www.research.ed.ac.uk/files/17909848/Plotkin_Pretnar_2009_Handlers_of_Algebraic_Effects.pdf) | The two clauses uniquely extend a return map into an exception model. Set-level sum, no recursion. | [Handlers.handle_unique](../proofs/Metatheory/Handlers.lean) |
 | [Piróg et al., §1, equation (1) and counterexample](https://maciejpirog.github.io/papers/scopes.pdf#page=2) | Ordered finite lists. Choice commutes with bind, first success need not. No transfer to costs. | [Handlers.choice_bind, once_choice, once_not_algebraic](../proofs/Metatheory/Handlers.lean) |
 | [Fiore and Szamozvancev, §3.6, steps 1–5](https://arxiv.org/pdf/2201.03504#page=15) | Move the global variable under a binder and instantiate both templates. One example with natural numbers, no general hygiene theorem. | [Metasubstitution.weakened_body, worked_example](../proofs/Metatheory/Metasubstitution.lean) |
@@ -598,6 +599,44 @@ The Sends premise permits termination, sends and selections with admissible bran
 The broadcaster has a triple-use integer and yields three separate receiving endpoints.
 The sum 126 assumes three deliveries of 42. Neither delivery nor promotion is checked.
 Section 6 leaves type safety for the extended language open.
+
+### Leftovers and protocol order
+
+[Zalakain and Dardha](https://eprints.gla.ac.uk/248913/1/248913.pdf), author manuscript pp. 8–13,
+Definitions 6 and 8–11 and Theorem 1. In [Leftovers](../proofs/Metatheory/Leftovers.lean)
+all entries use the graded algebra of natural numbers. The pair counts input and output separately.
+A pointwise debit implements variable lookup. Output also debits the transmitted variable.
+An input exhausts the received variable and restriction exhausts a balanced pair. Parallel
+typing passes the left remainder to the right premise. Induction reconstructs the consumed
+vector and a derivation for every new remainder. Cancellation identifies that vector with
+the specified demand. Thus from typing with input d+r and output r, derive typing of the
+same process with input d+z and output z. Commuting the two debits gives the parallel
+swap case of Theorem 4. This leaves the other congruences, heterogeneous partial algebras
+and subject reduction (Theorem 5) outside the transcription.
+
+Local application. Two clients each send a unit with zero payload usage and receive a unit
+on the same channel. `two_clients` types their parallel composition with demand (2,2)
+above any remainder. The following comparison tests static filters on candidate words.
+There are four choices at each position, a client in {0,1} and a direction in {send,receive}.
+All filters see the same 256 words. None counts executions of a server.
+
+| Requirement | Accepted | Distinguishing case |
+|---|---:|---|
+| Two sends and two receives pooled | 96 | Six placements of the sends and sixteen choices of clients. One client may spend both rounds. |
+| One pair per client | 24 | All permutations of four distinct events, including receive before send. |
+| Request then reply on each independent endpoint | 6 | Both sends may precede both receives. |
+| Also alternate directions on one common cursor | 2 | Only 0011 and 1100 survive. |
+
+These observations favour retaining one continuation per active client for overlapping rounds.
+An activation bound alone cannot provide that identity. Paired leftovers can check the aggregate
+balance independently. The single-action signature excludes this protocol. Relating residual
+resources to the same continuations after cancellation and restart remains *à surveiller dans la littérature*.
+No K7PL sharing policy or grade placement follows from the count.
+
+With Lean 4.34.0 run `cd proofs && lake build Metatheory.Leftovers && lake env leanchecker --fresh Metatheory.Leftovers`.
+Expect `propext` and `Quot.sound` for framing and swap, only `propext` for the two clients.
+From the root run `deno test tools/ci-controller/tests/graded_sessions_test.ts` for the four tests,
+including reuse of a slot and a reversed client.
 
 ## Role projection and recovery
 
