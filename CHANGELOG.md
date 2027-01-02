@@ -99,6 +99,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Fixed
 
+- OSV results reach Code Scanning under one fixed category. Pull requests no longer compare them with a configuration that only the weekly run produces.
 - Generated status (`wiki/STATUS.md`): the axiom audit was never found, so the status always read
   "NOT AVAILABLE". `scripts/ci/ci_status_fetch_axioms.sh` looked for runs of
   `k7pl-semantics.yaml`, which no longer run on their own since `ci.yaml` calls that workflow

@@ -163,7 +163,7 @@ jobs:
     permissions:
       actions: read # read by the reusable workflow's SARIF upload (codeql-action#2117)
       contents: read
-      security-events: write # the reusable workflow uploads its SARIF results to Code Scanning
+      security-events: write # requested by the reusable workflow's job, even with upload-sarif: false
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@9a96bc4d2b09685b6142bcfe25a3dc17cb2d7347 # v2.6.0
     with:
       download-artifact: lake-osv-scanner-deps
@@ -171,9 +171,38 @@ jobs:
         --lockfile=osv-scanner:lake-osv-scanner.json
       # Blocking: the scans of main before this switch reported no vulnerability. An advisory
       # published later against a pinned revision fails this job, and so `CI OK`, until the
-      # dependency is bumped or the finding is assessed. The SARIF upload still runs.
+      # dependency is bumped or the finding is assessed. lake-osv-upload still runs.
       fail-on-vuln: true
-      upload-sarif: true
+      # The reusable workflow uploads without a category. Code Scanning then names the analysis
+      # after the calling workflow: `security.yaml:osv-scan` for the weekly run, `ci.yaml:osv-scan`
+      # for a pull request, which was therefore always told "1 configuration not found".
+      upload-sarif: false
+
+  lake-osv-upload:
+    name: Upload the OSV results to Code Scanning
+    needs: lake-osv-scan
+    # Also after a scan that found a vulnerability, which fails lake-osv-scan.
+    if: ${{ !cancelled() && needs.lake-osv-scan.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read # read by codeql-action/upload-sarif (codeql-action#2117)
+      contents: read
+      security-events: write # upload the SARIF results to Code Scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: OSV Scanner SARIF file # the name the reusable workflow gives it
+          path: ${{ runner.temp }}/osv
+      - name: Upload the SARIF results
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ runner.temp }}/osv/results.sarif
+          # The same whichever workflow calls this one (tests/code_scanning_identity_test.ts).
+          category: osv-scanner
 
   # Guard against a silent OSV skip (open diagnostic, 2026-10-25: OSV was observed
   # systematically skipped with no if-condition in this file to explain it, and the
