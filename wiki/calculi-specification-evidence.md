@@ -79,7 +79,7 @@ Earlier K7PL examples, counterexamples and conditional lemmas have separate evid
 | [Same source, Definition 5 and Observation 3](https://arxiv.org/pdf/1802.09182#page=5) | Weakening excludes private names from the continuation and the payload. Every such inert move is a reduction. Each source step admits a target step and two such moves, on terms and classes. The quotient also contains raw terms. The private relation used for Lemma 9 checks asynchrony at its starting class. The first reaction below supplies the converse for any initial target step. | [PrivateSteps](../proofs/Metatheory/PrivateSteps.lean) |
 | [Abel and Pientka](https://doi.org/10.1017/S0956796816000022), Cor. 41(2) | Strong normalization of a typed program term with copatterns. No scheduling or delivery guarantee. | Open |
 | [Damato, Altenkirch and Ljungström](https://doi.org/10.4230/LIPIcs.ITP.2025.17), Thms 13 and 14 | Parameterized container representations for initial algebras and terminal coalgebras. Account for equality in Cubical Agda. | Open |
-| [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thm 3.1 | Continuous stream functions, well-founded input trees inside coinductive producers. Not arbitrary mailboxes. | Open |
+| [Ghani, Hancock and Pattinson](https://lmcs.episciences.org/713), Thms 2.1 and 3.1 | Discrete alphabets and infinite input, with a producer given by a pointed coalgebra. [Scope and control](#continuous-stream-functions). | [StreamProcessors.discrete and complete](../proofs/Metatheory/StreamProcessors.lean) |
 | [Kurz et al.](https://doi.org/10.4230/LIPIcs.CALCO.2015.205), Cor. 4, Prop. 10, Ex. 11 and Thm 15 | Coalgebraic pairing and canonical truncations. Convergence alone permits holes. | Open |
 | [Torczon et al.](https://cassiatorczon.github.io/Archivos/OOPSLA2024_CBPV.pdf), Thms 2.1, 3.1 and 4.3 | Separate effects, general coeffects and resource semantics. Match each assumption before combining. | Open |
 | [Caires and Pfenning](https://www.cs.cmu.edu/~fp/papers/concur10.pdf), Thms 5.3, 5.6 and 5.8 | Subject reduction follows from the process step simulation. Progress requires closed contexts, a live process and result type 1. | Open |
@@ -115,6 +115,39 @@ The forward direction discards moves outside the game graph and retains every re
 At a leaf Player 0 must have no obligation to move. On infinite branches the greatest recurring priority
 must be even. The proof assumes neither a positional strategy nor a total transition relation.
 It supplies neither a solver nor an interpretation of K7PL labels and fairness.
+
+## Continuous stream functions
+
+[C2](../spec/Spec/C2/AlgebrasCoalgebrasAndFixedPoints.lean) compares a finite computation inside
+a productive process with a well-founded input tree inside a stream producer. The
+[journal metadata](https://lmcs.episciences.org/713) and [Crossref](https://doi.org/10.2168/LMCS-5(3:9)2009)
+list Ghani, Hancock and Pattinson. The [PDF](https://lmcs.episciences.org/713/pdf) prints Hancock,
+Pattinson and Ghani. The bibliography follows the journal record.
+
+[Lean](../proofs/Metatheory/StreamProcessors.lean) uses discrete alphabets and total input streams.
+An output coordinate is continuous when at each input some finite prefix fixes its value.
+The length may depend on the input and coordinate. For any finite output prefix the maximum
+of the finitely many lengths suffices.
+
+* Theorem 2.1, p. 7. If a function has no representing tree, some one-symbol derivative
+  also lacks one. Otherwise attach the chosen trees below a read node. Repeated choice
+  gives a stream whose derivatives all lack trees. Continuity supplies a prefix after
+  which the derivative is constant, represented by a leaf. This classical contradiction
+  supplies an existence result without an executable synthesis procedure.
+* Sections 3.1–3.3, pp. 8–11. Present the unfold by its coalgebra and seed. The tree
+  for the head returns a value and an unread suffix. The fold ρ decorates each leaf with
+  the tail function precomposed by the consumed prefix. Tree induction verifies both
+  coordinates. Induction on the requested output index gives the right inverse of
+  Theorem 3.1 extensionally. Every producer of this shape also yields continuous
+  coordinates. No construction of a terminal object in Lean is claimed.
+* Negative control. On 0,1,2,… a one-read tree produces 0. Applying the unadjusted tail
+  to the remaining stream would next give 2 instead of 1. This test isolates input reuse.
+  A blocked mailbox, delivery after restart and the cost of each input lie outside the model.
+  The transfer to typed actor reactivation remains *à surveiller dans la littérature*.
+
+From `proofs` run `lake build Metatheory.StreamProcessors && lake env leanchecker --fresh Metatheory.StreamProcessors`
+with Lean 4.34.0. Expect no axioms for `continuous_run` and `skipped_symbol`, only `Quot.sound`
+for `fast_forward`, and `propext`, `Classical.choice`, `Quot.sound` for `discrete` and `complete`.
 
 ## Handling and delimitation
 

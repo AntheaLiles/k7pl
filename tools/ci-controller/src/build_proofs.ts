@@ -541,6 +541,11 @@ export const DOMAIN_THEOREMS = [
   "K7PL.Proofs.Metatheory.Leftovers.framing",
   "K7PL.Proofs.Metatheory.Leftovers.swap",
   "K7PL.Proofs.Metatheory.Leftovers.two_clients",
+  "K7PL.Proofs.Metatheory.StreamProcessors.discrete",
+  "K7PL.Proofs.Metatheory.StreamProcessors.continuous_run",
+  "K7PL.Proofs.Metatheory.StreamProcessors.skipped_symbol",
+  "K7PL.Proofs.Metatheory.StreamProcessors.fast_forward",
+  "K7PL.Proofs.Metatheory.StreamProcessors.complete",
 ] as const;
 
 /**
