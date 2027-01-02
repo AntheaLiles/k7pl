@@ -184,9 +184,16 @@ Pour $`F(X) = A \otimes X`, $`\nu F` est le type des flux infinis de $`A` et $`\
 La sédimentation place un calcul fini de couche 3 dans le déroulement productif d'un processus de couche 2.
 Dans le modèle des flux, Ghani, Hancock et Pattinson emboîtent un arbre de lectures dans un producteur.
 Chaque chemin dans cet arbre atteint une sortie après un nombre fini de lectures.
-Le théorème 3.1 porte sur la représentation des fonctions continues entre flux.
-Son domaine suppose des entrées disponibles {cite "ghaniStreamProcessors2009"}[].
-Un acteur attendant un message externe demande en plus un contrat d'environnement.
+Le théorème 2.1 représente chaque observation discrète continue par un arbre de lectures
+{cite "ghaniStreamProcessors2009"}[]. La construction emploie le choix classique.
+Pour produire la suite, il faut tenir compte des entrées que cet arbre a déjà lues.
+Sur le flux des entiers à partir de zéro, lire le premier élément puis prendre la queue du reste
+fait perdre le nombre un si on voulait reproduire le flux à l'identique.
+Le théorème 3.1 conserve le préfixe lu dans la fonction qui détermine la suite.
+La transcription Lean représente le producteur par une coalgèbre et son état initial.
+Elle retrouve chaque sortie de la fonction continue, sans borne uniforme sur le nombre de lectures.
+Le flux fournit toujours la prochaine entrée. Un acteur attendant un message externe demande
+en plus un contrat d'environnement.
 
 ::::literature (label := "thm:sedimentation") (level := "langage") (state := "not-applicable") (evidence := "literature") (scope := "literature") (source := "unresolved: extension des troncatures au cas mixte général. Voir Damato et al. 13-14 et Kurz et al. 10, 15.")
 :::title

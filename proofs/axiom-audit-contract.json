@@ -3556,6 +3556,41 @@
         "propext"
       ],
       "role": "Type two parallel request and reply clients with one shared capability pair"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.discrete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 2.1, represent every continuous discrete observation by a well-founded input tree"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.continuous_run",
+      "axioms": [],
+      "role": "Each output of the unfolded coalgebra is determined by a finite input prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.skipped_symbol",
+      "axioms": [],
+      "role": "Applying the unadjusted tail to the unread input skips an element"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.fast_forward",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "role": "Section 3.2, preserve the current output and advance the continuation through the input prefix"
+    },
+    {
+      "name": "K7PL.Proofs.Metatheory.StreamProcessors.complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "role": "Theorem 3.1, reproduce a coordinatewise continuous stream function on every input"
     }
   ]
 }
