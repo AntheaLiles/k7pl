@@ -35,6 +35,16 @@ checked model is not a proof of correspondence with the
 complete normative semantics, and the K ↔ TLA+
 simulation remains open (see `wiki/semantics.md`).
 
+## governance
+
+`governance/` keeps three notes of 2026-12-26 on attaching
+decisions and comments to the artefacts they affect, the card
+of a take-over study, and the umbrella plan of the five work
+streams of the archive the author shared on 2026-12-31. Every
+note proposes to split or retire `wiki/questions.md` and
+`wiki/decisions.md`, which would break the questionnaire's
+record chain; the study records why, and leaves its questions
+(G-01 to G-26) open.
 
 ## K7PL TLA+ work programme
 

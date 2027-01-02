@@ -84,6 +84,42 @@ was committed). They are derived from the figure sources, and their removal
 will be handled separately once PDF generation has been shown to be
 reproducible enough.
 
+### Assistance by AI systems (draft)
+
+> Draft of 31 December 2026, prepared by the assistant at the author's request
+> (D-P2 of #362) and not yet reviewed. It is not legal advice. The reasons and
+> sources are in
+> [the study of copyright for assistant-prepared texts](theoretical-projects/governance/ai-assistance-and-copyright.md).
+
+The author prepares parts of this repository with AI systems. Their roles, as
+the author stated them on 31 December 2026:
+
+| System                | Role                                                                  |
+|-----------------------|-----------------------------------------------------------------------|
+| Claude (Anthropic)    | principal assistant                                                   |
+| GPT (OpenAI)          | scientific review and criticism; some Lean 4 code                     |
+| Muse                  | ideation and oversight of the project                                 |
+| DeepSeek, Kimi, Qwen  | independent criticism and review, given no context beyond open data   |
+
+- **Responsibility.** The author reviews, selects and decides what enters the
+  repository, and answers for it. An AI system is not a contributor, a
+  reviewer or a signatory: it approves nothing and signs nothing (see
+  [Review](CONTRIBUTING.md#review)).
+- **Traceability.** Commits written by Claude Code end with a
+  `Co-Authored-By:` trailer and a session link. Records of notes prepared with
+  other assistants say so in their preface. Contributions of the other systems
+  otherwise enter through the author's commits and are not marked commit by
+  commit.
+- **Copyright.** The copyright lines name the author. Copyright protects human
+  intellectual creation; in some jurisdictions, passages an AI system produced
+  without the author's creative choices may not be protected at all. The
+  licences above grant the rights that exist: the author's own contributions
+  and any rights the providers assign to the author under their terms. They
+  grant nothing for unprotected passages, which need no permission.
+- **Evidence.** AI-assisted content can be wrong. It carries the same
+  statuses as any other content, and an AI system's statement is never
+  evidence of a proof, a test or a review.
+
 License map
 -----------
 
