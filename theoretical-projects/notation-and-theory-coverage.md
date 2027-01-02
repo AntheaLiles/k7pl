@@ -10,7 +10,7 @@ the [Datalog study](datalog-layer-integration.md) merged from [#353](https://git
 The three active programmes are [#335](https://github.com/AntheaLiles/k7pl/pull/335),
 [#350](https://github.com/AntheaLiles/k7pl/pull/350) and [#352](https://github.com/AntheaLiles/k7pl/pull/352).
 This checklist takes outstanding [source transcriptions](#source-transcriptions-from-352) and comparisons from
-#352. Reserve [decisions](#final-decisions) for the very end of #356, after all research and comparisons.
+#352 and, since 2 January 2027, the [checks of its own evidence](#checks-of-352s-evidence). Reserve [decisions](#final-decisions) for the very end of #356, after all research and comparisons.
 Transfers to K7PL belong to [#357](https://github.com/AntheaLiles/k7pl/pull/357).
 Nothing here changes the specification, the readers, a language decision or a proof status.
 
@@ -30,8 +30,8 @@ Nothing here changes the specification, the readers, a language decision or a pr
 Consolidated on 30 December 2026 from the [calculi inventory][roadmap], the [execution plan][plan] and the
 [carried-forward work][carried] of #352 at `1df65424`, and from the [model registry][models] of #350 at `f33cf131`.
 The table below is a historical snapshot. For the handoff use the [chapter matrix][current] at
-`b7fba5ac`. The open source proofs and the choices now belong here. #352 retains verification of
-its own attributions and evidence. #357 owns the proof of applicability on actual K7PL rules.
+`b7fba5ac`. The open source proofs and the choices now belong here. Since 2 January 2027 the
+verification of #352's own attributions and evidence does too ([checks](#checks-of-352s-evidence)). #357 owns the proof of applicability on actual K7PL rules.
 
 The role is the one #352 assigns. A source-side check establishes a published result under its own
 hypotheses, or a bounded comparison. It never establishes the K7PL property. The last column proposes
@@ -204,6 +204,38 @@ Other source work and limits of existing examples
 
 Attach the costs and failure cases to each comparison. The following review numbers also cover the
 corresponding work packages. #357 checks transfer to concrete rules once the relevant premises exist.
+
+## Checks of #352's evidence
+
+Received on 2 January 2027, before #352 merges, at the author's request: « Transfert les actions restantes
+de la PR 352 […] aux autres PR ouvertes ou en draft par pertinence d'action ». These are the three rows the
+[handoff](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-foundations-execution-plan.md#remaining-checks-in-352) at `c1ef8134` had left in #352.
+They verify what #352 delivered and add no result. Start from `c1ef8134` until the same files are on `main`.
+The merge of #352 closes none of them.
+
+- [ ] **22** Check the attributions in the remaining passages against the original editions. Qualify, exclude
+  or flag each unsupported statement: a scoped statement, a justified exclusion or an open obligation. Keep the
+  metadata corrections (the [bibliographic observations](calculi-foundations/README.md#questions-settled-by-sedimentation-1-january-2027))
+  apart from the missing transcriptions above. Start at the [source audit](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-foundations-evidence-audit.md#3-lot-by-lot-actual-work).
+- [ ] **41** For each demonstration #352 delivered, record the verified primary reference, assumptions, artefact
+  and revision, reproduction command, expected and observed result, proof, test or counterexample, negative
+  control, limits, status and CI link. Record a job result only for the files that job runs. The local replay at
+  `e2c9401b` covered 410 of the 494 declarations of the audit contract; record the scope of each replay. Start at the
+  [evidence by artifact](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-specification-evidence.md#verification-by-artifact).
+- [ ] **77** Reconcile those records with the 39 inventory entries and all seven chapters. Check each evidence
+  class and link each record to a run covering its revision. The result is the calculus × chapter × status ×
+  evidence matrix and the reproducibility dossier, and it settles the first open item of the
+  [theory inventory](#theory-inventory). Start at the [chapter matrix](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-specification-evidence.md#chapter-and-source-matrix)
+  and the [reproduction](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/wiki/calculi-specification-evidence.md#reproduction).
+
+Where the other actions that remained in #352 went:
+
+| Action in the handoff at `c1ef8134` | Destination | Reason |
+|---|---|---|
+| Record the cases of the bounded fork study beyond the TLA-08 profiles, and their limits | [#357](https://github.com/AntheaLiles/k7pl/pull/357) | It holds the unbounded correspondence (rows 42–44) and the mapping between Lean and TLA-08 |
+| Check, for the revision merged, the CI aggregate, the formal job with the exact axiom sets of all 494 declarations, the profile verdicts and the export validation | The merge of #352 | It concerns the revision merged; it cannot be done after |
+| The separate domain audit proposed in the [formalisation plan](https://github.com/AntheaLiles/k7pl/blob/c1ef8134/proofs/FORMALIZATION-PLAN.md#priorité-dassurance-ci--indépendance-du-domaine) | Not written from here | It reorganises the CI of K and KLean, which #350 reworks; the author asked that #350 not be touched from here |
+| The five migration actions (C3 reader discrepancy, integration, Lean 4.36 port, profile reconciliation, differential verification against TLC) | [#350](https://github.com/AntheaLiles/k7pl/pull/350), unchanged | The handoff already assigns them there |
 
 ## Phase 3 comparisons after #352
 
