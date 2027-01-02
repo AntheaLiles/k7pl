@@ -86,3 +86,40 @@ Deno.test("C6 erasing labels changes both fairness verdicts on the same cycle", 
     strong: true,
   });
 });
+
+Deno.test("C6 recording the incoming label preserves both verdicts without making stutters visible", () => {
+  // Encode (state, last label) as 2 * state + label. On the periodic
+  // suffix the predecessor of the first edge is the last edge.
+  const serve = (e: Edge) => e[1] === "serve";
+  const record = (s: number, prev: Edge) => 2 * s + Number(serve(prev));
+  const graph: Edge[] = [];
+  for (const s of [0, 1]) {
+    for (const t of [0, 1]) {
+      for (const a of ["serve", "skip"]) graph.push([s, a, t]);
+    }
+  }
+  for (let mask = 0; mask < 256; mask++) {
+    const edges = graph.filter((_, i) => mask & (1 << i));
+    const lifted: Edge[] = edges.flatMap((e) =>
+      [0, 1].map((b): Edge => [2 * e[0] + b, "step", record(e[2], e)])
+    );
+    for (const a of edges) {
+      for (const b of edges) {
+        if (a[2] !== b[0] || b[2] !== a[0]) continue;
+        const x = record(a[0], b);
+        const y = record(b[0], a);
+        const cycle: Edge[] = [[x, "step", y], [y, "step", x]];
+        assertEquals(
+          fairness(
+            lifted,
+            cycle,
+            (e) => e[2] % 2 === 1,
+            (s) => Math.floor(s / 2),
+          ),
+          fairness(edges, [a, b], serve, (s) => s),
+          JSON.stringify({ mask, a, b }),
+        );
+      }
+    }
+  }
+});

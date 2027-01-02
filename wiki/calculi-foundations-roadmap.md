@@ -135,7 +135,8 @@ separate availability from truth on paths. [Tarski](../proofs/Metatheory/Tarski.
 [Wilke, Example 1](../proofs/Metatheory/WilkePaths.lean) characterises the three path queries in Lean.
 The [finite profiles](calculi-specification-evidence.md#finite-modal-experiment) separate possible,
 inevitable and recurrent service. Erasing labels can change both fairness verdicts.
-Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
+[Incoming labels](calculi-specification-evidence.md#representing-labelled-fairness-by-state-pairs)
+preserve both fairness tests. Transport to actual actor transitions stays open. [Wilke, Theorem 3](../proofs/Metatheory/Wilke.lean)
 relates automaton acceptance to parity games. [C6](../spec/Spec/C6/VerificationAndTestStrategies.lean)
 compares LTL, CTL and CTL* and gives the recurrent service witness. The timing comparison assumes
 one clock unit per step. The [Lean compiler](../proofs/Metatheory/WilkeBasic.lean) covers Theorem 1
