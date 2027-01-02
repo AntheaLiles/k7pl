@@ -41,7 +41,7 @@ Deno.test("valid lean proof evidence passes", () => {
     stage: "lean-proof-build",
     tool: {
       name: "lake",
-      version: "leanprover/lean4:v4.34.0",
+      version: "leanprover/lean4:v4.36.0",
       source: "lean-toolchain",
     },
     claims: [{

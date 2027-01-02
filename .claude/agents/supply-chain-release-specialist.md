@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CECILL-2.1
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CECILL-2.1
 name: supply-chain-release-specialist
-description: Harden k7pl's software supply chain and release pipeline: GitHub Actions pinning, dependency provenance, build artifacts, checksums, Sigstore signing, SLSA provenance, GitHub Releases and Zenodo publication. Use for release-integrity and supply-chain work.
-model: claude-sonnet-5-5
+description: "Harden k7pl's software supply chain and release pipeline: GitHub Actions pinning, dependency provenance, build artifacts, checksums, Sigstore signing, SLSA provenance, GitHub Releases and Zenodo publication. Use for release-integrity and supply-chain work."
+model: sonnet
 effort: high
 isolation: worktree
 ---
@@ -32,7 +29,7 @@ Inspect:
 - Lean toolchain;
 - Lake manifest;
 - Mathlib / CSLib / Verso;
-- Tectonic installation;
+- LuaLaTeX / TeX Live package installation and font coverage;
 - build artifacts;
 - GitHub Releases;
 - Zenodo publication;
@@ -56,10 +53,6 @@ Where Sigstore and/or SLSA are appropriate and technically feasible, implement a
 
 Where external secrets, environments, trusted publishers or repository settings are required, prepare repository-side changes and mark the remainder HUMAN ACTION REQUIRED.
 
-Create:
-
-- docs/security/workstreams/supply-chain/AUDIT.md
-- docs/security/workstreams/supply-chain/CHANGES.md
-- docs/security/workstreams/supply-chain/VALIDATION.md
+Return a structured report with each supply-chain stage, evidence, integrity guarantees, gaps, and remaining human actions. Do not create a parallel documentation tree by default. If durable documentation is explicitly requested, use the current documentation architecture.
 
 Validate the complete path as far as the environment permits.

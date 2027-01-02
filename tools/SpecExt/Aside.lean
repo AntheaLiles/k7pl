@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 
 /-!
@@ -14,7 +15,6 @@ import SpecExt.Basic
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -29,7 +29,7 @@ inline_extension Inline.rmq (number : Option Nat) where
     return some (.other { Inline.rmq (some n) with id := some id } content)
   toHtml := some fun goI _ data content => do
     let n := (fromJson? (α := Option Nat) data).toOption.bind id |>.getD 0
-    pure {{<span class="k7-rmq"><span class="k7-rmq-no">{{s!"RMQ {n}."}}</span>{{" "}}{{← content.mapM goI}}</span>}}
+    pure html%{<span class="k7-rmq"><span class="k7-rmq-no">{s!"RMQ {n}."}</span>{" "}{← content.mapM goI}</span>}
   toTeX := some fun goI _ data content => do
     let n := (fromJson? (α := Option Nat) data).toOption.bind id |>.getD 0
     pure (.seq #[.raw s!"\\marginpar\{\\footnotesize\\textbf\{RMQ {n}.} ", .seq (← content.mapM goI), .raw "}"])
@@ -44,7 +44,7 @@ r#"
 inline_extension Inline.amp where
   data := Json.null
   traverse _ _ _ := pure none
-  toHtml := some fun _ _ _ _ => pure (Output.Html.text true "&")
+  toHtml := some fun _ _ _ _ => pure (Html.ofString true "&")
   toTeX := some fun _ _ _ _ => pure (.raw "\\&")
 
 /-- An ampersand where the TeX title of a section would not escape the plain character. -/
@@ -56,9 +56,9 @@ inline_extension Inline.ccby where
   data := Json.null
   traverse _ _ _ := pure none
   toHtml := some fun _ _ _ _ =>
-    pure {{<a class="k7-cc" rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+    pure html%{<a class="k7-cc" rel="license" href="https://creativecommons.org/licenses/by/4.0/">
       <img alt="CC BY 4.0" style="border-width:0" width="88" height="31"
-        src="https://licensebuttons.net/l/by/4.0/88x31.png"/></a>}}
+        src="https://licensebuttons.net/l/by/4.0/88x31.png"/></a>}
   toTeX := some fun _ _ _ _ =>
     pure (.raw "\\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}")
 

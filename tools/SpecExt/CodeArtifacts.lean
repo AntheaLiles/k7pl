@@ -5,9 +5,9 @@
 import Std.Data.HashMap
 import Lean.DocString.Syntax
 import VersoManual
+import Lean.Data.Html
 
 open Lean Elab
-open Lean.Doc.Syntax
 open Verso Doc Elab
 open Verso Genre Manual
 open Verso.ArgParse
@@ -15,7 +15,7 @@ open Std (HashMap)
 
 namespace SpecExt.CodeArtifacts
 
-/-- Configuration of the extractable Python code blocks. -/
+/-- Configuration of the extractable example expectations. -/
 structure CodeArtifactConfig where
   file : String
 
@@ -55,7 +55,7 @@ block_extension Block.savedCode (target : String) (language : String) (source : 
     pure <| .seq rendered
   toHtml := some fun _ goB _ _ contents => do
     let rendered ← contents.mapM goB
-    pure <| Verso.Output.Html.fromArray rendered
+    pure <| Html.ofArray rendered
 
 /-
 Records, in the document tree, the file of `lexicon/` that a `K` block displays. The extraction
@@ -69,7 +69,7 @@ block_extension Block.lexiconFile (path : String) where
     pure <| .seq rendered
   toHtml := some fun _ goB _ _ contents => do
     let rendered ← contents.mapM goB
-    pure <| Verso.Output.Html.fromArray rendered
+    pure <| Html.ofArray rendered
 
 /-- Whether `path` names a K file of `lexicon/` without leaving it. -/
 def lexiconPath (path : String) : Bool :=
@@ -88,20 +88,20 @@ meta def K : CodeBlockExpanderOf LexiconFileConfig
   | { file }, code => do
     unless lexiconPath file do
       throwError s!"A K block displays a K file of lexicon/, not '{file}'."
-    unless code.getString.trimAscii.isEmpty do
+    unless code.getVersoCodeBlock.trimAscii.isEmpty do
       throwError s!"The K block of '{file}' must stay empty: it displays the file."
     let source ← IO.FS.readFile file
     ``(Verso.Doc.Block.other
       (Block.lexiconFile $(quote file))
       #[Verso.Doc.Block.code $(quote source)])
 
-/-- An executable Python script whose contents are extracted during the Verso build. -/
+/-- Expected results extracted as JSON data during the Verso build. -/
 @[code_block]
-meta def pythonScript : CodeBlockExpanderOf CodeArtifactConfig
+meta def exampleResults : CodeBlockExpanderOf CodeArtifactConfig
   | { file }, code => do
-    let source := code.getString
+    let source := code.getVersoCodeBlock
     ``(Verso.Doc.Block.other
-      (Block.savedCode $(quote file) $(quote ("python" : String)) $(quote source))
+      (Block.savedCode $(quote file) $(quote ("json" : String)) $(quote source))
       #[Verso.Doc.Block.code $(quote source)])
 
 private def allowedTarget (language target : String) : Bool :=
@@ -111,7 +111,7 @@ private def allowedTarget (language target : String) : Bool :=
   let safeSeparators := !target.startsWith "/" && !target.contains '\\'
   let expectedExtension :=
     match language with
-    | "python" => target.endsWith ".py"
+    | "json" => target == "src/k/.build/generated/example-results.json"
     | _ => false
   safeComponents && safeSeparators &&
     target.startsWith "src/k/.build/generated/" && expectedExtension

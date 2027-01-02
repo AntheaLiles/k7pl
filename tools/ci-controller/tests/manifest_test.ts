@@ -15,8 +15,6 @@ import {
   loadManifest,
   type LsRemote,
   MAX_MANIFEST_BYTES,
-  PAPERPROOF_ALLOWED_PACKAGES,
-  PAPERPROOF_WORKSPACE,
   runCheckManifest,
   runCheckManifestCommand,
   upstreamManifestUrl,
@@ -47,14 +45,6 @@ function readRealLakefile(): string {
 
 function readRealToolchain(): string {
   return Deno.readTextFileSync(`${REPO_ROOT}/lean-toolchain`);
-}
-
-function readPaperproofManifest(): Manifest {
-  return JSON.parse(
-    Deno.readTextFileSync(
-      `${REPO_ROOT}/tools/paperproof-export/lake-manifest.json`,
-    ),
-  ) as Manifest;
 }
 
 function clone<T>(value: T): T {
@@ -111,7 +101,7 @@ function noNetwork(): never {
   throw new Error("unexpected network query");
 }
 
-const DIRECT = ["mathlib", "cslib", "verso"] as const;
+const DIRECT = ["mathlib", "cslib", "verso", "veil"] as const;
 
 Deno.test("real manifest passes the offline checks", () => {
   const manifest = readRealManifest();
@@ -419,7 +409,7 @@ Deno.test("consistency failures are rejected", () => {
   assertContains(older, "lean-toolchain is 'v4.0.1'");
   assertEquals(older.filter((e) => e.includes("lean-toolchain is")).length, 3);
   const otherTag = lakefile.replace(
-    '"https://github.com/leanprover/verso" @ "v4.34.0"',
+    '"https://github.com/leanprover/verso" @ "v4.36.0"',
     '"https://github.com/leanprover/verso" @ "v4.33.0"',
   );
   assert(otherTag !== lakefile);
@@ -733,6 +723,7 @@ Deno.test("only direct dependencies are queried, and bad urls and tags never are
       p["url"] as string
     ),
   );
+  directUrls.delete("https://github.com/verse-lab/veil");
   assertEquals(new Set(queried), directUrls);
   assertEquals(queried.length, 3);
 
@@ -796,7 +787,7 @@ Deno.test("a faithful upstream is accepted", async () => {
   const manifest = readRealManifest();
   const fake = new FakeUpstream(upstreamDocuments(manifest));
   assertEquals(await checkUpstream(manifest, new Set(DIRECT), fake.fetch), []);
-  assertEquals(fake.calls.length, 3);
+  assertEquals(fake.calls.length, 4);
   for (
     const parent of packagesOf(manifest).filter((p) =>
       DIRECT.includes(p["name"] as typeof DIRECT[number])
@@ -882,10 +873,10 @@ Deno.test("a package listed only by an unverified dependency is refused", async 
   const fake = new FakeUpstream(documents);
   const errors = await checkUpstream(
     manifest,
-    new Set(["mathlib", "cslib"]),
+    new Set(["mathlib", "cslib", "veil"]),
     fake.fetch,
   );
-  assertEquals(fake.calls.length, 2);
+  assertEquals(fake.calls.length, 3);
   assert(!fake.calls.some((url) => url.includes("/verso/")));
   assertEquals(new Set(errors.map((e) => e.split(":")[0])), onlyInVerso);
 });
@@ -992,74 +983,50 @@ Deno.test("validatedManifest accepts the real manifest and rejects a bad one", (
   );
 });
 
-Deno.test("the Paperproof workspace has its own allow-list", async () => {
-  const manifest = readPaperproofManifest();
-  const lakefile = Deno.readTextFileSync(
-    `${REPO_ROOT}/tools/paperproof-export/lakefile.lean`,
-  );
-  const toolchain = Deno.readTextFileSync(
-    `${REPO_ROOT}/tools/paperproof-export/lean-toolchain`,
-  );
-  assertEquals(checkManifest(manifest, PAPERPROOF_WORKSPACE), []);
-  assertEquals(
-    checkConsistency(manifest, lakefile, toolchain, PAPERPROOF_WORKSPACE),
-    [],
-  );
-  const real: Record<string, string> = {};
-  for (const p of packagesOf(manifest)) {
-    real[p["name"] as string] = (p["url"] as string).replace(
-      "https://github.com/",
-      "",
-    );
-  }
-  // Dict equality in Python is order-insensitive; compare sorted entries.
-  assertEquals(
-    Object.entries(PAPERPROOF_ALLOWED_PACKAGES).sort(),
-    Object.entries(real).sort(),
-  );
-  for (
-    const [name, repository] of Object.entries(PAPERPROOF_ALLOWED_PACKAGES)
-  ) {
-    if (name in ALLOWED_PACKAGES) {
-      assertEquals(repository, ALLOWED_PACKAGES[name]);
-    }
-  }
-  const paperproof = packagesOf(manifest).find((p) =>
-    p["name"] === "Paperproof"
-  )!;
-  const rootWithPaperproof = readRealManifest();
-  packagesOf(rootWithPaperproof).push({ ...paperproof, inherited: true });
-  assertContains(
-    checkManifest(rootWithPaperproof),
-    "Paperproof: not one of the known packages",
-  );
-  for (const name of ["cslib", "verso", "subverso", "MD4Lean", "illuminate"]) {
-    const rootPackage = packagesOf(readRealManifest()).find((p) =>
-      p["name"] === name
-    )!;
-    const pp = readPaperproofManifest();
-    packagesOf(pp).push({ ...rootPackage, inherited: true });
-    assertContains(
-      checkManifest(pp, PAPERPROOF_WORKSPACE),
-      `${name}: not one of the known packages`,
-    );
-  }
-  // The Paperproof manifest, reached by its own path, passes offline…
-  const ppPath = `${REPO_ROOT}/tools/paperproof-export/lake-manifest.json`;
-  assertEquals(
-    await runCheckManifest(REPO_ROOT, ppPath, { lsRemote: noNetwork }),
-    [],
-  );
-  // …but the network checks are refused for it, root workspace only.
-  const refused = await runCheckManifest(REPO_ROOT, ppPath, {
-    tags: true,
-    lsRemote: noNetwork,
-  });
-  assertContains(refused, "root workspace only");
-});
-
 Deno.test("check-manifest command usage handling", async () => {
   assertEquals(await runCheckManifestCommand(["--help"]), 0);
   assertEquals(await runCheckManifestCommand(["--no-such-option"]), 2);
   assertEquals(await runCheckManifestCommand(["--root"]), 2);
+});
+
+Deno.test("manifest CLI checks pins before fetching upstream", async () => {
+  const manifest = readRealManifest();
+  const fake = new FakeUpstream(upstreamDocuments(manifest));
+  const root = ["--root", REPO_ROOT];
+  const options = { lsRemote: upstreamFrom(manifest), fetch: fake.fetch };
+  const run = runCheckManifestCommand;
+  assertEquals(await run(root, { lsRemote: noNetwork }), 0);
+  assertEquals(await run([...root, "--check-tags"], options), 0);
+  assertEquals(fake.calls.length, 0);
+  const flags = [...root, "--check-upstream"];
+  assertEquals(await run(flags, options), 0);
+  assertEquals(fake.calls.length, DIRECT.length);
+  const missing = new FakeUpstream(new Map());
+  assertEquals(await run(flags, { ...options, fetch: missing.fetch }), 1);
+  assertEquals(await run(flags, { ...options, lsRemote: () => [] }), 1);
+});
+
+Deno.test("upstream 503 retries, a missing pin fails immediately", async () => {
+  const url = "https://raw.githubusercontent.com/a/b/c/lake-manifest.json";
+  const original = globalThis.fetch;
+  try {
+    let calls = 0;
+    globalThis.fetch = () => {
+      calls++;
+      const status = calls === 1 ? 503 : 200;
+      return Promise.resolve(new Response("{}", { status }));
+    };
+    const expected = new TextEncoder().encode("{}");
+    assertEquals(await fetchUpstreamManifest(url), expected);
+    assertEquals(calls, 2);
+    globalThis.fetch = () => {
+      calls++;
+      return Promise.resolve(new Response("gone", { status: 404 }));
+    };
+    const error = await fetchUpstreamManifest(url).catch(String);
+    assert(String(error).includes("404"));
+    assertEquals(calls, 3);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

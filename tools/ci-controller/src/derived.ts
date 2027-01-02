@@ -140,7 +140,17 @@ export function deriveClassification(
   for (const path of paths) {
     if (isMarkdown(path)) surfaces.docs_links = true;
     let claimed = false;
-    const exactSurfaces = EXACT_SURFACE_RULES[path];
+    // A harness or a dependency graph can change what a check means.
+    if (
+      path === "models/TLC-PROFILES.json" ||
+      path === "tests/MigrationOracle.lean" ||
+      path.startsWith("tools/ci-controller/") ||
+      path.startsWith("tools/layer-check/") ||
+      /(^|\/)(lake-manifest\.json|lakefile\.lean|lean-toolchain)$/.test(path)
+    ) full = true;
+    const exactSurfaces = Object.hasOwn(EXACT_SURFACE_RULES, path)
+      ? EXACT_SURFACE_RULES[path]
+      : undefined;
     if (exactSurfaces !== undefined) {
       claimed = true;
       for (const surface of exactSurfaces) surfaces[surface] = true;

@@ -129,7 +129,7 @@ verdicts carried here, in [questions](questions.md), in
 "Work the research lot follow-ups" — not recopied as
 registers, and with no historical lineage retold.
 
-Two method answers are recorded. The author's method
+Three method answers are recorded. The author's method
 choice of 2026-10-25 (Q-METH-002, option A): a global lot
 after the ontological audit, no individual ratification of
 lemmas or tokens until the scope, categorisation and
@@ -137,7 +137,10 @@ formal-chain contradictions are delimited. And the
 arbitration sequence of 2026-10-26 (Q-METH-001, option A):
 non-collision, scientific exactness, family and grade
 invariants, provisional ecological grid, mnemonic
-arguments, brevity. Individual answers are dated
+arguments, brevity. And the choice of 2026-11-12
+(Q-METH-003, option A): the research proceeds by thematic
+dossiers that end in generic forms, the words of a form
+being weighed last. Individual answers are dated
 preferences until the global lot; the first is `lambda`
 for `Lam`. None of them ratifies a term, and none
 authorises a renaming.
@@ -145,12 +148,13 @@ authorises a renaming.
 The blockers that are not lexical votes, all open except
 B-ONTO-07:
 
-- B-ONTO-01 — the count of 46 announced by the C3 text
-  and the cross-check omits the `fix` and `declassify`
-  forms of the expected table, although they are in the
-  grammar and C3 gives them rules in its body: audit
-  the cross-check coverage, separately from the
-  questionnaire; rename or delete nothing on this basis.
+- B-ONTO-01 — reconcile the C3 subtotal with the complete term grammar.
+  The current cross-check covers 49 C3 rule-governed constructors (13 values,
+  36 computations) and includes `Declassify`. The grammar has one additional
+  computation form, `fix v`, governed by C2 equation `eq:regle-fix`.
+  The complete syntax therefore has 50 productions (13 values, 37 computations).
+  The checker must validate that cross-chapter rule separately; rename or
+  delete nothing on this basis.
 - B-ONTO-02 — categories and typing of the temporal
   forms, declassification, `at_n` and `move`: resolve
   the categories and align grammar, rules and reduction.

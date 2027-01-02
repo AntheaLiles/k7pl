@@ -4,7 +4,7 @@
 import Lake
 open Lake DSL
 
-require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint"@"v4.34.0"
+require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint"@"17844f7c0cc57c454a495a83af6988fe0c30c421"
 require K7PLProofs from "../../proofs"
 
 package BlueprintK7PL where

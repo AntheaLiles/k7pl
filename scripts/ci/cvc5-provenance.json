@@ -1,0 +1,22 @@
+{
+  "wrapper": "lean-cvc5",
+  "native_release": "cvc5-1.3.2 Linux-x86_64-static",
+  "native_release_url": "https://github.com/abdoo8080/cvc5/releases/download/cvc5-1.3.2/cvc5-Linux-x86_64-static.zip",
+  "license_sources": [
+    "https://github.com/abdoo8080/cvc5/blob/cvc5-1.3.2/COPYING",
+    "https://github.com/SRI-CSL/libpoly",
+    "https://www.gnu.org/licenses/lgpl-3.0.html"
+  ],
+  "native_artifacts_sha256_file": "native-cvc5-artifacts.sha256",
+  "license_review": "open",
+  "known_components": {
+    "cvc5": "modified BSD",
+    "gmp": "LGPL-3.0",
+    "cadical": "MIT",
+    "libpoly": "licence pending verification",
+    "minisat": "separate upstream notice",
+    "symfpu": "separate upstream notice",
+    "libc++": "Apache-2.0 WITH LLVM-exception"
+  },
+  "optional_gpl_libraries": "not yet verified; upstream COPYING states --no-gpl is the default"
+}

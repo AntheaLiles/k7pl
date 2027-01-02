@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: CECILL-2.1
 
 import VersoManual
+import Lean.Data.Html
 import SpecExt.Basic
 import SpecExt.Float
 import SpecExt.Label
@@ -16,7 +17,6 @@ of each; likewise for `table`, `formule` and `listing`.
 
 open Lean Elab
 open Verso Genre Manual Doc Elab ArgParse
-open Verso.Output.Html
 open Verso.Doc.Html Verso.Doc.TeX
 
 namespace SpecExt
@@ -34,19 +34,19 @@ block_extension Block.listof (kind : String) where
     | .error e => reportError e; pure .empty
     | .ok kind =>
       let st ← HtmlT.state
-      let mut items : Array Output.Html := #[]
+      let mut items : Array Html := #[]
       for n in [1:counterValue st kind + 1] do
         let title := ((st.getDomainObject? floatDomain s!"{kind}:{n}").bind (·.data) >>= fun d =>
           (fromJson? (α := Array (Bool × String)) d).toOption).getD #[]
-        let titleH : Array Output.Html := title.map fun (isMath, t) =>
-          if isMath then {{<code class="math inline">{{t}}</code>}} else Output.Html.text true t
+        let titleH : Array Html := title.map fun (isMath, t) =>
+          if isMath then html%{<code class="math inline">{t}</code>} else Html.ofString true t
         let label := s!"{sequenceName kind} {n}"
         let link? := (st.getDomainObject? floatDomain s!"{kind}:{n}").bind (·.ids.toArray[0]?) >>= st.resolveId
-        let head : Output.Html := match link? with
-          | some link => {{<a class="k7-ref" href={{link.relativeLink}}>{{label}}</a>}}
-          | none => Output.Html.text true label
-        items := items.push {{<li>{{head}}{{" : "}}{{Output.Html.seq titleH}}</li>}}
-      pure {{<ul class="k7-listof">{{Output.Html.seq items}}</ul>}}
+        let head : Html := match link? with
+          | some link => html%{<a class="k7-ref" href={link.relativeLink}>{label}</a>}
+          | none => Html.ofString true label
+        items := items.push html%{<li>{head}{" : "}{Html.ofArray titleH}</li>}
+      pure html%{<ul class="k7-listof">{Html.ofArray items}</ul>}
   toTeX := some fun _ _ _ data _ => do
     match fromJson? (α := String) data with
     | .error e => reportError e; pure .empty

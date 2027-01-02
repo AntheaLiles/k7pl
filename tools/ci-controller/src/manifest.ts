@@ -59,6 +59,14 @@ export const ALLOWED_PACKAGES: Readonly<Record<string, string>> = {
   illuminate: "leanprover/illuminate",
   MD4Lean: "acmepjz/md4lean",
   subverso: "leanprover/subverso",
+  veil: "verse-lab/veil",
+  lentil: "verse-lab/Lentil.git",
+  Lasso: "verse-lab/Lasso.git",
+  VerifiedHAMT: "verse-lab/VerifiedHAMT.git",
+  Loom: "verse-lab/loom.git",
+  smt: "verse-lab/lean-smt.git",
+  cvc5: "abdoo8080/lean-cvc5.git",
+  auto: "leanprover-community/lean-auto.git",
 };
 export const ALLOWED_REPOSITORIES: ReadonlySet<string> = new Set(
   Object.values(ALLOWED_PACKAGES),
@@ -117,24 +125,6 @@ export const TOOLCHAIN_PINNED: readonly string[] = [
   "verso",
 ];
 
-// The isolated Lake workspace of the Paperproof extractor (see the README.md of that directory).
-// Its packages, taken from its manifest as of commit cc835b2 (13 October 2026): Paperproof (pinned
-// by commit), Mathlib (pinned to its own lean-toolchain release) and the packages Mathlib brings.
-// The names it shares with the root workspace are bound to the same repositories.
-export const PAPERPROOF_DIRECTORY = "tools/paperproof-export";
-export const PAPERPROOF_ALLOWED_PACKAGES: Readonly<Record<string, string>> = {
-  Paperproof: "Paper-Proof/paperproof",
-  mathlib: ALLOWED_PACKAGES["mathlib"],
-  plausible: ALLOWED_PACKAGES["plausible"],
-  LeanSearchClient: ALLOWED_PACKAGES["LeanSearchClient"],
-  importGraph: ALLOWED_PACKAGES["importGraph"],
-  proofwidgets: ALLOWED_PACKAGES["proofwidgets"],
-  aesop: ALLOWED_PACKAGES["aesop"],
-  Qq: ALLOWED_PACKAGES["Qq"],
-  batteries: ALLOWED_PACKAGES["batteries"],
-  Cli: ALLOWED_PACKAGES["Cli"],
-};
-
 export interface Workspace {
   /** Relative to the repository root; "." for the root workspace. */
   directory: string;
@@ -166,16 +156,7 @@ export const ROOT_WORKSPACE: Workspace = {
   toolchainPinned: TOOLCHAIN_PINNED,
   allowListName: "ALLOWED_PACKAGES",
 };
-export const PAPERPROOF_WORKSPACE: Workspace = {
-  directory: PAPERPROOF_DIRECTORY,
-  allowedPackages: PAPERPROOF_ALLOWED_PACKAGES,
-  toolchainPinned: ["mathlib"],
-  allowListName: "PAPERPROOF_ALLOWED_PACKAGES",
-};
-export const WORKSPACES: readonly Workspace[] = [
-  ROOT_WORKSPACE,
-  PAPERPROOF_WORKSPACE,
-];
+export const WORKSPACES: readonly Workspace[] = [ROOT_WORKSPACE];
 
 // (url, tag) -> `git ls-remote` output lines, "<sha>\t<ref>".
 export type LsRemote = (
@@ -845,6 +826,13 @@ export async function verifyTags(
       );
       continue;
     }
+    // An immutable requirement is checked against the trusted lakefile by
+    // checkConsistency. Its upstream manifest is fetched at that exact SHA.
+    if (fullmatch(REV_RE, tag)) {
+      if (tag !== rev) errors.push(pythonStr(name) + ": commit mismatch");
+      else verified.add(String(name));
+      continue;
+    }
     let lines: string[];
     try {
       lines = await lsRemote(String(url), tag);
@@ -903,10 +891,21 @@ export async function fetchUpstreamManifest(url: string): Promise<Uint8Array> {
   if (match === null || match[1] !== RAW_HOST) {
     throw new Error(`refusing to fetch ${pythonRepr(url)}`);
   }
-  const response = await fetch(url, {
-    headers: { "User-Agent": "k7pl-check-manifest" },
-    signal: AbortSignal.timeout(60_000),
-  });
+  const signal = AbortSignal.timeout(60_000);
+  const request = () =>
+    fetch(url, {
+      headers: { "User-Agent": "k7pl-check-manifest" },
+      redirect: "error",
+      signal,
+    });
+  const transient = new Set([408, 429, 500, 502, 503, 504]);
+  let response = await request();
+  for (const delay of [1000, 3000]) {
+    if (!transient.has(response.status)) break;
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    response = await request();
+  }
   if (!response.ok) {
     throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
   }
@@ -1078,8 +1077,24 @@ export async function checkUpstream(
  */
 const MAX_JSON_DEPTH = 1000;
 
-function parseJsonBounded(text: string): unknown {
+export function parseJsonBounded(text: string): unknown {
   const value = JSON.parse(text);
+  // Scan object keys before the parsed result is consumed. JSON.parse alone
+  // silently keeps the last value, including for escaped duplicate keys.
+  const keys: Set<string>[] = [];
+  const tokens = /"(?:[^"\\]|\\.)*"\s*:?|[{}]/g;
+  for (const [token] of text.matchAll(tokens)) {
+    if (token === "{") keys.push(new Set());
+    else if (token === "}") keys.pop();
+    else if (token.endsWith(":")) {
+      const current = keys.at(-1);
+      const key = JSON.parse(token.slice(0, -1));
+      if (!current || current.has(key)) {
+        throw new Error("duplicate JSON key");
+      }
+      current.add(key);
+    }
+  }
   const stack: Array<{ value: unknown; depth: number }> = [{ value, depth: 0 }];
   while (stack.length > 0) {
     const { value: current, depth } = stack.pop()!;

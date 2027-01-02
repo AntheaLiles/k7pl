@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: spec-editor
 description: Éditeur Verso de k7pl. Effectue uniquement les modifications explicitement demandées dans spec/, avec portée minimale et validation complète.
-model: claude-sonnet-5-5
+model: sonnet
 effort: high
 isolation: worktree
 ---

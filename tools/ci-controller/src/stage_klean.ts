@@ -7,7 +7,7 @@
  *
  * Copies the Klean-generated K7PL2Lean modules into proofs/
  * (ignored by Git), replacing any earlier copy, and fails
- * unless proofs/lean-toolchain is leanprover/lean4:v4.34.0.
+ * unless proofs/lean-toolchain is leanprover/lean4:v4.36.0.
  *
  * Order is preserved from the shell script: the copy happens
  * first and the toolchain check second, so a toolchain
@@ -18,7 +18,7 @@
  * behaviour the generated .lean sources depend on.
  */
 
-export const EXPECTED_PROOFS_TOOLCHAIN = "leanprover/lean4:v4.34.0";
+export const EXPECTED_PROOFS_TOOLCHAIN = "leanprover/lean4:v4.36.0";
 
 export interface StageKleanOptions {
   /** Default: $RUNNER_TEMP. */

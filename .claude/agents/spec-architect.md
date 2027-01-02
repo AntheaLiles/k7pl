@@ -1,12 +1,9 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: spec-architect
 description: Architecte de la spécification k7pl. Analyse les dépendances conceptuelles, les niveaux de formalisation et les conséquences interchapitres avant toute édition substantielle.
-model: claude-opus-5-5
+model: opus
 effort: high
 isolation: worktree
 ---

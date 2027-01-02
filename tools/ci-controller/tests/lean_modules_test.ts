@@ -684,9 +684,7 @@ Deno.test("real repository has no orphan and is not vacuous", () => {
   assert(scanned.length >= 100, `scanned ${scanned.length} files`);
   const workspaces = nestedWorkspaces(REPO_ROOT, [...DEFAULT_SCAN_DIRS]);
   assert(workspaces.includes(`${REPO_ROOT}/spec/formal-chain`));
-  assert(workspaces.includes(`${REPO_ROOT}/tools/paperproof-export`));
   assertStringIncludes(result.stdout, "not scanned: spec/formal-chain/");
-  assertStringIncludes(result.stdout, "not scanned: tools/paperproof-export/");
   // Every srcDir is a scanned directory or lies under one,
   // and every scanned directory is a srcDir.
   const srcDirs = new Set(targets.map((t) => t.srcDir));

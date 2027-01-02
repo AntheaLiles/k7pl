@@ -1,9 +1,6 @@
-<!--
-SPDX-FileCopyrightText: 2026 Cyprien PIERRE
-SPDX-License-Identifier: CC0-1.0
--->
-
 ---
+# SPDX-FileCopyrightText: 2026 Cyprien PIERRE
+# SPDX-License-Identifier: CC0-1.0
 name: verification
 description: Vérifier qu'un changement k7pl satisfait réellement son contrat et que les contrôles couvrent les erreurs pertinentes.
 ---
