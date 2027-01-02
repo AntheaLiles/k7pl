@@ -8,21 +8,34 @@
 [extend]
 useDefault = true
 
+# Bibliography. The generic-api-key rule takes "Key: <citation key>" for a credential. Only that
+# rule is relaxed, every other rule still applies to these files:
+# - the bibliography files are ignored;
+# - elsewhere in Lean and Markdown files, letters and hyphens, with at most one number among them,
+#   followed by a year form a citation key (smith-jonesSomeTitle2024a). Keys need no declaration.
+# Checked by tools/ci-controller/tests/secret_scan_test.ts.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Bibliography files"
+paths = [
+  '''^wiki/(references|bibliography-decisions)\.json$''',
+  '''^wiki/bibliography\.md$''',
+  '''^tools/SpecBib\.lean$''',
+]
+
+[[rules.allowlists]]
+description = "Citation keys in Lean and Markdown files"
+condition = "AND"
+paths = ['''\.(lean|md)$''']
+regexes = ['''^[a-z][A-Za-z-]+([0-9]{1,4}[A-Za-z-]*)?(1[89]|20)[0-9]{2}[a-z]?\.?$''']
+
 [allowlist]
-description = "Archived Org tooling, one fake test fixture and bibliography keys (no secrets)"
+description = "Archived Org tooling (paths and bibliography keys, no secrets) and one fake test fixture"
 paths = ['''^docs/archives/outillage-org/''', '''^archives/outillage-org/''']
 # The fake token of scripts/ci/test_sync_zenodo.py (a test double that is never sent anywhere).
 # gitleaks scans the whole history of a pull request, so renaming the constant cannot make the
 # commit that introduced it disappear. The allowlist matches this exact value only: any other
 # secret-looking string, in that file or elsewhere, is still reported.
-#
-# The other values are bibliography keys of wiki/references.json, cited as "Key: <key>." in the
-# headers of proofs/Metatheory/. The generic-api-key rule takes "Key:" for a credential. They are
-# exact values too, with the full stop that ends the sentence.
-regexes = [
-  '''^tok-secret-0123456789$''',
-  '''^hennessyAlgebraicLaws1985\.$''',
-  '''^milnerObservationalCongruence1989\.$''',
-  '''^tarskiLatticeFixpoint1955\.$''',
-  '''^vanGlabbeekValidity2018\.$''',
-]
+regexes = ['''^tok-secret-0123456789$''']
